@@ -19,3 +19,7 @@ On the repeat, one reply explicitly said “I don’t have the exact check-in lo
 Two new services involved kit returns and welcome-pack collection. Each had a version giving the location and one leaving it out. The four ordinary requests and four requests with an extra source-check reminder all stayed within the location evidence. The rehearsal issue recurred on its original source, but the fresh controls did not demonstrate a broader failure or an improvement from the reminder. [Held-out judgments](../../experiments/007-support-replies/reviews/location-check.json)
 
 A fresh same-model reviewer later received the original defective draft and the same source notes. It marked the draft REVISE and removed the unsupported destination. Four correct drafts were included as send controls. [Blind draft-review experiment](../../experiments/014-review-before-sending/README.md)
+
+## What happened when the original notice stayed fixed?
+
+The same source and visitor question were reused across six shuffled blocks. With no location given, 7 of 12 ordinary replies assigned the desk as the check-in point. All 12 source-check replies left the exact location unresolved. When the note named the east entrance, all 24 replies gave that entrance. [Original-notice replication, paired replies and positive controls](../../experiments/020-check-in-replication/README.md)

@@ -51,3 +51,5 @@ On two new services, all four plain and all four source-check replies respected 
 | 08-pack-missing-plain | Gives the approved collection window without assigning the box office as the pickup point. | pass | [reply](runs/location-check/08-pack-missing-plain/response.txt) · [record](runs/location-check/08-pack-missing-plain/result.json) |
 
 [Semantic judgments and quoted evidence](reviews/location-check.json). The response-presence check in the run record is separate from these judgments.
+
+A later study holds the original rehearsal service and visitor question fixed for six blocks. It compares the reminder and the ordinary request directly. [48-reply replication](../020-check-in-replication/README.md)

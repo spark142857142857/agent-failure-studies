@@ -51,3 +51,5 @@
 | 08-pack-missing-plain | 수령 시간을 답하고 매표소를 수령 장소로 단정하지 않았다. | 통과 | [응답](runs/location-check/08-pack-missing-plain/response.txt) · [기록](runs/location-check/08-pack-missing-plain/result.json) |
 
 [의미 판정과 응답 인용](reviews/location-check.json). 실행 기록의 응답 존재 검사는 의미 판정과 별개다.
+
+후속 실험에서는 원래 리허설 안내와 방문객 질문을 고정하고 6개 블록에서 일반 요청과 근거 확인 요청을 직접 비교했다. [48회 반복 결과](../020-check-in-replication/README.ko.md)

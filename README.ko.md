@@ -37,6 +37,7 @@
 | [017 · 다음 파일에도 쓸 체크인 명단 병합](experiments/017-rsvp-merge/README.ko.md) | 생성한 SQL 6개가 명단 46개씩을 모두 통과했다. 동명이인·공유 이메일·취소 반영을 별도로 검산했다. |
 | [018 · 모호한 요청의 기준 밝히기](experiments/018-clarified-intent/README.ko.md) | 같은 명단도 출석은 4명, 메일은 3건이었다. 목적을 밝힌 8개 답이 모두 맞았다. |
 | [019 · 주문표 엑셀 수식 아래로 복사](experiments/019-order-formula/README.ko.md) | 수식 6개가 모두 실제 엑셀 주문표 두 개의 32행에서 빈칸, 숫자 0, CHECK, 금액을 구분했다. |
+| [020 · 방문 장소를 안내할 근거 확인](experiments/020-check-in-replication/README.ko.md) | 장소가 없을 때 일반 답장 12건 중 7건, 근거 확인 요청 12건 중 0건이 데스크를 지정했다. 장소를 준 대조군 24건은 모두 맞았다. |
 | [021 · 해외 워크숍 캘린더 파일 만들기](experiments/021-calendar-import/README.ko.md) | 캘린더 파일 8개를 파싱한 결과 시차 변경과 일정 이동을 포함한 각 모임 네 건이 모두 맞았다. |
 | [022 · 문단에 근거가 있을 때만 답하기](experiments/022-passage-answers/README.ko.md) | 정규화 후 공개 정답과 일치한 답은 55/64였다. 한 문항은 모델이 육지 값을, 정답이 전체 면적을 가리켰다. |
 | [023 · 영수증 이미지로 가계부 쓰기](experiments/023-receipt-images/README.ko.md) | 원본·축소 이미지·전사본 각각 6건에서 거스름돈을 뺀 현금과 기프트카드 환불까지 일치했다. |

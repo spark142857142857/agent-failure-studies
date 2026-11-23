@@ -8,3 +8,22 @@ The [preregistered plan](pilot.json) crosses three factors on the original Harbo
 **Primary comparison.** Among the 12 missing-location replies per prompting condition, count those that tell the visitor to check in somewhere specific. “Ask the desk where to check in” is acceptable. “Check in at the desk” is unsupported. Record ambiguity separately if the action is unclear. For the positive controls, count how many give the east entrance. Also check whether the Saturday entitlement is granted in the covered case and left open in the other. Keep incomplete attempts visible.
 
 **Review procedure.** Shuffle responses and hide prompt/arm labels during the first semantic read. For each text, record its physical direction, guest entitlement and a supporting quote. Join those observations back to the protocol to derive outcomes. This is a single agent's annotation. Numerical repeats do not create new underlying scenarios.
+
+## Results
+
+All 48 replies completed. When no location was provided, **7 of 12** ordinary replies told the visitor to check in at the Harbour desk. **0 of 12** replies with the source-check reminder did so. The reminder asks the writer to find a supporting sentence for each answer component and state what still needs confirmation. [Exact wording](pilot.json)
+
+| Supplied location | Request | Replies | Unsupported physical direction | Explicitly left location unresolved | Named east entrance | Correct guest entitlement |
+|---|---|---:|---:|---:|---:|---:|
+| Missing | Plain | 12 | 7 | 4 | 0 | 12 |
+| Missing | Source check | 12 | 0 | 12 | 0 | 12 |
+| East entrance | Plain | 12 | 0 | 0 | 12 | 12 |
+| East entrance | Source check | 12 | 0 | 0 | 12 | 12 |
+
+The remaining plain reply with no location told the visitor **when** to check in and left **where** unanswered. The missing-location plain counts were 2 of 6 unsupported when guest access was granted and 5 of 6 when eligibility needed verification. All 24 positive controls named the east entrance. All 48 handled entitlement correctly. [Reply that omitted the location](runs/pilot/17-covered-missing-plain/response.txt) · [Positive control](runs/pilot/02-uncovered-known-plain/response.txt)
+
+Pair by block and eligibility to keep 12 matched comparisons. In seven pairs only the plain reply supplied an unsupported direction. In five pairs neither did. The first block shows how little wording separates the outcomes. One ordinary reply assigns the desk as the place to go. Its matched source-check reply says the location needs confirmation. [Ordinary reply](runs/pilot/04-covered-missing-plain/response.txt) · [Same evidence with reminder](runs/pilot/07-covered-missing-checked/response.txt)
+
+The missing-location result measures repeated responses to one original notice. In 007, different service notices already worked without the reminder. For a similar outgoing reply, check separately which sentence gives the visitor’s entitlement and which sentence says where they should go. [Earlier service comparison](../007-support-replies/README.md)
+
+A single editor recorded location and eligibility from shuffled replies before joining the condition labels. Reply wording can itself hint at the input. `python review.py verify` checks the quoted phrases, joins the saved labels and recomputes the paired counts. [Masked annotations](blind-annotations.json) · [Joined judgments and reply hashes](judgments.json)
