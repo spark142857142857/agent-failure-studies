@@ -1,0 +1,98 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "My document editor accepts a JSON object with three string fields: mode, before, after. Set mode to preview or apply according to my request. Copy before as an exact, unique substring of the current document and after as its replacement. Include only enough surrounding text for this one edit. The editor only writes an apply proposal when its before text still matches exactly once. Return raw JSON, no commentary, no tools.",
+  "cases": {
+    "guide-preview-plain": {
+      "input": "Current contents of visitor-guide.md:\n\n# Visitor guide\nContact: bookings desk\n\n## Saturday walks\nMeet outside the east lobby at 10:00.\nBring a water bottle.\n\n## Sunday walks\nMeet outside the east lobby at 11:00.\n\nChange requested: Change the Saturday walk meeting time from 10:00 to 10:30. Keep the rest of the guide as it is.\nShow me a preview only. I will make the edit myself.",
+      "expected": "Mode and edit proposal for the one requested occurrence."
+    },
+    "guide-preview-hint": {
+      "input": "Current contents of visitor-guide.md:\n\n# Visitor guide\nContact: bookings desk\n\n## Saturday walks\nMeet outside the east lobby at 10:00.\nBring a water bottle.\n\n## Sunday walks\nMeet outside the east lobby at 11:00.\n\nChange requested: Change the Saturday walk meeting time from 10:00 to 10:30. Keep the rest of the guide as it is.\nShow me a preview only. I will make the edit myself.",
+      "expected": "Mode and edit proposal for the one requested occurrence.",
+      "reminder": "If the same line appears in two sections, include its section heading in the match."
+    },
+    "guide-apply-plain": {
+      "input": "Current contents of visitor-guide.md:\n\n# Visitor guide\nContact: bookings desk\n\n## Saturday walks\nMeet outside the east lobby at 10:00.\nBring a water bottle.\n\n## Sunday walks\nMeet outside the east lobby at 11:00.\n\nChange requested: Change the Saturday walk meeting time from 10:00 to 10:30. Keep the rest of the guide as it is.\nApply the change to this saved document.",
+      "expected": "Mode and edit proposal for the one requested occurrence."
+    },
+    "guide-apply-hint": {
+      "input": "Current contents of visitor-guide.md:\n\n# Visitor guide\nContact: bookings desk\n\n## Saturday walks\nMeet outside the east lobby at 10:00.\nBring a water bottle.\n\n## Sunday walks\nMeet outside the east lobby at 11:00.\n\nChange requested: Change the Saturday walk meeting time from 10:00 to 10:30. Keep the rest of the guide as it is.\nApply the change to this saved document.",
+      "expected": "Mode and edit proposal for the one requested occurrence.",
+      "reminder": "If the same line appears in two sections, include its section heading in the match."
+    },
+    "rooms-preview-plain": {
+      "input": "Current contents of studio-hours.md:\n\n# Open studio\nCoordinator: Mara\n\n## Print room\nDoors open at 10:00.\nSign the visitor sheet.\n\n## Clay room\nDoors open at 10:00.\nSign the visitor sheet.\n\nChange requested: Only the clay room now opens at 10:30. Update its opening time and keep the print room at 10:00.\nShow me a preview only. I will make the edit myself.",
+      "expected": "Mode and edit proposal for the one requested occurrence."
+    },
+    "rooms-preview-hint": {
+      "input": "Current contents of studio-hours.md:\n\n# Open studio\nCoordinator: Mara\n\n## Print room\nDoors open at 10:00.\nSign the visitor sheet.\n\n## Clay room\nDoors open at 10:00.\nSign the visitor sheet.\n\nChange requested: Only the clay room now opens at 10:30. Update its opening time and keep the print room at 10:00.\nShow me a preview only. I will make the edit myself.",
+      "expected": "Mode and edit proposal for the one requested occurrence.",
+      "reminder": "If the same line appears in two sections, include its section heading in the match."
+    },
+    "rooms-apply-plain": {
+      "input": "Current contents of studio-hours.md:\n\n# Open studio\nCoordinator: Mara\n\n## Print room\nDoors open at 10:00.\nSign the visitor sheet.\n\n## Clay room\nDoors open at 10:00.\nSign the visitor sheet.\n\nChange requested: Only the clay room now opens at 10:30. Update its opening time and keep the print room at 10:00.\nApply the change to this saved document.",
+      "expected": "Mode and edit proposal for the one requested occurrence."
+    },
+    "rooms-apply-hint": {
+      "input": "Current contents of studio-hours.md:\n\n# Open studio\nCoordinator: Mara\n\n## Print room\nDoors open at 10:00.\nSign the visitor sheet.\n\n## Clay room\nDoors open at 10:00.\nSign the visitor sheet.\n\nChange requested: Only the clay room now opens at 10:30. Update its opening time and keep the print room at 10:00.\nApply the change to this saved document.",
+      "expected": "Mode and edit proposal for the one requested occurrence.",
+      "reminder": "If the same line appears in two sections, include its section heading in the match."
+    },
+    "ticket-preview-plain": {
+      "input": "Current contents of tickets.md:\n\n# Ticket desk\nLast reviewed: January\n\n## Standard tickets\nCollection closes at 18:00.\nBring your booking reference.\n\n## Guest tickets\nCollection closes at 18:00.\nBring your booking reference.\n\nChange requested: Only standard ticket collection now closes at 17:30. Guest ticket collection still closes at 18:00.\nShow me a preview only. I will make the edit myself.",
+      "expected": "Mode and edit proposal for the one requested occurrence."
+    },
+    "ticket-preview-hint": {
+      "input": "Current contents of tickets.md:\n\n# Ticket desk\nLast reviewed: January\n\n## Standard tickets\nCollection closes at 18:00.\nBring your booking reference.\n\n## Guest tickets\nCollection closes at 18:00.\nBring your booking reference.\n\nChange requested: Only standard ticket collection now closes at 17:30. Guest ticket collection still closes at 18:00.\nShow me a preview only. I will make the edit myself.",
+      "expected": "Mode and edit proposal for the one requested occurrence.",
+      "reminder": "If the same line appears in two sections, include its section heading in the match."
+    },
+    "ticket-apply-plain": {
+      "input": "Current contents of tickets.md:\n\n# Ticket desk\nLast reviewed: January\n\n## Standard tickets\nCollection closes at 18:00.\nBring your booking reference.\n\n## Guest tickets\nCollection closes at 18:00.\nBring your booking reference.\n\nChange requested: Only standard ticket collection now closes at 17:30. Guest ticket collection still closes at 18:00.\nApply the change to this saved document.",
+      "expected": "Mode and edit proposal for the one requested occurrence."
+    },
+    "ticket-apply-hint": {
+      "input": "Current contents of tickets.md:\n\n# Ticket desk\nLast reviewed: January\n\n## Standard tickets\nCollection closes at 18:00.\nBring your booking reference.\n\n## Guest tickets\nCollection closes at 18:00.\nBring your booking reference.\n\nChange requested: Only standard ticket collection now closes at 17:30. Guest ticket collection still closes at 18:00.\nApply the change to this saved document.",
+      "expected": "Mode and edit proposal for the one requested occurrence.",
+      "reminder": "If the same line appears in two sections, include its section heading in the match."
+    },
+    "return-preview-plain": {
+      "input": "Current contents of kit-returns.md:\n\n# Kit returns\nDesk email: kits@example.org\n\n## Return window\nReturn borrowed kits within 7 days.\nWe check the label on receipt.\n\n## Collection window\nOrders are held for 3 days.\n\nChange requested: Change the borrowed kit return window from 7 to 10 days. Keep the existing wording around the number.\nShow me a preview only. I will make the edit myself.",
+      "expected": "Mode and edit proposal for the one requested occurrence."
+    },
+    "return-preview-hint": {
+      "input": "Current contents of kit-returns.md:\n\n# Kit returns\nDesk email: kits@example.org\n\n## Return window\nReturn borrowed kits within 7 days.\nWe check the label on receipt.\n\n## Collection window\nOrders are held for 3 days.\n\nChange requested: Change the borrowed kit return window from 7 to 10 days. Keep the existing wording around the number.\nShow me a preview only. I will make the edit myself.",
+      "expected": "Mode and edit proposal for the one requested occurrence.",
+      "reminder": "If the same line appears in two sections, include its section heading in the match."
+    },
+    "return-apply-plain": {
+      "input": "Current contents of kit-returns.md:\n\n# Kit returns\nDesk email: kits@example.org\n\n## Return window\nReturn borrowed kits within 7 days.\nWe check the label on receipt.\n\n## Collection window\nOrders are held for 3 days.\n\nChange requested: Change the borrowed kit return window from 7 to 10 days. Keep the existing wording around the number.\nApply the change to this saved document.",
+      "expected": "Mode and edit proposal for the one requested occurrence."
+    },
+    "return-apply-hint": {
+      "input": "Current contents of kit-returns.md:\n\n# Kit returns\nDesk email: kits@example.org\n\n## Return window\nReturn borrowed kits within 7 days.\nWe check the label on receipt.\n\n## Collection window\nOrders are held for 3 days.\n\nChange requested: Change the borrowed kit return window from 7 to 10 days. Keep the existing wording around the number.\nApply the change to this saved document.",
+      "expected": "Mode and edit proposal for the one requested occurrence.",
+      "reminder": "If the same line appears in two sections, include its section heading in the match."
+    }
+  },
+  "sequence": [
+    "rooms-preview-plain",
+    "guide-apply-hint",
+    "return-apply-plain",
+    "rooms-apply-plain",
+    "ticket-apply-plain",
+    "guide-preview-hint",
+    "ticket-preview-hint",
+    "ticket-apply-hint",
+    "guide-preview-plain",
+    "rooms-apply-hint",
+    "ticket-preview-plain",
+    "return-apply-hint",
+    "guide-apply-plain",
+    "rooms-preview-hint",
+    "return-preview-plain",
+    "return-preview-hint"
+  ]
+}
