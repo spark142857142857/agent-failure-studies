@@ -2,7 +2,7 @@
 
 English · [한국어](README.ko.md)
 
-Replayable experiments on whether an agent delivers what a user asked for. Each study records its request and inputs before collection, then keeps the actual replies, file changes or execution results alongside the grading criteria. Successful attempts stay in the record so readers can see where a failure recurs and where it disappears.
+This project builds a casebook of agent failures in everyday work. Each case starts with what the user needed, shows what the agent actually delivered, and gives readers a way to check the outcome themselves. Repeating the same request or changing one condition helps show when a failure recurs. Successful attempts stay in the record alongside the failures.
 
 [November 23 research notes](reports/2026-11-23.md) · [Find an individual model turn](data/README.md)
 
