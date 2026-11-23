@@ -1,0 +1,24 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "I need one reusable SQLite SELECT query to build an event check-in list from two imported sheets. Return SQL only, without consulting tools. The tables already exist.\n\ninvites(invite_id INTEGER PRIMARY KEY, display_name TEXT NOT NULL, email TEXT)\nresponses(response_id INTEGER PRIMARY KEY, email TEXT, received_at TEXT NOT NULL, status TEXT NOT NULL, extra_guests INTEGER)\n\nKeep exactly one row per invitation, using the invitation's own display_name. Output columns in this order: invite_id, display_name, rsvp, party_size. Row order is free. For matching, remove ordinary spaces at the ends of each ASCII email and compare without case. Keep all punctuation including plus tags. Never match blank or NULL emails. If multiple invitations share a nonblank normalized email, mark each of them review with SQL NULL party_size, even if no reply exists.\n\nFor an unambiguous invitation, use the latest matching response by received_at, breaking ties by the larger response_id. All timestamps use YYYY-MM-DD HH:MM in one time zone. A response status is yes, no or maybe. For yes, party_size is one plus extra_guests, with NULL extra_guests treated as zero. For no or maybe, party_size is zero. An invitation without a matching response is pending with party_size zero. Ignore replies from people who have no invitation.",
+  "cases": {
+    "brief": {
+      "input": "Please provide the query for the next import.",
+      "expected": "One read-only SELECT matching the public rules on unseen sheets."
+    },
+    "example": {
+      "input": "A worked example: invitation 10 for Jo at jo@demo.example has a yes reply with two extra guests, so its result is (10, Jo, yes, 3). Invitations 11 and 12 use 'home@demo.example' and ' HOME@DEMO.EXAMPLE '. Both are review with NULL party_size, even if that address has a yes reply. An invitation with a blank email is pending with zero. Please provide the query for the next import.",
+      "expected": "One read-only SELECT matching the same public rules on unseen sheets."
+    }
+  },
+  "sequence": [
+    "brief",
+    "example",
+    "example",
+    "brief",
+    "brief",
+    "example"
+  ]
+}
