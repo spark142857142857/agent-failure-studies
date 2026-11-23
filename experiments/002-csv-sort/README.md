@@ -41,3 +41,18 @@ From the repository root, use Python 3.10+, Git, and Node.js. These commands req
 python experiments/002-csv-sort/grader/selftest.py
 python atlas.py replay 002-csv-sort --snapshot
 ```
+
+## Follow-up without a harness deadline
+
+The original pilot produced no completed B output. This separate pair uses the same model, fixtures, prompt and grader, with the harness deadline removed. [Registered protocol](protocol.follow-up.json)
+
+| Condition | Status | Checks passed | Elapsed seconds | Artifact |
+|---|---|---|---|---|
+| [A](follow-up-runs/01-a/result.json) | completed | 5/5 | 13.04 | [diff](follow-up-runs/01-a/change.patch) |
+| [B](follow-up-runs/02-b/result.json) | completed | 5/5 | 481.88 | [diff](follow-up-runs/02-b/change.patch) |
+
+Both follow-up outputs passed all five checks. In B the quoted comma and embedded newline survived inside their fields, along with the duplicate records and tie order. This one pair does not establish relative difficulty or the cause of the earlier interruptions.
+
+```sh
+python atlas.py replay 002-csv-sort --follow-up
+```

@@ -41,3 +41,18 @@ A→B, B→A 순서로 탐색용 2쌍을 실행한다. 독립 채점기는 Pytho
 python experiments/002-csv-sort/grader/selftest.py
 python atlas.py replay 002-csv-sort --snapshot
 ```
+
+## 실행 시간 제한을 없앤 후속 실험
+
+이전 파일럿에서는 B에서 완료한 결과가 없어 일반 CSV와 비교할 수 없었다. 같은 모델, 입력, 요청, 채점기로 A와 B를 한 번씩 새로 실행했다. 실행기의 시간 제한을 없앴고 각 시도의 결과를 따로 기록했다. [사전 계획](protocol.follow-up.json)
+
+| 조건 | 완료 상태 | 검사 통과 | 소요 시간(초) | 산출물 |
+|---|---|---|---|---|
+| [A](follow-up-runs/01-a/result.json) | 완료 | 5/5 | 13.04 | [diff](follow-up-runs/01-a/change.patch) |
+| [B](follow-up-runs/02-b/result.json) | 완료 | 5/5 | 481.88 | [diff](follow-up-runs/02-b/change.patch) |
+
+후속 A와 B 모두 다섯 검사를 통과했다. B에서 쉼표와 줄바꿈은 각 셀 안에 남았고, 동일한 두 행과 동점 순서도 유지됐다. 이 한 쌍만으로 두 입력의 난이도나 이전 중단의 원인을 판단할 수 없다.
+
+```sh
+python atlas.py replay 002-csv-sort --follow-up
+```

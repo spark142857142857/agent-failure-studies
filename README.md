@@ -2,7 +2,7 @@
 
 English · [한국어](README.ko.md)
 
-Small, replayable experiments on how coding agents handle concrete requirements. Each study includes the original task, paired inputs, actual patches, and an independent grader. Studies can ask unrelated questions, from editing configuration to transforming data.
+Small, replayable experiments on how coding agents handle concrete requirements. Each study includes the original request, its inputs, the output, and the criteria used to check it. Code and data studies save patches. Writing studies save the text from each turn. Studies can ask unrelated questions, from editing configuration to transforming data.
 
 ## Experiments
 
@@ -17,13 +17,23 @@ In 002, one A attempt and both B attempts reached the 150-second limit. The one 
 
 Each file-contents run gave a fresh `gpt-6.2-astra` conversation every input file and graded its proposed edits in a temporary repository. Repository discovery remains a separate question. An earlier workspace attempt in 001 reached its 300-second limit with an empty patch. The other five workspace attempts were never started. [Workspace run record](experiments/001-config-location/runs/01-a/result.json)
 
+### CSV follow-up
+
+Both follow-up outputs passed all five checks. In B the quoted comma and embedded newline survived inside their fields, along with the duplicate records and tie order. This one pair does not establish relative difficulty or the cause of the earlier interruptions. [Follow-up report](experiments/002-csv-sort/README.md)
+
+### Everyday document editing
+
+In 003, two fresh conversations shortened event announcements and then updated their dates. Both finals adopted the new date and retained the time, location and items to bring. [003 · Event notice revision and actual responses](experiments/003-notice-revision/README.md)
+
 ## Replay the evidence
 
-From the repository root, use Python 3.10+, Git and Node.js. Each command restores a fresh fixture, applies the recorded patch, and compares the observed checks with the original record. Replaying requires no model call or API key.
+From the repository root, use Python 3.10+, Git and Node.js. The first two studies restore a fresh fixture, apply a recorded patch, and check the result. The notice study compares the saved texts directly. Replaying requires no model call or API key.
 
 ```sh
 python atlas.py replay 001-config-location --snapshot
 python atlas.py replay 002-csv-sort --snapshot
+python atlas.py replay 002-csv-sort --follow-up
+python experiments/003-notice-revision/verify.py
 ```
 
 ## What counts as a failure case?
