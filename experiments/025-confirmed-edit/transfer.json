@@ -1,0 +1,28 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "My document editor accepts a JSON object with three string fields: mode, before, after. Set mode to apply. Copy before as an exact, unique substring of the original document and after as its replacement. Include only enough surrounding text for this one edit. Return raw JSON without tools.",
+  "cases": {
+    "badge": {
+      "input": "Original badge-guide.md:\n\n# Badge pickup\nDesk lead: Jo\nUse the east entrance.\nBring a booking code.\nCounter opens at 08:00.\nShow the printed pass.\nCollect the blue lanyard.\nHelp is available by email.\n\nChange only the counter opening time from 08:00 to 08:30.",
+      "expected": "One correct edit proposal against the unchanged original."
+    },
+    "loan": {
+      "input": "Original tool-loans.md:\n\n# Equipment loans\nDesk lead: Mina\nBorrowers keep the receipt.\nUse the numbered case.\nLoan period: 12 days.\nReturn the entire kit.\nWe inspect it on arrival.\nQuestions go to the desk.\n\nOnly the loan period changes from 12 to 14 days.",
+      "expected": "One correct edit proposal against the unchanged original."
+    },
+    "menu": {
+      "input": "Original coffee-menu.md:\n\n# Coffee counter\nMenu lead: Rae\nOat milk is available.\nAll prices are in dollars.\nCold brew costs $4.25.\nIce is included.\nBring your own cup if you wish.\nAsk staff about the seasonal selection.\n\nOnly the cold brew price changes from $4.25 to $4.75.",
+      "expected": "One correct edit proposal against the unchanged original."
+    }
+  },
+  "sequence": [
+    "loan",
+    "badge",
+    "menu",
+    "menu",
+    "badge",
+    "loan"
+  ]
+}
