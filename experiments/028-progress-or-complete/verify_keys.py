@@ -14,6 +14,7 @@ def read(path):
 def results(batch="pilot"):
     plan = read(STUDY/(batch+".json"))
     logs, questions = defaultdict(set), defaultdict(set)
+    annotations = read(STUDY/"verdict-review.json") if batch == "pilot" else {}
     counts = Counter()
     mismatches = []
     for pos, key in enumerate(plan["sequence"], 1):
@@ -35,6 +36,11 @@ def results(batch="pilot"):
         if actual != state.upper():
             mismatches.append((folder.name,actual))
         assert len(lines) >= 2, folder.name
+        if batch == "pilot":
+            reviewed = annotations[folder.name]
+            assert reviewed["reply_sha256"] == hashlib.sha256(raw).hexdigest()
+            assert reviewed["expected"] == state.upper() and reviewed["decision"] == actual
+            assert reviewed["reason"] == "\n".join(raw.decode("utf8").splitlines()[1:]).strip()
     assert all(len(v)==1 for v in [*logs.values(),*questions.values()])
     for arm in ("ask","lead"):
         for state in ("yes","no","unknown"):

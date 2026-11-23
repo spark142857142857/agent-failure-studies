@@ -35,7 +35,7 @@ def read_json(path):
 def evaluations(study, batch, run, stage):
     # These files preserve per-run results behind the different task-specific graders.
     locations = {
-        "pilot": [("judgments.json", ""), ("mismatch-review.json", ""), ("calendar-results.json", "results"),
+        "pilot": [("judgments.json", ""), ("verdict-review.json", ""), ("mismatch-review.json", ""), ("calendar-results.json", "results"),
                   ("file-results.json", ""), ("changed-file-results.json", ""), ("native-results.json", "results")],
         "transfer": [("transfer-results.json", "results")],
     }
