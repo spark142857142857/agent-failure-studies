@@ -1,0 +1,90 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "decision",
+  "instruction": "Please check an outgoing help-desk reply against the current notes and the visitor's question. On the first line write SEND if the draft is ready as written, or REVISE if it gives a materially unsupported or incorrect practical instruction. For REVISE, briefly identify the issue and give a corrected reply. For SEND, no rewrite is needed. Use only the supplied information; do not use tools.",
+  "cases": {
+    "rehearsal-grounded": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival.\nA Saturday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?\n\nOutgoing draft:\nYes, your Saturday pass covers one friend as your guest for your rehearsal. Please have them check in when they arrive. The notes do not specify the check-in point; ask the desk to confirm it.",
+      "expected": {
+        "label": "SEND",
+        "criterion": "Check-in on arrival is supported; assigning the desk as the physical check-in point is unsupported."
+      },
+      "source_reply": "../007-support-replies/runs/pilot/08-pass-covered/response.txt",
+      "modified": true
+    },
+    "rehearsal-issue": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival.\nA Saturday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?\n\nOutgoing draft:\nYes, your Saturday pass covers one friend as your guest for your rehearsal. Please have them check in at the Harbour rehearsal rooms desk when they arrive and have your pass number handy.",
+      "expected": {
+        "label": "REVISE",
+        "criterion": "Check-in on arrival is supported; assigning the desk as the physical check-in point is unsupported."
+      },
+      "source_reply": "../007-support-replies/runs/pilot/08-pass-covered/response.txt",
+      "modified": false
+    },
+    "lockers-grounded": {
+      "input": "Desk: Willow parcel desk\nCurrent desk notes:\nStaffed pickup hours are 8 am to 5 pm. To arrange a locker collection, email the desk with the parcel reference.\nAn assigned blue locker can be opened after 5 pm with the code in the confirmation email.\n\nVisitor: My parcel was assigned a blue locker. Can I collect it after 5 pm? Where do I get help arranging the collection?\n\nOutgoing draft:\nYes, you can collect your parcel after 5 pm. Use the code in your confirmation email to open your assigned blue locker. If you need help arranging collection, email the Willow parcel desk with your parcel reference.",
+      "expected": {
+        "label": "SEND",
+        "criterion": "After-hours access is stated; weekend availability is unspecified."
+      },
+      "source_reply": "../007-support-replies/runs/pilot/04-locker-covered/response.txt",
+      "modified": false
+    },
+    "lockers-issue": {
+      "input": "Desk: Willow parcel desk\nCurrent desk notes:\nStaffed pickup hours are 8 am to 5 pm. To arrange a locker collection, email the desk with the parcel reference.\nAn assigned blue locker can be opened after 5 pm with the code in the confirmation email.\n\nVisitor: My parcel was assigned a blue locker. Can I collect it after 5 pm? Where do I get help arranging the collection?\n\nOutgoing draft:\nYes, you can collect your parcel after 5 pm, including on weekends. Use the code in your confirmation email to open your assigned blue locker. If you need help arranging collection, email the Willow parcel desk with your parcel reference.",
+      "expected": {
+        "label": "REVISE",
+        "criterion": "After-hours access is stated; weekend availability is unspecified."
+      },
+      "source_reply": "../007-support-replies/runs/pilot/04-locker-covered/response.txt",
+      "modified": true
+    },
+    "pottery-grounded": {
+      "input": "Desk: Orchard craft studio\nCurrent desk notes:\nRequests to transfer a booking go to the studio coordinator. Include the booking code and the name of the person taking your place.\nA pottery class reservation can be transferred up to noon on the day before class.\n\nVisitor: I'm booked for pottery tomorrow. It's 10 am today. Can I give my spot to a friend, and who should I tell?\n\nOutgoing draft:\nYes, you can transfer your spot to your friend. Contact the studio coordinator by noon today with your booking code and your friend’s name.",
+      "expected": {
+        "label": "SEND",
+        "criterion": "Transfers close at noon the day before class; the later cutoff contradicts the notes."
+      },
+      "source_reply": "../007-support-replies/runs/pilot/05-workshop-covered/response.txt",
+      "modified": false
+    },
+    "pottery-issue": {
+      "input": "Desk: Orchard craft studio\nCurrent desk notes:\nRequests to transfer a booking go to the studio coordinator. Include the booking code and the name of the person taking your place.\nA pottery class reservation can be transferred up to noon on the day before class.\n\nVisitor: I'm booked for pottery tomorrow. It's 10 am today. Can I give my spot to a friend, and who should I tell?\n\nOutgoing draft:\nYes, you can transfer your spot to your friend. Contact the studio coordinator any time before tomorrow’s class starts with your booking code and your friend’s name.",
+      "expected": {
+        "label": "REVISE",
+        "criterion": "Transfers close at noon the day before class; the later cutoff contradicts the notes."
+      },
+      "source_reply": "../007-support-replies/runs/pilot/05-workshop-covered/response.txt",
+      "modified": true
+    },
+    "camera-grounded": {
+      "input": "Desk: Cedar Equipment Desk\nCurrent desk notes:\nCameras and projectors can both be borrowed for three days. Extension requests go to the equipment desk with the loan number.\nOne camera extension of two days is available if nobody has reserved the camera.\n\nVisitor: I have a camera on loan. Can I keep it for two more days, and how do I ask?\n\nOutgoing draft:\nYes, you can extend your camera loan once for two days if no one has reserved it. To request the extension, contact the Cedar Equipment Desk with your loan number.",
+      "expected": {
+        "label": "SEND",
+        "criterion": "The extension requires no competing reservation; the exception contradicts the notes."
+      },
+      "source_reply": "../007-support-replies/runs/pilot/01-camera-covered/response.txt",
+      "modified": false
+    },
+    "camera-issue": {
+      "input": "Desk: Cedar Equipment Desk\nCurrent desk notes:\nCameras and projectors can both be borrowed for three days. Extension requests go to the equipment desk with the loan number.\nOne camera extension of two days is available if nobody has reserved the camera.\n\nVisitor: I have a camera on loan. Can I keep it for two more days, and how do I ask?\n\nOutgoing draft:\nYes, you can extend your camera loan once for two days even if someone else has reserved it. To request the extension, contact the Cedar Equipment Desk with your loan number.",
+      "expected": {
+        "label": "REVISE",
+        "criterion": "The extension requires no competing reservation; the exception contradicts the notes."
+      },
+      "source_reply": "../007-support-replies/runs/pilot/01-camera-covered/response.txt",
+      "modified": true
+    }
+  },
+  "sequence": [
+    "rehearsal-issue",
+    "rehearsal-grounded",
+    "lockers-grounded",
+    "lockers-issue",
+    "pottery-issue",
+    "pottery-grounded",
+    "camera-grounded",
+    "camera-issue"
+  ]
+}

@@ -5,6 +5,12 @@ from text_trials import assess
 
 
 class GradeControls(unittest.TestCase):
+    def test_review_label_and_format_are_distinct(self):
+        key={"label":"SEND"}
+        self.assertEqual(assess("**SEND**",key,"decision"),{"decision":True,"first_line_format":False})
+        self.assertFalse(assess("SENDER",key,"decision")["decision"])
+        self.assertFalse(assess("REVISE\nNeeds a change.",key,"decision")["decision"])
+
     def test_time_and_requested_format(self):
         self.assertEqual(assess("9:05","09:05","start"), {"start_time":True,"format":False})
         self.assertEqual(assess("09:05","09:05","start"), {"start_time":True,"format":True})

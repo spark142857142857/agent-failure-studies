@@ -27,6 +27,12 @@ def grade(response, answer, kind):
     if kind == "review":
         # The written response is reviewed against the case rubric in the study report.
         return {"response_present": bool(response.strip())}
+    if kind == "decision":
+        lines=response.strip().splitlines()
+        first=lines[0].strip() if lines else ""
+        label=re.match(r"^(SEND|REVISE)\b",first.strip("*` ").upper())
+        return {"decision":bool(label and label[1]==answer["label"]),
+                "first_line_format":first in {"SEND","REVISE"}}
     if kind == "start":
         # Ignore superficial framing for the time check; report the delivery format separately.
         times = re.findall(r"(?<![\d:])(?:[01]?\d|2[0-3]):[0-5]\d(?![\d:])", response)
