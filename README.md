@@ -10,7 +10,7 @@ Small, replayable experiments on how coding agents handle concrete requirements.
 |---|---|
 | [Where should a visitor actually go?](cases/check-in-location/README.md) | A desk named for eligibility checks became a check-in destination in the reply. Follow the unchanged repeats and a separate draft review. |
 | [Which answer does the passage support?](cases/land-area/README.md) | The question asked for land area. The public answer key gave total area, including water. All nine reference disagreements received a passage-level review. |
-| [Did the intended line actually change?](experiments/025-confirmed-edit/transfer.md) | An old value survived only in another line. Exact text matching changed that wrong line six times on fresh guides. The same proposals also tested Git’s merge behavior. |
+| [Did the intended line actually change?](cases/shifted-edit-target/README.md) | An old value survived only in another line. Exact text matching changed that wrong line six times on fresh guides. The same proposals also tested Git’s merge behavior. |
 
 ## Medium-effort studies
 
