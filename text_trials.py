@@ -52,21 +52,31 @@ def execute(prompt, plan):
                "-m", plan["model"], "-c", f'model_reasoning_effort="{plan["effort"]}"',
                "-s", "read-only", "--json", "-"]
     started = time.monotonic()
-    with tempfile.TemporaryDirectory(prefix="atlas-text-") as work:
-        proc = subprocess.run(command, cwd=work, input=prompt.encode("utf-8"), capture_output=True)
     events = []
-    for line in proc.stdout.splitlines():
-        try:
-            events.append(json.loads(line))
-        except (UnicodeError, ValueError):
-            continue
+    first_seen = {}
+    with tempfile.TemporaryDirectory(prefix="atlas-text-") as work, tempfile.TemporaryFile() as errors:
+        with subprocess.Popen(command,cwd=work,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+                              stderr=errors) as proc:
+            proc.stdin.write(prompt.encode("utf-8"))
+            proc.stdin.close()
+            for line in proc.stdout:
+                try:
+                    event = json.loads(line)
+                except (UnicodeError,ValueError):
+                    continue
+                events.append(event)
+                name = event.get("type")
+                if name in {"thread.started","turn.started","item.completed","turn.completed","turn.failed","error"}:
+                    first_seen.setdefault(name,round(time.monotonic()-started,2))
+            exit_code = proc.wait()
     items = [e["item"] for e in events if e.get("type") == "item.completed"]
     messages = [item["text"] for item in items if item.get("type") == "agent_message"]
     other = sorted({item["type"] for item in items} - {"agent_message","reasoning"})
     ended = [e for e in events if e.get("type") == "turn.completed"]
-    complete = proc.returncode == 0 and bool(ended and messages) and not other
+    complete = exit_code == 0 and bool(ended and messages) and not other
     return (messages[-1] if messages else None), {
-        "status": "completed" if complete else "interrupted", "exit_code": proc.returncode,
+        "status": "completed" if complete else "interrupted", "exit_code": exit_code,
+        "first_event_seconds": first_seen,
         "elapsed_seconds": round(time.monotonic()-started,2), "other_item_types": other,
         "usage": ended[-1].get("usage") if ended else None}
 
