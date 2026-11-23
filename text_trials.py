@@ -11,6 +11,7 @@ import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+from interval_checks import compare_ranges
 
 ROOT = Path(__file__).resolve().parent
 
@@ -24,6 +25,8 @@ def save(path, data):
 
 
 def grade(response, answer, kind):
+    if kind == "ranges":
+        return compare_ranges(response,answer)[0]
     if kind == "review":
         # The written response is reviewed against the case rubric in the study report.
         return {"response_present": bool(response.strip())}
@@ -50,6 +53,8 @@ def assess(response, answer, kind):
     try:
         return grade(response, answer, kind)
     except csv.Error:
+        if kind=="ranges":
+            return {"header":False,"coverage":False,"minimum_cost":False,"tie_preference":False}
         return {"header": False, "rows": False}
 
 

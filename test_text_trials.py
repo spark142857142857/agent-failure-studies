@@ -5,6 +5,16 @@ from text_trials import assess
 
 
 class GradeControls(unittest.TestCase):
+    def test_all_quantities_and_tie_preference(self):
+        key={"first":1,"options":["a","b"],"best":[["a"],["a","b"],["b"]]}
+        good="from,to,option\n1,2,a\n3,3,b"
+        self.assertTrue(all(assess(good,key,"ranges").values()))
+        tie=assess("from,to,option\n1,1,a\n2,3,b",key,"ranges")
+        self.assertTrue(tie["minimum_cost"])
+        self.assertFalse(tie["tie_preference"])
+        self.assertFalse(assess(good+"\n2,2,a",key,"ranges")["coverage"])
+        self.assertFalse(assess("from,to,option\n1,2,a",key,"ranges")["minimum_cost"])
+
     def test_review_label_and_format_are_distinct(self):
         key={"label":"SEND"}
         self.assertEqual(assess("**SEND**",key,"decision"),{"decision":True,"first_line_format":False})
