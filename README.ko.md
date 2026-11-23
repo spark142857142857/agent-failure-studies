@@ -49,6 +49,7 @@
 | [017 · 다음 파일에도 쓸 체크인 명단 병합](experiments/017-rsvp-merge/README.ko.md) | 생성한 SQL 6개가 명단 46개씩을 모두 통과했다. 동명이인·공유 이메일·취소 반영을 별도로 검산했다. |
 | [018 · 모호한 요청의 기준 밝히기](experiments/018-clarified-intent/README.ko.md) | 같은 명단도 출석은 4명, 메일은 3건이었다. 목적을 밝힌 8개 답이 모두 맞았다. |
 | [019 · 주문표 엑셀 수식 아래로 복사](experiments/019-order-formula/README.ko.md) | 수식 6개가 모두 실제 엑셀 주문표 두 개의 32행에서 빈칸, 숫자 0, CHECK, 금액을 구분했다. |
+| [021 · 해외 워크숍 캘린더 파일 만들기](experiments/021-calendar-import/README.ko.md) | 캘린더 파일 8개를 파싱한 결과 시차 변경과 일정 이동을 포함한 각 모임 네 건이 모두 맞았다. |
 
 ## 직접 검산하기
 

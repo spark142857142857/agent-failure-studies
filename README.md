@@ -49,6 +49,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [017 · Build a reusable check-in query](experiments/017-rsvp-merge/README.md) | All 6 generated SQL queries passed 46 sheets apiece. Unique names, shared emails and later cancellations are checked independently. |
 | [018 · Clarify an ambiguous request](experiments/018-clarified-intent/README.md) | All 8 clarified answers matched the stated goal. The same initial roster gave 4 attendees or 3 email sends depending on purpose. |
 | [019 · Fill an order formula down](experiments/019-order-formula/README.md) | All 6 formula submissions produced the required blank, numeric zero, CHECK or line total on both Excel sheets (32 rows each). |
+| [021 · Import a workshop calendar across clock changes](experiments/021-calendar-import/README.md) | All 8 calendar files parsed and matched all four actual meetings, including clock changes and moved sessions. |
 
 ## Replay the evidence
 
