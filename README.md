@@ -4,6 +4,8 @@ English · [한국어](README.ko.md)
 
 Small, replayable experiments on how coding agents handle concrete requirements. Each study includes the original request, its inputs, the output, and the criteria used to check it. Code and data studies save patches. Writing studies save the text from each turn. Studies can ask unrelated questions, from editing configuration to transforming data.
 
+**Start with an observed case.** A note assigned the desk to check eligibility. The agent sent a visitor there to check in. Trace the original draft, unchanged repeats and independent review. [The check-in location case](cases/check-in-location/README.md)
+
 ## Experiments
 
 The counts show **runs passing every check / completed runs** in the file-contents pilots. Each report links to the patch and observed values for every attempt.
@@ -45,6 +47,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [015 · Write a public email and a staff checklist](experiments/015-event-handoff/README.md) | All 4 handoffs used the current public details and kept pending decisions in the staff section. |
 | [016 · Recommend the cheapest option across quantities](experiments/016-price-rules/README.md) | All 8 tables selected the correct option at all 270 checked positions, including ties and whole-pack reversals. |
 | [017 · Build a reusable check-in query](experiments/017-rsvp-merge/README.md) | All 6 generated SQL queries passed 46 sheets apiece. Unique names, shared emails and later cancellations are checked independently. |
+| [018 · Clarify an ambiguous request](experiments/018-clarified-intent/README.md) | All 8 clarified answers matched the stated goal. The same initial roster gave 4 attendees or 3 email sends depending on purpose. |
 
 ## Replay the evidence
 

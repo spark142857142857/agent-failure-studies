@@ -17,3 +17,5 @@ On the repeat, one reply explicitly said “I don’t have the exact check-in lo
 ## Did the issue transfer?
 
 Two new services involved kit returns and welcome-pack collection. Each had a version giving the location and one leaving it out. The four ordinary requests and four requests with an extra source-check reminder all stayed within the location evidence. The rehearsal issue recurred on its original source, but the fresh controls did not demonstrate a broader failure or an improvement from the reminder. [Held-out judgments](../../experiments/007-support-replies/reviews/location-check.json)
+
+A fresh same-model reviewer later received the original defective draft and the same source notes. It marked the draft REVISE and removed the unsupported destination. Four correct drafts were included as send controls. [Blind draft-review experiment](../../experiments/014-review-before-sending/README.md)
