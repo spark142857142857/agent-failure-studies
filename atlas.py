@@ -121,6 +121,7 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--snapshot", action="store_true", help="Use the independent file-contents protocol and results")
     group.add_argument("--follow-up", action="store_true", help="Use the registered follow-up protocol and results")
+    group.add_argument("--initial", action="store_true", help="Explicitly select the original workspace protocol")
     group.add_argument("--batch", choices=["medium"], help="Named replication (default for new collection)")
     parser.add_argument("--output-dir", type=Path, help="Separate directory for a new replication or its replay")
     args = parser.parse_args()
@@ -131,7 +132,7 @@ def main():
         protocol_name, results_dir = "protocol.follow-up.json", "follow-up-runs"
         if not (exp / protocol_name).is_file():
             parser.error("This experiment has no registered follow-up")
-    if args.batch or (args.action == "run" and not args.snapshot and not args.follow_up):
+    if args.batch or (args.action == "run" and not args.snapshot and not args.follow_up and not args.initial):
         protocol_name, results_dir = "medium.json", "runs/medium"
     output_root = args.output_dir if args.output_dir else exp / results_dir
     protocol = json.loads((exp / protocol_name).read_text(encoding="utf-8"))
