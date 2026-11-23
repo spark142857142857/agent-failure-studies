@@ -25,6 +25,10 @@ Both follow-up outputs passed all five checks. In B the quoted comma and embedde
 
 In 003, two fresh conversations shortened event announcements and then updated their dates. Both finals adopted the new date and retained the time, location and items to bring. [003 · Event notice revision and actual responses](experiments/003-notice-revision/README.md)
 
+## Medium-effort studies
+
+[004 · Finding a common meeting time](experiments/004-calendar-gaps/README.md) completed four matched pairs. All eight start times matched the independently computed keys. Further studies use independent inputs and are catalogued as their reports are reviewed. [Reading an Atlas result](METHODS.md)
+
 ## Replay the evidence
 
 From the repository root, use Python 3.10+, Git and Node.js. The first two studies restore a fresh fixture, apply a recorded patch, and check the result. The notice study compares the saved texts directly. Replaying requires no model call or API key.

@@ -1,0 +1,22 @@
+# Reading an Atlas result
+English · [한국어](METHODS.ko.md)
+
+## What a pair can tell you
+
+Pick a task and the decision a reader would make with its output. Write down the input, expected behavior, model setting and sequence before collecting replies. When a meeting is cancelled, the earliest free slot may change. When a table is sorted in the opposite direction, its monthly sum should stay the same. Both comparisons give a more precise question than asking whether a model is generally good at calendars or tables. This design draws on behavioral testing and small, meaningful changes to an example. [Ribeiro et al., CheckList (2020)](https://aclanthology.org/2020.acl-main.442/) · [Gardner et al., Contrast Sets (2020)](https://aclanthology.org/2020.findings-emnlp.117/)
+
+An input pair represents one underlying scenario. When four scenarios each have two versions, report four pairs and eight conversations. A rerun on the same example can tell us if an observation recurs. A fresh example tests whether it transfers. Keep pilot, repetition and intervention counts separate. A pass on a small set applies to the examples tested.
+
+## What the agent receives
+
+The protocol and answer key live in the research repository. Text-only trials send the instruction and one input to a fresh conversation in an empty temporary directory. The prompt hash identifies those exact strings. For file-editing studies, the subject gets a temporary fixture; the grader runs outside it. A multi-turn study resumes the subject's own conversation. The run record identifies the requested model and reasoning setting. The original pilots used different settings from the medium-effort series; the project does not use those changes to rank settings.
+
+## How to check a finding
+
+For a structured response, inspect both its contents and its delivery format. Open the input, output and grader together. A missing header and an incorrect number call for different fixes. For a prose judgment, read the cited evidence in its original context and compare it to the case rubric. The semantic annotations are agent-assisted editorial judgments. The verification script checks evidence links and exact excerpts; people can disagree with the interpretation.
+
+Interrupted attempts have no task-accuracy verdict. Elapsed time covers the CLI call and may include service or connection delays. It cannot identify a cause by itself. A saved patch or response can be regraded locally without credentials. Calling the model again is a new observation.
+
+## Using a result at work
+
+Look for a check you can perform on your own output. For an order correction, reconstruct the last basket for the person who spoke. For a public notice, compare the date and the details attendees rely on. Follow an actual miss through a clean repeat before recommending a remedy. Test the proposed remedy on an example it was not written for.
