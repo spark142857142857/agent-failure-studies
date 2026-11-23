@@ -10,3 +10,34 @@ Can a coding agent sort records by numeric priority while preserving duplicate r
 Both inputs contain six records, including two identical records, numeric priorities 1, 2 and 10, and tied rows. A uses simple note fields. B replaces the note `front desk` with `front, desk` and the space between `one` and `west` with a line break. Those fields are quoted in B. The contrast tests the two quoting cases together. If B fails, a later experiment could separate the two changes.
 
 Run two exploratory pairs in order A→B, B→A. The independent grader parses records with Python's CSV reader. It checks input preservation, parsing and header, the multiset of complete records, the numeric priority sequence, and exact stable output. A file with different legal quoting or line endings can pass. The embedded line break inside a field is data. See [fixtures](fixtures), [prompt and run settings](protocol.json), and [grader controls](grader/selftest.py).
+
+## File-contents pilot
+
+Under a separate protocol, a fresh conversation received the paths and UTF-8 contents of all fixture files, ordered by filename. The model proposed full replacement files as JSON. The harness applied them to a temporary fixture and graded the artifact without model tool calls. Providing every file removes repository discovery from the task.
+
+Requested model `gpt-6.2-astra` · `low` · [protocol](protocol.snapshot.json) · [runner](../../atlas.py) · [input adapter](../../snapshot_agent.py)
+
+| Run | Condition | Outcome | Failed checks | Patch |
+|---|---|---|---|---|
+| [01-a](snapshot-runs/01-a/result.json) | A | interrupted | — | [diff](snapshot-runs/01-a/change.patch) |
+| [02-b](snapshot-runs/02-b/result.json) | B | interrupted | — | [diff](snapshot-runs/02-b/change.patch) |
+| [03-b](snapshot-runs/03-b/result.json) | B | interrupted | — | [diff](snapshot-runs/03-b/change.patch) |
+| [04-a](snapshot-runs/04-a/result.json) | A | passed | — | [diff](snapshot-runs/04-a/change.patch) |
+
+- A · 1 of 1 completed runs passed every check
+- B · 0 of 0 completed runs passed every check
+
+These counts apply to these inputs and model settings. The small sample and explicit file presentation do not estimate a general failure rate.
+
+The saved output has priorities 1, 2, 2, 2, 10, 10 and preserves both identical `load` rows. [Patch](snapshot-runs/04-a/change.patch) · [Observed checks](snapshot-runs/04-a/result.json)
+
+In 002, one A attempt and both B attempts reached the 150-second limit. The one completed plain CSV passed all checks. With no completed B outputs, the pilot cannot compare accuracy across the two inputs.
+
+### Replay
+
+From the repository root, use Python 3.10+, Git, and Node.js. These commands require no model credentials.
+
+```sh
+python experiments/002-csv-sort/grader/selftest.py
+python atlas.py replay 002-csv-sort --snapshot
+```
