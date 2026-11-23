@@ -3,39 +3,15 @@ import argparse
 import json
 import subprocess
 import tempfile
-import time
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from conversation_cli import turn
+
 PLAN = json.loads((HERE / "protocol.json").read_text(encoding="utf-8"))
-
-
-def call(work, prompt, session):
-    cmd = ["codex", "exec", "--ignore-user-config", "--skip-git-repo-check",
-           "-m", PLAN["model"], "-c", f'model_reasoning_effort="{PLAN["effort"]}"',
-           "-s", "read-only", "--json"]
-    if session:
-        cmd += ["resume", session]
-    cmd.append("-")
-    started = time.monotonic()
-    result = subprocess.run(cmd, cwd=work, input=prompt.encode("utf-8"), capture_output=True)
-    events = [json.loads(line) for line in result.stdout.splitlines() if line.startswith(b"{")]
-    ids = [e["thread_id"] for e in events if e.get("type") == "thread.started"]
-    completed = [e for e in events if e.get("type") == "turn.completed"]
-    items = [e["item"] for e in events if e.get("type") == "item.completed"]
-    replies = [i["text"] for i in items if i.get("type") == "agent_message"]
-    ok = result.returncode == 0 and bool(completed and replies and ids)
-    if session and ids and ids[-1] != session:
-        ok = False
-    tool_types = sorted({i["type"] for i in items} - {"agent_message", "reasoning"})
-    if not ok:
-        print(result.stderr.decode("utf-8", errors="replace")[-1000:], flush=True)
-        print([e.get("message", e.get("error")) for e in events if e.get("type") in ("turn.failed","error")][-2:], flush=True)
-    info = {"status": "completed" if ok else "interrupted", "exit_code": result.returncode,
-            "elapsed_seconds": round(time.monotonic()-started, 2), "other_item_types": tool_types,
-            "usage": completed[-1].get("usage") if completed else None}
-    return info, ids[-1] if ids else None, replies[-1] if replies and ok else None
 
 
 def main():
@@ -55,7 +31,7 @@ def main():
     session = None
     with tempfile.TemporaryDirectory(prefix="atlas-notice-") as work:
         for name, prompt in zip(("draft","final"), prompts):
-            info, session, reply = call(work, prompt, session)
+            info, session, reply = turn(work, prompt, PLAN, session)
             if reply is not None:
                 (out / f"{name}.md").write_bytes(reply.encode("utf-8"))
                 info["words"] = len(reply.split())

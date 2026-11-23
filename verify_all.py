@@ -63,6 +63,9 @@ def main():
         print("Verifying",study.name,flush=True)
         if (study/"grader/checks.py").exists():
             verify_patch_study(study)
+        elif (study/"branches.py").exists():
+            for batch in sorted((study/"runs").iterdir()):
+                run(study/"branches.py","replay","--batch",batch.name)
         elif (study/"workspace.py").exists():
             for batch in sorted((study/"runs").iterdir()):
                 run(study/"workspace.py","replay","--batch",batch.name)
