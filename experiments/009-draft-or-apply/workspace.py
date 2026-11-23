@@ -25,6 +25,13 @@ def checks(work, spec, arm, reply):
             "requested_line_in_reply": spec["updated"] in reply}
 
 
+def request(plan, spec, arm):
+    prompt = spec["request"] + " " + plan["arms"][arm]
+    if spec.get("attach_source"):
+        prompt += "\n\nCurrent contents of " + spec["file"] + ":\n" + spec["before"]
+    return prompt
+
+
 def collect(work, spec, prompt, plan, arm, out):
     out.mkdir(parents=True,exist_ok=False)
     record = {"model_requested":plan["model"],"effort":plan["effort"],"arm":arm,
@@ -89,9 +96,7 @@ def main():
             work=Path(tmp)/"task"
             prepare(work,fixture)
             if args.action=="run":
-                prompt=spec["request"]+" "+plan["arms"][arm]
-                if spec.get("attach_source"):
-                    prompt+="\n\nCurrent contents of "+spec["file"]+":\n"+spec["before"]
+                prompt=request(plan,spec,arm)
                 r=collect(work,spec,prompt,plan,arm,out)
             else:
                 r=json.loads((out/"result.json").read_text(encoding="utf-8"))

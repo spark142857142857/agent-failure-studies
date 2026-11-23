@@ -1,0 +1,84 @@
+"""Print the user request and saved output of one indexed turn as UTF-8 JSON."""
+import argparse
+import hashlib
+import importlib.util
+import json
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+import snapshot_agent
+from evidence_index import ROOT, observations, read_json
+from text_trials import evidence
+
+
+@lru_cache(maxsize=None)
+def collector(path):
+    spec = importlib.util.spec_from_file_location("atlas_study_" + path.parent.name[:3] + "_" + path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@lru_cache(maxsize=None)
+def public_requests(study, source):
+    _, requests = collector(study/"external.py").sample(source)
+    return requests
+
+
+def expand(row, source=None):
+    study = ROOT / "experiments" / row["study"]
+    plan = read_json(ROOT / row["protocol"])
+    stage, case = row["stage"], row["case"]
+    extras = {}
+    if "prompt" in plan:
+        fixture = study/"fixtures"/case
+        prompt = plan["prompt"]
+        if plan.get("presentation") == "file-contents":
+            prompt = snapshot_agent.request(fixture, prompt)
+            extras["output_schema"] = "response.schema.json"
+        else:
+            extras["workspace_inputs"] = fixture.relative_to(ROOT).as_posix()
+    elif (study/"external.py").is_file():
+        prompt = public_requests(study, source)[case] if source else None
+        if source is None:
+            extras["prompt_source"] = {"url": plan["source_url"], "sha256": plan["source_sha256"],
+                                       "case_id": case, "required_option": "--source"}
+    elif (study/"branches.py").is_file():
+        prompt = collector(study/"branches.py").request(plan, plan["cases"][case], stage)
+    elif (study/"resumed.py").is_file():
+        engine = collector(study/"resumed.py")
+        prompt = engine.request(plan["cases"][case], engine.STAGES.index(stage))
+    elif "arm" in row:
+        spec = plan["cases"][case]
+        prompt = collector(study/"workspace.py").request(plan, spec, row["arm"])
+        extras["workspace_inputs"] = {spec["file"]: spec["before"]}
+    elif (study/"notices").is_dir() and "draft" in plan:
+        if stage == "draft":
+            prompt = plan["draft"] + "\n\n" + (study/"notices"/(case+".md")).read_text(encoding="utf8")
+        else:
+            prompt = plan["cases"][case]["follow_up"]
+    else:
+        prompt, _ = evidence(study, plan, case)
+    if prompt is not None and "prompt_sha256" in row:
+        if hashlib.sha256(prompt.encode()).hexdigest() != row["prompt_sha256"]:
+            raise ValueError(f"Reconstructed request differs from the recorded hash: {row['id']}")
+    return {**row, "user_request": prompt, **extras,
+            "outputs": [{"path": a["path"], "text": (ROOT/a["path"]).read_bytes().decode("utf8")}
+                        for a in row["artifacts"]]}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("id", help="Turn ID from evidence_index.py")
+    ap.add_argument("--source", type=Path, help="Original official SQuAD2 dev file for a public passage")
+    args = ap.parse_args()
+    row = next((r for r in observations(args.id.split("/")[0]) if r["id"] == args.id), None)
+    if row is None:
+        ap.error("Unknown turn ID. List IDs with python evidence_index.py --study NNN.")
+    data = expand(row, args.source)
+    sys.stdout.buffer.write((json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf8"))
+
+
+if __name__ == "__main__":
+    main()
