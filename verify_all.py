@@ -4,6 +4,7 @@ import json
 import re
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 from evidence_index import protocol_for
 
@@ -76,6 +77,7 @@ def verify_model_settings():
 
 def verify_history():
     checked=set()
+    committed_at={}
     for study in sorted((ROOT/"experiments").iterdir()):
         for result in results_for(study):
             record=json.loads(result.read_text(encoding="utf-8"))
@@ -83,6 +85,11 @@ def verify_history():
             commit=record["protocol_commit"]
             if not re.fullmatch(r"[a-f0-9]{40,64}",commit):
                 raise ValueError(f"Invalid protocol commit: {result}")
+            if commit not in committed_at:
+                committed_at[commit] = int(subprocess.check_output(
+                    ["git", "show", "-s", "--format=%ct", commit], cwd=ROOT))
+            if committed_at[commit] > datetime.fromisoformat(record["started_utc"]).timestamp():
+                raise ValueError(f"Recorded run started before its protocol commit: {result}")
             version=commit+":"+plan.relative_to(ROOT).as_posix()
             if version in checked:
                 continue
@@ -90,7 +97,7 @@ def verify_history():
             if json.loads(archived)!=json.loads(plan.read_text(encoding="utf-8")):
                 raise ValueError(f"Plan differs from its recorded version: {version}")
             checked.add(version)
-    print(len(checked),"recorded protocol versions matched Git history.")
+    print(len(checked),"recorded protocol versions matched Git contents and predated their runs.")
 
 
 def main():

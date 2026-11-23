@@ -32,6 +32,32 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
+def source_response(study, case, condition):
+    """Identify a saved response explicitly reused by the current registered prompt."""
+    if "candidate" in case and "candidate_sha256" in case:
+        path = ROOT / case["candidate"]
+        role = "reviewed_answer"
+        expected_hash = case["candidate_sha256"]
+    elif "translation_sha256" in case:
+        topic = condition.removesuffix("-translation")
+        position = read_json(study / "pilot.json")["sequence"].index(topic) + 1
+        path = study / "runs/pilot" / f"{position:02}-{topic}" / "response.txt"
+        role = "translated_notice"
+        expected_hash = case["translation_sha256"]
+    elif "source_reply" in case:
+        path = (study / case["source_reply"]).resolve()
+        role = "edited_draft" if case["modified"] else "reviewed_draft"
+        if (path.read_text(encoding="utf8").strip() in case["input"]) == case["modified"]:
+            raise ValueError(f"Draft provenance does not match the actual input: {condition}")
+        expected_hash = None
+    else:
+        return None
+    source = attachment(path)
+    if expected_hash and source["sha256"] != expected_hash:
+        raise ValueError(f"Source response changed: {path}")
+    return {**source, "role": role}
+
+
 def evaluations(study, batch, run, stage):
     # These files preserve per-run results behind the different task-specific graders.
     locations = {
@@ -47,9 +73,14 @@ def evaluations(study, batch, run, stage):
             entries = payload[group] if group else payload
             if run in entries:
                 found.append({"path": relative(path), "pointer": f"/{group}/{run}" if group else f"/{run}"})
-    clarification = study / "clarification-review.json"
-    if clarification.is_file() and stage in read_json(clarification).get(run, {}):
-        found.append({"path": relative(clarification), "pointer": f"/{run}/{stage}"})
+    for name in ("clarification-review.json", "late-review.json"):
+        review_path = study / name
+        if review_path.is_file() and stage in read_json(review_path).get(run, {}):
+            found.append({"path": relative(review_path), "pointer": f"/{run}/{stage}"})
+    paired = study / "paired-results.json"
+    if paired.is_file():
+        _, public_id, arm = run.split("-")
+        found.append({"path": relative(paired), "pointer": f"/pairs/{public_id}/{batch}/{arm}"})
     sql_path = study / "evaluations" / (batch + ".json")
     if sql_path.is_file():
         for i, row in enumerate(read_json(sql_path)["runs"]):
@@ -101,6 +132,13 @@ def observations(study_filter=None, allow_pending=False):
                     item["turn_started_utc"] = turn["started_utc"]
                 if "prompt_sha256" in turn:
                     item["prompt_sha256"] = turn["prompt_sha256"]
+                usage = turn.get("usage", turn.get("token_usage"))
+                if usage is not None:
+                    item["token_usage"] = usage
+                case_spec = read_json(plan).get("cases", {}).get(condition, {})
+                source = source_response(study, case_spec, condition)
+                if source:
+                    item["source_response"] = source
                 linked = evaluations(study, batch, folder.name, stage)
                 if linked:
                     item["evaluations"] = linked

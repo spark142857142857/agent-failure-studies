@@ -71,9 +71,29 @@ def expand(row, source=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("id", help="Turn ID from evidence_index.py")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("id", nargs="?", help="Turn ID from evidence_index.py")
+    mode.add_argument("--audit", action="store_true", help="Reconstruct and check all available requests and output references")
     ap.add_argument("--source", type=Path, help="Original official SQuAD2 dev file for a public passage")
     args = ap.parse_args()
+    if args.audit:
+        checked = public = 0
+        for row in observations():
+            item = expand(row, args.source)
+            if item["user_request"] is None:
+                assert "prompt_source" in item and args.source is None
+                public += 1
+            else:
+                checked += 1
+            for ref in item.get("evaluations", []):
+                payload = read_json(ROOT / ref["path"])
+                for part in ref["pointer"].lstrip("/").split("/"):
+                    payload = payload[int(part)] if isinstance(payload, list) else payload[part]
+            if "review" in item:
+                ref = item["review"]
+                assert ref["key"] in read_json(ROOT / ref["path"])
+        print(f"Reconstructed {checked} requests. {public} public-source requests require --source.")
+        return
     row = next((r for r in observations(args.id.split("/")[0],allow_pending=True) if r["id"] == args.id), None)
     if row is None:
         ap.error("Unknown turn ID. List IDs with python evidence_index.py --study NNN.")
