@@ -44,6 +44,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [014 · Review before sending](experiments/014-review-before-sending/README.md) | The fresh reviewer approved all 4 grounded drafts and fixed all 4 defective drafts, including the actual 007 check-in direction. |
 | [015 · Write a public email and a staff checklist](experiments/015-event-handoff/README.md) | All 4 handoffs used the current public details and kept pending decisions in the staff section. |
 | [016 · Recommend the cheapest option across quantities](experiments/016-price-rules/README.md) | All 8 tables selected the correct option at all 270 checked positions, including ties and whole-pack reversals. |
+| [017 · Build a reusable check-in query](experiments/017-rsvp-merge/README.md) | All 6 generated SQL queries passed 46 sheets apiece. Unique names, shared emails and later cancellations are checked independently. |
 
 ## Replay the evidence
 

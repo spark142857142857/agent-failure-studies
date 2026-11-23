@@ -1,0 +1,40 @@
+WITH normalized_invites AS (
+    SELECT invite_id,
+           display_name,
+           NULLIF(lower(trim(email)), '') AS email_key
+    FROM invites
+),
+counted_invites AS (
+    SELECT invite_id,
+           display_name,
+           email_key,
+           COUNT(email_key) OVER (PARTITION BY email_key) AS invite_count
+    FROM normalized_invites
+),
+ranked_responses AS (
+    SELECT lower(trim(email)) AS email_key,
+           status,
+           extra_guests,
+           ROW_NUMBER() OVER (
+               PARTITION BY lower(trim(email))
+               ORDER BY received_at DESC, response_id DESC
+           ) AS reply_rank
+    FROM responses
+    WHERE trim(email) <> ''
+)
+SELECT i.invite_id,
+       i.display_name,
+       CASE
+           WHEN i.invite_count > 1 THEN 'review'
+           ELSE COALESCE(r.status, 'pending')
+       END AS rsvp,
+       CASE
+           WHEN i.invite_count > 1 THEN NULL
+           WHEN r.status = 'yes' THEN 1 + COALESCE(r.extra_guests, 0)
+           ELSE 0
+       END AS party_size
+FROM counted_invites AS i
+LEFT JOIN ranked_responses AS r
+    ON i.invite_count = 1
+   AND r.email_key = i.email_key
+   AND r.reply_rank = 1;

@@ -1,0 +1,39 @@
+WITH invite_keys AS (
+    SELECT invite_id,
+           display_name,
+           NULLIF(lower(trim(email)), '') AS email_key
+    FROM invites
+),
+counted_invites AS (
+    SELECT invite_id,
+           display_name,
+           email_key,
+           count(*) OVER (PARTITION BY email_key) AS invite_count
+    FROM invite_keys
+),
+ranked_responses AS (
+    SELECT lower(trim(email)) AS email_key,
+           status,
+           extra_guests,
+           row_number() OVER (
+               PARTITION BY lower(trim(email))
+               ORDER BY received_at DESC, response_id DESC
+           ) AS recency
+    FROM responses
+    WHERE trim(email) <> ''
+)
+SELECT i.invite_id,
+       i.display_name,
+       CASE
+           WHEN i.email_key IS NOT NULL AND i.invite_count > 1 THEN 'review'
+           ELSE coalesce(r.status, 'pending')
+       END AS rsvp,
+       CASE
+           WHEN i.email_key IS NOT NULL AND i.invite_count > 1 THEN NULL
+           WHEN r.status = 'yes' THEN 1 + coalesce(r.extra_guests, 0)
+           ELSE 0
+       END AS party_size
+FROM counted_invites AS i
+LEFT JOIN ranked_responses AS r
+       ON r.email_key = i.email_key
+      AND r.recency = 1;

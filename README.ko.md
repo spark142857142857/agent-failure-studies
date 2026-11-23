@@ -44,6 +44,7 @@
 | [014 · 발송 전 답장 검토](experiments/014-review-before-sending/README.ko.md) | 정확한 4건을 그대로 승인하고 결함 4건을 고쳤다. 007에서 실제로 나온 장소 안내도 포함했다. |
 | [015 · 행사 공지와 내부 인수인계](experiments/015-event-handoff/README.ko.md) | 4건 모두 확정 정보로 공개 메일을 만들고, 미확정 변경안은 운영자용 부분에만 남겼다. |
 | [016 · 전 수량의 최저가 선택표](experiments/016-price-rules/README.ko.md) | 선택표 8건의 수량 지점 270개에서 동률·묶음 경계를 포함해 추천이 모두 일치했다. |
+| [017 · 다음 파일에도 쓸 체크인 명단 병합](experiments/017-rsvp-merge/README.ko.md) | 생성한 SQL 6개가 명단 46개씩을 모두 통과했다. 동명이인·공유 이메일·취소 반영을 별도로 검산했다. |
 
 ## 직접 검산하기
 

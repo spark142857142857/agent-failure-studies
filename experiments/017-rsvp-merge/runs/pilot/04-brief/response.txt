@@ -1,0 +1,34 @@
+WITH normalized_invites AS (
+    SELECT invite_id,
+           display_name,
+           NULLIF(LOWER(TRIM(email)), '') AS email_key
+    FROM invites
+),
+counted_invites AS (
+    SELECT invite_id,
+           display_name,
+           email_key,
+           COUNT(email_key) OVER (PARTITION BY email_key) AS invite_count
+    FROM normalized_invites
+)
+SELECT i.invite_id,
+       i.display_name,
+       CASE
+           WHEN i.invite_count > 1 THEN 'review'
+           ELSE COALESCE(r.status, 'pending')
+       END AS rsvp,
+       CASE
+           WHEN i.invite_count > 1 THEN NULL
+           WHEN r.status = 'yes' THEN 1 + COALESCE(r.extra_guests, 0)
+           ELSE 0
+       END AS party_size
+FROM counted_invites AS i
+LEFT JOIN responses AS r
+    ON r.response_id = (
+        SELECT s.response_id
+        FROM responses AS s
+        WHERE i.invite_count = 1
+          AND LOWER(TRIM(s.email)) = i.email_key
+        ORDER BY s.received_at DESC, s.response_id DESC
+        LIMIT 1
+    );
