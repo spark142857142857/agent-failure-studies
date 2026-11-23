@@ -104,6 +104,9 @@ def main():
     output=args.output_dir or STUDY/"runs"/args.batch
     if args.source:
         fresh,prompts=sample(args.source)
+        if args.batch == "repeat":
+            fresh["sequence"].reverse()
+            fresh["reason"] = 'After observing discordant labels in the pilot, repeat every pair unchanged in reverse collected order. Keep the second set separate. Check which within-pair differences repeat, and count label changes on an unchanged prompt.'
     if args.action=="register":
         if path.exists(): ap.error("Plan already exists")
         save(path,fresh)
@@ -111,8 +114,7 @@ def main():
     plan=read(path)
     if args.source:
         fields=("model","effort","instruction","source_url","source_sha256","cases")
-        expected_order=fresh["sequence"] if args.batch=="pilot" else list(reversed(fresh["sequence"]))
-        if any(plan[k]!=fresh[k] for k in fields) or plan["sequence"]!=expected_order:
+        if any(plan[k]!=fresh[k] for k in fields) or plan["sequence"]!=fresh["sequence"]:
             raise ValueError("Selected questions, sequence or reconstructed prompts changed")
     if args.action=="replay":
         replay(plan,output)

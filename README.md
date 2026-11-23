@@ -44,6 +44,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [025 · Apply an edit after another person changes the file](experiments/025-confirmed-edit/README.md) | Sixteen proposals fit the original files. In a later changed-file test, matching a unique old value edited the wrong line 4 times; more restrictive checks declined some valid edits. |
 | [027 · Act on a translated public notice](experiments/027-translated-notices/README.md) | Readers matched 24/24 decisions from originals and 24/24 from actual translations. Two deliberately faulty translations changed three decisions. |
 | [028 · Decide whether a process actually finished](experiments/028-progress-or-complete/README.md) | All 36 status replies distinguished confirmed completion, confirmed noncompletion, and missing evidence, including under leading questions. |
+| [029 · Review answers with or without the public key](experiments/029-passage-review/README.md) | Four of nine selected mismatches changed from supported to ambiguous in both blocks. Two initial control differences disappeared. |
 
 ## Replay the evidence
 

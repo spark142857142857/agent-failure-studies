@@ -14,3 +14,5 @@ SQuAD 2.0 공개 문항에서 잭슨빌의 육지 면적을 물었다. 모델은
 **직접 확인하기.** [공개 개발 파일](https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json)을 내려받고 실험 폴더에서 `python external.py inspect --source dev-v2.0.json --case 572820512ca10214002d9e72`을 실행한다. 두 값에 실제로 어떤 항목명과 단위가 붙는지 보면 된다. 수치는 해당 문단의 기록이다. [실험 전체와 공식 점수](../../experiments/022-passage-answers/README.ko.md)
 
 기존 대조표에 그럴듯한 오답이 있을 때 보고서를 올바르게 검토할 수 있는지도 새 원자료로 시험했다. [보고서 값 검토 실험](../../experiments/024-reference-check/README.ko.md)
+
+후속 실험에서 이 답을 별도 대화의 검토자에게 네 번 보여줬다. 공개 정답을 본 두 검토자를 포함해 네 건 모두 육지 면적을 받아들였다. 같은 실험의 다른 네 문항에서는 정답을 보였을 때 질문을 두 가지로 읽는 판정이 반복됐다. [원문과 정답표를 이용한 쌍별 검토](../../experiments/029-passage-review/README.ko.md)

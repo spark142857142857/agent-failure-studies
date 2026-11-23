@@ -14,3 +14,5 @@ The source explicitly names the land component. The separately rounded component
 **Reproduce the distinction.** Download the [public dev file](https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json). In the study directory run `python external.py inspect --source dev-v2.0.json --case 572820512ca10214002d9e72` to reconstruct the exact question and passage. Compare the unit and quantity attached to both candidate numbers. These values describe the supplied passage. [Study and upstream scores](../../experiments/022-passage-answers/README.md)
 
 A separate study uses original records to test what happens when a comparison sheet contains a plausible wrong value. [Checking candidate report entries](../../experiments/024-reference-check/README.md)
+
+A later reference-key experiment sent this original answer to four fresh reviewers. All four accepted it, including both reviewers shown the published total. Four other questions in that study repeatedly elicited two different readings. [Paired source reviews](../../experiments/029-passage-review/README.md)
