@@ -132,7 +132,11 @@ def main():
         protocol_name, results_dir = "protocol.follow-up.json", "follow-up-runs"
         if not (exp / protocol_name).is_file():
             parser.error("This experiment has no registered follow-up")
-    if args.batch or (args.action == "run" and not args.snapshot and not args.follow_up and not args.initial):
+    medium_plan = exp / "medium.json"
+    if args.batch and not medium_plan.is_file():
+        parser.error("This experiment has no registered medium replication")
+    original_selected = args.snapshot or args.follow_up or args.initial
+    if args.batch or (args.action == "run" and medium_plan.is_file() and not original_selected):
         protocol_name, results_dir = "medium.json", "runs/medium"
     output_root = args.output_dir if args.output_dir else exp / results_dir
     protocol = json.loads((exp / protocol_name).read_text(encoding="utf-8"))
