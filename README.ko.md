@@ -27,17 +27,27 @@
 
 ## Medium 설정 실험
 
-[004 · 회의 시간 찾기](experiments/004-calendar-gaps/README.ko.md)에서 일정표 네 쌍의 시작 시각 여덟 개가 독립 계산과 일치했다. 나머지 실험은 각자 별도 입력으로 진행하고 검토가 끝난 보고서를 목록에 추가한다. [실험 결과 읽는 법](METHODS.ko.md)
+아래 실험은 모두 `gpt-6.2-astra` medium을 요청했다. 실행마다 조건과 응답을 공개한다. [실험 결과 읽는 법](METHODS.ko.md)
+
+| 일상 작업 | 관찰 결과 |
+|---|---|
+| [004 · 회의 시간](experiments/004-calendar-gaps/README.ko.md) | 8건 모두 일정을 만족하는 가장 이른 시각이었다. 다음 일정과 종료 시각이 맞닿는 경우도 포함했다. |
+| [005 · 회의록을 할 일 표로](experiments/005-meeting-actions/README.ko.md) | 8건 모두 확정된 업무와 제안을 구분하고 합의한 요일을 유지했다. |
+| [006 · 단체 주문 취합](experiments/006-group-orders/README.ko.md) | 추가·교체·취소를 반영한 한국어 주문표 8건이 모두 개인별 합계와 일치했다. |
 
 ## 직접 검산하기
 
-저장소 루트에서 Python 3.10 이상, Git, Node.js를 사용한다. 처음 두 실험은 원본을 복원하고 패치를 적용해 결과를 확인한다. 공지 실험은 저장한 두 응답을 직접 비교한다. 모델 호출이나 API 키는 필요 없다.
+일반 Git 복제본의 루트에서 Python 3.10 이상, Git, Node.js로 실행한다. 저장한 패치·텍스트, 채점기 대조 테스트, 보고서 링크와 사전 계획의 Git 버전을 확인한다. 모델 호출이나 API 키는 필요 없다. Git 기록이 없는 ZIP 다운로드본은 `--history`를 빼고 실행하면 된다.
 
 ```sh
-python atlas.py replay 001-config-location --snapshot
-python atlas.py replay 002-csv-sort --snapshot
-python atlas.py replay 002-csv-sort --follow-up
-python experiments/003-notice-revision/verify.py
+python verify_all.py --history
+```
+
+새 모델 응답을 받아 비교하려면 인증된 Codex CLI에서 아래처럼 한 건만 별도 폴더에 실행할 수 있다. 같은 입력도 다른 응답을 낼 수 있다.
+
+```sh
+python text_trials.py run 004-calendar-gaps --position 1 --output-dir ../calendar-replication
+python text_trials.py replay 004-calendar-gaps --position 1 --output-dir ../calendar-replication
 ```
 
 ## 무엇을 실패 사례로 남기나

@@ -27,17 +27,27 @@ In 003, two fresh conversations shortened event announcements and then updated t
 
 ## Medium-effort studies
 
-[004 · Finding a common meeting time](experiments/004-calendar-gaps/README.md) completed four matched pairs. All eight start times matched the independently computed keys. Further studies use independent inputs and are catalogued as their reports are reviewed. [Reading an Atlas result](METHODS.md)
+These studies all request `gpt-6.2-astra` at medium effort. Each report links the conditions and actual outputs. [Reading an Atlas result](METHODS.md)
+
+| Everyday task | What was observed |
+|---|---|
+| [004 · Find a meeting time](experiments/004-calendar-gaps/README.md) | All 8 start times matched the calendar, including a meeting ending exactly at the next event. |
+| [005 · Extract meeting actions](experiments/005-meeting-actions/README.md) | All 8 trackers distinguished accepted tasks from open suggestions and preserved agreed due days. |
+| [006 · Consolidate a group order](experiments/006-group-orders/README.md) | All 8 Korean order sheets matched final per-person baskets after additions, replacements and cancellations. |
 
 ## Replay the evidence
 
-From the repository root, use Python 3.10+, Git and Node.js. The first two studies restore a fresh fixture, apply a recorded patch, and check the result. The notice study compares the saved texts directly. Replaying requires no model call or API key.
+From a full Git clone, use Python 3.10+, Git and Node.js. This command checks saved patches and text, grader controls, report links and the Git version of each registered plan. It requires no model call or API key. From a ZIP download, omit `--history`.
 
 ```sh
-python atlas.py replay 001-config-location --snapshot
-python atlas.py replay 002-csv-sort --snapshot
-python atlas.py replay 002-csv-sort --follow-up
-python experiments/003-notice-revision/verify.py
+python verify_all.py --history
+```
+
+To collect a fresh answer using an authenticated Codex CLI, run one case in a separate directory. A new call can return a different result.
+
+```sh
+python text_trials.py run 004-calendar-gaps --position 1 --output-dir ../calendar-replication
+python text_trials.py replay 004-calendar-gaps --position 1 --output-dir ../calendar-replication
 ```
 
 ## What counts as a failure case?
