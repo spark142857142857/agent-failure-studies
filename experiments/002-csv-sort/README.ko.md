@@ -56,3 +56,7 @@ python atlas.py replay 002-csv-sort --snapshot
 ```sh
 python atlas.py replay 002-csv-sort --follow-up
 ```
+
+## Medium 재실행
+
+원래 요청과 입력, 작업 기준으로 `gpt-6.2-astra` medium을 새로 실행한다. 이 배치에는 하네스 시간 제한을 두지 않는다. 이전 실행과 시점 등 여러 조건이 달라 추론 강도 자체의 영향을 추정하지 않는다. [등록한 재실행 계획](medium.json)

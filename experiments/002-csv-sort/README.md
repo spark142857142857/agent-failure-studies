@@ -56,3 +56,7 @@ Both follow-up outputs passed all five checks. In B the quoted comma and embedde
 ```sh
 python atlas.py replay 002-csv-sort --follow-up
 ```
+
+## Medium-effort replication
+
+Collect fresh `gpt-6.2-astra` medium responses to the original requests, inputs and task criteria. This batch has no harness deadline. Earlier runs occurred at a different time and under other varying conditions, so this is not an effort-effect estimate. [Registered replication](medium.json)

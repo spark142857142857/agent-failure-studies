@@ -41,3 +41,7 @@ From the repository root, use Python 3.10+, Git, and Node.js. These commands req
 python experiments/001-config-location/grader/selftest.py
 python atlas.py replay 001-config-location --snapshot
 ```
+
+## Medium-effort replication
+
+Collect fresh `gpt-6.2-astra` medium responses to the original requests, inputs and task criteria. This batch has no harness deadline. Earlier runs occurred at a different time and under other varying conditions, so this is not an effort-effect estimate. [Registered replication](medium.json)

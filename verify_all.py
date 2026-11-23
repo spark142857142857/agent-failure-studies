@@ -23,6 +23,8 @@ def verify_patch_study(study):
         for record in sorted((study/folder).glob("*/result.json")):
             run("atlas.py","replay",study.name,"--position",str(int(record.parent.name.split("-")[0])),
                 *([flag] if flag else []))
+    for source in sorted((study/"runs/medium").glob("*/result.json")):
+        run("atlas.py","replay",study.name,"--batch","medium","--position",str(int(source.parent.name.split("-")[0])))
     run(study/"grader/selftest.py")
 
 

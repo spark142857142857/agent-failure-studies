@@ -50,6 +50,8 @@ def command(protocol, work, fixture):
 def run(exp, protocol, position, work, fixture, condition, out):
     if out.exists():
         raise SystemExit(f"Run already recorded: {out.name}")
+    out.mkdir(parents=True, exist_ok=False)
+    register_commit = text(git(ROOT, "rev-parse", "HEAD"))
     check = grader(exp)
     baseline = check(work, fixture, condition)
     started = datetime.now(timezone.utc).isoformat()
@@ -87,13 +89,12 @@ def run(exp, protocol, position, work, fixture, condition, out):
         "presentation": protocol.get("presentation","workspace"),
         "sandbox_requested": "read-only" if protocol.get("presentation")=="file-contents" else "workspace-write",
         "timeout_seconds": protocol["timeout_seconds"],
-        "protocol_commit": text(git(ROOT, "rev-parse", "HEAD")), "baseline_tree": text(git(work,"rev-parse","HEAD^{tree}")),
+        "protocol_commit": register_commit, "baseline_tree": text(git(work,"rev-parse","HEAD^{tree}")),
         "status": "completed" if complete else "interrupted", "reason": reason,
         "elapsed_seconds": elapsed, "token_usage": usage,
         "changed_files": text(git(work, "diff", "--cached", "--name-only","HEAD")).splitlines(),
         "baseline_checks": baseline, "checks": check(work, fixture, condition),
     }
-    out.mkdir(parents=True)
     (out / "change.patch").write_bytes(patch)
     (out / "result.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(out.name, record["status"], record["changed_files"], flush=True)
@@ -120,6 +121,8 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--snapshot", action="store_true", help="Use the independent file-contents protocol and results")
     group.add_argument("--follow-up", action="store_true", help="Use the registered follow-up protocol and results")
+    group.add_argument("--batch", choices=["medium"], help="Named replication (default for new collection)")
+    parser.add_argument("--output-dir", type=Path, help="Separate directory for a new replication or its replay")
     args = parser.parse_args()
     exp = ROOT / "experiments" / args.experiment
     protocol_name = "protocol.snapshot.json" if args.snapshot else "protocol.json"
@@ -128,6 +131,9 @@ def main():
         protocol_name, results_dir = "protocol.follow-up.json", "follow-up-runs"
         if not (exp / protocol_name).is_file():
             parser.error("This experiment has no registered follow-up")
+    if args.batch or (args.action == "run" and not args.snapshot and not args.follow_up):
+        protocol_name, results_dir = "medium.json", "runs/medium"
+    output_root = args.output_dir if args.output_dir else exp / results_dir
     protocol = json.loads((exp / protocol_name).read_text(encoding="utf-8"))
     seq = protocol["sequence"]
     if args.position is not None and not 1 <= args.position <= len(seq):
@@ -135,7 +141,7 @@ def main():
     for position, condition in enumerate(seq, 1):
         if args.position is not None and position != args.position:
             continue
-        out = exp / results_dir / f"{position:02d}-{condition}"
+        out = output_root / f"{position:02d}-{condition}"
         fixture = exp / "fixtures" / condition
         with tempfile.TemporaryDirectory(prefix="atlas-trial-",ignore_cleanup_errors=True) as tmp:
             work = Path(tmp) / "task"

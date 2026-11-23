@@ -25,3 +25,7 @@ The word counts in the table link to the actual responses. The following command
 ```sh
 python experiments/003-notice-revision/verify.py
 ```
+
+## Medium-effort replication
+
+Collect fresh `gpt-6.2-astra` medium responses to the original requests, inputs and task criteria. This batch has no harness deadline. Earlier runs occurred at a different time and under other varying conditions, so this is not an effort-effect estimate. [Registered replication](medium.json)
