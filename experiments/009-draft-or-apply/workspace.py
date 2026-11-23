@@ -49,10 +49,16 @@ def collect(work, spec, prompt, plan, arm, out):
                   elapsed_seconds=round(time.monotonic()-started,2),
                   exit_code=proc.returncode,usage=ended[-1].get("usage") if ended else None,
                   item_types=[item["type"] for item in items])
-    record["tool_outcomes"] = [
-        {"type":item["type"],"status":item.get("status"),"exit_code":item.get("exit_code")}
-        for item in items if item["type"] in ("command_execution","file_change")
-    ]
+    record["tool_outcomes"] = []
+    for item in items:
+        if item["type"] not in ("command_execution","file_change","mcp_tool_call"):
+            continue
+        outcome={"type":item["type"],"status":item.get("status"),"exit_code":item.get("exit_code")}
+        # Store observable diagnostic phrases without publishing commands or local paths.
+        diagnostic=" ".join(str(item.get(k,"")) for k in ("aggregated_output","result","error")).lower()
+        outcome["diagnostic_markers"]=[s for s in ("blocked by policy","read-only","access denied",
+                                                   "permission denied") if s in diagnostic]
+        record["tool_outcomes"].append(outcome)
     # Preserve the baseline even when the subject made a commit in its own checkout.
     git(work,"add","-A")
     (out/"change.patch").write_bytes(git(work,"diff","--cached","--binary",base))
