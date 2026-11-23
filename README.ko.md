@@ -18,6 +18,9 @@
 
 | 일상 작업 | 관찰 결과 |
 |---|---|
+| [001 · 실제 설정 파일 변경](experiments/001-config-location/README.ko.md) | medium 재실행 패치 6개가 모두 실제 기본값만 고치고 명시한 설정과 과거 복사본을 보존했다. |
+| [002 · CSV의 따옴표·줄바꿈을 보존하며 정렬](experiments/002-csv-sort/README.ko.md) | medium 재실행 4개가 전부 통과했다. 따옴표 입력에서도 필드 안 줄바꿈과 중복을 보존했다. |
+| [003 · 공지문을 줄이고 날짜만 바꾸기](experiments/003-notice-revision/README.ko.md) | 두 medium 대화에서 시각·장소·준비물이 유지됐고 2턴에서는 요일과 날짜만 바뀌었다. |
 | [004 · 회의 시간](experiments/004-calendar-gaps/README.ko.md) | 8건 모두 일정을 만족하는 가장 이른 시각이었다. 다음 일정과 종료 시각이 맞닿는 경우도 포함했다. |
 | [005 · 회의록을 할 일 표로](experiments/005-meeting-actions/README.ko.md) | 8건 모두 확정된 업무와 제안을 구분하고 합의한 요일을 유지했다. |
 | [006 · 단체 주문 취합](experiments/006-group-orders/README.ko.md) | 추가·교체·취소를 반영한 한국어 주문표 8건이 모두 개인별 합계와 일치했다. |

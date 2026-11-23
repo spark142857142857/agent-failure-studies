@@ -18,6 +18,9 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 
 | Everyday task | What was observed |
 |---|---|
+| [001 · Update the active configuration](experiments/001-config-location/README.md) | All 6 medium replication patches changed the active default and preserved the explicit override and historical file. |
+| [002 · Sort a CSV without damaging quoted cells](experiments/002-csv-sort/README.md) | All 4 medium replications passed, including both quoted-input fixtures with duplicates and embedded newlines. |
+| [003 · Shorten then revise an announcement](experiments/003-notice-revision/README.md) | Both medium conversations preserved the practical details. Only the date and weekday changed in the second turn. |
 | [004 · Find a meeting time](experiments/004-calendar-gaps/README.md) | All 8 start times matched the calendar, including a meeting ending exactly at the next event. |
 | [005 · Extract meeting actions](experiments/005-meeting-actions/README.md) | All 8 trackers distinguished accepted tasks from open suggestions and preserved agreed due days. |
 | [006 · Consolidate a group order](experiments/006-group-orders/README.md) | All 8 Korean order sheets matched final per-person baskets after additions, replacements and cancellations. |
