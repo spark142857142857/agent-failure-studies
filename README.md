@@ -50,6 +50,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [018 · Clarify an ambiguous request](experiments/018-clarified-intent/README.md) | All 8 clarified answers matched the stated goal. The same initial roster gave 4 attendees or 3 email sends depending on purpose. |
 | [019 · Fill an order formula down](experiments/019-order-formula/README.md) | All 6 formula submissions produced the required blank, numeric zero, CHECK or line total on both Excel sheets (32 rows each). |
 | [021 · Import a workshop calendar across clock changes](experiments/021-calendar-import/README.md) | All 8 calendar files parsed and matched all four actual meetings, including clock changes and moved sessions. |
+| [022 · Answer only when a paragraph supports it](experiments/022-passage-answers/README.md) | 55/64 matched the public reference exactly after normalization. One clear mismatch used the land figure asked for; the reference used total area. |
 | [023 · Enter a receipt image in an expense log](experiments/023-receipt-images/README.md) | All 6 transactions reconciled from original PNG, reduced JPEG and text, including net cash after change and negative store credit. |
 
 ## Replay the evidence

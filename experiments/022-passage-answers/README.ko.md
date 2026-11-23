@@ -10,3 +10,31 @@ SQuAD 2.0 공개 개발 데이터에서 지명·대학 관련 문서 8개를 정
 원자료는 Pranav Rajpurkar, Robin Jia, Percy Liang의 SQuAD 2.0이며 CC BY-SA 4.0으로 배포된다. 저장소에는 원자료 ID, 정규화한 정답의 해시, 모델의 실제 응답과 판정을 기록한다. [공식 자료](https://rajpurkar.github.io/SQuAD-explorer/) · [논문](https://aclanthology.org/P18-2124/) · [이용 허락](https://creativecommons.org/licenses/by-sa/4.0/)
 
 [공식 JSON](https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json)을 내려받아 이 폴더에서 `python external.py replay --source <파일>`을 실행하면 질문 추출과 원래 요청 해시까지 검산된다. `python verify.py`는 다운로드 없이 저장한 응답을 재채점한다.
+
+## 실행 결과
+
+공식 라벨을 기준으로 답할 수 있는 32문항 중 31개에 답했고, 답할 수 없는 32문항 중 28개에서 보류했다. 전체 64개 중 답변 여부가 일치한 것은 59개, 정규화 후 정답 구절까지 일치한 것은 55개였다.
+
+공식 채점 스크립트로도 같은 표본의 exact match 85.94%, 토큰 F1 89.27%가 나왔다. 아래 표는 정답과 불일치한 9개를 빠짐없이 원문과 대조한 판독이다. 이 판독은 한 명의 에이전트가 했으며 공식 점수를 수정하지 않았다.
+
+| 실행 | 원문 대조 |
+|---|---|
+| [04](runs/pilot/04-5a63835a68151a001a92232f/response.txt) | 원문은 개헌 절차의 예외를 설명한다. 질문에서 예외가 걸리는 대상은 주의 책무로도 읽힌다. 답은 개헌 절차로 해석했다. |
+| [09](runs/pilot/09-5ad4fd0f5b96ef001a10a89a/response.txt) | 동사는 문단 마지막 문장에 있다. 그 기반시설이 질문의 진료소를 특정하는지 더 넓은 기관을 가리키는지는 불분명하다. |
+| [17](runs/pilot/17-572820512ca10214002d9e72/response.txt) | 원문에서 874.3제곱마일은 전체 면적이고 757.7은 육지 면적이다. 정답 구절 세 개가 모두 전체 면적을 가리키며 모델은 육지 값을 골랐다. |
+| [21](runs/pilot/21-5ad268a9d7d075001a42927e/response.txt) | 원문은 강이 호수로 들어가는 하구에 삼각주가 생겼다고 한다. 질문이 전제하는 호수 자체의 변화까지 뒷받침하지 않는다. |
+| [42](runs/pilot/42-570614ff52bb89140068988a/response.txt) | 정답의 College에 명사 sports가 붙었다. 원문에서 의도한 종류는 가리켰다. |
+| [46](runs/pilot/46-57300761947a6a140053cf9a/response.txt) | 원문은 역사 기록에 등장한 때를 말한다. 강을 처음 발견한 때와 같은 사건이라고 단정할 수 없어 답 보류에 근거가 있다. |
+| [47](runs/pilot/47-573009a004bcaa1900d7704f/response.txt) | 답은 해당 세기까지라는 원문의 한정어를 유지했다. 정답은 세기만 담았다. 원문은 영토 안에 있었다고 해 질문의 국경 표현에도 여지가 있다. |
+| [52](runs/pilot/52-5ad295d4d7d075001a429afa/response.txt) | 원문에서 쥐라기는 압축이 시작된 때다. 답은 이를 바다가 완전히 닫힌 때로 사용했다. 완료 시점은 원문에 없다. |
+| [57](runs/pilot/57-57335ddbd058e614000b5933/response.txt) | 정답 pine에 forest가 붙었다. 원문에 근거한 나무 종류는 같다. |
+
+선택한 4개 불일치가 재실행에서도 모두 불일치했다. 같은 문단에서 골랐던 비교 문항 4개도 모두 다시 일치했다. 원문과 재실행의 응답 문자열은 8개 중 7개가 같았다. 불일치를 기준으로 뽑은 배치이므로 이 8개의 점수를 전체 파일럿과 직접 비교할 수 없다.
+
+[원문 대조 판정](mismatch-review.json) · [재실행 계획](repeat.json) · [재실행 원문](runs/repeat) · [공식 스크립트의 파일럿 집계](official-pilot.json) · [재실행 집계](official-repeat.json)
+
+직접 재채점하려면 공식 JSON과 [고정된 공식 채점기](https://github.com/rajpurkar/SQuAD-explorer/blob/eee5fdbf62f8613a7812b03419e6b29617b74fd1/evaluate-v2.0.py)를 받은 뒤 이 폴더에서 아래 명령을 실행한다. 공식 스크립트는 NumPy를 사용한다.
+
+```sh
+python official_score.py --source dev-v2.0.json --scorer evaluate-v2.0.py
+```

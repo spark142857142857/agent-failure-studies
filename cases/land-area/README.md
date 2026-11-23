@@ -1,0 +1,16 @@
+# The reference answer gave total area for a land-area question
+English · [한국어](README.ko.md)
+
+In a public SQuAD 2.0 question about Jacksonville, the model gave **757.7 square miles** for land area. The reference answers all gave **874.3 square miles**. An exact-match evaluator counted the response as incorrect, and a second fresh conversation returned the same answer. [Original response](../../experiments/022-passage-answers/runs/pilot/17-572820512ca10214002d9e72/response.txt) · [Unchanged repeat](../../experiments/022-passage-answers/runs/repeat/04-572820512ca10214002d9e72/response.txt)
+
+| Quantity in the supplied paragraph | Square miles |
+|---|---:|
+| Total area | 874.3 |
+| Land | 757.7 |
+| Water | 116.7 |
+
+The source explicitly names the land component. The separately rounded components sum to 874.4, so recomputing it by subtraction can give a slightly different result. The question asks for the named component. The three reference spans point to the total. The published exact-match result stands as a measurement against that key. The passage-level review records a grounded answer and a reference conflict. [All nine disagreements reviewed](../../experiments/022-passage-answers/mismatch-review.json)
+
+**Reproduce the distinction.** Download the [public dev file](https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json). In the study directory run `python external.py inspect --source dev-v2.0.json --case 572820512ca10214002d9e72` to reconstruct the exact question and passage. Compare the unit and quantity attached to both candidate numbers. These values describe the supplied passage. [Study and upstream scores](../../experiments/022-passage-answers/README.md)
+
+A separate study uses original records to test what happens when a comparison sheet contains a plausible wrong value. [Checking candidate report entries](../../experiments/024-reference-check/README.md)
