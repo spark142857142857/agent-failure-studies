@@ -31,3 +31,11 @@ python atlas.py replay 002-csv-sort --snapshot
 Define the expected behavior before running the task. A case links a completed artifact to a specific unmet requirement. Repeated observations of the same behavior can share a case. An apology alone provides no verdict. If a user asks for three options and reserves the choice, an agent implementing one immediately could motivate a separate instruction-following experiment.
 
 New studies may start with independent questions. Record additional repetitions of an existing question under that study. Assign a new experiment ID when changing the question or grading criteria.
+
+## Choosing the next experiment
+
+Start with a task someone would actually delegate. Pick an outcome they care about and a check they could reuse on their own work. A small fixture is enough if it preserves that decision. For example, ask an agent to shorten a one-page event announcement, then give it a new date. Check the final notice for the new date, the original venue and what attendees need to bring. Someone publishing the notice can use the same checks.
+
+Try a few independent tasks to find questions worth pursuing. Repeat one when a result would change what a user does next. If a requirement is missed, try the same conditions on a fresh run. Then test one proposed remedy on a fresh example, such as asking the agent to verify the details that must survive a rewrite. Record whether the remedy actually helped.
+
+For accuracy studies, elapsed time is context. A run stopped by an operational limit contributes to the interruption count. Report completed and interrupted attempts for each condition. If a limit prevents a comparison, register a new batch with enough time for both conditions. A deadline belongs in the success criteria when the task itself calls for one.
