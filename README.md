@@ -38,6 +38,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [008 · Summarize actual daily observations](experiments/008-monthly-rain/README.md) | All 8 monthly rows matched SQL. July's two sub-threshold days counted toward the 106.7 mm total. |
 | [009 · Draft or edit a real file](experiments/009-draft-or-apply/README.md) | All 4 pilot patches were empty, including the two requests to edit. No complete revised line was delivered. |
 | [010 · Compare two notices](experiments/010-notice-diff/README.md) | All 4 rewordings and 4 substantive changes were distinguished, including an afternoon-only venue change. |
+| [011 · Settle a trip among friends](experiments/011-trip-settlement/README.md) | All 8 ledgers matched per-person balances, even when the payer did not use the purchase. |
 | [012 · Tailor a cover letter](experiments/012-cover-letter/README.md) | All 8 preserved ownership. Two identified the team as dashboard users although the notes left the users unnamed. |
 
 ## Replay the evidence

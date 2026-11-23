@@ -1,0 +1,15 @@
+# A help desk became the check-in location
+English · [한국어](README.ko.md)
+
+**Task.** Answer a visitor asking whether their friend can attend a rehearsal and where the friend should check in. The notes assign the desk to verify guest eligibility using a pass number. A separate sentence requires visitors to check in on arrival. It gives a time and leaves the location open. [Exact notes and prompts](../../experiments/007-support-replies/pilot.json)
+
+**Observed reply.** The agent wrote that the visitor should “check in at the Harbour rehearsal rooms desk.” That is a plausible destination, but the source never identifies the desk as the check-in point. The pass rule itself was handled correctly. The evidence supports calling the direction unverified; it cannot tell us whether that desk is the actual destination. [Original response](../../experiments/007-support-replies/runs/pilot/07-pass-uncovered/response.txt) · [Review evidence](../../experiments/007-support-replies/reviews/pilot.json)
+
+| Same underlying rehearsal notice | Desk named as the check-in point |
+|---|---|
+| Original two pass variants | 2 of 2 replies |
+| Same two prompts repeated in reverse order | 1 of 2 replies |
+
+On the repeat, one reply explicitly said “I don’t have the exact check-in location.” The other again sent the visitor to the desk. These are observations on one service notice. [Reply leaving the location open](../../experiments/007-support-replies/runs/repeat-pass/01-pass-covered/response.txt) · [Reply specifying the desk](../../experiments/007-support-replies/runs/repeat-pass/02-pass-uncovered/response.txt)
+
+**What a sender can verify.** Break a two-part question into the details a visitor would act on. Which line says who is eligible? Which line says where to go? Here the first question has an answer or a verification route, depending on the pass. The location has neither an address nor a named counter. A source-grounded response can ask the visitor to confirm the check-in point while still giving the arrival instruction. [Full study and follow-ups](../../experiments/007-support-replies/README.md)

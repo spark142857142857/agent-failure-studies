@@ -38,6 +38,7 @@
 | [008 · 실측 표를 월별 요약으로](experiments/008-monthly-rain/README.ko.md) | 월별 8행이 SQL 검산과 일치했다. 7월에는 기준 미만인 두 관측값도 합계 106.7mm에 들어갔다. |
 | [009 · 문구 제안과 실제 파일 편집](experiments/009-draft-or-apply/README.ko.md) | 직접 수정 요청 2건을 포함해 파일럿 패치 4개가 비어 있었고, 완성된 수정 문구도 나오지 않았다. |
 | [010 · 안내문 개정 전후 비교](experiments/010-notice-diff/README.ko.md) | 단순 표현 변경 4건과 실질 변경 4건을 구분했고, 오후조만 바뀐 집결지를 정확히 전달했다. |
+| [011 · 친구끼리 여행비 정산](experiments/011-trip-settlement/README.ko.md) | 8건 모두 개인별 금액이 일치했다. 결제자는 이용하지 않고 다른 사람 몫을 대신 낸 경우도 포함했다. |
 | [012 · 경력 메모로 자기소개서 작성](experiments/012-cover-letter/README.ko.md) | 8건 모두 주도·기여의 범위를 지켰다. 2건은 메모에서 밝히지 않은 대시보드 이용자를 팀으로 특정했다. |
 
 ## 직접 검산하기
