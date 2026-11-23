@@ -101,6 +101,8 @@ def verify_history():
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Run the verifier with Python assertions enabled (omit -O and PYTHONOPTIMIZE).")
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--history",action="store_true",help="Also compare protocols against their recorded Git commits")
     args=ap.parse_args()
@@ -125,6 +127,8 @@ def main():
         if crosscheck.exists():
             run(crosscheck)
     run("verify_reviews.py")
+    run("evidence_index.py", "--check")
+    run("inspect_turn.py", "--audit")
     verify_links()
     verify_model_settings()
     if args.history:

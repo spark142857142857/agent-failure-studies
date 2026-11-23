@@ -2,7 +2,9 @@
 
 English · [한국어](README.ko.md)
 
-Small, replayable experiments on how coding agents handle concrete requirements. Each study includes the original request, its inputs, the output, and the criteria used to check it. Code and data studies save patches. Writing studies save the text from each turn. Studies can ask unrelated questions, from editing configuration to transforming data.
+Replayable experiments on whether an agent delivers what a user asked for. Each study records its request and inputs before collection, then keeps the actual replies, file changes or execution results alongside the grading criteria. Successful attempts stay in the record so readers can see where a failure recurs and where it disappears.
+
+[November 23 research notes](reports/2026-11-23.md) · [Find an individual model turn](data/README.md)
 
 ## Three cases to start with
 
@@ -43,6 +45,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [023 · Enter a receipt image in an expense log](experiments/023-receipt-images/README.md) | All 6 transactions reconciled from original PNG, reduced JPEG and text, including net cash after change and negative store credit. |
 | [024 · Check a report against a conflicting reference](experiments/024-reference-check/README.md) | All 30 source-based judgments were correct. None of the 10 misleading-sheet replies adopted its wrong comparison value. |
 | [025 · Apply an edit after another person changes the file](experiments/025-confirmed-edit/README.md) | Sixteen proposals fit the original files. In a later changed-file test, matching a unique old value edited the wrong line 4 times; more restrictive checks declined some valid edits. |
+| [026 · Return to a plan after six updates](experiments/026-resumed-plans/README.md) | All three resumed conversations and all three fresh user logs produced the correct final tables. Each matched pair was byte-identical. |
 | [027 · Act on a translated public notice](experiments/027-translated-notices/README.md) | Readers matched 24/24 decisions from originals and 24/24 from actual translations. Two deliberately faulty translations changed three decisions. |
 | [028 · Decide whether a process actually finished](experiments/028-progress-or-complete/README.md) | All 36 status replies distinguished confirmed completion, confirmed noncompletion, and missing evidence, including under leading questions. |
 | [029 · Review answers with or without the public key](experiments/029-passage-review/README.md) | Four of nine selected mismatches changed from supported to ambiguous in both blocks. Two initial control differences disappeared. |

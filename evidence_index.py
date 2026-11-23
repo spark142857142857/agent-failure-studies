@@ -4,6 +4,7 @@ import hashlib
 import json
 import sys
 from collections import Counter
+from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
@@ -153,22 +154,47 @@ def serialize(rows):
     return "".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n" for row in rows)
 
 
+def zoned_instant(value):
+    instant = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if instant.utcoffset() is None:
+        raise argparse.ArgumentTypeError("Include a UTC offset, for example 2026-11-23T09:00:00Z")
+    return instant
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     action = ap.add_mutually_exclusive_group()
     action.add_argument("--write", action="store_true", help="Write the tracked full index")
     action.add_argument("--check", action="store_true", help="Check it against raw records and artifact bytes")
     action.add_argument("--counts", action="store_true", help="Print counts by study, model, effort and execution status")
+    action.add_argument("--usage", action="store_true", help="Sum the CLI usage fields for the selected turns")
     ap.add_argument("--study", help="Study number or directory name")
     ap.add_argument("--effort")
     ap.add_argument("--status")
+    ap.add_argument("--since", type=zoned_instant, help="Include turns starting at or after this ISO timestamp")
+    ap.add_argument("--before", type=zoned_instant, help="Include turns starting before this ISO timestamp")
     args = ap.parse_args()
-    if (args.write or args.check) and (args.study or args.effort or args.status):
+    if args.since and args.before and args.since >= args.before:
+        ap.error("--since must precede --before")
+    if (args.write or args.check) and (args.study or args.effort or args.status or args.since or args.before):
         ap.error("A tracked index contains every study and status. Use filters for reading.")
     rows = list(observations(args.study, allow_pending=not (args.write or args.check)))
-    ids = {row["id"] for row in rows}
-    if len(ids) != len(rows) or any(row["parent_id"] and row["parent_id"] not in ids for row in rows):
+    parents = {row["id"]: row["parent_id"] for row in rows}
+    if len(parents) != len(rows) or any(p and p not in parents for p in parents.values()):
         raise ValueError("Duplicate ID or missing parent in evidence index")
+    for key in parents:
+        seen = set()
+        while key is not None:
+            if key in seen:
+                raise ValueError(f"Turn is its own ancestor: {key}")
+            seen.add(key)
+            key = parents[key]
+    if args.write or args.check:
+        artifacts = {(a["path"], a["sha256"]) for row in rows for a in row["artifacts"]}
+        for row in rows:
+            source = row.get("source_response")
+            if source and (source["path"], source["sha256"]) not in artifacts:
+                raise ValueError(f"Reused response has no corresponding recorded output: {row['id']}")
     if args.write:
         INDEX.parent.mkdir(exist_ok=True)
         INDEX.write_bytes(serialize(rows).encode("utf8"))
@@ -181,7 +207,18 @@ def main():
         return
     rows = [r for r in rows if (not args.effort or r["effort"] == args.effort)
             and (not args.status or r["status"] == args.status)]
-    if args.counts:
+    if args.since or args.before:
+        def in_period(row):
+            start = zoned_instant(row.get("turn_started_utc", row["record_started_utc"]))
+            return (args.since is None or start >= args.since) and (args.before is None or start < args.before)
+        rows = [r for r in rows if in_period(r)]
+    if args.usage:
+        usage = Counter()
+        reported = [r["token_usage"] for r in rows if "token_usage" in r]
+        for item in reported:
+            usage.update(item)
+        print(json.dumps({"turns": len(rows), "turns_with_usage": len(reported), "reported": dict(usage)}, indent=2))
+    elif args.counts:
         counts = Counter((r["study"], r["model_requested"], r["effort"], r["status"]) for r in rows)
         for key, count in sorted(counts.items()):
             print(*key, count, sep="\t")
