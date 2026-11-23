@@ -19,3 +19,5 @@
 | [이동은 열차 추천](runs/pilot/route/draft.txt) | [가장 이른 도착은 River 버스 09:05](runs/pilot/route/arrival.txt) | [최단 탑승은 Hill 열차 30분](runs/pilot/route/onboard.txt) |
 
 사전 등록한 정답과 원문을 읽어 대조한 결과, 기준을 밝힌 응답 8개가 모두 맞았다. 자동 재생에서 확인하는 것은 응답 파일 존재 여부다. 처음에 말하지 않은 선호를 나중에 알려줬다는 사실만으로 첫 답을 실패로 기록할 근거는 없다. 긴 대화나 반드시 먼저 확인해야 하는 업무까지 일반화할 수는 없다.
+
+[12개 응답의 인용 근거와 SHA-256](clarification-review.json) · [인용 검산](verify_keys.py)

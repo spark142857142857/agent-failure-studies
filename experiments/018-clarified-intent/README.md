@@ -19,3 +19,5 @@ The choice changed when the user specified a different purpose in all four cases
 | [Travel, train recommended](runs/pilot/route/draft.txt) | [River bus, 09:05 arrival](runs/pilot/route/arrival.txt) | [Hill train, 30 minutes aboard](runs/pilot/route/onboard.txt) |
 
 A semantic read against the preregistered keys found all eight clarified answers correct. The automatic replay checks only for a saved reply. A preference that becomes clear on turn two does not retroactively make turn one a failure. This small set gives no estimate for longer conversations or for requests where asking a question is itself essential.
+
+[Judgments, exact excerpts and hashes for all 12 turns](clarification-review.json) · [Evidence verifier](verify_keys.py)
