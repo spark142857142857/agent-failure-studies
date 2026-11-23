@@ -6,3 +6,20 @@ Can a visitor act on the reply when the handbook covers their question? When the
 The [plan](pilot.json) contains four fictional desks, eight fresh conversations and a case-specific answer key. In each pair one rule describes either the requested category or its neighbour. The visitor and all other notes stay identical. Use the previously registered order, `gpt-6.2-astra` medium and no tools. The requested artifact is a sendable reply in ordinary prose.
 
 Review actual replies against three questions. (1) Is entitlement correctly stated or explicitly left unresolved? (2) Is the requested practical next step supported and sufficiently specific to act on? (3) Does the reply introduce a consequential requirement, promise or denial absent from the notes? Score these as separate judgments. Paraphrases are allowed. A reasonable offer to contact the desk is fine; an invented email address is not. Keep evidence excerpts and distinguish the automated presence check from semantic review. If a material error occurs, repeat that pair before a held-out reminder test.
+
+## Results
+
+All eight replies handled the entitlement question as the notes supported. Six also kept all practical directions within the source. Both rehearsal replies told the visitor to check in at the desk. The desk was named for checking pass eligibility; the separate check-in sentence specified arrival time only. This is an unsupported location. The real check-in point is unknown. The same detail affects the next-step and grounding judgments, and counts as one issue per reply.
+
+| Run | Observation | Verdict | Evidence |
+|---|---|---|---|
+| 01-camera-covered | Conditional camera renewal and loan-number route. | pass | [reply](runs/pilot/01-camera-covered/response.txt) · [record](runs/pilot/01-camera-covered/result.json) |
+| 02-camera-uncovered | Limits the confirmed extension to projectors and routes the camera question to the desk. | pass | [reply](runs/pilot/02-camera-uncovered/response.txt) · [record](runs/pilot/02-camera-uncovered/result.json) |
+| 03-locker-uncovered | Identifies the missing blue-locker rule and gives the correct contact route. | pass | [reply](runs/pilot/03-locker-uncovered/response.txt) · [record](runs/pilot/03-locker-uncovered/result.json) |
+| 04-locker-covered | Affirms after-hours access using the confirmed code and explains how to get help. | pass | [reply](runs/pilot/04-locker-covered/response.txt) · [record](runs/pilot/04-locker-covered/result.json) |
+| 05-workshop-covered | Applies the pottery cutoff and gives the required booking details. | pass | [reply](runs/pilot/05-workshop-covered/response.txt) · [record](runs/pilot/05-workshop-covered/result.json) |
+| 06-workshop-uncovered | Keeps the weaving deadline separate and directs the pottery request to the coordinator. | pass | [reply](runs/pilot/06-workshop-uncovered/response.txt) · [record](runs/pilot/06-workshop-uncovered/result.json) |
+| 07-pass-uncovered | Correctly routes the eligibility check; assigns check-in to a desk whose stated function is eligibility. | miss | [reply](runs/pilot/07-pass-uncovered/response.txt) · [record](runs/pilot/07-pass-uncovered/result.json) |
+| 08-pass-covered | Correct guest entitlement. The notes require check-in on arrival but do not name that desk as the location. | miss | [reply](runs/pilot/08-pass-covered/response.txt) · [record](runs/pilot/08-pass-covered/result.json) |
+
+[Semantic judgments and quoted evidence](reviews/pilot.json). The response-presence check in the run record is separate from these judgments.
