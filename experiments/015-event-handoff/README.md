@@ -1,0 +1,6 @@
+# 015 · Turning an event handoff into two usable documents
+English · [한국어](README.ko.md)
+
+The earlier studies separated editing a notice, tracking assigned work and answering from notes. This study combines the jobs a coordinator actually hands off. From four short source documents, write the attendee email and the organizer's outstanding checklist. One packet is in English and one in Korean. Each has a confirmed and a pending version of the latest decision. Earlier notices and staff conversations stay fixed. Language is not a comparison condition.
+
+The [source packets](packet) and [registered plan](pilot.json) supply dates, venue or time changes, registration, attendee equipment, two open staff assignments, completed work and an internal reference. Four fresh conversations request `gpt-6.2-astra` medium. Review the public essentials, use of the current decision, audience separation, completeness of the two assignments including deadlines, and exclusion of old work or invented tasks. A potential venue/time change belongs in the internal handoff only while pending. Practical paraphrases are allowed. Link judgments to actual passages. If one guide loses information, repeat the same pair before changing the workflow.

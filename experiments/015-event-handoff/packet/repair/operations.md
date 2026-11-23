@@ -1,0 +1,2 @@
+# Note from the event coordinator
+The West Room booking remains in force unless the venue office signs a transfer to Workshop 2 at Lantern Hall. A staff chat about available space does not change the booking. A transfer would change the location only. Times, booking deadline, attendee equipment and the sign-in plan would stay as printed. If the new room is still awaiting approval, mention that privately so the next coordinator knows why the foyer sign may need another check. The two owners above still have their jobs in either case.
