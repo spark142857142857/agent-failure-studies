@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from evidence_index import protocol_for
 
 ROOT = Path(__file__).resolve().parent
 
@@ -40,9 +41,6 @@ def verify_text_study(study):
             if r["status"] not in ("completed","interrupted"):
                 raise ValueError(f"Pending run: {record}")
         run("text_trials.py","replay",study.name,"--batch",batch.name)
-    crosscheck=study/"verify_keys.py"
-    if crosscheck.exists():
-        run(crosscheck)
 
 
 def verify_links():
@@ -61,15 +59,7 @@ def verify_history():
     for study in sorted((ROOT/"experiments").iterdir()):
         for result in results_for(study):
             record=json.loads(result.read_text(encoding="utf-8"))
-            prefix,*rest=result.relative_to(study).parts
-            if prefix=="snapshot-runs":
-                plan=study/"protocol.snapshot.json"
-            elif prefix=="follow-up-runs":
-                plan=study/"protocol.follow-up.json"
-            elif len(rest)==3:
-                plan=study/(rest[0]+".json")
-            else:
-                plan=study/"protocol.json"
+            plan=protocol_for(study,result)
             commit=record["protocol_commit"]
             if not re.fullmatch(r"[a-f0-9]{40,64}",commit):
                 raise ValueError(f"Invalid protocol commit: {result}")
@@ -104,6 +94,9 @@ def main():
             run(study/"verify.py")
         else:
             verify_text_study(study)
+        crosscheck=study/"verify_keys.py"
+        if crosscheck.exists():
+            run(crosscheck)
     run("verify_reviews.py")
     verify_links()
     if args.history:
