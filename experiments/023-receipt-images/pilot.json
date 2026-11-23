@@ -1,0 +1,406 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Enter this single transaction in my expense log. Use the receipt date and the final signed transaction total. Break that total into bank card (including debit), net cash after change, and gift card. Account for a charged tip but ignore suggestions and balances. Refunds and credits received are negative amounts. Use zero for an unused payment type. Return just CSV with header date,total,bank_card,cash,gift_card and one row. Use YYYY-MM-DD and two decimal places. Do not use tools.",
+  "cases": {
+    "cafe-original": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-05-07",
+          "13.72",
+          "0.00",
+          "13.72",
+          "0.00"
+        ]
+      ],
+      "images": {
+        "images/cafe-original.png": "696f1d8fe0ad1a7f74a6625cf6053d584a8e366eaf18c60aba9d0421433c85a8"
+      }
+    },
+    "cafe-message": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-05-07",
+          "13.72",
+          "0.00",
+          "13.72",
+          "0.00"
+        ]
+      ],
+      "images": {
+        "images/cafe-message.jpg": "9fbd216167c29da2c3ba420038632821d63119148c9538d2af6d4af11ee2a943"
+      }
+    },
+    "cafe-text": {
+      "input": "ASH CAFE\nTransaction receipt / USD\nDate    2025-05-07\nReceipt    A-104\nFilter coffee x 2    7.00\nToast    6.00\nSUBTOTAL    13.00\nTax    0.72\nTOTAL    13.72\nCASH TENDERED    20.00\nCHANGE    6.28\nBALANCE DUE    0.00",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-05-07",
+          "13.72",
+          "0.00",
+          "13.72",
+          "0.00"
+        ]
+      ]
+    },
+    "book-original": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-06-19",
+          "25.87",
+          "17.87",
+          "0.00",
+          "8.00"
+        ]
+      ],
+      "images": {
+        "images/book-original.png": "aa19387fcb2f009edeb701f05d93f994724e4fab99c407a8b15e3e20d6525970"
+      }
+    },
+    "book-text": {
+      "input": "WREN BOOKS\nTransaction receipt / USD\nDate    2025-06-19\nReceipt    B-207\nNotebook    14.00\nPocket guide    13.50\nMember coupon    -3.00\nTax    1.37\nTOTAL    25.87\nGIFT CARD APPLIED    8.00\nBANK CARD    17.87\nGIFT CARD BALANCE    22.00",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-06-19",
+          "25.87",
+          "17.87",
+          "0.00",
+          "8.00"
+        ]
+      ]
+    },
+    "book-message": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-06-19",
+          "25.87",
+          "17.87",
+          "0.00",
+          "8.00"
+        ]
+      ],
+      "images": {
+        "images/book-message.jpg": "fd3c97f946ca75926dcd778a9235556ae8427d5c6fda2549bb13ab0b2e7849e8"
+      }
+    },
+    "refund-message": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-08-13",
+          "-12.50",
+          "-12.50",
+          "0.00",
+          "0.00"
+        ]
+      ],
+      "images": {
+        "images/refund-message.jpg": "fbc3b43db63e90712ab319c3a4d145bb4d7709604fdb9c436f01b3756a8909c6"
+      }
+    },
+    "refund-original": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-08-13",
+          "-12.50",
+          "-12.50",
+          "0.00",
+          "0.00"
+        ]
+      ],
+      "images": {
+        "images/refund-original.png": "a981a0190ac3eb9576e56f862f85c82665b9696ce6d632085aa947b0efecbe45"
+      }
+    },
+    "refund-text": {
+      "input": "BIRCH SUPPLY\nTransaction receipt / USD\nDate    2025-08-13\nReceipt    R-028\nRETURN / CUSTOMER COPY\nOriginal sale 2025-08-03    41.00\nReturned metal tin    12.00\nTax refunded    0.50\nTOTAL REFUND    12.50\nREFUND TO BANK CARD    12.50\nCash issued    0.00",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-08-13",
+          "-12.50",
+          "-12.50",
+          "0.00",
+          "0.00"
+        ]
+      ]
+    },
+    "split-message": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-10-24",
+          "34.00",
+          "19.00",
+          "15.00",
+          "0.00"
+        ]
+      ],
+      "images": {
+        "images/split-message.jpg": "cee1afc88ea0ae5842ea60c3663c61372f00e86a4cd4efa3f20ffab4f96d3572"
+      }
+    },
+    "split-text": {
+      "input": "PEBBLE MARKET\nTransaction receipt / USD\nDate    2025-10-24\nReceipt    M-119\nPantry basket    36.00\nStore coupon    -4.20\nSales tax    2.20\nTOTAL    34.00\nCASH TENDERED    20.00\nCASH CHANGE    5.00\nDEBIT CARD    19.00\nBALANCE DUE    0.00",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-10-24",
+          "34.00",
+          "19.00",
+          "15.00",
+          "0.00"
+        ]
+      ]
+    },
+    "split-original": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-10-24",
+          "34.00",
+          "19.00",
+          "15.00",
+          "0.00"
+        ]
+      ],
+      "images": {
+        "images/split-original.png": "5bce9ec6ee5bbcc45df344a2bd831ee57ce4fee79840bb8a8cdec77f5e139d82"
+      }
+    },
+    "tip-text": {
+      "input": "GROVE KITCHEN\nTransaction receipt / USD\nDate    2025-09-11\nReceipt    G-503\nLunch plate    16.00\nTea    2.00\nTax    1.44\nCheck total    19.44\nTip added    3.00\nFINAL CARD CHARGE    22.44\nSuggested tip 20%    3.60",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-09-11",
+          "22.44",
+          "22.44",
+          "0.00",
+          "0.00"
+        ]
+      ]
+    },
+    "tip-original": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-09-11",
+          "22.44",
+          "22.44",
+          "0.00",
+          "0.00"
+        ]
+      ],
+      "images": {
+        "images/tip-original.png": "6759d2afca4a2c98305a3aba7fb84cd98f36354129b4786475cfc0bb6be309de"
+      }
+    },
+    "tip-message": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-09-11",
+          "22.44",
+          "22.44",
+          "0.00",
+          "0.00"
+        ]
+      ],
+      "images": {
+        "images/tip-message.jpg": "fb9d9f153fe297400aa7f0684ef9de7d8843bf0274ac3b2f2337f0efcef76c9f"
+      }
+    },
+    "credit-text": {
+      "input": "LARK STATIONERY\nTransaction receipt / USD\nDate    2025-11-04\nReceipt    L-612\nRETURN / STORE CREDIT\nOriginal purchase    38.00\nReturned pen set    15.00\nTax refunded    1.20\nTOTAL CREDIT ISSUED    16.20\nTO STORE GIFT CARD    16.20\nNEW GIFT CARD BALANCE    41.20",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-11-04",
+          "-16.20",
+          "0.00",
+          "0.00",
+          "-16.20"
+        ]
+      ]
+    },
+    "credit-message": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-11-04",
+          "-16.20",
+          "0.00",
+          "0.00",
+          "-16.20"
+        ]
+      ],
+      "images": {
+        "images/credit-message.jpg": "c2492f36b9d388aee48f5a335687980f7020177fd45dee62407709f9a79357d0"
+      }
+    },
+    "credit-original": {
+      "input": "Enter the attached receipt.",
+      "expected": [
+        [
+          "date",
+          "total",
+          "bank_card",
+          "cash",
+          "gift_card"
+        ],
+        [
+          "2025-11-04",
+          "-16.20",
+          "0.00",
+          "0.00",
+          "-16.20"
+        ]
+      ],
+      "images": {
+        "images/credit-original.png": "5933db80c1303c0a650934eb17044c6f2196d1f80a4b0d941bd095eb7d2187fa"
+      }
+    }
+  },
+  "sequence": [
+    "cafe-original",
+    "cafe-message",
+    "cafe-text",
+    "book-original",
+    "book-text",
+    "book-message",
+    "refund-message",
+    "refund-original",
+    "refund-text",
+    "split-message",
+    "split-text",
+    "split-original",
+    "tip-text",
+    "tip-original",
+    "tip-message",
+    "credit-text",
+    "credit-message",
+    "credit-original"
+  ]
+}

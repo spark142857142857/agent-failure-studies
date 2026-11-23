@@ -58,10 +58,13 @@ def assess(response, answer, kind):
         return {"header": False, "rows": False}
 
 
-def execute(prompt, plan):
+def execute(prompt, plan, images=()):
     command = ["codex", "exec", "--ephemeral", "--ignore-user-config", "--skip-git-repo-check",
                "-m", plan["model"], "-c", f'model_reasoning_effort="{plan["effort"]}"',
-               "-s", "read-only", "--json", "-"]
+               "-s", "read-only", "--json"]
+    for path in images:
+        command.extend(["--image", str(path)])
+    command.append("-")
     started = time.monotonic()
     events = []
     first_seen = {}
@@ -124,9 +127,16 @@ def main():
         output = folder / "response.txt"
         prompt, expected = evidence(study,spec,key)
         digest = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+        images = spec["cases"][key].get("images", {})
+        paths = []
+        for name, expected_hash in images.items():
+            path = (study / name).resolve()
+            if not path.is_relative_to(study.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest() != expected_hash:
+                raise ValueError(f"Attachment mismatch: {name}")
+            paths.append(path)
         if args.action == "replay":
             r = read(record)
-            if digest != r["prompt_sha256"]:
+            if digest != r["prompt_sha256"] or r.get("images", {}) != images:
                 raise ValueError(f"Prompt mismatch for {folder.name}")
             if r["status"] == "completed":
                 scores = assess(output.read_bytes().decode("utf-8"),expected,spec["kind"])
@@ -137,8 +147,10 @@ def main():
             r = {"case": key, "model_requested": spec["model"], "effort": spec["effort"],
                  "protocol_commit": commit, "cli": version, "prompt_sha256": digest,
                  "started_utc": datetime.now(timezone.utc).isoformat(), "status": "started"}
+            if images:
+                r["images"] = images
             save(record,r)
-            reply, info = execute(prompt,spec)
+            reply, info = execute(prompt,spec,paths)
             r.update(info)
             if reply is not None:
                 output.write_bytes(reply.encode("utf-8"))
