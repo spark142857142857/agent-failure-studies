@@ -73,7 +73,7 @@ def main():
     ap.add_argument("id", help="Turn ID from evidence_index.py")
     ap.add_argument("--source", type=Path, help="Original official SQuAD2 dev file for a public passage")
     args = ap.parse_args()
-    row = next((r for r in observations(args.id.split("/")[0]) if r["id"] == args.id), None)
+    row = next((r for r in observations(args.id.split("/")[0],allow_pending=True) if r["id"] == args.id), None)
     if row is None:
         ap.error("Unknown turn ID. List IDs with python evidence_index.py --study NNN.")
     data = expand(row, args.source)

@@ -21,7 +21,9 @@ def read(path):
 
 
 def save(path, data):
-    path.write_bytes((json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    pending = path.with_name(path.name + ".tmp")
+    pending.write_bytes((json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    pending.replace(path)
 
 
 def grade(response, answer, kind):

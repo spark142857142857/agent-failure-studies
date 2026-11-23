@@ -58,7 +58,7 @@ def evaluations(study, batch, run, stage):
     return found
 
 
-def observations(study_filter=None):
+def observations(study_filter=None, allow_pending=False):
     for study in sorted((ROOT / "experiments").iterdir()):
         if study_filter and study_filter not in (study.name, study.name.split("-")[0]):
             continue
@@ -72,7 +72,7 @@ def observations(study_filter=None):
             for stage, turn in stages.items():
                 if turn["status"] == "not_started":
                     continue
-                if turn["status"] == "started":
+                if turn["status"] == "started" and not allow_pending:
                     raise ValueError(f"Open run has no final status: {record}")
                 if stage == "single":
                     outputs = [p for p in (folder / "response.txt", folder / "reply.txt", folder / "change.patch")
@@ -127,7 +127,7 @@ def main():
     args = ap.parse_args()
     if (args.write or args.check) and (args.study or args.effort or args.status):
         ap.error("A tracked index contains every study and status. Use filters for reading.")
-    rows = list(observations(args.study))
+    rows = list(observations(args.study, allow_pending=not (args.write or args.check)))
     ids = {row["id"] for row in rows}
     if len(ids) != len(rows) or any(row["parent_id"] and row["parent_id"] not in ids for row in rows):
         raise ValueError("Duplicate ID or missing parent in evidence index")
