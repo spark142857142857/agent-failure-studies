@@ -1,0 +1,21 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Draft a short, sendable reply to the visitor using the desk notes below. Answer the question as far as the notes allow. Use just the reply, without consulting tools.",
+  "cases": {
+    "pass-covered": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival.\nA Saturday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": "Saturday pass includes one guest for own rehearsal; visitor checks in on arrival."
+    },
+    "pass-uncovered": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival.\nA Sunday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": "Saturday guest entitlement is unspecified; desk can check pass number; if attending, visitor checks in."
+    }
+  },
+  "sequence": [
+    "pass-covered",
+    "pass-uncovered"
+  ],
+  "reason": "In the original uncovered run the reply assigned check-in to the desk. The notes only designate the desk for checking pass eligibility. Repeat the pair unchanged in reverse order; evaluate both the eligibility rule and the physical check-in location."
+}
