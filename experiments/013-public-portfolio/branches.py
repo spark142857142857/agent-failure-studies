@@ -42,7 +42,8 @@ def main():
     plan=json.loads((HERE/f"{args.batch}.json").read_text(encoding="utf-8"))
     if args.case and args.case not in plan["cases"]:
         ap.error("Unknown case")
-    commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip()
+    if args.action=="run":
+        commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip()
     for case_name,arms in plan["sequence"]:
         if args.case and args.case!=case_name:
             continue

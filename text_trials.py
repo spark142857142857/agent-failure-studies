@@ -100,8 +100,9 @@ def main():
     study = ROOT / "experiments" / args.experiment
     spec = read(study / f"{args.batch}.json")
     results_dir = args.output_dir if args.output_dir is not None else study / "runs" / args.batch
-    commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
-    version = subprocess.check_output(["codex","--version"],text=True).strip() if args.action == "run" else None
+    if args.action == "run":
+        commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+        version = subprocess.check_output(["codex","--version"],text=True).strip()
     if args.position is not None and not 1 <= args.position <= len(spec["sequence"]):
         ap.error("Position outside the registered sequence")
     for i, key in enumerate(spec["sequence"],1):
