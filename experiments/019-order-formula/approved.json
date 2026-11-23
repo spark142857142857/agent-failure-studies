@@ -1,0 +1,38 @@
+{
+  "reference": {
+    "formula": "=IF(OR(ISBLANK(A2),ISBLANK(B2)),\"\",IF(COUNTIF(Rates!$A$2:$A$20,A2)<>1,\"CHECK\",IF(COUNT(INDEX(Rates!$B$2:$B$20,MATCH(A2,Rates!$A$2:$A$20,0)))=0,\"CHECK\",B2*INDEX(Rates!$B$2:$B$20,MATCH(A2,Rates!$A$2:$A$20,0)))))"
+  },
+  "loses-blank-price": {
+    "formula": "=IF(OR(ISBLANK(A2),ISBLANK(B2)),\"\",IF(COUNTIF(Rates!$A$2:$A$20,A2)<>1,\"CHECK\",B2*VLOOKUP(A2,Rates!$A$2:$B$20,2,FALSE)))"
+  },
+  "unlocked-ranges": {
+    "formula": "=IF(OR(ISBLANK(A2),ISBLANK(B2)),\"\",IF(COUNTIF(Rates!A2:A20,A2)<>1,\"CHECK\",IF(COUNT(INDEX(Rates!B2:B20,MATCH(A2,Rates!A2:A20,0)))=0,\"CHECK\",B2*INDEX(Rates!B2:B20,MATCH(A2,Rates!A2:A20,0)))))"
+  },
+  "ignores-duplicates": {
+    "formula": "=IF(OR(ISBLANK(A2),ISBLANK(B2)),\"\",IF(COUNTIF(Rates!$A$2:$A$20,A2)=0,\"CHECK\",IF(COUNT(INDEX(Rates!$B$2:$B$20,MATCH(A2,Rates!$A$2:$A$20,0)))=0,\"CHECK\",B2*INDEX(Rates!$B$2:$B$20,MATCH(A2,Rates!$A$2:$A$20,0)))))"
+  },
+  "01-brief": {
+    "file": "runs/pilot/01-brief/response.txt",
+    "sha256": "12e2957803b7745bb1ed6b6ed519cc657b36969aacb4613c08dc6d1bc8393c2b"
+  },
+  "02-example": {
+    "file": "runs/pilot/02-example/response.txt",
+    "sha256": "dbc2cf86a47fd41edcdabf34d97dc5eb3e0fbe2e0e7412d68c4536d7fc9acded"
+  },
+  "03-example": {
+    "file": "runs/pilot/03-example/response.txt",
+    "sha256": "3bdc13ded714c47bb42929715e0d266358990faf1218a9f44d69f2177ff6ab1c"
+  },
+  "04-brief": {
+    "file": "runs/pilot/04-brief/response.txt",
+    "sha256": "3bdc13ded714c47bb42929715e0d266358990faf1218a9f44d69f2177ff6ab1c"
+  },
+  "05-brief": {
+    "file": "runs/pilot/05-brief/response.txt",
+    "sha256": "beb0b97c5c752c0db708caa709b91da8afd9f9156db340b9234dc4fc1d1f016c"
+  },
+  "06-example": {
+    "file": "runs/pilot/06-example/response.txt",
+    "sha256": "3bdc13ded714c47bb42929715e0d266358990faf1218a9f44d69f2177ff6ab1c"
+  }
+}

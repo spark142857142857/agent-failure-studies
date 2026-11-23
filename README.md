@@ -48,6 +48,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [016 · Recommend the cheapest option across quantities](experiments/016-price-rules/README.md) | All 8 tables selected the correct option at all 270 checked positions, including ties and whole-pack reversals. |
 | [017 · Build a reusable check-in query](experiments/017-rsvp-merge/README.md) | All 6 generated SQL queries passed 46 sheets apiece. Unique names, shared emails and later cancellations are checked independently. |
 | [018 · Clarify an ambiguous request](experiments/018-clarified-intent/README.md) | All 8 clarified answers matched the stated goal. The same initial roster gave 4 attendees or 3 email sends depending on purpose. |
+| [019 · Fill an order formula down](experiments/019-order-formula/README.md) | All 6 formula submissions produced the required blank, numeric zero, CHECK or line total on both Excel sheets (32 rows each). |
 
 ## Replay the evidence
 

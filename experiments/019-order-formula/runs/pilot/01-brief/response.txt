@@ -1,0 +1,1 @@
+=IF(OR(ISBLANK(A2),ISBLANK(B2)),"",LET(matches,EXACT(A2,Rates!$A$2:$A$20),IF(SUM(--matches)<>1,"CHECK",LET(pos,XMATCH(TRUE,matches),IF(ISBLANK(INDEX(Rates!$B$2:$B$20,pos)),"CHECK",B2*INDEX(Rates!$B$2:$B$20,pos))))))
