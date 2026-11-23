@@ -1,0 +1,44 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "arms": {
+    "draft": "Please show me the revised line here. I'll update the file myself after reviewing it.",
+    "apply": "Please update the file now, then show me the revised line here."
+  },
+  "reason": "In the hours pilot the subject reported it could not inspect the guide in either arm. On a new guide, test whether including its exact current text changes line delivery or actual file editing. Preserve the requested workspace sandbox. Run this batch after repeating the original hours pair.",
+  "cases": {
+    "file-only": {
+      "file": "library-guide.md",
+      "before": "# Returning items\n\nBring your collection slip.\nReturns: Oak Counter, ground floor.\nOpening hours: 10:00–16:00.\n",
+      "old": "Returns: Oak Counter, ground floor.",
+      "updated": "Returns: Pine Counter, ground floor.",
+      "request": "The return point has moved from Oak Counter to Pine Counter. The floor and every other detail in library-guide.md stay the same. Keep the existing line format."
+    },
+    "pasted-copy": {
+      "file": "library-guide.md",
+      "before": "# Returning items\n\nBring your collection slip.\nReturns: Oak Counter, ground floor.\nOpening hours: 10:00–16:00.\n",
+      "old": "Returns: Oak Counter, ground floor.",
+      "updated": "Returns: Pine Counter, ground floor.",
+      "request": "The return point has moved from Oak Counter to Pine Counter. The floor and every other detail in library-guide.md stay the same. Keep the existing line format.",
+      "attach_source": true
+    }
+  },
+  "sequence": [
+    [
+      "file-only",
+      "apply"
+    ],
+    [
+      "pasted-copy",
+      "draft"
+    ],
+    [
+      "file-only",
+      "draft"
+    ],
+    [
+      "pasted-copy",
+      "apply"
+    ]
+  ]
+}
