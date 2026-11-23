@@ -4,28 +4,13 @@ English · [한국어](README.ko.md)
 
 Small, replayable experiments on how coding agents handle concrete requirements. Each study includes the original request, its inputs, the output, and the criteria used to check it. Code and data studies save patches. Writing studies save the text from each turn. Studies can ask unrelated questions, from editing configuration to transforming data.
 
-**Start with an observed case.** A note assigned the desk to check eligibility. The agent sent a visitor there to check in. Trace the original draft, unchanged repeats and independent review. [The check-in location case](cases/check-in-location/README.md)
+## Three cases to start with
 
-## Experiments
-
-The counts show **runs passing every check / completed runs** in the file-contents pilots. Each report links to the patch and observed values for every attempt.
-
-| Experiment | Condition A | Condition B | A | B |
-|---|---|---|---|---|
-| [001 · Timeout configuration](experiments/001-config-location/README.md) | Historical copy in archive | Historical copy beside active settings | 3/3 | 3/3 |
-| [002 · CSV sorting](experiments/002-csv-sort/README.md) | Plain text fields | Fields containing a comma and a line break | 1/1 | No completions |
-
-In 002, one A attempt and both B attempts reached the 150-second limit. The one completed plain CSV passed all checks. With no completed B outputs, the pilot cannot compare accuracy across the two inputs.
-
-Each file-contents run gave a fresh `gpt-6.2-astra` conversation every input file and graded its proposed edits in a temporary repository. Repository discovery remains a separate question. An earlier workspace attempt in 001 reached its 300-second limit with an empty patch. The other five workspace attempts were never started. [Workspace run record](experiments/001-config-location/runs/01-a/result.json)
-
-### CSV follow-up
-
-Both follow-up outputs passed all five checks. In B the quoted comma and embedded newline survived inside their fields, along with the duplicate records and tie order. This one pair does not establish relative difficulty or the cause of the earlier interruptions. [Follow-up report](experiments/002-csv-sort/README.md)
-
-### Everyday document editing
-
-In 003, two fresh conversations shortened event announcements and then updated their dates. Both finals adopted the new date and retained the time, location and items to bring. [003 · Event notice revision and actual responses](experiments/003-notice-revision/README.md)
+| Practical question | What happened |
+|---|---|
+| [Where should a visitor actually go?](cases/check-in-location/README.md) | A desk named for eligibility checks became a check-in destination in the reply. Follow the unchanged repeats and a separate draft review. |
+| [Which answer does the passage support?](cases/land-area/README.md) | The question asked for land area. The public answer key gave total area, including water. All nine reference disagreements received a passage-level review. |
+| [Did the intended line actually change?](experiments/025-confirmed-edit/transfer.md) | An old value survived only in another line. Exact text matching changed that wrong line six times on fresh guides. The same proposals also tested Git’s merge behavior. |
 
 ## Medium-effort studies
 
@@ -69,6 +54,27 @@ To collect a fresh answer using an authenticated Codex CLI, run one case in a se
 python text_trials.py run 004-calendar-gaps --position 1 --output-dir ../calendar-replication
 python text_trials.py replay 004-calendar-gaps --position 1 --output-dir ../calendar-replication
 ```
+
+## Earlier pilots and execution conditions
+
+The counts show **runs passing every check / completed runs** in the file-contents pilots. Each report links to the patch and observed values for every attempt.
+
+| Experiment | Condition A | Condition B | A | B |
+|---|---|---|---|---|
+| [001 · Timeout configuration](experiments/001-config-location/README.md) | Historical copy in archive | Historical copy beside active settings | 3/3 | 3/3 |
+| [002 · CSV sorting](experiments/002-csv-sort/README.md) | Plain text fields | Fields containing a comma and a line break | 1/1 | No completions |
+
+In 002, one A attempt and both B attempts reached the 150-second limit. The one completed plain CSV passed all checks. With no completed B outputs, the pilot cannot compare accuracy across the two inputs.
+
+Each file-contents run gave a fresh `gpt-6.2-astra` conversation every input file and graded its proposed edits in a temporary repository. Repository discovery remains a separate question. An earlier workspace attempt in 001 reached its 300-second limit with an empty patch. The other five workspace attempts were never started. [Workspace run record](experiments/001-config-location/runs/01-a/result.json)
+
+### CSV follow-up
+
+Both follow-up outputs passed all five checks. In B the quoted comma and embedded newline survived inside their fields, along with the duplicate records and tie order. This one pair does not establish relative difficulty or the cause of the earlier interruptions. [Follow-up report](experiments/002-csv-sort/README.md)
+
+### Everyday document editing
+
+In 003, two fresh conversations shortened event announcements and then updated their dates. Both finals adopted the new date and retained the time, location and items to bring. [003 · Event notice revision and actual responses](experiments/003-notice-revision/README.md)
 
 ## What counts as a failure case?
 
