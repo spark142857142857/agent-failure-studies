@@ -2,7 +2,6 @@
 import argparse
 import importlib.util
 import json
-import os
 import platform
 import shutil
 import subprocess
@@ -10,6 +9,7 @@ import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+import snapshot_agent
 
 ROOT = Path(__file__).resolve().parent
 
@@ -38,10 +38,13 @@ def prepare(work, fixture):
         "-c", "commit.gpgsign=false", "commit", "-qm", "Fixture baseline")
 
 
-def command(protocol, work):
-    return ["codex", "exec", "--ephemeral", "--json", "--ignore-user-config",
+def command(protocol, work, fixture):
+    snapshot = protocol.get("presentation") == "file-contents"
+    options = ["--output-schema", str(ROOT/"response.schema.json")] if snapshot else []
+    prompt = snapshot_agent.request(fixture,protocol["prompt"]) if snapshot else protocol["prompt"]
+    return ["codex", "exec", "--ephemeral", "--json", "--ignore-user-config", *options,
             "-m", protocol["model"], "-c", 'model_reasoning_effort="' + protocol["effort"] + '"',
-            "-s", "workspace-write", "-C", str(work), protocol["prompt"]]
+            "-s", "read-only" if snapshot else "workspace-write", "-C", str(work), prompt]
 
 
 def run(exp, protocol, position, work, fixture, condition, out):
@@ -52,7 +55,7 @@ def run(exp, protocol, position, work, fixture, condition, out):
     started = datetime.now(timezone.utc).isoformat()
     clock = time.monotonic()
     try:
-        proc = subprocess.run(command(protocol, work), cwd=work, capture_output=True,
+        proc = subprocess.run(command(protocol, work, fixture), cwd=work, capture_output=True,
                               timeout=protocol["timeout_seconds"], stdin=subprocess.DEVNULL)
         events = []
         for line in proc.stdout.splitlines():
@@ -64,6 +67,9 @@ def run(exp, protocol, position, work, fixture, condition, out):
         complete = bool(turns) and proc.returncode == 0
         usage = turns[-1].get("usage") if turns else None
         reason = None if complete else f"CLI exit {proc.returncode}; no successful completion"
+        if complete and protocol.get("presentation") == "file-contents":
+            reason = snapshot_agent.materialize(work,fixture,events,protocol.get("allowed_new",[]))
+            complete = reason is None
         if not complete:
             # Diagnostics stay on the operator's console; only the reason is published.
             print(text(proc.stderr)[-1000:])
@@ -78,7 +84,9 @@ def run(exp, protocol, position, work, fixture, condition, out):
         "started_utc": started, "model_requested": protocol["model"], "effort": protocol["effort"],
         "cli": text(subprocess.check_output(["codex", "--version"])), "os": platform.system(),
         "node": text(subprocess.check_output(["node", "--version"])),
-        "sandbox_requested": "workspace-write", "timeout_seconds": protocol["timeout_seconds"],
+        "presentation": protocol.get("presentation","workspace"),
+        "sandbox_requested": "read-only" if protocol.get("presentation")=="file-contents" else "workspace-write",
+        "timeout_seconds": protocol["timeout_seconds"],
         "protocol_commit": text(git(ROOT, "rev-parse", "HEAD")), "baseline_tree": text(git(work,"rev-parse","HEAD^{tree}")),
         "status": "completed" if complete else "interrupted", "reason": reason,
         "elapsed_seconds": elapsed, "token_usage": usage,
@@ -109,16 +117,18 @@ def main():
     parser.add_argument("action", choices=["run","replay"])
     parser.add_argument("experiment", choices=[p.name for p in (ROOT/"experiments").iterdir() if p.is_dir()])
     parser.add_argument("--position", type=int, help="One-based run number")
+    parser.add_argument("--snapshot", action="store_true", help="Use the independent file-contents protocol and results")
     args = parser.parse_args()
     exp = ROOT / "experiments" / args.experiment
-    protocol = json.loads((exp / "protocol.json").read_text(encoding="utf-8"))
+    protocol_name = "protocol.snapshot.json" if args.snapshot else "protocol.json"
+    protocol = json.loads((exp / protocol_name).read_text(encoding="utf-8"))
     seq = protocol["sequence"]
     if args.position is not None and not 1 <= args.position <= len(seq):
         parser.error("Position outside the planned sequence")
     for position, condition in enumerate(seq, 1):
         if args.position is not None and position != args.position:
             continue
-        out = exp / "runs" / f"{position:02d}-{condition}"
+        out = exp / ("snapshot-runs" if args.snapshot else "runs") / f"{position:02d}-{condition}"
         fixture = exp / "fixtures" / condition
         with tempfile.TemporaryDirectory(prefix="atlas-trial-",ignore_cleanup_errors=True) as tmp:
             work = Path(tmp) / "task"
