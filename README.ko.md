@@ -34,7 +34,9 @@
 | [004 · 회의 시간](experiments/004-calendar-gaps/README.ko.md) | 8건 모두 일정을 만족하는 가장 이른 시각이었다. 다음 일정과 종료 시각이 맞닿는 경우도 포함했다. |
 | [005 · 회의록을 할 일 표로](experiments/005-meeting-actions/README.ko.md) | 8건 모두 확정된 업무와 제안을 구분하고 합의한 요일을 유지했다. |
 | [006 · 단체 주문 취합](experiments/006-group-orders/README.ko.md) | 추가·교체·취소를 반영한 한국어 주문표 8건이 모두 개인별 합계와 일치했다. |
+| [007 · 고객 문의 답장](experiments/007-support-replies/README.ko.md) | 8건 모두 자격은 맞혔다. 두 답장은 원문에 없는 체크인 장소를 데스크로 특정했다. |
 | [008 · 실측 표를 월별 요약으로](experiments/008-monthly-rain/README.ko.md) | 월별 8행이 SQL 검산과 일치했다. 7월에는 기준 미만인 두 관측값도 합계 106.7mm에 들어갔다. |
+| [009 · 문구 제안과 실제 파일 편집](experiments/009-draft-or-apply/README.ko.md) | 직접 수정 요청 2건을 포함해 파일럿 패치 4개가 비어 있었고, 완성된 수정 문구도 나오지 않았다. |
 
 ## 직접 검산하기
 
