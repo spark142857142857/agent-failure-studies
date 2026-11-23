@@ -12,3 +12,17 @@ Freeze the eight actual apply proposals. Run each through three host-side polici
 | Section snapshot | Materialize the proposal on the original, identify the one changed Markdown section, and require the current section under the same unique heading to equal the original section. Preserve the rest of the current file. |
 
 A current file and edits elsewhere or on a different line in the same section should still permit the requested change, preserving everything else. If the target has changed, flag a conflict and preserve the current file. In the fifth state the target has changed and its previous value appears in a new, unrelated line. Classify each outcome as saved correctly, conflict with file preserved as required, conservative refusal, or incorrect write. Preserve before/after bytes for incorrect writes. These policies use one quiescent file per trial and are compared on the same proposals.
+
+## Results
+
+| Policy | Correct saves | Required conflicts | Conservative refusals | Wrong writes |
+|---|---:|---:|---:|---:|
+| Exact quote | 24 | 12 | 0 | 4 |
+| Whole document | 8 | 16 | 16 | 0 |
+| Section snapshot | 16 | 16 | 8 | 0 |
+
+Each row covers the same eight proposals on five versions (40 trials). The four incorrect writes were two proposals for each of two guides. One changed the winter briefing time instead of the Saturday walk. The other changed spare-label retention instead of the kit return window. Snapshot checks prevented those writes but declined some otherwise valid updates.
+
+One proposal replaced 7 with 10. A collaborator had already changed the return window to 14 days and added a separate 7-day rule for spare labels. The quote still matched exactly once, so the editor **changed label retention to 10 days**.
+
+[One-character proposal](runs/pilot/03-return-apply-plain/response.txt) · [Read-back documents and diffs](changed-file-results.json) · [Executable policy comparison](changed_files.py)

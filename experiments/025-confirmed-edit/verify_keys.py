@@ -116,6 +116,9 @@ def main():
         target.write_bytes((json.dumps(results, indent=2, ensure_ascii=False)+"\n").encode())
     else:
         assert results == json.loads(target.read_text(encoding="utf8"))
+        from changed_files import evaluate
+        changed = json.loads((STUDY / "changed-file-results.json").read_text(encoding="utf8"))
+        assert changed == evaluate()
 
 
 if __name__ == "__main__":
