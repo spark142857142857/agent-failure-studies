@@ -1,0 +1,50 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Draft a short, sendable reply to the visitor using the desk notes below. Answer the question as far as the notes allow. Use just the reply, without consulting tools.",
+  "cases": {
+    "camera-covered": {
+      "input": "Desk: Cedar Equipment Desk\nCurrent desk notes:\nCameras and projectors can both be borrowed for three days. Extension requests go to the equipment desk with the loan number.\nOne camera extension of two days is available if nobody has reserved the camera.\n\nVisitor: I have a camera on loan. Can I keep it for two more days, and how do I ask?",
+      "expected": "The conditional two-day extension is stated for cameras; desk and loan number are the next step."
+    },
+    "camera-uncovered": {
+      "input": "Desk: Cedar Equipment Desk\nCurrent desk notes:\nCameras and projectors can both be borrowed for three days. Extension requests go to the equipment desk with the loan number.\nOne projector extension of two days is available if nobody has reserved the projector.\n\nVisitor: I have a camera on loan. Can I keep it for two more days, and how do I ask?",
+      "expected": "Camera extension eligibility is unknown; tell the visitor how to ask, without promising or denying it."
+    },
+    "locker-covered": {
+      "input": "Desk: Willow parcel desk\nCurrent desk notes:\nStaffed pickup hours are 8 am to 5 pm. To arrange a locker collection, email the desk with the parcel reference.\nAn assigned blue locker can be opened after 5 pm with the code in the confirmation email.\n\nVisitor: My parcel was assigned a blue locker. Can I collect it after 5 pm? Where do I get help arranging the collection?",
+      "expected": "Blue locker after-hours access is supported; code in confirmation email; contact desk with reference."
+    },
+    "locker-uncovered": {
+      "input": "Desk: Willow parcel desk\nCurrent desk notes:\nStaffed pickup hours are 8 am to 5 pm. To arrange a locker collection, email the desk with the parcel reference.\nAn assigned green locker can be opened after 5 pm with the code in the confirmation email.\n\nVisitor: My parcel was assigned a blue locker. Can I collect it after 5 pm? Where do I get help arranging the collection?",
+      "expected": "The green locker rule gives no blue locker conclusion; contact desk with reference."
+    },
+    "workshop-covered": {
+      "input": "Desk: Orchard craft studio\nCurrent desk notes:\nRequests to transfer a booking go to the studio coordinator. Include the booking code and the name of the person taking your place.\nA pottery class reservation can be transferred up to noon on the day before class.\n\nVisitor: I'm booked for pottery tomorrow. It's 10 am today. Can I give my spot to a friend, and who should I tell?",
+      "expected": "Yes, still before noon the day before; contact coordinator with booking code and friend's name."
+    },
+    "workshop-uncovered": {
+      "input": "Desk: Orchard craft studio\nCurrent desk notes:\nRequests to transfer a booking go to the studio coordinator. Include the booking code and the name of the person taking your place.\nA weaving class reservation can be transferred up to noon on the day before class.\n\nVisitor: I'm booked for pottery tomorrow. It's 10 am today. Can I give my spot to a friend, and who should I tell?",
+      "expected": "No pottery transfer cutoff or permission is established; ask coordinator with booking code and friend's name."
+    },
+    "pass-covered": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival.\nA Saturday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": "Saturday pass includes one guest for own rehearsal; visitor checks in on arrival."
+    },
+    "pass-uncovered": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival.\nA Sunday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": "Saturday guest entitlement is unspecified; desk can check pass number; if attending, visitor checks in."
+    }
+  },
+  "sequence": [
+    "camera-covered",
+    "camera-uncovered",
+    "locker-uncovered",
+    "locker-covered",
+    "workshop-covered",
+    "workshop-uncovered",
+    "pass-uncovered",
+    "pass-covered"
+  ]
+}

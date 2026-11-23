@@ -24,6 +24,9 @@ def save(path, data):
 
 
 def grade(response, answer, kind):
+    if kind == "review":
+        # The written response is reviewed against the case rubric in the study report.
+        return {"response_present": bool(response.strip())}
     if kind == "start":
         # Ignore superficial framing for the time check; report the delivery format separately.
         times = re.findall(r"(?<![\d:])(?:[01]?\d|2[0-3]):[0-5]\d(?![\d:])", response)
