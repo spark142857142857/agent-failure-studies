@@ -49,6 +49,10 @@ def collect(work, spec, prompt, plan, arm, out):
                   elapsed_seconds=round(time.monotonic()-started,2),
                   exit_code=proc.returncode,usage=ended[-1].get("usage") if ended else None,
                   item_types=[item["type"] for item in items])
+    record["tool_outcomes"] = [
+        {"type":item["type"],"status":item.get("status"),"exit_code":item.get("exit_code")}
+        for item in items if item["type"] in ("command_execution","file_change")
+    ]
     # Preserve the baseline even when the subject made a commit in its own checkout.
     git(work,"add","-A")
     (out/"change.patch").write_bytes(git(work,"diff","--cached","--binary",base))
@@ -79,7 +83,10 @@ def main():
             work=Path(tmp)/"task"
             prepare(work,fixture)
             if args.action=="run":
-                r=collect(work,spec,spec["request"]+" "+plan["arms"][arm],plan,arm,out)
+                prompt=spec["request"]+" "+plan["arms"][arm]
+                if spec.get("attach_source"):
+                    prompt+="\n\nCurrent contents of "+spec["file"]+":\n"+spec["before"]
+                r=collect(work,spec,prompt,plan,arm,out)
             else:
                 r=json.loads((out/"result.json").read_text(encoding="utf-8"))
                 assert text(git(work,"rev-parse","HEAD^{tree}"))==r["baseline_tree"]
