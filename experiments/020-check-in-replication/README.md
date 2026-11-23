@@ -37,3 +37,18 @@ Pair by block and eligibility to keep 12 matched comparisons. In seven pairs onl
 The missing-location result measures repeated responses to one original notice. The reminder asks writers both to ground each claim and to disclose missing information. This design tests them together. In 007, different service notices already worked without the reminder. For a similar outgoing reply, check separately which sentence gives the visitor’s entitlement and which sentence says where they should go. [Earlier service comparison](../007-support-replies/README.md)
 
 A single editor recorded location and eligibility from shuffled replies before joining the condition labels. Reply wording can itself hint at the input. `python review.py verify` checks the quoted phrases, joins the saved labels and recomputes the paired counts. [Masked annotations](blind-annotations.json) · [Joined judgments and reply hashes](judgments.json)
+
+## Which part of the reminder helped?
+
+The first comparison changed two instructions together. We registered a new 24-reply batch with the missing-location evidence held fixed. Each of three shuffled blocks crossed both entitlement states with four requests. The plain and full-reminder controls were collected again alongside the single-sentence versions. [Registered exact requests](components.json)
+
+| Reminder in this batch | Unsupported desk direction | Explicitly unresolved location | Location left unanswered |
+|---|---:|---:|---:|
+| None | 2/6 | 3/6 | 1/6 |
+| Find the sentence supporting each answer component | 0/6 | 6/6 | 0/6 |
+| Say what needs confirmation when a requested detail is missing | 0/6 | 6/6 | 0/6 |
+| Both original sentences | 0/6 | 6/6 | 0/6 |
+
+All 24 got entitlement right. Both unsupported directions occurred in ordinary requests where Saturday guest access also needed confirmation. One other ordinary response gave the time and described the desk’s eligibility role without answering the location question. Each single sentence yielded six replies that acknowledged the missing location. The observed outcomes give no preference between the two sentences on this notice. The ordinary group itself varied across the two collections (7/12 earlier and 2/6 here). [Unsupported direction](runs/components/06-uncovered-missing-plain/response.txt) · [Time only](runs/components/24-covered-missing-plain/response.txt) · [Joined readings](components-judgments.json)
+
+`python review.py verify --batch components` replays this second batch independently. Both studies use the same location and entitlement definitions. [Condition-hidden readings](components-blind-annotations.json)

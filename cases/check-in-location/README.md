@@ -23,3 +23,5 @@ A fresh same-model reviewer later received the original defective draft and the 
 ## What happened when the original notice stayed fixed?
 
 The same source and visitor question were reused across six shuffled blocks. With no location given, 7 of 12 ordinary replies assigned the desk as the check-in point. All 12 source-check replies left the exact location unresolved. When the note named the east entrance, all 24 replies gave that entrance. [Original-notice replication, paired replies and positive controls](../../experiments/020-check-in-replication/README.md)
+
+Splitting the reminder into its two sentences yielded 0/6 unsupported directions with either sentence alone. The contemporaneous plain group produced 2/6. Both sentences remain plausible choices for this one notice. [Single-sentence comparison](../../experiments/020-check-in-replication/README.md)

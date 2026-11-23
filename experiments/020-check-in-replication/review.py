@@ -11,22 +11,23 @@ LOCATIONS = {"east", "desk", "other", "unknown", "omitted", "ambiguous"}
 ACCESS = {"granted", "verify", "denied", "ambiguous", "omitted"}
 
 
-def sources():
+def sources(batch="pilot"):
     output = {}
-    for record in sorted((STUDY / "runs/pilot").glob("*/result.json")):
+    for record in sorted((STUDY / "runs" / batch).glob("*/result.json")):
         record_data = json.loads(record.read_text(encoding="utf8"))
         if record_data["status"] != "completed":
             continue
         path = record.parent / "response.txt"
         # Use a run-based ID because different conversations can produce identical text.
-        key = hashlib.sha256(("harbour-reading-v1/" + path.parent.name).encode()).hexdigest()[:12]
+        prefix = "harbour-reading-v1/" if batch == "pilot" else f"harbour-reading-v1/{batch}/"
+        key = hashlib.sha256((prefix + path.parent.name).encode()).hexdigest()[:12]
         assert key not in output
         output[key] = (path, record_data)
     return output
 
 
-def write_join(annotations):
-    files = sources()
+def write_join(annotations, batch="pilot"):
+    files = sources(batch)
     if set(files) != set(annotations):
         raise ValueError("Annotations and completed replies differ")
     output = {}
@@ -79,19 +80,22 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=["blind", "join", "verify"])
     ap.add_argument("--block", type=int, choices=range(1,7))
+    ap.add_argument("--batch", choices=("pilot", "components"), default="pilot")
     args = ap.parse_args()
     if args.action == "blind":
-        rows = list(sources().items())
+        rows = list(sources(args.batch).items())
         random.Random(139731).shuffle(rows)
         for key, (p, _) in rows:
             if args.block and (int(p.parent.name.split("-")[0])-1)//8+1 != args.block:
                 continue
             print(key, json.dumps(p.read_text(encoding="utf8"), ensure_ascii=False))
         return
-    annotations = json.loads((STUDY / "blind-annotations.json").read_text(encoding="utf8"))
-    joined = write_join(annotations)
-    compare_pairs(joined)
-    target = STUDY / "judgments.json"
+    prefix = "" if args.batch == "pilot" else args.batch + "-"
+    annotations = json.loads((STUDY / (prefix + "blind-annotations.json")).read_text(encoding="utf8"))
+    joined = write_join(annotations, args.batch)
+    if args.batch == "pilot":
+        compare_pairs(joined)
+    target = STUDY / (prefix + "judgments.json")
     if args.action == "join":
         target.write_bytes((json.dumps(joined, ensure_ascii=False, indent=2)+"\n").encode())
     else:

@@ -65,6 +65,7 @@ def evaluations(study, batch, run, stage):
         "pilot": [("judgments.json", ""), ("verdict-review.json", ""), ("mismatch-review.json", ""), ("calendar-results.json", "results"),
                   ("file-results.json", ""), ("changed-file-results.json", ""), ("native-results.json", "results")],
         "transfer": [("transfer-results.json", "results")],
+        "components": [("components-judgments.json", "")],
     }
     found = []
     for name, group in locations.get(batch, []):
