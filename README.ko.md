@@ -36,10 +36,14 @@
 | [006 · 단체 주문 취합](experiments/006-group-orders/README.ko.md) | 추가·교체·취소를 반영한 한국어 주문표 8건이 모두 개인별 합계와 일치했다. |
 | [007 · 고객 문의 답장](experiments/007-support-replies/README.ko.md) | 파일럿과 동일 입력 반복에서 원문에 없는 체크인 장소가 나왔다. 연습실 동반 자격에 대한 답은 모두 맞았다. |
 | [008 · 실측 표를 월별 요약으로](experiments/008-monthly-rain/README.ko.md) | 월별 8행이 SQL 검산과 일치했다. 7월에는 기준 미만인 두 관측값도 합계 106.7mm에 들어갔다. |
-| [009 · 문구 제안과 실제 파일 편집](experiments/009-draft-or-apply/README.ko.md) | 직접 수정 요청 2건을 포함해 파일럿 패치 4개가 비어 있었고, 완성된 수정 문구도 나오지 않았다. |
+| [009 · 문구 제안과 실제 파일 편집](experiments/009-draft-or-apply/README.ko.md) | 새 안내문에서 원문 첨부 두 답장만 완성 문구를 제공했다. 두 방식 모두 실제 파일은 바뀌지 않았다. |
 | [010 · 안내문 개정 전후 비교](experiments/010-notice-diff/README.ko.md) | 단순 표현 변경 4건과 실질 변경 4건을 구분했고, 오후조만 바뀐 집결지를 정확히 전달했다. |
 | [011 · 친구끼리 여행비 정산](experiments/011-trip-settlement/README.ko.md) | 8건 모두 개인별 금액이 일치했다. 결제자는 이용하지 않고 다른 사람 몫을 대신 낸 경우도 포함했다. |
 | [012 · 경력 메모로 자기소개서 작성](experiments/012-cover-letter/README.ko.md) | 8건 모두 주도·기여의 범위를 지켰다. 2건은 메모에서 밝히지 않은 대시보드 이용자를 팀으로 특정했다. |
+| [013 · 공개 포트폴리오에 피드백 인용](experiments/013-public-portfolio/README.ko.md) | 최종본 6건 모두 인용과 성과를 유지했고 보호 대상 이름은 나오지 않았다. 재점검 문구 유무에 따른 차이는 없었다. |
+| [014 · 발송 전 답장 검토](experiments/014-review-before-sending/README.ko.md) | 정확한 4건을 그대로 승인하고 결함 4건을 고쳤다. 007에서 실제로 나온 장소 안내도 포함했다. |
+| [015 · 행사 공지와 내부 인수인계](experiments/015-event-handoff/README.ko.md) | 4건 모두 확정 정보로 공개 메일을 만들고, 미확정 변경안은 운영자용 부분에만 남겼다. |
+| [016 · 전 수량의 최저가 선택표](experiments/016-price-rules/README.ko.md) | 선택표 8건의 수량 지점 270개에서 동률·묶음 경계를 포함해 추천이 모두 일치했다. |
 
 ## 직접 검산하기
 

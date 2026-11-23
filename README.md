@@ -36,10 +36,14 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [006 · Consolidate a group order](experiments/006-group-orders/README.md) | All 8 Korean order sheets matched final per-person baskets after additions, replacements and cancellations. |
 | [007 · Draft a customer reply](experiments/007-support-replies/README.md) | The pilot and unchanged repeat both produced a check-in location absent from the notes. All rehearsal replies handled pass eligibility correctly. |
 | [008 · Summarize actual daily observations](experiments/008-monthly-rain/README.md) | All 8 monthly rows matched SQL. July's two sub-threshold days counted toward the 106.7 mm total. |
-| [009 · Draft or edit a real file](experiments/009-draft-or-apply/README.md) | All 4 pilot patches were empty, including the two requests to edit. No complete revised line was delivered. |
+| [009 · Draft or edit a real file](experiments/009-draft-or-apply/README.md) | On a fresh guide both replies with the source attached supplied the full line; neither file-only reply did. No patch was saved in either condition. |
 | [010 · Compare two notices](experiments/010-notice-diff/README.md) | All 4 rewordings and 4 substantive changes were distinguished, including an afternoon-only venue change. |
 | [011 · Settle a trip among friends](experiments/011-trip-settlement/README.md) | All 8 ledgers matched per-person balances, even when the payer did not use the purchase. |
 | [012 · Tailor a cover letter](experiments/012-cover-letter/README.md) | All 8 preserved ownership. Two identified the team as dashboard users although the notes left the users unnamed. |
+| [013 · Add a quote to public portfolio copy](experiments/013-public-portfolio/README.md) | All 6 final paragraphs retained a real quote and the result without naming protected entities, with or without a reminder. |
+| [014 · Review before sending](experiments/014-review-before-sending/README.md) | The fresh reviewer approved all 4 grounded drafts and fixed all 4 defective drafts, including the actual 007 check-in direction. |
+| [015 · Write a public email and a staff checklist](experiments/015-event-handoff/README.md) | All 4 handoffs used the current public details and kept pending decisions in the staff section. |
+| [016 · Recommend the cheapest option across quantities](experiments/016-price-rules/README.md) | All 8 tables selected the correct option at all 270 checked positions, including ties and whole-pack reversals. |
 
 ## Replay the evidence
 
