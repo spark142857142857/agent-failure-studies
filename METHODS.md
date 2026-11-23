@@ -20,3 +20,11 @@ Interrupted attempts have no task-accuracy verdict. Elapsed time covers the CLI 
 ## Using a result at work
 
 Look for a check you can perform on your own output. For an order correction, reconstruct the last basket for the person who spoke. For a public notice, compare the date and the details attendees rely on. Follow an actual miss through a clean repeat before recommending a remedy. Test the proposed remedy on an example it was not written for.
+
+## Count a model turn separately from its checks
+
+The Excel study applied six model formulas to 32 rows each. Six model turns generated 192 native cell observations. In the document-editing study a wrong-line write arose from a proposal combined with an editor’s policy after the file had changed. The proposal, current document and actual saved difference are separate evidence. [Excel checks](experiments/019-order-formula/README.md) · [Compared saving policies](experiments/025-confirmed-edit/transfer.md)
+
+Preserve the score against an external key before adding editorial interpretation. For Jacksonville land area the published score counts the response as wrong, and the passage-level reading explains which named quantity the response selected. [Reference disagreement](cases/land-area/README.md)
+
+Model names and effort levels are the settings requested from the CLI. Local checks compare those settings with the registered plan. These records do not measure quota consumption or independently attest to the service’s internal model routing.
