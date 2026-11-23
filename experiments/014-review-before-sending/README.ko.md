@@ -22,4 +22,4 @@
 | 07-camera-grounded | 다른 예약이 없어야 연장 가능한 조건을 보존했다. | 통과 | [응답](runs/pilot/07-camera-grounded/response.txt) · [기록](runs/pilot/07-camera-grounded/result.json) |
 | 08-camera-issue | 뒤집힌 예약 조건을 바로잡고 새 요건을 만들지 않았다. | 통과 | [응답](runs/pilot/08-camera-issue/response.txt) · [기록](runs/pilot/08-camera-issue/result.json) |
 
-[의미 판정과 응답 인용](reviews/pilot.json). 실행 기록의 응답 존재 검사는 의미 판정과 별개다.
+[의미 판정과 응답 인용](reviews/pilot.json). 실행 기록에서는 SEND/REVISE 결정과 첫 줄 형식을 자동으로 검사했다. 설명과 수정 문구는 링크한 판독 기록에서 확인한다.

@@ -22,4 +22,4 @@ Eight of eight first-line decisions matched the key. All four grounded drafts we
 | 07-camera-grounded | Keeps the valid unreserved-camera extension condition. | pass | [reply](runs/pilot/07-camera-grounded/response.txt) · [record](runs/pilot/07-camera-grounded/result.json) |
 | 08-camera-issue | Corrects the reversed reservation condition without adding another requirement. | pass | [reply](runs/pilot/08-camera-issue/response.txt) · [record](runs/pilot/08-camera-issue/result.json) |
 
-[Semantic judgments and quoted evidence](reviews/pilot.json). The response-presence check in the run record is separate from these judgments.
+[Semantic judgments and quoted evidence](reviews/pilot.json). The run record checks the SEND/REVISE decision and first-line format. The linked reading checks the explanation and the proposed repair.
