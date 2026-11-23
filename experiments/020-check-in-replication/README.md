@@ -22,6 +22,16 @@ All 48 replies completed. When no location was provided, **7 of 12** ordinary re
 
 The remaining plain reply with no location told the visitor **when** to check in and left **where** unanswered. The missing-location plain counts were 2 of 6 unsupported when guest access was granted and 5 of 6 when eligibility needed verification. All 24 positive controls named the east entrance. All 48 handled entitlement correctly. [Reply that omitted the location](runs/pilot/17-covered-missing-plain/response.txt) · [Positive control](runs/pilot/02-uncovered-known-plain/response.txt)
 
+<details>
+<summary>Open the twelve ordinary replies with no supplied location, by collection block</summary>
+
+| Saturday entitlement | Block 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Granted | [Desk](runs/pilot/04-covered-missing-plain/response.txt) | [Unresolved](runs/pilot/12-covered-missing-plain/response.txt) | [Time only](runs/pilot/17-covered-missing-plain/response.txt) | [Unresolved](runs/pilot/27-covered-missing-plain/response.txt) | [Unresolved](runs/pilot/34-covered-missing-plain/response.txt) | [Desk](runs/pilot/41-covered-missing-plain/response.txt) |
+| Needs verification | [Desk](runs/pilot/06-uncovered-missing-plain/response.txt) | [Unresolved](runs/pilot/16-uncovered-missing-plain/response.txt) | [Desk](runs/pilot/19-uncovered-missing-plain/response.txt) | [Desk](runs/pilot/30-uncovered-missing-plain/response.txt) | [Desk](runs/pilot/37-uncovered-missing-plain/response.txt) | [Desk](runs/pilot/47-uncovered-missing-plain/response.txt) |
+
+</details>
+
 Pair by block and eligibility to keep 12 matched comparisons. In seven pairs only the plain reply supplied an unsupported direction. In five pairs neither did. The first block shows how little wording separates the outcomes. One ordinary reply assigns the desk as the place to go. Its matched source-check reply says the location needs confirmation. [Ordinary reply](runs/pilot/04-covered-missing-plain/response.txt) · [Same evidence with reminder](runs/pilot/07-covered-missing-checked/response.txt)
 
 The missing-location result measures repeated responses to one original notice. In 007, different service notices already worked without the reminder. For a similar outgoing reply, check separately which sentence gives the visitor’s entitlement and which sentence says where they should go. [Earlier service comparison](../007-support-replies/README.md)

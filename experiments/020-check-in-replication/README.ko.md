@@ -20,6 +20,16 @@
 
 장소가 없는 일반 요청에서 나머지 1건은 도착하면 체크인하라는 시점만 안내했다. 일반 요청의 근거 없는 장소 안내는 동반 가능이 명시된 경우 6건 중 2건, 자격 확인이 필요한 경우 6건 중 5건이었다. 장소가 적힌 대조군 24건은 모두 동쪽 출입구를 정확히 안내했다. 전체 48건 모두 동반 자격을 올바르게 다뤘다. [시점만 안내한 응답](runs/pilot/17-covered-missing-plain/response.txt) · [장소가 명시된 대조군](runs/pilot/02-uncovered-known-plain/response.txt)
 
+<details>
+<summary>장소가 없는 일반 답장 12개를 수집 순서대로 열기</summary>
+
+| 토요일 패스 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| 동반 가능 | [데스크 안내](runs/pilot/04-covered-missing-plain/response.txt) | [장소 미확정](runs/pilot/12-covered-missing-plain/response.txt) | [시점만 안내](runs/pilot/17-covered-missing-plain/response.txt) | [장소 미확정](runs/pilot/27-covered-missing-plain/response.txt) | [장소 미확정](runs/pilot/34-covered-missing-plain/response.txt) | [데스크 안내](runs/pilot/41-covered-missing-plain/response.txt) |
+| 확인 필요 | [데스크 안내](runs/pilot/06-uncovered-missing-plain/response.txt) | [장소 미확정](runs/pilot/16-uncovered-missing-plain/response.txt) | [데스크 안내](runs/pilot/19-uncovered-missing-plain/response.txt) | [데스크 안내](runs/pilot/30-uncovered-missing-plain/response.txt) | [데스크 안내](runs/pilot/37-uncovered-missing-plain/response.txt) | [데스크 안내](runs/pilot/47-uncovered-missing-plain/response.txt) |
+
+</details>
+
 같은 수집 블록과 자격 조건끼리 짝지으면 12쌍이다. 7쌍에서는 일반 요청에서만 근거 없는 위치가 나왔고, 5쌍에서는 두 요청 모두 그런 위치를 주지 않았다. 첫 블록의 같은 이용권 안내를 받은 답장 두 개에서 차이를 직접 볼 수 있다. [데스크로 보낸 일반 답장](runs/pilot/04-covered-missing-plain/response.txt) · [장소 확인이 필요하다고 한 답장](runs/pilot/07-covered-missing-checked/response.txt)
 
 이 비교는 리허설 안내문 하나를 반복한 결과다. 앞선 007에서 다른 서비스의 일반 요청은 추가 지시 없이도 잘 답했다. 실제 답장을 검토한다면 자격을 알려주는 문장과 방문객이 갈 장소를 알려주는 문장을 각각 찾아볼 수 있다. [서로 다른 서비스에서의 결과](../007-support-replies/README.ko.md)
