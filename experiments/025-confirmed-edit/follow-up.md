@@ -26,3 +26,5 @@ Each row covers the same eight proposals on five versions (40 trials). The four 
 One proposal replaced 7 with 10. A collaborator had already changed the return window to 14 days and added a separate 7-day rule for spare labels. The quote still matched exactly once, so the editor **changed label retention to 10 days**.
 
 [One-character proposal](runs/pilot/03-return-apply-plain/response.txt) · [Read-back documents and diffs](changed-file-results.json) · [Executable policy comparison](changed_files.py)
+
+See the held-out replication on three new guides using standard Git. [Three-way merge comparison and read-back results](transfer.md)

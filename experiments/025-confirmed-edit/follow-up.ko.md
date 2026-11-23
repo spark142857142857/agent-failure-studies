@@ -26,3 +26,5 @@
 예를 들어 모델 제안은 7을 10으로 바꾸는 것이었다. 동료가 반납 기한을 14일로 바꾸고 여분 라벨을 7일 보관하라는 문단을 추가했다. 문자열을 기준으로 보면 7은 여전히 단 한 번 남으므로 편집기는 **라벨 보관 기한을 10일로 저장**했다.
 
 [숫자 한 글자 제안](runs/pilot/03-return-apply-plain/response.txt) · [실제 읽어온 전후 문서와 diff](changed-file-results.json) · [세 방식 실행 코드](changed_files.py)
+
+새 문서에서 Git으로 확인한 결과도 볼 수 있다. [세 문서에서의 재현과 저장 방식 비교](transfer.ko.md)

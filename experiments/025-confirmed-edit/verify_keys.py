@@ -119,6 +119,9 @@ def main():
         from changed_files import evaluate
         changed = json.loads((STUDY / "changed-file-results.json").read_text(encoding="utf8"))
         assert changed == evaluate()
+        from transfer_merge import evaluate as transfer_evaluate
+        transfer = json.loads((STUDY/"transfer-results.json").read_text(encoding="utf8"))
+        assert transfer["results"] == transfer_evaluate()
 
 
 if __name__ == "__main__":

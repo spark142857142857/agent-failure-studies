@@ -12,3 +12,5 @@ Evaluate each proposal against three actual temporary file states. The document 
 All 16 proposals changed the intended text on the original. The eight apply proposals produced the exact saved file in eight current and eight unrelated-edit trials. All eight already-changed targets produced a conflict with the file intact. The eight preview proposals preserved every file across all 24 applications. In the eight stale previews the editor also reported a conflict.
 
 [Actual proposals](runs/pilot) · [Read-back content and file hashes](file-results.json) · [Follow-up after the old value moves elsewhere](follow-up.md)
+
+See the held-out replication on three new guides using standard Git. [Three-way merge comparison and read-back results](transfer.md)

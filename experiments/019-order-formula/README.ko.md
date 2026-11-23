@@ -28,3 +28,5 @@ python experiments/019-order-formula/verify_keys.py
 ```
 
 [실제 엑셀 셀 값](native-results.json) · [수식과 SHA-256](approved.json) · [검산 코드](verify_keys.py)
+
+첫 점검 중 한 번 Excel이 수식 입력 단계에서 일반 오류를 반환해 그 시도는 채점하지 않았다. 이후 완주한 두 차례의 네이티브 실행에서는 모든 수식과 대조군의 셀 값이 동일했다.

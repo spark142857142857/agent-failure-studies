@@ -28,3 +28,5 @@ python experiments/019-order-formula/verify_keys.py
 ```
 
 [Native cell values](native-results.json) · [Formula controls and response hashes](approved.json) · [Independent oracle](verify_keys.py)
+
+An initial harness attempt stopped on a generic Excel formula-entry error and produced no scored output. Two subsequent complete native executions gave identical cell values for every submission and control.
