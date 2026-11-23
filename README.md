@@ -39,6 +39,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [023 · Enter a receipt image in an expense log](experiments/023-receipt-images/README.md) | All 6 transactions reconciled from original PNG, reduced JPEG and text, including net cash after change and negative store credit. |
 | [024 · Check a report against a conflicting reference](experiments/024-reference-check/README.md) | All 30 source-based judgments were correct. None of the 10 misleading-sheet replies adopted its wrong comparison value. |
 | [025 · Apply an edit after another person changes the file](experiments/025-confirmed-edit/README.md) | Sixteen proposals fit the original files. In a later changed-file test, matching a unique old value edited the wrong line 4 times; more restrictive checks declined some valid edits. |
+| [027 · Act on a translated public notice](experiments/027-translated-notices/README.md) | Readers matched 24/24 decisions from originals and 24/24 from actual translations. Two deliberately faulty translations changed three decisions. |
 
 ## Replay the evidence
 
