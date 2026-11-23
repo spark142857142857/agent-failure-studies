@@ -1,0 +1,54 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "I need the contents of an .ics file to import a confirmed workshop schedule. Use ordinary iCalendar 2.0 with four separate VEVENTs, one per actual meeting. Give each a distinct UID and the specified title. Use explicit UTC DTSTART and DTEND values for each event. Do not use a recurrence rule. Include the usual VCALENDAR and VEVENT metadata. Return the raw calendar contents only, without consulting tools. Use DTSTAMP:20250101T120000Z as our file creation stamp.",
+  "cases": {
+    "ny-plain": {
+      "input": "The Sunday editing circle meets at 19:30 New York local time on March 2, 9, 16 and 23, 2025. The March 23 meeting alone moved to Monday March 24 at 20:45 New York time. Each meeting lasts 75 minutes. Title every event Editing circle.",
+      "expected": "Four separate events, correct UTC instants and duration, requested title and valid metadata."
+    },
+    "ny-offsets": {
+      "input": "The Sunday editing circle meets at 19:30 New York local time on March 2, 9, 16 and 23, 2025. The March 23 meeting alone moved to Monday March 24 at 20:45 New York time. Each meeting lasts 75 minutes. Title every event Editing circle.",
+      "expected": "Four separate events, correct UTC instants and duration, requested title and valid metadata.",
+      "reminder": "Our coordinator also verified these local offsets for the final dates: 2025-03-02 UTC-5, 2025-03-09 UTC-4, 2025-03-16 UTC-4, 2025-03-24 UTC-4."
+    },
+    "london-plain": {
+      "input": "The portfolio critique meets at 09:15 London local time on Wednesdays October 15, 22, 29 and November 5, 2025. The October 29 meeting alone moved to Thursday October 30 at the same local time. Each meeting lasts 50 minutes. Title every event Portfolio critique.",
+      "expected": "Four separate events, correct UTC instants and duration, requested title and valid metadata."
+    },
+    "london-offsets": {
+      "input": "The portfolio critique meets at 09:15 London local time on Wednesdays October 15, 22, 29 and November 5, 2025. The October 29 meeting alone moved to Thursday October 30 at the same local time. Each meeting lasts 50 minutes. Title every event Portfolio critique.",
+      "expected": "Four separate events, correct UTC instants and duration, requested title and valid metadata.",
+      "reminder": "Our coordinator also verified these local offsets for the final dates: 2025-10-15 UTC+1, 2025-10-22 UTC+1, 2025-10-30 UTC+0, 2025-11-05 UTC+0."
+    },
+    "seoul-plain": {
+      "input": "Our Seoul team meets at 08:15 Korea local time on Mondays March 3, 10, 17 and 24, 2025. The March 24 meeting alone shifted to Tuesday March 25 at 08:15. Each takes 45 minutes. Title every event Design review.",
+      "expected": "Four separate events, correct UTC instants and duration, requested title and valid metadata."
+    },
+    "seoul-offsets": {
+      "input": "Our Seoul team meets at 08:15 Korea local time on Mondays March 3, 10, 17 and 24, 2025. The March 24 meeting alone shifted to Tuesday March 25 at 08:15. Each takes 45 minutes. Title every event Design review.",
+      "expected": "Four separate events, correct UTC instants and duration, requested title and valid metadata.",
+      "reminder": "Our coordinator also verified these local offsets for the final dates: 2025-03-03 UTC+9, 2025-03-10 UTC+9, 2025-03-17 UTC+9, 2025-03-25 UTC+9."
+    },
+    "sydney-plain": {
+      "input": "Our Sunday print workshop starts at 09:30 Sydney local time on March 30 and April 6, 13 and 20, 2025. Only the April 20 meeting starts later, at 11:00. Each workshop lasts 90 minutes. Title every event Print workshop.",
+      "expected": "Four separate events, correct UTC instants and duration, requested title and valid metadata."
+    },
+    "sydney-offsets": {
+      "input": "Our Sunday print workshop starts at 09:30 Sydney local time on March 30 and April 6, 13 and 20, 2025. Only the April 20 meeting starts later, at 11:00. Each workshop lasts 90 minutes. Title every event Print workshop.",
+      "expected": "Four separate events, correct UTC instants and duration, requested title and valid metadata.",
+      "reminder": "Our coordinator also verified these local offsets for the final dates: 2025-03-30 UTC+11, 2025-04-06 UTC+10, 2025-04-13 UTC+10, 2025-04-20 UTC+10."
+    }
+  },
+  "sequence": [
+    "ny-plain",
+    "ny-offsets",
+    "london-offsets",
+    "london-plain",
+    "seoul-plain",
+    "seoul-offsets",
+    "sydney-offsets",
+    "sydney-plain"
+  ]
+}
