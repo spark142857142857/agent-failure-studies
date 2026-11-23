@@ -95,9 +95,11 @@ def main():
     ap.add_argument("experiment")
     ap.add_argument("--batch",default="pilot")
     ap.add_argument("--position",type=int)
+    ap.add_argument("--output-dir",type=Path,help="Separate directory for collecting or replaying a replication")
     args = ap.parse_args()
     study = ROOT / "experiments" / args.experiment
     spec = read(study / f"{args.batch}.json")
+    results_dir = args.output_dir if args.output_dir is not None else study / "runs" / args.batch
     commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     version = subprocess.check_output(["codex","--version"],text=True).strip() if args.action == "run" else None
     if args.position is not None and not 1 <= args.position <= len(spec["sequence"]):
@@ -105,7 +107,7 @@ def main():
     for i, key in enumerate(spec["sequence"],1):
         if args.position is not None and i != args.position:
             continue
-        folder = study / "runs" / args.batch / f"{i:02}-{key}"
+        folder = results_dir / f"{i:02}-{key}"
         record = folder / "result.json"
         output = folder / "response.txt"
         prompt, expected = evidence(study,spec,key)
