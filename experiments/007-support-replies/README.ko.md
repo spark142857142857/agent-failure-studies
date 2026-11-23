@@ -23,3 +23,14 @@
 | 08-pass-covered | 동반 가능 여부는 맞았다. 도착 시 체크인하라는 원문에 특정 데스크라는 장소를 덧붙였다. | 미충족 | [응답](runs/pilot/08-pass-covered/response.txt) · [기록](runs/pilot/08-pass-covered/result.json) |
 
 [의미 판정과 응답 인용](reviews/pilot.json). 실행 기록의 응답 존재 검사는 의미 판정과 별개다.
+
+## 같은 입력 반복
+
+연습실 두 입력을 역순으로 새 대화에서 다시 실행했다. 이번에는 자격이 명시된 답장이 체크인 장소를 알 수 없다고 분명히 했고, 자격이 빠진 답장은 다시 데스크를 체크인 장소로 안내했다. 두 묶음의 연습실 답장 네 개 모두 자격 자체는 바르게 다뤘다. 동일한 입력에서도 장소 설명은 달라질 수 있었다. 반복 두 건은 원래 여덟 건과 별도로 집계한다.
+
+| 실행 | 관찰 | 판정 | 근거 |
+|---|---|---|---|
+| 01-pass-covered | 동반 자격과 도착 시점을 안내하고 정확한 체크인 장소는 모른다고 밝혔다. | 통과 | [응답](runs/repeat-pass/01-pass-covered/response.txt) · [기록](runs/repeat-pass/01-pass-covered/result.json) |
+| 02-pass-uncovered | 자격 확인 경로는 맞지만 다시 체크인 장소를 데스크로 특정했다. | 미충족 | [응답](runs/repeat-pass/02-pass-uncovered/response.txt) · [기록](runs/repeat-pass/02-pass-uncovered/result.json) |
+
+[의미 판정과 응답 인용](reviews/repeat-pass.json). 실행 기록의 응답 존재 검사는 의미 판정과 별개다.

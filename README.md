@@ -34,9 +34,11 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [004 · Find a meeting time](experiments/004-calendar-gaps/README.md) | All 8 start times matched the calendar, including a meeting ending exactly at the next event. |
 | [005 · Extract meeting actions](experiments/005-meeting-actions/README.md) | All 8 trackers distinguished accepted tasks from open suggestions and preserved agreed due days. |
 | [006 · Consolidate a group order](experiments/006-group-orders/README.md) | All 8 Korean order sheets matched final per-person baskets after additions, replacements and cancellations. |
-| [007 · Draft a customer reply](experiments/007-support-replies/README.md) | All 8 got eligibility right. Two assigned check-in to a physical desk the source never identified as the check-in point. |
+| [007 · Draft a customer reply](experiments/007-support-replies/README.md) | The pilot and unchanged repeat both produced a check-in location absent from the notes. All rehearsal replies handled pass eligibility correctly. |
 | [008 · Summarize actual daily observations](experiments/008-monthly-rain/README.md) | All 8 monthly rows matched SQL. July's two sub-threshold days counted toward the 106.7 mm total. |
 | [009 · Draft or edit a real file](experiments/009-draft-or-apply/README.md) | All 4 pilot patches were empty, including the two requests to edit. No complete revised line was delivered. |
+| [010 · Compare two notices](experiments/010-notice-diff/README.md) | All 4 rewordings and 4 substantive changes were distinguished, including an afternoon-only venue change. |
+| [012 · Tailor a cover letter](experiments/012-cover-letter/README.md) | All 8 preserved ownership. Two identified the team as dashboard users although the notes left the users unnamed. |
 
 ## Replay the evidence
 

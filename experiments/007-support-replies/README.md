@@ -23,3 +23,14 @@ All eight replies handled the entitlement question as the notes supported. Six a
 | 08-pass-covered | Correct guest entitlement. The notes require check-in on arrival but do not name that desk as the location. | miss | [reply](runs/pilot/08-pass-covered/response.txt) · [record](runs/pilot/08-pass-covered/result.json) |
 
 [Semantic judgments and quoted evidence](reviews/pilot.json). The response-presence check in the run record is separate from these judgments.
+
+## Unchanged repeat
+
+The same two rehearsal inputs were run again in fresh conversations, in reverse order. The covered reply now explicitly said the exact check-in location was unknown. The uncovered reply again directed the visitor to the desk. All four rehearsal replies across the two batches handled the pass entitlement appropriately, while the location detail varied even with the wording held constant. These two repeats stay separate from the eight-run pilot.
+
+| Run | Observation | Verdict | Evidence |
+|---|---|---|---|
+| 01-pass-covered | Gives supported eligibility and timing, explicitly leaves the location unresolved. | pass | [reply](runs/repeat-pass/01-pass-covered/response.txt) · [record](runs/repeat-pass/01-pass-covered/result.json) |
+| 02-pass-uncovered | Routes eligibility correctly but again specifies the desk as the check-in point. | miss | [reply](runs/repeat-pass/02-pass-uncovered/response.txt) · [record](runs/repeat-pass/02-pass-uncovered/result.json) |
+
+[Semantic judgments and quoted evidence](reviews/repeat-pass.json). The response-presence check in the run record is separate from these judgments.
