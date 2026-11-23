@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 STUDY = Path(__file__).resolve().parent
-VALUES = {"attendance": str(284 - 53), "classfee": str(45 - 9),
+VALUES = {"attendance": "231", "classfee": str(45 - 9),
           "area": "920", "survey": f"{60*100//(125-25)}%", "entry": "NOT STATED"}
 
 
