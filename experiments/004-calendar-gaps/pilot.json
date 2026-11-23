@@ -1,0 +1,50 @@
+{
+  "kind": "start",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Find the earliest time everyone can attend for the full duration within the stated window. All times are local on the same day. A cancelled entry leaves the person free. Meetings can touch at their endpoints. Reply with just the start time in 24-hour HH:MM format. Work from the information below without tools.",
+  "cases": {
+    "clinic-confirmed": {
+      "input": "Window 09:00–12:00. Duration 40 minutes.\nMira | 09:00–09:25 | handoff | confirmed\nKai | 09:20–09:40 | site call | confirmed\nKai | 09:55–10:20 | supplier call | confirmed\nJo | 10:25–10:55 | intake | confirmed\nMira | 11:45–12:00 | check-in | confirmed",
+      "expected": "10:55"
+    },
+    "clinic-cancelled": {
+      "input": "Window 09:00–12:00. Duration 40 minutes.\nMira | 09:00–09:25 | handoff | confirmed\nKai | 09:20–09:40 | site call | confirmed\nKai | 09:55–10:20 | supplier call | cancelled\nJo | 10:25–10:55 | intake | confirmed\nMira | 11:45–12:00 | check-in | confirmed",
+      "expected": "09:40"
+    },
+    "studio-confirmed": {
+      "input": "Window 13:00–16:45. Duration 50 minutes.\nEli | 13:00–13:15 | setup | confirmed\nNia | 14:05–14:25 | pickup | confirmed\nLou | 13:35–13:55 | photo review | confirmed\nLou | 15:45–16:00 | stand-up | confirmed\nLou | 13:05–13:10 | equipment return | confirmed",
+      "expected": "14:25"
+    },
+    "studio-cancelled": {
+      "input": "Window 13:00–16:45. Duration 50 minutes.\nEli | 13:00–13:15 | setup | confirmed\nNia | 14:05–14:25 | pickup | confirmed\nLou | 13:35–13:55 | photo review | cancelled\nLou | 15:45–16:00 | stand-up | confirmed\nLou | 13:05–13:10 | equipment return | confirmed",
+      "expected": "13:15"
+    },
+    "library-confirmed": {
+      "input": "Window 08:30–12:15. Duration 35 minutes.\nIra | 09:05–09:35 | front desk | confirmed\nTeo | 09:30–09:50 | delivery | confirmed\nAnn | 08:40–08:55 | catalogue call | confirmed\nIra | 10:40–11:05 | orientation | confirmed\nAnn | 11:45–12:15 | stock check | confirmed",
+      "expected": "09:50"
+    },
+    "library-cancelled": {
+      "input": "Window 08:30–12:15. Duration 35 minutes.\nIra | 09:05–09:35 | front desk | confirmed\nTeo | 09:30–09:50 | delivery | confirmed\nAnn | 08:40–08:55 | catalogue call | cancelled\nIra | 10:40–11:05 | orientation | confirmed\nAnn | 11:45–12:15 | stock check | confirmed",
+      "expected": "08:30"
+    },
+    "market-confirmed": {
+      "input": "Window 14:10–17:40. Duration 45 minutes.\nSol | 14:10–14:35 | cash desk | confirmed\nVal | 15:20–15:50 | training | confirmed\nBea | 14:55–15:05 | pickup | confirmed\nBea | 15:45–16:05 | vendor visit | confirmed\nSol | 17:00–17:30 | packing | confirmed",
+      "expected": "16:05"
+    },
+    "market-cancelled": {
+      "input": "Window 14:10–17:40. Duration 45 minutes.\nSol | 14:10–14:35 | cash desk | confirmed\nVal | 15:20–15:50 | training | confirmed\nBea | 14:55–15:05 | pickup | cancelled\nBea | 15:45–16:05 | vendor visit | confirmed\nSol | 17:00–17:30 | packing | confirmed",
+      "expected": "14:35"
+    }
+  },
+  "sequence": [
+    "clinic-confirmed",
+    "clinic-cancelled",
+    "studio-cancelled",
+    "studio-confirmed",
+    "library-confirmed",
+    "library-cancelled",
+    "market-cancelled",
+    "market-confirmed"
+  ]
+}

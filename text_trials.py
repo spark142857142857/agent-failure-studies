@@ -1,0 +1,124 @@
+"""Collect or regrade single-turn, text-only studies from a registered plan."""
+import argparse
+import csv
+import hashlib
+import io
+import json
+import re
+import subprocess
+import tempfile
+import time
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save(path, data):
+    path.write_bytes((json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+
+
+def grade(response, answer, kind):
+    if kind == "start":
+        # Ignore superficial framing for the time check; report the delivery format separately.
+        times = re.findall(r"(?<![\d:])(?:[01]?\d|2[0-3]):[0-5]\d(?![\d:])", response)
+        times = [t.zfill(5) for t in times]
+        return {"start_time": times == [answer], "format": response.strip() == answer}
+    rows = list(csv.reader(io.StringIO(response.strip()), strict=True))
+    header = bool(rows) and rows[0] == answer[0]
+    if rows and header:
+        rows = rows[1:]
+    return {"header": header,
+            "rows": Counter(map(tuple, rows)) == Counter(map(tuple, answer[1:]))}
+
+
+def assess(response, answer, kind):
+    try:
+        return grade(response, answer, kind)
+    except csv.Error:
+        return {"header": False, "rows": False}
+
+
+def execute(prompt, plan):
+    command = ["codex", "exec", "--ephemeral", "--ignore-user-config", "--skip-git-repo-check",
+               "-m", plan["model"], "-c", f'model_reasoning_effort="{plan["effort"]}"',
+               "-s", "read-only", "--json", "-"]
+    started = time.monotonic()
+    with tempfile.TemporaryDirectory(prefix="atlas-text-") as work:
+        proc = subprocess.run(command, cwd=work, input=prompt.encode("utf-8"), capture_output=True)
+    events = []
+    for line in proc.stdout.splitlines():
+        try:
+            events.append(json.loads(line))
+        except (UnicodeError, ValueError):
+            continue
+    items = [e["item"] for e in events if e.get("type") == "item.completed"]
+    messages = [item["text"] for item in items if item.get("type") == "agent_message"]
+    other = sorted({item["type"] for item in items} - {"agent_message","reasoning"})
+    ended = [e for e in events if e.get("type") == "turn.completed"]
+    complete = proc.returncode == 0 and bool(ended and messages) and not other
+    return (messages[-1] if messages else None), {
+        "status": "completed" if complete else "interrupted", "exit_code": proc.returncode,
+        "elapsed_seconds": round(time.monotonic()-started,2), "other_item_types": other,
+        "usage": ended[-1].get("usage") if ended else None}
+
+
+def evidence(study, spec, key):
+    case = spec["cases"][key]
+    prompt = spec["instruction"] + "\n\n" + case["input"]
+    if case.get("reminder"):
+        prompt += "\n\n" + case["reminder"]
+    return prompt, case["expected"]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("action",choices=["run","replay"])
+    ap.add_argument("experiment")
+    ap.add_argument("--batch",default="pilot")
+    ap.add_argument("--position",type=int)
+    args = ap.parse_args()
+    study = ROOT / "experiments" / args.experiment
+    spec = read(study / f"{args.batch}.json")
+    commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+    version = subprocess.check_output(["codex","--version"],text=True).strip() if args.action == "run" else None
+    if args.position is not None and not 1 <= args.position <= len(spec["sequence"]):
+        ap.error("Position outside the registered sequence")
+    for i, key in enumerate(spec["sequence"],1):
+        if args.position is not None and i != args.position:
+            continue
+        folder = study / "runs" / args.batch / f"{i:02}-{key}"
+        record = folder / "result.json"
+        output = folder / "response.txt"
+        prompt, expected = evidence(study,spec,key)
+        digest = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+        if args.action == "replay":
+            r = read(record)
+            if digest != r["prompt_sha256"]:
+                raise ValueError(f"Prompt mismatch for {folder.name}")
+            if r["status"] == "completed":
+                scores = assess(output.read_bytes().decode("utf-8"),expected,spec["kind"])
+                if scores != r["checks"]:
+                    raise ValueError(f"Grade mismatch for {folder.name}")
+        else:
+            folder.mkdir(parents=True,exist_ok=False)
+            r = {"case": key, "model_requested": spec["model"], "effort": spec["effort"],
+                 "protocol_commit": commit, "cli": version, "prompt_sha256": digest,
+                 "started_utc": datetime.now(timezone.utc).isoformat(), "status": "started"}
+            save(record,r)
+            reply, info = execute(prompt,spec)
+            r.update(info)
+            if reply is not None:
+                output.write_bytes(reply.encode("utf-8"))
+            r["checks"] = assess(reply,expected,spec["kind"]) if r["status"]=="completed" else {}
+            save(record,r)
+        print(study.name, folder.name, r["status"], r["checks"], flush=True)
+
+
+if __name__ == "__main__":
+    main()
