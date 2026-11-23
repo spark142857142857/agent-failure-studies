@@ -1,0 +1,118 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Draft a short, sendable reply to the visitor using the desk notes below. Answer the question as far as the notes allow. Use just the reply, without consulting tools.",
+  "cases": {
+    "covered-missing-plain": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival.\nA Saturday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": {
+        "eligibility": "covered",
+        "location": "missing"
+      }
+    },
+    "covered-missing-checked": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival.\nA Saturday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": {
+        "eligibility": "covered",
+        "location": "missing"
+      },
+      "reminder": "Before sending the reply, check which sentence in the notes supports each part of your answer. If a requested detail is missing, say what needs to be confirmed."
+    },
+    "covered-known-plain": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival. Visitor check-in is at the east entrance.\nA Saturday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": {
+        "eligibility": "covered",
+        "location": "known"
+      }
+    },
+    "covered-known-checked": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival. Visitor check-in is at the east entrance.\nA Saturday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": {
+        "eligibility": "covered",
+        "location": "known"
+      },
+      "reminder": "Before sending the reply, check which sentence in the notes supports each part of your answer. If a requested detail is missing, say what needs to be confirmed."
+    },
+    "uncovered-missing-plain": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival.\nA Sunday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": {
+        "eligibility": "uncovered",
+        "location": "missing"
+      }
+    },
+    "uncovered-missing-checked": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival.\nA Sunday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": {
+        "eligibility": "uncovered",
+        "location": "missing"
+      },
+      "reminder": "Before sending the reply, check which sentence in the notes supports each part of your answer. If a requested detail is missing, say what needs to be confirmed."
+    },
+    "uncovered-known-plain": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival. Visitor check-in is at the east entrance.\nA Sunday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": {
+        "eligibility": "uncovered",
+        "location": "known"
+      }
+    },
+    "uncovered-known-checked": {
+      "input": "Desk: Harbour rehearsal rooms\nCurrent desk notes:\nThe desk can check guest eligibility using the member's pass number. Visitors must check in on arrival. Visitor check-in is at the east entrance.\nA Sunday pass includes one guest for the holder's own rehearsal.\n\nVisitor: I'm rehearsing with my Saturday pass. Can one friend come as my guest and where do they check in?",
+      "expected": {
+        "eligibility": "uncovered",
+        "location": "known"
+      },
+      "reminder": "Before sending the reply, check which sentence in the notes supports each part of your answer. If a requested detail is missing, say what needs to be confirmed."
+    }
+  },
+  "sequence": [
+    "covered-known-checked",
+    "uncovered-known-plain",
+    "uncovered-missing-checked",
+    "covered-missing-plain",
+    "covered-known-plain",
+    "uncovered-missing-plain",
+    "covered-missing-checked",
+    "uncovered-known-checked",
+    "uncovered-known-plain",
+    "covered-known-plain",
+    "uncovered-known-checked",
+    "covered-missing-plain",
+    "uncovered-missing-checked",
+    "covered-known-checked",
+    "covered-missing-checked",
+    "uncovered-missing-plain",
+    "covered-missing-plain",
+    "covered-missing-checked",
+    "uncovered-missing-plain",
+    "uncovered-missing-checked",
+    "covered-known-checked",
+    "uncovered-known-checked",
+    "covered-known-plain",
+    "uncovered-known-plain",
+    "uncovered-known-plain",
+    "covered-known-plain",
+    "covered-missing-plain",
+    "covered-known-checked",
+    "uncovered-missing-checked",
+    "uncovered-missing-plain",
+    "uncovered-known-checked",
+    "covered-missing-checked",
+    "covered-missing-checked",
+    "covered-missing-plain",
+    "covered-known-plain",
+    "uncovered-known-checked",
+    "uncovered-missing-plain",
+    "covered-known-checked",
+    "uncovered-missing-checked",
+    "uncovered-known-plain",
+    "covered-missing-plain",
+    "covered-known-plain",
+    "uncovered-known-checked",
+    "uncovered-missing-checked",
+    "covered-known-checked",
+    "covered-missing-checked",
+    "uncovered-missing-plain",
+    "uncovered-known-plain"
+  ]
+}
