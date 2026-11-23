@@ -61,6 +61,19 @@ def verify_links():
                 raise ValueError(f"Missing local link: {path.relative_to(ROOT)} -> {target}")
 
 
+def verify_model_settings():
+    counts={}
+    for study in sorted((ROOT/"experiments").iterdir()):
+        for result in results_for(study):
+            record=json.loads(result.read_text(encoding="utf8"))
+            plan=json.loads(protocol_for(study,result).read_text(encoding="utf8"))
+            if (record["model_requested"],record["effort"]) != (plan["model"],plan["effort"]):
+                raise ValueError(f"Model request differs from registered plan: {result}")
+            key=(record["model_requested"],record["effort"])
+            counts[key]=counts.get(key,0)+1
+    print("Requested model/effort matched the protocol in",sum(counts.values()),"run records.")
+
+
 def verify_history():
     checked=set()
     for study in sorted((ROOT/"experiments").iterdir()):
@@ -106,6 +119,7 @@ def main():
             run(crosscheck)
     run("verify_reviews.py")
     verify_links()
+    verify_model_settings()
     if args.history:
         verify_history()
     print("Recorded evidence and local report links verified.")
