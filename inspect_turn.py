@@ -21,8 +21,8 @@ def collector(path):
 
 
 @lru_cache(maxsize=None)
-def public_requests(study, source):
-    _, requests = collector(study/"external.py").sample(source)
+def public_requests(engine_path, source):
+    _, requests = collector(engine_path).sample(source)
     return requests
 
 
@@ -39,11 +39,12 @@ def expand(row, source=None):
             extras["output_schema"] = "response.schema.json"
         else:
             extras["workspace_inputs"] = fixture.relative_to(ROOT).as_posix()
-    elif (study/"external.py").is_file():
-        prompt = public_requests(study, source)[case] if source else None
+    elif "source_url" in plan and "source_sha256" in plan:
+        engine_path = study / ("external.py" if (study/"external.py").is_file() else "review_source.py")
+        prompt = public_requests(engine_path, source)[case] if source else None
         if source is None:
             extras["prompt_source"] = {"url": plan["source_url"], "sha256": plan["source_sha256"],
-                                       "case_id": case, "required_option": "--source"}
+                                       "case_id": plan["cases"][case].get("public_id",case), "required_option": "--source"}
     elif (study/"branches.py").is_file():
         prompt = collector(study/"branches.py").request(plan, plan["cases"][case], stage)
     elif (study/"resumed.py").is_file():
