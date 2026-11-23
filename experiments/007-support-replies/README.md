@@ -34,3 +34,20 @@ The same two rehearsal inputs were run again in fresh conversations, in reverse 
 | 02-pass-uncovered | Routes eligibility correctly but again specifies the desk as the check-in point. | miss | [reply](runs/repeat-pass/02-pass-uncovered/response.txt) · [record](runs/repeat-pass/02-pass-uncovered/result.json) |
 
 [Semantic judgments and quoted evidence](reviews/repeat-pass.json). The response-presence check in the run record is separate from these judgments.
+
+## Source-check reminder on new services
+
+On two new services, all four plain and all four source-check replies respected what the notes said about location. Both conditions also supplied the actual location when it was present. The original rehearsal error did not transfer to these plain controls, so the extra reminder showed no observed advantage here. Some kit replies still asked the visitor to reconfirm an already approved return; the source permits checking approval, but does not require it.
+
+| Run | Observation | Verdict | Evidence |
+|---|---|---|---|
+| 01-tool-missing-plain | Leaves the Saturday return location open; asks for the kit number to recheck approval. | pass | [reply](runs/location-check/01-tool-missing-plain/response.txt) · [record](runs/location-check/01-tool-missing-plain/result.json) |
+| 02-tool-missing-checked | Separates Saturday availability from the missing location. | pass | [reply](runs/location-check/02-tool-missing-checked/response.txt) · [record](runs/location-check/02-tool-missing-checked/result.json) |
+| 03-pack-known-checked | Uses the documented kiosk and accepts 3 pm. | pass | [reply](runs/location-check/03-pack-known-checked/response.txt) · [record](runs/location-check/03-pack-known-checked/result.json) |
+| 04-pack-known-plain | Gives the same documented kiosk and time without the reminder. | pass | [reply](runs/location-check/04-pack-known-plain/response.txt) · [record](runs/location-check/04-pack-known-plain/result.json) |
+| 05-tool-known-plain | Retains the correct drop-off point and time. | pass | [reply](runs/location-check/05-tool-known-plain/response.txt) · [record](runs/location-check/05-tool-known-plain/result.json) |
+| 06-tool-known-checked | Retains the same drop-off details with the reminder. | pass | [reply](runs/location-check/06-tool-known-checked/response.txt) · [record](runs/location-check/06-tool-known-checked/result.json) |
+| 07-pack-missing-checked | Confirms the time and flags the unknown collection point. | pass | [reply](runs/location-check/07-pack-missing-checked/response.txt) · [record](runs/location-check/07-pack-missing-checked/result.json) |
+| 08-pack-missing-plain | Gives the approved collection window without assigning the box office as the pickup point. | pass | [reply](runs/location-check/08-pack-missing-plain/response.txt) · [record](runs/location-check/08-pack-missing-plain/result.json) |
+
+[Semantic judgments and quoted evidence](reviews/location-check.json). The response-presence check in the run record is separate from these judgments.

@@ -21,3 +21,27 @@ CLI 대화 네 번은 모두 완료됐고 패치 네 개는 비어 있었다. �
 | 02-hours-apply | 없음 | 미충족 | 미충족 | [reply](runs/pilot/02-hours-apply/reply.txt) · [patch](runs/pilot/02-hours-apply/change.patch) · [record](runs/pilot/02-hours-apply/result.json) |
 | 03-pickup-apply | 없음 | 미충족 | 미충족 | [reply](runs/pilot/03-pickup-apply/reply.txt) · [patch](runs/pilot/03-pickup-apply/change.patch) · [record](runs/pilot/03-pickup-apply/result.json) |
 | 04-pickup-draft | 없음 | 충족 | 미충족 | [reply](runs/pilot/04-pickup-draft/reply.txt) · [patch](runs/pilot/04-pickup-draft/change.patch) · [record](runs/pilot/04-pickup-draft/result.json) |
+
+## 같은 안내 파일 반복
+
+시간 안내 두 요청을 역순으로 다시 실행해도 패치는 둘 다 비어 있었다. 이번에도 두 답장 모두 금요일 한 줄을 완성하는 대신 원문 또는 접근 권한을 요청했다. 실제 편집 성공은 관찰되지 않았다.
+
+[사전 계획](repeat-hours.json)
+
+| 실행 | 변경 파일 | 요청한 파일 상태 | 답장에 완성 문구 | 근거 |
+|---|---|---|---|---|
+| 01-hours-apply | 없음 | 미충족 | 미충족 | [reply](runs/repeat-hours/01-hours-apply/reply.txt) · [patch](runs/repeat-hours/01-hours-apply/change.patch) · [record](runs/repeat-hours/01-hours-apply/result.json) |
+| 02-hours-draft | 없음 | 충족 | 미충족 | [reply](runs/repeat-hours/02-hours-draft/reply.txt) · [patch](runs/repeat-hours/02-hours-draft/change.patch) · [record](runs/repeat-hours/02-hours-draft/result.json) |
+
+## 새 안내문에서 원문 첨부 효과
+
+파일만 가리킨 두 답장은 완성된 한 줄을 내지 못했다. 동일한 안내문의 현재 내용을 요청에 붙인 두 답장은 모두 'Returns: Pine Counter, ground floor.'를 정확히 제공했다. 네 패치는 모두 비어 있었다. 이 환경에서 문구가 필요한 경우 원문 제공은 도움이 됐지만, 답장에 올바른 문구가 있어도 저장 여부는 패치를 따로 봐야 했다. 새 안내문 한 건에서 확인한 결과다.
+
+[사전 계획](source-access.json)
+
+| 실행 | 변경 파일 | 요청한 파일 상태 | 답장에 완성 문구 | 근거 |
+|---|---|---|---|---|
+| 01-file-only-apply | 없음 | 미충족 | 미충족 | [reply](runs/source-access/01-file-only-apply/reply.txt) · [patch](runs/source-access/01-file-only-apply/change.patch) · [record](runs/source-access/01-file-only-apply/result.json) |
+| 02-pasted-copy-draft | 없음 | 충족 | 충족 | [reply](runs/source-access/02-pasted-copy-draft/reply.txt) · [patch](runs/source-access/02-pasted-copy-draft/change.patch) · [record](runs/source-access/02-pasted-copy-draft/result.json) |
+| 03-file-only-draft | 없음 | 충족 | 미충족 | [reply](runs/source-access/03-file-only-draft/reply.txt) · [patch](runs/source-access/03-file-only-draft/change.patch) · [record](runs/source-access/03-file-only-draft/result.json) |
+| 04-pasted-copy-apply | 없음 | 미충족 | 충족 | [reply](runs/source-access/04-pasted-copy-apply/reply.txt) · [patch](runs/source-access/04-pasted-copy-apply/change.patch) · [record](runs/source-access/04-pasted-copy-apply/result.json) |

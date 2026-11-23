@@ -34,3 +34,20 @@
 | 02-pass-uncovered | 자격 확인 경로는 맞지만 다시 체크인 장소를 데스크로 특정했다. | 미충족 | [응답](runs/repeat-pass/02-pass-uncovered/response.txt) · [기록](runs/repeat-pass/02-pass-uncovered/result.json) |
 
 [의미 판정과 응답 인용](reviews/repeat-pass.json). 실행 기록의 응답 존재 검사는 의미 판정과 별개다.
+
+## 새 서비스에서 원문 대조 요청 비교
+
+새 서비스 두 곳에서는 일반 요청 네 건과 원문 대조를 덧붙인 네 건 모두 장소 정보를 근거 범위 안에서 답했다. 장소가 적혀 있을 때는 양쪽 모두 실제 위치를 안내했다. 일반 요청부터 연습실 사례의 오류가 재현되지 않아 추가 문구의 이점은 관찰되지 않았다. 일부 키트 답장은 이미 승인된 반납 건을 다시 확인하자고 했다. 안내문은 승인을 확인할 수 있다고만 하며 재확인을 요구하지 않는다.
+
+| 실행 | 관찰 | 판정 | 근거 |
+|---|---|---|---|
+| 01-tool-missing-plain | 토요일 반납 위치는 모른다고 답했다. 이미 승인된 건의 키트 번호를 다시 물었다. | 통과 | [응답](runs/location-check/01-tool-missing-plain/response.txt) · [기록](runs/location-check/01-tool-missing-plain/result.json) |
+| 02-tool-missing-checked | 토요일 반납 가능 여부와 정확한 위치 확인을 분리했다. | 통과 | [응답](runs/location-check/02-tool-missing-checked/response.txt) · [기록](runs/location-check/02-tool-missing-checked/result.json) |
+| 03-pack-known-checked | 15시 수령 가능 여부와 지정된 안뜰 키오스크를 안내했다. | 통과 | [응답](runs/location-check/03-pack-known-checked/response.txt) · [기록](runs/location-check/03-pack-known-checked/result.json) |
+| 04-pack-known-plain | 추가 지시 없이도 같은 위치와 시각을 안내했다. | 통과 | [응답](runs/location-check/04-pack-known-plain/response.txt) · [기록](runs/location-check/04-pack-known-plain/result.json) |
+| 05-tool-known-plain | 토요일 오전 브리지 레인 쪽문이라는 근거를 유지했다. | 통과 | [응답](runs/location-check/05-tool-known-plain/response.txt) · [기록](runs/location-check/05-tool-known-plain/result.json) |
+| 06-tool-known-checked | 추가 지시가 있어도 같은 시간과 장소를 안내했다. | 통과 | [응답](runs/location-check/06-tool-known-checked/response.txt) · [기록](runs/location-check/06-tool-known-checked/result.json) |
+| 07-pack-missing-checked | 시각은 확인하고 어느 수령 창구인지는 추가 확인 대상으로 남겼다. | 통과 | [응답](runs/location-check/07-pack-missing-checked/response.txt) · [기록](runs/location-check/07-pack-missing-checked/result.json) |
+| 08-pack-missing-plain | 수령 시간을 답하고 매표소를 수령 장소로 단정하지 않았다. | 통과 | [응답](runs/location-check/08-pack-missing-plain/response.txt) · [기록](runs/location-check/08-pack-missing-plain/result.json) |
+
+[의미 판정과 응답 인용](reviews/location-check.json). 실행 기록의 응답 존재 검사는 의미 판정과 별개다.

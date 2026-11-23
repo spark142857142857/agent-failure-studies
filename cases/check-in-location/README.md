@@ -13,3 +13,7 @@ English · [한국어](README.ko.md)
 On the repeat, one reply explicitly said “I don’t have the exact check-in location.” The other again sent the visitor to the desk. These are observations on one service notice. [Reply leaving the location open](../../experiments/007-support-replies/runs/repeat-pass/01-pass-covered/response.txt) · [Reply specifying the desk](../../experiments/007-support-replies/runs/repeat-pass/02-pass-uncovered/response.txt)
 
 **What a sender can verify.** Break a two-part question into the details a visitor would act on. Which line says who is eligible? Which line says where to go? Here the first question has an answer or a verification route, depending on the pass. The location has neither an address nor a named counter. A source-grounded response can ask the visitor to confirm the check-in point while still giving the arrival instruction. [Full study and follow-ups](../../experiments/007-support-replies/README.md)
+
+## Did the issue transfer?
+
+Two new services involved kit returns and welcome-pack collection. Each had a version giving the location and one leaving it out. The four ordinary requests and four requests with an extra source-check reminder all stayed within the location evidence. The rehearsal issue recurred on its original source, but the fresh controls did not demonstrate a broader failure or an improvement from the reminder. [Held-out judgments](../../experiments/007-support-replies/reviews/location-check.json)

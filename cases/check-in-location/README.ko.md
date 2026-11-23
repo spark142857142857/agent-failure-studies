@@ -13,3 +13,7 @@
 반복 답장 하나는 “I don’t have the exact check-in location.”이라고 했다. 다른 하나는 또 데스크를 안내했다. 하나의 서비스 안내문에서 얻은 관측이다. [위치를 모른다고 밝힌 답장](../../experiments/007-support-replies/runs/repeat-pass/01-pass-covered/response.txt) · [데스크를 특정한 답장](../../experiments/007-support-replies/runs/repeat-pass/02-pass-uncovered/response.txt)
 
 **보내기 전에 확인할 점.** 방문자가 실제로 할 행동을 기준으로 질문을 나눈다. 누가 동반 가능한지 적힌 문장은 어디인가? 어디로 가야 하는지 적힌 문장은 어디인가? 여기서는 이용권에 따라 동반 가능 여부나 확인 경로를 알 수 있다. 장소를 가리키는 주소나 창구는 없다. 도착 시 체크인이 필요하다고 안내하면서 정확한 장소는 확인해 달라고 쓸 수 있다. [전체 실험과 후속 결과](../../experiments/007-support-replies/README.ko.md)
+
+## 새 안내문에서도 그랬을까?
+
+반납 키트와 행사 환영 꾸러미 안내에서 장소가 적힌 경우와 빠진 경우를 따로 만들었다. 일반 요청 네 건도, “답변의 각 부분을 안내문과 대조해 달라”는 문장을 추가한 네 건도 주어진 장소만 안내했다. 연습실에서는 실제로 반복된 현상이지만 새 서비스에 같은 문제가 나타나거나 추가 지시가 정확도를 높였다고 볼 근거는 얻지 못했다. [새 입력과 판정](../../experiments/007-support-replies/reviews/location-check.json)
