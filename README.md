@@ -34,6 +34,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [004 · Find a meeting time](experiments/004-calendar-gaps/README.md) | All 8 start times matched the calendar, including a meeting ending exactly at the next event. |
 | [005 · Extract meeting actions](experiments/005-meeting-actions/README.md) | All 8 trackers distinguished accepted tasks from open suggestions and preserved agreed due days. |
 | [006 · Consolidate a group order](experiments/006-group-orders/README.md) | All 8 Korean order sheets matched final per-person baskets after additions, replacements and cancellations. |
+| [008 · Summarize actual daily observations](experiments/008-monthly-rain/README.md) | All 8 monthly rows matched SQL. July's two sub-threshold days counted toward the 106.7 mm total. |
 
 ## Replay the evidence
 
