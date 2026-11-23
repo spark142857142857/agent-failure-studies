@@ -1,0 +1,1 @@
+Join the neighbourhood repair café on Thursday, May 6 at 6 pm in Willow Hall, Room 204. We’ll start with a demonstration, then take questions. Bring your broken lamp and its power cord so volunteers can test them together.

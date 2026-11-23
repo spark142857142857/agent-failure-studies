@@ -45,3 +45,7 @@ python atlas.py replay 001-config-location --snapshot
 ## Medium-effort replication
 
 Collect fresh `gpt-6.2-astra` medium responses to the original requests, inputs and task criteria. This batch has no harness deadline. Earlier runs occurred at a different time and under other varying conditions, so this is not an effort-effect estimate. [Registered replication](medium.json)
+
+All six patches passed. Only the active configuration inherited the new 60-second default, while the explicit 7-second override and historical copy were preserved in both placements.
+
+[01-a](runs/medium/01-a/change.patch) · [02-b](runs/medium/02-b/change.patch) · [03-b](runs/medium/03-b/change.patch) · [04-a](runs/medium/04-a/change.patch) · [05-a](runs/medium/05-a/change.patch) · [06-b](runs/medium/06-b/change.patch)

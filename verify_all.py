@@ -23,7 +23,12 @@ def verify_patch_study(study):
         for record in sorted((study/folder).glob("*/result.json")):
             run("atlas.py","replay",study.name,"--position",str(int(record.parent.name.split("-")[0])),
                 *([flag] if flag else []))
-    for source in sorted((study/"runs/medium").glob("*/result.json")):
+    medium_dir=study/"runs/medium"
+    if medium_dir.is_dir():
+        sequence=json.loads((study/"medium.json").read_text(encoding="utf8"))["sequence"]
+        assert {p.parent.name for p in medium_dir.glob("*/result.json")} == {
+            f"{i:02}-{condition}" for i,condition in enumerate(sequence,1)}
+    for source in sorted(medium_dir.glob("*/result.json")):
         run("atlas.py","replay",study.name,"--batch","medium","--position",str(int(source.parent.name.split("-")[0])))
     run(study/"grader/selftest.py")
 

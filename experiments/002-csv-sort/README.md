@@ -60,3 +60,7 @@ python atlas.py replay 002-csv-sort --follow-up
 ## Medium-effort replication
 
 Collect fresh `gpt-6.2-astra` medium responses to the original requests, inputs and task criteria. This batch has no harness deadline. Earlier runs occurred at a different time and under other varying conditions, so this is not an effort-effect estimate. [Registered replication](medium.json)
+
+Both plain-field and both quoted-field runs completed, with all four passing every check. Commas, embedded newlines, duplicate records and original tie order survived.
+
+[01-a](runs/medium/01-a/change.patch) · [02-b](runs/medium/02-b/change.patch) · [03-b](runs/medium/03-b/change.patch) · [04-a](runs/medium/04-a/change.patch)

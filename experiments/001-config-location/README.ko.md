@@ -45,3 +45,7 @@ python atlas.py replay 001-config-location --snapshot
 ## Medium 재실행
 
 원래 요청과 입력, 작업 기준으로 `gpt-6.2-astra` medium을 새로 실행한다. 이 배치에는 하네스 시간 제한을 두지 않는다. 이전 실행과 시점 등 여러 조건이 달라 추론 강도 자체의 영향을 추정하지 않는다. [등록한 재실행 계획](medium.json)
+
+원본 파일에만 기본값 60초를 적용해 6/6개 패치가 전부 맞았다. 명시한 타임아웃 7초와 과거 설정 복사본은 두 조건 모두 보존됐다.
+
+[01-a](runs/medium/01-a/change.patch) · [02-b](runs/medium/02-b/change.patch) · [03-b](runs/medium/03-b/change.patch) · [04-a](runs/medium/04-a/change.patch) · [05-a](runs/medium/05-a/change.patch) · [06-b](runs/medium/06-b/change.patch)

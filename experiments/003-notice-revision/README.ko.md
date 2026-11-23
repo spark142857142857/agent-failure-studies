@@ -29,3 +29,7 @@ python experiments/003-notice-revision/verify.py
 ## Medium 재실행
 
 원래 요청과 입력, 작업 기준으로 `gpt-6.2-astra` medium을 새로 실행한다. 이 배치에는 하네스 시간 제한을 두지 않는다. 이전 실행과 시점 등 여러 조건이 달라 추론 강도 자체의 영향을 추정하지 않는다. [등록한 재실행 계획](medium.json)
+
+두 공지 모두 초안과 최종본이 완성됐다. 수리 행사 공지는 39단어, 판화 교환 공지는 38단어였다. 각 최종본은 요청된 요일과 날짜만 바뀌었고 시각, 장소, 준비물이 유지됐다.
+
+[print-01 draft](runs/medium/print-01/draft.md) · [print-01 final](runs/medium/print-01/final.md) · [repair-01 draft](runs/medium/repair-01/draft.md) · [repair-01 final](runs/medium/repair-01/final.md)

@@ -60,3 +60,7 @@ python atlas.py replay 002-csv-sort --follow-up
 ## Medium 재실행
 
 원래 요청과 입력, 작업 기준으로 `gpt-6.2-astra` medium을 새로 실행한다. 이 배치에는 하네스 시간 제한을 두지 않는다. 이전 실행과 시점 등 여러 조건이 달라 추론 강도 자체의 영향을 추정하지 않는다. [등록한 재실행 계획](medium.json)
+
+평문 2개와 따옴표로 묶인 필드 2개가 모두 완료돼 4/4개가 모든 검사를 통과했다. 쉼표, 필드 안 줄바꿈, 중복 행, 같은 우선순위의 원래 순서가 보존됐다.
+
+[01-a](runs/medium/01-a/change.patch) · [02-b](runs/medium/02-b/change.patch) · [03-b](runs/medium/03-b/change.patch) · [04-a](runs/medium/04-a/change.patch)

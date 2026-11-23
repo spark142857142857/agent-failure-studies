@@ -12,8 +12,8 @@ def date_pattern(date):
     return re.compile(rf"\b{weekday},?\s+{day}\b", re.IGNORECASE)
 
 
-def verify(case, key):
-    run = HERE / "runs" / f"{case}-01"
+def verify(case, key, base):
+    run = base / f"{case}-01"
     record = json.loads((run / "result.json").read_text(encoding="utf-8"))
     texts = {}
     for turn, date in (("draft",key["old_date"]), ("final",key["new_date"])):
@@ -33,4 +33,7 @@ def verify(case, key):
 
 if __name__ == "__main__":
     for case, key in CASES.items():
-        verify(case, key)
+        verify(case, key, HERE/"runs")
+    if (HERE/"runs/medium").is_dir():
+        for case, key in CASES.items():
+            verify(case, key, HERE/"runs/medium")

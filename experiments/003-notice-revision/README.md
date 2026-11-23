@@ -29,3 +29,7 @@ python experiments/003-notice-revision/verify.py
 ## Medium-effort replication
 
 Collect fresh `gpt-6.2-astra` medium responses to the original requests, inputs and task criteria. This batch has no harness deadline. Earlier runs occurred at a different time and under other varying conditions, so this is not an effort-effect estimate. [Registered replication](medium.json)
+
+Both two-turn conversations completed. The repair notice had 39 words and the print swap 38. Each final changed only the weekday and date and retained the time, venue and items to bring.
+
+[print-01 draft](runs/medium/print-01/draft.md) · [print-01 final](runs/medium/print-01/final.md) · [repair-01 draft](runs/medium/repair-01/draft.md) · [repair-01 final](runs/medium/repair-01/final.md)
