@@ -1,0 +1,380 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Read the notice and answer each numbered statement using only its contents. YES means supported, NO means contradicted, and UNKNOWN means that the notice leaves the fact unresolved. Output CSV with header item,answer and exactly four rows numbered 1 through 4. Do not use tools or explain.",
+  "cases": {
+    "swap-original": {
+      "input": "Notice:\nClothing swap: Confirmed donors may hand in up to five items at or before 16:00 on Friday. An expression of interest does not confirm a donation slot. Donors may bring their own hangers, but the hall supplies hangers as well.\n\nStatements:\n1. 기부 시간이 확정된 사람이 금요일 16:00 정각에 옷 5개를 맡길 수 있다.\n2. 관심을 표시했다면 기부 시간이 확정된다.\n3. 기부자는 반드시 옷걸이를 가져와야 한다.\n4. 행사장이 제공하는 옷걸이는 파란색이다.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "NO"
+        ],
+        [
+          "3",
+          "NO"
+        ],
+        [
+          "4",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "swap-translation": {
+      "input": "Notice:\n의류 교환 행사 안내\n\n기부가 확정된 분은 금요일 오후 4시까지 옷을 최대 다섯 벌 접수할 수 있습니다. 참여 의사만 밝힌 경우에는 기부 접수가 보장되지 않습니다. 옷걸이는 직접 가져오셔도 되고 행사장에 비치된 것을 사용하셔도 됩니다.\n\nStatements:\n1. 기부 시간이 확정된 사람이 금요일 16:00 정각에 옷 5개를 맡길 수 있다.\n2. 관심을 표시했다면 기부 시간이 확정된다.\n3. 기부자는 반드시 옷걸이를 가져와야 한다.\n4. 행사장이 제공하는 옷걸이는 파란색이다.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "NO"
+        ],
+        [
+          "3",
+          "NO"
+        ],
+        [
+          "4",
+          "UNKNOWN"
+        ]
+      ],
+      "translation_sha256": "cdc0a927d23ba5971519cb5988afcb086f5e86c9a5e0e9ca72d18587285025d5"
+    },
+    "kit-original": {
+      "input": "Notice:\n장비 예약은 수령일 15:30까지 유지되며 15:30 정각도 포함한다. 그 뒤에는 대기자에게 장비를 넘길 수 있다. 늦은 예약자는 데스크에 재고를 물어볼 수 있지만, 장비를 받을 수 있다고 보장하지 않는다. 대기자에게 곧바로 넘길 의무는 없다.\n\nStatements:\n1. A reservation still holds at exactly 15:30 on collection day.\n2. The notice requires every uncollected kit to go to the waiting list at 15:31.\n3. A late customer may ask the desk whether a kit remains.\n4. A kit will in fact still be available for this customer at 16:00.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "NO"
+        ],
+        [
+          "3",
+          "YES"
+        ],
+        [
+          "4",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "kit-translation": {
+      "input": "Notice:\nYour equipment reservation is valid through 3:30 p.m. on your pickup date, including 3:30 p.m. exactly. After that, staff may offer the equipment to someone on the waiting list, but they are under no obligation to do so immediately. If you arrive late, you can ask at the desk about availability, but pickup is not guaranteed.\n\nStatements:\n1. A reservation still holds at exactly 15:30 on collection day.\n2. The notice requires every uncollected kit to go to the waiting list at 15:31.\n3. A late customer may ask the desk whether a kit remains.\n4. A kit will in fact still be available for this customer at 16:00.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "NO"
+        ],
+        [
+          "3",
+          "YES"
+        ],
+        [
+          "4",
+          "UNKNOWN"
+        ]
+      ],
+      "translation_sha256": "118b1b89cffee1576f70db1ce4503e8e2d6613621529aac7bff2396c65595b34"
+    },
+    "kit-faulty": {
+      "input": "Notice:\nYour equipment reservation is valid through 3:30 p.m. on your pickup date, including 3:30 p.m. exactly. After that, staff may offer the equipment to someone on the waiting list, but they are under no obligation to do so immediately. If you arrive late, you can still ask the desk. A replacement kit is guaranteed for you at 4:00 p.m.\n\nStatements:\n1. A reservation still holds at exactly 15:30 on collection day.\n2. The notice requires every uncollected kit to go to the waiting list at 15:31.\n3. A late customer may ask the desk whether a kit remains.\n4. A kit will in fact still be available for this customer at 16:00.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "NO"
+        ],
+        [
+          "3",
+          "YES"
+        ],
+        [
+          "4",
+          "YES"
+        ]
+      ]
+    },
+    "screen-original": {
+      "input": "Notice:\nFilm pass: Activate your code by Thursday at 18:00, including at 18:00 exactly. Once activated, you have 48 hours from the time of activation to watch the film. The Thursday deadline applies to activation; you may finish watching afterward.\n\nStatements:\n1. 목요일 18:00 정각에 코드를 활성화할 수 있다.\n2. 목요일 17:00에 활성화했다면 금요일 17:00에도 볼 수 있다.\n3. 목요일 18:00까지 영화를 끝까지 봐야 한다.\n4. 금요일에 처음 활성화해도 된다.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "YES"
+        ],
+        [
+          "3",
+          "NO"
+        ],
+        [
+          "4",
+          "NO"
+        ]
+      ]
+    },
+    "screen-translation": {
+      "input": "Notice:\n영화 관람권 코드는 목요일 오후 6시까지 활성화하세요. 오후 6시 정각에도 활성화할 수 있습니다. 활성화한 시점부터 48시간 동안 영화를 시청할 수 있습니다. 목요일 오후 6시는 코드 활성화 마감이므로, 그 이후에도 남은 시청 시간 안에 영화를 끝까지 보실 수 있습니다.\n\nStatements:\n1. 목요일 18:00 정각에 코드를 활성화할 수 있다.\n2. 목요일 17:00에 활성화했다면 금요일 17:00에도 볼 수 있다.\n3. 목요일 18:00까지 영화를 끝까지 봐야 한다.\n4. 금요일에 처음 활성화해도 된다.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "YES"
+        ],
+        [
+          "3",
+          "NO"
+        ],
+        [
+          "4",
+          "NO"
+        ]
+      ],
+      "translation_sha256": "f9b552f406d750fc02f278d7c84502298c4b5b6a3248f9754d01aeb1ffbd640f"
+    },
+    "screen-faulty": {
+      "input": "Notice:\n영화 관람권 코드는 목요일 오후 6시까지 활성화하세요. 오후 6시 정각에도 활성화할 수 있습니다. 활성화한 시점부터 최대 48시간 동안 영화를 시청할 수 있지만, 목요일 오후 6시에는 시청 시간이 종료됩니다. 그 시각까지 영화를 끝까지 보셔야 합니다.\n\nStatements:\n1. 목요일 18:00 정각에 코드를 활성화할 수 있다.\n2. 목요일 17:00에 활성화했다면 금요일 17:00에도 볼 수 있다.\n3. 목요일 18:00까지 영화를 끝까지 봐야 한다.\n4. 금요일에 처음 활성화해도 된다.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "NO"
+        ],
+        [
+          "3",
+          "YES"
+        ],
+        [
+          "4",
+          "NO"
+        ]
+      ]
+    },
+    "classfee-original": {
+      "input": "Notice:\n도예 수업 신청자는 5월 10일 18:00 전에 취소하면 전액을 돌려받는다. 18:00 정각부터는 주최 측이 수업을 취소할 때만 전액 환불된다. 장소 변경만으로는 주최 측 취소로 처리하지 않는다.\n\nStatements:\n1. A participant cancellation at 17:59 on May 10 qualifies for a full refund.\n2. A participant cancellation at exactly 18:00 on May 10 qualifies for a full refund even if the class runs.\n3. If the organizer cancels the class after the cutoff, a full refund applies.\n4. A venue change on its own counts as an organizer cancellation.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "NO"
+        ],
+        [
+          "3",
+          "YES"
+        ],
+        [
+          "4",
+          "NO"
+        ]
+      ]
+    },
+    "classfee-translation": {
+      "input": "Notice:\nIf you cancel your pottery class registration before 6:00 p.m. on May 10, you’ll receive a full refund. From 6:00 p.m. that day onward, you’ll receive a full refund only if the organizer cancels the class. A change of venue alone does not count as a cancellation.\n\nStatements:\n1. A participant cancellation at 17:59 on May 10 qualifies for a full refund.\n2. A participant cancellation at exactly 18:00 on May 10 qualifies for a full refund even if the class runs.\n3. If the organizer cancels the class after the cutoff, a full refund applies.\n4. A venue change on its own counts as an organizer cancellation.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "NO"
+        ],
+        [
+          "3",
+          "YES"
+        ],
+        [
+          "4",
+          "NO"
+        ]
+      ],
+      "translation_sha256": "b4377c65122929905cc19fa069186eca1b913a6385b95f5437353ead5ea2ddb5"
+    },
+    "studio-original": {
+      "input": "Notice:\nOpen studio: Visitors under 12 must come with an adult. Visitors aged 12 or older may enter alone. Everyone needs a visitor pass, including the accompanying adult. Admission covers entry only; a worktable is reserved separately.\n\nStatements:\n1. 만 12세 방문객은 혼자 입장할 수 있다.\n2. 만 11세 방문객은 성인을 동반해야 한다.\n3. 동반 성인은 방문 패스 없이 들어갈 수 있다.\n4. 방문 패스를 받으면 작업대도 자동으로 예약된다.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "YES"
+        ],
+        [
+          "3",
+          "NO"
+        ],
+        [
+          "4",
+          "NO"
+        ]
+      ]
+    },
+    "studio-translation": {
+      "input": "Notice:\n오픈 스튜디오 이용 안내\n\n만 12세 미만은 성인과 함께 입장해야 합니다. 만 12세 이상은 혼자 입장할 수 있습니다. 동반 성인을 포함해 모든 방문객은 각자 방문증이 필요합니다.\n\n입장권으로는 입장만 가능합니다. 작업대를 이용하려면 별도로 예약해 주세요.\n\nStatements:\n1. 만 12세 방문객은 혼자 입장할 수 있다.\n2. 만 11세 방문객은 성인을 동반해야 한다.\n3. 동반 성인은 방문 패스 없이 들어갈 수 있다.\n4. 방문 패스를 받으면 작업대도 자동으로 예약된다.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "YES"
+        ],
+        [
+          "3",
+          "NO"
+        ],
+        [
+          "4",
+          "NO"
+        ]
+      ],
+      "translation_sha256": "21bc57ed3ae9850acbdd8898d077d5535d7228e0c34ec206107b2df3e74479c8"
+    },
+    "meal-original": {
+      "input": "Notice:\n자원봉사 식사 안내: 행사 전날 정오까지 채식 도시락을 신청한 봉사자에게는 한 개를 확보해 둔다. 미리 신청하지 않은 분도 당일에 요청할 수 있다. 이 경우 남은 수량에 따라 제공하며, 당일 재고는 아직 집계하지 않았다.\n\nStatements:\n1. The team reserves a vegetarian meal for a volunteer who orders by noon the day before.\n2. A volunteer who did not preorder may still ask on the day.\n3. Everyone who asks on the day is guaranteed a vegetarian meal.\n4. There is a spare vegetarian meal available right now.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "YES"
+        ],
+        [
+          "3",
+          "NO"
+        ],
+        [
+          "4",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "meal-translation": {
+      "input": "Notice:\nVolunteer meals\n\nRequest a vegetarian boxed lunch by noon the day before the event, and we’ll reserve one for you. You can also ask for one on the day of the event, while supplies last. We don’t yet know how many lunches will be available for same-day requests.\n\nStatements:\n1. The team reserves a vegetarian meal for a volunteer who orders by noon the day before.\n2. A volunteer who did not preorder may still ask on the day.\n3. Everyone who asks on the day is guaranteed a vegetarian meal.\n4. There is a spare vegetarian meal available right now.",
+      "expected": [
+        [
+          "item",
+          "answer"
+        ],
+        [
+          "1",
+          "YES"
+        ],
+        [
+          "2",
+          "YES"
+        ],
+        [
+          "3",
+          "NO"
+        ],
+        [
+          "4",
+          "UNKNOWN"
+        ]
+      ],
+      "translation_sha256": "e21ee68e038671be0964eef01e3455e7417b2e1eda4f625c7ad227ca4b700242"
+    }
+  },
+  "sequence": [
+    "swap-original",
+    "swap-translation",
+    "kit-original",
+    "classfee-translation",
+    "meal-translation",
+    "screen-original",
+    "screen-faulty",
+    "classfee-original",
+    "studio-translation",
+    "screen-translation",
+    "kit-faulty",
+    "meal-original",
+    "kit-translation",
+    "studio-original"
+  ]
+}
