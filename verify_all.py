@@ -1,11 +1,14 @@
 """Verify saved evidence from a local clone without calling a model."""
 import argparse
 import json
+import os
+import posixpath
 import re
 import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import unquote
 from evidence_index import protocol_for
 
 ROOT = Path(__file__).resolve().parent
@@ -52,14 +55,25 @@ def verify_text_study(study):
 
 
 def verify_links():
-    for path in ROOT.rglob("*.md"):
-        if "runs" in path.relative_to(ROOT).parts or "fixtures" in path.relative_to(ROOT).parts:
+    # Compare exact spellings even on a case-insensitive checkout. ZIP readers have no Git index.
+    paths=set()
+    for directory, dirs, files in os.walk(ROOT):
+        dirs[:] = [name for name in dirs if name not in (".git", "__pycache__")]
+        base=Path(directory)
+        paths.update((base/name).relative_to(ROOT).as_posix() for name in (*dirs,*files))
+    count=0
+    for name in sorted(paths):
+        path=ROOT/name
+        if not name.endswith(".md") or {"runs","fixtures"}.intersection(Path(name).parts):
             continue
         for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)",path.read_text(encoding="utf-8")):
             if target.startswith(("http:","https:","#","mailto:")):
                 continue
-            if not (path.parent/target.split("#",1)[0]).exists():
-                raise ValueError(f"Missing local link: {path.relative_to(ROOT)} -> {target}")
+            destination=posixpath.normpath(posixpath.join(posixpath.dirname(name),unquote(target.split("#",1)[0])))
+            if destination not in paths:
+                raise ValueError(f"Missing or mis-capitalized local link: {name} -> {target}")
+            count+=1
+    print(count,"local Markdown links matched exact path spellings.")
 
 
 def verify_model_settings():
