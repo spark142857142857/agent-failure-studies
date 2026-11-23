@@ -115,12 +115,19 @@ def replay(exp, work, fixture, condition, out):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=["run","replay"])
-    parser.add_argument("experiment", choices=[p.name for p in (ROOT/"experiments").iterdir() if p.is_dir()])
+    parser.add_argument("experiment", choices=[p.name for p in (ROOT/"experiments").iterdir() if (p/"grader/checks.py").is_file()])
     parser.add_argument("--position", type=int, help="One-based run number")
-    parser.add_argument("--snapshot", action="store_true", help="Use the independent file-contents protocol and results")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--snapshot", action="store_true", help="Use the independent file-contents protocol and results")
+    group.add_argument("--follow-up", action="store_true", help="Use the registered follow-up protocol and results")
     args = parser.parse_args()
     exp = ROOT / "experiments" / args.experiment
     protocol_name = "protocol.snapshot.json" if args.snapshot else "protocol.json"
+    results_dir = "snapshot-runs" if args.snapshot else "runs"
+    if args.follow_up:
+        protocol_name, results_dir = "protocol.follow-up.json", "follow-up-runs"
+        if not (exp / protocol_name).is_file():
+            parser.error("This experiment has no registered follow-up")
     protocol = json.loads((exp / protocol_name).read_text(encoding="utf-8"))
     seq = protocol["sequence"]
     if args.position is not None and not 1 <= args.position <= len(seq):
@@ -128,7 +135,7 @@ def main():
     for position, condition in enumerate(seq, 1):
         if args.position is not None and position != args.position:
             continue
-        out = exp / ("snapshot-runs" if args.snapshot else "runs") / f"{position:02d}-{condition}"
+        out = exp / results_dir / f"{position:02d}-{condition}"
         fixture = exp / "fixtures" / condition
         with tempfile.TemporaryDirectory(prefix="atlas-trial-",ignore_cleanup_errors=True) as tmp:
             work = Path(tmp) / "task"
