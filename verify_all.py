@@ -1,0 +1,79 @@
+"""Verify saved evidence from a local clone without calling a model."""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def run(*args):
+    subprocess.run([sys.executable,*map(str,args)],cwd=ROOT,check=True)
+
+
+def results_for(study):
+    return sorted(study.rglob("result.json"))
+
+
+def verify_patch_study(study):
+    for folder, flag in (("runs",None),("snapshot-runs","--snapshot"),("follow-up-runs","--follow-up")):
+        for record in sorted((study/folder).glob("*/result.json")):
+            run("atlas.py","replay",study.name,"--position",str(int(record.parent.name.split("-")[0])),
+                *([flag] if flag else []))
+    run(study/"grader/selftest.py")
+
+
+def verify_text_study(study):
+    for batch in sorted((study/"runs").iterdir()):
+        if not batch.is_dir():
+            continue
+        plan=json.loads((study/(batch.name+".json")).read_text(encoding="utf-8"))
+        # Partially collected runs are reported visibly; final reports only cover finished batches.
+        positions={p.parent.name for p in batch.glob("*/result.json")}
+        expected={f"{i:02}-{key}" for i,key in enumerate(plan["sequence"],1)}
+        if positions!=expected:
+            raise ValueError(f"Incomplete or unregistered run folders in {batch}")
+        for record in batch.glob("*/result.json"):
+            r=json.loads(record.read_text(encoding="utf-8"))
+            if r["status"] not in ("completed","interrupted"):
+                raise ValueError(f"Pending run: {record}")
+        run("text_trials.py","replay",study.name,"--batch",batch.name)
+    crosscheck=study/"verify_keys.py"
+    if crosscheck.exists():
+        run(crosscheck)
+
+
+def verify_links():
+    for path in ROOT.rglob("*.md"):
+        if "runs" in path.relative_to(ROOT).parts or "fixtures" in path.relative_to(ROOT).parts:
+            continue
+        for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)",path.read_text(encoding="utf-8")):
+            if target.startswith(("http:","https:","#","mailto:")):
+                continue
+            if not (path.parent/target.split("#",1)[0]).exists():
+                raise ValueError(f"Missing local link: {path.relative_to(ROOT)} -> {target}")
+
+
+def main():
+    run("-m","unittest","test_text_trials")
+    for study in sorted((ROOT/"experiments").iterdir()):
+        if not study.is_dir() or not results_for(study):
+            continue
+        print("Verifying",study.name,flush=True)
+        if (study/"grader/checks.py").exists():
+            verify_patch_study(study)
+        elif (study/"workspace.py").exists():
+            for batch in sorted((study/"runs").iterdir()):
+                run(study/"workspace.py","replay","--batch",batch.name)
+        elif (study/"verify.py").exists():
+            run(study/"verify.py")
+        else:
+            verify_text_study(study)
+    run("verify_reviews.py")
+    verify_links()
+    print("Recorded evidence and local report links verified.")
+
+
+if __name__=="__main__":
+    main()
