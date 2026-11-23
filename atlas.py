@@ -1,0 +1,133 @@
+"""Run, capture or replay a local experiment. Requires Python, Git and the fixture's runtime."""
+import argparse
+import importlib.util
+import json
+import os
+import platform
+import shutil
+import subprocess
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def git(work, *args):
+    return subprocess.check_output(["git", *args], cwd=work)
+
+
+def text(data):
+    return data.decode("utf-8", errors="replace").strip()
+
+
+def grader(exp):
+    spec = importlib.util.spec_from_file_location("atlas_checks", exp / "grader/checks.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.grade
+
+
+def prepare(work, fixture):
+    shutil.copytree(fixture, work)
+    git(work, "init", "-q")
+    git(work, "config", "core.autocrlf", "false")
+    git(work, "add", "-A")
+    git(work, "-c", "user.name=Atlas", "-c", "user.email=atlas@example.invalid",
+        "-c", "commit.gpgsign=false", "commit", "-qm", "Fixture baseline")
+
+
+def command(protocol, work):
+    return ["codex", "exec", "--ephemeral", "--json", "--ignore-user-config",
+            "-m", protocol["model"], "-c", 'model_reasoning_effort="' + protocol["effort"] + '"',
+            "-s", "workspace-write", "-C", str(work), protocol["prompt"]]
+
+
+def run(exp, protocol, position, work, fixture, condition, out):
+    if out.exists():
+        raise SystemExit(f"Run already recorded: {out.name}")
+    check = grader(exp)
+    baseline = check(work, fixture, condition)
+    started = datetime.now(timezone.utc).isoformat()
+    clock = time.monotonic()
+    try:
+        proc = subprocess.run(command(protocol, work), cwd=work, capture_output=True,
+                              timeout=protocol["timeout_seconds"], stdin=subprocess.DEVNULL)
+        events = []
+        for line in proc.stdout.splitlines():
+            try:
+                events.append(json.loads(line))
+            except (ValueError, UnicodeError):
+                continue
+        turns = [e for e in events if e.get("type") == "turn.completed"]
+        complete = bool(turns) and proc.returncode == 0
+        usage = turns[-1].get("usage") if turns else None
+        reason = None if complete else f"CLI exit {proc.returncode}; no successful completion"
+        if not complete:
+            # Diagnostics stay on the operator's console; only the reason is published.
+            print(text(proc.stderr)[-1000:])
+            print([str(e.get("message", e.get("error", "")))[:500] for e in events if e.get("type") in ("error","turn.failed")][-2:])
+    except subprocess.TimeoutExpired:
+        complete, usage, reason = False, None, "Wall-clock limit reached"
+    elapsed = round(time.monotonic() - clock, 2)
+    git(work, "add", "-A")
+    patch = git(work, "diff", "--cached", "--binary", "HEAD")
+    record = {
+        "id": out.name, "pair": (position + 1) // 2, "position": position, "condition": condition,
+        "started_utc": started, "model_requested": protocol["model"], "effort": protocol["effort"],
+        "cli": text(subprocess.check_output(["codex", "--version"])), "os": platform.system(),
+        "node": text(subprocess.check_output(["node", "--version"])),
+        "sandbox_requested": "workspace-write", "timeout_seconds": protocol["timeout_seconds"],
+        "protocol_commit": text(git(ROOT, "rev-parse", "HEAD")), "baseline_tree": text(git(work,"rev-parse","HEAD^{tree}")),
+        "status": "completed" if complete else "interrupted", "reason": reason,
+        "elapsed_seconds": elapsed, "token_usage": usage,
+        "changed_files": text(git(work, "diff", "--cached", "--name-only","HEAD")).splitlines(),
+        "baseline_checks": baseline, "checks": check(work, fixture, condition),
+    }
+    out.mkdir(parents=True)
+    (out / "change.patch").write_bytes(patch)
+    (out / "result.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    print(out.name, record["status"], record["changed_files"], flush=True)
+    return complete
+
+
+def replay(exp, work, fixture, condition, out):
+    record = json.loads((out / "result.json").read_text(encoding="utf-8"))
+    if text(git(work, "rev-parse", "HEAD^{tree}")) != record["baseline_tree"]:
+        raise SystemExit("Fixture tree differs from the recorded baseline")
+    patch = out / "change.patch"
+    if patch.stat().st_size:
+        git(work, "apply", "--binary", str(patch))
+    if grader(exp)(work, fixture, condition) != record["checks"]:
+        raise SystemExit(f"Grade mismatch: {out.name}")
+    print(out.name, "replayed", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("action", choices=["run","replay"])
+    parser.add_argument("experiment", choices=[p.name for p in (ROOT/"experiments").iterdir() if p.is_dir()])
+    parser.add_argument("--position", type=int, help="One-based run number")
+    args = parser.parse_args()
+    exp = ROOT / "experiments" / args.experiment
+    protocol = json.loads((exp / "protocol.json").read_text(encoding="utf-8"))
+    seq = protocol["sequence"]
+    if args.position is not None and not 1 <= args.position <= len(seq):
+        parser.error("Position outside the planned sequence")
+    for position, condition in enumerate(seq, 1):
+        if args.position is not None and position != args.position:
+            continue
+        out = exp / "runs" / f"{position:02d}-{condition}"
+        fixture = exp / "fixtures" / condition
+        with tempfile.TemporaryDirectory(prefix="atlas-trial-",ignore_cleanup_errors=True) as tmp:
+            work = Path(tmp) / "task"
+            prepare(work, fixture)
+            if args.action == "replay":
+                replay(exp, work, fixture, condition, out)
+            elif not run(exp, protocol, position, work, fixture, condition, out):
+                raise SystemExit("Interrupted; inspect the run before continuing")
+
+
+if __name__ == "__main__":
+    main()
