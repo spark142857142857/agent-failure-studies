@@ -95,11 +95,13 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action",choices=["register","run","replay"])
     ap.add_argument("--source",type=Path)
-    ap.add_argument("--output-dir",type=Path,default=STUDY/"runs/pilot")
+    ap.add_argument("--batch",choices=["pilot","repeat"],default="pilot")
+    ap.add_argument("--output-dir",type=Path)
     args=ap.parse_args()
     if args.action!="replay" and args.source is None:
         ap.error("Pass the official SQuAD2 dev file with --source")
-    path=STUDY/"pilot.json"
+    path=STUDY/(args.batch+".json")
+    output=args.output_dir or STUDY/"runs"/args.batch
     if args.source:
         fresh,prompts=sample(args.source)
     if args.action=="register":
@@ -107,15 +109,18 @@ def main():
         save(path,fresh)
         return
     plan=read(path)
-    if args.source and fresh!=plan:
-        raise ValueError("Selected questions or reconstructed prompts changed")
+    if args.source:
+        fields=("model","effort","instruction","source_url","source_sha256","cases")
+        expected_order=fresh["sequence"] if args.batch=="pilot" else list(reversed(fresh["sequence"]))
+        if any(plan[k]!=fresh[k] for k in fields) or plan["sequence"]!=expected_order:
+            raise ValueError("Selected questions, sequence or reconstructed prompts changed")
     if args.action=="replay":
-        replay(plan,args.output_dir)
+        replay(plan,output)
         return
     commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     cli=subprocess.check_output(["codex","--version"],text=True).strip()
     for i,key in enumerate(plan["sequence"],1):
-        folder=args.output_dir/f"{i:02}-{key}"
+        folder=output/f"{i:02}-{key}"
         folder.mkdir(parents=True,exist_ok=False)
         record={"case":key,"model_requested":plan["model"],"effort":plan["effort"],"protocol_commit":commit,
                 "prompt_sha256":plan["cases"][key]["prompt_sha256"],"started_utc":datetime.now(timezone.utc).isoformat(),
