@@ -1,4 +1,5 @@
 """Verify saved evidence from a local clone without calling a model."""
+import argparse
 import json
 import re
 import subprocess
@@ -55,7 +56,37 @@ def verify_links():
                 raise ValueError(f"Missing local link: {path.relative_to(ROOT)} -> {target}")
 
 
+def verify_history():
+    checked=set()
+    for study in sorted((ROOT/"experiments").iterdir()):
+        for result in results_for(study):
+            record=json.loads(result.read_text(encoding="utf-8"))
+            prefix,*rest=result.relative_to(study).parts
+            if prefix=="snapshot-runs":
+                plan=study/"protocol.snapshot.json"
+            elif prefix=="follow-up-runs":
+                plan=study/"protocol.follow-up.json"
+            elif len(rest)==3:
+                plan=study/(rest[0]+".json")
+            else:
+                plan=study/"protocol.json"
+            commit=record["protocol_commit"]
+            if not re.fullmatch(r"[a-f0-9]{40,64}",commit):
+                raise ValueError(f"Invalid protocol commit: {result}")
+            version=commit+":"+plan.relative_to(ROOT).as_posix()
+            if version in checked:
+                continue
+            archived=subprocess.check_output(["git","show",version],cwd=ROOT)
+            if json.loads(archived)!=json.loads(plan.read_text(encoding="utf-8")):
+                raise ValueError(f"Plan differs from its recorded version: {version}")
+            checked.add(version)
+    print(len(checked),"recorded protocol versions matched Git history.")
+
+
 def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--history",action="store_true",help="Also compare protocols against their recorded Git commits")
+    args=ap.parse_args()
     run("-m","unittest","test_text_trials")
     for study in sorted((ROOT/"experiments").iterdir()):
         if not study.is_dir() or not results_for(study):
@@ -75,6 +106,8 @@ def main():
             verify_text_study(study)
     run("verify_reviews.py")
     verify_links()
+    if args.history:
+        verify_history()
     print("Recorded evidence and local report links verified.")
 
 
