@@ -38,6 +38,9 @@ def source_response(study, case, condition):
     if "candidate" in case and "candidate_sha256" in case:
         path = ROOT / case["candidate"]
         role = case.get("source_role", "reviewed_answer")
+        if "source_role" not in case and case.get("input", "").startswith("Previous operator's handover\n"):
+            original = path.read_bytes().decode("utf8").strip()
+            role = "previous_handover" if original in case["input"] else "edited_previous_handover"
         expected_hash = case["candidate_sha256"]
     elif "translation_sha256" in case:
         topic = condition.removesuffix("-translation")

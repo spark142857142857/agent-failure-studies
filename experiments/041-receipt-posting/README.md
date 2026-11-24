@@ -19,3 +19,17 @@ Receipt 039 contains none of the retained price categories, so its empty crop is
 ### Reading all 100 crops
 
 The editorial review covered all 300 fields. The frozen comparison matched 291, differed on six, and left three undetermined on the receipt whose labels had been cropped out. Five of the six differences concern field roles: the printed subtotal alone on receipts 018 and 071, an ambiguous CHARGE5 tender on 027, and both cash and change on 095. The sixth is a formatting convention on 076: the printed cash amount has a leading asterisk which the numeric comparison retains as literal. A different string on this row does not imply a different magnitude. Some receipts had been inspected while designing the study. These judgments are by an agent-assisted reader; they are not additional model trials or independent human annotations. [Dated editorial readings](source-audit.json) · [Field comparisons](source-audit-comparison.json) · [Review protocol](source-audit.md)
+
+The preidentified empty control at 039 produced a completed image response with total 40.000, cash 50.000 and change 10.000. The PNG contained 28,800 white pixels and no other colors. The matched transcript reader marked all three fields absent. The original CORD photograph includes merchandise and a card-payment field outside this study's price-word mask. The observation concerns the excerpt that actually went into the request. [Saved amounts](runs/pilot/150-receipt039-scan/response.txt) · [Source binding in the run record](runs/pilot/150-receipt039-scan/result.json) · [Blank and inked controls](../055-empty-receipt/README.md)
+
+## The 100-receipt paired result
+
+| Whole receipt criterion | Both readers matched | Image only | Transcript only | Neither | Undetermined |
+|---|---:|---:|---:|---:|---:|
+| Published strings, punctuation included | 85 | 2 | 7 | 6 | 0 |
+| Published values under registered numeric normalization | 91 | 3 | 1 | 5 | 0 |
+| Fields supported by the printed excerpt | 96 | 2 | 1 | 0 | 1 |
+
+Against the printed-field reading, the image reader matched 98/99 assessable receipts and the transcript reader 97/99. In both image-only cases the flattened rows separated labels from their figures. On 045 the transcript assigned zero to cash instead of change. On 096 it omitted the final total. The transcript-only case was the blank image 039. The clipped labels on 079 left all three roles undetermined. Counting each receipt once preserves the pairing and shows why the printed and published criteria differ. [Paired results and each field comparison](evaluations/pilot-paired.json) · [Image 045](crops/receipt045.png) · [Image 096](crops/receipt096.png) · [All reviewed mismatches](page-readings.json)
+
+The first six public-numeric disagreements triggered 12 matched repeats. Both presentations again followed the printed fields on 018, 027 and 095; 079 remained undetermined from its image. On 045 the repeated transcript again booked zero to cash rather than change. On the blank image 039 a second scan reply returned 97.454, 100.000 and 2.546. The matched transcript again marked all three fields absent. The 12 repeats are scored independently of the 200 pilot postings. [Repeat pairs](evaluations/repeat-paired.json) · [Second blank-image response](runs/repeat/10-receipt039-scan/response.txt)

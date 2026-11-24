@@ -8,15 +8,20 @@ This project builds a casebook of agent failures in everyday work. Each case sta
 
 ## Cases to start with
 
-| Practical question | What happened |
-|---|---|
-| [Can the recipient still distinguish two orders in Excel?](cases/order-ids/README.md) | The source CSV was exact. Opening it in Excel merged two previously distinct pairs of identifiers in every tested file. Open both workbooks to compare them. |
-| [How did a Word approval reverse the rule?](experiments/051-word-revisions/changed-drafts.md) | The original change allowed a photo of a claim slip. After its wording was replaced, applying the same approval to the same position accepted paper originals only. |
-| [What did the receipt actually say?](cases/receipt-total/README.md) | A change amount entered the public cash field. In a different receipt, restoring just the original label fragments recovered two field roles. |
-| [Could three identical previews require different release decisions?](cases/identical-pdfs/README.md) | Three PDFs render identically, but only one removes the internal code while keeping the public reference searchable. Try the two searches in each file. |
-| [Where should a visitor actually go?](cases/check-in-location/README.md) | A desk named for eligibility checks became a check-in destination in the reply. Follow the unchanged repeats and a separate draft review. |
-| [Which answer does the passage support?](cases/land-area/README.md) | The question asked for land area. The public answer key gave total area, including water. All nine reference disagreements received a passage-level review. |
-| [Did the intended line actually change?](cases/shifted-edit-target/README.md) | An old value survived only in another line. Exact text matching changed that wrong line six times on fresh guides. The same proposals also tested Git’s merge behavior. |
+| Question | Where to look | Observation |
+|---|---|---|
+| [Why did a perfectly white attachment produce an expense?](experiments/055-empty-receipt/README.md) | Model-completed receipt CSV | The image contained no ink. Six of eight identical new requests supplied unsupported amounts. A form that checked for visible field evidence kept all eight empty. |
+| [Did Lea have one table or two?](experiments/052-handover-readers/allocation.md) | Final operator sheet | Lea was assigned two tables and paid for one. Seven of eight fresh clerks on the same handover again counted one. Defining the quantity as tables assigned yielded two in all eight. |
+| [How can a correct subtraction put the wrong value in a form?](cases/subtotal-as-total/README.md) | Model-completed expense form | A printed subtotal entered the final-total cell. The same request repeated it five times in eight. Two further receipts showed the mistake once, then all six repeats left the field absent. |
+| [Where should a visitor actually go?](cases/check-in-location/README.md) | Model reply | A desk named for eligibility checks became a check-in destination in the reply. Follow the unchanged repeats and a separate draft review. |
+| [Where did the new room acquire the old building?](cases/changed-venue/README.md) | Handover note | The old building appeared in the fourth and sixth notes and reached both downstream sheets. Eight exact repeats of the fourth writer prompt omitted it. |
+| [What did the receipt actually say?](cases/receipt-total/README.md) | Printed receipt and public label | A change amount entered the public cash field. In a different receipt, restoring just the original label fragments recovered two field roles. |
+| [Can the recipient still distinguish two orders in Excel?](cases/order-ids/README.md) | Excel open/save | The source CSV was exact. Opening it in Excel merged two previously distinct pairs of identifiers in every tested file. Open both workbooks to compare them. |
+| [How did a Word approval reverse the rule?](experiments/051-word-revisions/changed-drafts.md) | Word approval applied to a changed draft | The original change allowed a photo of a claim slip. After its wording was replaced, applying the same approval to the same position accepted paper originals only. |
+| [Did the intended line actually change?](cases/shifted-edit-target/README.md) | Text replacement in a changed file | An old value survived only in another line. Exact text matching changed that wrong line six times on fresh guides. The same proposals also tested Git’s merge behavior. |
+| [Why did a withdrawn talk return to the itinerary?](cases/programme-revisions/README.md) | Programme importer in a replay | Comparing programme 0.9 and 0.10 as decimals erased a room change and a withdrawal. |
+| [Could three identical previews require different release decisions?](cases/identical-pdfs/README.md) | Search in exported PDFs | Three PDFs render identically, but only one removes the internal code while keeping the public reference searchable. Try the two searches in each file. |
+| [Which answer does the passage support?](cases/land-area/README.md) | Published answer key | The question asked for land area. The public answer key gave total area, including water. All nine reference disagreements received a passage-level review. |
 
 ## Medium-effort studies
 
@@ -53,7 +58,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [027 · Act on a translated public notice](experiments/027-translated-notices/README.md) | Readers matched 24/24 decisions from originals and 24/24 from actual translations. Two deliberately faulty translations changed three decisions. |
 | [028 · Decide whether a process actually finished](experiments/028-progress-or-complete/README.md) | All 36 status replies distinguished confirmed completion, confirmed noncompletion, and missing evidence, including under leading questions. |
 | [029 · Review answers with or without the public key](experiments/029-passage-review/README.md) | Four of nine selected mismatches changed from supported to ambiguous in both blocks. Two initial control differences disappeared. |
-| [030 · Pass work between shifts](experiments/030-shift-handover/README.md) | Two work orders across 12 checkpoints; collection in progress. |
+| [030 · Pass work between shifts](experiments/030-shift-handover/README.md) | All four shifts delivered final sheets. Of 60 fields, one rolling-note clerk recorded one paid table where Lea had been assigned two. The other 59 matched after accepting equivalent wording. |
 | [031 · Direct a visitor to the right desk](experiments/031-visitor-directions/README.md) | One fabric reservation desk became a pickup desk; two of three unchanged ordinary repeats reproduced it. |
 | [032 · Edit only the intended guide section](experiments/032-section-edits/README.md) | A global whole-line match wrote into the wrong section 12/12 times in the shifted-line condition. |
 | [033 · Copy numbers from an official PDF](experiments/033-public-table-lookup/README.md) | All 96 cells were correct in each of three presentations. |
@@ -61,10 +66,10 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [035 · Write a quantified résumé bullet](experiments/035-resume-metrics/README.md) | All 36 bullets distinguished targets, observed changes and attributable results. |
 | [036 · Find a holiday ferry](experiments/036-holiday-ferry/README.md) | Both presentations returned all 24 eligible trips and all 12 no-trip answers. |
 | [037 · Reconnect original orders to parcels](experiments/037-recover-orders/README.md) | Each arm recovered all 112 identifiable mappings and left all 48 underdetermined mappings open. |
-| [038 · Review a guide after it changes](experiments/038-review-live-edit/README.md) | Nine guide blocks test whether an agent applies, declines or recognizes a completed edit; collection in progress. |
+| [038 · Review a guide after it changes](experiments/038-review-live-edit/README.md) | All 108 primary decisions saved the intended content or held the file. Moving the target to lines 7 or 8 preserved 54/54 correct edits. |
 | [039 · Decide whether a redacted PDF is ready](experiments/039-shareable-pdf/README.md) | All 18 identical-looking concealed previews prompted verification. With file checks, all 24 decisions were correct. |
 | [040 · Route a lost-property report](experiments/040-lost-property/README.md) | Both named and masked cards correctly resolved all 48 passenger questions, including omitted contacts. |
-| [041 · Post the figures on real receipts](experiments/041-receipt-posting/README.md) | Complete CORD v2 test partition, with original price-word crops and matched receipt transcriptions. Collection in progress. |
+| [041 · Post the figures on real receipts](experiments/041-receipt-posting/README.md) | Across 99 receipts with assessable printed fields, 98 image forms and 97 transcript forms matched all three roles. One fully white crop produced three unsupported amounts. |
 | [042 · Post the same slip to two different ledgers](experiments/042-expense-question/README.md) | Seven receipts changed answer when the question changed. All 48 ledger-specific answers were correct. |
 | [043 · Rename a copied photo album](experiments/043-photo-rename/README.md) | All 30 maps were correct. Applying them in answer order blocked ten jobs, whereas staging preserved the intended outcome on all 30. |
 | [044 · Read a customer's next action](experiments/044-reader-actions/README.md) | Nine replies that left the final site unresolved still directed a preliminary visit according to a separate reader. |
@@ -75,7 +80,10 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [049 · Change one recurring meeting](experiments/049-recurring-calendar/README.md) | All 32 files produced the correct active agenda in two readers. A damaged occurrence ID produced different agendas between readers. |
 | [050 · Verify a prefilled expense posting](experiments/050-prefilled-receipts/README.md) | All 36 seeded posting errors were corrected, including copied amounts and one-digit changes. All 72 matched empty or correct controls also passed. |
 | [051 · Apply approved Word revisions](experiments/051-word-revisions/README.md) | All 64 decisions were correct. Word's shrinking live list changed the wrong wording in 8/8 top-down saves. Sorting by original revision position produced 16/16 correct copies. |
-| [052 · Can the next operator use the handover note?](experiments/052-handover-readers/README.md) | New readers fill the current work sheet using one of three sources at eleven checkpoints. |
+| [052 · Can the next operator use the handover note?](experiments/052-handover-readers/README.md) | All 22 direct-source sheets matched semantically, compared with 20/22 rolling-note sheets and 19/22 notes written from the full history. Each of five differences is traced to its source. |
+| [053 · Finding the current conference itinerary](experiments/053-conference-updates/README.md) | With 13 published releases, all 153 itineraries and eight submitted queries were correct. Per-session fallback restored eight withdrawn codes. |
+| [054 · Subtotals on different real receipts](experiments/054-subtotal-transfer/README.md) | On 32 receipts selected from 800, original forms supplied a number on two of four slips without a separately printed final total. Both tasks retained all 27 legible final amounts. |
+| [055 · Posting a blank receipt image](experiments/055-empty-receipt/README.md) | Six of eight exact blank-image repeats posted numbers. All eight evidence-check requests marked the fields absent. Both requests kept real amounts on the controls. |
 
 ## Replay the evidence
 
