@@ -1,0 +1,4726 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Return CSV with header field,amount. Copy printed monetary numbers, omit currency prefixes and spaces, keep numeric punctuation, and quote CSV cells containing commas. Use NOT_PRINTED for a field absent in the excerpt. Include all printed entries of a requested field, including repetitions. Do not infer amounts arithmetically. No tools.",
+  "cases": {
+    "receipt075-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "282,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt075.png": "c570bcd8305aa427f4ef5618e1792f5032392916a7fe7537cf87cbbd5de2954d"
+      }
+    },
+    "receipt075-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 256,363\nTAX 25,637\nTOTAL 282,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "282,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt018-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "156000"
+        ],
+        [
+          "cash",
+          "156000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/receipt018.png": "48921571e9908ce0c8b186a33724a207fd47f06a42fa4d60b55bd9840b2fbac1"
+      }
+    },
+    "receipt018-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSub Tofal\n156000\nTunai\n156000\nKembalian Rp. 0",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "156000"
+        ],
+        [
+          "cash",
+          "156000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ]
+    },
+    "receipt017-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "91,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt017.png": "1f6ddcd5622be0b72291c7484238fb6d31c630f30566f6554fecec50eb69b3ca"
+      }
+    },
+    "receipt017-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 91,000\nDiscount (0)\nTOTAL Rp. 91,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "91,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt040-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "68,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "32,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt040.png": "252b6cf0e308522d968eb54d332557ee89d220d3f9e950290f1e1bf5fa87709c"
+      }
+    },
+    "receipt040-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 68,000\nCASH 100,000\nCHANGE 32,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "68,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "32,000"
+        ]
+      ]
+    },
+    "receipt001-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "91000"
+        ],
+        [
+          "cash",
+          "91000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt001.png": "9d9e670ed64ad91195a999bec98cae756bee1163d1731b82ae9f7f172eec71f0"
+      }
+    },
+    "receipt001-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 91000\nCASH 91000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "91000"
+        ],
+        [
+          "cash",
+          "91000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt088-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "47,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/receipt088.png": "66488c8796bc33e2e58d674b1d9317f7fa0e667e1b015915606ae47a0594b870"
+      }
+    },
+    "receipt088-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUB TOTAL 47,000\nGRAND TOTAL 47,000\nCHANGE DUE 0",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "47,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ]
+    },
+    "receipt015-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "63.000"
+        ],
+        [
+          "cash",
+          "70.000"
+        ],
+        [
+          "change",
+          "7.000"
+        ]
+      ],
+      "images": {
+        "crops/receipt015.png": "06f39e6625f6b91679e77d23eb113d1a0848510776c3dd0438580f1898cccce2"
+      }
+    },
+    "receipt015-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 63.000\nCASH 70.000\nCHANGED 7.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "63.000"
+        ],
+        [
+          "cash",
+          "70.000"
+        ],
+        [
+          "change",
+          "7.000"
+        ]
+      ]
+    },
+    "receipt002-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "28,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "72,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt002.png": "7c1801b363e60e4ba125f600f65ed4460f6d7e5f6bf5beb3a0ad44969799684e"
+      }
+    },
+    "receipt002-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUB TOTAL 28,000\nTOTAL SAI S 28,000\nCASH 100,000\nCHANGE 72,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "28,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "72,000"
+        ]
+      ]
+    },
+    "receipt025-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "43,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "7,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt025.png": "37dbf684dc7bb666d491887bf614028fa02a039d570d4a1ccc8a6ff2472052f1"
+      }
+    },
+    "receipt025-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 43,000\nCASH 50,000\nCHANGE 7,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "43,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "7,000"
+        ]
+      ]
+    },
+    "receipt033-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "148,127"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt033.png": "5a178704b74c2bcbd84c7c2b739bef8555dc35772440742a6178d27b83521bf9"
+      }
+    },
+    "receipt033-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTTL 117,500\nSVC CHG 6% 11,070\nPB1 10% 19,557\nTOTAL 148,127",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "148,127"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt082-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "385,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/receipt082.png": "6200e264424bc72080939817af651211530afdfbcbb2ff0615656718519501cc"
+      }
+    },
+    "receipt082-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSub Total 385,000\nGRAND TOTAL 385,000\nCHANGE 0",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "385,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ]
+    },
+    "receipt042-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "16,500"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "33,500"
+        ]
+      ],
+      "images": {
+        "crops/receipt042.png": "cf75018e3a920ba0c3ccf133a9c244fd5b66664d7c7702ababc248e045090f49"
+      }
+    },
+    "receipt042-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSub Total 15,000\nP.Rest 10 % 1,500\nTotal 16,500\nCash 50,000\nKembali 33,500",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "16,500"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "33,500"
+        ]
+      ]
+    },
+    "receipt072-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "17,500"
+        ],
+        [
+          "cash",
+          "20,000"
+        ],
+        [
+          "change",
+          "2,500"
+        ]
+      ],
+      "images": {
+        "crops/receipt072.png": "7d5211664661bb60a4d40b281b2329f08a06640616c3b076d8b4672e26566a1a"
+      }
+    },
+    "receipt072-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubTotal: 15,909\nPB1:\n1,591\nTotal: cash: 17,500\nChange: 20,000\n2,500",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "17,500"
+        ],
+        [
+          "cash",
+          "20,000"
+        ],
+        [
+          "change",
+          "2,500"
+        ]
+      ]
+    },
+    "receipt090-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "29,500"
+        ],
+        [
+          "cash",
+          "29,500"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt090.png": "56161d31de796f5abce1a575d9305d1386195d0bd5d2ff5676c1caad712ff7d1"
+      }
+    },
+    "receipt090-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 26,818\nPb1 2,681\nTotal 29,500\nCASH 29,500",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "29,500"
+        ],
+        [
+          "cash",
+          "29,500"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt086-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "22,000"
+        ],
+        [
+          "cash",
+          "52,000"
+        ],
+        [
+          "change",
+          "30,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt086.png": "3df106a8025f56cbd981f35b7dcd09208228fa6a6fcb1974934935cbd828f6ce"
+      }
+    },
+    "receipt086-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 22,000\nDUE 22,000\nCASH 52,000\nCHANGE 30,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "22,000"
+        ],
+        [
+          "cash",
+          "52,000"
+        ],
+        [
+          "change",
+          "30,000"
+        ]
+      ]
+    },
+    "receipt016-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "70,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "30,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt016.png": "b3fc0154569a1a258c4932677d79bd93c4ad873653e5199843c8e60cca58f30f"
+      }
+    },
+    "receipt016-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSub Total 63,636\nPB1 (10%) 6,364\nTotal 70,000\nCash Payment 100,000\nChange 30,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "70,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "30,000"
+        ]
+      ]
+    },
+    "receipt070-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "1,565,938"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt070.png": "8cc31baf5bbb0b0c0e1ac3234941e2cbc05a4ea7bc22dc17a0333b6b53bf42b0"
+      }
+    },
+    "receipt070-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 1,343,000\nSERVICE CHARGE 80,580\nTax 10% 142,358\nDU 1,565,938",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "1,565,938"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt065-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "13.000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt065.png": "29ac04032a947bde995ca1d084d97fd6839ef865aa28041d59f75757db5c36d5"
+      }
+    },
+    "receipt065-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 13.000\nPajak -\nTotal 13.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "13.000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt052-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40.000"
+        ],
+        [
+          "cash",
+          "100.000"
+        ],
+        [
+          "change",
+          "60.000"
+        ]
+      ],
+      "images": {
+        "crops/receipt052.png": "586cc2e6dcec8d1df5b15daeee4b842d4f4083fb21b6edfd74c4a98bb1ecd505"
+      }
+    },
+    "receipt052-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUB-TOTAL 40.000\nGRANDTOTAL 40.000\nCASH 100.000\nCHANGED 60.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40.000"
+        ],
+        [
+          "cash",
+          "100.000"
+        ],
+        [
+          "change",
+          "60.000"
+        ]
+      ]
+    },
+    "receipt073-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "22.000"
+        ],
+        [
+          "cash",
+          "25.000"
+        ],
+        [
+          "change",
+          "3.000"
+        ]
+      ],
+      "images": {
+        "crops/receipt073.png": "c693fb4da1c06f4deee13a60275c81d5c3e0d545df8dc40a6e3ee685a9ae3c40"
+      }
+    },
+    "receipt073-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\n22.000\nTotal.\nCash\n25.000\nTendered:\n3.000\nChange:",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "22.000"
+        ],
+        [
+          "cash",
+          "25.000"
+        ],
+        [
+          "change",
+          "3.000"
+        ]
+      ]
+    },
+    "receipt028-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "426,195"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt028.png": "d860fb48dfe81a84cc0bb81521de3b2b2fe9f327133f9d182e46f2958453e684"
+      }
+    },
+    "receipt028-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSub Total 369,000\nService 18,450\nVAT 38,745\nDiscount 0\nTOTAL 426,195",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "426,195"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt004-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "174,600"
+        ],
+        [
+          "cash",
+          "200,000"
+        ],
+        [
+          "change",
+          "25,400"
+        ]
+      ],
+      "images": {
+        "crops/receipt004.png": "9821a76069666b737109ea7ba4c45c8e2b54540c5e927aa2be0ce17809723232"
+      }
+    },
+    "receipt004-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUB_TOTAL 194,000\nDISCOUNT 19,400\nTOTAL 174,600\nCASH 200,000\nCHANGE 25,400",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "174,600"
+        ],
+        [
+          "cash",
+          "200,000"
+        ],
+        [
+          "change",
+          "25,400"
+        ]
+      ]
+    },
+    "receipt058-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "60,500"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "39,500"
+        ]
+      ],
+      "images": {
+        "crops/receipt058.png": "bad1c8978cfe9d07fec9449e9933d90619443c84611b6b8053a44e6d87c74f7e"
+      }
+    },
+    "receipt058-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nCASH 100,000\nSub Total: 55,000\nPB1 5,500\nTotal: 60,500\nPay: 100,000\nChange Due: 39,500",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "60,500"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "39,500"
+        ]
+      ]
+    },
+    "receipt008-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "50,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt008.png": "764466787063b5f8bd0264d7bfd7de10f790bcf3f8380c802292e7b741f4a7e4"
+      }
+    },
+    "receipt008-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSub Total 45,455\nPB1 (10%) 4,545\nTotal 50,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "50,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt092-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "240.000"
+        ],
+        [
+          "cash",
+          "250.000"
+        ],
+        [
+          "change",
+          "10,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt092.png": "740565130a4b7186962c4c8f2fd2033093c04f54fc6a8fee2d9f923c33937ee5"
+      }
+    },
+    "receipt092-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 240.000\nCASH 250.000\nCHANGE 10,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "240.000"
+        ],
+        [
+          "cash",
+          "250.000"
+        ],
+        [
+          "change",
+          "10,000"
+        ]
+      ]
+    },
+    "receipt099-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "75,000"
+        ],
+        [
+          "cash",
+          "0"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/receipt099.png": "79114ccc98cd0639e1c7a89fb9242f6e9a53173cad7cc4671e9ca99b341f9a0a"
+      }
+    },
+    "receipt099-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 68,180\nDISKON 0\nPAJAK PPN 10 % 6,818\nPAJAK 0% 0\nTOTAL 75,000\nTUNAI 0\nKEMBALI 0",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "75,000"
+        ],
+        [
+          "cash",
+          "0"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ]
+    },
+    "receipt094-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "140,063"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt094.png": "3346280bd1ec9890abe3c91c57f08e0c2318380ed3a3d48abe26ea9efed89a67"
+      }
+    },
+    "receipt094-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSub Total 119,000\nServ. 7.0% 8,330\nPB1 10.0% 12,733\nGrand Total 140,063",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "140,063"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt079-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "22.000"
+        ],
+        [
+          "cash",
+          "22.000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt079.png": "ab359b68429302871adb8da06d5b5817dae5e5e8dc45e74af344d0b7a7a75803"
+      }
+    },
+    "receipt079-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\n22.000\n22.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "22.000"
+        ],
+        [
+          "cash",
+          "22.000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt089-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "10,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt089.png": "42f6f469ec383360698e0c0adda0f6c6be01918152908bce2e178e4f5c91a9f9"
+      }
+    },
+    "receipt089-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\n40,000\nTotal 40,000\nPay Cash 50,000 Change : 10,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "10,000"
+        ]
+      ]
+    },
+    "receipt007-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "111,000"
+        ],
+        [
+          "cash",
+          "111,000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt007.png": "b009ff3752942c00dac8060bbcb082e05108abb68af577eca7feacda1eb861dc"
+      }
+    },
+    "receipt007-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 100,909\nPB1 (10%) 10,091\nTotal 111,000\nCash Rp. 111,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "111,000"
+        ],
+        [
+          "cash",
+          "111,000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt037-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "30.000"
+        ]
+      ],
+      "images": {
+        "crops/receipt037.png": "ed7ab32d0e0594fd337215ba90ad7c34ef4c83d22f1d243d7cd15405fe6c4df1"
+      }
+    },
+    "receipt037-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nCASH 50.000\nCHANGED 30.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "30.000"
+        ]
+      ]
+    },
+    "receipt023-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "63,000"
+        ],
+        [
+          "cash",
+          "70,000"
+        ],
+        [
+          "change",
+          "7,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt023.png": "55c0bcd9f1591229f56291fa06899c4afc0681cc8510ee060062b10e4a84fae3"
+      }
+    },
+    "receipt023-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 63,000\nCASH 70,000\nCHANGE 7,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "63,000"
+        ],
+        [
+          "cash",
+          "70,000"
+        ],
+        [
+          "change",
+          "7,000"
+        ]
+      ]
+    },
+    "receipt043-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "165000.00"
+        ],
+        [
+          "cash",
+          "200000.00"
+        ],
+        [
+          "change",
+          "35000.00"
+        ]
+      ],
+      "images": {
+        "crops/receipt043.png": "b3f53a36fd675d26b8a4a12919bdcd3794e18cc5112dc593af1fa2e35955320d"
+      }
+    },
+    "receipt043-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal: Rp 165000.00\nTotal Tax Included: Rp 15000.00\nTotal: Rp 165000.00\nCustomer Paid Cash: Rp 200000.00\nCustomer Change: Rp 35000.00",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "165000.00"
+        ],
+        [
+          "cash",
+          "200000.00"
+        ],
+        [
+          "change",
+          "35000.00"
+        ]
+      ]
+    },
+    "receipt047-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "63,000.00"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt047.png": "14c10ae8e6efe84ced81a74ac0f47479084e01922486d70e9e87aa74afb0bba1"
+      }
+    },
+    "receipt047-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTotal 63,000.00\nTotal discount 0.00",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "63,000.00"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt024-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "118.000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt024.png": "f8aa167a58e28f3dc2c664dca46fcb5392438a59e2fe13a2493a97f27140180f"
+      }
+    },
+    "receipt024-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTotal, Rp.118.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "118.000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt053-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "123.585"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt053.png": "bcfa5926f6d54f1c9a37fd75535717308f320b413262b6c310fd7eea35f587ef"
+      }
+    },
+    "receipt053-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 107.000\nServi Charge 57 5.350\nPajak Rest 10% 11.235\nTotal 123.585",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "123.585"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt014-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "281,435"
+        ],
+        [
+          "cash",
+          "200,000"
+        ],
+        [
+          "change",
+          "18,565"
+        ]
+      ],
+      "images": {
+        "crops/receipt014.png": "bcce30d9a9bcbdb76db90ce35b1feb12cf5e8041ecf5db8cd65280fbbc5d6f47"
+      }
+    },
+    "receipt014-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 238,000\nService 17,850\nPB1 25,585\nTOTAL 281,435\nCASH 200,000\nChange 18,565",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "281,435"
+        ],
+        [
+          "cash",
+          "200,000"
+        ],
+        [
+          "change",
+          "18,565"
+        ]
+      ]
+    },
+    "receipt081-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "50.000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt081.png": "8dc9a31aadec29ab2e9be454efa3e45520a37c63ec743390ef3b16d5f6ed7895"
+      }
+    },
+    "receipt081-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTotal. 50.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "50.000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt087-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,150"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt087.png": "42cab058375ed6352f4fdc424f1b664710268e4849a454c561f51bd751819420"
+      }
+    },
+    "receipt087-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSub Total 36,500\nPB1 10.0% : 3,650\nGrand Total : 40,150",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,150"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt030-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "31,500"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "18,500"
+        ]
+      ],
+      "images": {
+        "crops/receipt030.png": "b76374c825773cce5ee64a6dac543ac810b72acbfa867732fce88728f1244f65"
+      }
+    },
+    "receipt030-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 28,636\nPB1 (10%) 2,864\nDine In Total 31,500\nCash 50,000\nChange 18,500",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "31,500"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "18,500"
+        ]
+      ]
+    },
+    "receipt056-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "8,999"
+        ],
+        [
+          "cash",
+          "10,000"
+        ],
+        [
+          "change",
+          "1,001"
+        ]
+      ],
+      "images": {
+        "crops/receipt056.png": "6b9b2e450178525859a3c9862c1ddab7efa1c16d27454feddd86e306974caf0e"
+      }
+    },
+    "receipt056-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 8,181\nTAX 818\nTL 8,999\nCASH 10,000\nCG 1,001",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "8,999"
+        ],
+        [
+          "cash",
+          "10,000"
+        ],
+        [
+          "change",
+          "1,001"
+        ]
+      ]
+    },
+    "receipt036-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "60,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt036.png": "2b68f5dcfa6d7d39b37bf943a3d5e11bdc9b9c961beb7a918e02e1b883f18e38"
+      }
+    },
+    "receipt036-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\n40,000\nTotal 40,000\nCash 100,000 Change : 60,000\nPay",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "60,000"
+        ]
+      ]
+    },
+    "receipt059-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "680,500"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt059.png": "ced3bb091169f4a1ed3545826d74ca1eeb3888bab2445c82445baf0fa82b209c"
+      }
+    },
+    "receipt059-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 618,490\nTax 61,849\nTotal 680,500",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "680,500"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt068-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "30,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt068.png": "340ebef6459c3f5596543299b4d3e404451ab805ca82560b42cc704591c40c84"
+      }
+    },
+    "receipt068-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 20,000\nCASH 50,000\nCHANGE 30,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "30,000"
+        ]
+      ]
+    },
+    "receipt021-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "38.000"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "12.000"
+        ]
+      ],
+      "images": {
+        "crops/receipt021.png": "694bea03fcd9e33449b17b9fb8d88d4bc526690a0f852710d2c71c3aa8309f75"
+      }
+    },
+    "receipt021-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\n***TOTAL Rp 38.000\nCASH Rp 50.000\nCHANGE Rp 12.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "38.000"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "12.000"
+        ]
+      ]
+    },
+    "receipt066-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "10,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt066.png": "393e1818439a8278e55ddeb71b1e88de34d5e1b71233e177d7a793cb21c56087"
+      }
+    },
+    "receipt066-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 36,364\nPD1 10% 10.000Z\nAMOUNT 3,636\nTOTAL 40,000\nCASH 50,000\nCHANGE 10,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "10,000"
+        ]
+      ]
+    },
+    "receipt045-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "88,000"
+        ],
+        [
+          "cash",
+          "88.000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/receipt045.png": "1cfb97f3630ce6dffa61a18ced6d30c3761fda42b439ce1dd679644f020ab7dd"
+      }
+    },
+    "receipt045-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 88,000\nCASH 88.000 0\nCHANGED",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "88,000"
+        ],
+        [
+          "cash",
+          "88.000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ]
+    },
+    "receipt069-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "74,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "26,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt069.png": "2930341df9e3f509003a399439969947617cf7ae829ef4cacb021c822bb56a60"
+      }
+    },
+    "receipt069-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 74,000\nCASH 100,000\nCHANGE 26,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "74,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "26,000"
+        ]
+      ]
+    },
+    "receipt080-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "25.000"
+        ],
+        [
+          "cash",
+          "25.000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/receipt080.png": "9670f7a81101a49e66fb60f58eba95634e2e72a272fc9b7277ffe8e49042ef46"
+      }
+    },
+    "receipt080-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 25.000\nTotal 25.000\nCASH 25.000\nKembalian 0",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "25.000"
+        ],
+        [
+          "cash",
+          "25.000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ]
+    },
+    "receipt006-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "46,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "4,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt006.png": "fd404a768aa75b253267b968ae90b6b9f320fcfa3e961bda3028c5b0120edc23"
+      }
+    },
+    "receipt006-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 46,000\nCASH 50,000\nCHANGE 4,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "46,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "4,000"
+        ]
+      ]
+    },
+    "receipt003-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "11,000"
+        ],
+        [
+          "cash",
+          "11,000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt003.png": "904fd18077aa43dbe968c2a010fbdcb0fe4f3c07be3501e7962960cce68deebc"
+      }
+    },
+    "receipt003-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 11,000\nTOTAL 11,000\nCASH 11,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "11,000"
+        ],
+        [
+          "cash",
+          "11,000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt085-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "197.450"
+        ],
+        [
+          "cash",
+          "197.450"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt085.png": "dc8cf0d4b0b05a0f188becca24692a71201095c5839b41a0e2739b5e8a06353b"
+      }
+    },
+    "receipt085-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 179.500\nPajak Rest. 10% 17.950\nTotal 197.450\nCash 197.450",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "197.450"
+        ],
+        [
+          "cash",
+          "197.450"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt020-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "377,859"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt020.png": "29aa3bb6cdb17d01bb4b22d3d31b3b3f11123aa030fa2aa4f1d04bb4ccdfe4a3"
+      }
+    },
+    "receipt020-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 325,600\nService chrg 17,908\n10% PB1 34,351\nTOTAL 377,859",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "377,859"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt064-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "16.000"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "34.000"
+        ]
+      ],
+      "images": {
+        "crops/receipt064.png": "add1465027028a1727554925b482b63fa8d13bcdf6d3a8a9132bb414191f0abc"
+      }
+    },
+    "receipt064-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 16.000\nCATEND 50.000\nCHANGE 34.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "16.000"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "34.000"
+        ]
+      ]
+    },
+    "receipt084-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39.600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt084.png": "cbc0555d7626c3736c40a6962a59c13866a3106e1670ee9dee33d0a95689a0e0"
+      }
+    },
+    "receipt084-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal Rp 36.000\nTax (10.0%) Rp 3.600\nTotal Rp 39.600",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39.600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt051-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "334,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt051.png": "5325a98cbcb895f196e972d510962f483f4615634d8a0dc1616f17bbe103e604"
+      }
+    },
+    "receipt051-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\n303,646\nPb1 10% 30,365\nTotal 334,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "334,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt054-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "10,000"
+        ],
+        [
+          "cash",
+          "10,000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt054.png": "4df9c41a11c07dfd236895c36ac29fcdd8b777e97e913cdd9d975e4deb891e4b"
+      }
+    },
+    "receipt054-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 10,000\nTOTAL 10,000\nCASH 10,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "10,000"
+        ],
+        [
+          "cash",
+          "10,000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt091-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "21.000"
+        ],
+        [
+          "cash",
+          "30.000"
+        ],
+        [
+          "change",
+          "9.000"
+        ]
+      ],
+      "images": {
+        "crops/receipt091.png": "6e1a75e159c764a3969dd81a7a6e7f0f812c7692bdd8fc2c677fc893ad4ae408"
+      }
+    },
+    "receipt091-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTL 21.000\nCASH 30.000\nCG 9.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "21.000"
+        ],
+        [
+          "cash",
+          "30.000"
+        ],
+        [
+          "change",
+          "9.000"
+        ]
+      ]
+    },
+    "receipt038-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "664,329"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt038.png": "1556b959f6f0cdcd2a2d3204cb1147483e0a41694cb0788fc04698b283ffa475"
+      }
+    },
+    "receipt038-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\n561,800\nService charge 42,135\nPB1 60,394\nTotal 664,329",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "664,329"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt061-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "24,500"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt061.png": "24708b322aefedbff3ae310fcd48956efc1b8a385231c459b7684dc924c07365"
+      }
+    },
+    "receipt061-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 24,500\nTOTAL 24,500",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "24,500"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt013-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "51.300"
+        ],
+        [
+          "cash",
+          "52.000"
+        ],
+        [
+          "change",
+          "700"
+        ]
+      ],
+      "images": {
+        "crops/receipt013.png": "0d1b03100b49147bc43457967e2a1051d13bccbf4e17ff7fb1422ce3c72b721f"
+      }
+    },
+    "receipt013-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 46.636\nDPP 46.636\nTAX 10.00 % 4.664\nGRAND TOTAL 51.300\nTUNAI 52.000\nKEMBALI 700",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "51.300"
+        ],
+        [
+          "cash",
+          "52.000"
+        ],
+        [
+          "change",
+          "700"
+        ]
+      ]
+    },
+    "receipt078-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "30.000"
+        ],
+        [
+          "cash",
+          "30.000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/receipt078.png": "3cc9c8942a6ea5b985d9352a3d7c1f25bda2988685832268fa3f0bdaa9518de4"
+      }
+    },
+    "receipt078-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 30.000\nCASH 30.000\nCHANGED 0",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "30.000"
+        ],
+        [
+          "cash",
+          "30.000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ]
+    },
+    "receipt095-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "61,799"
+        ],
+        [
+          "cash",
+          "62,000"
+        ],
+        [
+          "cash",
+          "201"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt095.png": "34c9954f4b289a586b11732bb0eba0f5541088e09ad88cf5bcc4a4ebb7fc6067"
+      }
+    },
+    "receipt095-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 56,181\nTAX 10.00 % 5,618\nGRAND TOTAL 61,799\nTUNAI 62,000\nKEMBALI 201",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "61,799"
+        ],
+        [
+          "cash",
+          "62,000"
+        ],
+        [
+          "cash",
+          "201"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt044-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "30.000"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "20.000"
+        ]
+      ],
+      "images": {
+        "crops/receipt044.png": "d1428c70e18232fba06e67a0823cbaad42241a4ca322b708fa51f372bea5c584"
+      }
+    },
+    "receipt044-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 30.000\nCASH 50.000\nCHANGED 20.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "30.000"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "20.000"
+        ]
+      ]
+    },
+    "receipt034-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "93.500"
+        ],
+        [
+          "cash",
+          "100.000"
+        ],
+        [
+          "change",
+          "6.500"
+        ]
+      ],
+      "images": {
+        "crops/receipt034.png": "be2df8a4a085bcb1f92aac0b69306786b525cd7bdb52b9c8601a61f5b800dfac"
+      }
+    },
+    "receipt034-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 85.000\nPajak (10%) 8.500\nTotal 93.500\nTunai 100.000\nKembali 6.500",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "93.500"
+        ],
+        [
+          "cash",
+          "100.000"
+        ],
+        [
+          "change",
+          "6.500"
+        ]
+      ]
+    },
+    "receipt035-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "54,000"
+        ],
+        [
+          "cash",
+          "104,000"
+        ],
+        [
+          "change",
+          "50,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt035.png": "ffe29896dc127af8ec10a275aea095d64aa85d039e565ae34bcd46de1ad2af70"
+      }
+    },
+    "receipt035-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 54,000\nCASH 104,000\nCHANGE 50,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "54,000"
+        ],
+        [
+          "cash",
+          "104,000"
+        ],
+        [
+          "change",
+          "50,000"
+        ]
+      ]
+    },
+    "receipt026-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "138.000"
+        ],
+        [
+          "cash",
+          "138.000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/receipt026.png": "404fb4cf024f9b03180f0a9541acd707154fb1fccf0ba1dd74ea6153484521c1"
+      }
+    },
+    "receipt026-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal Rp 138.000\nTotal Rp 138.000\nCash Rp 138.000\nChange Rp 0",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "138.000"
+        ],
+        [
+          "cash",
+          "138.000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ]
+    },
+    "receipt060-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "26.250"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt060.png": "64dd2df81c783540377b9669ea791c85528e6f4541bcb123a7afde0a10448506"
+      }
+    },
+    "receipt060-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 26.250\nPajak -\nTotal 26.250",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "26.250"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt055-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "54,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt055.png": "7d76b48337747eaf540cc039ffe477b798fe42e10684644446a1363a829bd5e9"
+      }
+    },
+    "receipt055-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 54,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "54,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt019-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "176000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt019.png": "2d592eb10362078bdd6df286a224ee540b753ba2c3bc2471fbf09782da9f87c8"
+      }
+    },
+    "receipt019-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nNET SALES 160000\nTAX 16000\nAMOUNT DUE 176000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "176000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt093-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "17,999"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt093.png": "9aaf411211dd401a90708521d0a16f5a9cf91adbcacb4a84293814bcb826b229"
+      }
+    },
+    "receipt093-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSub Total 16,363\nPajak Resto 1,636\nGrand Total 17,999",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "17,999"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt074-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "330,264"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt074.png": "6a91fd22e579ca98bd16667e6dd0abed3a70ebb300f62ea5a9c765941facc93c"
+      }
+    },
+    "receipt074-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTTL 278,000\nService Charge 22,240\nTAX 30,024\nTOTAL 330,264",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "330,264"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt005-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "31.000"
+        ],
+        [
+          "cash",
+          "31.000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt005.png": "a1dc75f5077b943d35bb1658d22004bde89bef0b9ab9d2adeae6f523fb8c27df"
+      }
+    },
+    "receipt005-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTTL 28.182\nPB-1 10% 2.818\nTOTAL 31.000\nCASH 31.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "31.000"
+        ],
+        [
+          "cash",
+          "31.000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt041-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "365000.00"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt041.png": "ba659bf094c2029e5ff7d87c00383e5a8d68171d24b7d4672758f490e4ae2aa5"
+      }
+    },
+    "receipt041-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 316017.00\nService Charge 5% + 48982.68\nTOTAL 365000.00",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "365000.00"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt083-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "23,000"
+        ],
+        [
+          "cash",
+          "25.000"
+        ],
+        [
+          "change",
+          "2.000"
+        ]
+      ],
+      "images": {
+        "crops/receipt083.png": "1918770bf756b5eb11420e8456c44912e718b19cad57ca312ffa832814a20bc5"
+      }
+    },
+    "receipt083-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 20,909\nPAJAK 10% 2,091\nTotal 23,000\nTendered 25.000\nKembali 2.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "23,000"
+        ],
+        [
+          "cash",
+          "25.000"
+        ],
+        [
+          "change",
+          "2.000"
+        ]
+      ]
+    },
+    "receipt097-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "55.000"
+        ],
+        [
+          "cash",
+          "55.000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt097.png": "833637b6ec6cd3790f1857ee749a2e204e9481f14bfab7765180f00892ca20ce"
+      }
+    },
+    "receipt097-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 55.000\nCASH 55.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "55.000"
+        ],
+        [
+          "cash",
+          "55.000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt027-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "61,600"
+        ],
+        [
+          "cash",
+          "61,600"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt027.png": "a3f3bcc068265c029652732ddc54e39ebf28e3add0cf9a1594fb2477048829b5"
+      }
+    },
+    "receipt027-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 56,000\nTAX 10% 5,600\nTOTAL 61,600\nCHARGE5 61,600",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "61,600"
+        ],
+        [
+          "cash",
+          "61,600"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt039-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt039.png": "879652a361931034a54a60f736ced51a87f4a93de624c81dd4dee03e5973bc82"
+      }
+    },
+    "receipt039-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\n(no printed amounts in this excerpt)",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt032-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "24.000"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "26.000"
+        ]
+      ],
+      "images": {
+        "crops/receipt032.png": "ba02c9ebde5bc0317c13c73ce24c9a5212440eece0acdc2a1411fcfa2f4cc6c8"
+      }
+    },
+    "receipt032-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUB-TOTAL 24.000\nGRANDTOTAL 24.000\nCASH 50.000\nCHANGED 26.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "24.000"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "26.000"
+        ]
+      ]
+    },
+    "receipt011-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "230,000"
+        ],
+        [
+          "cash",
+          "230,000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/receipt011.png": "a2a7209eab96566e5afc6efdf56ea0115185e0eddc8521a30f797db4caffea42"
+      }
+    },
+    "receipt011-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL CASH 230,000 230,000\nCHANGE 0",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "230,000"
+        ],
+        [
+          "cash",
+          "230,000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ]
+    },
+    "receipt010-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "17,000"
+        ],
+        [
+          "cash",
+          "20,000"
+        ],
+        [
+          "change",
+          "3,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt010.png": "1baef99a6a8c2af997e4be7cab62aa67c1b0b56aa315301b7ae93d01328f3e95"
+      }
+    },
+    "receipt010-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUB TOTAL 17,000\nGRAND TOTAL 17,000\nCASH IDR 20,000\nCHANGE DUE 3,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "17,000"
+        ],
+        [
+          "cash",
+          "20,000"
+        ],
+        [
+          "change",
+          "3,000"
+        ]
+      ]
+    },
+    "receipt057-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "42,000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt057.png": "eba9c25fac567b30ac40d8be9f0d280d519716a654817ee151419f6926784db5"
+      }
+    },
+    "receipt057-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nCASH 42,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "42,000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt031-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "113,886"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt031.png": "8dd110b8ff59edc5f353c793c2bd21f522172864770bd86362675620cff43155"
+      }
+    },
+    "receipt031-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTTL 85,500\nSVC CHG 6% 10,260\nPB1 10% 18,126\nTOTAL 113,886",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "113,886"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt071-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "198000"
+        ],
+        [
+          "cash",
+          "200200"
+        ],
+        [
+          "change",
+          "22000"
+        ]
+      ],
+      "images": {
+        "crops/receipt071.png": "f8c0afd688d18a465be0564d8774791cae057ab4928e6a8a858ffea40a14a8c8"
+      }
+    },
+    "receipt071-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSub Total\n198000\nTunai 200200\nKembalian 22000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "198000"
+        ],
+        [
+          "cash",
+          "200200"
+        ],
+        [
+          "change",
+          "22000"
+        ]
+      ]
+    },
+    "receipt022-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "60,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt022.png": "2fc47298232abf521561661979c051d3c341c4d1e5f8d52676e5f6979b6b7e5d"
+      }
+    },
+    "receipt022-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 40,000\nCASH 100,000\nCHANGE 60,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "60,000"
+        ]
+      ]
+    },
+    "receipt077-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "17,000"
+        ],
+        [
+          "cash",
+          "22,000"
+        ],
+        [
+          "change",
+          "5,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt077.png": "606092fe70d51cf6592ee506472efcbb52d3e05d70e4e6ee4e03457ddcaa79f8"
+      }
+    },
+    "receipt077-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUB TOTAL 17,000\nGRAND TOTAL 17,000\nCASH IDR 22,000\nCHANGE DUE 5,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "17,000"
+        ],
+        [
+          "cash",
+          "22,000"
+        ],
+        [
+          "change",
+          "5,000"
+        ]
+      ]
+    },
+    "receipt000-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "60.000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt000.png": "b626aa40df40488665789887a2e0fc8fe5d3f18a9cc643e8c1bbf5156f9f4644"
+      }
+    },
+    "receipt000-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL DISC $ -60.000\nTAX 5.455\nSubtotal 60.000\nTOTAL 60.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "60.000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt062-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "48.000"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "2,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt062.png": "e189fbebe460c73eea06e09e6121fcfafb93190b9c3d50ca79d10673bc3dc325"
+      }
+    },
+    "receipt062-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 48.000\nCASH 50.000\nCHANGED 2,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "48.000"
+        ],
+        [
+          "cash",
+          "50.000"
+        ],
+        [
+          "change",
+          "2,000"
+        ]
+      ]
+    },
+    "receipt029-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "145,900"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt029.png": "16d0590b4d61a28dbdf3c9aa27f2162abf97b35292551045ff28f50c4a270272"
+      }
+    },
+    "receipt029-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUB, TOTAL 132,636\nRESTAURANT TAX 13,264\nGRAND TOTAL\n145,900",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "145,900"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt063-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "57.000"
+        ],
+        [
+          "cash",
+          "60.000"
+        ],
+        [
+          "change",
+          "3.000"
+        ]
+      ],
+      "images": {
+        "crops/receipt063.png": "469137a9557d5d29289bf9cdcbf629afa2a64b57042f2a1519783671dc999726"
+      }
+    },
+    "receipt063-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubtotal 57.000\nTotal 57.000\nCash 60.000\nChange 3.000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "57.000"
+        ],
+        [
+          "cash",
+          "60.000"
+        ],
+        [
+          "change",
+          "3.000"
+        ]
+      ]
+    },
+    "receipt012-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "120,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/receipt012.png": "96c875b1dd4a04c8e534b274548bb41dcef3f3ddbdf894c2d53bcd98c702db85"
+      }
+    },
+    "receipt012-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTOTAL 120,000\nTotal Kembalian 0",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "120,000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ]
+    },
+    "receipt050-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "19,500"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "80,500"
+        ]
+      ],
+      "images": {
+        "crops/receipt050.png": "aa502838efdb4dc1a36e998d4907e0d9a34a4dfb2eb235e83761840d89130a7f"
+      }
+    },
+    "receipt050-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSubTulal: 17,727\nPB1: 1,773\nTotal: 19,500\nLash: 100,000\nChange: 80,500",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "19,500"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "80,500"
+        ]
+      ]
+    },
+    "receipt046-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,000"
+        ],
+        [
+          "cash",
+          "40,000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/receipt046.png": "f3d31248d56b640bce5fdbc8a62803ea796af57224606714f6088f0820e5bccc"
+      }
+    },
+    "receipt046-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTotal: 40,000\nCash: 40,000\nCHANGE 0",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "40,000"
+        ],
+        [
+          "cash",
+          "40,000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ]
+    },
+    "receipt076-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "*110000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt076.png": "d1b849c284f8b1bf844b21862857c9603dd8fd68a3c294227af783f2e16c9b2b"
+      }
+    },
+    "receipt076-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nASH\n*110000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "*110000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt009-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "14000"
+        ]
+      ],
+      "images": {
+        "crops/receipt009.png": "2c54b499a94db955bd4f569e9c0ac574653cb468ae23645d374260c56e80d4fb"
+      }
+    },
+    "receipt009-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSub Total\n36000\nDiscount (0%)\nTunai\n50000\nKembalian 14000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "14000"
+        ]
+      ]
+    },
+    "receipt048-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "25,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "75,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt048.png": "ed37341595a3e7724ad8fe851d35e7271274905a0094afd1d0d64b40c277c4d9"
+      }
+    },
+    "receipt048-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nPB1: 2,272\nSubtotal: 22,728\nTotal: 25,000\nCash: 100,000\nCHANGE: 75,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "25,000"
+        ],
+        [
+          "cash",
+          "100,000"
+        ],
+        [
+          "change",
+          "75,000"
+        ]
+      ]
+    },
+    "receipt096-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "41,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "9,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt096.png": "2ec77c52da748a0996ad7d851e810ca233b411d0e029b5fad49b5313250281f1"
+      }
+    },
+    "receipt096-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\n41,000 41,000\nTotal.\nPay Cash 50,000 Change: 9,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "41,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "9,000"
+        ]
+      ]
+    },
+    "receipt067-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "9.500,00"
+        ],
+        [
+          "cash",
+          "9.500,00"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt067.png": "30e9ca7a236fa42b4e2c22c11d2a78cae47e7026c21359e052c647f38ee18c2e"
+      }
+    },
+    "receipt067-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nTotal. 9.500,00\nCash\nTendered: 9.500,00",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "9.500,00"
+        ],
+        [
+          "cash",
+          "9.500,00"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "receipt049-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "23,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "27,000"
+        ]
+      ],
+      "images": {
+        "crops/receipt049.png": "a16c1d52f7d83090faa704a46ab3745753021016e4f415ca517262ee7e7301ba"
+      }
+    },
+    "receipt049-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTOTAL 23,000\nDUE 23,000\nCASH 50,000\nCHANGE 27,000",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "23,000"
+        ],
+        [
+          "cash",
+          "50,000"
+        ],
+        [
+          "change",
+          "27,000"
+        ]
+      ]
+    },
+    "receipt098-scan": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "250,690"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/receipt098.png": "b70c84e3f1d3384c4a1be53a5814a619241e9d29821f42490a4b4dd21ab89799"
+      }
+    },
+    "receipt098-transcript": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\nTranscribed receipt rows:\nSUBTTL 215,000\nService Charge 6% 12,900\nTAX 10% 22,790\nTOTAL 250,690",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "250,690"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "receipt017-transcript",
+    "receipt015-transcript",
+    "receipt075-transcript",
+    "receipt002-scan",
+    "receipt033-transcript",
+    "receipt088-transcript",
+    "receipt088-scan",
+    "receipt025-scan",
+    "receipt025-transcript",
+    "receipt002-transcript",
+    "receipt033-scan",
+    "receipt001-transcript",
+    "receipt017-scan",
+    "receipt018-transcript",
+    "receipt040-scan",
+    "receipt015-scan",
+    "receipt018-scan",
+    "receipt040-transcript",
+    "receipt075-scan",
+    "receipt001-scan",
+    "receipt072-scan",
+    "receipt073-transcript",
+    "receipt052-transcript",
+    "receipt070-scan",
+    "receipt016-scan",
+    "receipt090-transcript",
+    "receipt086-transcript",
+    "receipt073-scan",
+    "receipt072-transcript",
+    "receipt090-scan",
+    "receipt082-scan",
+    "receipt065-scan",
+    "receipt052-scan",
+    "receipt016-transcript",
+    "receipt042-transcript",
+    "receipt042-scan",
+    "receipt086-scan",
+    "receipt065-transcript",
+    "receipt070-transcript",
+    "receipt082-transcript",
+    "receipt089-scan",
+    "receipt089-transcript",
+    "receipt094-scan",
+    "receipt028-scan",
+    "receipt028-transcript",
+    "receipt094-transcript",
+    "receipt058-scan",
+    "receipt092-transcript",
+    "receipt092-scan",
+    "receipt008-transcript",
+    "receipt079-scan",
+    "receipt007-transcript",
+    "receipt007-scan",
+    "receipt004-scan",
+    "receipt099-scan",
+    "receipt008-scan",
+    "receipt004-transcript",
+    "receipt099-transcript",
+    "receipt058-transcript",
+    "receipt079-transcript",
+    "receipt014-scan",
+    "receipt047-transcript",
+    "receipt081-scan",
+    "receipt037-scan",
+    "receipt053-scan",
+    "receipt043-transcript",
+    "receipt023-transcript",
+    "receipt030-scan",
+    "receipt037-transcript",
+    "receipt030-transcript",
+    "receipt087-scan",
+    "receipt024-scan",
+    "receipt087-transcript",
+    "receipt014-transcript",
+    "receipt081-transcript",
+    "receipt047-scan",
+    "receipt024-transcript",
+    "receipt043-scan",
+    "receipt023-scan",
+    "receipt053-transcript",
+    "receipt069-scan",
+    "receipt069-transcript",
+    "receipt036-transcript",
+    "receipt080-scan",
+    "receipt068-scan",
+    "receipt080-transcript",
+    "receipt045-transcript",
+    "receipt066-transcript",
+    "receipt006-scan",
+    "receipt021-scan",
+    "receipt059-scan",
+    "receipt021-transcript",
+    "receipt068-transcript",
+    "receipt045-scan",
+    "receipt056-transcript",
+    "receipt066-scan",
+    "receipt059-transcript",
+    "receipt056-scan",
+    "receipt006-transcript",
+    "receipt036-scan",
+    "receipt003-scan",
+    "receipt091-transcript",
+    "receipt085-transcript",
+    "receipt051-transcript",
+    "receipt064-transcript",
+    "receipt064-scan",
+    "receipt038-scan",
+    "receipt038-transcript",
+    "receipt054-scan",
+    "receipt020-transcript",
+    "receipt085-scan",
+    "receipt054-transcript",
+    "receipt084-transcript",
+    "receipt084-scan",
+    "receipt061-scan",
+    "receipt061-transcript",
+    "receipt003-transcript",
+    "receipt020-scan",
+    "receipt051-scan",
+    "receipt091-scan",
+    "receipt055-scan",
+    "receipt060-scan",
+    "receipt013-scan",
+    "receipt095-transcript",
+    "receipt034-transcript",
+    "receipt035-scan",
+    "receipt026-scan",
+    "receipt044-scan",
+    "receipt060-transcript",
+    "receipt013-transcript",
+    "receipt035-transcript",
+    "receipt055-transcript",
+    "receipt078-transcript",
+    "receipt026-transcript",
+    "receipt078-scan",
+    "receipt095-scan",
+    "receipt034-scan",
+    "receipt019-scan",
+    "receipt019-transcript",
+    "receipt044-transcript",
+    "receipt027-scan",
+    "receipt005-transcript",
+    "receipt074-scan",
+    "receipt083-scan",
+    "receipt097-transcript",
+    "receipt011-scan",
+    "receipt041-transcript",
+    "receipt083-transcript",
+    "receipt011-transcript",
+    "receipt039-scan",
+    "receipt032-scan",
+    "receipt039-transcript",
+    "receipt097-scan",
+    "receipt041-scan",
+    "receipt074-transcript",
+    "receipt005-scan",
+    "receipt032-transcript",
+    "receipt027-transcript",
+    "receipt093-transcript",
+    "receipt093-scan",
+    "receipt063-transcript",
+    "receipt029-scan",
+    "receipt010-transcript",
+    "receipt000-scan",
+    "receipt031-scan",
+    "receipt029-transcript",
+    "receipt010-scan",
+    "receipt057-scan",
+    "receipt071-transcript",
+    "receipt057-transcript",
+    "receipt077-transcript",
+    "receipt063-scan",
+    "receipt071-scan",
+    "receipt077-scan",
+    "receipt031-transcript",
+    "receipt062-scan",
+    "receipt000-transcript",
+    "receipt022-transcript",
+    "receipt062-transcript",
+    "receipt022-scan",
+    "receipt049-scan",
+    "receipt098-transcript",
+    "receipt050-transcript",
+    "receipt076-scan",
+    "receipt050-scan",
+    "receipt076-transcript",
+    "receipt048-transcript",
+    "receipt098-scan",
+    "receipt046-transcript",
+    "receipt009-transcript",
+    "receipt012-transcript",
+    "receipt096-transcript",
+    "receipt067-transcript",
+    "receipt049-transcript",
+    "receipt012-scan",
+    "receipt096-scan",
+    "receipt046-scan",
+    "receipt048-scan",
+    "receipt009-scan",
+    "receipt067-scan"
+  ]
+}
