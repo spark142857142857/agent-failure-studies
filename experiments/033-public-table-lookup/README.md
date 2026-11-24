@@ -2,7 +2,7 @@
 
 English · [한국어](README.ko.md)
 
-A report writer needs six airport/time cells and must distinguish arriving from departing flights. Use the original February 2024 US Department of Transportation Air Travel Consumer Report in the National Transportation Library, December 2023 tables 3 and 4, printed pages 19–22. The four frozen PNGs preserve the page titles, airport columns and time bands. The archived edition is identified by its byte digest in [the extraction script](prepare.py). [Publisher record](https://rosap.ntl.bts.gov/view/dot/73593) · [Publisher PDF](https://rosap.ntl.bts.gov/view/dot/73593/dot_73593_DS1.pdf)
+A report writer needs six airport/time cells and must distinguish arriving from departing flights. Use the original February 2024 US Department of Transportation Air Travel Consumer Report in the National Transportation Library, December 2023 tables 3 and 4, printed pages 19–22. The four frozen PNGs preserve the page titles, airport columns and time bands. The archived edition is identified by its byte digest in [the extraction script](prepare.py). [Publisher record](https://rosap.ntl.bts.gov/view/dot/73593?format=html) · [Publisher PDF](https://rosap.ntl.bts.gov/view/dot/73593/dot_73593_DS1.pdf?download=1)
 
 For each half of the airport list sample 48 distinct cells with a fixed seed. Divide them into eight six-cell requests. Each request gets three independent presentations of the same two pages: full-page PNGs at 144 dpi, the unmodified reading-order text extraction, and labeled tab-separated rows. The grid is prepared by the evaluator. Its construction has a cost and quality requirement of its own. Alternate the order of the two pages. Freeze all requests, image hashes and values before collection.
 

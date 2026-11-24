@@ -12,6 +12,11 @@ from deliveries import STUDY, deliveries, read
 def sheet(path):
     ns = {"x":"http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
     with zipfile.ZipFile(path) as book:
+        if "docProps/core.xml" in book.namelist():
+            properties = ET.fromstring(book.read("docProps/core.xml"))
+            for prop in properties:
+                if prop.tag.rsplit("}", 1)[-1] in {"creator", "lastModifiedBy"}:
+                    assert not (prop.text or "").strip(), "Published example contains an Office profile name"
         strings = []
         if "xl/sharedStrings.xml" in book.namelist():
             table = ET.fromstring(book.read("xl/sharedStrings.xml"))

@@ -13,3 +13,5 @@ All 12 CSV replies preserved all nine original rows in order, including the six 
 Compare the [original response as CSV](example/orders.csv), [default-opened and saved workbook](example/default.xlsx), and [typed workbook](example/typed.xlsx). The [native observations](native-observations.json) include stored value, displayed text, and type per row. The [offline checker](verify_keys.py) independently opens the two committed examples as Office XML. The artifact-tool preview of the typed file visually coerced numeric-looking strings even though the saved workbook's XML and Excel's displayed text preserved them. For this reason the preview is excluded as a source of cell values.
 
 A separate native follow-up tested three ways to import the same CSV. Only declaring the ID column as text before parsing preserved all 54 tested identifiers. [Three import routes](import-methods.md)
+
+In the downloadable example workbook, the Office profile’s last-modified-by field was cleared. All other ZIP parts, including the worksheet, styles and shared strings, were compared byte for byte with the native Excel save.
