@@ -84,11 +84,16 @@ def evaluations(study, batch, run, stage):
     if paired.is_file():
         _, public_id, arm = run.split("-")
         found.append({"path": relative(paired), "pointer": f"/pairs/{public_id}/{batch}/{arm}"})
-    sql_path = study / "evaluations" / (batch + ".json")
-    if sql_path.is_file():
-        for i, row in enumerate(read_json(sql_path)["runs"]):
-            if row["run"] == run:
-                found.append({"path": relative(sql_path), "pointer": f"/runs/{i}"})
+    field_scores = study / "operator-results.json"
+    if stage == "final" and field_scores.is_file() and run in read_json(field_scores):
+        found.append({"path": relative(field_scores), "pointer": f"/{run}"})
+    for suffix in (".json", "-source-comparison.json"):
+        path = study / "evaluations" / (batch + suffix)
+        if path.is_file():
+            for i, row in enumerate(read_json(path)["runs"]):
+                if row["run"] == run:
+                    found.append({"path": relative(path), "pointer": f"/runs/{i}"})
+                    break
     return found
 
 
