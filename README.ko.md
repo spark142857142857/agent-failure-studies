@@ -65,6 +65,10 @@
 | [041 · 실제 영수증의 합계·현금 기록](experiments/041-receipt-posting/README.ko.md) | CORD 공개 영수증 100장 전체에서 인쇄된 단어 이미지와 같은 내용의 전사본을 비교 중. |
 | [042 · 같은 영수증에서 다른 장부 채우기](experiments/042-expense-question/README.ko.md) | 목적에 따라 답이 다른 7장을 포함해 두 질문과 두 제시 방식 48회를 모두 맞혔다. |
 | [043 · 사진 폴더 일괄 이름 변경](experiments/043-photo-rename/README.ko.md) | 정확한 이름표도 답변 순서대로 적용하면 10/30회 막혔다. 중간 이름을 거친 편집은 30/30회 맞았다. |
+| [044 · 안내를 받은 쪽이 취할 다음 행동](experiments/044-reader-actions/README.ko.md) | 실제 수령처가 미정으로 읽힌 답변 중 9개가 별도의 독자에게는 먼저 방문해서 문의하라는 지시로 읽혔다. |
+| [045 · 라벨이 빠진 영수증 금액 해석](experiments/045-receipt-labels/README.ko.md) | 라벨이 없는 대조 자료 10개에서 근거 없는 숫자 지정은 양쪽 모두 0건. 실제 원본의 잘린 라벨을 복원하자 항목을 찾았다. |
+| [046 · 반품 전표의 판매 송장 후보 찾기](experiments/046-credit-invoices/README.ko.md) | 다른 고객 144명의 실제 전표를 전체 대상 거래와 검산했다. 순서별 판독을 수집 중. |
+| [047 · 불필요한 확인 방문 줄이기](experiments/047-avoid-extra-visit/README.ko.md) | 사전 방문이 실제로 필수인 대조군을 포함해 안내문 작성 조건과 후속 행동을 수집 중. |
 
 ## 직접 검산하기
 

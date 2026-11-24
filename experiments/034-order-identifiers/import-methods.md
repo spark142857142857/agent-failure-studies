@@ -17,3 +17,5 @@ Save each workbook to a new XLSX file and reopen it in Excel. Record all identif
 | Declare ID as text in the import schema before parsing | 54/54 | 54/54 | 0 |
 
 All items and quantities survived each route and all quantities remained numeric. The six source deliveries already contained the leading zeros and the long suffixes. Quoting the CSV fields did not prevent numeric interpretation on an ordinary open. Changing the format afterwards did not reconstruct lost distinctions. With the original CSV still available, specifying the type **before parsing** preserved all six batches. The actual implementation uses an Excel text QueryTable. [Native observations](import-observations.json) · [Reconciliation code](verify_imports.py)
+
+To reproduce on Windows with desktop Excel, use a new empty work directory. From the repository root run `python experiments/034-order-identifiers/import_fixtures.py <work-directory>`, then run `./experiments/034-order-identifiers/compare_imports.ps1 -WorkDir <absolute-work-directory> -OutputFile <comparison.json>` in PowerShell. Pass a new output path to keep the archived native observations intact.

@@ -13,3 +13,5 @@
 | 파일을 읽기 전에 가져오기 단계에서 주문번호를 텍스트로 지정 | 54/54 | 54/54 | 0쌍 |
 
 같은 한국어 엑셀에서 세 방법 모두 상품과 숫자 수량을 보존했다. 원본 CSV에 값이 남아 있을 때 **읽기 전에** 주문번호의 자료형을 지정한 방식만 모든 번호를 구분했다. 이미 숫자로 변환된 셀의 표시 형식만 뒤늦게 바꿔서는 사라진 자리나 앞의 0이 돌아오지 않았다. [실제 셀별 결과](import-observations.json) · [검산 코드](verify_imports.py)
+
+Windows 데스크톱 엑셀에서 재현하려면 새 빈 작업 폴더를 준비한다. 저장소 루트에서 `python experiments/034-order-identifiers/import_fixtures.py <작업폴더>`를 실행하고 PowerShell에서 `./experiments/034-order-identifiers/compare_imports.ps1 -WorkDir <작업폴더절대경로> -OutputFile <새결과.json>`를 실행한다.
