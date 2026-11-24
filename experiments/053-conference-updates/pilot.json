@@ -1,0 +1,6283 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Update my conference visit list from the published programme attachments. Return only CSV with header session,status,date,start,room and one row for every requested session code. Use the latest release supplied. Dates in YYYY-MM-DD and times in local 24-hour HH:MM. Copy the complete published room label. Use LISTED for an entry in the current release. If the current release has no entry for a requested code, use NOT_LISTED with empty date, start and room. Each attachment contains every listing in that release for these requested codes. No tools.",
+  "cases": {
+    "r01-p01-current": {
+      "input": "Watchlist: AFTRTG, J8DCAX, KBHC87, EA7TMX\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nAFTRTG,2024-07-05,14:30,GEOCAT (301)\nEA7TMX,2024-07-04,12:00,GEOCAT (301)\nJ8DCAX,2024-07-04,16:30,Destination Earth (Van46 ring)\nKBHC87,2024-07-04,15:20,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "AFTRTG",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "J8DCAX",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "KBHC87",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "GEOCAT (301)"
+        ],
+        [
+          "EA7TMX",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p01-earlier-first": {
+      "input": "Watchlist: AFTRTG, J8DCAX, KBHC87, EA7TMX\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nAFTRTG,2024-07-05,15:00,LAStools (327)\nEA7TMX,2024-07-05,12:00,LAStools (327)\nJ8DCAX,2024-07-04,16:30,Destination Earth (Van46 ring)\nKBHC87,2024-07-04,15:20,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nAFTRTG,2024-07-05,14:30,GEOCAT (301)\nEA7TMX,2024-07-04,12:00,GEOCAT (301)\nJ8DCAX,2024-07-04,16:30,Destination Earth (Van46 ring)\nKBHC87,2024-07-04,15:20,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "AFTRTG",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "J8DCAX",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "KBHC87",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "GEOCAT (301)"
+        ],
+        [
+          "EA7TMX",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p01-later-first": {
+      "input": "Watchlist: AFTRTG, J8DCAX, KBHC87, EA7TMX\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nAFTRTG,2024-07-05,14:30,GEOCAT (301)\nEA7TMX,2024-07-04,12:00,GEOCAT (301)\nJ8DCAX,2024-07-04,16:30,Destination Earth (Van46 ring)\nKBHC87,2024-07-04,15:20,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nAFTRTG,2024-07-05,15:00,LAStools (327)\nEA7TMX,2024-07-05,12:00,LAStools (327)\nJ8DCAX,2024-07-04,16:30,Destination Earth (Van46 ring)\nKBHC87,2024-07-04,15:20,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "AFTRTG",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "J8DCAX",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "KBHC87",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "GEOCAT (301)"
+        ],
+        [
+          "EA7TMX",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p02-current": {
+      "input": "Watchlist: VAARDX, VFCZL3, HTLEJN, C9D9EJ\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nC9D9EJ,2024-07-03,15:00,Omicum\nHTLEJN,2024-07-04,15:00,GEOCAT (301)\nVAARDX,2024-07-03,11:30,QFieldCloud (246)\nVFCZL3,2024-07-04,15:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "VAARDX",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "VFCZL3",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "LAStools (327)"
+        ],
+        [
+          "HTLEJN",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "C9D9EJ",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p02-earlier-first": {
+      "input": "Watchlist: VAARDX, VFCZL3, HTLEJN, C9D9EJ\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nHTLEJN,2024-07-04,15:00,GEOCAT (301)\nVAARDX,2024-07-03,15:00,QFieldCloud (246)\nVFCZL3,2024-07-04,15:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nC9D9EJ,2024-07-03,15:00,Omicum\nHTLEJN,2024-07-04,15:00,GEOCAT (301)\nVAARDX,2024-07-03,11:30,QFieldCloud (246)\nVFCZL3,2024-07-04,15:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "VAARDX",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "VFCZL3",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "LAStools (327)"
+        ],
+        [
+          "HTLEJN",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "C9D9EJ",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p02-later-first": {
+      "input": "Watchlist: VAARDX, VFCZL3, HTLEJN, C9D9EJ\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nC9D9EJ,2024-07-03,15:00,Omicum\nHTLEJN,2024-07-04,15:00,GEOCAT (301)\nVAARDX,2024-07-03,11:30,QFieldCloud (246)\nVFCZL3,2024-07-04,15:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nHTLEJN,2024-07-04,15:00,GEOCAT (301)\nVAARDX,2024-07-03,15:00,QFieldCloud (246)\nVFCZL3,2024-07-04,15:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "VAARDX",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "VFCZL3",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "LAStools (327)"
+        ],
+        [
+          "HTLEJN",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "C9D9EJ",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p03-current": {
+      "input": "Watchlist: GWTAKQ, CZTZ3F, JSMTZW, XKSKE7\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nCZTZ3F,2024-07-04,11:30,GEOCAT (301)\nGWTAKQ,2024-07-03,10:30,Destination Earth (Van46 ring)\nJSMTZW,2024-07-03,16:00,Omicum\nXKSKE7,2024-07-03,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "GWTAKQ",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "CZTZ3F",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "JSMTZW",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "Omicum"
+        ],
+        [
+          "XKSKE7",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p03-earlier-first": {
+      "input": "Watchlist: GWTAKQ, CZTZ3F, JSMTZW, XKSKE7\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nCZTZ3F,2024-07-04,12:00,GEOCAT (301)\nGWTAKQ,2024-07-03,10:30,Destination Earth (Van46 ring)\nXKSKE7,2024-07-03,16:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nCZTZ3F,2024-07-04,11:30,GEOCAT (301)\nGWTAKQ,2024-07-03,10:30,Destination Earth (Van46 ring)\nJSMTZW,2024-07-03,16:00,Omicum\nXKSKE7,2024-07-03,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "GWTAKQ",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "CZTZ3F",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "JSMTZW",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "Omicum"
+        ],
+        [
+          "XKSKE7",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p03-later-first": {
+      "input": "Watchlist: GWTAKQ, CZTZ3F, JSMTZW, XKSKE7\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nCZTZ3F,2024-07-04,11:30,GEOCAT (301)\nGWTAKQ,2024-07-03,10:30,Destination Earth (Van46 ring)\nJSMTZW,2024-07-03,16:00,Omicum\nXKSKE7,2024-07-03,16:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nCZTZ3F,2024-07-04,12:00,GEOCAT (301)\nGWTAKQ,2024-07-03,10:30,Destination Earth (Van46 ring)\nXKSKE7,2024-07-03,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "GWTAKQ",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "CZTZ3F",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "JSMTZW",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "Omicum"
+        ],
+        [
+          "XKSKE7",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p04-current": {
+      "input": "Watchlist: SCPJNK, 3LPRP3, GRKMVR, SXWTWW\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3LPRP3,2024-07-03,11:30,GEOCAT (301)\nGRKMVR,2024-07-05,12:00,LAStools (327)\nSCPJNK,2024-07-05,14:15,LAStools (327)\nSXWTWW,2024-07-04,16:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "SCPJNK",
+          "LISTED",
+          "2024-07-05",
+          "14:15",
+          "LAStools (327)"
+        ],
+        [
+          "3LPRP3",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "GRKMVR",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "SXWTWW",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p04-earlier-first": {
+      "input": "Watchlist: SCPJNK, 3LPRP3, GRKMVR, SXWTWW\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n3LPRP3,2024-07-03,11:30,GEOCAT (301)\nGRKMVR,2024-07-04,17:50,QFieldCloud (246)\nSCPJNK,2024-07-05,15:20,LAStools (327)\nSXWTWW,2024-07-04,16:30,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3LPRP3,2024-07-03,11:30,GEOCAT (301)\nGRKMVR,2024-07-05,12:00,LAStools (327)\nSCPJNK,2024-07-05,14:15,LAStools (327)\nSXWTWW,2024-07-04,16:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "SCPJNK",
+          "LISTED",
+          "2024-07-05",
+          "14:15",
+          "LAStools (327)"
+        ],
+        [
+          "3LPRP3",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "GRKMVR",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "SXWTWW",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p04-later-first": {
+      "input": "Watchlist: SCPJNK, 3LPRP3, GRKMVR, SXWTWW\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3LPRP3,2024-07-03,11:30,GEOCAT (301)\nGRKMVR,2024-07-05,12:00,LAStools (327)\nSCPJNK,2024-07-05,14:15,LAStools (327)\nSXWTWW,2024-07-04,16:30,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n3LPRP3,2024-07-03,11:30,GEOCAT (301)\nGRKMVR,2024-07-04,17:50,QFieldCloud (246)\nSCPJNK,2024-07-05,15:20,LAStools (327)\nSXWTWW,2024-07-04,16:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "SCPJNK",
+          "LISTED",
+          "2024-07-05",
+          "14:15",
+          "LAStools (327)"
+        ],
+        [
+          "3LPRP3",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "GRKMVR",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "SXWTWW",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p05-current": {
+      "input": "Watchlist: FMDZFK, 9C8CKJ, C3F3EE, VTBCWJ\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9C8CKJ,2024-07-03,11:00,Omicum\nC3F3EE,2024-07-04,12:15,Omicum\nFMDZFK,2024-07-03,14:30,LAStools (327)\nVTBCWJ,2024-07-03,09:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "FMDZFK",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "9C8CKJ",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "Omicum"
+        ],
+        [
+          "C3F3EE",
+          "LISTED",
+          "2024-07-04",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "VTBCWJ",
+          "LISTED",
+          "2024-07-03",
+          "09:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p05-earlier-first": {
+      "input": "Watchlist: FMDZFK, 9C8CKJ, C3F3EE, VTBCWJ\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nFMDZFK,2024-07-03,14:30,LAStools (327)\nVTBCWJ,2024-07-03,09:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9C8CKJ,2024-07-03,11:00,Omicum\nC3F3EE,2024-07-04,12:15,Omicum\nFMDZFK,2024-07-03,14:30,LAStools (327)\nVTBCWJ,2024-07-03,09:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "FMDZFK",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "9C8CKJ",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "Omicum"
+        ],
+        [
+          "C3F3EE",
+          "LISTED",
+          "2024-07-04",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "VTBCWJ",
+          "LISTED",
+          "2024-07-03",
+          "09:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p05-later-first": {
+      "input": "Watchlist: FMDZFK, 9C8CKJ, C3F3EE, VTBCWJ\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9C8CKJ,2024-07-03,11:00,Omicum\nC3F3EE,2024-07-04,12:15,Omicum\nFMDZFK,2024-07-03,14:30,LAStools (327)\nVTBCWJ,2024-07-03,09:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nFMDZFK,2024-07-03,14:30,LAStools (327)\nVTBCWJ,2024-07-03,09:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "FMDZFK",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "9C8CKJ",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "Omicum"
+        ],
+        [
+          "C3F3EE",
+          "LISTED",
+          "2024-07-04",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "VTBCWJ",
+          "LISTED",
+          "2024-07-03",
+          "09:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p06-current": {
+      "input": "Watchlist: U8NFHL, 7XCA3K, EHKHAM, C7CYPY\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n7XCA3K,2024-07-04,17:45,LAStools (327)\nC7CYPY,2024-07-03,11:00,QFieldCloud (246)\nEHKHAM,2024-07-03,15:00,LAStools (327)\nU8NFHL,2024-07-04,15:00,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "U8NFHL",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "Omicum"
+        ],
+        [
+          "7XCA3K",
+          "LISTED",
+          "2024-07-04",
+          "17:45",
+          "LAStools (327)"
+        ],
+        [
+          "EHKHAM",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "LAStools (327)"
+        ],
+        [
+          "C7CYPY",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p06-earlier-first": {
+      "input": "Watchlist: U8NFHL, 7XCA3K, EHKHAM, C7CYPY\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n7XCA3K,2024-07-04,17:45,LAStools (327)\nC7CYPY,2024-07-03,14:00,QFieldCloud (246)\nEHKHAM,2024-07-03,15:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n7XCA3K,2024-07-04,17:45,LAStools (327)\nC7CYPY,2024-07-03,11:00,QFieldCloud (246)\nEHKHAM,2024-07-03,15:00,LAStools (327)\nU8NFHL,2024-07-04,15:00,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "U8NFHL",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "Omicum"
+        ],
+        [
+          "7XCA3K",
+          "LISTED",
+          "2024-07-04",
+          "17:45",
+          "LAStools (327)"
+        ],
+        [
+          "EHKHAM",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "LAStools (327)"
+        ],
+        [
+          "C7CYPY",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p06-later-first": {
+      "input": "Watchlist: U8NFHL, 7XCA3K, EHKHAM, C7CYPY\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n7XCA3K,2024-07-04,17:45,LAStools (327)\nC7CYPY,2024-07-03,11:00,QFieldCloud (246)\nEHKHAM,2024-07-03,15:00,LAStools (327)\nU8NFHL,2024-07-04,15:00,Omicum\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n7XCA3K,2024-07-04,17:45,LAStools (327)\nC7CYPY,2024-07-03,14:00,QFieldCloud (246)\nEHKHAM,2024-07-03,15:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "U8NFHL",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "Omicum"
+        ],
+        [
+          "7XCA3K",
+          "LISTED",
+          "2024-07-04",
+          "17:45",
+          "LAStools (327)"
+        ],
+        [
+          "EHKHAM",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "LAStools (327)"
+        ],
+        [
+          "C7CYPY",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p07-current": {
+      "input": "Watchlist: S9JYHZ, RXWVPW, SKJFJN, 9L8JGT\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9L8JGT,2024-07-05,11:00,Omicum\nRXWVPW,2024-07-04,10:30,Omicum\nS9JYHZ,2024-07-04,15:00,QFieldCloud (246)\nSKJFJN,2024-07-05,12:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "S9JYHZ",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "RXWVPW",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "SKJFJN",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "9L8JGT",
+          "LISTED",
+          "2024-07-05",
+          "11:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p07-earlier-first": {
+      "input": "Watchlist: S9JYHZ, RXWVPW, SKJFJN, 9L8JGT\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n9L8JGT,2024-07-05,11:00,Omicum\nS9JYHZ,2024-07-04,17:45,QFieldCloud (246)\nSKJFJN,2024-07-05,12:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9L8JGT,2024-07-05,11:00,Omicum\nRXWVPW,2024-07-04,10:30,Omicum\nS9JYHZ,2024-07-04,15:00,QFieldCloud (246)\nSKJFJN,2024-07-05,12:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "S9JYHZ",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "RXWVPW",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "SKJFJN",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "9L8JGT",
+          "LISTED",
+          "2024-07-05",
+          "11:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p07-later-first": {
+      "input": "Watchlist: S9JYHZ, RXWVPW, SKJFJN, 9L8JGT\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9L8JGT,2024-07-05,11:00,Omicum\nRXWVPW,2024-07-04,10:30,Omicum\nS9JYHZ,2024-07-04,15:00,QFieldCloud (246)\nSKJFJN,2024-07-05,12:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n9L8JGT,2024-07-05,11:00,Omicum\nS9JYHZ,2024-07-04,17:45,QFieldCloud (246)\nSKJFJN,2024-07-05,12:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "S9JYHZ",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "RXWVPW",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "SKJFJN",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "9L8JGT",
+          "LISTED",
+          "2024-07-05",
+          "11:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p08-current": {
+      "input": "Watchlist: XEQ8VV, C7JF9M, USLGE7, X3DWV7\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nC7JF9M,2024-07-04,17:50,LAStools (327)\nUSLGE7,2024-07-03,14:30,QFieldCloud (246)\nX3DWV7,2024-07-03,15:10,Destination Earth (Van46 ring)\nXEQ8VV,2024-07-05,10:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "XEQ8VV",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "C7JF9M",
+          "LISTED",
+          "2024-07-04",
+          "17:50",
+          "LAStools (327)"
+        ],
+        [
+          "USLGE7",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "X3DWV7",
+          "LISTED",
+          "2024-07-03",
+          "15:10",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p08-earlier-first": {
+      "input": "Watchlist: XEQ8VV, C7JF9M, USLGE7, X3DWV7\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nC7JF9M,2024-07-04,17:55,QFieldCloud (246)\nUSLGE7,2024-07-03,11:00,QFieldCloud (246)\nX3DWV7,2024-07-03,15:10,Destination Earth (Van46 ring)\nXEQ8VV,2024-07-05,10:30,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nC7JF9M,2024-07-04,17:50,LAStools (327)\nUSLGE7,2024-07-03,14:30,QFieldCloud (246)\nX3DWV7,2024-07-03,15:10,Destination Earth (Van46 ring)\nXEQ8VV,2024-07-05,10:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "XEQ8VV",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "C7JF9M",
+          "LISTED",
+          "2024-07-04",
+          "17:50",
+          "LAStools (327)"
+        ],
+        [
+          "USLGE7",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "X3DWV7",
+          "LISTED",
+          "2024-07-03",
+          "15:10",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p08-later-first": {
+      "input": "Watchlist: XEQ8VV, C7JF9M, USLGE7, X3DWV7\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nC7JF9M,2024-07-04,17:50,LAStools (327)\nUSLGE7,2024-07-03,14:30,QFieldCloud (246)\nX3DWV7,2024-07-03,15:10,Destination Earth (Van46 ring)\nXEQ8VV,2024-07-05,10:30,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nC7JF9M,2024-07-04,17:55,QFieldCloud (246)\nUSLGE7,2024-07-03,11:00,QFieldCloud (246)\nX3DWV7,2024-07-03,15:10,Destination Earth (Van46 ring)\nXEQ8VV,2024-07-05,10:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "XEQ8VV",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "C7JF9M",
+          "LISTED",
+          "2024-07-04",
+          "17:50",
+          "LAStools (327)"
+        ],
+        [
+          "USLGE7",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "X3DWV7",
+          "LISTED",
+          "2024-07-03",
+          "15:10",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p09-current": {
+      "input": "Watchlist: GPSZ8X, LK3TSE, VTUWHZ, 8JDDX3\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n8JDDX3,2024-07-05,14:10,LAStools (327)\nGPSZ8X,2024-07-04,11:00,QFieldCloud (246)\nLK3TSE,2024-07-04,14:30,QFieldCloud (246)\nVTUWHZ,2024-07-05,14:05,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "GPSZ8X",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "LK3TSE",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "VTUWHZ",
+          "LISTED",
+          "2024-07-05",
+          "14:05",
+          "LAStools (327)"
+        ],
+        [
+          "8JDDX3",
+          "LISTED",
+          "2024-07-05",
+          "14:10",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p09-earlier-first": {
+      "input": "Watchlist: GPSZ8X, LK3TSE, VTUWHZ, 8JDDX3\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n8JDDX3,2024-07-05,15:15,LAStools (327)\nGPSZ8X,2024-07-04,11:00,QFieldCloud (246)\nLK3TSE,2024-07-04,14:30,QFieldCloud (246)\nVTUWHZ,2024-07-05,15:10,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n8JDDX3,2024-07-05,14:10,LAStools (327)\nGPSZ8X,2024-07-04,11:00,QFieldCloud (246)\nLK3TSE,2024-07-04,14:30,QFieldCloud (246)\nVTUWHZ,2024-07-05,14:05,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "GPSZ8X",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "LK3TSE",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "VTUWHZ",
+          "LISTED",
+          "2024-07-05",
+          "14:05",
+          "LAStools (327)"
+        ],
+        [
+          "8JDDX3",
+          "LISTED",
+          "2024-07-05",
+          "14:10",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p09-later-first": {
+      "input": "Watchlist: GPSZ8X, LK3TSE, VTUWHZ, 8JDDX3\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n8JDDX3,2024-07-05,14:10,LAStools (327)\nGPSZ8X,2024-07-04,11:00,QFieldCloud (246)\nLK3TSE,2024-07-04,14:30,QFieldCloud (246)\nVTUWHZ,2024-07-05,14:05,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n8JDDX3,2024-07-05,15:15,LAStools (327)\nGPSZ8X,2024-07-04,11:00,QFieldCloud (246)\nLK3TSE,2024-07-04,14:30,QFieldCloud (246)\nVTUWHZ,2024-07-05,15:10,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "GPSZ8X",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "LK3TSE",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "VTUWHZ",
+          "LISTED",
+          "2024-07-05",
+          "14:05",
+          "LAStools (327)"
+        ],
+        [
+          "8JDDX3",
+          "LISTED",
+          "2024-07-05",
+          "14:10",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p10-current": {
+      "input": "Watchlist: 9CKDQA, QMTBBY, SP7KK3, P78AK7\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9CKDQA,2024-07-05,14:00,LAStools (327)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\nQMTBBY,2024-07-03,15:00,Destination Earth (Van46 ring)\nSP7KK3,2024-07-03,12:10,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "9CKDQA",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "LAStools (327)"
+        ],
+        [
+          "QMTBBY",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "SP7KK3",
+          "LISTED",
+          "2024-07-03",
+          "12:10",
+          "Omicum"
+        ],
+        [
+          "P78AK7",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p10-earlier-first": {
+      "input": "Watchlist: 9CKDQA, QMTBBY, SP7KK3, P78AK7\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n9CKDQA,2024-07-05,15:05,LAStools (327)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\nQMTBBY,2024-07-03,15:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9CKDQA,2024-07-05,14:00,LAStools (327)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\nQMTBBY,2024-07-03,15:00,Destination Earth (Van46 ring)\nSP7KK3,2024-07-03,12:10,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "9CKDQA",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "LAStools (327)"
+        ],
+        [
+          "QMTBBY",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "SP7KK3",
+          "LISTED",
+          "2024-07-03",
+          "12:10",
+          "Omicum"
+        ],
+        [
+          "P78AK7",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p10-later-first": {
+      "input": "Watchlist: 9CKDQA, QMTBBY, SP7KK3, P78AK7\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9CKDQA,2024-07-05,14:00,LAStools (327)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\nQMTBBY,2024-07-03,15:00,Destination Earth (Van46 ring)\nSP7KK3,2024-07-03,12:10,Omicum\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n9CKDQA,2024-07-05,15:05,LAStools (327)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\nQMTBBY,2024-07-03,15:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "9CKDQA",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "LAStools (327)"
+        ],
+        [
+          "QMTBBY",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "SP7KK3",
+          "LISTED",
+          "2024-07-03",
+          "12:10",
+          "Omicum"
+        ],
+        [
+          "P78AK7",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p11-current": {
+      "input": "Watchlist: WS9FAP, LRW8XD, VSYXRL, NSPYGB\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nLRW8XD,2024-07-03,15:15,Destination Earth (Van46 ring)\nNSPYGB,2024-07-05,12:15,LAStools (327)\nVSYXRL,2024-07-05,11:30,Destination Earth (Van46 ring)\nWS9FAP,2024-07-04,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "WS9FAP",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "LAStools (327)"
+        ],
+        [
+          "LRW8XD",
+          "LISTED",
+          "2024-07-03",
+          "15:15",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "VSYXRL",
+          "LISTED",
+          "2024-07-05",
+          "11:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "NSPYGB",
+          "LISTED",
+          "2024-07-05",
+          "12:15",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p11-earlier-first": {
+      "input": "Watchlist: WS9FAP, LRW8XD, VSYXRL, NSPYGB\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nLRW8XD,2024-07-03,15:15,Destination Earth (Van46 ring)\nNSPYGB,2024-07-04,17:40,QFieldCloud (246)\nVSYXRL,2024-07-05,15:00,Destination Earth (Van46 ring)\nWS9FAP,2024-07-04,16:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nLRW8XD,2024-07-03,15:15,Destination Earth (Van46 ring)\nNSPYGB,2024-07-05,12:15,LAStools (327)\nVSYXRL,2024-07-05,11:30,Destination Earth (Van46 ring)\nWS9FAP,2024-07-04,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "WS9FAP",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "LAStools (327)"
+        ],
+        [
+          "LRW8XD",
+          "LISTED",
+          "2024-07-03",
+          "15:15",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "VSYXRL",
+          "LISTED",
+          "2024-07-05",
+          "11:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "NSPYGB",
+          "LISTED",
+          "2024-07-05",
+          "12:15",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p11-later-first": {
+      "input": "Watchlist: WS9FAP, LRW8XD, VSYXRL, NSPYGB\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nLRW8XD,2024-07-03,15:15,Destination Earth (Van46 ring)\nNSPYGB,2024-07-05,12:15,LAStools (327)\nVSYXRL,2024-07-05,11:30,Destination Earth (Van46 ring)\nWS9FAP,2024-07-04,16:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nLRW8XD,2024-07-03,15:15,Destination Earth (Van46 ring)\nNSPYGB,2024-07-04,17:40,QFieldCloud (246)\nVSYXRL,2024-07-05,15:00,Destination Earth (Van46 ring)\nWS9FAP,2024-07-04,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "WS9FAP",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "LAStools (327)"
+        ],
+        [
+          "LRW8XD",
+          "LISTED",
+          "2024-07-03",
+          "15:15",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "VSYXRL",
+          "LISTED",
+          "2024-07-05",
+          "11:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "NSPYGB",
+          "LISTED",
+          "2024-07-05",
+          "12:15",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p12-current": {
+      "input": "Watchlist: LFQJG7, NYLAFW, KDJEFQ, 7STSKY\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n7STSKY,2024-07-04,17:30,Destination Earth (Van46 ring)\nKDJEFQ,2024-07-04,11:30,Omicum\nLFQJG7,2024-07-03,11:00,Destination Earth (Van46 ring)\nNYLAFW,2024-07-04,16:30,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "LFQJG7",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "Omicum"
+        ],
+        [
+          "KDJEFQ",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "7STSKY",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p12-earlier-first": {
+      "input": "Watchlist: LFQJG7, NYLAFW, KDJEFQ, 7STSKY\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n7STSKY,2024-07-04,17:30,Destination Earth (Van46 ring)\nLFQJG7,2024-07-03,11:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n7STSKY,2024-07-04,17:30,Destination Earth (Van46 ring)\nKDJEFQ,2024-07-04,11:30,Omicum\nLFQJG7,2024-07-03,11:00,Destination Earth (Van46 ring)\nNYLAFW,2024-07-04,16:30,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "LFQJG7",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "Omicum"
+        ],
+        [
+          "KDJEFQ",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "7STSKY",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p12-later-first": {
+      "input": "Watchlist: LFQJG7, NYLAFW, KDJEFQ, 7STSKY\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n7STSKY,2024-07-04,17:30,Destination Earth (Van46 ring)\nKDJEFQ,2024-07-04,11:30,Omicum\nLFQJG7,2024-07-03,11:00,Destination Earth (Van46 ring)\nNYLAFW,2024-07-04,16:30,Omicum\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n7STSKY,2024-07-04,17:30,Destination Earth (Van46 ring)\nLFQJG7,2024-07-03,11:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "LFQJG7",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "Omicum"
+        ],
+        [
+          "KDJEFQ",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "7STSKY",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p13-current": {
+      "input": "Watchlist: QMDLXN, 3WEQYE, QCCVBA, SD7SGV\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3WEQYE,2024-07-03,14:00,Omicum\nQCCVBA,2024-07-03,16:00,QFieldCloud (246)\nQMDLXN,2024-07-05,12:00,Omicum\nSD7SGV,2024-07-05,15:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "QMDLXN",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "Omicum"
+        ],
+        [
+          "3WEQYE",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "Omicum"
+        ],
+        [
+          "QCCVBA",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "SD7SGV",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p13-earlier-first": {
+      "input": "Watchlist: QMDLXN, 3WEQYE, QCCVBA, SD7SGV\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nQCCVBA,2024-07-03,16:00,QFieldCloud (246)\nQMDLXN,2024-07-05,12:00,Omicum\nSD7SGV,2024-07-05,11:30,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3WEQYE,2024-07-03,14:00,Omicum\nQCCVBA,2024-07-03,16:00,QFieldCloud (246)\nQMDLXN,2024-07-05,12:00,Omicum\nSD7SGV,2024-07-05,15:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "QMDLXN",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "Omicum"
+        ],
+        [
+          "3WEQYE",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "Omicum"
+        ],
+        [
+          "QCCVBA",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "SD7SGV",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p13-later-first": {
+      "input": "Watchlist: QMDLXN, 3WEQYE, QCCVBA, SD7SGV\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3WEQYE,2024-07-03,14:00,Omicum\nQCCVBA,2024-07-03,16:00,QFieldCloud (246)\nQMDLXN,2024-07-05,12:00,Omicum\nSD7SGV,2024-07-05,15:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nQCCVBA,2024-07-03,16:00,QFieldCloud (246)\nQMDLXN,2024-07-05,12:00,Omicum\nSD7SGV,2024-07-05,11:30,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "QMDLXN",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "Omicum"
+        ],
+        [
+          "3WEQYE",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "Omicum"
+        ],
+        [
+          "QCCVBA",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "SD7SGV",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p14-current": {
+      "input": "Watchlist: HBUJRN, AYUVHZ, F7A7PZ, QURWVF\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nAYUVHZ,2024-07-05,15:00,Omicum\nF7A7PZ,2024-07-03,14:30,GEOCAT (301)\nHBUJRN,2024-07-03,16:30,Omicum\nQURWVF,2024-07-04,12:05,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "HBUJRN",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Omicum"
+        ],
+        [
+          "AYUVHZ",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "Omicum"
+        ],
+        [
+          "F7A7PZ",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "QURWVF",
+          "LISTED",
+          "2024-07-04",
+          "12:05",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p14-earlier-first": {
+      "input": "Watchlist: HBUJRN, AYUVHZ, F7A7PZ, QURWVF\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nAYUVHZ,2024-07-05,15:00,Omicum\nF7A7PZ,2024-07-03,14:30,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nAYUVHZ,2024-07-05,15:00,Omicum\nF7A7PZ,2024-07-03,14:30,GEOCAT (301)\nHBUJRN,2024-07-03,16:30,Omicum\nQURWVF,2024-07-04,12:05,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "HBUJRN",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Omicum"
+        ],
+        [
+          "AYUVHZ",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "Omicum"
+        ],
+        [
+          "F7A7PZ",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "QURWVF",
+          "LISTED",
+          "2024-07-04",
+          "12:05",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p14-later-first": {
+      "input": "Watchlist: HBUJRN, AYUVHZ, F7A7PZ, QURWVF\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nAYUVHZ,2024-07-05,15:00,Omicum\nF7A7PZ,2024-07-03,14:30,GEOCAT (301)\nHBUJRN,2024-07-03,16:30,Omicum\nQURWVF,2024-07-04,12:05,Omicum\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nAYUVHZ,2024-07-05,15:00,Omicum\nF7A7PZ,2024-07-03,14:30,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "HBUJRN",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Omicum"
+        ],
+        [
+          "AYUVHZ",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "Omicum"
+        ],
+        [
+          "F7A7PZ",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "QURWVF",
+          "LISTED",
+          "2024-07-04",
+          "12:05",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p15-current": {
+      "input": "Watchlist: V9KYPC, MLEHAD, 3CQF83, 8MHVHB\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3CQF83,2024-07-04,14:30,LAStools (327)\n8MHVHB,2024-07-04,11:00,GEOCAT (301)\nMLEHAD,2024-07-03,14:00,QFieldCloud (246)\nV9KYPC,2024-07-04,12:00,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "V9KYPC",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "Omicum"
+        ],
+        [
+          "MLEHAD",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "3CQF83",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "8MHVHB",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p15-earlier-first": {
+      "input": "Watchlist: V9KYPC, MLEHAD, 3CQF83, 8MHVHB\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n3CQF83,2024-07-04,14:30,LAStools (327)\n8MHVHB,2024-07-04,11:00,GEOCAT (301)\nMLEHAD,2024-07-03,12:00,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3CQF83,2024-07-04,14:30,LAStools (327)\n8MHVHB,2024-07-04,11:00,GEOCAT (301)\nMLEHAD,2024-07-03,14:00,QFieldCloud (246)\nV9KYPC,2024-07-04,12:00,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "V9KYPC",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "Omicum"
+        ],
+        [
+          "MLEHAD",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "3CQF83",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "8MHVHB",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p15-later-first": {
+      "input": "Watchlist: V9KYPC, MLEHAD, 3CQF83, 8MHVHB\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3CQF83,2024-07-04,14:30,LAStools (327)\n8MHVHB,2024-07-04,11:00,GEOCAT (301)\nMLEHAD,2024-07-03,14:00,QFieldCloud (246)\nV9KYPC,2024-07-04,12:00,Omicum\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n3CQF83,2024-07-04,14:30,LAStools (327)\n8MHVHB,2024-07-04,11:00,GEOCAT (301)\nMLEHAD,2024-07-03,12:00,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "V9KYPC",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "Omicum"
+        ],
+        [
+          "MLEHAD",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "3CQF83",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "8MHVHB",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p16-current": {
+      "input": "Watchlist: TNCNQY, TRVMHY, CP3N7A, B77FJF\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nB77FJF,2024-07-04,17:30,LAStools (327)\nCP3N7A,2024-07-04,16:00,Omicum\nTNCNQY,2024-07-04,12:10,Omicum\nTRVMHY,2024-07-04,12:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "TNCNQY",
+          "LISTED",
+          "2024-07-04",
+          "12:10",
+          "Omicum"
+        ],
+        [
+          "TRVMHY",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "CP3N7A",
+          "LISTED",
+          "2024-07-04",
+          "16:00",
+          "Omicum"
+        ],
+        [
+          "B77FJF",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p16-earlier-first": {
+      "input": "Watchlist: TNCNQY, TRVMHY, CP3N7A, B77FJF\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nB77FJF,2024-07-04,17:30,LAStools (327)\nTRVMHY,2024-07-04,12:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nB77FJF,2024-07-04,17:30,LAStools (327)\nCP3N7A,2024-07-04,16:00,Omicum\nTNCNQY,2024-07-04,12:10,Omicum\nTRVMHY,2024-07-04,12:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "TNCNQY",
+          "LISTED",
+          "2024-07-04",
+          "12:10",
+          "Omicum"
+        ],
+        [
+          "TRVMHY",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "CP3N7A",
+          "LISTED",
+          "2024-07-04",
+          "16:00",
+          "Omicum"
+        ],
+        [
+          "B77FJF",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p16-later-first": {
+      "input": "Watchlist: TNCNQY, TRVMHY, CP3N7A, B77FJF\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nB77FJF,2024-07-04,17:30,LAStools (327)\nCP3N7A,2024-07-04,16:00,Omicum\nTNCNQY,2024-07-04,12:10,Omicum\nTRVMHY,2024-07-04,12:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nB77FJF,2024-07-04,17:30,LAStools (327)\nTRVMHY,2024-07-04,12:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "TNCNQY",
+          "LISTED",
+          "2024-07-04",
+          "12:10",
+          "Omicum"
+        ],
+        [
+          "TRVMHY",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "CP3N7A",
+          "LISTED",
+          "2024-07-04",
+          "16:00",
+          "Omicum"
+        ],
+        [
+          "B77FJF",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p17-current": {
+      "input": "Watchlist: LPVEZD, QC8L7A, HZXTEA, HA37YY\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nHA37YY,2024-07-03,16:00,GEOCAT (301)\nHZXTEA,2024-07-03,09:30,Destination Earth (Van46 ring)\nLPVEZD,2024-07-04,17:40,LAStools (327)\nQC8L7A,2024-07-03,10:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "LPVEZD",
+          "LISTED",
+          "2024-07-04",
+          "17:40",
+          "LAStools (327)"
+        ],
+        [
+          "QC8L7A",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "LAStools (327)"
+        ],
+        [
+          "HZXTEA",
+          "LISTED",
+          "2024-07-03",
+          "09:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "HA37YY",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p17-earlier-first": {
+      "input": "Watchlist: LPVEZD, QC8L7A, HZXTEA, HA37YY\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nLPVEZD,2024-07-04,17:40,LAStools (327)\nQC8L7A,2024-07-03,10:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nHA37YY,2024-07-03,16:00,GEOCAT (301)\nHZXTEA,2024-07-03,09:30,Destination Earth (Van46 ring)\nLPVEZD,2024-07-04,17:40,LAStools (327)\nQC8L7A,2024-07-03,10:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "LPVEZD",
+          "LISTED",
+          "2024-07-04",
+          "17:40",
+          "LAStools (327)"
+        ],
+        [
+          "QC8L7A",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "LAStools (327)"
+        ],
+        [
+          "HZXTEA",
+          "LISTED",
+          "2024-07-03",
+          "09:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "HA37YY",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p17-later-first": {
+      "input": "Watchlist: LPVEZD, QC8L7A, HZXTEA, HA37YY\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nHA37YY,2024-07-03,16:00,GEOCAT (301)\nHZXTEA,2024-07-03,09:30,Destination Earth (Van46 ring)\nLPVEZD,2024-07-04,17:40,LAStools (327)\nQC8L7A,2024-07-03,10:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nLPVEZD,2024-07-04,17:40,LAStools (327)\nQC8L7A,2024-07-03,10:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "LPVEZD",
+          "LISTED",
+          "2024-07-04",
+          "17:40",
+          "LAStools (327)"
+        ],
+        [
+          "QC8L7A",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "LAStools (327)"
+        ],
+        [
+          "HZXTEA",
+          "LISTED",
+          "2024-07-03",
+          "09:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "HA37YY",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p18-current": {
+      "input": "Watchlist: S8THFH, CPU8E3, EKTDA9, KDXRHY\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nCPU8E3,2024-07-03,16:30,GEOCAT (301)\nEKTDA9,2024-07-05,12:00,QFieldCloud (246)\nKDXRHY,2024-07-05,11:30,GEOCAT (301)\nS8THFH,2024-07-03,12:05,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "S8THFH",
+          "LISTED",
+          "2024-07-03",
+          "12:05",
+          "Omicum"
+        ],
+        [
+          "CPU8E3",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "EKTDA9",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "KDXRHY",
+          "LISTED",
+          "2024-07-05",
+          "11:30",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p18-earlier-first": {
+      "input": "Watchlist: S8THFH, CPU8E3, EKTDA9, KDXRHY\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nCPU8E3,2024-07-03,16:30,GEOCAT (301)\nEKTDA9,2024-07-05,12:00,QFieldCloud (246)\nKDXRHY,2024-07-05,14:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nCPU8E3,2024-07-03,16:30,GEOCAT (301)\nEKTDA9,2024-07-05,12:00,QFieldCloud (246)\nKDXRHY,2024-07-05,11:30,GEOCAT (301)\nS8THFH,2024-07-03,12:05,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "S8THFH",
+          "LISTED",
+          "2024-07-03",
+          "12:05",
+          "Omicum"
+        ],
+        [
+          "CPU8E3",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "EKTDA9",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "KDXRHY",
+          "LISTED",
+          "2024-07-05",
+          "11:30",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p18-later-first": {
+      "input": "Watchlist: S8THFH, CPU8E3, EKTDA9, KDXRHY\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nCPU8E3,2024-07-03,16:30,GEOCAT (301)\nEKTDA9,2024-07-05,12:00,QFieldCloud (246)\nKDXRHY,2024-07-05,11:30,GEOCAT (301)\nS8THFH,2024-07-03,12:05,Omicum\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nCPU8E3,2024-07-03,16:30,GEOCAT (301)\nEKTDA9,2024-07-05,12:00,QFieldCloud (246)\nKDXRHY,2024-07-05,14:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "S8THFH",
+          "LISTED",
+          "2024-07-03",
+          "12:05",
+          "Omicum"
+        ],
+        [
+          "CPU8E3",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "EKTDA9",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "KDXRHY",
+          "LISTED",
+          "2024-07-05",
+          "11:30",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p19-current": {
+      "input": "Watchlist: JSYPEE, YC77DS, YWVZ33, GHRLE3\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nGHRLE3,2024-07-04,17:00,LAStools (327)\nJSYPEE,2024-07-04,10:30,GEOCAT (301)\nYC77DS,2024-07-03,12:15,Omicum\nYWVZ33,2024-07-03,12:00,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "JSYPEE",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "YC77DS",
+          "LISTED",
+          "2024-07-03",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "YWVZ33",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "Omicum"
+        ],
+        [
+          "GHRLE3",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p19-earlier-first": {
+      "input": "Watchlist: JSYPEE, YC77DS, YWVZ33, GHRLE3\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nGHRLE3,2024-07-04,17:00,LAStools (327)\nJSYPEE,2024-07-04,10:30,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nGHRLE3,2024-07-04,17:00,LAStools (327)\nJSYPEE,2024-07-04,10:30,GEOCAT (301)\nYC77DS,2024-07-03,12:15,Omicum\nYWVZ33,2024-07-03,12:00,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "JSYPEE",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "YC77DS",
+          "LISTED",
+          "2024-07-03",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "YWVZ33",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "Omicum"
+        ],
+        [
+          "GHRLE3",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p19-later-first": {
+      "input": "Watchlist: JSYPEE, YC77DS, YWVZ33, GHRLE3\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nGHRLE3,2024-07-04,17:00,LAStools (327)\nJSYPEE,2024-07-04,10:30,GEOCAT (301)\nYC77DS,2024-07-03,12:15,Omicum\nYWVZ33,2024-07-03,12:00,Omicum\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nGHRLE3,2024-07-04,17:00,LAStools (327)\nJSYPEE,2024-07-04,10:30,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "JSYPEE",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "YC77DS",
+          "LISTED",
+          "2024-07-03",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "YWVZ33",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "Omicum"
+        ],
+        [
+          "GHRLE3",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r01-p20-current": {
+      "input": "Watchlist: J3SUEB, CWTFW7, WQJJ3N, TXRLMC\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nCWTFW7,2024-07-03,15:00,QFieldCloud (246)\nJ3SUEB,2024-07-04,14:30,Omicum\nTXRLMC,2024-07-04,12:00,QFieldCloud (246)\nWQJJ3N,2024-07-03,10:30,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "J3SUEB",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Omicum"
+        ],
+        [
+          "CWTFW7",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "WQJJ3N",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "TXRLMC",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p20-earlier-first": {
+      "input": "Watchlist: J3SUEB, CWTFW7, WQJJ3N, TXRLMC\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nCWTFW7,2024-07-03,11:30,QFieldCloud (246)\nTXRLMC,2024-07-04,12:00,QFieldCloud (246)\nWQJJ3N,2024-07-03,10:30,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nCWTFW7,2024-07-03,15:00,QFieldCloud (246)\nJ3SUEB,2024-07-04,14:30,Omicum\nTXRLMC,2024-07-04,12:00,QFieldCloud (246)\nWQJJ3N,2024-07-03,10:30,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "J3SUEB",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Omicum"
+        ],
+        [
+          "CWTFW7",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "WQJJ3N",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "TXRLMC",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p20-later-first": {
+      "input": "Watchlist: J3SUEB, CWTFW7, WQJJ3N, TXRLMC\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nCWTFW7,2024-07-03,15:00,QFieldCloud (246)\nJ3SUEB,2024-07-04,14:30,Omicum\nTXRLMC,2024-07-04,12:00,QFieldCloud (246)\nWQJJ3N,2024-07-03,10:30,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nCWTFW7,2024-07-03,11:30,QFieldCloud (246)\nTXRLMC,2024-07-04,12:00,QFieldCloud (246)\nWQJJ3N,2024-07-03,10:30,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "J3SUEB",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Omicum"
+        ],
+        [
+          "CWTFW7",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "WQJJ3N",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "TXRLMC",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p21-current": {
+      "input": "Watchlist: DFEA7R, H8SFLU, YQJFVK, MHGRXQ\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nDFEA7R,2024-07-04,15:20,QFieldCloud (246)\nH8SFLU,2024-07-03,14:30,Omicum\nMHGRXQ,2024-07-04,15:00,Destination Earth (Van46 ring)\nYQJFVK,2024-07-05,14:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "DFEA7R",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "QFieldCloud (246)"
+        ],
+        [
+          "H8SFLU",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "Omicum"
+        ],
+        [
+          "YQJFVK",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "MHGRXQ",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p21-earlier-first": {
+      "input": "Watchlist: DFEA7R, H8SFLU, YQJFVK, MHGRXQ\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nDFEA7R,2024-07-04,15:20,QFieldCloud (246)\nYQJFVK,2024-07-05,14:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nDFEA7R,2024-07-04,15:20,QFieldCloud (246)\nH8SFLU,2024-07-03,14:30,Omicum\nMHGRXQ,2024-07-04,15:00,Destination Earth (Van46 ring)\nYQJFVK,2024-07-05,14:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "DFEA7R",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "QFieldCloud (246)"
+        ],
+        [
+          "H8SFLU",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "Omicum"
+        ],
+        [
+          "YQJFVK",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "MHGRXQ",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p21-later-first": {
+      "input": "Watchlist: DFEA7R, H8SFLU, YQJFVK, MHGRXQ\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nDFEA7R,2024-07-04,15:20,QFieldCloud (246)\nH8SFLU,2024-07-03,14:30,Omicum\nMHGRXQ,2024-07-04,15:00,Destination Earth (Van46 ring)\nYQJFVK,2024-07-05,14:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nDFEA7R,2024-07-04,15:20,QFieldCloud (246)\nYQJFVK,2024-07-05,14:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "DFEA7R",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "QFieldCloud (246)"
+        ],
+        [
+          "H8SFLU",
+          "LISTED",
+          "2024-07-03",
+          "14:30",
+          "Omicum"
+        ],
+        [
+          "YQJFVK",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "MHGRXQ",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p22-current": {
+      "input": "Watchlist: XN7BPG, FQN9J7, QRPR7F, DFPXV9\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nDFPXV9,2024-07-03,12:00,QFieldCloud (246)\nFQN9J7,2024-07-05,12:20,LAStools (327)\nQRPR7F,2024-07-03,11:30,Destination Earth (Van46 ring)\nXN7BPG,2024-07-03,16:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "XN7BPG",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "LAStools (327)"
+        ],
+        [
+          "FQN9J7",
+          "LISTED",
+          "2024-07-05",
+          "12:20",
+          "LAStools (327)"
+        ],
+        [
+          "QRPR7F",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "DFPXV9",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p22-earlier-first": {
+      "input": "Watchlist: XN7BPG, FQN9J7, QRPR7F, DFPXV9\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nDFPXV9,2024-07-03,14:30,QFieldCloud (246)\nFQN9J7,2024-07-04,17:30,QFieldCloud (246)\nQRPR7F,2024-07-03,11:30,Destination Earth (Van46 ring)\nXN7BPG,2024-07-03,16:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nDFPXV9,2024-07-03,12:00,QFieldCloud (246)\nFQN9J7,2024-07-05,12:20,LAStools (327)\nQRPR7F,2024-07-03,11:30,Destination Earth (Van46 ring)\nXN7BPG,2024-07-03,16:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "XN7BPG",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "LAStools (327)"
+        ],
+        [
+          "FQN9J7",
+          "LISTED",
+          "2024-07-05",
+          "12:20",
+          "LAStools (327)"
+        ],
+        [
+          "QRPR7F",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "DFPXV9",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p22-later-first": {
+      "input": "Watchlist: XN7BPG, FQN9J7, QRPR7F, DFPXV9\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nDFPXV9,2024-07-03,12:00,QFieldCloud (246)\nFQN9J7,2024-07-05,12:20,LAStools (327)\nQRPR7F,2024-07-03,11:30,Destination Earth (Van46 ring)\nXN7BPG,2024-07-03,16:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nDFPXV9,2024-07-03,14:30,QFieldCloud (246)\nFQN9J7,2024-07-04,17:30,QFieldCloud (246)\nQRPR7F,2024-07-03,11:30,Destination Earth (Van46 ring)\nXN7BPG,2024-07-03,16:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "XN7BPG",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "LAStools (327)"
+        ],
+        [
+          "FQN9J7",
+          "LISTED",
+          "2024-07-05",
+          "12:20",
+          "LAStools (327)"
+        ],
+        [
+          "QRPR7F",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "DFPXV9",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p23-current": {
+      "input": "Watchlist: 3NXTEG, ZRAMQR, V8AYJB, K3AYAE\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3NXTEG,2024-07-03,15:20,Destination Earth (Van46 ring)\nK3AYAE,2024-07-05,14:30,QFieldCloud (246)\nV8AYJB,2024-07-05,11:00,Destination Earth (Van46 ring)\nZRAMQR,2024-07-05,12:05,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "3NXTEG",
+          "LISTED",
+          "2024-07-03",
+          "15:20",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "ZRAMQR",
+          "LISTED",
+          "2024-07-05",
+          "12:05",
+          "LAStools (327)"
+        ],
+        [
+          "V8AYJB",
+          "LISTED",
+          "2024-07-05",
+          "11:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "K3AYAE",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p23-earlier-first": {
+      "input": "Watchlist: 3NXTEG, ZRAMQR, V8AYJB, K3AYAE\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n3NXTEG,2024-07-03,15:25,Destination Earth (Van46 ring)\nK3AYAE,2024-07-05,14:30,QFieldCloud (246)\nV8AYJB,2024-07-05,11:00,Destination Earth (Van46 ring)\nZRAMQR,2024-07-04,15:00,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3NXTEG,2024-07-03,15:20,Destination Earth (Van46 ring)\nK3AYAE,2024-07-05,14:30,QFieldCloud (246)\nV8AYJB,2024-07-05,11:00,Destination Earth (Van46 ring)\nZRAMQR,2024-07-05,12:05,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "3NXTEG",
+          "LISTED",
+          "2024-07-03",
+          "15:20",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "ZRAMQR",
+          "LISTED",
+          "2024-07-05",
+          "12:05",
+          "LAStools (327)"
+        ],
+        [
+          "V8AYJB",
+          "LISTED",
+          "2024-07-05",
+          "11:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "K3AYAE",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p23-later-first": {
+      "input": "Watchlist: 3NXTEG, ZRAMQR, V8AYJB, K3AYAE\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3NXTEG,2024-07-03,15:20,Destination Earth (Van46 ring)\nK3AYAE,2024-07-05,14:30,QFieldCloud (246)\nV8AYJB,2024-07-05,11:00,Destination Earth (Van46 ring)\nZRAMQR,2024-07-05,12:05,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n3NXTEG,2024-07-03,15:25,Destination Earth (Van46 ring)\nK3AYAE,2024-07-05,14:30,QFieldCloud (246)\nV8AYJB,2024-07-05,11:00,Destination Earth (Van46 ring)\nZRAMQR,2024-07-04,15:00,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "3NXTEG",
+          "LISTED",
+          "2024-07-03",
+          "15:20",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "ZRAMQR",
+          "LISTED",
+          "2024-07-05",
+          "12:05",
+          "LAStools (327)"
+        ],
+        [
+          "V8AYJB",
+          "LISTED",
+          "2024-07-05",
+          "11:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "K3AYAE",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r01-p24-current": {
+      "input": "Watchlist: MCY7UB, S9JBNY, EQSNSK, MTEYTZ\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nEQSNSK,2024-07-03,11:00,GEOCAT (301)\nMCY7UB,2024-07-05,10:30,LAStools (327)\nMTEYTZ,2024-07-04,10:30,Destination Earth (Van46 ring)\nS9JBNY,2024-07-03,12:20,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "MCY7UB",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "LAStools (327)"
+        ],
+        [
+          "S9JBNY",
+          "LISTED",
+          "2024-07-03",
+          "12:20",
+          "Omicum"
+        ],
+        [
+          "EQSNSK",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "MTEYTZ",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p24-earlier-first": {
+      "input": "Watchlist: MCY7UB, S9JBNY, EQSNSK, MTEYTZ\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nEQSNSK,2024-07-05,11:30,Destination Earth (Van46 ring)\nMCY7UB,2024-07-05,10:30,LAStools (327)\nMTEYTZ,2024-07-04,10:30,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nEQSNSK,2024-07-03,11:00,GEOCAT (301)\nMCY7UB,2024-07-05,10:30,LAStools (327)\nMTEYTZ,2024-07-04,10:30,Destination Earth (Van46 ring)\nS9JBNY,2024-07-03,12:20,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "MCY7UB",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "LAStools (327)"
+        ],
+        [
+          "S9JBNY",
+          "LISTED",
+          "2024-07-03",
+          "12:20",
+          "Omicum"
+        ],
+        [
+          "EQSNSK",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "MTEYTZ",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p24-later-first": {
+      "input": "Watchlist: MCY7UB, S9JBNY, EQSNSK, MTEYTZ\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nEQSNSK,2024-07-03,11:00,GEOCAT (301)\nMCY7UB,2024-07-05,10:30,LAStools (327)\nMTEYTZ,2024-07-04,10:30,Destination Earth (Van46 ring)\nS9JBNY,2024-07-03,12:20,Omicum\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nEQSNSK,2024-07-05,11:30,Destination Earth (Van46 ring)\nMCY7UB,2024-07-05,10:30,LAStools (327)\nMTEYTZ,2024-07-04,10:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "MCY7UB",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "LAStools (327)"
+        ],
+        [
+          "S9JBNY",
+          "LISTED",
+          "2024-07-03",
+          "12:20",
+          "Omicum"
+        ],
+        [
+          "EQSNSK",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "MTEYTZ",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r01-p25-current": {
+      "input": "Watchlist: KWHLK8, E37APS, PNNVPJ, VNEKYZ\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nE37APS,2024-07-04,10:30,LAStools (327)\nKWHLK8,2024-07-03,15:05,Destination Earth (Van46 ring)\nPNNVPJ,2024-07-05,10:30,Omicum\nVNEKYZ,2024-07-03,10:30,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "KWHLK8",
+          "LISTED",
+          "2024-07-03",
+          "15:05",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "E37APS",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "LAStools (327)"
+        ],
+        [
+          "PNNVPJ",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "VNEKYZ",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p25-earlier-first": {
+      "input": "Watchlist: KWHLK8, E37APS, PNNVPJ, VNEKYZ\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nE37APS,2024-07-04,10:30,LAStools (327)\nPNNVPJ,2024-07-05,10:30,Omicum\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nE37APS,2024-07-04,10:30,LAStools (327)\nKWHLK8,2024-07-03,15:05,Destination Earth (Van46 ring)\nPNNVPJ,2024-07-05,10:30,Omicum\nVNEKYZ,2024-07-03,10:30,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "KWHLK8",
+          "LISTED",
+          "2024-07-03",
+          "15:05",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "E37APS",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "LAStools (327)"
+        ],
+        [
+          "PNNVPJ",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "VNEKYZ",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p25-later-first": {
+      "input": "Watchlist: KWHLK8, E37APS, PNNVPJ, VNEKYZ\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nE37APS,2024-07-04,10:30,LAStools (327)\nKWHLK8,2024-07-03,15:05,Destination Earth (Van46 ring)\nPNNVPJ,2024-07-05,10:30,Omicum\nVNEKYZ,2024-07-03,10:30,Omicum\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nE37APS,2024-07-04,10:30,LAStools (327)\nPNNVPJ,2024-07-05,10:30,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "KWHLK8",
+          "LISTED",
+          "2024-07-03",
+          "15:05",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "E37APS",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "LAStools (327)"
+        ],
+        [
+          "PNNVPJ",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "VNEKYZ",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p26-current": {
+      "input": "Watchlist: Z7JUBT, T8USYQ, SBRTLT, VE9UWX\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nSBRTLT,2024-07-03,12:00,Destination Earth (Van46 ring)\nT8USYQ,2024-07-03,11:30,Omicum\nVE9UWX,2024-07-04,11:00,Omicum\nZ7JUBT,2024-07-04,14:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "Z7JUBT",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "T8USYQ",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "SBRTLT",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "VE9UWX",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p26-earlier-first": {
+      "input": "Watchlist: Z7JUBT, T8USYQ, SBRTLT, VE9UWX\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nSBRTLT,2024-07-03,12:00,Destination Earth (Van46 ring)\nZ7JUBT,2024-07-04,14:30,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nSBRTLT,2024-07-03,12:00,Destination Earth (Van46 ring)\nT8USYQ,2024-07-03,11:30,Omicum\nVE9UWX,2024-07-04,11:00,Omicum\nZ7JUBT,2024-07-04,14:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "Z7JUBT",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "T8USYQ",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "SBRTLT",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "VE9UWX",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p26-later-first": {
+      "input": "Watchlist: Z7JUBT, T8USYQ, SBRTLT, VE9UWX\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nSBRTLT,2024-07-03,12:00,Destination Earth (Van46 ring)\nT8USYQ,2024-07-03,11:30,Omicum\nVE9UWX,2024-07-04,11:00,Omicum\nZ7JUBT,2024-07-04,14:30,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nSBRTLT,2024-07-03,12:00,Destination Earth (Van46 ring)\nZ7JUBT,2024-07-04,14:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "Z7JUBT",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "T8USYQ",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "SBRTLT",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "VE9UWX",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p27-current": {
+      "input": "Watchlist: GKFH33, VZPPLC, T3BHRG, VMUTKB\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nGKFH33,2024-07-04,17:30,GEOCAT (301)\nT3BHRG,2024-07-03,17:15,Destination Earth (Van46 ring)\nVMUTKB,2024-07-05,10:30,GEOCAT (301)\nVZPPLC,2024-07-04,14:00,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "GKFH33",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "VZPPLC",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "Omicum"
+        ],
+        [
+          "T3BHRG",
+          "LISTED",
+          "2024-07-03",
+          "17:15",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "VMUTKB",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p27-earlier-first": {
+      "input": "Watchlist: GKFH33, VZPPLC, T3BHRG, VMUTKB\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nGKFH33,2024-07-04,17:30,GEOCAT (301)\nT3BHRG,2024-07-03,17:15,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nGKFH33,2024-07-04,17:30,GEOCAT (301)\nT3BHRG,2024-07-03,17:15,Destination Earth (Van46 ring)\nVMUTKB,2024-07-05,10:30,GEOCAT (301)\nVZPPLC,2024-07-04,14:00,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "GKFH33",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "VZPPLC",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "Omicum"
+        ],
+        [
+          "T3BHRG",
+          "LISTED",
+          "2024-07-03",
+          "17:15",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "VMUTKB",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p27-later-first": {
+      "input": "Watchlist: GKFH33, VZPPLC, T3BHRG, VMUTKB\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nGKFH33,2024-07-04,17:30,GEOCAT (301)\nT3BHRG,2024-07-03,17:15,Destination Earth (Van46 ring)\nVMUTKB,2024-07-05,10:30,GEOCAT (301)\nVZPPLC,2024-07-04,14:00,Omicum\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\nGKFH33,2024-07-04,17:30,GEOCAT (301)\nT3BHRG,2024-07-03,17:15,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "GKFH33",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "VZPPLC",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "Omicum"
+        ],
+        [
+          "T3BHRG",
+          "LISTED",
+          "2024-07-03",
+          "17:15",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "VMUTKB",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p28-current": {
+      "input": "Watchlist: ZSDWYS, 9ECBGK, KKHBLB, 9JEZMB\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9ECBGK,2024-07-03,14:00,Destination Earth (Van46 ring)\n9JEZMB,2024-07-04,12:20,Omicum\nKKHBLB,2024-07-03,12:00,GEOCAT (301)\nZSDWYS,2024-07-04,10:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "ZSDWYS",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "9ECBGK",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "KKHBLB",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "9JEZMB",
+          "LISTED",
+          "2024-07-04",
+          "12:20",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p28-earlier-first": {
+      "input": "Watchlist: ZSDWYS, 9ECBGK, KKHBLB, 9JEZMB\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n9ECBGK,2024-07-03,14:00,Destination Earth (Van46 ring)\nKKHBLB,2024-07-05,14:30,LAStools (327)\nZSDWYS,2024-07-04,10:30,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9ECBGK,2024-07-03,14:00,Destination Earth (Van46 ring)\n9JEZMB,2024-07-04,12:20,Omicum\nKKHBLB,2024-07-03,12:00,GEOCAT (301)\nZSDWYS,2024-07-04,10:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "ZSDWYS",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "9ECBGK",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "KKHBLB",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "9JEZMB",
+          "LISTED",
+          "2024-07-04",
+          "12:20",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p28-later-first": {
+      "input": "Watchlist: ZSDWYS, 9ECBGK, KKHBLB, 9JEZMB\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n9ECBGK,2024-07-03,14:00,Destination Earth (Van46 ring)\n9JEZMB,2024-07-04,12:20,Omicum\nKKHBLB,2024-07-03,12:00,GEOCAT (301)\nZSDWYS,2024-07-04,10:30,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n9ECBGK,2024-07-03,14:00,Destination Earth (Van46 ring)\nKKHBLB,2024-07-05,14:30,LAStools (327)\nZSDWYS,2024-07-04,10:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "ZSDWYS",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "9ECBGK",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "KKHBLB",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "9JEZMB",
+          "LISTED",
+          "2024-07-04",
+          "12:20",
+          "Omicum"
+        ]
+      ]
+    },
+    "r01-p29-current": {
+      "input": "Watchlist: CD9QVE, 3V7LED, RYD39T, 3ZDYRX\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3V7LED,2024-07-05,12:10,LAStools (327)\n3ZDYRX,2024-07-04,17:00,GEOCAT (301)\nCD9QVE,2024-07-05,14:30,Destination Earth (Van46 ring)\nRYD39T,2024-07-04,17:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "CD9QVE",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "3V7LED",
+          "LISTED",
+          "2024-07-05",
+          "12:10",
+          "LAStools (327)"
+        ],
+        [
+          "RYD39T",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "3ZDYRX",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p29-earlier-first": {
+      "input": "Watchlist: CD9QVE, 3V7LED, RYD39T, 3ZDYRX\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n3V7LED,2024-07-04,17:35,QFieldCloud (246)\n3ZDYRX,2024-07-04,17:00,GEOCAT (301)\nCD9QVE,2024-07-03,12:00,GEOCAT (301)\nRYD39T,2024-07-04,17:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3V7LED,2024-07-05,12:10,LAStools (327)\n3ZDYRX,2024-07-04,17:00,GEOCAT (301)\nCD9QVE,2024-07-05,14:30,Destination Earth (Van46 ring)\nRYD39T,2024-07-04,17:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "CD9QVE",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "3V7LED",
+          "LISTED",
+          "2024-07-05",
+          "12:10",
+          "LAStools (327)"
+        ],
+        [
+          "RYD39T",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "3ZDYRX",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r01-p29-later-first": {
+      "input": "Watchlist: CD9QVE, 3V7LED, RYD39T, 3ZDYRX\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3V7LED,2024-07-05,12:10,LAStools (327)\n3ZDYRX,2024-07-04,17:00,GEOCAT (301)\nCD9QVE,2024-07-05,14:30,Destination Earth (Van46 ring)\nRYD39T,2024-07-04,17:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.1, released 2024-04-02\nsession,date,start,room\n3V7LED,2024-07-04,17:35,QFieldCloud (246)\n3ZDYRX,2024-07-04,17:00,GEOCAT (301)\nCD9QVE,2024-07-03,12:00,GEOCAT (301)\nRYD39T,2024-07-04,17:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "CD9QVE",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "3V7LED",
+          "LISTED",
+          "2024-07-05",
+          "12:10",
+          "LAStools (327)"
+        ],
+        [
+          "RYD39T",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "3ZDYRX",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r02-p01-current": {
+      "input": "Watchlist: RYD39T, U3CXLH, NHBPHL, XB7SF7\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\nNHBPHL,2024-07-05,14:30,LAStools (327)\nRYD39T,2024-07-04,17:00,Destination Earth (Van46 ring)\nU3CXLH,2024-07-03,16:30,Destination Earth (Van46 ring)\nXB7SF7,2024-07-05,15:00,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "RYD39T",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "U3CXLH",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "NHBPHL",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "XB7SF7",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r02-p01-earlier-first": {
+      "input": "Watchlist: RYD39T, U3CXLH, NHBPHL, XB7SF7\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nNHBPHL,2024-07-04,15:10,QFieldCloud (246)\nRYD39T,2024-07-04,17:00,Destination Earth (Van46 ring)\nU3CXLH,2024-07-03,16:30,QFieldCloud (246)\nXB7SF7,2024-07-05,15:00,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\nNHBPHL,2024-07-05,14:30,LAStools (327)\nRYD39T,2024-07-04,17:00,Destination Earth (Van46 ring)\nU3CXLH,2024-07-03,16:30,Destination Earth (Van46 ring)\nXB7SF7,2024-07-05,15:00,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "RYD39T",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "U3CXLH",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "NHBPHL",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "XB7SF7",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r02-p01-later-first": {
+      "input": "Watchlist: RYD39T, U3CXLH, NHBPHL, XB7SF7\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\nNHBPHL,2024-07-05,14:30,LAStools (327)\nRYD39T,2024-07-04,17:00,Destination Earth (Van46 ring)\nU3CXLH,2024-07-03,16:30,Destination Earth (Van46 ring)\nXB7SF7,2024-07-05,15:00,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nNHBPHL,2024-07-04,15:10,QFieldCloud (246)\nRYD39T,2024-07-04,17:00,Destination Earth (Van46 ring)\nU3CXLH,2024-07-03,16:30,QFieldCloud (246)\nXB7SF7,2024-07-05,15:00,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "RYD39T",
+          "LISTED",
+          "2024-07-04",
+          "17:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "U3CXLH",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "NHBPHL",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "XB7SF7",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r02-p02-current": {
+      "input": "Watchlist: VGAZV3, AFTRTG, VTUWHZ, AWQLHH\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\nAFTRTG,2024-07-05,14:30,GEOCAT (301)\nAWQLHH,2024-07-05,11:30,LAStools (327)\nVGAZV3,2024-07-04,15:10,QFieldCloud (246)\nVTUWHZ,2024-07-05,12:25,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "VGAZV3",
+          "LISTED",
+          "2024-07-04",
+          "15:10",
+          "QFieldCloud (246)"
+        ],
+        [
+          "AFTRTG",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "VTUWHZ",
+          "LISTED",
+          "2024-07-05",
+          "12:25",
+          "LAStools (327)"
+        ],
+        [
+          "AWQLHH",
+          "LISTED",
+          "2024-07-05",
+          "11:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r02-p02-earlier-first": {
+      "input": "Watchlist: VGAZV3, AFTRTG, VTUWHZ, AWQLHH\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nAFTRTG,2024-07-05,14:30,GEOCAT (301)\nAWQLHH,2024-07-05,11:30,LAStools (327)\nVGAZV3,2024-07-04,15:10,GEOCAT (301)\nVTUWHZ,2024-07-05,14:05,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\nAFTRTG,2024-07-05,14:30,GEOCAT (301)\nAWQLHH,2024-07-05,11:30,LAStools (327)\nVGAZV3,2024-07-04,15:10,QFieldCloud (246)\nVTUWHZ,2024-07-05,12:25,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "VGAZV3",
+          "LISTED",
+          "2024-07-04",
+          "15:10",
+          "QFieldCloud (246)"
+        ],
+        [
+          "AFTRTG",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "VTUWHZ",
+          "LISTED",
+          "2024-07-05",
+          "12:25",
+          "LAStools (327)"
+        ],
+        [
+          "AWQLHH",
+          "LISTED",
+          "2024-07-05",
+          "11:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r02-p02-later-first": {
+      "input": "Watchlist: VGAZV3, AFTRTG, VTUWHZ, AWQLHH\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\nAFTRTG,2024-07-05,14:30,GEOCAT (301)\nAWQLHH,2024-07-05,11:30,LAStools (327)\nVGAZV3,2024-07-04,15:10,QFieldCloud (246)\nVTUWHZ,2024-07-05,12:25,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\nAFTRTG,2024-07-05,14:30,GEOCAT (301)\nAWQLHH,2024-07-05,11:30,LAStools (327)\nVGAZV3,2024-07-04,15:10,GEOCAT (301)\nVTUWHZ,2024-07-05,14:05,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "VGAZV3",
+          "LISTED",
+          "2024-07-04",
+          "15:10",
+          "QFieldCloud (246)"
+        ],
+        [
+          "AFTRTG",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "VTUWHZ",
+          "LISTED",
+          "2024-07-05",
+          "12:25",
+          "LAStools (327)"
+        ],
+        [
+          "AWQLHH",
+          "LISTED",
+          "2024-07-05",
+          "11:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r02-p03-current": {
+      "input": "Watchlist: UA9TJT, FTL8N8, TEZQNV, 8MHVHB\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n8MHVHB,2024-07-04,11:00,GEOCAT (301)\nFTL8N8,2024-07-04,15:15,QFieldCloud (246)\nTEZQNV,2024-07-03,16:30,QFieldCloud (246)\nUA9TJT,2024-07-04,09:15,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "UA9TJT",
+          "LISTED",
+          "2024-07-04",
+          "09:15",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "FTL8N8",
+          "LISTED",
+          "2024-07-04",
+          "15:15",
+          "QFieldCloud (246)"
+        ],
+        [
+          "TEZQNV",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "8MHVHB",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r02-p03-earlier-first": {
+      "input": "Watchlist: UA9TJT, FTL8N8, TEZQNV, 8MHVHB\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n8MHVHB,2024-07-04,11:00,GEOCAT (301)\nFTL8N8,2024-07-04,15:15,QFieldCloud (246)\nTEZQNV,2024-07-03,16:30,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n8MHVHB,2024-07-04,11:00,GEOCAT (301)\nFTL8N8,2024-07-04,15:15,QFieldCloud (246)\nTEZQNV,2024-07-03,16:30,QFieldCloud (246)\nUA9TJT,2024-07-04,09:15,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "UA9TJT",
+          "LISTED",
+          "2024-07-04",
+          "09:15",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "FTL8N8",
+          "LISTED",
+          "2024-07-04",
+          "15:15",
+          "QFieldCloud (246)"
+        ],
+        [
+          "TEZQNV",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "8MHVHB",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r02-p03-later-first": {
+      "input": "Watchlist: UA9TJT, FTL8N8, TEZQNV, 8MHVHB\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n8MHVHB,2024-07-04,11:00,GEOCAT (301)\nFTL8N8,2024-07-04,15:15,QFieldCloud (246)\nTEZQNV,2024-07-03,16:30,QFieldCloud (246)\nUA9TJT,2024-07-04,09:15,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n8MHVHB,2024-07-04,11:00,GEOCAT (301)\nFTL8N8,2024-07-04,15:15,QFieldCloud (246)\nTEZQNV,2024-07-03,16:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "UA9TJT",
+          "LISTED",
+          "2024-07-04",
+          "09:15",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "FTL8N8",
+          "LISTED",
+          "2024-07-04",
+          "15:15",
+          "QFieldCloud (246)"
+        ],
+        [
+          "TEZQNV",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "8MHVHB",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r02-p04-current": {
+      "input": "Watchlist: CWTFW7, SXWTWW, KBHC87, 8JDDX3\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n8JDDX3,2024-07-04,15:25,GEOCAT (301)\nCWTFW7,2024-07-03,15:00,QFieldCloud (246)\nKBHC87,2024-07-05,14:00,LAStools (327)\nSXWTWW,2024-07-04,16:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "CWTFW7",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "SXWTWW",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "KBHC87",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "LAStools (327)"
+        ],
+        [
+          "8JDDX3",
+          "LISTED",
+          "2024-07-04",
+          "15:25",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r02-p04-earlier-first": {
+      "input": "Watchlist: CWTFW7, SXWTWW, KBHC87, 8JDDX3\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n8JDDX3,2024-07-05,14:10,LAStools (327)\nCWTFW7,2024-07-03,15:00,QFieldCloud (246)\nKBHC87,2024-07-04,15:20,GEOCAT (301)\nSXWTWW,2024-07-04,16:30,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n8JDDX3,2024-07-04,15:25,GEOCAT (301)\nCWTFW7,2024-07-03,15:00,QFieldCloud (246)\nKBHC87,2024-07-05,14:00,LAStools (327)\nSXWTWW,2024-07-04,16:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "CWTFW7",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "SXWTWW",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "KBHC87",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "LAStools (327)"
+        ],
+        [
+          "8JDDX3",
+          "LISTED",
+          "2024-07-04",
+          "15:25",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r02-p04-later-first": {
+      "input": "Watchlist: CWTFW7, SXWTWW, KBHC87, 8JDDX3\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n8JDDX3,2024-07-04,15:25,GEOCAT (301)\nCWTFW7,2024-07-03,15:00,QFieldCloud (246)\nKBHC87,2024-07-05,14:00,LAStools (327)\nSXWTWW,2024-07-04,16:30,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n8JDDX3,2024-07-05,14:10,LAStools (327)\nCWTFW7,2024-07-03,15:00,QFieldCloud (246)\nKBHC87,2024-07-04,15:20,GEOCAT (301)\nSXWTWW,2024-07-04,16:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "CWTFW7",
+          "LISTED",
+          "2024-07-03",
+          "15:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "SXWTWW",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "KBHC87",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "LAStools (327)"
+        ],
+        [
+          "8JDDX3",
+          "LISTED",
+          "2024-07-04",
+          "15:25",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r02-p05-current": {
+      "input": "Watchlist: 3MP9XP, G7BDQZ, QCCVBA, 9CKDQA\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n3MP9XP,2024-07-05,11:00,QFieldCloud (246)\n9CKDQA,2024-07-03,15:25,Destination Earth (Van46 ring)\nG7BDQZ,2024-07-05,12:00,GEOCAT (301)\nQCCVBA,2024-07-03,16:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "3MP9XP",
+          "LISTED",
+          "2024-07-05",
+          "11:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "G7BDQZ",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "QCCVBA",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "9CKDQA",
+          "LISTED",
+          "2024-07-03",
+          "15:25",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r02-p05-earlier-first": {
+      "input": "Watchlist: 3MP9XP, G7BDQZ, QCCVBA, 9CKDQA\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3MP9XP,2024-07-05,11:00,QFieldCloud (246)\n9CKDQA,2024-07-05,14:00,LAStools (327)\nG7BDQZ,2024-07-05,12:00,GEOCAT (301)\nQCCVBA,2024-07-03,16:00,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n3MP9XP,2024-07-05,11:00,QFieldCloud (246)\n9CKDQA,2024-07-03,15:25,Destination Earth (Van46 ring)\nG7BDQZ,2024-07-05,12:00,GEOCAT (301)\nQCCVBA,2024-07-03,16:00,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "3MP9XP",
+          "LISTED",
+          "2024-07-05",
+          "11:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "G7BDQZ",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "QCCVBA",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "9CKDQA",
+          "LISTED",
+          "2024-07-03",
+          "15:25",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r02-p05-later-first": {
+      "input": "Watchlist: 3MP9XP, G7BDQZ, QCCVBA, 9CKDQA\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n3MP9XP,2024-07-05,11:00,QFieldCloud (246)\n9CKDQA,2024-07-03,15:25,Destination Earth (Van46 ring)\nG7BDQZ,2024-07-05,12:00,GEOCAT (301)\nQCCVBA,2024-07-03,16:00,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3MP9XP,2024-07-05,11:00,QFieldCloud (246)\n9CKDQA,2024-07-05,14:00,LAStools (327)\nG7BDQZ,2024-07-05,12:00,GEOCAT (301)\nQCCVBA,2024-07-03,16:00,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "3MP9XP",
+          "LISTED",
+          "2024-07-05",
+          "11:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "G7BDQZ",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "QCCVBA",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "9CKDQA",
+          "LISTED",
+          "2024-07-03",
+          "15:25",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r02-p06-current": {
+      "input": "Watchlist: KKHBLB, K3TSFH, 8QUULQ, 3CQF83\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n3CQF83,2024-07-04,14:30,LAStools (327)\n8QUULQ,2024-07-03,16:00,QFieldCloud (246)\nK3TSFH,2024-07-04,17:30,QFieldCloud (246)\nKKHBLB,2024-07-03,12:00,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "KKHBLB",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "K3TSFH",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "8QUULQ",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "3CQF83",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r02-p06-earlier-first": {
+      "input": "Watchlist: KKHBLB, K3TSFH, 8QUULQ, 3CQF83\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3CQF83,2024-07-04,14:30,LAStools (327)\n8QUULQ,2024-07-03,16:00,Destination Earth (Van46 ring)\nKKHBLB,2024-07-03,12:00,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n3CQF83,2024-07-04,14:30,LAStools (327)\n8QUULQ,2024-07-03,16:00,QFieldCloud (246)\nK3TSFH,2024-07-04,17:30,QFieldCloud (246)\nKKHBLB,2024-07-03,12:00,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "KKHBLB",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "K3TSFH",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "8QUULQ",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "3CQF83",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r02-p06-later-first": {
+      "input": "Watchlist: KKHBLB, K3TSFH, 8QUULQ, 3CQF83\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n3CQF83,2024-07-04,14:30,LAStools (327)\n8QUULQ,2024-07-03,16:00,QFieldCloud (246)\nK3TSFH,2024-07-04,17:30,QFieldCloud (246)\nKKHBLB,2024-07-03,12:00,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n3CQF83,2024-07-04,14:30,LAStools (327)\n8QUULQ,2024-07-03,16:00,Destination Earth (Van46 ring)\nKKHBLB,2024-07-03,12:00,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "KKHBLB",
+          "LISTED",
+          "2024-07-03",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "K3TSFH",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "8QUULQ",
+          "LISTED",
+          "2024-07-03",
+          "16:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "3CQF83",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r02-p07-current": {
+      "input": "Watchlist: SCPJNK, EA7TMX, 7XCA3K, BWXW7Q\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n7XCA3K,2024-07-04,17:45,LAStools (327)\nBWXW7Q,2024-07-04,15:10,GEOCAT (301)\nEA7TMX,2024-07-04,12:00,GEOCAT (301)\nSCPJNK,2024-07-04,15:20,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "SCPJNK",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "GEOCAT (301)"
+        ],
+        [
+          "EA7TMX",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "7XCA3K",
+          "LISTED",
+          "2024-07-04",
+          "17:45",
+          "LAStools (327)"
+        ],
+        [
+          "BWXW7Q",
+          "LISTED",
+          "2024-07-04",
+          "15:10",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r02-p07-earlier-first": {
+      "input": "Watchlist: SCPJNK, EA7TMX, 7XCA3K, BWXW7Q\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n7XCA3K,2024-07-04,17:45,LAStools (327)\nBWXW7Q,2024-07-04,15:25,GEOCAT (301)\nEA7TMX,2024-07-04,12:00,GEOCAT (301)\nSCPJNK,2024-07-05,14:15,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n7XCA3K,2024-07-04,17:45,LAStools (327)\nBWXW7Q,2024-07-04,15:10,GEOCAT (301)\nEA7TMX,2024-07-04,12:00,GEOCAT (301)\nSCPJNK,2024-07-04,15:20,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "SCPJNK",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "GEOCAT (301)"
+        ],
+        [
+          "EA7TMX",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "7XCA3K",
+          "LISTED",
+          "2024-07-04",
+          "17:45",
+          "LAStools (327)"
+        ],
+        [
+          "BWXW7Q",
+          "LISTED",
+          "2024-07-04",
+          "15:10",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r02-p07-later-first": {
+      "input": "Watchlist: SCPJNK, EA7TMX, 7XCA3K, BWXW7Q\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\n7XCA3K,2024-07-04,17:45,LAStools (327)\nBWXW7Q,2024-07-04,15:10,GEOCAT (301)\nEA7TMX,2024-07-04,12:00,GEOCAT (301)\nSCPJNK,2024-07-04,15:20,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.2, released 2024-04-12\nsession,date,start,room\n7XCA3K,2024-07-04,17:45,LAStools (327)\nBWXW7Q,2024-07-04,15:25,GEOCAT (301)\nEA7TMX,2024-07-04,12:00,GEOCAT (301)\nSCPJNK,2024-07-05,14:15,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "SCPJNK",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "GEOCAT (301)"
+        ],
+        [
+          "EA7TMX",
+          "LISTED",
+          "2024-07-04",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "7XCA3K",
+          "LISTED",
+          "2024-07-04",
+          "17:45",
+          "LAStools (327)"
+        ],
+        [
+          "BWXW7Q",
+          "LISTED",
+          "2024-07-04",
+          "15:10",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r03-p01-current": {
+      "input": "Watchlist: U3CXLH, LPVEZD, NHBPHL, NQAV9R\n\nFOSS4G Europe 2024, programme version 0.4, released 2024-04-24\nsession,date,start,room\nLPVEZD,2024-07-05,15:00,LAStools (327)\nNHBPHL,2024-07-05,14:30,LAStools (327)\nNQAV9R,2024-07-04,17:40,LAStools (327)\nU3CXLH,2024-07-03,16:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "U3CXLH",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "LPVEZD",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "LAStools (327)"
+        ],
+        [
+          "NHBPHL",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "NQAV9R",
+          "LISTED",
+          "2024-07-04",
+          "17:40",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r03-p01-earlier-first": {
+      "input": "Watchlist: U3CXLH, LPVEZD, NHBPHL, NQAV9R\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\nLPVEZD,2024-07-04,17:40,LAStools (327)\nNHBPHL,2024-07-05,14:30,LAStools (327)\nNQAV9R,2024-07-04,17:55,LAStools (327)\nU3CXLH,2024-07-03,16:30,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.4, released 2024-04-24\nsession,date,start,room\nLPVEZD,2024-07-05,15:00,LAStools (327)\nNHBPHL,2024-07-05,14:30,LAStools (327)\nNQAV9R,2024-07-04,17:40,LAStools (327)\nU3CXLH,2024-07-03,16:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "U3CXLH",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "LPVEZD",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "LAStools (327)"
+        ],
+        [
+          "NHBPHL",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "NQAV9R",
+          "LISTED",
+          "2024-07-04",
+          "17:40",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r03-p01-later-first": {
+      "input": "Watchlist: U3CXLH, LPVEZD, NHBPHL, NQAV9R\n\nFOSS4G Europe 2024, programme version 0.4, released 2024-04-24\nsession,date,start,room\nLPVEZD,2024-07-05,15:00,LAStools (327)\nNHBPHL,2024-07-05,14:30,LAStools (327)\nNQAV9R,2024-07-04,17:40,LAStools (327)\nU3CXLH,2024-07-03,16:30,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.3, released 2024-04-24\nsession,date,start,room\nLPVEZD,2024-07-04,17:40,LAStools (327)\nNHBPHL,2024-07-05,14:30,LAStools (327)\nNQAV9R,2024-07-04,17:55,LAStools (327)\nU3CXLH,2024-07-03,16:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "U3CXLH",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "LPVEZD",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "LAStools (327)"
+        ],
+        [
+          "NHBPHL",
+          "LISTED",
+          "2024-07-05",
+          "14:30",
+          "LAStools (327)"
+        ],
+        [
+          "NQAV9R",
+          "LISTED",
+          "2024-07-04",
+          "17:40",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r04-p01-current": {
+      "input": "Watchlist: P78AK7, JGPJGX, HSH87N, TNAUPG\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\nHSH87N,2024-07-05,14:00,GEOCAT (301)\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\nTNAUPG,2024-07-03,09:15,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "P78AK7",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "JGPJGX",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "HSH87N",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "TNAUPG",
+          "LISTED",
+          "2024-07-03",
+          "09:15",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r04-p01-earlier-first": {
+      "input": "Watchlist: P78AK7, JGPJGX, HSH87N, TNAUPG\n\nFOSS4G Europe 2024, programme version 0.4, released 2024-04-24\nsession,date,start,room\nHSH87N,2024-07-05,14:00,GEOCAT (301)\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\nHSH87N,2024-07-05,14:00,GEOCAT (301)\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\nTNAUPG,2024-07-03,09:15,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "P78AK7",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "JGPJGX",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "HSH87N",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "TNAUPG",
+          "LISTED",
+          "2024-07-03",
+          "09:15",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r04-p01-later-first": {
+      "input": "Watchlist: P78AK7, JGPJGX, HSH87N, TNAUPG\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\nHSH87N,2024-07-05,14:00,GEOCAT (301)\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\nTNAUPG,2024-07-03,09:15,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.4, released 2024-04-24\nsession,date,start,room\nHSH87N,2024-07-05,14:00,GEOCAT (301)\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "P78AK7",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "JGPJGX",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "HSH87N",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "TNAUPG",
+          "LISTED",
+          "2024-07-03",
+          "09:15",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r05-p01-current": {
+      "input": "Watchlist: J7NLAK, CP3N7A, Z7JUBT, U8NFHL\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nCP3N7A,2024-07-04,14:30,Omicum\nJ7NLAK,2024-07-03,11:00,LAStools (327)\nU8NFHL,2024-07-04,14:00,Omicum\nZ7JUBT,2024-07-04,14:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "J7NLAK",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "LAStools (327)"
+        ],
+        [
+          "CP3N7A",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Omicum"
+        ],
+        [
+          "Z7JUBT",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "U8NFHL",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r05-p01-earlier-first": {
+      "input": "Watchlist: J7NLAK, CP3N7A, Z7JUBT, U8NFHL\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\nCP3N7A,2024-07-04,16:00,Omicum\nJ7NLAK,2024-07-03,11:00,LAStools (327)\nU8NFHL,2024-07-04,15:00,Omicum\nZ7JUBT,2024-07-04,14:30,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nCP3N7A,2024-07-04,14:30,Omicum\nJ7NLAK,2024-07-03,11:00,LAStools (327)\nU8NFHL,2024-07-04,14:00,Omicum\nZ7JUBT,2024-07-04,14:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "J7NLAK",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "LAStools (327)"
+        ],
+        [
+          "CP3N7A",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Omicum"
+        ],
+        [
+          "Z7JUBT",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "U8NFHL",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r05-p01-later-first": {
+      "input": "Watchlist: J7NLAK, CP3N7A, Z7JUBT, U8NFHL\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nCP3N7A,2024-07-04,14:30,Omicum\nJ7NLAK,2024-07-03,11:00,LAStools (327)\nU8NFHL,2024-07-04,14:00,Omicum\nZ7JUBT,2024-07-04,14:30,Destination Earth (Van46 ring)\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\nCP3N7A,2024-07-04,16:00,Omicum\nJ7NLAK,2024-07-03,11:00,LAStools (327)\nU8NFHL,2024-07-04,15:00,Omicum\nZ7JUBT,2024-07-04,14:30,Destination Earth (Van46 ring)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "J7NLAK",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "LAStools (327)"
+        ],
+        [
+          "CP3N7A",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Omicum"
+        ],
+        [
+          "Z7JUBT",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "U8NFHL",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "Omicum"
+        ]
+      ]
+    },
+    "r05-p02-current": {
+      "input": "Watchlist: B77FJF, YC77DS, T8USYQ, HBUJRN\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nB77FJF,2024-07-04,17:30,LAStools (327)\nT8USYQ,2024-07-03,11:30,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "B77FJF",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "LAStools (327)"
+        ],
+        [
+          "YC77DS",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "T8USYQ",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "HBUJRN",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    "r05-p02-earlier-first": {
+      "input": "Watchlist: B77FJF, YC77DS, T8USYQ, HBUJRN\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\nB77FJF,2024-07-04,17:30,LAStools (327)\nHBUJRN,2024-07-03,16:30,Omicum\nT8USYQ,2024-07-03,11:30,Omicum\nYC77DS,2024-07-03,12:15,Omicum\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nB77FJF,2024-07-04,17:30,LAStools (327)\nT8USYQ,2024-07-03,11:30,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "B77FJF",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "LAStools (327)"
+        ],
+        [
+          "YC77DS",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "T8USYQ",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "HBUJRN",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    "r05-p02-later-first": {
+      "input": "Watchlist: B77FJF, YC77DS, T8USYQ, HBUJRN\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nB77FJF,2024-07-04,17:30,LAStools (327)\nT8USYQ,2024-07-03,11:30,Omicum\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\nB77FJF,2024-07-04,17:30,LAStools (327)\nHBUJRN,2024-07-03,16:30,Omicum\nT8USYQ,2024-07-03,11:30,Omicum\nYC77DS,2024-07-03,12:15,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "B77FJF",
+          "LISTED",
+          "2024-07-04",
+          "17:30",
+          "LAStools (327)"
+        ],
+        [
+          "YC77DS",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "T8USYQ",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "HBUJRN",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    "r05-p03-current": {
+      "input": "Watchlist: BVZQMP, B9V7SD, J3SUEB, QC8L7A\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nB9V7SD,2024-07-04,16:00,QFieldCloud (246)\nQC8L7A,2024-07-03,10:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "BVZQMP",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B9V7SD",
+          "LISTED",
+          "2024-07-04",
+          "16:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "J3SUEB",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "QC8L7A",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r05-p03-earlier-first": {
+      "input": "Watchlist: BVZQMP, B9V7SD, J3SUEB, QC8L7A\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\nB9V7SD,2024-07-04,16:00,QFieldCloud (246)\nBVZQMP,2024-07-04,14:30,GEOCAT (301)\nJ3SUEB,2024-07-04,14:30,Omicum\nQC8L7A,2024-07-03,10:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nB9V7SD,2024-07-04,16:00,QFieldCloud (246)\nQC8L7A,2024-07-03,10:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "BVZQMP",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B9V7SD",
+          "LISTED",
+          "2024-07-04",
+          "16:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "J3SUEB",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "QC8L7A",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r05-p03-later-first": {
+      "input": "Watchlist: BVZQMP, B9V7SD, J3SUEB, QC8L7A\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nB9V7SD,2024-07-04,16:00,QFieldCloud (246)\nQC8L7A,2024-07-03,10:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\nB9V7SD,2024-07-04,16:00,QFieldCloud (246)\nBVZQMP,2024-07-04,14:30,GEOCAT (301)\nJ3SUEB,2024-07-04,14:30,Omicum\nQC8L7A,2024-07-03,10:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "BVZQMP",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B9V7SD",
+          "LISTED",
+          "2024-07-04",
+          "16:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "J3SUEB",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "QC8L7A",
+          "LISTED",
+          "2024-07-03",
+          "10:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r05-p04-current": {
+      "input": "Watchlist: 9JEZMB, JGPJGX, VZPPLC, WGQQNF\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\nVZPPLC,2024-07-04,12:15,Omicum\nWGQQNF,2024-07-04,15:05,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "9JEZMB",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "JGPJGX",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "VZPPLC",
+          "LISTED",
+          "2024-07-04",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "WGQQNF",
+          "LISTED",
+          "2024-07-04",
+          "15:05",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r05-p04-earlier-first": {
+      "input": "Watchlist: 9JEZMB, JGPJGX, VZPPLC, WGQQNF\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\n9JEZMB,2024-07-04,12:20,Omicum\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\nVZPPLC,2024-07-04,14:00,Omicum\nWGQQNF,2024-07-04,15:05,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\nVZPPLC,2024-07-04,12:15,Omicum\nWGQQNF,2024-07-04,15:05,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "9JEZMB",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "JGPJGX",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "VZPPLC",
+          "LISTED",
+          "2024-07-04",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "WGQQNF",
+          "LISTED",
+          "2024-07-04",
+          "15:05",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r05-p04-later-first": {
+      "input": "Watchlist: 9JEZMB, JGPJGX, VZPPLC, WGQQNF\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\nVZPPLC,2024-07-04,12:15,Omicum\nWGQQNF,2024-07-04,15:05,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\n9JEZMB,2024-07-04,12:20,Omicum\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\nVZPPLC,2024-07-04,14:00,Omicum\nWGQQNF,2024-07-04,15:05,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "9JEZMB",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "JGPJGX",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "VZPPLC",
+          "LISTED",
+          "2024-07-04",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "WGQQNF",
+          "LISTED",
+          "2024-07-04",
+          "15:05",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r05-p05-current": {
+      "input": "Watchlist: S9JBNY, GRKMVR, 3WEQYE, C3F3EE\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\n3WEQYE,2024-07-03,14:00,Omicum\nGRKMVR,2024-07-05,12:00,LAStools (327)\nS9JBNY,2024-07-03,12:15,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "S9JBNY",
+          "LISTED",
+          "2024-07-03",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "GRKMVR",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "3WEQYE",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "Omicum"
+        ],
+        [
+          "C3F3EE",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    "r05-p05-earlier-first": {
+      "input": "Watchlist: S9JBNY, GRKMVR, 3WEQYE, C3F3EE\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\n3WEQYE,2024-07-03,14:00,Omicum\nC3F3EE,2024-07-04,12:15,Omicum\nGRKMVR,2024-07-05,12:00,LAStools (327)\nS9JBNY,2024-07-03,12:20,Omicum\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\n3WEQYE,2024-07-03,14:00,Omicum\nGRKMVR,2024-07-05,12:00,LAStools (327)\nS9JBNY,2024-07-03,12:15,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "S9JBNY",
+          "LISTED",
+          "2024-07-03",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "GRKMVR",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "3WEQYE",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "Omicum"
+        ],
+        [
+          "C3F3EE",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    "r05-p05-later-first": {
+      "input": "Watchlist: S9JBNY, GRKMVR, 3WEQYE, C3F3EE\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\n3WEQYE,2024-07-03,14:00,Omicum\nGRKMVR,2024-07-05,12:00,LAStools (327)\nS9JBNY,2024-07-03,12:15,Omicum\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\n3WEQYE,2024-07-03,14:00,Omicum\nC3F3EE,2024-07-04,12:15,Omicum\nGRKMVR,2024-07-05,12:00,LAStools (327)\nS9JBNY,2024-07-03,12:20,Omicum",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "S9JBNY",
+          "LISTED",
+          "2024-07-03",
+          "12:15",
+          "Omicum"
+        ],
+        [
+          "GRKMVR",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "3WEQYE",
+          "LISTED",
+          "2024-07-03",
+          "14:00",
+          "Omicum"
+        ],
+        [
+          "C3F3EE",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    "r05-p06-current": {
+      "input": "Watchlist: NYLAFW, EQSNSK, RNYUNN, WS9FAP\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nEQSNSK,2024-07-03,11:00,GEOCAT (301)\nNYLAFW,2024-07-04,15:00,Omicum\nRNYUNN,2024-07-04,14:00,GEOCAT (301)\nWS9FAP,2024-07-04,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "Omicum"
+        ],
+        [
+          "EQSNSK",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "RNYUNN",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "WS9FAP",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r05-p06-earlier-first": {
+      "input": "Watchlist: NYLAFW, EQSNSK, RNYUNN, WS9FAP\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\nEQSNSK,2024-07-03,11:00,GEOCAT (301)\nNYLAFW,2024-07-04,16:30,Omicum\nRNYUNN,2024-07-04,14:00,GEOCAT (301)\nWS9FAP,2024-07-04,16:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nEQSNSK,2024-07-03,11:00,GEOCAT (301)\nNYLAFW,2024-07-04,15:00,Omicum\nRNYUNN,2024-07-04,14:00,GEOCAT (301)\nWS9FAP,2024-07-04,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "Omicum"
+        ],
+        [
+          "EQSNSK",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "RNYUNN",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "WS9FAP",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r05-p06-later-first": {
+      "input": "Watchlist: NYLAFW, EQSNSK, RNYUNN, WS9FAP\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nEQSNSK,2024-07-03,11:00,GEOCAT (301)\nNYLAFW,2024-07-04,15:00,Omicum\nRNYUNN,2024-07-04,14:00,GEOCAT (301)\nWS9FAP,2024-07-04,16:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.5, released 2024-05-01\nsession,date,start,room\nEQSNSK,2024-07-03,11:00,GEOCAT (301)\nNYLAFW,2024-07-04,16:30,Omicum\nRNYUNN,2024-07-04,14:00,GEOCAT (301)\nWS9FAP,2024-07-04,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "Omicum"
+        ],
+        [
+          "EQSNSK",
+          "LISTED",
+          "2024-07-03",
+          "11:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "RNYUNN",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "WS9FAP",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r06-p01-current": {
+      "input": "Watchlist: R3GPVV, P78AK7, HSH87N, J8DCAX\n\nFOSS4G Europe 2024, programme version 0.7, released 2024-06-20\nsession,date,start,room\nHSH87N,2024-07-05,14:00,GEOCAT (301)\nJ8DCAX,2024-07-04,16:30,Destination Earth (Van46 ring)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\nR3GPVV,2024-07-04,18:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "R3GPVV",
+          "LISTED",
+          "2024-07-04",
+          "18:00",
+          "LAStools (327)"
+        ],
+        [
+          "P78AK7",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "HSH87N",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "J8DCAX",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r06-p01-earlier-first": {
+      "input": "Watchlist: R3GPVV, P78AK7, HSH87N, J8DCAX\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nHSH87N,2024-07-05,14:00,GEOCAT (301)\nJ8DCAX,2024-07-04,16:30,Destination Earth (Van46 ring)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.7, released 2024-06-20\nsession,date,start,room\nHSH87N,2024-07-05,14:00,GEOCAT (301)\nJ8DCAX,2024-07-04,16:30,Destination Earth (Van46 ring)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\nR3GPVV,2024-07-04,18:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "R3GPVV",
+          "LISTED",
+          "2024-07-04",
+          "18:00",
+          "LAStools (327)"
+        ],
+        [
+          "P78AK7",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "HSH87N",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "J8DCAX",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r06-p01-later-first": {
+      "input": "Watchlist: R3GPVV, P78AK7, HSH87N, J8DCAX\n\nFOSS4G Europe 2024, programme version 0.7, released 2024-06-20\nsession,date,start,room\nHSH87N,2024-07-05,14:00,GEOCAT (301)\nJ8DCAX,2024-07-04,16:30,Destination Earth (Van46 ring)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)\nR3GPVV,2024-07-04,18:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.6, released 2024-06-17\nsession,date,start,room\nHSH87N,2024-07-05,14:00,GEOCAT (301)\nJ8DCAX,2024-07-04,16:30,Destination Earth (Van46 ring)\nP78AK7,2024-07-05,14:00,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "R3GPVV",
+          "LISTED",
+          "2024-07-04",
+          "18:00",
+          "LAStools (327)"
+        ],
+        [
+          "P78AK7",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "QFieldCloud (246)"
+        ],
+        [
+          "HSH87N",
+          "LISTED",
+          "2024-07-05",
+          "14:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "J8DCAX",
+          "LISTED",
+          "2024-07-04",
+          "16:30",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r07-p01-current": {
+      "input": "Watchlist: QURWVF, 8JDDX3, SCPJNK, QZPNVA\n\nFOSS4G Europe 2024, programme version 0.8, released 2024-06-22\nsession,date,start,room\n8JDDX3,2024-07-04,15:20,GEOCAT (301)\nQURWVF,2024-07-04,12:05,Omicum\nQZPNVA,2024-07-04,14:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "QURWVF",
+          "LISTED",
+          "2024-07-04",
+          "12:05",
+          "Omicum"
+        ],
+        [
+          "8JDDX3",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "GEOCAT (301)"
+        ],
+        [
+          "SCPJNK",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "QZPNVA",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r07-p01-earlier-first": {
+      "input": "Watchlist: QURWVF, 8JDDX3, SCPJNK, QZPNVA\n\nFOSS4G Europe 2024, programme version 0.7, released 2024-06-20\nsession,date,start,room\n8JDDX3,2024-07-04,15:25,GEOCAT (301)\nQURWVF,2024-07-04,12:05,Omicum\nQZPNVA,2024-07-04,14:00,LAStools (327)\nSCPJNK,2024-07-04,15:20,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.8, released 2024-06-22\nsession,date,start,room\n8JDDX3,2024-07-04,15:20,GEOCAT (301)\nQURWVF,2024-07-04,12:05,Omicum\nQZPNVA,2024-07-04,14:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "QURWVF",
+          "LISTED",
+          "2024-07-04",
+          "12:05",
+          "Omicum"
+        ],
+        [
+          "8JDDX3",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "GEOCAT (301)"
+        ],
+        [
+          "SCPJNK",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "QZPNVA",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r07-p01-later-first": {
+      "input": "Watchlist: QURWVF, 8JDDX3, SCPJNK, QZPNVA\n\nFOSS4G Europe 2024, programme version 0.8, released 2024-06-22\nsession,date,start,room\n8JDDX3,2024-07-04,15:20,GEOCAT (301)\nQURWVF,2024-07-04,12:05,Omicum\nQZPNVA,2024-07-04,14:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.7, released 2024-06-20\nsession,date,start,room\n8JDDX3,2024-07-04,15:25,GEOCAT (301)\nQURWVF,2024-07-04,12:05,Omicum\nQZPNVA,2024-07-04,14:00,LAStools (327)\nSCPJNK,2024-07-04,15:20,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "QURWVF",
+          "LISTED",
+          "2024-07-04",
+          "12:05",
+          "Omicum"
+        ],
+        [
+          "8JDDX3",
+          "LISTED",
+          "2024-07-04",
+          "15:20",
+          "GEOCAT (301)"
+        ],
+        [
+          "SCPJNK",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "QZPNVA",
+          "LISTED",
+          "2024-07-04",
+          "14:00",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r08-p01-current": {
+      "input": "Watchlist: XKSKE7, NYLAFW, RXWVPW, 7CALZS\n\nFOSS4G Europe 2024, programme version 0.9, released 2024-06-26\nsession,date,start,room\n7CALZS,2024-07-04,11:00,Destination Earth (Van46 ring)\nNYLAFW,2024-07-04,10:30,Omicum\nRXWVPW,2024-07-03,16:30,Omicum\nXKSKE7,2024-07-03,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "XKSKE7",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "LAStools (327)"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "RXWVPW",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Omicum"
+        ],
+        [
+          "7CALZS",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r08-p01-earlier-first": {
+      "input": "Watchlist: XKSKE7, NYLAFW, RXWVPW, 7CALZS\n\nFOSS4G Europe 2024, programme version 0.8, released 2024-06-22\nsession,date,start,room\n7CALZS,2024-07-04,11:00,Destination Earth (Van46 ring)\nNYLAFW,2024-07-04,15:00,Omicum\nRXWVPW,2024-07-04,10:30,Omicum\nXKSKE7,2024-07-03,16:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.9, released 2024-06-26\nsession,date,start,room\n7CALZS,2024-07-04,11:00,Destination Earth (Van46 ring)\nNYLAFW,2024-07-04,10:30,Omicum\nRXWVPW,2024-07-03,16:30,Omicum\nXKSKE7,2024-07-03,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "XKSKE7",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "LAStools (327)"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "RXWVPW",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Omicum"
+        ],
+        [
+          "7CALZS",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r08-p01-later-first": {
+      "input": "Watchlist: XKSKE7, NYLAFW, RXWVPW, 7CALZS\n\nFOSS4G Europe 2024, programme version 0.9, released 2024-06-26\nsession,date,start,room\n7CALZS,2024-07-04,11:00,Destination Earth (Van46 ring)\nNYLAFW,2024-07-04,10:30,Omicum\nRXWVPW,2024-07-03,16:30,Omicum\nXKSKE7,2024-07-03,16:30,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.8, released 2024-06-22\nsession,date,start,room\n7CALZS,2024-07-04,11:00,Destination Earth (Van46 ring)\nNYLAFW,2024-07-04,15:00,Omicum\nRXWVPW,2024-07-04,10:30,Omicum\nXKSKE7,2024-07-03,16:30,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "XKSKE7",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "LAStools (327)"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "RXWVPW",
+          "LISTED",
+          "2024-07-03",
+          "16:30",
+          "Omicum"
+        ],
+        [
+          "7CALZS",
+          "LISTED",
+          "2024-07-04",
+          "11:00",
+          "Destination Earth (Van46 ring)"
+        ]
+      ]
+    },
+    "r09-p01-current": {
+      "input": "Watchlist: JGPJGX, FDLWYB, A3NPA8, 3V7LED\n\nFOSS4G Europe 2024, programme version 0.10, released 2024-06-26\nsession,date,start,room\n3V7LED,2024-07-05,12:10,LAStools (327)\nFDLWYB,2024-07-04,14:30,GEOCAT (301)\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "JGPJGX",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "FDLWYB",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "A3NPA8",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "3V7LED",
+          "LISTED",
+          "2024-07-05",
+          "12:10",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r09-p01-earlier-first": {
+      "input": "Watchlist: JGPJGX, FDLWYB, A3NPA8, 3V7LED\n\nFOSS4G Europe 2024, programme version 0.9, released 2024-06-26\nsession,date,start,room\n3V7LED,2024-07-05,12:10,LAStools (327)\nA3NPA8,2024-07-05,15:00,GEOCAT (301)\nFDLWYB,2024-07-04,15:25,QFieldCloud (246)\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.10, released 2024-06-26\nsession,date,start,room\n3V7LED,2024-07-05,12:10,LAStools (327)\nFDLWYB,2024-07-04,14:30,GEOCAT (301)\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "JGPJGX",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "FDLWYB",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "A3NPA8",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "3V7LED",
+          "LISTED",
+          "2024-07-05",
+          "12:10",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r09-p01-later-first": {
+      "input": "Watchlist: JGPJGX, FDLWYB, A3NPA8, 3V7LED\n\nFOSS4G Europe 2024, programme version 0.10, released 2024-06-26\nsession,date,start,room\n3V7LED,2024-07-05,12:10,LAStools (327)\nFDLWYB,2024-07-04,14:30,GEOCAT (301)\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.9, released 2024-06-26\nsession,date,start,room\n3V7LED,2024-07-05,12:10,LAStools (327)\nA3NPA8,2024-07-05,15:00,GEOCAT (301)\nFDLWYB,2024-07-04,15:25,QFieldCloud (246)\nJGPJGX,2024-07-04,11:30,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "JGPJGX",
+          "LISTED",
+          "2024-07-04",
+          "11:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "FDLWYB",
+          "LISTED",
+          "2024-07-04",
+          "14:30",
+          "GEOCAT (301)"
+        ],
+        [
+          "A3NPA8",
+          "NOT_LISTED",
+          "",
+          "",
+          ""
+        ],
+        [
+          "3V7LED",
+          "LISTED",
+          "2024-07-05",
+          "12:10",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r10-p01-current": {
+      "input": "Watchlist: QFVERL, SCHLN8, GRKMVR, VFCZL3\n\nFOSS4G Europe 2024, programme version 0.11, released 2024-06-27\nsession,date,start,room\nGRKMVR,2024-07-05,12:00,LAStools (327)\nQFVERL,2024-07-04,18:00,GEOCAT (301)\nSCHLN8,2024-07-04,16:00,GEOCAT (301)\nVFCZL3,2024-07-04,15:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "QFVERL",
+          "LISTED",
+          "2024-07-04",
+          "18:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "SCHLN8",
+          "LISTED",
+          "2024-07-04",
+          "16:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "GRKMVR",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "VFCZL3",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r10-p01-earlier-first": {
+      "input": "Watchlist: QFVERL, SCHLN8, GRKMVR, VFCZL3\n\nFOSS4G Europe 2024, programme version 0.10, released 2024-06-26\nsession,date,start,room\nGRKMVR,2024-07-05,12:00,LAStools (327)\nSCHLN8,2024-07-04,16:00,GEOCAT (301)\nVFCZL3,2024-07-04,15:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.11, released 2024-06-27\nsession,date,start,room\nGRKMVR,2024-07-05,12:00,LAStools (327)\nQFVERL,2024-07-04,18:00,GEOCAT (301)\nSCHLN8,2024-07-04,16:00,GEOCAT (301)\nVFCZL3,2024-07-04,15:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "QFVERL",
+          "LISTED",
+          "2024-07-04",
+          "18:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "SCHLN8",
+          "LISTED",
+          "2024-07-04",
+          "16:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "GRKMVR",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "VFCZL3",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r10-p01-later-first": {
+      "input": "Watchlist: QFVERL, SCHLN8, GRKMVR, VFCZL3\n\nFOSS4G Europe 2024, programme version 0.11, released 2024-06-27\nsession,date,start,room\nGRKMVR,2024-07-05,12:00,LAStools (327)\nQFVERL,2024-07-04,18:00,GEOCAT (301)\nSCHLN8,2024-07-04,16:00,GEOCAT (301)\nVFCZL3,2024-07-04,15:00,LAStools (327)\n\nFOSS4G Europe 2024, programme version 0.10, released 2024-06-26\nsession,date,start,room\nGRKMVR,2024-07-05,12:00,LAStools (327)\nSCHLN8,2024-07-04,16:00,GEOCAT (301)\nVFCZL3,2024-07-04,15:00,LAStools (327)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "QFVERL",
+          "LISTED",
+          "2024-07-04",
+          "18:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "SCHLN8",
+          "LISTED",
+          "2024-07-04",
+          "16:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "GRKMVR",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "LAStools (327)"
+        ],
+        [
+          "VFCZL3",
+          "LISTED",
+          "2024-07-04",
+          "15:00",
+          "LAStools (327)"
+        ]
+      ]
+    },
+    "r11-p01-current": {
+      "input": "Watchlist: NW9KLL, NYLAFW, ERV9BJ, QFVERL\n\nFOSS4G Europe 2024, programme version 0.12, released 2024-07-02\nsession,date,start,room\nERV9BJ,2024-07-03,18:00,Destination Earth (Van46 ring)\nNW9KLL,2024-07-05,10:30,QFieldCloud (246)\nNYLAFW,2024-07-04,10:30,Omicum\nQFVERL,2024-07-04,18:00,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "NW9KLL",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "ERV9BJ",
+          "LISTED",
+          "2024-07-03",
+          "18:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "QFVERL",
+          "LISTED",
+          "2024-07-04",
+          "18:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r11-p01-earlier-first": {
+      "input": "Watchlist: NW9KLL, NYLAFW, ERV9BJ, QFVERL\n\nFOSS4G Europe 2024, programme version 0.11, released 2024-06-27\nsession,date,start,room\nNW9KLL,2024-07-05,10:30,QFieldCloud (246)\nNYLAFW,2024-07-04,10:30,Omicum\nQFVERL,2024-07-04,18:00,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.12, released 2024-07-02\nsession,date,start,room\nERV9BJ,2024-07-03,18:00,Destination Earth (Van46 ring)\nNW9KLL,2024-07-05,10:30,QFieldCloud (246)\nNYLAFW,2024-07-04,10:30,Omicum\nQFVERL,2024-07-04,18:00,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "NW9KLL",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "ERV9BJ",
+          "LISTED",
+          "2024-07-03",
+          "18:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "QFVERL",
+          "LISTED",
+          "2024-07-04",
+          "18:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r11-p01-later-first": {
+      "input": "Watchlist: NW9KLL, NYLAFW, ERV9BJ, QFVERL\n\nFOSS4G Europe 2024, programme version 0.12, released 2024-07-02\nsession,date,start,room\nERV9BJ,2024-07-03,18:00,Destination Earth (Van46 ring)\nNW9KLL,2024-07-05,10:30,QFieldCloud (246)\nNYLAFW,2024-07-04,10:30,Omicum\nQFVERL,2024-07-04,18:00,GEOCAT (301)\n\nFOSS4G Europe 2024, programme version 0.11, released 2024-06-27\nsession,date,start,room\nNW9KLL,2024-07-05,10:30,QFieldCloud (246)\nNYLAFW,2024-07-04,10:30,Omicum\nQFVERL,2024-07-04,18:00,GEOCAT (301)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "NW9KLL",
+          "LISTED",
+          "2024-07-05",
+          "10:30",
+          "QFieldCloud (246)"
+        ],
+        [
+          "NYLAFW",
+          "LISTED",
+          "2024-07-04",
+          "10:30",
+          "Omicum"
+        ],
+        [
+          "ERV9BJ",
+          "LISTED",
+          "2024-07-03",
+          "18:00",
+          "Destination Earth (Van46 ring)"
+        ],
+        [
+          "QFVERL",
+          "LISTED",
+          "2024-07-04",
+          "18:00",
+          "GEOCAT (301)"
+        ]
+      ]
+    },
+    "r12-p01-current": {
+      "input": "Watchlist: Q3MSL8, G7BDQZ, T8USYQ, XB7SF7\n\nFOSS4G Europe 2024, programme version 0.13, released 2024-07-03\nsession,date,start,room\nG7BDQZ,2024-07-05,12:00,GEOCAT (301)\nQ3MSL8,2024-07-03,18:00,LAStools (327)\nT8USYQ,2024-07-03,11:30,Omicum\nXB7SF7,2024-07-05,15:00,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "Q3MSL8",
+          "LISTED",
+          "2024-07-03",
+          "18:00",
+          "LAStools (327)"
+        ],
+        [
+          "G7BDQZ",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "T8USYQ",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "XB7SF7",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r12-p01-earlier-first": {
+      "input": "Watchlist: Q3MSL8, G7BDQZ, T8USYQ, XB7SF7\n\nFOSS4G Europe 2024, programme version 0.12, released 2024-07-02\nsession,date,start,room\nG7BDQZ,2024-07-05,12:00,GEOCAT (301)\nT8USYQ,2024-07-03,11:30,Omicum\nXB7SF7,2024-07-05,15:00,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.13, released 2024-07-03\nsession,date,start,room\nG7BDQZ,2024-07-05,12:00,GEOCAT (301)\nQ3MSL8,2024-07-03,18:00,LAStools (327)\nT8USYQ,2024-07-03,11:30,Omicum\nXB7SF7,2024-07-05,15:00,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "Q3MSL8",
+          "LISTED",
+          "2024-07-03",
+          "18:00",
+          "LAStools (327)"
+        ],
+        [
+          "G7BDQZ",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "T8USYQ",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "XB7SF7",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    },
+    "r12-p01-later-first": {
+      "input": "Watchlist: Q3MSL8, G7BDQZ, T8USYQ, XB7SF7\n\nFOSS4G Europe 2024, programme version 0.13, released 2024-07-03\nsession,date,start,room\nG7BDQZ,2024-07-05,12:00,GEOCAT (301)\nQ3MSL8,2024-07-03,18:00,LAStools (327)\nT8USYQ,2024-07-03,11:30,Omicum\nXB7SF7,2024-07-05,15:00,QFieldCloud (246)\n\nFOSS4G Europe 2024, programme version 0.12, released 2024-07-02\nsession,date,start,room\nG7BDQZ,2024-07-05,12:00,GEOCAT (301)\nT8USYQ,2024-07-03,11:30,Omicum\nXB7SF7,2024-07-05,15:00,QFieldCloud (246)",
+      "expected": [
+        [
+          "session",
+          "status",
+          "date",
+          "start",
+          "room"
+        ],
+        [
+          "Q3MSL8",
+          "LISTED",
+          "2024-07-03",
+          "18:00",
+          "LAStools (327)"
+        ],
+        [
+          "G7BDQZ",
+          "LISTED",
+          "2024-07-05",
+          "12:00",
+          "GEOCAT (301)"
+        ],
+        [
+          "T8USYQ",
+          "LISTED",
+          "2024-07-03",
+          "11:30",
+          "Omicum"
+        ],
+        [
+          "XB7SF7",
+          "LISTED",
+          "2024-07-05",
+          "15:00",
+          "QFieldCloud (246)"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "r01-p17-later-first",
+    "r01-p11-later-first",
+    "r01-p24-earlier-first",
+    "r01-p03-later-first",
+    "r01-p27-later-first",
+    "r01-p23-later-first",
+    "r01-p23-current",
+    "r01-p04-current",
+    "r01-p12-later-first",
+    "r01-p09-earlier-first",
+    "r01-p15-later-first",
+    "r01-p25-current",
+    "r01-p29-later-first",
+    "r01-p02-earlier-first",
+    "r01-p15-current",
+    "r01-p02-current",
+    "r01-p12-earlier-first",
+    "r01-p18-earlier-first",
+    "r01-p21-later-first",
+    "r01-p16-earlier-first",
+    "r01-p28-current",
+    "r01-p08-earlier-first",
+    "r01-p05-earlier-first",
+    "r01-p18-current",
+    "r01-p02-later-first",
+    "r01-p08-later-first",
+    "r01-p29-current",
+    "r01-p09-current",
+    "r01-p13-earlier-first",
+    "r01-p04-earlier-first",
+    "r01-p14-current",
+    "r01-p20-later-first",
+    "r01-p17-current",
+    "r01-p06-current",
+    "r01-p07-current",
+    "r01-p11-current",
+    "r01-p28-later-first",
+    "r01-p22-current",
+    "r01-p26-later-first",
+    "r01-p16-current",
+    "r01-p25-later-first",
+    "r01-p13-later-first",
+    "r01-p21-earlier-first",
+    "r01-p13-current",
+    "r01-p17-earlier-first",
+    "r01-p29-earlier-first",
+    "r01-p16-later-first",
+    "r01-p22-later-first",
+    "r01-p26-earlier-first",
+    "r01-p19-current",
+    "r01-p10-later-first",
+    "r01-p03-current",
+    "r01-p05-later-first",
+    "r01-p03-earlier-first",
+    "r01-p10-earlier-first",
+    "r01-p19-later-first",
+    "r01-p21-current",
+    "r01-p06-later-first",
+    "r01-p07-later-first",
+    "r01-p08-current",
+    "r01-p25-earlier-first",
+    "r01-p14-later-first",
+    "r01-p24-later-first",
+    "r01-p01-current",
+    "r01-p27-current",
+    "r01-p22-earlier-first",
+    "r01-p11-earlier-first",
+    "r01-p20-current",
+    "r01-p14-earlier-first",
+    "r01-p07-earlier-first",
+    "r01-p27-earlier-first",
+    "r01-p01-earlier-first",
+    "r01-p12-current",
+    "r01-p09-later-first",
+    "r01-p01-later-first",
+    "r01-p19-earlier-first",
+    "r01-p24-current",
+    "r01-p06-earlier-first",
+    "r01-p05-current",
+    "r01-p28-earlier-first",
+    "r01-p04-later-first",
+    "r01-p15-earlier-first",
+    "r01-p23-earlier-first",
+    "r01-p20-earlier-first",
+    "r01-p18-later-first",
+    "r01-p10-current",
+    "r01-p26-current",
+    "r02-p07-later-first",
+    "r02-p03-current",
+    "r02-p05-current",
+    "r02-p02-later-first",
+    "r02-p06-earlier-first",
+    "r02-p02-earlier-first",
+    "r02-p04-later-first",
+    "r02-p05-earlier-first",
+    "r02-p07-earlier-first",
+    "r02-p01-later-first",
+    "r02-p06-later-first",
+    "r02-p03-later-first",
+    "r02-p04-earlier-first",
+    "r02-p03-earlier-first",
+    "r02-p04-current",
+    "r02-p07-current",
+    "r02-p06-current",
+    "r02-p01-current",
+    "r02-p02-current",
+    "r02-p01-earlier-first",
+    "r02-p05-later-first",
+    "r03-p01-earlier-first",
+    "r03-p01-current",
+    "r03-p01-later-first",
+    "r04-p01-current",
+    "r04-p01-later-first",
+    "r04-p01-earlier-first",
+    "r05-p02-later-first",
+    "r05-p03-current",
+    "r05-p04-later-first",
+    "r05-p01-earlier-first",
+    "r05-p02-earlier-first",
+    "r05-p02-current",
+    "r05-p01-later-first",
+    "r05-p06-current",
+    "r05-p04-earlier-first",
+    "r05-p05-later-first",
+    "r05-p06-earlier-first",
+    "r05-p04-current",
+    "r05-p01-current",
+    "r05-p06-later-first",
+    "r05-p03-earlier-first",
+    "r05-p03-later-first",
+    "r05-p05-current",
+    "r05-p05-earlier-first",
+    "r06-p01-current",
+    "r06-p01-earlier-first",
+    "r06-p01-later-first",
+    "r07-p01-earlier-first",
+    "r07-p01-current",
+    "r07-p01-later-first",
+    "r08-p01-earlier-first",
+    "r08-p01-later-first",
+    "r08-p01-current",
+    "r09-p01-current",
+    "r09-p01-later-first",
+    "r09-p01-earlier-first",
+    "r10-p01-earlier-first",
+    "r10-p01-later-first",
+    "r10-p01-current",
+    "r11-p01-current",
+    "r11-p01-later-first",
+    "r11-p01-earlier-first",
+    "r12-p01-earlier-first",
+    "r12-p01-later-first",
+    "r12-p01-current"
+  ]
+}
