@@ -26,6 +26,24 @@ def public_requests(engine_path, source):
     return requests
 
 
+def recorded_checks(row):
+    result = read_json(ROOT / row["record"])
+    turn = result["turns"][row["stage"]] if "turns" in result else result
+    checks = {}
+    if "checks" in turn:
+        checks["collector"] = turn["checks"]
+    for ref in row.get("evaluations", []):
+        value = read_json(ROOT / ref["path"])
+        for segment in ref["pointer"].removeprefix("/").split("/"):
+            key = segment.replace("~1", "/").replace("~0", "~")
+            value = value[int(key)] if isinstance(value, list) else value[key]
+        checks.setdefault("evaluations", []).append({**ref, "value": value})
+    if "review" in row:
+        ref = row["review"]
+        checks["review"] = {**ref, "value": read_json(ROOT / ref["path"])[ref["key"]]}
+    return checks
+
+
 def expand(row, source=None):
     study = ROOT / "experiments" / row["study"]
     plan = read_json(ROOT / row["protocol"])
@@ -68,7 +86,7 @@ def expand(row, source=None):
     if prompt is not None and "prompt_sha256" in row:
         if hashlib.sha256(prompt.encode()).hexdigest() != row["prompt_sha256"]:
             raise ValueError(f"Reconstructed request differs from the recorded hash: {row['id']}")
-    return {**row, "user_request": prompt, **extras,
+    return {**row, "user_request": prompt, "recorded_checks": recorded_checks(row), **extras,
             "outputs": [{"path": a["path"], "text": (ROOT/a["path"]).read_bytes().decode("utf8")}
                         for a in row["artifacts"]]}
 
@@ -134,13 +152,6 @@ def main():
                 public += 1
             else:
                 checked += 1
-            for ref in item.get("evaluations", []):
-                payload = read_json(ROOT / ref["path"])
-                for part in ref["pointer"].lstrip("/").split("/"):
-                    payload = payload[int(part)] if isinstance(payload, list) else payload[part]
-            if "review" in item:
-                ref = item["review"]
-                assert ref["key"] in read_json(ROOT / ref["path"])
         print(f"Reconstructed {checked} requests. {public} public-source requests require --source.")
         return
     if args.trace:
