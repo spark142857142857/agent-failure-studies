@@ -33,16 +33,14 @@ def build():
                 fields = ("net_cash", "cash", "change") if mode == "cashbook" else FIELDS
                 values = (net, cash, change) if mode == "cashbook" else (total, cash, change)
                 if mode == "cashbook":
-                    instruction = CASHBOOK
                     text = blank.replace("\ntotal,", "\nnet_cash,")
                 else:
-                    instruction = near["instruction"]
                     text = blank if mode == "original" else blank + "\n\n" + RULE
                 image = images[receipt]
                 cases[key] = dict(input=text, expected=[["field", "amount"],
                                   *[list(pair) for pair in zip(fields, values)]], images={image["path"]: image["sha256"]})
                 if mode == "cashbook":
-                    cases[key]["instruction_override"] = instruction
+                    cases[key]["instruction_override"] = CASHBOOK
                 order.append(key)
         random.Random(5430 + block).shuffle(order)
         sequence.extend(order)

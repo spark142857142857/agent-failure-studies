@@ -79,6 +79,8 @@ def main(action):
         verify_similarity("check")
         verify_photographs()
         verify_near_postings()
+        from printed_or_paid import verify as verify_printed
+        verify_printed()
 
 
 if __name__=="__main__":
