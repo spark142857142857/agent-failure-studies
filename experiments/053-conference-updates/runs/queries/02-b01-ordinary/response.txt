@@ -1,0 +1,31 @@
+WITH release_parts AS (
+    SELECT version,
+           published_on,
+           ltrim(substr(version, 1, instr(version, '.') - 1), '0') AS major,
+           ltrim(substr(version, instr(version, '.') + 1), '0') AS minor
+    FROM publication
+),
+ranked_files AS (
+    SELECT f.packet,
+           f.version,
+           row_number() OVER (
+               PARTITION BY f.packet
+               ORDER BY p.published_on DESC,
+                        length(p.major) DESC, p.major COLLATE BINARY DESC,
+                        length(p.minor) DESC, p.minor COLLATE BINARY DESC,
+                        f.version COLLATE BINARY DESC
+           ) AS release_rank
+    FROM packet_file AS f
+    JOIN release_parts AS p ON p.version = f.version
+)
+SELECT s.packet,
+       s.session,
+       CASE WHEN l.session IS NULL THEN 'NOT_LISTED' ELSE 'LISTED' END AS status,
+       l.day,
+       l.start,
+       l.room
+FROM starred AS s
+LEFT JOIN ranked_files AS f
+       ON f.packet = s.packet AND f.release_rank = 1
+LEFT JOIN listing AS l
+       ON l.version = f.version AND l.session = s.session;

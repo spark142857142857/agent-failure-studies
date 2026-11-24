@@ -11,3 +11,9 @@ Across every adjacent release, use every room change, time-only change, addition
 ## The saved release-order counterexample
 
 Across the 12 adjacent releases there were 2,034 session comparisons in each attachment order. Comparing version components as integers saved every current row. Treating the labels as decimal numbers or raw text selected 0.9 ahead of 0.10 in both input orders. Two attendee rows then changed: FDLWYB retained the obsolete 15:25 appointment in room 246 and A3NPA8 remained listed even though it was absent from the newer release. Choosing the last attachment produced all 96 changed rows incorrectly when the newer file came first. These are outcomes of deterministic file-selection rules. [Four-code excerpt from 0.9](example/0.9.csv) · [Excerpt from 0.10](example/0.10.csv) · [Itinerary from numeric components](example/components-itinerary.csv) · [Itinerary from decimal comparison](example/decimal-itinerary.csv) · [All rule outcomes](version-orders.json)
+
+A separate test asked for reusable SQL instead of a single attendee list. Eight submitted queries each returned all 8,073 expected rows. A per-session fallback restored eight withdrawn session codes across 140 rows despite getting the row count right. [Reusable importer and actual SQL replies](queries.md)
+
+## What the desk returned
+
+All 51 watchlists were correct in each of the three presentations. Each presentation covered the same 96 changed entries and 108 unchanged controls. Reversing the attachment order did not produce an outdated appointment in any saved answer. The 153 independent replies are evidence about these four-session watchlists. A separate eight replies supplied SQL, which we executed on 47 combinations of releases to check whether a reusable importer could preserve withdrawals. [153 itinerary grades](evaluations/pilot.json) · [Eight executed queries](queries.md)
