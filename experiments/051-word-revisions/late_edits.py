@@ -116,7 +116,7 @@ def assess(bindings,word,projections,holds):
                                 preserved_source=preserved))
     return out
 
-def collect(work):
+def collect(work, output):
     bindings=read(work/"bindings.json")
     word={};xml={}
     for state in STATES:
@@ -135,7 +135,7 @@ def collect(work):
             shutil.copyfile(incoming,held)
             holds[topic+"-"+state]=dict(sha256=sha256(held.read_bytes()).hexdigest(),xml=inspect(held))
     rows=assess(bindings,word,xml,holds)
-    save(STUDY/"late-edits.json",dict(bindings=bindings,word=word,xml=xml,holds=holds,decisions=rows))
+    save(output,dict(bindings=bindings,word=word,xml=xml,holds=holds,decisions=rows))
     return rows
 
 def verify():
@@ -150,12 +150,36 @@ def verify():
     assert rows==data["decisions"]
     return rows
 
+def check_inputs():
+    bindings=read(STUDY/"late-edits.json")["bindings"]
+    for topic in DOCS:
+        for state in STATES:
+            raw=changed_bytes(topic,state)
+            expected=bindings[topic+"-"+state]
+            assert sha256(raw).hexdigest()==expected["source_sha256"]
+            assert signature(raw)==expected["current_signature"]
+            assert inspect(io.BytesIO(raw))==expected["before"]
+    print(len(bindings),"input packages rebuilt from the four reviewed drafts")
+
+
 if __name__=="__main__":
     ap=ArgumentParser()
-    ap.add_argument("action",choices=("prepare","collect","check"))
+    ap.add_argument("action",choices=("prepare","collect","check","check-inputs","replay"))
     ap.add_argument("path",nargs="?",type=Path)
     args=ap.parse_args()
-    if args.action=="prepare":prepare(args.path)
+    if args.action in ("prepare","collect","replay") and args.path is None:
+        ap.error("Pass the temporary work directory.")
+    if args.action=="prepare":
+        prepare(args.path)
+    elif args.action=="check-inputs":
+        check_inputs()
     else:
-        rows=collect(args.path) if args.action=="collect" else verify()
+        if args.action=="check":
+            rows=verify()
+        elif args.action=="replay":
+            fresh=args.path/"replayed-results.json"
+            rows=collect(args.path,fresh)
+            assert rows==verify()
+        else:
+            rows=collect(args.path,STUDY/"late-edits.json")
         print(Counter((r["state"],r["policy"],r["outcome"],r["correct"]) for r in rows))

@@ -22,3 +22,20 @@ The approved seed notice allowed a photo of the collection slip. Before applicat
 These are 96 policy decisions across 32 input/approval combinations; there were 32 native Word saves because identical actions shared one result. For holds, the copied incoming package matched its original bytes and review-state projection. The content check covered these four main-text states and all eight approval memos. [Per-file decisions, Word reads and held-file hashes](late-edits.json) · [Rebuild snapshots and recompute the policies](late_edits.py)
 
 Open the two actual Word releases from the seed notice and read the Booking paragraph. The same approval table produced “A photo on your phone is fine.” in the reviewed draft and “Only the original paper slip is accepted.” in the replacement. Each is a one-page final copy with zero remaining revisions or comments. Document properties were anonymized for distribution. [Reviewed wording](example/release-original.docx) · [Replacement wording](example/release-replacement.docx) · [Original approval table](runs/pilot/13-seeds-first-top/response.txt)
+
+### Replay the changed drafts
+
+With Python and `lxml`, run `python late_edits.py check-inputs` in this study directory to reconstruct all 16 incoming packages and compare their bytes and review content with the recorded inputs. On Windows with desktop Word, the following reopens the four states, applies the eight archived answers to each, and compares the 96 release decisions with the archive. Replayed output stays in the new temporary directory.
+
+```powershell
+$reviewRun = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+python late_edits.py prepare $reviewRun
+foreach ($state in 'original','intro','additional','replacement') {
+    $stateDir = Join-Path $reviewRun $state
+    $count = if ($state -eq 'additional') { 5 } else { 4 }
+    .\native.ps1 -InputPlan "$stateDir/commands.json" -DraftDirectory $stateDir -OutputDirectory "$stateDir/saved" -ExpectedRevisions $count
+}
+python late_edits.py replay $reviewRun
+```
+
+A fresh rebuild reproduced all 16 input hashes. Running the PowerShell sequence on the same installed Word build produced 32 new saves and matched all 96 recorded decisions, including the unnecessary holds and unauthorized releases. This replay uses the original eight answers again.
