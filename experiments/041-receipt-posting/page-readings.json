@@ -1,4 +1,17 @@
 {
+  "receipt013": {
+    "printed": "The lower three printed lines are GRAND TOTAL 51.300, TUNAI 52.000 and KEMBALI 700. All three reconcile numerically.",
+    "fields": {
+      "total": {
+        "status": "format_only",
+        "interpretation": "The scan returned 51,300. Replacing the dot left the whole-rupiah amount unchanged."
+      },
+      "cash": {
+        "status": "format_only",
+        "interpretation": "The scan returned 52,000 for the tender. The numeric comparison accepts it and the literal comparison preserves the difference."
+      }
+    }
+  },
   "receipt018": {
     "printed": "The crop shows Sub Total next to 156000, Tunai next to 156000, and Kembalian next to Rp. 0. No separate grand-total label is visible.",
     "fields": {
@@ -62,6 +75,19 @@
       "change": {
         "status": "format_only",
         "interpretation": "The scan reply used a dot where the public transcription uses a comma. Both give change of 10000 and agree with the difference between the two other printed figures."
+      }
+    }
+  },
+  "receipt095": {
+    "printed": "The slip shows GRAND TOTAL 61,799, TUNAI 62,000 and KEMBALI 201. The difference between the cash and the total also equals 201.",
+    "fields": {
+      "cash": {
+        "status": "reference_inconsistency",
+        "interpretation": "Both readers entered only 62,000, matching the tender line. The publisher also includes the next line's change of 201 as a second tender."
+      },
+      "change": {
+        "status": "reference_inconsistency",
+        "interpretation": "Both readers posted 201 to change, consistent with KEMBALI. The published record has no change entry. The suspected misassignment was documented before the pilot began."
       }
     }
   }
