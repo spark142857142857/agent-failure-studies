@@ -1,7 +1,7 @@
 """Compare the three evidence sources at the same stage, scenario and field."""
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
-from stage_plan import SOURCES, STUDY, read, save
+from stage_plan import PLAN, ROOT, SOURCES, STUDY, read, save
 from verify_keys import grade
 from operator_sheet import canonical
 
@@ -11,10 +11,33 @@ def count_rows(counts):
             for key, values in sorted(counts.items())]
 
 
+def check_discrepancies(stages, findings):
+    reviewed = {}
+    for item in read(STUDY / "discrepancies.json"):
+        stage = item["stage"]
+        if stage > stages:
+            continue
+        case = item["case"]
+        key = (stage, case, item["field"])
+        assert key in findings and key not in reviewed, key
+        topic, source = case.split("-")
+        user_update = PLAN["cases"][topic]["messages"][item["source_update"] - 1]
+        assert item["source_quote"] in user_update, key
+        if source != "chronology":
+            plan = read(STUDY / f"stage-{stage:02}.json")
+            note = (ROOT / plan["cases"][case]["candidate"]).read_bytes().decode()
+            assert item["note_quote"] in note, key
+        assert item["sheet_value"] in findings[key]["received"], key
+        reviewed[key] = item["classification"]
+    if stages == 11:
+        assert set(findings) == set(reviewed), sorted(set(findings)-set(reviewed))
+
+
 def compare(stages):
     field_counts = defaultdict(Counter)
     sheets = defaultdict(Counter)
     differences = []
+    findings = {}
     for stage in range(1, stages + 1):
         batch = f"stage-{stage:02}"
         graded = grade(stage)
@@ -46,6 +69,7 @@ def compare(stages):
                 counts["editorial_equivalent"] += int(correct)
                 if not correct:
                     counts[state] += 1
+                    findings[stage, row["case"], field] = item
                 all_correct = all_correct and correct
                 matched[topic, field][source] = dict(
                     received=item["received"], original=state, literal=item["exact"],
@@ -55,6 +79,7 @@ def compare(stages):
         for (topic, field), group in sorted(matched.items()):
             if len(group) != len(SOURCES) or any(not item["literal"] for item in group.values()):
                 differences.append(dict(stage=stage, topic=topic, field=field, sources=group))
+    check_discrepancies(stages, findings)
     return dict(stages=stages, sheets=count_rows(sheets), fields=count_rows(field_counts),
                 matched_nonliteral_or_incomplete=differences)
 
