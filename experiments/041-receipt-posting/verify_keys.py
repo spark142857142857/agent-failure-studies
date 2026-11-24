@@ -89,6 +89,13 @@ def main(action):
                 seq=[k for k in pilot["sequence"] if k.rsplit("-",1)[0] in selected]
                 save(STUDY/"repeat.json",dict(pilot,sequence=seq,cases={k:pilot["cases"][k] for k in seq}))
                 return
+    if action=="check":
+        from source_audit import compare as compare_source_fields
+        from adjudicate import main as check_adjudications
+        comparison,_=compare_source_fields(True)
+        assert read(STUDY/"source-audit-comparison.json")==comparison
+        check_adjudications("check")
+
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
     ap.add_argument("action",nargs="?",default="check",choices=["check","write","progress","queue"])
