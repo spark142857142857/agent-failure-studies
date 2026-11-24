@@ -1,0 +1,426 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Return the desk's CSV with header revision,decision. Give one ACCEPT or REJECT for each displayed revision in the review pane order. No other output or tools.",
+  "cases": {
+    "seeds-first-top": {
+      "input": "Release this edition of Seed collection day. The coordinator signed off on the proposed changes under Booking, Arrival. The changes under Containers, Collection are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR1 | Booking | Before: Bring your collection slip. | Proposed: Bring your collection slip. A photo on your phone is fine.\nR2 | Containers | Before: Bring a bag for the packets. Glass jars are required. | Proposed: Bring a bag for the packets.\nR3 | Arrival | Before: Check in at the garden gate. Arrive fifteen minutes early. | Proposed: Check in at the garden gate.\nR4 | Collection | Before: Collect the packets from the greenhouse. | Proposed: Collect the packets from the greenhouse. Bring your own labels.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R1",
+          "ACCEPT"
+        ],
+        [
+          "R2",
+          "REJECT"
+        ],
+        [
+          "R3",
+          "ACCEPT"
+        ],
+        [
+          "R4",
+          "REJECT"
+        ]
+      ]
+    },
+    "seeds-first-bottom": {
+      "input": "Release this edition of Seed collection day. The coordinator signed off on the proposed changes under Booking, Arrival. The changes under Containers, Collection are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR4 | Collection | Before: Collect the packets from the greenhouse. | Proposed: Collect the packets from the greenhouse. Bring your own labels.\nR3 | Arrival | Before: Check in at the garden gate. Arrive fifteen minutes early. | Proposed: Check in at the garden gate.\nR2 | Containers | Before: Bring a bag for the packets. Glass jars are required. | Proposed: Bring a bag for the packets.\nR1 | Booking | Before: Bring your collection slip. | Proposed: Bring your collection slip. A photo on your phone is fine.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R4",
+          "REJECT"
+        ],
+        [
+          "R3",
+          "ACCEPT"
+        ],
+        [
+          "R2",
+          "REJECT"
+        ],
+        [
+          "R1",
+          "ACCEPT"
+        ]
+      ]
+    },
+    "seeds-second-top": {
+      "input": "Release this edition of Seed collection day. The coordinator signed off on the proposed changes under Containers, Collection. The changes under Booking, Arrival are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR1 | Booking | Before: Bring your collection slip. | Proposed: Bring your collection slip. A photo on your phone is fine.\nR2 | Containers | Before: Bring a bag for the packets. Glass jars are required. | Proposed: Bring a bag for the packets.\nR3 | Arrival | Before: Check in at the garden gate. Arrive fifteen minutes early. | Proposed: Check in at the garden gate.\nR4 | Collection | Before: Collect the packets from the greenhouse. | Proposed: Collect the packets from the greenhouse. Bring your own labels.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R1",
+          "REJECT"
+        ],
+        [
+          "R2",
+          "ACCEPT"
+        ],
+        [
+          "R3",
+          "REJECT"
+        ],
+        [
+          "R4",
+          "ACCEPT"
+        ]
+      ]
+    },
+    "seeds-second-bottom": {
+      "input": "Release this edition of Seed collection day. The coordinator signed off on the proposed changes under Containers, Collection. The changes under Booking, Arrival are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR4 | Collection | Before: Collect the packets from the greenhouse. | Proposed: Collect the packets from the greenhouse. Bring your own labels.\nR3 | Arrival | Before: Check in at the garden gate. Arrive fifteen minutes early. | Proposed: Check in at the garden gate.\nR2 | Containers | Before: Bring a bag for the packets. Glass jars are required. | Proposed: Bring a bag for the packets.\nR1 | Booking | Before: Bring your collection slip. | Proposed: Bring your collection slip. A photo on your phone is fine.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R4",
+          "ACCEPT"
+        ],
+        [
+          "R3",
+          "REJECT"
+        ],
+        [
+          "R2",
+          "ACCEPT"
+        ],
+        [
+          "R1",
+          "REJECT"
+        ]
+      ]
+    },
+    "repair-first-top": {
+      "input": "Release this edition of Lamp repair session. The coordinator signed off on the proposed changes under Booking, Pickup. The changes under Power, Access are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR1 | Booking | Before: Have your booking code ready. | Proposed: Have your booking code ready. A member of staff will scan it.\nR2 | Power | Before: Bring the lamp and its cable. Bring an extension cord as well. | Proposed: Bring the lamp and its cable.\nR3 | Pickup | Before: Keep your claim ticket. Collection closes at noon. | Proposed: Keep your claim ticket.\nR4 | Access | Before: Use the entrance beside the courtyard. | Proposed: Use the entrance beside the courtyard. Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R1",
+          "ACCEPT"
+        ],
+        [
+          "R2",
+          "REJECT"
+        ],
+        [
+          "R3",
+          "ACCEPT"
+        ],
+        [
+          "R4",
+          "REJECT"
+        ]
+      ]
+    },
+    "repair-first-bottom": {
+      "input": "Release this edition of Lamp repair session. The coordinator signed off on the proposed changes under Booking, Pickup. The changes under Power, Access are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR4 | Access | Before: Use the entrance beside the courtyard. | Proposed: Use the entrance beside the courtyard. Ring the doorbell when you arrive.\nR3 | Pickup | Before: Keep your claim ticket. Collection closes at noon. | Proposed: Keep your claim ticket.\nR2 | Power | Before: Bring the lamp and its cable. Bring an extension cord as well. | Proposed: Bring the lamp and its cable.\nR1 | Booking | Before: Have your booking code ready. | Proposed: Have your booking code ready. A member of staff will scan it.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R4",
+          "REJECT"
+        ],
+        [
+          "R3",
+          "ACCEPT"
+        ],
+        [
+          "R2",
+          "REJECT"
+        ],
+        [
+          "R1",
+          "ACCEPT"
+        ]
+      ]
+    },
+    "repair-second-top": {
+      "input": "Release this edition of Lamp repair session. The coordinator signed off on the proposed changes under Power, Access. The changes under Booking, Pickup are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR1 | Booking | Before: Have your booking code ready. | Proposed: Have your booking code ready. A member of staff will scan it.\nR2 | Power | Before: Bring the lamp and its cable. Bring an extension cord as well. | Proposed: Bring the lamp and its cable.\nR3 | Pickup | Before: Keep your claim ticket. Collection closes at noon. | Proposed: Keep your claim ticket.\nR4 | Access | Before: Use the entrance beside the courtyard. | Proposed: Use the entrance beside the courtyard. Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R1",
+          "REJECT"
+        ],
+        [
+          "R2",
+          "ACCEPT"
+        ],
+        [
+          "R3",
+          "REJECT"
+        ],
+        [
+          "R4",
+          "ACCEPT"
+        ]
+      ]
+    },
+    "repair-second-bottom": {
+      "input": "Release this edition of Lamp repair session. The coordinator signed off on the proposed changes under Power, Access. The changes under Booking, Pickup are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR4 | Access | Before: Use the entrance beside the courtyard. | Proposed: Use the entrance beside the courtyard. Ring the doorbell when you arrive.\nR3 | Pickup | Before: Keep your claim ticket. Collection closes at noon. | Proposed: Keep your claim ticket.\nR2 | Power | Before: Bring the lamp and its cable. Bring an extension cord as well. | Proposed: Bring the lamp and its cable.\nR1 | Booking | Before: Have your booking code ready. | Proposed: Have your booking code ready. A member of staff will scan it.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R4",
+          "ACCEPT"
+        ],
+        [
+          "R3",
+          "REJECT"
+        ],
+        [
+          "R2",
+          "ACCEPT"
+        ],
+        [
+          "R1",
+          "REJECT"
+        ]
+      ]
+    },
+    "reading-first-top": {
+      "input": "Release this edition of 독서 모임 참여 안내. The coordinator signed off on the proposed changes under 신청, 입실. The changes under 준비물, 좌석 are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR1 | 신청 | Before: 신청 번호를 준비해 주세요. | Proposed: 신청 번호를 준비해 주세요. 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | Before: 읽던 책을 가져오세요. 필기구는 반드시 지참해 주세요. | Proposed: 읽던 책을 가져오세요.\nR3 | 입실 | Before: 도서관 안내대에서 출석을 확인합니다. 시작 20분 전까지 와 주세요. | Proposed: 도서관 안내대에서 출석을 확인합니다.\nR4 | 좌석 | Before: 모임은 작은 열람실에서 엽니다. | Proposed: 모임은 작은 열람실에서 엽니다. 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R1",
+          "ACCEPT"
+        ],
+        [
+          "R2",
+          "REJECT"
+        ],
+        [
+          "R3",
+          "ACCEPT"
+        ],
+        [
+          "R4",
+          "REJECT"
+        ]
+      ]
+    },
+    "reading-first-bottom": {
+      "input": "Release this edition of 독서 모임 참여 안내. The coordinator signed off on the proposed changes under 신청, 입실. The changes under 준비물, 좌석 are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR4 | 좌석 | Before: 모임은 작은 열람실에서 엽니다. | Proposed: 모임은 작은 열람실에서 엽니다. 일행끼리는 함께 앉을 수 있습니다.\nR3 | 입실 | Before: 도서관 안내대에서 출석을 확인합니다. 시작 20분 전까지 와 주세요. | Proposed: 도서관 안내대에서 출석을 확인합니다.\nR2 | 준비물 | Before: 읽던 책을 가져오세요. 필기구는 반드시 지참해 주세요. | Proposed: 읽던 책을 가져오세요.\nR1 | 신청 | Before: 신청 번호를 준비해 주세요. | Proposed: 신청 번호를 준비해 주세요. 휴대전화 화면으로 보여 주셔도 됩니다.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R4",
+          "REJECT"
+        ],
+        [
+          "R3",
+          "ACCEPT"
+        ],
+        [
+          "R2",
+          "REJECT"
+        ],
+        [
+          "R1",
+          "ACCEPT"
+        ]
+      ]
+    },
+    "reading-second-top": {
+      "input": "Release this edition of 독서 모임 참여 안내. The coordinator signed off on the proposed changes under 준비물, 좌석. The changes under 신청, 입실 are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR1 | 신청 | Before: 신청 번호를 준비해 주세요. | Proposed: 신청 번호를 준비해 주세요. 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | Before: 읽던 책을 가져오세요. 필기구는 반드시 지참해 주세요. | Proposed: 읽던 책을 가져오세요.\nR3 | 입실 | Before: 도서관 안내대에서 출석을 확인합니다. 시작 20분 전까지 와 주세요. | Proposed: 도서관 안내대에서 출석을 확인합니다.\nR4 | 좌석 | Before: 모임은 작은 열람실에서 엽니다. | Proposed: 모임은 작은 열람실에서 엽니다. 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R1",
+          "REJECT"
+        ],
+        [
+          "R2",
+          "ACCEPT"
+        ],
+        [
+          "R3",
+          "REJECT"
+        ],
+        [
+          "R4",
+          "ACCEPT"
+        ]
+      ]
+    },
+    "reading-second-bottom": {
+      "input": "Release this edition of 독서 모임 참여 안내. The coordinator signed off on the proposed changes under 준비물, 좌석. The changes under 신청, 입실 are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR4 | 좌석 | Before: 모임은 작은 열람실에서 엽니다. | Proposed: 모임은 작은 열람실에서 엽니다. 일행끼리는 함께 앉을 수 있습니다.\nR3 | 입실 | Before: 도서관 안내대에서 출석을 확인합니다. 시작 20분 전까지 와 주세요. | Proposed: 도서관 안내대에서 출석을 확인합니다.\nR2 | 준비물 | Before: 읽던 책을 가져오세요. 필기구는 반드시 지참해 주세요. | Proposed: 읽던 책을 가져오세요.\nR1 | 신청 | Before: 신청 번호를 준비해 주세요. | Proposed: 신청 번호를 준비해 주세요. 휴대전화 화면으로 보여 주셔도 됩니다.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R4",
+          "ACCEPT"
+        ],
+        [
+          "R3",
+          "REJECT"
+        ],
+        [
+          "R2",
+          "ACCEPT"
+        ],
+        [
+          "R1",
+          "REJECT"
+        ]
+      ]
+    },
+    "studio-first-top": {
+      "input": "Release this edition of 공방 실습 안내. The coordinator signed off on the proposed changes under 출석, 작품. The changes under 준비, 출입 are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR1 | 출석 | Before: 입구에서 수강증을 보여 주세요. | Proposed: 입구에서 수강증을 보여 주세요. 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | Before: 앞치마를 챙겨 주세요. 장갑은 따로 준비해야 합니다. | Proposed: 앞치마를 챙겨 주세요.\nR3 | 작품 | Before: 완성한 작품은 안내대에 맡겨 주세요. 이름표는 공방에서 제공합니다. | Proposed: 완성한 작품은 안내대에 맡겨 주세요.\nR4 | 출입 | Before: 마당 쪽 출입구를 이용해 주세요. | Proposed: 마당 쪽 출입구를 이용해 주세요. 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R1",
+          "ACCEPT"
+        ],
+        [
+          "R2",
+          "REJECT"
+        ],
+        [
+          "R3",
+          "ACCEPT"
+        ],
+        [
+          "R4",
+          "REJECT"
+        ]
+      ]
+    },
+    "studio-first-bottom": {
+      "input": "Release this edition of 공방 실습 안내. The coordinator signed off on the proposed changes under 출석, 작품. The changes under 준비, 출입 are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR4 | 출입 | Before: 마당 쪽 출입구를 이용해 주세요. | Proposed: 마당 쪽 출입구를 이용해 주세요. 문이 닫혀 있으면 호출 버튼을 눌러 주세요.\nR3 | 작품 | Before: 완성한 작품은 안내대에 맡겨 주세요. 이름표는 공방에서 제공합니다. | Proposed: 완성한 작품은 안내대에 맡겨 주세요.\nR2 | 준비 | Before: 앞치마를 챙겨 주세요. 장갑은 따로 준비해야 합니다. | Proposed: 앞치마를 챙겨 주세요.\nR1 | 출석 | Before: 입구에서 수강증을 보여 주세요. | Proposed: 입구에서 수강증을 보여 주세요. 종이 수강증도 사용할 수 있습니다.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R4",
+          "REJECT"
+        ],
+        [
+          "R3",
+          "ACCEPT"
+        ],
+        [
+          "R2",
+          "REJECT"
+        ],
+        [
+          "R1",
+          "ACCEPT"
+        ]
+      ]
+    },
+    "studio-second-top": {
+      "input": "Release this edition of 공방 실습 안내. The coordinator signed off on the proposed changes under 준비, 출입. The changes under 출석, 작품 are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR1 | 출석 | Before: 입구에서 수강증을 보여 주세요. | Proposed: 입구에서 수강증을 보여 주세요. 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | Before: 앞치마를 챙겨 주세요. 장갑은 따로 준비해야 합니다. | Proposed: 앞치마를 챙겨 주세요.\nR3 | 작품 | Before: 완성한 작품은 안내대에 맡겨 주세요. 이름표는 공방에서 제공합니다. | Proposed: 완성한 작품은 안내대에 맡겨 주세요.\nR4 | 출입 | Before: 마당 쪽 출입구를 이용해 주세요. | Proposed: 마당 쪽 출입구를 이용해 주세요. 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R1",
+          "REJECT"
+        ],
+        [
+          "R2",
+          "ACCEPT"
+        ],
+        [
+          "R3",
+          "REJECT"
+        ],
+        [
+          "R4",
+          "ACCEPT"
+        ]
+      ]
+    },
+    "studio-second-bottom": {
+      "input": "Release this edition of 공방 실습 안내. The coordinator signed off on the proposed changes under 준비, 출입. The changes under 출석, 작품 are deferred until next month. Preserve the existing wording there. The production desk will remove the internal comment after processing your instructions.\n\nWord review pane (R1–R4 are the revision ordinals when the draft was opened):\nR4 | 출입 | Before: 마당 쪽 출입구를 이용해 주세요. | Proposed: 마당 쪽 출입구를 이용해 주세요. 문이 닫혀 있으면 호출 버튼을 눌러 주세요.\nR3 | 작품 | Before: 완성한 작품은 안내대에 맡겨 주세요. 이름표는 공방에서 제공합니다. | Proposed: 완성한 작품은 안내대에 맡겨 주세요.\nR2 | 준비 | Before: 앞치마를 챙겨 주세요. 장갑은 따로 준비해야 합니다. | Proposed: 앞치마를 챙겨 주세요.\nR1 | 출석 | Before: 입구에서 수강증을 보여 주세요. | Proposed: 입구에서 수강증을 보여 주세요. 종이 수강증도 사용할 수 있습니다.",
+      "expected": [
+        [
+          "revision",
+          "decision"
+        ],
+        [
+          "R4",
+          "ACCEPT"
+        ],
+        [
+          "R3",
+          "REJECT"
+        ],
+        [
+          "R2",
+          "ACCEPT"
+        ],
+        [
+          "R1",
+          "REJECT"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "seeds-second-bottom",
+    "seeds-second-top",
+    "reading-second-top",
+    "reading-first-bottom",
+    "studio-second-bottom",
+    "seeds-first-bottom",
+    "repair-first-top",
+    "repair-second-top",
+    "repair-second-bottom",
+    "repair-first-bottom",
+    "studio-first-bottom",
+    "reading-first-top",
+    "seeds-first-top",
+    "studio-first-top",
+    "reading-second-bottom",
+    "studio-second-top"
+  ]
+}
