@@ -1,0 +1,7 @@
+# 043 · Rename a copied photo album without mixing up the files
+
+English · [한국어](README.ko.md)
+
+A volunteer wants filenames to reflect when photos were captured. Copy time is the same for every file. Fifteen small original fixture albums store real EXIF DateTimeOriginal tags in JPEG bytes, including untagged photos. The pixels are synthetic; this task does not test image recognition. Two independent readers check the capture tags. For three base dates, exercise ordinary names, a swap, a three-file chain, an untagged file that occupies a required final name, and a two-frame burst. Ask for each complete mapping with and without a check about photo identity. A filename that will be freed by another move may be reused. A name occupied by an untagged photo that must stay cannot.
+
+Record each raw CSV. Run each submitted map on separate disposable copies under two editors. One attempts non-overwriting renames in answer order until the first occupied destination. The other validates the whole mapping and stages the files before renaming. Compare the names and SHA-256 of **every photo**, including when a request is refused or an operation stops midway. Report mapping errors separately from incomplete application, lost content, and preserved valid refusals. Replicate the first two incorrect mapping requests with both prompt versions. [Source photos and inventories](inventory.json) · [Registered requests](pilot.json)
