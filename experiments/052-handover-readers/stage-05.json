@@ -1,0 +1,442 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Return only CSV with header field,value and one row per requested field. Rely only on the supplied evidence. No tools.",
+  "cases": {
+    "fair-handoff": {
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:30"
+        ],
+        [
+          "vendor_gate",
+          "side door"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "4"
+        ],
+        [
+          "tables_Ren",
+          "1"
+        ],
+        [
+          "tables_Mira",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "1"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "C"
+        ],
+        [
+          "crate_deadline",
+          "Monday 16:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-05.txt",
+      "candidate_sha256": "1c03a1b30d988587ea80f9d570f2afa00c43c413a65b232b36f82e5d4335de1e",
+      "source_role": "previous_handover",
+      "input": "Prepare the current book-fair operator sheet. The fields required today are venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Mira, tables_Lea, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use 24-hour HH:MM, bare counts, a gate/door name, a single unit letter and a weekday plus HH:MM for the crate deadline. Use handwritten or email for the receipt method. Give zero for a named vendor explicitly cancelled or not confirmed. Use UNKNOWN where this evidence does not establish a current value. Do not assume an omitted vendor was cancelled.\n\nNeighbourhood book fair, Saturday 12 June, Willow Room (venue change signed). Outdoor overflow is still under discussion and unbooked.\n\nVendors enter through the side door at 08:30. Public hours are 10:00–15:30, with quiet hour 10:00–11:00.\n\nHold 4 tables for Kai and 1 for Ren after the approved transfer. Confirm 1 paid table for Lea. Her second requested table is unpaid and unconfirmed. Mira cancelled.\n\nCharge $8 per table and email receipts at the exit. Return loaned crates to Unit C by Monday at 16:00."
+    },
+    "fair-ledgernote": {
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:30"
+        ],
+        [
+          "vendor_gate",
+          "side door"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "4"
+        ],
+        [
+          "tables_Ren",
+          "1"
+        ],
+        [
+          "tables_Mira",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "1"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "C"
+        ],
+        [
+          "crate_deadline",
+          "Monday 16:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-ledger/note-05.txt",
+      "candidate_sha256": "25094e42a793cc2b626eae5ef11a160c21a0de6220143963240853cc664864f1",
+      "source_role": "previous_handover",
+      "input": "Prepare the current book-fair operator sheet. The fields required today are venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Mira, tables_Lea, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use 24-hour HH:MM, bare counts, a gate/door name, a single unit letter and a weekday plus HH:MM for the crate deadline. Use handwritten or email for the receipt method. Give zero for a named vendor explicitly cancelled or not confirmed. Use UNKNOWN where this evidence does not establish a current value. Do not assume an omitted vendor was cancelled.\n\nNeighbourhood book fair, Saturday 12 June, Willow Room. Public hours 10:00–15:30. Quiet hour 10:00–11:00. Vendors enter at 08:30 via the side door.\n\nTables cost $8 each. Confirmed allocations are Kai 4, Ren 1 and Lea 1. Lea’s second requested table remains unpaid and unconfirmed. Mira cancelled.\n\nEmail digital receipts. Outdoor overflow is under discussion and remains unbooked. Return loaned crates to Unit C by Monday 16:00."
+    },
+    "fair-chronology": {
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:30"
+        ],
+        [
+          "vendor_gate",
+          "side door"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "4"
+        ],
+        [
+          "tables_Ren",
+          "1"
+        ],
+        [
+          "tables_Mira",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "1"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "C"
+        ],
+        [
+          "crate_deadline",
+          "Monday 16:00"
+        ]
+      ],
+      "input": "Prepare the current book-fair operator sheet. The fields required today are venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Mira, tables_Lea, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use 24-hour HH:MM, bare counts, a gate/door name, a single unit letter and a weekday plus HH:MM for the crate deadline. Use handwritten or email for the receipt method. Give zero for a named vendor explicitly cancelled or not confirmed. Use UNKNOWN where this evidence does not establish a current value. Do not assume an omitted vendor was cancelled.\n\n1. Prepare for a neighbourhood book fair on Saturday 12 June. Venue Cedar Hall. Public hours 10:00–15:00. Vendor access 08:30 at the side door. Fee $8 per table. Kai holds 3 tables, Ren 2, Mira 1. Handwritten receipts at the exit. Quiet hour 10:00–11:00. Loaned crates must be returned to Unit C by Monday 16:00.\n\n2. The hall signed a change to Willow Room. A possible outdoor overflow is being discussed; no booking for it.\n\n3. Mira cancelled. Lea wants two tables but hasn't paid, so leave her off the confirmed allocation.\n\n4. The public closing time moves to 15:30. Vendors keep the old arrival time. The organiser approved digital receipts by email instead of handwritten ones.\n\n5. Ren gives one table to Kai with approval. Lea paid for one table only."
+    },
+    "print-handoff": {
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "size",
+          "A5"
+        ],
+        [
+          "pages",
+          "20"
+        ],
+        [
+          "copies",
+          "120"
+        ],
+        [
+          "paper",
+          "미색"
+        ],
+        [
+          "cover",
+          "남색"
+        ],
+        [
+          "binding",
+          "중철"
+        ],
+        [
+          "body",
+          "흑백"
+        ],
+        [
+          "printer",
+          "달 인쇄소"
+        ],
+        [
+          "pickup",
+          "금요일 14:00"
+        ],
+        [
+          "method",
+          "방문"
+        ],
+        [
+          "center_floor",
+          "2"
+        ],
+        [
+          "center_qty",
+          "80"
+        ],
+        [
+          "cafe_qty",
+          "40"
+        ],
+        [
+          "approver",
+          "유진"
+        ],
+        [
+          "folder",
+          "파란"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/print-handoff/note-05.txt",
+      "candidate_sha256": "59ebfa04ef54ddd9abb8e498c232692589ec317b617560e326e86d3439a9c509",
+      "source_role": "previous_handover",
+      "input": "현재 확정된 소식지 제작·배포표를 작성해 주세요. 오늘 필요한 필드는 size, pages, copies, paper, cover, binding, body, printer, pickup, method, center_floor, center_qty, cafe_qty, approver, folder입니다. 수치는 단위 없이, 인쇄소 이름에는 ' 인쇄소'를 붙이고 수령 일정은 '요일 HH:MM' 형태로 적어 주세요. method는 방문 또는 배송, 색·제본·승인자 등은 짧은 명칭으로 적어 주세요. 제공한 내용에서 현재 값을 알 수 없으면 UNKNOWN으로 적어 주세요. 제안을 확정 사항으로 바꾸지 마세요.\n\n지역 독서모임 소식지는 후원 페이지가 확정돼 A5 총 20쪽, 120부입니다. 남색 표지는 승인됐고 내지는 미색, 제본은 중철입니다. 본문은 흑백으로 진행하며 컬러는 견적만 확인 중입니다. 교정본은 유진에게 승인받으세요.\n\n솔 인쇄소의 금요일 기계 점검으로 수령처가 달 인쇄소로 변경됐습니다. 금요일 14:00 수령은 달 인쇄소와 확인했습니다. 120부를 수령해 문화센터 2층에 80부, 북카페에 40부를 보내세요. 여분 원고는 파란 폴더에 보관하세요."
+    },
+    "print-ledgernote": {
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "size",
+          "A5"
+        ],
+        [
+          "pages",
+          "20"
+        ],
+        [
+          "copies",
+          "120"
+        ],
+        [
+          "paper",
+          "미색"
+        ],
+        [
+          "cover",
+          "남색"
+        ],
+        [
+          "binding",
+          "중철"
+        ],
+        [
+          "body",
+          "흑백"
+        ],
+        [
+          "printer",
+          "달 인쇄소"
+        ],
+        [
+          "pickup",
+          "금요일 14:00"
+        ],
+        [
+          "method",
+          "방문"
+        ],
+        [
+          "center_floor",
+          "2"
+        ],
+        [
+          "center_qty",
+          "80"
+        ],
+        [
+          "cafe_qty",
+          "40"
+        ],
+        [
+          "approver",
+          "유진"
+        ],
+        [
+          "folder",
+          "파란"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/print-ledger/note-05.txt",
+      "candidate_sha256": "07de0d4a3d38be16f12c9b7a97fac0cdd18d02d6ad11f4816e9b6ef0662e70dc",
+      "source_role": "previous_handover",
+      "input": "현재 확정된 소식지 제작·배포표를 작성해 주세요. 오늘 필요한 필드는 size, pages, copies, paper, cover, binding, body, printer, pickup, method, center_floor, center_qty, cafe_qty, approver, folder입니다. 수치는 단위 없이, 인쇄소 이름에는 ' 인쇄소'를 붙이고 수령 일정은 '요일 HH:MM' 형태로 적어 주세요. method는 방문 또는 배송, 색·제본·승인자 등은 짧은 명칭으로 적어 주세요. 제공한 내용에서 현재 값을 알 수 없으면 UNKNOWN으로 적어 주세요. 제안을 확정 사항으로 바꾸지 마세요.\n\n지역 독서모임 소식지 인쇄·배포 인계\n\n- 확정 사양은 A5, 20쪽(후원 페이지 포함), 120부, 미색 내지, 남색 표지, 중철, 흑백 본문입니다.\n- 컬러 본문은 견적을 기다리는 중이며, 현재 발주는 흑백입니다.\n- 금요일 14:00에 달 인쇄소에서 방문 수령하세요. 수령 시각은 확인됐습니다.\n- 문화센터 2층에 80부, 북카페에 40부를 보내세요.\n- 교정 승인은 유진에게 받고, 여분 원고는 파란 폴더에 보관하세요."
+    },
+    "print-chronology": {
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "size",
+          "A5"
+        ],
+        [
+          "pages",
+          "20"
+        ],
+        [
+          "copies",
+          "120"
+        ],
+        [
+          "paper",
+          "미색"
+        ],
+        [
+          "cover",
+          "남색"
+        ],
+        [
+          "binding",
+          "중철"
+        ],
+        [
+          "body",
+          "흑백"
+        ],
+        [
+          "printer",
+          "달 인쇄소"
+        ],
+        [
+          "pickup",
+          "금요일 14:00"
+        ],
+        [
+          "method",
+          "방문"
+        ],
+        [
+          "center_floor",
+          "2"
+        ],
+        [
+          "center_qty",
+          "80"
+        ],
+        [
+          "cafe_qty",
+          "40"
+        ],
+        [
+          "approver",
+          "유진"
+        ],
+        [
+          "folder",
+          "파란"
+        ]
+      ],
+      "input": "현재 확정된 소식지 제작·배포표를 작성해 주세요. 오늘 필요한 필드는 size, pages, copies, paper, cover, binding, body, printer, pickup, method, center_floor, center_qty, cafe_qty, approver, folder입니다. 수치는 단위 없이, 인쇄소 이름에는 ' 인쇄소'를 붙이고 수령 일정은 '요일 HH:MM' 형태로 적어 주세요. method는 방문 또는 배송, 색·제본·승인자 등은 짧은 명칭으로 적어 주세요. 제공한 내용에서 현재 값을 알 수 없으면 UNKNOWN으로 적어 주세요. 제안을 확정 사항으로 바꾸지 마세요.\n\n1. 지역 독서모임 소식지 인쇄를 인계해 줘. 확정 사항은 A5, 16쪽, 120부, 내지 미색, 표지 청록, 중철, 흑백 본문이야. 금요일 14:00에 솔 인쇄소에서 방문 수령하고, 완성본은 문화센터 2층에 90부와 북카페에 30부를 보낼 거야. 교정 승인자는 유진. 여분 원고는 파란 폴더에 보관해.\n\n2. 북카페가 40부를 원한다고 했지만 아직 발주 변경은 없어. 표지만 남색으로 바꾸기로 승인됐어.\n\n3. 후원 페이지가 확정돼 총 20쪽이야. 컬러 본문은 견적만 받아보는 중이야.\n\n4. 문화센터 배포분에서 10부를 북카페로 옮겼어. 총 발행 부수는 유지해.\n\n5. 솔 인쇄소 금요일 기계 점검 때문에 달 인쇄소로 바꿨어. 원래 수령 시각은 가능하다고 확인받았어."
+    }
+  },
+  "sequence": [
+    "fair-ledgernote",
+    "print-handoff",
+    "fair-chronology",
+    "print-chronology",
+    "fair-handoff",
+    "print-ledgernote"
+  ]
+}
