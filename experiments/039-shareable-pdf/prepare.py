@@ -5,9 +5,6 @@ import io
 import json
 import random
 from pathlib import Path
-import fitz
-from pypdf import PdfReader
-from PIL import Image
 
 STUDY=Path(__file__).resolve().parent
 TOPICS=[
@@ -24,6 +21,7 @@ def read(p):return json.loads(p.read_text(encoding="utf8"))
 def digest(b):return hashlib.sha256(b).hexdigest()
 def pdfbytes(book):return book.tobytes(garbage=4,deflate=True,no_new_id=True)
 def fixture(topic):
+    import fitz
     name,title,date,location,amount,public,internal=topic
     book=fitz.open()
     p=book.new_page(width=420,height=278)
@@ -37,9 +35,11 @@ def fixture(topic):
     book.close()
     return src
 def render(data):
+    import fitz
     with fitz.open(stream=data,filetype="pdf") as b:
         return b[0].get_pixmap(matrix=fitz.Matrix(2,2),alpha=False).tobytes("png")
 def variants(data,internal):
+    import fitz
     out={"original":data}
     for name in ("cover","removed"):
         with fitz.open(stream=data,filetype="pdf") as b:
@@ -61,6 +61,9 @@ def variants(data,internal):
     return out
 
 def collect(write):
+    import fitz
+    from pypdf import PdfReader
+    from PIL import Image
     rng=random.Random(39040)
     assets=STUDY/"files"
     if write:assets.mkdir(exist_ok=True)

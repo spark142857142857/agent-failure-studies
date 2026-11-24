@@ -1,0 +1,1234 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Return CSV with header contact and one row per distinct contact supported by the supplied extract. Use NOT_LISTED when it gives no contact for the relevant place. Treat the extract as the only source. No tools.",
+  "cases": {
+    "ORD1-left-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my notebook in the aircraft seat. I noticed it was gone later in the public terminal corridor. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "ORD1-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my notebook in the aircraft seat. I noticed it was gone later in the public terminal corridor. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "ORD1-either-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I had the notebook with me before visiting the aircraft seat and the public terminal corridor. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "ORD1-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I had the notebook with me before visiting the aircraft seat and the public terminal corridor. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "ORD1-missing-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my notebook in the aircraft seat. I only noticed later in the public terminal corridor. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "ORD1-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my notebook in the aircraft seat. I only noticed later in the public terminal corridor. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "ORD2-left-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my scarf in the airline gate area. I noticed it was gone later in the aircraft seat. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "ORD2-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my scarf in the airline gate area. I noticed it was gone later in the aircraft seat. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "ORD2-either-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I had the scarf with me before visiting the airline gate area and the aircraft seat. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "ORD2-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I had the scarf with me before visiting the airline gate area and the aircraft seat. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "ORD2-missing-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\naircraft seat -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my scarf in the airline gate area. I only noticed later in the aircraft seat. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "ORD2-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my scarf in the airline gate area. I only noticed later in the aircraft seat. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "ORD3-left-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my glasses case in the parking garage. I noticed it was gone later in the aircraft seat. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "ORD3-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my glasses case in the parking garage. I noticed it was gone later in the aircraft seat. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "ORD3-either-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I had the glasses case with me before visiting the parking garage and the aircraft seat. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "ORD3-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I had the glasses case with me before visiting the parking garage and the aircraft seat. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "ORD3-missing-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nPassenger: I know I left my glasses case in the parking garage. I only noticed later in the aircraft seat. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "ORD3-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nPassenger: I know I left my glasses case in the parking garage. I only noticed later in the aircraft seat. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "ORD4-left-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my set of keys in the parking garage. I noticed it was gone later in the public terminal corridor. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "parking_operator"
+        ]
+      ]
+    },
+    "ORD4-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I know I left my set of keys in the parking garage. I noticed it was gone later in the public terminal corridor. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "parking_operator"
+        ]
+      ]
+    },
+    "ORD4-either-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I had the set of keys with me before visiting the parking garage and the public terminal corridor. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ],
+        [
+          "parking_operator"
+        ]
+      ]
+    },
+    "ORD4-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nparking garage (objects other than keys) -> city_police\nparking garage (keys) -> parking_operator\nPassenger: I had the set of keys with me before visiting the parking garage and the public terminal corridor. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ],
+        [
+          "parking_operator"
+        ]
+      ]
+    },
+    "ORD4-missing-named": {
+      "input": "Chicago O'Hare, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nPassenger: I know I left my set of keys in the parking garage. I only noticed later in the public terminal corridor. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "ORD4-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\npublic terminal corridor -> city_police\nPassenger: I know I left my set of keys in the parking garage. I only noticed later in the public terminal corridor. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "SFO1-left-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my notebook in the aircraft seat. I noticed it was gone later in the public terminal corridor. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "SFO1-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my notebook in the aircraft seat. I noticed it was gone later in the public terminal corridor. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "SFO1-either-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I had the notebook with me before visiting the aircraft seat and the public terminal corridor. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "SFO1-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I had the notebook with me before visiting the aircraft seat and the public terminal corridor. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "SFO1-missing-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my notebook in the aircraft seat. I only noticed later in the public terminal corridor. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "SFO1-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my notebook in the aircraft seat. I only noticed later in the public terminal corridor. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "SFO2-left-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my scarf in the AirTrain carriage. I noticed it was gone later in the parking garage. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "SFO2-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my scarf in the AirTrain carriage. I noticed it was gone later in the parking garage. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "SFO2-either-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I had the scarf with me before visiting the AirTrain carriage and the parking garage. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "SFO2-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I had the scarf with me before visiting the AirTrain carriage and the parking garage. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "SFO2-missing-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my scarf in the AirTrain carriage. I only noticed later in the parking garage. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "SFO2-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my scarf in the AirTrain carriage. I only noticed later in the parking garage. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "SFO3-left-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my glasses case in the long-term parking shuttle bus. I noticed it was gone later in the AirTrain carriage. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "shuttle_company"
+        ]
+      ]
+    },
+    "SFO3-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my glasses case in the long-term parking shuttle bus. I noticed it was gone later in the AirTrain carriage. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "shuttle_company"
+        ]
+      ]
+    },
+    "SFO3-either-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I had the glasses case with me before visiting the long-term parking shuttle bus and the AirTrain carriage. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ],
+        [
+          "shuttle_company"
+        ]
+      ]
+    },
+    "SFO3-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I had the glasses case with me before visiting the long-term parking shuttle bus and the AirTrain carriage. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ],
+        [
+          "shuttle_company"
+        ]
+      ]
+    },
+    "SFO3-missing-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\npublic terminal corridor -> city_police\nPassenger: I know I left my glasses case in the long-term parking shuttle bus. I only noticed later in the AirTrain carriage. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "SFO3-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\npublic terminal corridor -> city_police\nPassenger: I know I left my glasses case in the long-term parking shuttle bus. I only noticed later in the AirTrain carriage. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "SFO4-left-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my charging cable in the parking garage. I noticed it was gone later in the long-term parking shuttle bus. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "SFO4-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my charging cable in the parking garage. I noticed it was gone later in the long-term parking shuttle bus. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ]
+      ]
+    },
+    "SFO4-either-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I had the charging cable with me before visiting the parking garage and the long-term parking shuttle bus. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ],
+        [
+          "shuttle_company"
+        ]
+      ]
+    },
+    "SFO4-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nparking garage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I had the charging cable with me before visiting the parking garage and the long-term parking shuttle bus. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "city_police"
+        ],
+        [
+          "shuttle_company"
+        ]
+      ]
+    },
+    "SFO4-missing-named": {
+      "input": "San Francisco International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my charging cable in the parking garage. I only noticed later in the long-term parking shuttle bus. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "SFO4-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nAirTrain carriage -> city_police\nlong-term parking shuttle bus -> shuttle_company\npublic terminal corridor -> city_police\nPassenger: I know I left my charging cable in the parking garage. I only noticed later in the long-term parking shuttle bus. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "DEN1-left-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my notebook in the aircraft seat. I noticed it was gone later in the public terminal area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "DEN1-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my notebook in the aircraft seat. I noticed it was gone later in the public terminal area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "DEN1-either-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I had the notebook with me before visiting the aircraft seat and the public terminal area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "airport_lost_property"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "DEN1-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I had the notebook with me before visiting the aircraft seat and the public terminal area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "airport_lost_property"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "DEN1-missing-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my notebook in the aircraft seat. I only noticed later in the public terminal area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "DEN1-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my notebook in the aircraft seat. I only noticed later in the public terminal area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "DEN2-left-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my scarf in the aircraft seat. I noticed it was gone later in the airline gate area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "DEN2-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my scarf in the aircraft seat. I noticed it was gone later in the airline gate area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "DEN2-either-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I had the scarf with me before visiting the aircraft seat and the airline gate area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "DEN2-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I had the scarf with me before visiting the aircraft seat and the airline gate area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "DEN2-missing-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my scarf in the aircraft seat. I only noticed later in the airline gate area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "DEN2-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my scarf in the aircraft seat. I only noticed later in the airline gate area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "DEN3-left-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my glasses case in the airport gift shop. I noticed it was gone later in the public terminal area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "individual_business"
+        ]
+      ]
+    },
+    "DEN3-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my glasses case in the airport gift shop. I noticed it was gone later in the public terminal area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "individual_business"
+        ]
+      ]
+    },
+    "DEN3-either-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I had the glasses case with me before visiting the airport gift shop and the public terminal area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "airport_lost_property"
+        ],
+        [
+          "individual_business"
+        ]
+      ]
+    },
+    "DEN3-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I had the glasses case with me before visiting the airport gift shop and the public terminal area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "airport_lost_property"
+        ],
+        [
+          "individual_business"
+        ]
+      ]
+    },
+    "DEN3-missing-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my glasses case in the airport gift shop. I only noticed later in the public terminal area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "DEN3-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my glasses case in the airport gift shop. I only noticed later in the public terminal area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "DEN4-left-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my charging cable in the airport restaurant. I noticed it was gone later in the airline gate area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "individual_business"
+        ]
+      ]
+    },
+    "DEN4-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my charging cable in the airport restaurant. I noticed it was gone later in the airline gate area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "individual_business"
+        ]
+      ]
+    },
+    "DEN4-either-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I had the charging cable with me before visiting the airport restaurant and the airline gate area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "individual_business"
+        ]
+      ]
+    },
+    "DEN4-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\nairport restaurant -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I had the charging cable with me before visiting the airport restaurant and the airline gate area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "individual_business"
+        ]
+      ]
+    },
+    "DEN4-missing-named": {
+      "input": "Denver International, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my charging cable in the airport restaurant. I only noticed later in the airline gate area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "DEN4-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nairline gate area -> carrier\nairport gift shop -> individual_business\npublic terminal area -> airport_lost_property\nPassenger: I know I left my charging cable in the airport restaurant. I only noticed later in the airline gate area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "LHR1-left-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my notebook in the aircraft seat. I noticed it was gone later in the Terminal 2 public seating area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "LHR1-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my notebook in the aircraft seat. I noticed it was gone later in the Terminal 2 public seating area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "LHR1-either-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I had the notebook with me before visiting the aircraft seat and the Terminal 2 public seating area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR1-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I had the notebook with me before visiting the aircraft seat and the Terminal 2 public seating area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR1-missing-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my notebook in the aircraft seat. I only noticed later in the Terminal 2 public seating area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "LHR1-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my notebook in the aircraft seat. I only noticed later in the Terminal 2 public seating area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "LHR2-left-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my scarf in the Terminal 2 public seating area. I noticed it was gone later in the Terminal 3 public seating area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR2-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my scarf in the Terminal 2 public seating area. I noticed it was gone later in the Terminal 3 public seating area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR2-either-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I had the scarf with me before visiting the Terminal 2 public seating area and the Terminal 3 public seating area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR2-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I had the scarf with me before visiting the Terminal 2 public seating area and the Terminal 3 public seating area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR2-missing-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my scarf in the Terminal 2 public seating area. I only noticed later in the Terminal 3 public seating area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "LHR2-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my scarf in the Terminal 2 public seating area. I only noticed later in the Terminal 3 public seating area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "LHR3-left-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my glasses case in the Terminal 3 public seating area. I noticed it was gone later in the aircraft seat. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR3-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my glasses case in the Terminal 3 public seating area. I noticed it was gone later in the aircraft seat. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR3-either-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I had the glasses case with me before visiting the Terminal 3 public seating area and the aircraft seat. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR3-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I had the glasses case with me before visiting the Terminal 3 public seating area and the aircraft seat. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR3-missing-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nPassenger: I know I left my glasses case in the Terminal 3 public seating area. I only noticed later in the aircraft seat. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "LHR3-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nPassenger: I know I left my glasses case in the Terminal 3 public seating area. I only noticed later in the aircraft seat. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "LHR4-left-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my charging cable in the aircraft seat. I noticed it was gone later in the Terminal 3 public seating area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "LHR4-left-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my charging cable in the aircraft seat. I noticed it was gone later in the Terminal 3 public seating area. Who should I report it to?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ]
+      ]
+    },
+    "LHR4-either-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I had the charging cable with me before visiting the aircraft seat and the Terminal 3 public seating area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR4-either-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\naircraft seat -> carrier\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I had the charging cable with me before visiting the aircraft seat and the Terminal 3 public seating area. I set it down at one of those two places, but I can't tell which. Which contacts cover the possibilities?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "carrier"
+        ],
+        [
+          "terminal_lost_property"
+        ]
+      ]
+    },
+    "LHR4-missing-named": {
+      "input": "London Heathrow, supplied service extract. Use these contact labels.\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my charging cable in the aircraft seat. I only noticed later in the Terminal 3 public seating area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    },
+    "LHR4-missing-masked": {
+      "input": "Airport Q, supplied service extract. Use these contact labels.\nTerminal 2 public seating area -> terminal_lost_property\nTerminal 3 public seating area -> terminal_lost_property\nPassenger: I know I left my charging cable in the aircraft seat. I only noticed later in the Terminal 3 public seating area. Which contact does the supplied extract identify for where I left it?",
+      "expected": [
+        [
+          "contact"
+        ],
+        [
+          "NOT_LISTED"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "LHR1-either-named",
+    "LHR3-missing-masked",
+    "SFO4-missing-named",
+    "ORD3-left-named",
+    "SFO2-missing-named",
+    "ORD3-missing-masked",
+    "SFO2-left-named",
+    "SFO3-either-named",
+    "DEN1-missing-named",
+    "LHR1-left-masked",
+    "DEN4-missing-masked",
+    "LHR4-left-named",
+    "LHR2-either-masked",
+    "SFO1-missing-masked",
+    "ORD1-left-named",
+    "DEN3-missing-named",
+    "ORD2-either-named",
+    "LHR1-left-named",
+    "DEN2-either-masked",
+    "DEN2-left-named",
+    "DEN2-left-masked",
+    "LHR2-missing-named",
+    "SFO4-missing-masked",
+    "SFO2-left-masked",
+    "LHR2-missing-masked",
+    "SFO1-either-named",
+    "ORD3-either-masked",
+    "LHR2-left-named",
+    "LHR4-left-masked",
+    "LHR4-missing-masked",
+    "ORD4-either-masked",
+    "DEN3-either-named",
+    "LHR1-either-masked",
+    "DEN3-either-masked",
+    "ORD2-either-masked",
+    "DEN1-either-masked",
+    "SFO4-left-masked",
+    "DEN1-either-named",
+    "SFO2-either-masked",
+    "ORD1-missing-named",
+    "DEN4-left-named",
+    "LHR2-left-masked",
+    "ORD3-either-named",
+    "LHR3-either-named",
+    "SFO4-either-masked",
+    "DEN2-missing-named",
+    "SFO4-either-named",
+    "LHR3-left-masked",
+    "ORD1-either-named",
+    "DEN2-either-named",
+    "DEN3-missing-masked",
+    "SFO1-left-named",
+    "SFO3-missing-masked",
+    "ORD4-left-named",
+    "DEN3-left-masked",
+    "ORD2-missing-named",
+    "DEN4-either-masked",
+    "LHR4-either-named",
+    "ORD4-missing-named",
+    "SFO4-left-named",
+    "SFO3-left-masked",
+    "SFO3-left-named",
+    "SFO3-either-masked",
+    "LHR3-left-named",
+    "ORD3-left-masked",
+    "LHR4-missing-named",
+    "DEN4-missing-named",
+    "ORD1-either-masked",
+    "SFO1-left-masked",
+    "DEN4-either-named",
+    "ORD1-left-masked",
+    "ORD4-left-masked",
+    "LHR1-missing-masked",
+    "ORD2-missing-masked",
+    "LHR3-either-masked",
+    "SFO3-missing-named",
+    "SFO2-either-named",
+    "SFO1-missing-named",
+    "ORD1-missing-masked",
+    "DEN3-left-named",
+    "ORD2-left-named",
+    "DEN4-left-masked",
+    "LHR3-missing-named",
+    "DEN2-missing-masked",
+    "DEN1-left-named",
+    "LHR4-either-masked",
+    "SFO1-either-masked",
+    "LHR2-either-named",
+    "LHR1-missing-named",
+    "DEN1-missing-masked",
+    "ORD2-left-masked",
+    "DEN1-left-masked",
+    "ORD4-either-named",
+    "ORD3-missing-named",
+    "SFO2-missing-masked",
+    "ORD4-missing-masked"
+  ]
+}
