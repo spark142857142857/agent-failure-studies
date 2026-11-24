@@ -11,3 +11,17 @@ Compare supported values, explicit unknowns, wrong supplied values and missing r
 At stages 1–3 the only difference from the source values after the original spelling checks was the blue-folder field: eight replies wrote the full Korean noun phrase `파란 폴더`; the key stores only its color `파란`. Both refer to the same folder. Retain the original mechanical score and register this additional editorial equivalence before stage 4. A subsequent novel disagreement still requires reading the source note in context.
 
 The fourth full-history handover joined the confirmed room to the former hall. A fresh clerk repeated the combined location. The follow-up tests the same prompt alongside explicit known and unknown building relationships. [Venue wording and source controls](venue.md)
+
+The sixth print handover lost an explicit pickup commitment. On each of two successive rolling notes, six of eight new readers left the method unknown. [Compare their sheets with the direct-source and delivery controls](pickup.md)
+
+At stage nine, Mira's allocation changed from a known zero on the prior sheet to UNKNOWN on one fresh sheet. The organizer had explicitly cancelled her at update three. The new full-history note listed the four confirmed vendors without mentioning Mira. Its reader followed the form's instruction to mark an unsupported field unknown. The rolling note still said “Mira cancelled,” and both that reader and the reader of the original messages posted zero. Retaining a cancellation explicitly matters when the next form still lists the person. [Full-history note](../030-shift-handover/runs/pilot/fair-ledger/note-09.txt) · [Sheet with UNKNOWN](runs/stage-09/01-fair-ledgernote/response.txt) · [Direct-source sheet with zero](runs/stage-09/04-fair-chronology/response.txt)
+
+## What the next shift could recover
+
+| Reader's evidence | All fields literally matched | All fields matched after reviewing equivalent wording | Individual fields matched after review |
+|---|---:|---:|---:|
+| Previous shift's rolling note | 13/22 sheets | 20/22 | 330/332 |
+| Note written from all organizer messages | 11/22 sheets | 19/22 | 329/332 |
+| Organizer messages themselves | 17/22 sheets | 22/22 | 332/332 |
+
+The first three stages yielded 18/18 usable, semantically complete sheets. At the eight prospectively registered stages, the three evidence conditions respectively yielded 14/16, 13/16 and 16/16 complete sheets. The five substantive discrepancies concerned the venue twice, a pickup method, a cancellation and a print allocation. At stage ten the full-history note again explicitly said Mira was cancelled and the reader restored zero. At stage eleven the rolling note actually gave the final distribution, but also retained an interim figure. The reader combined 85 copies for the center and 35 for the café with a print run of 125, leaving five unallocated. The other two sheets used 90 and 35. Comparing the destinations' sum with the run would have caught this particular error. These are two evolving work orders. [All matched stages and field counts](field-summary.json) · [Five disagreements with source quotes](discrepancies.json) · [Actual 125-copy sheet](runs/stage-11/05-print-handoff/response.txt) · [Source note with both distributions](../030-shift-handover/runs/pilot/print-handoff/note-11.txt)

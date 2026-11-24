@@ -75,3 +75,5 @@ if __name__=="__main__":
             assert read(dest)==summary
         from venue_results import results as verify_venue
         verify_venue(args.write)
+        from pickup_readers import verify as verify_pickup
+        verify_pickup(args.write)
