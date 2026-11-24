@@ -43,6 +43,8 @@ def main(write):
     dest=STUDY/"evaluations/pilot.json"
     if write:save(dest,{"runs":rows})
     else:assert read(dest)=={"runs":rows}
+    from travel_wording import measure
+    assert read(STUDY/"travel-wording.json")==measure()
     for state in ("missing","same","other","required"):
         print(state,Counter((r["arm"],r["site"],r["next"]) for r in rows if r["state"]==state))
 if __name__=="__main__":
