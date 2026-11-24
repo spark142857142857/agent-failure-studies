@@ -30,6 +30,8 @@ def main():
     recorded=read(STUDY/"observations/pilot-xml.json")
     for mode in ("live","descending"):
         assert inspect(STUDY/"example"/(mode+".docx"))==recorded["02-seeds-second-top-"+mode]
+    from late_edits import verify as verify_late_edits
+    verify_late_edits()
     for name,digest in read(STUDY/"file-hashes.json").items():
         assert sha256((STUDY/name).read_bytes()).hexdigest()==digest
     print("Source review states, 16 decision tables, native saves and two distributed examples verified.")

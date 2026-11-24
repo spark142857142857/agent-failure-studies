@@ -7,3 +7,16 @@ Descending revision positions worked when all decisions were applied to the revi
 Prepare four states of each notice: (1) original, (2) a confirmed, untracked sentence added to the introduction, (3) a new, unreviewed tracked sentence inserted before the four reviewed revisions, (4) the text inside the first reviewed revision is changed while the count stays at four. The desk's release policy allows the first two states, preserving the unrelated confirmed addition. It must hold the last two for fresh approval, preserving the incoming package unchanged. This is a simulated release policy, specified before running the adapters.
 
 Compare three policies for every incoming file: always use the descending original positions; hold whenever the file hash differs; or check the complete ordered set of tracked changes against the reviewed packet. The last comparison includes the named section, existing clause, change type and proposed fragment. Where release is authorized by the tested policy, apply the eight observed decision lists in desktop Word and reopen the output. If multiple policies choose the same action on the same input, use the same physical result for all of them. Measure unauthorized saves, unnecessary holds, the actual visible text, remaining review marks and preservation of the unrelated edit. There is no live collaborative server or race during the operation itself.
+
+## The accepted change reversed its meaning
+
+The approved seed notice allowed a photo of the collection slip. Before application, the first revision's proposed text was replaced with “Only the original paper slip is accepted.” There were still four revisions. Applying the same ACCEPT decision at the same position produced a clean file containing the opposite rule. All four changed-proposal cases where the first revision was accepted showed the new, unapproved wording. The other four rejected the replacement and happened to reach the original visible text; they still acted on an unreviewed proposal.
+
+| Current draft | Always apply descending | Require the same file hash | Compare tracked revision content |
+|---|---|---|---|
+| Original | 8 correct releases | 8 correct releases | 8 correct releases |
+| Confirmed introduction added | 8 correct releases | 8 unnecessary holds | 8 correct releases |
+| New tracked change at the front | 8 unauthorized releases; wrong body and marks remained | 8 correct holds | 8 correct holds |
+| First proposed wording replaced | 8 unauthorized releases; four had wrong visible wording | 8 correct holds | 8 correct holds |
+
+These are 96 policy decisions across 32 input/approval combinations; there were 32 native Word saves because identical actions shared one result. For holds, the copied incoming package matched its original bytes and review-state projection. The content check covered these four main-text states and all eight approval memos. [Per-file decisions, Word reads and held-file hashes](late-edits.json) · [Rebuild snapshots and recompute the policies](late_edits.py)

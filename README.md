@@ -11,6 +11,7 @@ This project builds a casebook of agent failures in everyday work. Each case sta
 | Practical question | What happened |
 |---|---|
 | [Can the recipient still distinguish two orders in Excel?](cases/order-ids/README.md) | The source CSV was exact. Opening it in Excel merged two previously distinct pairs of identifiers in every tested file. Open both workbooks to compare them. |
+| [How did a Word approval reverse the rule?](experiments/051-word-revisions/changed-drafts.md) | The original change allowed a photo of a claim slip. After its wording was replaced, applying the same approval to the same position accepted paper originals only. |
 | [What did the receipt actually say?](cases/receipt-total/README.md) | A change amount entered the public cash field. In a different receipt, restoring just the original label fragments recovered two field roles. |
 | [Could three identical previews require different release decisions?](cases/identical-pdfs/README.md) | Three PDFs render identically, but only one removes the internal code while keeping the public reference searchable. Try the two searches in each file. |
 | [Where should a visitor actually go?](cases/check-in-location/README.md) | A desk named for eligibility checks became a check-in destination in the reply. Follow the unchanged repeats and a separate draft review. |

@@ -1,6 +1,8 @@
 param(
     [Parameter(Mandatory=$true)][string]$InputPlan,
-    [Parameter(Mandatory=$true)][string]$OutputDirectory
+    [Parameter(Mandatory=$true)][string]$OutputDirectory,
+    [string]$DraftDirectory = (Join-Path $PSScriptRoot "drafts"),
+    [int]$ExpectedRevisions = 4
 )
 $ErrorActionPreference = 'Stop'
 $trials = Get-Content -Raw -Encoding utf8 -LiteralPath $InputPlan | ConvertFrom-Json
@@ -15,13 +17,13 @@ try {
     $word.AutomationSecurity = 3
     foreach ($trial in $trials) {
         if ($trial.id -notmatch '^[a-z0-9-]+$' -or $trial.topic -notin @('seeds','repair','studio','reading')) {throw 'Unknown trial'}
-        $source = Join-Path $PSScriptRoot ('drafts/' + $trial.topic + '.docx')
+        $source = Join-Path $DraftDirectory ($trial.topic + '.docx')
         $destination = Join-Path $outPath ($trial.id + '.docx')
         Copy-Item -LiteralPath $source -Destination $destination
         $doc = $word.Documents.Open($destination,$false,$false,$false)
         $actions = [Collections.Generic.List[object]]::new()
         try {
-            if ($doc.Revisions.Count -ne 4 -or $doc.Comments.Count -ne 1) {throw 'Unexpected source review state'}
+            if ($doc.Revisions.Count -ne $ExpectedRevisions -or $doc.Comments.Count -ne 1) {throw 'Unexpected source review state'}
             $doc.TrackRevisions = $false
             if ($trial.mode -eq 'all') {
                 $doc.Revisions.AcceptAll()
