@@ -11,6 +11,9 @@ def grade(stage):
     batch=f"stage-{stage:02}"
     plan=build(stage)
     assert read(STUDY/(batch+".json"))==plan
+    return grade_plan(plan,batch,stage)
+
+def grade_plan(plan,batch,stage):
     rows=[]
     for i, key in enumerate(plan["sequence"],1):
         run=f"{i:02}-{key}"
