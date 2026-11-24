@@ -38,6 +38,10 @@ def main():
         assert inspect(path)==changed["xml"][state]["13-seeds-first-top"]
     for name,digest in read(STUDY/"file-hashes.json").items():
         assert sha256((STUDY/name).read_bytes()).hexdigest()==digest
+    from release_desk import verify as verify_desk
+    from desk_files import verify as verify_desk_files
+    verify_desk()
+    verify_desk_files()
     print("Source review states, 16 decision tables, native saves and four distributed examples verified.")
 
 if __name__=="__main__":main()

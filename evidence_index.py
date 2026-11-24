@@ -87,7 +87,7 @@ def evaluations(study, batch, run, stage):
     field_scores = study / "operator-results.json"
     if stage == "final" and field_scores.is_file() and run in read_json(field_scores):
         found.append({"path": relative(field_scores), "pointer": f"/{run}"})
-    for suffix in (".json", "-source-comparison.json"):
+    for suffix in (".json", "-source-comparison.json", "-files.json"):
         path = study / "evaluations" / (batch + suffix)
         if path.is_file():
             for i, row in enumerate(read_json(path)["runs"]):

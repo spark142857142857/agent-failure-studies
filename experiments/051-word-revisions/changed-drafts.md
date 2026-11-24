@@ -39,3 +39,5 @@ python late_edits.py replay $reviewRun
 ```
 
 A fresh rebuild reproduced all 16 input hashes. Running the PowerShell sequence on the same installed Word build produced 32 new saves and matched all 96 recorded decisions, including the unnecessary holds and unauthorized releases. This replay uses the original eight answers again.
+
+A follow-up put the release decision in the operator's hands. With a changed file and four unchanged decision numbers, all 16 operators who lacked the approved wording retrieved the reviewed copy. When the old pane was present, the benign and substituted cases separated. [Release-desk replies and Word saves](desk.md)
