@@ -72,7 +72,8 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [047 · Avoid an unnecessary trip](experiments/047-avoid-extra-visit/README.md) | One of eight missing-site messages directed an unnecessary trip with the source reminder, zero with the travel reminder. Both kept all eight required visits. |
 | [048 · Write a reusable refund query](experiments/048-refund-query/README.md) | All six queries matched 11,264 rows. A per-line negative control lost 14 invoice links, leaving nine credits falsely unmatched. |
 | [049 · Change one recurring meeting](experiments/049-recurring-calendar/README.md) | All 32 files produced the correct active agenda in two readers. A damaged occurrence ID produced different agendas between readers. |
-| [050 · Verify a prefilled expense posting](experiments/050-prefilled-receipts/README.md) | Three draft states on 36 real receipts from a separate partition. Collection in progress. |
+| [050 · Verify a prefilled expense posting](experiments/050-prefilled-receipts/README.md) | All 36 seeded posting errors were corrected, including copied amounts and one-digit changes. All 72 matched empty or correct controls also passed. |
+| [051 · Apply approved Word revisions](experiments/051-word-revisions/README.md) | Apply model decision tables to Word notices and reopen each saved copy. Native file checks in progress. |
 
 ## Replay the evidence
 

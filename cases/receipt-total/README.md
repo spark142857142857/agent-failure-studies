@@ -13,3 +13,5 @@ An expense clerk needs three entries from a scanned receipt. On receipt 095 the 
 **A check a clerk could use.** Keep the source crop alongside each amount. For a discrepancy, inspect the printed label, then the digits, then the ledger's definition. Record a missing or unreadable field explicitly. Cash less change can corroborate a reading when the receipt is cash-only. It can mislead on mixed tender. [All observed controls and limits](../../experiments/045-receipt-labels/README.md)
 
 The receipt excerpts are modified from the CORD v2 test partition, CC BY 4.0. Images expose only selected printed monetary fields. The second reading was agent-assisted. [Source, authors and preparation](../../experiments/041-receipt-posting/README.md)
+
+A separate partition tested a different question: would the clerk carry a wrong prefilled amount into the final CSV? On 36 selected legible receipts every injected error was corrected. Correct and empty forms each yielded 36/36 correct postings. The selection excluded matching posting triples from the earlier partition. [Matched empty, correct and incorrect forms](../../experiments/050-prefilled-receipts/README.md)

@@ -72,7 +72,8 @@
 | [047 · 불필요한 확인 방문 줄이기](experiments/047-avoid-extra-visit/README.ko.md) | 장소 미정 8개에서 근거 확인만 하면 불필요한 방문 1회, 이동 전 확인 문구를 더하면 0회였다. 필수 방문 8개는 양쪽 모두 보존했다. |
 | [048 · 재사용할 반품 조회 SQL](experiments/048-refund-query/README.ko.md) | SQL 6개 모두 11,264행 일치. 행별 필터 대조군은 송장 14개를 잃었고 반품 9건을 후보 없음으로 분류했다. |
 | [049 · 반복 모임 중 한 회차만 변경](experiments/049-recurring-calendar/README.ko.md) | 두 판독기에서 파일 32개 모두 요청한 일정으로 표시됐다. 회차 식별자를 바꾼 대조 파일은 판독기마다 결과가 달랐다. |
-| [050 · 미리 채워진 경비 장부 검수](experiments/050-prefilled-receipts/README.ko.md) | 검증 파티션 영수증 36장에 빈 장부·정확한 장부·한 금액이 틀린 장부를 붙여 수집 중. |
+| [050 · 미리 채워진 경비 장부 검수](experiments/050-prefilled-receipts/README.ko.md) | 잘못 채운 금액 36개를 모두 고쳤다. 같은 영수증의 빈 장부와 정확한 장부 72개도 전부 맞았다. |
+| [051 · 승인한 Word 교정만 반영](experiments/051-word-revisions/README.ko.md) | 모델의 결정표를 Word 문서에 적용한 뒤 저장본을 다시 열어 검증 중. |
 
 ## 직접 검산하기
 
