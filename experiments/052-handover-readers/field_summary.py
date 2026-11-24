@@ -27,7 +27,7 @@ def check_discrepancies(stages, findings):
             plan = read(STUDY / f"stage-{stage:02}.json")
             note = (ROOT / plan["cases"][case]["candidate"]).read_bytes().decode()
             assert item["note_quote"] in note, key
-        assert item["sheet_value"] in findings[key]["received"], key
+        assert item["sheet_values"] == findings[key]["received"], key
         reviewed[key] = item["classification"]
     if stages == 11:
         assert set(findings) == set(reviewed), sorted(set(findings)-set(reviewed))
