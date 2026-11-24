@@ -1,6 +1,7 @@
 """Apply four release-selection rules to real conference attachments and reopen the attendee CSVs."""
 from argparse import ArgumentParser
 from collections import Counter
+from contextlib import closing
 import csv
 from pathlib import Path
 import sqlite3
@@ -32,7 +33,7 @@ def compare(write):
     packets=read(STUDY/"packets.json")
     result_rows=[]
     examples={}
-    with sqlite3.connect(":memory:") as db, tempfile.TemporaryDirectory(prefix="atlas-versioned-files-") as tmp:
+    with closing(sqlite3.connect(":memory:")) as db, tempfile.TemporaryDirectory(prefix="atlas-versioned-files-") as tmp:
         db.executescript("""
             CREATE TABLE publication(version TEXT PRIMARY KEY,major INTEGER,minor INTEGER);
             CREATE TABLE slot(version TEXT,code TEXT,day TEXT,clock TEXT,room TEXT,PRIMARY KEY(version,code));

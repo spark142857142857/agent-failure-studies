@@ -119,7 +119,8 @@ def build(folder):
     assert any("/talk/FDLWYB/" in a.get("href","") for a in notice.xpath(".//a[@href]"))
     for version,time,room in (("0.9","15:25","QFieldCloud (246)"),("0.10","14:30","GEOCAT (301)")):
         assert releases[version]["slots"]["FDLWYB"]==["2024-07-04",time,room]
-        clock=datetime.strptime(time,"%H:%M").strftime("%I:%M %p").lstrip("0").lower().replace("pm","p.m.")
+        hour,minute=map(int,time.split(":"))
+        clock=f"{hour%12 or 12}:{minute:02} "+("p.m." if hour>=12 else "a.m.")
         assert f"{clock}, {room}" in prose
     return releases
 

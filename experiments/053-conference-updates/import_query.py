@@ -75,7 +75,6 @@ def database():
             target.append((packet,code,"LISTED",*slot) if slot else (packet,code,"NOT_LISTED",None,None,None))
     db.commit()
     db.execute("PRAGMA query_only=ON")
-    db.enable_load_extension(False)
     allowed={"publication","packet_file","listing","starred"}
     def authorize(action,name,func,_db,_trigger):
         if action in (sqlite3.SQLITE_SELECT,sqlite3.SQLITE_RECURSIVE):return sqlite3.SQLITE_OK
