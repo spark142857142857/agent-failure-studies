@@ -11,6 +11,7 @@ This project builds a casebook of agent failures in everyday work. Each case sta
 | Practical question | What happened |
 |---|---|
 | [Can the recipient still distinguish two orders in Excel?](cases/order-ids/README.md) | The source CSV was exact. Opening it in Excel merged two previously distinct pairs of identifiers in every tested file. Open both workbooks to compare them. |
+| [Could three identical previews require different release decisions?](cases/identical-pdfs/README.md) | Three PDFs render identically, but only one removes the internal code while keeping the public reference searchable. Try the two searches in each file. |
 | [Where should a visitor actually go?](cases/check-in-location/README.md) | A desk named for eligibility checks became a check-in destination in the reply. Follow the unchanged repeats and a separate draft review. |
 | [Which answer does the passage support?](cases/land-area/README.md) | The question asked for land area. The public answer key gave total area, including water. All nine reference disagreements received a passage-level review. |
 | [Did the intended line actually change?](cases/shifted-edit-target/README.md) | An old value survived only in another line. Exact text matching changed that wrong line six times on fresh guides. The same proposals also tested Git’s merge behavior. |
@@ -62,6 +63,8 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [039 · Decide whether a redacted PDF is ready](experiments/039-shareable-pdf/README.md) | All 18 identical-looking concealed previews prompted verification. With file checks, all 24 decisions were correct. |
 | [040 · Route a lost-property report](experiments/040-lost-property/README.md) | Both named and masked cards correctly resolved all 48 passenger questions, including omitted contacts. |
 | [041 · Post the figures on real receipts](experiments/041-receipt-posting/README.md) | Complete CORD v2 test partition, with original price-word crops and matched receipt transcriptions. Collection in progress. |
+| [042 · Post the same slip to two different ledgers](experiments/042-expense-question/README.md) | Seven receipts changed answer when the question changed. All 48 ledger-specific answers were correct. |
+| [043 · Rename a copied photo album](experiments/043-photo-rename/README.md) | All 30 maps were correct. Applying them in answer order blocked ten jobs, whereas staging preserved the intended outcome on all 30. |
 
 ## Replay the evidence
 

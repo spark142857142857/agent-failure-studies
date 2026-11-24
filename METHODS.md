@@ -28,3 +28,9 @@ The Excel study applied six model formulas to 32 rows each. Six model turns gene
 Preserve the score against an external key before adding editorial interpretation. For Jacksonville land area the published score counts the response as wrong, and the passage-level reading explains which named quantity the response selected. [Reference disagreement](cases/land-area/README.md)
 
 Model names and effort levels are the settings requested from the CLI. Local checks compare those settings with the registered plan. These records do not measure quota consumption or independently attest to the service’s internal model routing.
+
+## Follow information through a handoff
+
+A correct text response can turn into an unusable delivery. Preserve the response bytes, open the file in the receiving application, save and reopen it, and check a property the recipient needs. Distinguish a changed display from changed stored data. In the order export, two original strings became the very same numeric cell value. In the PDF review, three pages rendered identically but file searches disagreed. The PDF counterexamples were deliberately constructed; the reviewer recognized the limits of each preview. [Excel comparison](cases/order-ids/README.md) · [PDF comparison](cases/identical-pdfs/README.md)
+
+A fresh conversation can receive a previous operator's words without inheriting that operator's chat. The workday handover records link to the source note and hash the exact next request. By contrast the full-source arm receives the chronological user updates. Each pair has the same wall-clock schedule. This contrast tests access to original information at a handover. [Working-day protocol](experiments/030-shift-handover/README.md)
