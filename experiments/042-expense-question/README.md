@@ -1,0 +1,7 @@
+# 042 · What did the customer pay, or what total is actually printed?
+
+English · [한국어](README.ko.md)
+
+In the first receipt block, the CORD key called a subtotal the total. A clerk transcribing a labeled field and a clerk reconciling a cash drawer have different evidence requirements. Use 12 purposively selected, prelisted original CORD excerpts covering explicit totals, missing change, missing totals, a zero, two displays of the same cash tender, a disagreement in the public labels and an empty amount block. The sample includes the triggering example; this is a diagnostic follow-up, not a prevalence estimate.
+
+Show the identical excerpt with two different ledger instructions. The first accepts a separately printed final total. The second accepts only cash tendered less change with both fields explicitly present. An omitted change cannot be treated as zero. Cash amounts in this controlled question represent one tender. Compare scans and transcriptions, 48 fresh requests in total. The [prospective clerk's key](prepare.py) is independent of the published grand-total classification. The source and OCR transcription come from [the original receipt study and attribution](../041-receipt-posting/README.md). Repeat up to the first three cases where changing the rule should change the answer and a response instead follows the other rule. Include both rules and both presentations in each matched repeat. [Registered tasks](pilot.json)

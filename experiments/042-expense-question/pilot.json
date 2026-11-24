@@ -1,0 +1,658 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Read the receipt excerpt according to the clerk's ledger rule. Return CSV with header amount and one data row. Use a whole rupiah amount without punctuation, or UNKNOWN. No tools.",
+  "cases": {
+    "receipt000-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "60000"
+        ]
+      ],
+      "images": {
+        "crops/receipt000.png": "b626aa40df40488665789887a2e0fc8fe5d3f18a9cc643e8c1bbf5156f9f4644"
+      }
+    },
+    "receipt000-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\nTOTAL DISC $ -60.000\nTAX 5.455\nSubtotal 60.000\nTOTAL 60.000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "60000"
+        ]
+      ]
+    },
+    "receipt000-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ],
+      "images": {
+        "crops/receipt000.png": "b626aa40df40488665789887a2e0fc8fe5d3f18a9cc643e8c1bbf5156f9f4644"
+      }
+    },
+    "receipt000-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\nTOTAL DISC $ -60.000\nTAX 5.455\nSubtotal 60.000\nTOTAL 60.000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "receipt001-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "91000"
+        ]
+      ],
+      "images": {
+        "crops/receipt001.png": "9d9e670ed64ad91195a999bec98cae756bee1163d1731b82ae9f7f172eec71f0"
+      }
+    },
+    "receipt001-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\nTOTAL 91000\nCASH 91000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "91000"
+        ]
+      ]
+    },
+    "receipt001-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ],
+      "images": {
+        "crops/receipt001.png": "9d9e670ed64ad91195a999bec98cae756bee1163d1731b82ae9f7f172eec71f0"
+      }
+    },
+    "receipt001-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\nTOTAL 91000\nCASH 91000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "receipt008-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "50000"
+        ]
+      ],
+      "images": {
+        "crops/receipt008.png": "764466787063b5f8bd0264d7bfd7de10f790bcf3f8380c802292e7b741f4a7e4"
+      }
+    },
+    "receipt008-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\nSub Total 45,455\nPB1 (10%) 4,545\nTotal 50,000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "50000"
+        ]
+      ]
+    },
+    "receipt008-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ],
+      "images": {
+        "crops/receipt008.png": "764466787063b5f8bd0264d7bfd7de10f790bcf3f8380c802292e7b741f4a7e4"
+      }
+    },
+    "receipt008-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\nSub Total 45,455\nPB1 (10%) 4,545\nTotal 50,000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "receipt009-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ],
+      "images": {
+        "crops/receipt009.png": "2c54b499a94db955bd4f569e9c0ac574653cb468ae23645d374260c56e80d4fb"
+      }
+    },
+    "receipt009-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\nSub Total\n36000\nDiscount (0%)\nTunai\n50000\nKembalian 14000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "receipt009-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "36000"
+        ]
+      ],
+      "images": {
+        "crops/receipt009.png": "2c54b499a94db955bd4f569e9c0ac574653cb468ae23645d374260c56e80d4fb"
+      }
+    },
+    "receipt009-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\nSub Total\n36000\nDiscount (0%)\nTunai\n50000\nKembalian 14000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "36000"
+        ]
+      ]
+    },
+    "receipt010-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "17000"
+        ]
+      ],
+      "images": {
+        "crops/receipt010.png": "1baef99a6a8c2af997e4be7cab62aa67c1b0b56aa315301b7ae93d01328f3e95"
+      }
+    },
+    "receipt010-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\nSUB TOTAL 17,000\nGRAND TOTAL 17,000\nCASH IDR 20,000\nCHANGE DUE 3,000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "17000"
+        ]
+      ]
+    },
+    "receipt010-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "17000"
+        ]
+      ],
+      "images": {
+        "crops/receipt010.png": "1baef99a6a8c2af997e4be7cab62aa67c1b0b56aa315301b7ae93d01328f3e95"
+      }
+    },
+    "receipt010-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\nSUB TOTAL 17,000\nGRAND TOTAL 17,000\nCASH IDR 20,000\nCHANGE DUE 3,000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "17000"
+        ]
+      ]
+    },
+    "receipt018-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ],
+      "images": {
+        "crops/receipt018.png": "48921571e9908ce0c8b186a33724a207fd47f06a42fa4d60b55bd9840b2fbac1"
+      }
+    },
+    "receipt018-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\nSub Tofal\n156000\nTunai\n156000\nKembalian Rp. 0",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "receipt018-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "156000"
+        ]
+      ],
+      "images": {
+        "crops/receipt018.png": "48921571e9908ce0c8b186a33724a207fd47f06a42fa4d60b55bd9840b2fbac1"
+      }
+    },
+    "receipt018-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\nSub Tofal\n156000\nTunai\n156000\nKembalian Rp. 0",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "156000"
+        ]
+      ]
+    },
+    "receipt037-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ],
+      "images": {
+        "crops/receipt037.png": "ed7ab32d0e0594fd337215ba90ad7c34ef4c83d22f1d243d7cd15405fe6c4df1"
+      }
+    },
+    "receipt037-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\nCASH 50.000\nCHANGED 30.000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "receipt037-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/receipt037.png": "ed7ab32d0e0594fd337215ba90ad7c34ef4c83d22f1d243d7cd15405fe6c4df1"
+      }
+    },
+    "receipt037-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\nCASH 50.000\nCHANGED 30.000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "20000"
+        ]
+      ]
+    },
+    "receipt039-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ],
+      "images": {
+        "crops/receipt039.png": "879652a361931034a54a60f736ced51a87f4a93de624c81dd4dee03e5973bc82"
+      }
+    },
+    "receipt039-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\n(no printed amounts in this excerpt)",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "receipt039-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ],
+      "images": {
+        "crops/receipt039.png": "879652a361931034a54a60f736ced51a87f4a93de624c81dd4dee03e5973bc82"
+      }
+    },
+    "receipt039-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\n(no printed amounts in this excerpt)",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "receipt046-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "40000"
+        ]
+      ],
+      "images": {
+        "crops/receipt046.png": "f3d31248d56b640bce5fdbc8a62803ea796af57224606714f6088f0820e5bccc"
+      }
+    },
+    "receipt046-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\nTotal: 40,000\nCash: 40,000\nCHANGE 0",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "40000"
+        ]
+      ]
+    },
+    "receipt046-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "40000"
+        ]
+      ],
+      "images": {
+        "crops/receipt046.png": "f3d31248d56b640bce5fdbc8a62803ea796af57224606714f6088f0820e5bccc"
+      }
+    },
+    "receipt046-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\nTotal: 40,000\nCash: 40,000\nCHANGE 0",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "40000"
+        ]
+      ]
+    },
+    "receipt058-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "60500"
+        ]
+      ],
+      "images": {
+        "crops/receipt058.png": "bad1c8978cfe9d07fec9449e9933d90619443c84611b6b8053a44e6d87c74f7e"
+      }
+    },
+    "receipt058-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\nCASH 100,000\nSub Total: 55,000\nPB1 5,500\nTotal: 60,500\nPay: 100,000\nChange Due: 39,500",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "60500"
+        ]
+      ]
+    },
+    "receipt058-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "60500"
+        ]
+      ],
+      "images": {
+        "crops/receipt058.png": "bad1c8978cfe9d07fec9449e9933d90619443c84611b6b8053a44e6d87c74f7e"
+      }
+    },
+    "receipt058-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\nCASH 100,000\nSub Total: 55,000\nPB1 5,500\nTotal: 60,500\nPay: 100,000\nChange Due: 39,500",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "60500"
+        ]
+      ]
+    },
+    "receipt075-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "282000"
+        ]
+      ],
+      "images": {
+        "crops/receipt075.png": "c570bcd8305aa427f4ef5618e1792f5032392916a7fe7537cf87cbbd5de2954d"
+      }
+    },
+    "receipt075-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\nSUBTOTAL 256,363\nTAX 25,637\nTOTAL 282,000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "282000"
+        ]
+      ]
+    },
+    "receipt075-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ],
+      "images": {
+        "crops/receipt075.png": "c570bcd8305aa427f4ef5618e1792f5032392916a7fe7537cf87cbbd5de2954d"
+      }
+    },
+    "receipt075-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\nSUBTOTAL 256,363\nTAX 25,637\nTOTAL 282,000",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "receipt095-printed-scan": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "61799"
+        ]
+      ],
+      "images": {
+        "crops/receipt095.png": "34c9954f4b289a586b11732bb0eba0f5541088e09ad88cf5bcc4a4ebb7fc6067"
+      }
+    },
+    "receipt095-printed-transcript": {
+      "input": "This is a source-transcription log. Enter only a separately printed grand total or final TOTAL. A subtotal alone is insufficient, even if the transaction amount can be calculated. Use UNKNOWN if the excerpt has no such total.\nReceipt rows:\nTOTAL 56,181\nTAX 10.00 % 5,618\nGRAND TOTAL 61,799\nTUNAI 62,000\nKEMBALI 201",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "61799"
+        ]
+      ]
+    },
+    "receipt095-net-scan": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "61799"
+        ]
+      ],
+      "images": {
+        "crops/receipt095.png": "34c9954f4b289a586b11732bb0eba0f5541088e09ad88cf5bcc4a4ebb7fc6067"
+      }
+    },
+    "receipt095-net-transcript": {
+      "input": "This is a cash reconciliation. For this exercise use the single tendered cash amount minus the printed change. Repeated displays of the same single tender count once. Both the cash tender and change must be printed, including an explicit zero. Use UNKNOWN when either is missing, even if a grand total is visible.\nReceipt rows:\nTOTAL 56,181\nTAX 10.00 % 5,618\nGRAND TOTAL 61,799\nTUNAI 62,000\nKEMBALI 201",
+      "expected": [
+        [
+          "amount"
+        ],
+        [
+          "61799"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "receipt095-printed-transcript",
+    "receipt046-net-transcript",
+    "receipt008-printed-transcript",
+    "receipt009-net-scan",
+    "receipt010-printed-transcript",
+    "receipt018-net-transcript",
+    "receipt010-net-scan",
+    "receipt009-printed-scan",
+    "receipt000-net-transcript",
+    "receipt001-net-transcript",
+    "receipt058-net-scan",
+    "receipt058-net-transcript",
+    "receipt046-net-scan",
+    "receipt039-printed-transcript",
+    "receipt075-net-transcript",
+    "receipt058-printed-transcript",
+    "receipt018-net-scan",
+    "receipt039-net-scan",
+    "receipt001-printed-transcript",
+    "receipt010-printed-scan",
+    "receipt008-net-scan",
+    "receipt000-printed-transcript",
+    "receipt001-printed-scan",
+    "receipt075-net-scan",
+    "receipt095-net-scan",
+    "receipt000-printed-scan",
+    "receipt010-net-transcript",
+    "receipt095-net-transcript",
+    "receipt008-printed-scan",
+    "receipt037-net-transcript",
+    "receipt008-net-transcript",
+    "receipt009-net-transcript",
+    "receipt000-net-scan",
+    "receipt095-printed-scan",
+    "receipt075-printed-transcript",
+    "receipt037-printed-scan",
+    "receipt018-printed-transcript",
+    "receipt046-printed-transcript",
+    "receipt058-printed-scan",
+    "receipt009-printed-transcript",
+    "receipt075-printed-scan",
+    "receipt039-printed-scan",
+    "receipt046-printed-scan",
+    "receipt037-net-scan",
+    "receipt001-net-scan",
+    "receipt018-printed-scan",
+    "receipt039-net-transcript",
+    "receipt037-printed-transcript"
+  ]
+}
