@@ -66,6 +66,7 @@ def evaluations(study, batch, run, stage):
                   ("file-results.json", ""), ("changed-file-results.json", ""), ("native-results.json", "results")],
         "transfer": [("transfer-results.json", "results")],
         "components": [("components-judgments.json", "")],
+        "repeat": [("repeat-judgments.json", "")],
     }
     found = []
     for name, group in locations.get(batch, []):
@@ -141,6 +142,9 @@ def observations(study_filter=None, allow_pending=False):
                 source = source_response(study, case_spec, condition)
                 if source:
                     item["source_response"] = source
+                if "source_stage" in turn:
+                    item["source_response"] = {**attachment(folder / (turn["source_stage"] + ".txt")),
+                                               "role": "previous_handover"}
                 linked = evaluations(study, batch, folder.name, stage)
                 if linked:
                     item["evaluations"] = linked

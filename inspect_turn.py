@@ -45,6 +45,10 @@ def expand(row, source=None):
         if source is None:
             extras["prompt_source"] = {"url": plan["source_url"], "sha256": plan["source_sha256"],
                                        "case_id": plan["cases"][case].get("public_id",case), "required_option": "--source"}
+    elif (study/"handover.py").is_file():
+        folder = (ROOT / row["record"]).parent
+        arm = read_json(folder/"result.json")["presentation"]
+        prompt = collector(study/"handover.py").request(plan, case, arm, stage, folder)
     elif (study/"branches.py").is_file():
         prompt = collector(study/"branches.py").request(plan, plan["cases"][case], stage)
     elif (study/"resumed.py").is_file():
