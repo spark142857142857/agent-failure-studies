@@ -107,7 +107,7 @@ def grade(db,stmt,target):
     missing=ordered((target-output).elements());surplus=ordered((output-target).elements())
     return dict(correct=names==COLUMNS and target==output,fenced=bool(fenced),columns=names,
                 returned=sum(output.values()),returned_sha256=digest(output),missing=len(missing),surplus=len(surplus),
-                missing_examples=missing[:10],surplus_examples=surplus[:10])
+                missing_examples=[list(r) for r in missing[:10]],surplus_examples=[list(r) for r in surplus[:10]])
 
 
 def evaluate(write):
