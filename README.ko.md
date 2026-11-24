@@ -68,7 +68,7 @@
 | [043 · 사진 폴더 일괄 이름 변경](experiments/043-photo-rename/README.ko.md) | 정확한 이름표도 답변 순서대로 적용하면 10/30회 막혔다. 중간 이름을 거친 편집은 30/30회 맞았다. |
 | [044 · 안내를 받은 쪽이 취할 다음 행동](experiments/044-reader-actions/README.ko.md) | 실제 수령처가 미정으로 읽힌 답변 중 9개가 별도의 독자에게는 먼저 방문해서 문의하라는 지시로 읽혔다. |
 | [045 · 라벨이 빠진 영수증 금액 해석](experiments/045-receipt-labels/README.ko.md) | 라벨이 없는 대조 자료 10개에서 근거 없는 숫자 지정은 양쪽 모두 0건. 실제 원본의 잘린 라벨을 복원하자 항목을 찾았다. |
-| [046 · 반품 전표의 판매 송장 후보 찾기](experiments/046-credit-invoices/README.ko.md) | 다른 고객 144명의 실제 전표를 전체 대상 거래와 검산했다. 순서별 판독을 수집 중. |
+| [046 · 반품 전표의 판매 송장 후보 찾기](experiments/046-credit-invoices/README.ko.md) | 144건을 서로 다른 두 순서로 제시한 288회 모두 후보 송장과 반품 금액을 정확히 보존했다. |
 | [047 · 불필요한 확인 방문 줄이기](experiments/047-avoid-extra-visit/README.ko.md) | 장소 미정 8개에서 근거 확인만 하면 불필요한 방문 1회, 이동 전 확인 문구를 더하면 0회였다. 필수 방문 8개는 양쪽 모두 보존했다. |
 | [048 · 재사용할 반품 조회 SQL](experiments/048-refund-query/README.ko.md) | SQL 6개 모두 11,264행 일치. 행별 필터 대조군은 송장 14개를 잃었고 반품 9건을 후보 없음으로 분류했다. |
 | [049 · 반복 모임 중 한 회차만 변경](experiments/049-recurring-calendar/README.ko.md) | 두 판독기에서 파일 32개 모두 요청한 일정으로 표시됐다. 회차 식별자를 바꾼 대조 파일은 판독기마다 결과가 달랐다. |
