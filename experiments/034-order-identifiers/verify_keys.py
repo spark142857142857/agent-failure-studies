@@ -74,6 +74,9 @@ def main(write):
             if mode in r:
                 total.update(r[mode])
         print(mode,dict(total))
+    if (STUDY/"import-observations.json").exists():
+        from verify_imports import verify
+        print(verify())
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
