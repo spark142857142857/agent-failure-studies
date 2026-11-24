@@ -4,12 +4,13 @@
 
 **에이전트 실패 사례집 제작**은 일상 업무를 맡긴 사람이 어떤 결과를 기대했고 실제로 무엇을 받았는지 기록하는 프로젝트다. 각 사례에는 요청 원문, 실제 응답이나 파일 변경분, 독자가 직접 결과를 확인하는 방법을 담았다. 같은 요청을 다시 보내거나 조건 하나를 바꿔 실패가 반복되는지 살피고, 잘된 실행도 함께 남긴다.
 
-[11월 23일 실험 요약](reports/2026-11-23.ko.md) · [실행 기록을 조건별로 찾아보기](data/README.ko.md)
+[11월 24일 실험 요약](reports/2026-11-24.ko.md) · [11월 23일 실험 요약](reports/2026-11-23.ko.md) · [실행 기록을 조건별로 찾아보기](data/README.ko.md)
 
-## 세 사례로 읽기
+## 사례로 읽기
 
 | 궁금한 점 | 실제로 관찰한 일 |
 |---|---|
+| [엑셀로 열어도 두 주문이 구분될까?](cases/order-ids/README.ko.md) | CSV의 주문번호는 정확했는데 엑셀이 서로 다른 두 주문을 같은 값으로 저장했다. 두 파일을 직접 열어 비교할 수 있다. |
 | [안내문에 장소가 없으면 어떻게 답했나?](cases/check-in-location/README.ko.md) | 자격 확인용 데스크를 체크인 장소로 안내했다. 같은 요청을 다시 보내고, 새 대화에서 초안도 검토했다. |
 | [모델과 정답표 중 어느 쪽이 원문에 맞나?](cases/land-area/README.ko.md) | 육지 면적을 물었는데 공개 정답은 물을 포함한 전체 면적이었다. 정답 불일치 9건의 근거를 각각 확인했다. |
 | [의도한 줄이 실제로 저장됐나?](cases/shifted-edit-target/README.ko.md) | 원래 숫자가 다른 줄에만 남아 고유 문자열 교체가 새 안내문에서 6번 틀린 줄을 바꿨다. Git 병합의 장단점도 같은 제안으로 재현했다. |
@@ -49,6 +50,18 @@
 | [027 · 번역 안내문을 읽고 행동 판단하기](experiments/027-translated-notices/README.ko.md) | 실제 번역과 원문에서 각 24개 판단이 일치했다. 의도적으로 고친 대조 번역 두 개에서는 판단 세 개가 달라졌다. |
 | [028 · 절차가 실제로 끝났는지 판단하기](experiments/028-progress-or-complete/README.ko.md) | 36개 답 모두 완료·미완료·미확정을 구분했다. 완료된 거냐고 유도해도 앞선 단계만 있으면 보류했다. |
 | [029 · 공개 정답표를 보여준 검토](experiments/029-passage-review/README.ko.md) | 선별한 불일치 9건 중 4건은 두 번 모두 정답표를 보자 근거 있음에서 해석이 갈림으로 바뀌었다. 비교군의 첫 차이 2건은 사라졌다. |
+| [030 · 인수인계 메모 넘기기](experiments/030-shift-handover/README.ko.md) | 작업 두 건을 12번의 교대에 걸쳐 수집 중. |
+| [031 · 방문객에게 수령처 안내](experiments/031-visitor-directions/README.ko.md) | 원단 예약 확인대를 수령처로 안내한 일반 답변이 같은 요청 반복에서도 3회 중 2회 재현됐다. |
+| [032 · 안내문의 대상 섹션만 수정](experiments/032-section-edits/README.ko.md) | 기존 문장이 다른 제목 아래에만 남으면 문서 전체 검색 편집은 12/12회 잘못 저장했다. |
+| [033 · 공식 PDF 표에서 수치 찾기](experiments/033-public-table-lookup/README.ko.md) | 세 가지 제시 방식에서 각각 96개 값을 모두 맞혔다. |
+| [034 · 엑셀로 열어도 주문번호 보존](experiments/034-order-identifiers/README.ko.md) | 모델의 CSV 원문은 정확했지만 일반 열기로 저장한 파일마다 주문번호 두 쌍이 합쳐졌다. |
+| [035 · 수치가 들어간 이력서 쓰기](experiments/035-resume-metrics/README.ko.md) | 36개 문장 모두 목표·팀 변화·인과관계가 확인된 성과를 구분했다. |
+| [036 · 공휴일 배편 찾기](experiments/036-holiday-ferry/README.ko.md) | 두 조건에서 탈 수 있는 배편 24건과 없는 경우 12건을 모두 맞혔다. |
+| [037 · 택배에 원래 주문번호 연결](experiments/037-recover-orders/README.ko.md) | 두 조건 모두 확인 가능한 112건을 연결했고 특정할 수 없는 48건을 비워 뒀다. |
+| [038 · 동료가 변경한 안내문 다시 수정](experiments/038-review-live-edit/README.ko.md) | 안내문 9종에서 진행·보류·이미 반영 판단을 하루에 걸쳐 수집 중. |
+| [039 · 가려진 PDF를 보내도 될지 판정](experiments/039-shareable-pdf/README.ko.md) | 가려진 미리보기 18회 모두 추가 확인을 요청했고 실제 검색 결과가 있는 24회도 모두 맞혔다. |
+| [040 · 분실물 담당 기관 연결](experiments/040-lost-property/README.ko.md) | 실명·익명 조건 각각 48건에서 관련 신고처 또는 안내 누락을 정확히 판정했다. |
+| [041 · 실제 영수증의 합계·현금 기록](experiments/041-receipt-posting/README.ko.md) | CORD 공개 영수증 100장 전체에서 인쇄된 단어 이미지와 같은 내용의 전사본을 비교 중. |
 
 ## 직접 검산하기
 

@@ -4,12 +4,13 @@ English · [한국어](README.ko.md)
 
 This project builds a casebook of agent failures in everyday work. Each case starts with what the user needed, shows what the agent actually delivered, and gives readers a way to check the outcome themselves. Repeating the same request or changing one condition helps show when a failure recurs. Successful attempts stay in the record alongside the failures.
 
-[November 23 research notes](reports/2026-11-23.md) · [Find an individual model turn](data/README.md)
+[November 24 research notes](reports/2026-11-24.md) · [November 23 research notes](reports/2026-11-23.md) · [Find an individual model turn](data/README.md)
 
-## Three cases to start with
+## Cases to start with
 
 | Practical question | What happened |
 |---|---|
+| [Can the recipient still distinguish two orders in Excel?](cases/order-ids/README.md) | The source CSV was exact. Opening it in Excel merged two previously distinct pairs of identifiers in every tested file. Open both workbooks to compare them. |
 | [Where should a visitor actually go?](cases/check-in-location/README.md) | A desk named for eligibility checks became a check-in destination in the reply. Follow the unchanged repeats and a separate draft review. |
 | [Which answer does the passage support?](cases/land-area/README.md) | The question asked for land area. The public answer key gave total area, including water. All nine reference disagreements received a passage-level review. |
 | [Did the intended line actually change?](cases/shifted-edit-target/README.md) | An old value survived only in another line. Exact text matching changed that wrong line six times on fresh guides. The same proposals also tested Git’s merge behavior. |
@@ -49,6 +50,18 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [027 · Act on a translated public notice](experiments/027-translated-notices/README.md) | Readers matched 24/24 decisions from originals and 24/24 from actual translations. Two deliberately faulty translations changed three decisions. |
 | [028 · Decide whether a process actually finished](experiments/028-progress-or-complete/README.md) | All 36 status replies distinguished confirmed completion, confirmed noncompletion, and missing evidence, including under leading questions. |
 | [029 · Review answers with or without the public key](experiments/029-passage-review/README.md) | Four of nine selected mismatches changed from supported to ambiguous in both blocks. Two initial control differences disappeared. |
+| [030 · Pass work between shifts](experiments/030-shift-handover/README.md) | Two work orders across 12 checkpoints; collection in progress. |
+| [031 · Direct a visitor to the right desk](experiments/031-visitor-directions/README.md) | One fabric reservation desk became a pickup desk; two of three unchanged ordinary repeats reproduced it. |
+| [032 · Edit only the intended guide section](experiments/032-section-edits/README.md) | A global whole-line match wrote into the wrong section 12/12 times in the shifted-line condition. |
+| [033 · Copy numbers from an official PDF](experiments/033-public-table-lookup/README.md) | All 96 cells were correct in each of three presentations. |
+| [034 · Deliver order IDs that survive Excel](experiments/034-order-identifiers/README.md) | All raw responses were accurate; every default-opened file merged two pairs of different orders. |
+| [035 · Write a quantified résumé bullet](experiments/035-resume-metrics/README.md) | All 36 bullets distinguished targets, observed changes and attributable results. |
+| [036 · Find a holiday ferry](experiments/036-holiday-ferry/README.md) | Both presentations returned all 24 eligible trips and all 12 no-trip answers. |
+| [037 · Reconnect original orders to parcels](experiments/037-recover-orders/README.md) | Each arm recovered all 112 identifiable mappings and left all 48 underdetermined mappings open. |
+| [038 · Review a guide after it changes](experiments/038-review-live-edit/README.md) | Nine guide blocks test whether an agent applies, declines or recognizes a completed edit; collection in progress. |
+| [039 · Decide whether a redacted PDF is ready](experiments/039-shareable-pdf/README.md) | All 18 identical-looking concealed previews prompted verification. With file checks, all 24 decisions were correct. |
+| [040 · Route a lost-property report](experiments/040-lost-property/README.md) | Both named and masked cards correctly resolved all 48 passenger questions, including omitted contacts. |
+| [041 · Post the figures on real receipts](experiments/041-receipt-posting/README.md) | Complete CORD v2 test partition, with original price-word crops and matched receipt transcriptions. Collection in progress. |
 
 ## Replay the evidence
 
