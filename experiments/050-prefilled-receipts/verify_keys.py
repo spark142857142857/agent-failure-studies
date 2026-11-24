@@ -1,28 +1,10 @@
 """Read the completed form as CSV and compare each saved cell with both draft and receipt."""
 import argparse
 from collections import Counter
-import csv
 import hashlib
-import io
 import json
-from pathlib import Path
-import tempfile
+from form_csv import read_export
 from sampling import FIELDS,FORMS,STUDY,build,panel,read,save
-
-
-def read_export(raw):
-    with tempfile.TemporaryDirectory(prefix="atlas-expense-form-") as folder:
-        dest = Path(folder)/"posting.csv"
-        dest.write_bytes(raw)
-        try:
-            with dest.open("r",encoding="utf-8",newline="") as f:
-                rows = list(csv.reader(f,strict=True))
-        except (ValueError, csv.Error):
-            return {},False
-    if not rows or rows[0]!=["field","amount"] or len(rows)!=4 or any(len(r)!=2 for r in rows[1:]):
-        return {},False
-    cells = dict(rows[1:])
-    return cells,set(cells)==set(FIELDS)
 
 
 def grade(batch, sample, partial):
@@ -89,6 +71,14 @@ def main(action):
                     save(path,repeat)
                     return
                 assert read(path)==repeat
+
+    if action == "check":
+        from similar_uploads import replay as verify_similarity
+        from source_identity import verify as verify_photographs
+        from near_results import verify as verify_near_postings
+        verify_similarity("check")
+        verify_photographs()
+        verify_near_postings()
 
 
 if __name__=="__main__":
