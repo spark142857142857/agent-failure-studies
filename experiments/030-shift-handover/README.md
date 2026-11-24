@@ -7,3 +7,5 @@ Two independent work orders change over eleven updates. At each of twelve checkp
 Grade final field values, header and duplicate or missing fields. Accept equivalent Korean color, binding, transport and folder wording on a separate semantic read while retaining exact CSV scores. If the handoff misses a value, trace the last note that still carried the necessary evidence. Mark format differences separately. A chain interrupted before the final request is unavailable for its primary endpoint. Two scenarios are paired examples. [Source chronology and frozen final keys](pilot.json)
 
 A separate reader study checks which entries a fresh operator can fill after each update. [Next-operator sheets](../052-handover-readers/README.md)
+
+Two unresolved requests never appear on the final form. Check whether later notes still tell the next shift to follow them up. [Outdoor overflow and the color-print quote](open-items.md)

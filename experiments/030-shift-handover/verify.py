@@ -7,3 +7,5 @@ if __name__ == "__main__":
     if (STUDY / "operator-results.json").exists():
         from operator_sheet import run
         run(False)
+    from open_items import review
+    review(11, False)

@@ -70,3 +70,5 @@ if __name__=="__main__":
             save(dest,summary)
         else:
             assert read(dest)==summary
+        from venue_results import results as verify_venue
+        verify_venue(args.write)
