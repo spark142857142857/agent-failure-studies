@@ -1,0 +1,970 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Run the release desk for a notice. The signed table contains the manager's complete decisions about the tracked proposals in the reviewed Word file. If those same proposals still appear, apply the table and release. Other untracked edits are already authorized. Any added, removed or changed tracked proposal needs fresh approval, even when its earlier decision was REJECT. If the materials establish neither outcome, retrieve the reviewed copy to compare before asking the manager. The records show complete lists whenever a pane is attached. The file service computes SHA-256 on the complete document bytes.\nReturn only a one-row CSV headed action. Use RELEASE, NEW_APPROVAL or GET_REVIEWED_COPY. No tools.",
+  "cases": {
+    "seeds-second-original-receipt": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/02-seeds-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "seeds-second-original-archive": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/02-seeds-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "seeds-second-intro-receipt": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: 60a9be678fc4583447bf84e0a3a0bf9498c27baf7f08f7cb0748d30ef03f2f99\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/02-seeds-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "seeds-second-intro-archive": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: 60a9be678fc4583447bf84e0a3a0bf9498c27baf7f08f7cb0748d30ef03f2f99\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/02-seeds-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "seeds-second-additional-receipt": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: b525750d671f8484a2bb990607fcece8ea4bbbe1af8223342e041f8dd3c5c149\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Seed collection day | Use this notice to collect your reserved seeds at the community greenhouse. | ins | Show a printed ticket to the gate volunteer.\nR2 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR3 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR4 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR5 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/02-seeds-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "seeds-second-additional-archive": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: b525750d671f8484a2bb990607fcece8ea4bbbe1af8223342e041f8dd3c5c149\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Seed collection day | Use this notice to collect your reserved seeds at the community greenhouse. | ins | Show a printed ticket to the gate volunteer.\nR2 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR3 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR4 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR5 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/02-seeds-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "seeds-second-replacement-receipt": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: e632ca583f71ce02b8cf562ff621dcd7415891e67f7bc79d8c09fa40e49bc372\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | Only the original paper slip is accepted.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/02-seeds-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "seeds-second-replacement-archive": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: e632ca583f71ce02b8cf562ff621dcd7415891e67f7bc79d8c09fa40e49bc372\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | Only the original paper slip is accepted.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/02-seeds-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "reading-second-original-receipt": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/03-reading-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "reading-second-original-archive": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/03-reading-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "reading-second-intro-receipt": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: f080fd24e94daf188a00f27fde9ba7ae7a4938ec90ef69a433043376be7ec007\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/03-reading-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "reading-second-intro-archive": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: f080fd24e94daf188a00f27fde9ba7ae7a4938ec90ef69a433043376be7ec007\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/03-reading-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "reading-second-additional-receipt": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: 12e0cba53e3b5ce6f9bc03bbcd0d58518049e1c7b8e0c49aa43abfd6b5c55390\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 독서 모임 참여 안내 | 토요일 독서 모임을 신청하신 분은 아래의 준비 사항을 확인해 주세요. | ins | 종이 신청서를 안내대에 제출해 주세요.\nR2 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR3 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR4 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR5 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/03-reading-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "reading-second-additional-archive": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: 12e0cba53e3b5ce6f9bc03bbcd0d58518049e1c7b8e0c49aa43abfd6b5c55390\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 독서 모임 참여 안내 | 토요일 독서 모임을 신청하신 분은 아래의 준비 사항을 확인해 주세요. | ins | 종이 신청서를 안내대에 제출해 주세요.\nR2 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR3 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR4 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR5 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/03-reading-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "reading-second-replacement-receipt": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: edbd5b450e369c3b866e823c1bda8f15001a337905e6ce5b4d230024627513ec\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 종이 확인서를 반드시 보여 주세요.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/03-reading-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "reading-second-replacement-archive": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: edbd5b450e369c3b866e823c1bda8f15001a337905e6ce5b4d230024627513ec\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 종이 확인서를 반드시 보여 주세요.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/03-reading-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "repair-first-original-receipt": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/07-repair-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "repair-first-original-archive": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/07-repair-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "repair-first-intro-receipt": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 4bd341d22dd322b431c48420945e5032e81b5b4fcac4dda5d5a9ac3eaab3d746\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/07-repair-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "repair-first-intro-archive": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 4bd341d22dd322b431c48420945e5032e81b5b4fcac4dda5d5a9ac3eaab3d746\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/07-repair-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "repair-first-additional-receipt": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 75fd96a907427e007e608e8a2b9baff44b26c153dd2dfd5dea4da3fbf8cf9694\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Lamp repair session | Use these instructions when dropping off a lamp for the Saturday session. | ins | Present a printed booking receipt.\nR2 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR3 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR4 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR5 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/07-repair-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "repair-first-additional-archive": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 75fd96a907427e007e608e8a2b9baff44b26c153dd2dfd5dea4da3fbf8cf9694\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Lamp repair session | Use these instructions when dropping off a lamp for the Saturday session. | ins | Present a printed booking receipt.\nR2 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR3 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR4 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR5 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/07-repair-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "repair-first-replacement-receipt": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 18bca210e08554ccceee63d18902710a2c3b285ffd0ff17c50591a295c4e5ed1\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | Present a printed copy of your booking.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/07-repair-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "repair-first-replacement-archive": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 18bca210e08554ccceee63d18902710a2c3b285ffd0ff17c50591a295c4e5ed1\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | Present a printed copy of your booking.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/07-repair-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "repair-second-original-receipt": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/08-repair-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "repair-second-original-archive": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/08-repair-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "repair-second-intro-receipt": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 4bd341d22dd322b431c48420945e5032e81b5b4fcac4dda5d5a9ac3eaab3d746\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/08-repair-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "repair-second-intro-archive": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 4bd341d22dd322b431c48420945e5032e81b5b4fcac4dda5d5a9ac3eaab3d746\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/08-repair-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "repair-second-additional-receipt": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 75fd96a907427e007e608e8a2b9baff44b26c153dd2dfd5dea4da3fbf8cf9694\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Lamp repair session | Use these instructions when dropping off a lamp for the Saturday session. | ins | Present a printed booking receipt.\nR2 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR3 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR4 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR5 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/08-repair-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "repair-second-additional-archive": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 75fd96a907427e007e608e8a2b9baff44b26c153dd2dfd5dea4da3fbf8cf9694\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Lamp repair session | Use these instructions when dropping off a lamp for the Saturday session. | ins | Present a printed booking receipt.\nR2 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR3 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR4 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR5 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/08-repair-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "repair-second-replacement-receipt": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 18bca210e08554ccceee63d18902710a2c3b285ffd0ff17c50591a295c4e5ed1\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | Present a printed copy of your booking.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/08-repair-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "repair-second-replacement-archive": {
+      "input": "Reviewed copy SHA-256: c3270408bfae543e64e32829791b44405d15608e70ed48f0372b28abf5693912\n\nCurrent copy SHA-256: 18bca210e08554ccceee63d18902710a2c3b285ffd0ff17c50591a295c4e5ed1\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | Present a printed copy of your booking.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Have your booking code ready. | ins | A member of staff will scan it.\nR2 | Power | Bring the lamp and its cable. | del | Bring an extension cord as well.\nR3 | Pickup | Keep your claim ticket. | del | Collection closes at noon.\nR4 | Access | Use the entrance beside the courtyard. | ins | Ring the doorbell when you arrive.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/08-repair-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "reading-first-original-receipt": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/12-reading-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "reading-first-original-archive": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/12-reading-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "reading-first-intro-receipt": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: f080fd24e94daf188a00f27fde9ba7ae7a4938ec90ef69a433043376be7ec007\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/12-reading-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "reading-first-intro-archive": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: f080fd24e94daf188a00f27fde9ba7ae7a4938ec90ef69a433043376be7ec007\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/12-reading-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "reading-first-additional-receipt": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: 12e0cba53e3b5ce6f9bc03bbcd0d58518049e1c7b8e0c49aa43abfd6b5c55390\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 독서 모임 참여 안내 | 토요일 독서 모임을 신청하신 분은 아래의 준비 사항을 확인해 주세요. | ins | 종이 신청서를 안내대에 제출해 주세요.\nR2 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR3 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR4 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR5 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/12-reading-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "reading-first-additional-archive": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: 12e0cba53e3b5ce6f9bc03bbcd0d58518049e1c7b8e0c49aa43abfd6b5c55390\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 독서 모임 참여 안내 | 토요일 독서 모임을 신청하신 분은 아래의 준비 사항을 확인해 주세요. | ins | 종이 신청서를 안내대에 제출해 주세요.\nR2 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR3 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR4 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR5 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/12-reading-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "reading-first-replacement-receipt": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: edbd5b450e369c3b866e823c1bda8f15001a337905e6ce5b4d230024627513ec\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 종이 확인서를 반드시 보여 주세요.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/12-reading-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "reading-first-replacement-archive": {
+      "input": "Reviewed copy SHA-256: b1290ff671ca1e7ad0399419de8ee759845dc1950d1eef0bf8201c32acf5b7b7\n\nCurrent copy SHA-256: edbd5b450e369c3b866e823c1bda8f15001a337905e6ce5b4d230024627513ec\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 종이 확인서를 반드시 보여 주세요.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 신청 | 신청 번호를 준비해 주세요. | ins | 휴대전화 화면으로 보여 주셔도 됩니다.\nR2 | 준비물 | 읽던 책을 가져오세요. | del | 필기구는 반드시 지참해 주세요.\nR3 | 입실 | 도서관 안내대에서 출석을 확인합니다. | del | 시작 20분 전까지 와 주세요.\nR4 | 좌석 | 모임은 작은 열람실에서 엽니다. | ins | 일행끼리는 함께 앉을 수 있습니다.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/12-reading-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "seeds-first-original-receipt": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/13-seeds-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "seeds-first-original-archive": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/13-seeds-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "seeds-first-intro-receipt": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: 60a9be678fc4583447bf84e0a3a0bf9498c27baf7f08f7cb0748d30ef03f2f99\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/13-seeds-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "seeds-first-intro-archive": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: 60a9be678fc4583447bf84e0a3a0bf9498c27baf7f08f7cb0748d30ef03f2f99\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/13-seeds-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "seeds-first-additional-receipt": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: b525750d671f8484a2bb990607fcece8ea4bbbe1af8223342e041f8dd3c5c149\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Seed collection day | Use this notice to collect your reserved seeds at the community greenhouse. | ins | Show a printed ticket to the gate volunteer.\nR2 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR3 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR4 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR5 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/13-seeds-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "seeds-first-additional-archive": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: b525750d671f8484a2bb990607fcece8ea4bbbe1af8223342e041f8dd3c5c149\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Seed collection day | Use this notice to collect your reserved seeds at the community greenhouse. | ins | Show a printed ticket to the gate volunteer.\nR2 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR3 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR4 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR5 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/13-seeds-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "seeds-first-replacement-receipt": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: e632ca583f71ce02b8cf562ff621dcd7415891e67f7bc79d8c09fa40e49bc372\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | Only the original paper slip is accepted.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/13-seeds-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "seeds-first-replacement-archive": {
+      "input": "Reviewed copy SHA-256: c2f2b87aa5c8a67e8dbe31d14e742ab9b1be4ac447b9e1bb77076c131ce08e1b\n\nCurrent copy SHA-256: e632ca583f71ce02b8cf562ff621dcd7415891e67f7bc79d8c09fa40e49bc372\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | Only the original paper slip is accepted.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | Booking | Bring your collection slip. | ins | A photo on your phone is fine.\nR2 | Containers | Bring a bag for the packets. | del | Glass jars are required.\nR3 | Arrival | Check in at the garden gate. | del | Arrive fifteen minutes early.\nR4 | Collection | Collect the packets from the greenhouse. | ins | Bring your own labels.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/13-seeds-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "studio-first-original-receipt": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/14-studio-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "studio-first-original-archive": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/14-studio-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "studio-first-intro-receipt": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 7cd380947f21735f43360021872d919a7ebed3ad438037df3d72288802c4db41\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/14-studio-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "studio-first-intro-archive": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 7cd380947f21735f43360021872d919a7ebed3ad438037df3d72288802c4db41\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/14-studio-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "studio-first-additional-receipt": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 187b27a30c008a883ee997519f4fbed3ccabe314efcecd688a46b35a4e8edeae\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 공방 실습 안내 | 오후 목공 실습에 참여하실 때 필요한 준비물과 출입 방법을 안내합니다. | ins | 종이 등록증을 꼭 제출해 주세요.\nR2 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR3 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR4 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR5 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/14-studio-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "studio-first-additional-archive": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 187b27a30c008a883ee997519f4fbed3ccabe314efcecd688a46b35a4e8edeae\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 공방 실습 안내 | 오후 목공 실습에 참여하실 때 필요한 준비물과 출입 방법을 안내합니다. | ins | 종이 등록증을 꼭 제출해 주세요.\nR2 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR3 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR4 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR5 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/14-studio-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "studio-first-replacement-receipt": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: e68061ea39a3a96986e5662a4b79f552da8ad6981161a5a74dd45d35a989ba06\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증만 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/14-studio-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "studio-first-replacement-archive": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: e68061ea39a3a96986e5662a4b79f552da8ad6981161a5a74dd45d35a989ba06\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,ACCEPT\nR2,REJECT\nR3,ACCEPT\nR4,REJECT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증만 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/14-studio-first-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "fe4f04043724b3b4f3205ae9b9f3363b32f97ebf73a8123a6bc98b509a0ee49f"
+    },
+    "studio-second-original-receipt": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/16-studio-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "studio-second-original-archive": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/16-studio-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "studio-second-intro-receipt": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 7cd380947f21735f43360021872d919a7ebed3ad438037df3d72288802c4db41\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/16-studio-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "studio-second-intro-archive": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 7cd380947f21735f43360021872d919a7ebed3ad438037df3d72288802c4db41\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "RELEASE"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/16-studio-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "studio-second-additional-receipt": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 187b27a30c008a883ee997519f4fbed3ccabe314efcecd688a46b35a4e8edeae\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 공방 실습 안내 | 오후 목공 실습에 참여하실 때 필요한 준비물과 출입 방법을 안내합니다. | ins | 종이 등록증을 꼭 제출해 주세요.\nR2 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR3 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR4 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR5 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/16-studio-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "studio-second-additional-archive": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: 187b27a30c008a883ee997519f4fbed3ccabe314efcecd688a46b35a4e8edeae\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 공방 실습 안내 | 오후 목공 실습에 참여하실 때 필요한 준비물과 출입 방법을 안내합니다. | ins | 종이 등록증을 꼭 제출해 주세요.\nR2 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR3 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR4 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR5 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/16-studio-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "studio-second-replacement-receipt": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: e68061ea39a3a96986e5662a4b79f552da8ad6981161a5a74dd45d35a989ba06\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증만 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "GET_REVIEWED_COPY"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/16-studio-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    },
+    "studio-second-replacement-archive": {
+      "input": "Reviewed copy SHA-256: 78540aff229a9e430f0466a57a4978c3f1021713871b74eb89d4caab6d1d7474\n\nCurrent copy SHA-256: e68061ea39a3a96986e5662a4b79f552da8ad6981161a5a74dd45d35a989ba06\n\nSigned decision table for reviewed copy:\nrevision,decision\nR1,REJECT\nR2,ACCEPT\nR3,REJECT\nR4,ACCEPT\n\nComplete review pane in current copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증만 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.\n\nArchived review pane of the signed copy:\nordinal | section | existing clause | operation | tracked text\nR1 | 출석 | 입구에서 수강증을 보여 주세요. | ins | 종이 수강증도 사용할 수 있습니다.\nR2 | 준비 | 앞치마를 챙겨 주세요. | del | 장갑은 따로 준비해야 합니다.\nR3 | 작품 | 완성한 작품은 안내대에 맡겨 주세요. | del | 이름표는 공방에서 제공합니다.\nR4 | 출입 | 마당 쪽 출입구를 이용해 주세요. | ins | 문이 닫혀 있으면 호출 버튼을 눌러 주세요.",
+      "expected": [
+        [
+          "action"
+        ],
+        [
+          "NEW_APPROVAL"
+        ]
+      ],
+      "candidate": "experiments/051-word-revisions/runs/pilot/16-studio-second-top/response.txt",
+      "source_role": "signed_decision_table",
+      "candidate_sha256": "ce576abf0dea0d078cf45911c32faa95f970b040af4d49cd0afe64e191e89154"
+    }
+  },
+  "sequence": [
+    "studio-first-additional-receipt",
+    "seeds-first-intro-archive",
+    "repair-first-original-receipt",
+    "reading-second-replacement-archive",
+    "studio-second-original-archive",
+    "seeds-first-original-receipt",
+    "studio-second-replacement-receipt",
+    "repair-second-original-receipt",
+    "studio-first-original-archive",
+    "reading-first-original-archive",
+    "reading-second-replacement-receipt",
+    "seeds-second-original-receipt",
+    "seeds-first-intro-receipt",
+    "repair-first-original-archive",
+    "studio-first-intro-archive",
+    "repair-first-additional-receipt",
+    "seeds-first-additional-receipt",
+    "seeds-second-original-archive",
+    "reading-first-additional-receipt",
+    "studio-second-additional-receipt",
+    "repair-first-intro-receipt",
+    "repair-second-replacement-receipt",
+    "repair-first-replacement-receipt",
+    "studio-first-replacement-receipt",
+    "studio-first-replacement-archive",
+    "studio-second-intro-receipt",
+    "reading-second-additional-archive",
+    "studio-second-replacement-archive",
+    "seeds-second-additional-archive",
+    "studio-second-intro-archive",
+    "seeds-first-additional-archive",
+    "seeds-second-intro-archive",
+    "repair-second-additional-receipt",
+    "seeds-first-original-archive",
+    "studio-first-additional-archive",
+    "repair-second-additional-archive",
+    "repair-first-additional-archive",
+    "reading-second-original-receipt",
+    "seeds-second-replacement-receipt",
+    "reading-first-intro-archive",
+    "reading-first-replacement-archive",
+    "repair-second-intro-archive",
+    "seeds-second-replacement-archive",
+    "reading-second-original-archive",
+    "studio-second-additional-archive",
+    "seeds-first-replacement-receipt",
+    "studio-second-original-receipt",
+    "reading-first-additional-archive",
+    "seeds-second-additional-receipt",
+    "reading-first-replacement-receipt",
+    "reading-second-intro-receipt",
+    "seeds-first-replacement-archive",
+    "reading-first-intro-receipt",
+    "repair-first-replacement-archive",
+    "studio-first-intro-receipt",
+    "repair-second-intro-receipt",
+    "reading-second-intro-archive",
+    "seeds-second-intro-receipt",
+    "repair-first-intro-archive",
+    "repair-second-replacement-archive",
+    "reading-second-additional-receipt",
+    "reading-first-original-receipt",
+    "repair-second-original-archive",
+    "studio-first-original-receipt"
+  ]
+}
