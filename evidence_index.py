@@ -62,7 +62,7 @@ def source_response(study, case, condition):
     return {**source, "role": role}
 
 
-def evaluations(study, batch, run, stage):
+def evaluations(study, batch, run, stage, case):
     # These files preserve per-run results behind the different task-specific graders.
     locations = {
         "pilot": [("judgments.json", ""), ("verdict-review.json", ""), ("mismatch-review.json", ""), ("calendar-results.json", "results"),
@@ -90,6 +90,20 @@ def evaluations(study, batch, run, stage):
     field_scores = study / "operator-results.json"
     if stage == "final" and field_scores.is_file() and run in read_json(field_scores):
         found.append({"path": relative(field_scores), "pointer": f"/{run}"})
+    if stage.startswith("note-"):
+        source = f"runs/{batch}/{run}/{stage}.txt"
+        for name in ("open-item-results.json", "sponsor-results.json"):
+            path = study / name
+            if path.is_file():
+                for i, note in enumerate(read_json(path)["notes"]):
+                    if note.get("source") == source:
+                        found.append({"path": relative(path), "pointer": f"/notes/{i}"})
+    if batch.startswith("stage-"):
+        path = study / "discrepancies.json"
+        if path.is_file():
+            for i, review in enumerate(read_json(path)):
+                if batch == f"stage-{review['stage']:02}" and case == review["case"]:
+                    found.append({"path": relative(path), "pointer": f"/{i}"})
     for suffix in (".json", "-source-comparison.json", "-files.json"):
         path = study / "evaluations" / (batch + suffix)
         if path.is_file():
@@ -153,7 +167,7 @@ def observations(study_filter=None, allow_pending=False):
                 if "source_stage" in turn:
                     item["source_response"] = {**attachment(folder / (turn["source_stage"] + ".txt")),
                                                "role": "previous_handover"}
-                linked = evaluations(study, batch, folder.name, stage)
+                linked = evaluations(study, batch, folder.name, stage, condition)
                 if linked:
                     item["evaluations"] = linked
                 if info.get("images"):
