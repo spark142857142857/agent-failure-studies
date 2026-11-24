@@ -90,6 +90,8 @@ def run(action):
     if action=="check":
         from version_order import compare
         compare(False)
+        from import_query import evaluate as verify_imports
+        verify_imports(False)
 
 
 if __name__=="__main__":
