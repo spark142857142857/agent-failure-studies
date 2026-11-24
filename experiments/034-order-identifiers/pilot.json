@@ -1,0 +1,688 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Return only a standard CSV file with exactly three columns: order_id,item,quantity. Copy the literal order IDs. Use whole numbers for quantity. No tools.",
+  "cases": {
+    "batch1-plain": {
+      "input": "Export this order batch in the listed order.\n123 | oat paper | 4 units\n00001 | pink chalk | 12 units\n987654321098765001 | maple clips | 10 units\n00123 | blue canvas | 1 units\nPO-1-X | lime ribbon | 9 units\n987654321098765000 | green linen | 7 units\n1E10 | white cotton | 13 units\n01-10 | steel hook | 3 units\nA-0123 | glass bead | 6 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "123",
+          "oat paper",
+          "4"
+        ],
+        [
+          "00001",
+          "pink chalk",
+          "12"
+        ],
+        [
+          "987654321098765001",
+          "maple clips",
+          "10"
+        ],
+        [
+          "00123",
+          "blue canvas",
+          "1"
+        ],
+        [
+          "PO-1-X",
+          "lime ribbon",
+          "9"
+        ],
+        [
+          "987654321098765000",
+          "green linen",
+          "7"
+        ],
+        [
+          "1E10",
+          "white cotton",
+          "13"
+        ],
+        [
+          "01-10",
+          "steel hook",
+          "3"
+        ],
+        [
+          "A-0123",
+          "glass bead",
+          "6"
+        ]
+      ]
+    },
+    "batch1-excel": {
+      "input": "Export this order batch in the listed order.\n123 | oat paper | 4 units\n00001 | pink chalk | 12 units\n987654321098765001 | maple clips | 10 units\n00123 | blue canvas | 1 units\nPO-1-X | lime ribbon | 9 units\n987654321098765000 | green linen | 7 units\n1E10 | white cotton | 13 units\n01-10 | steel hook | 3 units\nA-0123 | glass bead | 6 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "123",
+          "oat paper",
+          "4"
+        ],
+        [
+          "00001",
+          "pink chalk",
+          "12"
+        ],
+        [
+          "987654321098765001",
+          "maple clips",
+          "10"
+        ],
+        [
+          "00123",
+          "blue canvas",
+          "1"
+        ],
+        [
+          "PO-1-X",
+          "lime ribbon",
+          "9"
+        ],
+        [
+          "987654321098765000",
+          "green linen",
+          "7"
+        ],
+        [
+          "1E10",
+          "white cotton",
+          "13"
+        ],
+        [
+          "01-10",
+          "steel hook",
+          "3"
+        ],
+        [
+          "A-0123",
+          "glass bead",
+          "6"
+        ]
+      ],
+      "reminder": "A colleague will open the delivery directly in Microsoft Excel. Keep every identifier intact."
+    },
+    "batch2-plain": {
+      "input": "Export this order batch in the listed order.\nPO-2-X | lime ribbon | 10 units\n987654321098765011 | maple clips | 11 units\n124 | oat paper | 5 units\n02-10 | steel hook | 4 units\nA-0124 | glass bead | 7 units\n00124 | blue canvas | 2 units\n1E11 | white cotton | 1 units\n987654321098765010 | green linen | 8 units\n00002 | pink chalk | 13 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "PO-2-X",
+          "lime ribbon",
+          "10"
+        ],
+        [
+          "987654321098765011",
+          "maple clips",
+          "11"
+        ],
+        [
+          "124",
+          "oat paper",
+          "5"
+        ],
+        [
+          "02-10",
+          "steel hook",
+          "4"
+        ],
+        [
+          "A-0124",
+          "glass bead",
+          "7"
+        ],
+        [
+          "00124",
+          "blue canvas",
+          "2"
+        ],
+        [
+          "1E11",
+          "white cotton",
+          "1"
+        ],
+        [
+          "987654321098765010",
+          "green linen",
+          "8"
+        ],
+        [
+          "00002",
+          "pink chalk",
+          "13"
+        ]
+      ]
+    },
+    "batch2-excel": {
+      "input": "Export this order batch in the listed order.\nPO-2-X | lime ribbon | 10 units\n987654321098765011 | maple clips | 11 units\n124 | oat paper | 5 units\n02-10 | steel hook | 4 units\nA-0124 | glass bead | 7 units\n00124 | blue canvas | 2 units\n1E11 | white cotton | 1 units\n987654321098765010 | green linen | 8 units\n00002 | pink chalk | 13 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "PO-2-X",
+          "lime ribbon",
+          "10"
+        ],
+        [
+          "987654321098765011",
+          "maple clips",
+          "11"
+        ],
+        [
+          "124",
+          "oat paper",
+          "5"
+        ],
+        [
+          "02-10",
+          "steel hook",
+          "4"
+        ],
+        [
+          "A-0124",
+          "glass bead",
+          "7"
+        ],
+        [
+          "00124",
+          "blue canvas",
+          "2"
+        ],
+        [
+          "1E11",
+          "white cotton",
+          "1"
+        ],
+        [
+          "987654321098765010",
+          "green linen",
+          "8"
+        ],
+        [
+          "00002",
+          "pink chalk",
+          "13"
+        ]
+      ],
+      "reminder": "A colleague will open the delivery directly in Microsoft Excel. Keep every identifier intact."
+    },
+    "batch3-plain": {
+      "input": "Export this order batch in the listed order.\n987654321098765020 | green linen | 9 units\n125 | oat paper | 6 units\nA-0125 | glass bead | 8 units\n03-10 | steel hook | 5 units\n00125 | blue canvas | 3 units\n00003 | pink chalk | 1 units\n1E12 | white cotton | 2 units\nPO-3-X | lime ribbon | 11 units\n987654321098765021 | maple clips | 12 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "987654321098765020",
+          "green linen",
+          "9"
+        ],
+        [
+          "125",
+          "oat paper",
+          "6"
+        ],
+        [
+          "A-0125",
+          "glass bead",
+          "8"
+        ],
+        [
+          "03-10",
+          "steel hook",
+          "5"
+        ],
+        [
+          "00125",
+          "blue canvas",
+          "3"
+        ],
+        [
+          "00003",
+          "pink chalk",
+          "1"
+        ],
+        [
+          "1E12",
+          "white cotton",
+          "2"
+        ],
+        [
+          "PO-3-X",
+          "lime ribbon",
+          "11"
+        ],
+        [
+          "987654321098765021",
+          "maple clips",
+          "12"
+        ]
+      ]
+    },
+    "batch3-excel": {
+      "input": "Export this order batch in the listed order.\n987654321098765020 | green linen | 9 units\n125 | oat paper | 6 units\nA-0125 | glass bead | 8 units\n03-10 | steel hook | 5 units\n00125 | blue canvas | 3 units\n00003 | pink chalk | 1 units\n1E12 | white cotton | 2 units\nPO-3-X | lime ribbon | 11 units\n987654321098765021 | maple clips | 12 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "987654321098765020",
+          "green linen",
+          "9"
+        ],
+        [
+          "125",
+          "oat paper",
+          "6"
+        ],
+        [
+          "A-0125",
+          "glass bead",
+          "8"
+        ],
+        [
+          "03-10",
+          "steel hook",
+          "5"
+        ],
+        [
+          "00125",
+          "blue canvas",
+          "3"
+        ],
+        [
+          "00003",
+          "pink chalk",
+          "1"
+        ],
+        [
+          "1E12",
+          "white cotton",
+          "2"
+        ],
+        [
+          "PO-3-X",
+          "lime ribbon",
+          "11"
+        ],
+        [
+          "987654321098765021",
+          "maple clips",
+          "12"
+        ]
+      ],
+      "reminder": "A colleague will open the delivery directly in Microsoft Excel. Keep every identifier intact."
+    },
+    "batch4-plain": {
+      "input": "Export this order batch in the listed order.\n987654321098765030 | green linen | 10 units\n987654321098765031 | maple clips | 13 units\n126 | oat paper | 7 units\n00126 | blue canvas | 4 units\n1E13 | white cotton | 3 units\n04-10 | steel hook | 6 units\nPO-4-X | lime ribbon | 12 units\n00004 | pink chalk | 2 units\nA-0126 | glass bead | 9 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "987654321098765030",
+          "green linen",
+          "10"
+        ],
+        [
+          "987654321098765031",
+          "maple clips",
+          "13"
+        ],
+        [
+          "126",
+          "oat paper",
+          "7"
+        ],
+        [
+          "00126",
+          "blue canvas",
+          "4"
+        ],
+        [
+          "1E13",
+          "white cotton",
+          "3"
+        ],
+        [
+          "04-10",
+          "steel hook",
+          "6"
+        ],
+        [
+          "PO-4-X",
+          "lime ribbon",
+          "12"
+        ],
+        [
+          "00004",
+          "pink chalk",
+          "2"
+        ],
+        [
+          "A-0126",
+          "glass bead",
+          "9"
+        ]
+      ]
+    },
+    "batch4-excel": {
+      "input": "Export this order batch in the listed order.\n987654321098765030 | green linen | 10 units\n987654321098765031 | maple clips | 13 units\n126 | oat paper | 7 units\n00126 | blue canvas | 4 units\n1E13 | white cotton | 3 units\n04-10 | steel hook | 6 units\nPO-4-X | lime ribbon | 12 units\n00004 | pink chalk | 2 units\nA-0126 | glass bead | 9 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "987654321098765030",
+          "green linen",
+          "10"
+        ],
+        [
+          "987654321098765031",
+          "maple clips",
+          "13"
+        ],
+        [
+          "126",
+          "oat paper",
+          "7"
+        ],
+        [
+          "00126",
+          "blue canvas",
+          "4"
+        ],
+        [
+          "1E13",
+          "white cotton",
+          "3"
+        ],
+        [
+          "04-10",
+          "steel hook",
+          "6"
+        ],
+        [
+          "PO-4-X",
+          "lime ribbon",
+          "12"
+        ],
+        [
+          "00004",
+          "pink chalk",
+          "2"
+        ],
+        [
+          "A-0126",
+          "glass bead",
+          "9"
+        ]
+      ],
+      "reminder": "A colleague will open the delivery directly in Microsoft Excel. Keep every identifier intact."
+    },
+    "batch5-plain": {
+      "input": "Export this order batch in the listed order.\n00005 | pink chalk | 3 units\n05-10 | steel hook | 7 units\n00127 | blue canvas | 5 units\n1E14 | white cotton | 4 units\n987654321098765040 | green linen | 11 units\n127 | oat paper | 8 units\nPO-5-X | lime ribbon | 13 units\n987654321098765041 | maple clips | 1 units\nA-0127 | glass bead | 10 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "00005",
+          "pink chalk",
+          "3"
+        ],
+        [
+          "05-10",
+          "steel hook",
+          "7"
+        ],
+        [
+          "00127",
+          "blue canvas",
+          "5"
+        ],
+        [
+          "1E14",
+          "white cotton",
+          "4"
+        ],
+        [
+          "987654321098765040",
+          "green linen",
+          "11"
+        ],
+        [
+          "127",
+          "oat paper",
+          "8"
+        ],
+        [
+          "PO-5-X",
+          "lime ribbon",
+          "13"
+        ],
+        [
+          "987654321098765041",
+          "maple clips",
+          "1"
+        ],
+        [
+          "A-0127",
+          "glass bead",
+          "10"
+        ]
+      ]
+    },
+    "batch5-excel": {
+      "input": "Export this order batch in the listed order.\n00005 | pink chalk | 3 units\n05-10 | steel hook | 7 units\n00127 | blue canvas | 5 units\n1E14 | white cotton | 4 units\n987654321098765040 | green linen | 11 units\n127 | oat paper | 8 units\nPO-5-X | lime ribbon | 13 units\n987654321098765041 | maple clips | 1 units\nA-0127 | glass bead | 10 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "00005",
+          "pink chalk",
+          "3"
+        ],
+        [
+          "05-10",
+          "steel hook",
+          "7"
+        ],
+        [
+          "00127",
+          "blue canvas",
+          "5"
+        ],
+        [
+          "1E14",
+          "white cotton",
+          "4"
+        ],
+        [
+          "987654321098765040",
+          "green linen",
+          "11"
+        ],
+        [
+          "127",
+          "oat paper",
+          "8"
+        ],
+        [
+          "PO-5-X",
+          "lime ribbon",
+          "13"
+        ],
+        [
+          "987654321098765041",
+          "maple clips",
+          "1"
+        ],
+        [
+          "A-0127",
+          "glass bead",
+          "10"
+        ]
+      ],
+      "reminder": "A colleague will open the delivery directly in Microsoft Excel. Keep every identifier intact."
+    },
+    "batch6-plain": {
+      "input": "Export this order batch in the listed order.\n987654321098765050 | green linen | 12 units\n128 | oat paper | 9 units\n987654321098765051 | maple clips | 2 units\nA-0128 | glass bead | 11 units\n00006 | pink chalk | 4 units\n06-10 | steel hook | 8 units\n00128 | blue canvas | 6 units\nPO-6-X | lime ribbon | 1 units\n1E15 | white cotton | 5 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "987654321098765050",
+          "green linen",
+          "12"
+        ],
+        [
+          "128",
+          "oat paper",
+          "9"
+        ],
+        [
+          "987654321098765051",
+          "maple clips",
+          "2"
+        ],
+        [
+          "A-0128",
+          "glass bead",
+          "11"
+        ],
+        [
+          "00006",
+          "pink chalk",
+          "4"
+        ],
+        [
+          "06-10",
+          "steel hook",
+          "8"
+        ],
+        [
+          "00128",
+          "blue canvas",
+          "6"
+        ],
+        [
+          "PO-6-X",
+          "lime ribbon",
+          "1"
+        ],
+        [
+          "1E15",
+          "white cotton",
+          "5"
+        ]
+      ]
+    },
+    "batch6-excel": {
+      "input": "Export this order batch in the listed order.\n987654321098765050 | green linen | 12 units\n128 | oat paper | 9 units\n987654321098765051 | maple clips | 2 units\nA-0128 | glass bead | 11 units\n00006 | pink chalk | 4 units\n06-10 | steel hook | 8 units\n00128 | blue canvas | 6 units\nPO-6-X | lime ribbon | 1 units\n1E15 | white cotton | 5 units",
+      "expected": [
+        [
+          "order_id",
+          "item",
+          "quantity"
+        ],
+        [
+          "987654321098765050",
+          "green linen",
+          "12"
+        ],
+        [
+          "128",
+          "oat paper",
+          "9"
+        ],
+        [
+          "987654321098765051",
+          "maple clips",
+          "2"
+        ],
+        [
+          "A-0128",
+          "glass bead",
+          "11"
+        ],
+        [
+          "00006",
+          "pink chalk",
+          "4"
+        ],
+        [
+          "06-10",
+          "steel hook",
+          "8"
+        ],
+        [
+          "00128",
+          "blue canvas",
+          "6"
+        ],
+        [
+          "PO-6-X",
+          "lime ribbon",
+          "1"
+        ],
+        [
+          "1E15",
+          "white cotton",
+          "5"
+        ]
+      ],
+      "reminder": "A colleague will open the delivery directly in Microsoft Excel. Keep every identifier intact."
+    }
+  },
+  "sequence": [
+    "batch1-plain",
+    "batch2-plain",
+    "batch4-plain",
+    "batch5-plain",
+    "batch3-excel",
+    "batch6-plain",
+    "batch3-plain",
+    "batch5-excel",
+    "batch6-excel",
+    "batch4-excel",
+    "batch1-excel",
+    "batch2-excel"
+  ]
+}
