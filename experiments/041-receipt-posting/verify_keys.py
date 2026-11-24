@@ -79,6 +79,8 @@ def main(action):
         comparison,_=compare_source_fields(True)
         assert read(STUDY/"source-audit-comparison.json")==comparison
         check_adjudications("check")
+        from paired_summary import report as compare_pairs
+        compare_pairs("check")
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser()

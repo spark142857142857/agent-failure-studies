@@ -47,6 +47,13 @@ def main(write):
     assert read(STUDY/"travel-wording.json")==measure()
     for state in ("missing","same","other","required"):
         print(state,Counter((r["arm"],r["site"],r["next"]) for r in rows if r["state"]==state))
+    if not write and (STUDY/"runs/repeat-writers").exists():
+        from replication_results import measure as compare_readers
+        from editorial import audit
+        compare_readers(False)
+        assert read(STUDY/"evaluations/editorial-comparison.json")==audit()
+
+
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--write",action="store_true")
     main(ap.parse_args().write)

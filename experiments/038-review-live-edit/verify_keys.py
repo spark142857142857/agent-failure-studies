@@ -75,6 +75,11 @@ def main(action):
                 seq=[k for k in plan["sequence"] if k.rsplit("-",1)[0] in chosen.values()]
                 save(STUDY/"repeat.json",dict(plan,sequence=seq,cases={k:plan["cases"][k] for k in seq}))
                 return
+    if action=="check" and (STUDY/"runs/reordered").exists():
+        from reordered import report
+        report(False)
+
+
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
     ap.add_argument("action",nargs="?",choices=["check","write","progress"],default="check")

@@ -62,3 +62,11 @@ if __name__=="__main__":
         for r in data["runs"]:
             counts.update((r["case"].split("-")[1],v["outcome"]) for v in r.get("fields",{}).values())
     print(dict(counts))
+    if args.stage is None:
+        from field_summary import compare
+        summary=compare(11)
+        dest=STUDY/"field-summary.json"
+        if args.write:
+            save(dest,summary)
+        else:
+            assert read(dest)==summary
