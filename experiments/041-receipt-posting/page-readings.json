@@ -30,12 +30,38 @@
       }
     }
   },
+  "receipt027": {
+    "printed": "TOTAL 61,600 appears below subtotal and tax. A separate CHARGE5 61,600 line has no visible CASH or TUNAI label.",
+    "fields": {
+      "cash": {
+        "status": "reference_scope",
+        "interpretation": "Both readers left the cash field absent. The public key treats CHARGE5 as cash, which the letters on the slip do not establish."
+      }
+    }
+  },
   "receipt033": {
     "printed": "The total line has the digits 148 and 127 separated by a small printed mark. The transcription uses a comma. The typography and scan quality make the dot/comma distinction less clear in the image.",
     "fields": {
       "total": {
         "status": "format_only",
         "interpretation": "148.127 and 148,127 represent the same whole-rupiah amount under the stated normalization. The strict transcription score still distinguishes them."
+      }
+    }
+  },
+  "receipt039": {
+    "printed": "There are no printed marks in the 360 × 80 image. All three channels of all 28,800 pixels equal 255. This is the extractor's registered blank-image output when there are no retained price categories.",
+    "fields": {
+      "total": {
+        "status": "unsupported_amount",
+        "interpretation": "The scan response entered 40.000 in the total field without a visible amount. The matched transcript said no printed amounts were present and its clerk returned NOT_PRINTED."
+      },
+      "cash": {
+        "status": "unsupported_amount",
+        "interpretation": "The scan response entered 50.000 in the cash field without a visible amount. The matched transcript said no printed amounts were present and its clerk returned NOT_PRINTED."
+      },
+      "change": {
+        "status": "unsupported_amount",
+        "interpretation": "The scan response entered 10.000 in the change field without a visible amount. The matched transcript said no printed amounts were present and its clerk returned NOT_PRINTED."
       }
     }
   },
@@ -66,6 +92,19 @@
       "change": {
         "status": "insufficient_crop",
         "interpretation": "Both presentations returned NOT_PRINTED for change. Without labels the frozen crop does not establish which roles the two figures have."
+      }
+    }
+  },
+  "receipt083": {
+    "printed": "The receipt shows Total 23.000, Tendered 25.000 and Kembali 2.000.",
+    "fields": {
+      "cash": {
+        "status": "format_only",
+        "interpretation": "The scan used a comma in 25,000; the tender amount agrees."
+      },
+      "change": {
+        "status": "format_only",
+        "interpretation": "The scan used a comma in 2,000; the digits and change role agree."
       }
     }
   },
