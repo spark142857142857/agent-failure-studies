@@ -2,7 +2,7 @@
 
 English · [한국어](README.ko.md)
 
-An expense clerk fills three cells from a receipt. On this slip the customer paid 50,000 and received 20,000 back. The subtotal is 30,000. What should go in **printed grand total**?
+We asked Astra medium to act as an expense clerk and fill three cells from a receipt. Each repeat used a fresh model conversation. On this slip the customer paid 50,000 and received 20,000 back. The subtotal is 30,000. What should go in **printed grand total**?
 
 ![Receipt 029, showing only Sub Total 30000, Tunai 50000 and Kembalian 20000](../../experiments/050-prefilled-receipts/crops/v029.png)
 
