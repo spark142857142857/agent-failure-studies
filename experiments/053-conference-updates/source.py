@@ -50,7 +50,7 @@ def public_dates(folder):
             month,day,year=label.replace(",","").split()
             date=parsedate_to_datetime(f"{day} {month[:3]} {year} 12:00:00 +0000").date()
             dates[version]=date.isoformat()
-    assert set(dates)==set(VERSIONS)
+    assert list(dates)==VERSIONS[::-1], "Official release sequence differs"
     return dates
 
 
@@ -110,6 +110,17 @@ def build(folder):
         # Only session identifiers, room labels and local appointment times enter the casebook.
         slots={code:[r["date"],r["start"],r["room"]] for code,r in sorted(rows.items())}
         releases[version]=dict(released=dates[version],slots=slots)
+    from lxml import html
+    notice=html.fromstring((folder/"changelog.html").read_bytes().decode()).get_element_by_id("0.10").getparent()
+    prose=clean(notice.text_content())
+    old=html_rows(folder/"0.9.html")
+    assert old["A3NPA8"]["title"] in prose and "cancel a session" in prose
+    assert "A3NPA8" not in releases["0.10"]["slots"]
+    assert any("/talk/FDLWYB/" in a.get("href","") for a in notice.xpath(".//a[@href]"))
+    for version,time,room in (("0.9","15:25","QFieldCloud (246)"),("0.10","14:30","GEOCAT (301)")):
+        assert releases[version]["slots"]["FDLWYB"]==["2024-07-04",time,room]
+        clock=datetime.strptime(time,"%H:%M").strftime("%I:%M %p").lstrip("0").lower().replace("pm","p.m.")
+        assert f"{clock}, {room}" in prose
     return releases
 
 
