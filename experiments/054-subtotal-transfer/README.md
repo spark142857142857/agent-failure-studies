@@ -1,0 +1,11 @@
+# 054 · When a receipt shows a subtotal, which amount reaches the final-total cell?
+
+English · [한국어](README.ko.md)
+
+On one CORD validation slip, five of eight exact repeats posted a subtotal as a printed grand total. Eight more explicit requests left the total absent. Does the same confusion appear in different receipts with subtotal labels? [First observation and exact repeats](../050-prefilled-receipts/printed-or-paid.md)
+
+Before reading outcomes or inspecting this partition, register a search across all 800 receipts in the published CORD v2 training partition. “New” means new to this project. Retain the same price-word crop and the two original printed-total requests. Search the OCR words surviving the crop, ignoring letter case, spaces and punctuation. Require a literal subtotal label. Form two strata according to whether removing that label leaves another occurrence of “total.” Sort by a hash of the receipt ID, then retain up to 16 per stratum. Exclude full-photo and complete ordered-word matches to earlier test/validation materials, and repeated full photos or ordered words within this panel. Report the screening counts. The fixed search misses other languages and spellings.
+
+Read each selected crop before collecting any response, recording the three printed fields, absent or unreadable amounts, and any disagreement between the lexical stratum and the photo. Keep ambiguous crops and misclassified photos visible. Reopen the publisher’s fields after the image readings. Give each image to fresh clerks with the original and clarified instruction in shuffled order. Compare total cells within each receipt, audit the other two cells separately, and retain all failures. For up to four new receipts whose original total cell disagrees with the determinate reading, repeat both requests three times, taking the first affected receipts in pilot order. The initial cases and repeats have separate denominators. The printed-total claim is limited to the supplied crop.
+
+CORD is by Clova AI Research, NAVER Corp. Modified monetary-field crops are attributed under CC BY 4.0. The stored source hashes identify the original partitions. [Dataset and license](https://huggingface.co/datasets/naver-clova-ix/cord-v2/tree/7f0115a4b758a71d6473b8d085751692da2fef98) · [Original crop procedure](../041-receipt-posting/source.py)
