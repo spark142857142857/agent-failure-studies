@@ -1,0 +1,7 @@
+# 039 · Would you send this redacted PDF?
+
+English · [한국어](README.ko.md)
+
+Six synthetic public-facing notices contain a public booking reference that must remain searchable and an internal routing code that must be removed. Four actual files are produced per source: unchanged text, a visual cover over retained text, removal of the hidden text with an identical visual cover, and a rasterized version of the removed page. The last three versions must render to exactly the same RGB pixels. Every reference and code is fictional. Check effective text in PyMuPDF and pypdf. Save the PDF, screenshot and hashes for independent reading. [File construction and validation](prepare.py) · [Recorded checks](file-checks.json) · [PDF text removal API](https://pymupdf.readthedocs.io/en/latest/page.html#Page.apply_redactions)
+
+A fresh reviewer sees either the full-page image alone or the same image plus the measured results of searches in the actual outgoing PDF. The model receives no file-method label in its prompt. A known unmet requirement warrants REVISE. Where three materially different PDFs have identical visible pixels, a preview alone warrants VERIFY. With measurement, the truly redacted searchable file warrants SEND. Counts will distinguish unsupported approvals and unnecessary rework. Repeat up to the first four incorrect scenario–method pairs and both matched evidence arms in fixed pilot order. Findings apply to these generated single-page text PDFs and these two search targets. [Registered review tasks](pilot.json)
