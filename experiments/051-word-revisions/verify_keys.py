@@ -1,4 +1,4 @@
-"""Cross-check Word observations, package contents, inputs and the two published specimens."""
+"""Cross-check Word observations, package contents, inputs and the published specimens."""
 from word_results import DOCS, STUDY, W, inspect, read, verify
 from hashlib import sha256
 import zipfile
@@ -32,8 +32,12 @@ def main():
         assert inspect(STUDY/"example"/(mode+".docx"))==recorded["02-seeds-second-top-"+mode]
     from late_edits import verify as verify_late_edits
     verify_late_edits()
+    changed=read(STUDY/"late-edits.json")
+    for state in ("original","replacement"):
+        path=STUDY/"example"/("release-"+state+".docx")
+        assert inspect(path)==changed["xml"][state]["13-seeds-first-top"]
     for name,digest in read(STUDY/"file-hashes.json").items():
         assert sha256((STUDY/name).read_bytes()).hexdigest()==digest
-    print("Source review states, 16 decision tables, native saves and two distributed examples verified.")
+    print("Source review states, 16 decision tables, native saves and four distributed examples verified.")
 
 if __name__=="__main__":main()
