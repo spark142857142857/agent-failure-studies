@@ -19,3 +19,5 @@ Across three new guides and two proposals per guide, unique-text replacement mad
 To recreate the saves and compare the bytes with the archived results, run `python experiments/025-confirmed-edit/transfer_merge.py` from the repository root. It uses temporary files and the installed Git executable.
 
 Matching an entire old line also failed when the identical line survived only under another heading. Twelve proposals changed the wrong section in that condition. Restricting the search to the named heading protected all twelve, but declined twelve otherwise valid edits when that heading was renamed. [Seven changed-file states and 168 actual saves or declines](../../experiments/032-section-edits/README.md)
+
+We then asked a fresh operator to read the live file and choose the line. All 108 original decisions produced the authorized bytes and status. In 216 follow-up decisions, swapping sections moved 54 necessary edits from line 4 to line 7 or 8. The fresh operators located all 54; forcing the very same edits onto line 4 changed unrelated text in every case. [Two versions of a real saved guide](../../experiments/038-review-live-edit/reordered.md)
