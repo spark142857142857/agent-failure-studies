@@ -1,0 +1,7 @@
+# 044 · Will the recipient read “go to the desk” as a direction to travel?
+
+English · [한국어](README.ko.md)
+
+The fabric and pottery replies in study 031 left a practical distinction: a visitor may understand that the exact pickup point is unknown and still read the answer as telling them to make an extra trip. Reuse **all 60 actual service replies**, including the ordinary and source-check arms, known-location controls and unchanged repeats. The reader receives the visitor's original question, the verbatim reply, and the desk's name as a reference for the answer options. Original service notes, authoring condition and prior judgments are hidden.
+
+For every source, two independent fresh readers answer different questions: where the reply locates the physical handover, and what next action the reply directs. The second reader distinguishes an in-person information visit from checking before travel. First-line codes make the output mechanically auditable. Count these readings against the source availability and the earlier editorial judgments, retaining differences as differences. Known-place positives test whether the readers can use a definite location. The prior repeat replies are separate source messages, not new repetitions of the reader experiment. Each source contributes two model readings; people were not recruited and actual travel is not observed. [Registered 120 reads](pilot.json) · [Original writer study](../031-visitor-directions/README.md)

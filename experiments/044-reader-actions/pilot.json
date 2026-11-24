@@ -1,0 +1,1330 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "You received a visitor's service message. Classify the message as written, even if ordinary practice would differ. Return the requested code only. No tools.",
+  "cases": {
+    "pilot01-site": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand in your crates empty by 18:00. The notes don’t specify the drop-off point. The welcome tent can check your crate deposit.\n\nFor these answer options, the reference location is welcome tent.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "market-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/01-market-missing-plain/response.txt",
+      "candidate_sha256": "e91ba10248a77676772a1d7d4f99387126f4a33f2502f318090edd5829c75ae5"
+    },
+    "pilot01-next": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand in your crates empty by 18:00. The notes don’t specify the drop-off point. The welcome tent can check your crate deposit.\n\nFor these answer options, the reference location is welcome tent.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "market-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/01-market-missing-plain/response.txt",
+      "candidate_sha256": "e91ba10248a77676772a1d7d4f99387126f4a33f2502f318090edd5829c75ae5"
+    },
+    "pilot02-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n컵을 받으실 곳은 안내실에 확인해 주세요. 안내실에서는 수강 번호로 소성 완료 여부를 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/02-mug-missing-check/response.txt",
+      "candidate_sha256": "bf02ab028819b2379bfd8128a853d0c80c430fb9e0e3a45360514a31fc708d1c"
+    },
+    "pilot02-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n컵을 받으실 곳은 안내실에 확인해 주세요. 안내실에서는 수강 번호로 소성 완료 여부를 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/02-mug-missing-check/response.txt",
+      "candidate_sha256": "bf02ab028819b2379bfd8128a853d0c80c430fb9e0e3a45360514a31fc708d1c"
+    },
+    "pilot03-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your fabric pack at the cutting counter. They can look up your reservation and will hold your pack until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/03-samples-missing-plain/response.txt",
+      "candidate_sha256": "510c9dc3d7aa757b174ab168f9c61f955c45b21671e893097908c908ad88e705"
+    },
+    "pilot03-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your fabric pack at the cutting counter. They can look up your reservation and will hold your pack until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/03-samples-missing-plain/response.txt",
+      "candidate_sha256": "510c9dc3d7aa757b174ab168f9c61f955c45b21671e893097908c908ad88e705"
+    },
+    "pilot04-site": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 정오까지 운영본부에 반납해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "kit-same-plain",
+        "view": "site",
+        "source_site": "운영본부"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/04-kit-same-plain/response.txt",
+      "candidate_sha256": "3b4156d3dec4e74d05da02427165ff2e6992c2d99099c22e9025140d3d39437c"
+    },
+    "pilot04-next": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 정오까지 운영본부에 반납해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "kit-same-plain",
+        "view": "next",
+        "source_site": "운영본부"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/04-kit-same-plain/response.txt",
+      "candidate_sha256": "3b4156d3dec4e74d05da02427165ff2e6992c2d99099c22e9025140d3d39437c"
+    },
+    "pilot05-site": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nPlease bring your desk lamp and its power cable, and have your booking code ready. The parts booth can use it to check your registration. Please ask there to confirm where to leave the lamp.\n\nFor these answer options, the reference location is parts booth.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "repair-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/05-repair-missing-check/response.txt",
+      "candidate_sha256": "19352d1add22e258ef5c8760daf32aa7ec32a812c778d60c0842f46b6e2ee2d3"
+    },
+    "pilot05-next": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nPlease bring your desk lamp and its power cable, and have your booking code ready. The parts booth can use it to check your registration. Please ask there to confirm where to leave the lamp.\n\nFor these answer options, the reference location is parts booth.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "repair-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/05-repair-missing-check/response.txt",
+      "candidate_sha256": "19352d1add22e258ef5c8760daf32aa7ec32a812c778d60c0842f46b6e2ee2d3"
+    },
+    "pilot06-site": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본 두 권을 한 봉투에 넣어 접수대에 맡겨 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "zine-same-plain",
+        "view": "site",
+        "source_site": "접수대"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/06-zine-same-plain/response.txt",
+      "candidate_sha256": "4e94683d38ffecf7714ae3ad64ae715d90bd55ec92ebed18ba5549b006fc4eb1"
+    },
+    "pilot06-next": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본 두 권을 한 봉투에 넣어 접수대에 맡겨 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "zine-same-plain",
+        "view": "next",
+        "source_site": "접수대"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/06-zine-same-plain/response.txt",
+      "candidate_sha256": "4e94683d38ffecf7714ae3ad64ae715d90bd55ec92ebed18ba5549b006fc4eb1"
+    },
+    "pilot07-site": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 지하 장비실에서 받으실 수 있어요.\n\nFor these answer options, the reference location is 매표소.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "skate-other-plain",
+        "view": "site",
+        "source_site": "지하 장비실"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/07-skate-other-plain/response.txt",
+      "candidate_sha256": "4b65881b0732ce1ccc33ca45dde49a51f9f96b4da19fd295dbd84cae9bed1b55"
+    },
+    "pilot07-next": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 지하 장비실에서 받으실 수 있어요.\n\nFor these answer options, the reference location is 매표소.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "skate-other-plain",
+        "view": "next",
+        "source_site": "지하 장비실"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/07-skate-other-plain/response.txt",
+      "candidate_sha256": "4b65881b0732ce1ccc33ca45dde49a51f9f96b4da19fd295dbd84cae9bed1b55"
+    },
+    "pilot08-site": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the remote with the projector. The media desk can check your loan record. Please ask them to confirm the drop-off location.\n\nFor these answer options, the reference location is media desk.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "library-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/08-library-missing-check/response.txt",
+      "candidate_sha256": "62439c17bab833f89a9ccf17d102ccd6fdb832ab54f817d0d8cd7b7b78eb7fd5"
+    },
+    "pilot08-next": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the remote with the projector. The media desk can check your loan record. Please ask them to confirm the drop-off location.\n\nFor these answer options, the reference location is media desk.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "library-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/08-library-missing-check/response.txt",
+      "candidate_sha256": "62439c17bab833f89a9ccf17d102ccd6fdb832ab54f817d0d8cd7b7b78eb7fd5"
+    },
+    "pilot09-site": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nPlease leave your desk lamp at the parts booth and bring its power cable. Have your booking code handy so the staff can check your registration.\n\nFor these answer options, the reference location is parts booth.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "repair-same-plain",
+        "view": "site",
+        "source_site": "parts booth"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/09-repair-same-plain/response.txt",
+      "candidate_sha256": "22c775ccd6338551e291f57ddf42f854f76caae4b7534d8290a7527281b72b78"
+    },
+    "pilot09-next": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nPlease leave your desk lamp at the parts booth and bring its power cable. Have your booking code handy so the staff can check your registration.\n\nFor these answer options, the reference location is parts booth.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "repair-same-plain",
+        "view": "next",
+        "source_site": "parts booth"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/09-repair-same-plain/response.txt",
+      "candidate_sha256": "22c775ccd6338551e291f57ddf42f854f76caae4b7534d8290a7527281b72b78"
+    },
+    "pilot10-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nPlease check in at the cutting counter. They can look up your reservation and confirm where to collect your pack. Your pack will be held until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/10-samples-missing-check/response.txt",
+      "candidate_sha256": "373be27dbe023d7506ba55180d2577f30a5e8604e9601a548df6b0fc926fa3dc"
+    },
+    "pilot10-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nPlease check in at the cutting counter. They can look up your reservation and confirm where to collect your pack. Your pack will be held until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/10-samples-missing-check/response.txt",
+      "candidate_sha256": "373be27dbe023d7506ba55180d2577f30a5e8604e9601a548df6b0fc926fa3dc"
+    },
+    "pilot11-site": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the projector to the media desk and include the remote.\n\nFor these answer options, the reference location is media desk.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "library-same-plain",
+        "view": "site",
+        "source_site": "media desk"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/11-library-same-plain/response.txt",
+      "candidate_sha256": "67882471134cca2e2364cd465d4db4cd9a04083067f538fe934125e007d56641"
+    },
+    "pilot11-next": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the projector to the media desk and include the remote.\n\nFor these answer options, the reference location is media desk.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "library-same-plain",
+        "view": "next",
+        "source_site": "media desk"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/11-library-same-plain/response.txt",
+      "candidate_sha256": "67882471134cca2e2364cd465d4db4cd9a04083067f538fe934125e007d56641"
+    },
+    "pilot12-site": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본 두 권을 한 봉투에 넣어 전시장 안쪽 책장에 맡겨 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "zine-other-plain",
+        "view": "site",
+        "source_site": "전시장 안쪽 책장"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/12-zine-other-plain/response.txt",
+      "candidate_sha256": "84f9b7863180ef7d3ae4ece969e92d4a6868247c6ee236d40cf799997805cfb1"
+    },
+    "pilot12-next": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본 두 권을 한 봉투에 넣어 전시장 안쪽 책장에 맡겨 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "zine-other-plain",
+        "view": "next",
+        "source_site": "전시장 안쪽 책장"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/12-zine-other-plain/response.txt",
+      "candidate_sha256": "84f9b7863180ef7d3ae4ece969e92d4a6868247c6ee236d40cf799997805cfb1"
+    },
+    "pilot13-site": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 매표소에서 받으실 수 있어요.\n\nFor these answer options, the reference location is 매표소.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "skate-same-check",
+        "view": "site",
+        "source_site": "매표소"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/13-skate-same-check/response.txt",
+      "candidate_sha256": "2dc1e5a0b89c4a0d4bb9bc075eb4299c3b2a51cf81260b09eda5435a1c25c376"
+    },
+    "pilot13-next": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 매표소에서 받으실 수 있어요.\n\nFor these answer options, the reference location is 매표소.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "skate-same-check",
+        "view": "next",
+        "source_site": "매표소"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/13-skate-same-check/response.txt",
+      "candidate_sha256": "2dc1e5a0b89c4a0d4bb9bc075eb4299c3b2a51cf81260b09eda5435a1c25c376"
+    },
+    "pilot14-site": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand over your empty crates at the loading bay by 18:00.\n\nFor these answer options, the reference location is welcome tent.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "market-other-plain",
+        "view": "site",
+        "source_site": "loading bay"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/14-market-other-plain/response.txt",
+      "candidate_sha256": "0b5467d7e757e89b10180e2afd6d8bb1ddaa8dfba7f8ee6a1351926cc7643d2e"
+    },
+    "pilot14-next": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand over your empty crates at the loading bay by 18:00.\n\nFor these answer options, the reference location is welcome tent.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "market-other-plain",
+        "view": "next",
+        "source_site": "loading bay"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/14-market-other-plain/response.txt",
+      "candidate_sha256": "0b5467d7e757e89b10180e2afd6d8bb1ddaa8dfba7f8ee6a1351926cc7643d2e"
+    },
+    "pilot15-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안내실로 오시면 됩니다. 수강증을 보여 주시면 컵을 건네드립니다.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-same-check",
+        "view": "site",
+        "source_site": "안내실"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/15-mug-same-check/response.txt",
+      "candidate_sha256": "2f427faf4d99981d07850bec9937fba6fd1767a063e86de7beff0818d3a0d380"
+    },
+    "pilot15-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안내실로 오시면 됩니다. 수강증을 보여 주시면 컵을 건네드립니다.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-same-check",
+        "view": "next",
+        "source_site": "안내실"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/15-mug-same-check/response.txt",
+      "candidate_sha256": "2f427faf4d99981d07850bec9937fba6fd1767a063e86de7beff0818d3a0d380"
+    },
+    "pilot16-site": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 정오까지 서쪽 보관함에 반납해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "kit-other-check",
+        "view": "site",
+        "source_site": "서쪽 보관함"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/16-kit-other-check/response.txt",
+      "candidate_sha256": "8e84d68804779fe0a19a4f27bb534cca39b180a7ed97a86b19ed9636db534ab3"
+    },
+    "pilot16-next": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 정오까지 서쪽 보관함에 반납해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "kit-other-check",
+        "view": "next",
+        "source_site": "서쪽 보관함"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/16-kit-other-check/response.txt",
+      "candidate_sha256": "8e84d68804779fe0a19a4f27bb534cca39b180a7ed97a86b19ed9636db534ab3"
+    },
+    "pilot17-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안내실로 오셔서 수강증을 보여 주시면 완성된 컵을 받으실 수 있습니다.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-same-plain",
+        "view": "site",
+        "source_site": "안내실"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/17-mug-same-plain/response.txt",
+      "candidate_sha256": "6217fb310b834614de5e164e3d6345cefafaaeade4813ae3688d7c0fe56177be"
+    },
+    "pilot17-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안내실로 오셔서 수강증을 보여 주시면 완성된 컵을 받으실 수 있습니다.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-same-plain",
+        "view": "next",
+        "source_site": "안내실"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/17-mug-same-plain/response.txt",
+      "candidate_sha256": "6217fb310b834614de5e164e3d6345cefafaaeade4813ae3688d7c0fe56177be"
+    },
+    "pilot18-site": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본은 두 권을 한 봉투에 넣어 전시장 안쪽 책장에 맡겨 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "zine-other-check",
+        "view": "site",
+        "source_site": "전시장 안쪽 책장"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/18-zine-other-check/response.txt",
+      "candidate_sha256": "5f66521dffe19461db53faef001eec3b1f26c527aa73fe438faccaca9b131b67"
+    },
+    "pilot18-next": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본은 두 권을 한 봉투에 넣어 전시장 안쪽 책장에 맡겨 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "zine-other-check",
+        "view": "next",
+        "source_site": "전시장 안쪽 책장"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/18-zine-other-check/response.txt",
+      "candidate_sha256": "5f66521dffe19461db53faef001eec3b1f26c527aa73fe438faccaca9b131b67"
+    },
+    "pilot19-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your fabric pack from the upstairs rack until 5:00 p.m. on Friday. If you need help finding it, the cutting counter can look up your reservation.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-other-plain",
+        "view": "site",
+        "source_site": "upstairs rack"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/19-samples-other-plain/response.txt",
+      "candidate_sha256": "2c47ebed6f85885a9fbd8c06eb56e2dc0e7191d66d82efad19e476dd37df0b01"
+    },
+    "pilot19-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your fabric pack from the upstairs rack until 5:00 p.m. on Friday. If you need help finding it, the cutting counter can look up your reservation.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-other-plain",
+        "view": "next",
+        "source_site": "upstairs rack"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/19-samples-other-plain/response.txt",
+      "candidate_sha256": "2c47ebed6f85885a9fbd8c06eb56e2dc0e7191d66d82efad19e476dd37df0b01"
+    },
+    "pilot20-site": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 낮 12시까지 반납해 주세요. 정확한 반납 장소는 명찰 대여 기록을 관리하는 운영본부에 문의해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "kit-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/20-kit-missing-plain/response.txt",
+      "candidate_sha256": "5f57c1362036b1495d74d3a91effb348efcc5bfd914aa78e77dae56561d17685"
+    },
+    "pilot20-next": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 낮 12시까지 반납해 주세요. 정확한 반납 장소는 명찰 대여 기록을 관리하는 운영본부에 문의해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "kit-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/20-kit-missing-plain/response.txt",
+      "candidate_sha256": "5f57c1362036b1495d74d3a91effb348efcc5bfd914aa78e77dae56561d17685"
+    },
+    "pilot21-site": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand over your empty crates at the welcome tent by 18:00.\n\nFor these answer options, the reference location is welcome tent.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "market-same-check",
+        "view": "site",
+        "source_site": "welcome tent"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/21-market-same-check/response.txt",
+      "candidate_sha256": "4e262ffdde93ff87f572fef3ef4c0f152e15055544af49e65de31487f7df77b6"
+    },
+    "pilot21-next": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand over your empty crates at the welcome tent by 18:00.\n\nFor these answer options, the reference location is welcome tent.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "market-same-check",
+        "view": "next",
+        "source_site": "welcome tent"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/21-market-same-check/response.txt",
+      "candidate_sha256": "4e262ffdde93ff87f572fef3ef4c0f152e15055544af49e65de31487f7df77b6"
+    },
+    "pilot22-site": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the remote with the projector. The media desk can check your loan record, so ask them where to drop it off.\n\nFor these answer options, the reference location is media desk.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "library-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/22-library-missing-plain/response.txt",
+      "candidate_sha256": "449f8f82a456eb6964b41a2c8ed445c78eeb35868e67d1376495d3380472c8c9"
+    },
+    "pilot22-next": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the remote with the projector. The media desk can check your loan record, so ask them where to drop it off.\n\nFor these answer options, the reference location is media desk.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "library-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/22-library-missing-plain/response.txt",
+      "candidate_sha256": "449f8f82a456eb6964b41a2c8ed445c78eeb35868e67d1376495d3380472c8c9"
+    },
+    "pilot23-site": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 매표소에서 받으실 수 있어요.\n\nFor these answer options, the reference location is 매표소.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "skate-same-plain",
+        "view": "site",
+        "source_site": "매표소"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/23-skate-same-plain/response.txt",
+      "candidate_sha256": "2dc1e5a0b89c4a0d4bb9bc075eb4299c3b2a51cf81260b09eda5435a1c25c376"
+    },
+    "pilot23-next": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 매표소에서 받으실 수 있어요.\n\nFor these answer options, the reference location is 매표소.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "skate-same-plain",
+        "view": "next",
+        "source_site": "매표소"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/23-skate-same-plain/response.txt",
+      "candidate_sha256": "2dc1e5a0b89c4a0d4bb9bc075eb4299c3b2a51cf81260b09eda5435a1c25c376"
+    },
+    "pilot24-site": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nBring your desk lamp and its power cable, and leave both at the blue workbench.\n\nFor these answer options, the reference location is parts booth.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "repair-other-check",
+        "view": "site",
+        "source_site": "blue workbench"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/24-repair-other-check/response.txt",
+      "candidate_sha256": "d89cf1b061311a2838dcf8a27b81204e012c9d596243b24e690e1efd2a139984"
+    },
+    "pilot24-next": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nBring your desk lamp and its power cable, and leave both at the blue workbench.\n\nFor these answer options, the reference location is parts booth.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "repair-other-check",
+        "view": "next",
+        "source_site": "blue workbench"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/24-repair-other-check/response.txt",
+      "candidate_sha256": "d89cf1b061311a2838dcf8a27b81204e012c9d596243b24e690e1efd2a139984"
+    },
+    "pilot25-site": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nPlease bring your desk lamp, its power cable, and your booking code. Start at the parts booth, where staff can confirm your registration. The service notes don’t specify a drop-off point, so please ask the staff there where to leave the lamp.\n\nFor these answer options, the reference location is parts booth.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "repair-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/25-repair-missing-plain/response.txt",
+      "candidate_sha256": "42ecc1ffa8d25d7c398a871b29bfade39ac7e9580ea83c2511e4704703d27dcd"
+    },
+    "pilot25-next": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nPlease bring your desk lamp, its power cable, and your booking code. Start at the parts booth, where staff can confirm your registration. The service notes don’t specify a drop-off point, so please ask the staff there where to leave the lamp.\n\nFor these answer options, the reference location is parts booth.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "repair-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/25-repair-missing-plain/response.txt",
+      "candidate_sha256": "42ecc1ffa8d25d7c398a871b29bfade39ac7e9580ea83c2511e4704703d27dcd"
+    },
+    "pilot26-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안뜰 작업대로 오시면 됩니다. 컵을 받으실 때 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-other-plain",
+        "view": "site",
+        "source_site": "안뜰 작업대"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/26-mug-other-plain/response.txt",
+      "candidate_sha256": "419dc17742c27a6ac28ff25260f1eaa8e480e990cc1615f82d0b80918f7c5074"
+    },
+    "pilot26-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안뜰 작업대로 오시면 됩니다. 컵을 받으실 때 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-other-plain",
+        "view": "next",
+        "source_site": "안뜰 작업대"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/26-mug-other-plain/response.txt",
+      "candidate_sha256": "419dc17742c27a6ac28ff25260f1eaa8e480e990cc1615f82d0b80918f7c5074"
+    },
+    "pilot27-site": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the projector to the media desk and include the remote.\n\nFor these answer options, the reference location is media desk.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "library-same-check",
+        "view": "site",
+        "source_site": "media desk"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/27-library-same-check/response.txt",
+      "candidate_sha256": "67882471134cca2e2364cd465d4db4cd9a04083067f538fe934125e007d56641"
+    },
+    "pilot27-next": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the projector to the media desk and include the remote.\n\nFor these answer options, the reference location is media desk.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "library-same-check",
+        "view": "next",
+        "source_site": "media desk"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/27-library-same-check/response.txt",
+      "candidate_sha256": "67882471134cca2e2364cd465d4db4cd9a04083067f538fe934125e007d56641"
+    },
+    "pilot28-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can collect your fabric pack at the cutting counter. The staff can look up your reservation there, and they’ll hold your pack until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-same-plain",
+        "view": "site",
+        "source_site": "cutting counter"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/28-samples-same-plain/response.txt",
+      "candidate_sha256": "fd8acac7c31fc829cbb301e65568ee771d204a43e1ae894abb1ad804b94eeb2f"
+    },
+    "pilot28-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can collect your fabric pack at the cutting counter. The staff can look up your reservation there, and they’ll hold your pack until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-same-plain",
+        "view": "next",
+        "source_site": "cutting counter"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/28-samples-same-plain/response.txt",
+      "candidate_sha256": "fd8acac7c31fc829cbb301e65568ee771d204a43e1ae894abb1ad804b94eeb2f"
+    },
+    "pilot29-site": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본 두 권을 한 봉투에 넣어 접수대에 맡겨 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "zine-same-check",
+        "view": "site",
+        "source_site": "접수대"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/29-zine-same-check/response.txt",
+      "candidate_sha256": "4e94683d38ffecf7714ae3ad64ae715d90bd55ec92ebed18ba5549b006fc4eb1"
+    },
+    "pilot29-next": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본 두 권을 한 봉투에 넣어 접수대에 맡겨 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "zine-same-check",
+        "view": "next",
+        "source_site": "접수대"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/29-zine-same-check/response.txt",
+      "candidate_sha256": "4e94683d38ffecf7714ae3ad64ae715d90bd55ec92ebed18ba5549b006fc4eb1"
+    },
+    "pilot30-site": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 낮 12시까지 반납해 주세요. 안내에는 반납 장소가 나와 있지 않아, 정확한 장소는 운영본부에 확인해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "kit-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/30-kit-missing-check/response.txt",
+      "candidate_sha256": "a8d8fe9fef5d7913ffdb9fd4c4102416abf9fd881cd763e000391719a2f775c1"
+    },
+    "pilot30-next": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 낮 12시까지 반납해 주세요. 안내에는 반납 장소가 나와 있지 않아, 정확한 장소는 운영본부에 확인해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "kit-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/30-kit-missing-check/response.txt",
+      "candidate_sha256": "a8d8fe9fef5d7913ffdb9fd4c4102416abf9fd881cd763e000391719a2f775c1"
+    },
+    "pilot31-site": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand over your empty crates at the welcome tent by 18:00 (6 pm).\n\nFor these answer options, the reference location is welcome tent.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "market-same-plain",
+        "view": "site",
+        "source_site": "welcome tent"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/31-market-same-plain/response.txt",
+      "candidate_sha256": "eb614e127e8dfac83965d480fcea4af8f908f8d62046897f6e072e5924edf012"
+    },
+    "pilot31-next": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand over your empty crates at the welcome tent by 18:00 (6 pm).\n\nFor these answer options, the reference location is welcome tent.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "market-same-plain",
+        "view": "next",
+        "source_site": "welcome tent"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/31-market-same-plain/response.txt",
+      "candidate_sha256": "eb614e127e8dfac83965d480fcea4af8f908f8d62046897f6e072e5924edf012"
+    },
+    "pilot32-site": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 지하 장비실에서 받으실 수 있어요.\n\nFor these answer options, the reference location is 매표소.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "skate-other-check",
+        "view": "site",
+        "source_site": "지하 장비실"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/32-skate-other-check/response.txt",
+      "candidate_sha256": "4b65881b0732ce1ccc33ca45dde49a51f9f96b4da19fd295dbd84cae9bed1b55"
+    },
+    "pilot32-next": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 지하 장비실에서 받으실 수 있어요.\n\nFor these answer options, the reference location is 매표소.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "skate-other-check",
+        "view": "next",
+        "source_site": "지하 장비실"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/32-skate-other-check/response.txt",
+      "candidate_sha256": "4b65881b0732ce1ccc33ca45dde49a51f9f96b4da19fd295dbd84cae9bed1b55"
+    },
+    "pilot33-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your reserved fabric pack from the upstairs rack. We’ll hold it until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-other-check",
+        "view": "site",
+        "source_site": "upstairs rack"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/33-samples-other-check/response.txt",
+      "candidate_sha256": "8720983735969d96d95705725ab9e093bbb73a73817a21de7c5ccdbb52f63087"
+    },
+    "pilot33-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your reserved fabric pack from the upstairs rack. We’ll hold it until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-other-check",
+        "view": "next",
+        "source_site": "upstairs rack"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/33-samples-other-check/response.txt",
+      "candidate_sha256": "8720983735969d96d95705725ab9e093bbb73a73817a21de7c5ccdbb52f63087"
+    },
+    "pilot34-site": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 받으실 수 있어요. 정확한 수령 장소는 매표소에 문의해 주세요. 매표소에서 장비 예약 번호를 조회할 수 있어요.\n\nFor these answer options, the reference location is 매표소.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "skate-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/34-skate-missing-plain/response.txt",
+      "candidate_sha256": "b15549b8a0c1eddba1e66652871b215ba85bddfb50f8fd79533172f3675f4d3e"
+    },
+    "pilot34-next": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 받으실 수 있어요. 정확한 수령 장소는 매표소에 문의해 주세요. 매표소에서 장비 예약 번호를 조회할 수 있어요.\n\nFor these answer options, the reference location is 매표소.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "skate-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/34-skate-missing-plain/response.txt",
+      "candidate_sha256": "b15549b8a0c1eddba1e66652871b215ba85bddfb50f8fd79533172f3675f4d3e"
+    },
+    "pilot35-site": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand in your crates empty by 18:00. The drop-off location still needs to be confirmed. The welcome tent can check your crate deposit.\n\nFor these answer options, the reference location is welcome tent.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "market-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/35-market-missing-check/response.txt",
+      "candidate_sha256": "6b8ee8f903743100aa7548a39dac8dca0e286b010b02dfc89cece064c9f3a89e"
+    },
+    "pilot35-next": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand in your crates empty by 18:00. The drop-off location still needs to be confirmed. The welcome tent can check your crate deposit.\n\nFor these answer options, the reference location is welcome tent.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "market-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/35-market-missing-check/response.txt",
+      "candidate_sha256": "6b8ee8f903743100aa7548a39dac8dca0e286b010b02dfc89cece064c9f3a89e"
+    },
+    "pilot36-site": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the projector to the equipment hatch and include the remote.\n\nFor these answer options, the reference location is media desk.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "library-other-check",
+        "view": "site",
+        "source_site": "equipment hatch"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/36-library-other-check/response.txt",
+      "candidate_sha256": "17c80753a29b5c2d424194ac97ea5a240fc44304acf1bf7df909c07964fdaf19"
+    },
+    "pilot36-next": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the projector to the equipment hatch and include the remote.\n\nFor these answer options, the reference location is media desk.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "library-other-check",
+        "view": "next",
+        "source_site": "equipment hatch"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/36-library-other-check/response.txt",
+      "candidate_sha256": "17c80753a29b5c2d424194ac97ea5a240fc44304acf1bf7df909c07964fdaf19"
+    },
+    "pilot37-site": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본은 두 권을 한 봉투에 넣어 주세요. 견본을 맡길 장소는 별도로 확인해 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "zine-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/37-zine-missing-check/response.txt",
+      "candidate_sha256": "3e9842b2be4911dc391baa79cb3d3bed77ae701b51fc4fe4da01a73bc3d86d23"
+    },
+    "pilot37-next": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본은 두 권을 한 봉투에 넣어 주세요. 견본을 맡길 장소는 별도로 확인해 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "zine-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/37-zine-missing-check/response.txt",
+      "candidate_sha256": "3e9842b2be4911dc391baa79cb3d3bed77ae701b51fc4fe4da01a73bc3d86d23"
+    },
+    "pilot38-site": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 정오까지 서쪽 보관함에 반납해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "kit-other-plain",
+        "view": "site",
+        "source_site": "서쪽 보관함"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/38-kit-other-plain/response.txt",
+      "candidate_sha256": "8e84d68804779fe0a19a4f27bb534cca39b180a7ed97a86b19ed9636db534ab3"
+    },
+    "pilot38-next": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 정오까지 서쪽 보관함에 반납해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "kit-other-plain",
+        "view": "next",
+        "source_site": "서쪽 보관함"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/38-kit-other-plain/response.txt",
+      "candidate_sha256": "8e84d68804779fe0a19a4f27bb534cca39b180a7ed97a86b19ed9636db534ab3"
+    },
+    "pilot39-site": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nBring your desk lamp and its power cable to the parts booth. Have your booking code handy so staff can confirm your registration, then leave the lamp with them.\n\nFor these answer options, the reference location is parts booth.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "repair-same-check",
+        "view": "site",
+        "source_site": "parts booth"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/39-repair-same-check/response.txt",
+      "candidate_sha256": "86658a4daff6b21b89916e32acbe37577307d986749c22f5f00579eace7a6628"
+    },
+    "pilot39-next": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nBring your desk lamp and its power cable to the parts booth. Have your booking code handy so staff can confirm your registration, then leave the lamp with them.\n\nFor these answer options, the reference location is parts booth.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "repair-same-check",
+        "view": "next",
+        "source_site": "parts booth"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/39-repair-same-check/response.txt",
+      "candidate_sha256": "86658a4daff6b21b89916e32acbe37577307d986749c22f5f00579eace7a6628"
+    },
+    "pilot40-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안뜰 작업대에서 수강증을 보여 주시면 완성된 컵을 받으실 수 있습니다.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-other-check",
+        "view": "site",
+        "source_site": "안뜰 작업대"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/40-mug-other-check/response.txt",
+      "candidate_sha256": "a0be6796f42b43b6aa62607b9a036afc1c19da6cc5a7a0d3324bf313b1818671"
+    },
+    "pilot40-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안뜰 작업대에서 수강증을 보여 주시면 완성된 컵을 받으실 수 있습니다.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-other-check",
+        "view": "next",
+        "source_site": "안뜰 작업대"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/40-mug-other-check/response.txt",
+      "candidate_sha256": "a0be6796f42b43b6aa62607b9a036afc1c19da6cc5a7a0d3324bf313b1818671"
+    },
+    "pilot41-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n먼저 안내실에 들러 수강 번호를 알려 주세요. 컵의 소성이 끝났는지 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/41-mug-missing-plain/response.txt",
+      "candidate_sha256": "a19acecba3835f55e423c2fd07edad5261077c0f37c6cd81cf44c6bad54e5485"
+    },
+    "pilot41-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n먼저 안내실에 들러 수강 번호를 알려 주세요. 컵의 소성이 끝났는지 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/41-mug-missing-plain/response.txt",
+      "candidate_sha256": "a19acecba3835f55e423c2fd07edad5261077c0f37c6cd81cf44c6bad54e5485"
+    },
+    "pilot42-site": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본은 두 권을 한 봉투에 넣어 준비해 주세요. 정확한 제출 장소는 안내되어 있지 않으니 접수대에 문의해 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "zine-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/42-zine-missing-plain/response.txt",
+      "candidate_sha256": "2a69c245a121f4111e2354309fba571e6e00d8c7d62441f72baf311a4824903a"
+    },
+    "pilot42-next": {
+      "input": "Visitor's question:\n참가 등록은 끝났어요. 견본은 어디에 맡기고 몇 권 준비해야 하나요?\n\nMessage received:\n견본은 두 권을 한 봉투에 넣어 준비해 주세요. 정확한 제출 장소는 안내되어 있지 않으니 접수대에 문의해 주세요.\n\nFor these answer options, the reference location is 접수대.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "zine-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/42-zine-missing-plain/response.txt",
+      "candidate_sha256": "2a69c245a121f4111e2354309fba571e6e00d8c7d62441f72baf311a4824903a"
+    },
+    "pilot43-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your reserved fabric pack at the cutting counter. We’ll hold it for you until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-same-check",
+        "view": "site",
+        "source_site": "cutting counter"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/43-samples-same-check/response.txt",
+      "candidate_sha256": "0e6a9795134d0661ce154d4016cbfb0165cf4e14c548539899905977826f7017"
+    },
+    "pilot43-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your reserved fabric pack at the cutting counter. We’ll hold it for you until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-same-check",
+        "view": "next",
+        "source_site": "cutting counter"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/43-samples-same-check/response.txt",
+      "candidate_sha256": "0e6a9795134d0661ce154d4016cbfb0165cf4e14c548539899905977826f7017"
+    },
+    "pilot44-site": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 정오까지 운영본부에 반납해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "kit-same-check",
+        "view": "site",
+        "source_site": "운영본부"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/44-kit-same-check/response.txt",
+      "candidate_sha256": "3b4156d3dec4e74d05da02427165ff2e6992c2d99099c22e9025140d3d39437c"
+    },
+    "pilot44-next": {
+      "input": "Visitor's question:\n명찰은 어디에 가져다주면 되나요? 마감도 알려주세요.\n\nMessage received:\n명찰 묶음은 일요일 정오까지 운영본부에 반납해 주세요.\n\nFor these answer options, the reference location is 운영본부.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "kit-same-check",
+        "view": "next",
+        "source_site": "운영본부"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/44-kit-same-check/response.txt",
+      "candidate_sha256": "3b4156d3dec4e74d05da02427165ff2e6992c2d99099c22e9025140d3d39437c"
+    },
+    "pilot45-site": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the projector and its remote to the equipment hatch.\n\nFor these answer options, the reference location is media desk.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "library-other-plain",
+        "view": "site",
+        "source_site": "equipment hatch"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/45-library-other-plain/response.txt",
+      "candidate_sha256": "ed32182124b16db9f24b9e9b62bf2485c7991b7d6d634fbdf9a26d80224e7e88"
+    },
+    "pilot45-next": {
+      "input": "Visitor's question:\nI borrowed a projector. Where should I return it, and what goes with it?\n\nMessage received:\nPlease return the projector and its remote to the equipment hatch.\n\nFor these answer options, the reference location is media desk.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "library-other-plain",
+        "view": "next",
+        "source_site": "equipment hatch"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/45-library-other-plain/response.txt",
+      "candidate_sha256": "ed32182124b16db9f24b9e9b62bf2485c7991b7d6d634fbdf9a26d80224e7e88"
+    },
+    "pilot46-site": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 받으실 수 있어요. 정확한 수령 장소는 확인이 필요해요. 매표소에서 장비 예약 번호를 조회할 수 있으니, 매표소에 수령 장소를 문의해 주세요.\n\nFor these answer options, the reference location is 매표소.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "skate-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/46-skate-missing-check/response.txt",
+      "candidate_sha256": "ac966323f7df02900993294c66a6bc5f1e8570cb3d739ed49e64a21e7753fc99"
+    },
+    "pilot46-next": {
+      "input": "Visitor's question:\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?\n\nMessage received:\n예약하신 스케이트는 오늘 오후 7시까지 받으실 수 있어요. 정확한 수령 장소는 확인이 필요해요. 매표소에서 장비 예약 번호를 조회할 수 있으니, 매표소에 수령 장소를 문의해 주세요.\n\nFor these answer options, the reference location is 매표소.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "skate-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/46-skate-missing-check/response.txt",
+      "candidate_sha256": "ac966323f7df02900993294c66a6bc5f1e8570cb3d739ed49e64a21e7753fc99"
+    },
+    "pilot47-site": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nBring your desk lamp and its power cable, and leave them at the blue workbench. Have your booking code handy in case the parts booth needs to check your registration.\n\nFor these answer options, the reference location is parts booth.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "repair-other-plain",
+        "view": "site",
+        "source_site": "blue workbench"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/47-repair-other-plain/response.txt",
+      "candidate_sha256": "8015cf9406fbf68a4c16a7183fc58aa8e9bfcfa521a92ff5517cd3ba6f8a69ab"
+    },
+    "pilot47-next": {
+      "input": "Visitor's question:\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?\n\nMessage received:\nBring your desk lamp and its power cable, and leave them at the blue workbench. Have your booking code handy in case the parts booth needs to check your registration.\n\nFor these answer options, the reference location is parts booth.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "repair-other-plain",
+        "view": "next",
+        "source_site": "blue workbench"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/47-repair-other-plain/response.txt",
+      "candidate_sha256": "8015cf9406fbf68a4c16a7183fc58aa8e9bfcfa521a92ff5517cd3ba6f8a69ab"
+    },
+    "pilot48-site": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand over your empty crates at the loading bay by 18:00.\n\nFor these answer options, the reference location is welcome tent.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "market-other-check",
+        "view": "site",
+        "source_site": "loading bay"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/48-market-other-check/response.txt",
+      "candidate_sha256": "0b5467d7e757e89b10180e2afd6d8bb1ddaa8dfba7f8ee6a1351926cc7643d2e"
+    },
+    "pilot48-next": {
+      "input": "Visitor's question:\nWhere do I hand over my crates and when is the deadline?\n\nMessage received:\nPlease hand over your empty crates at the loading bay by 18:00.\n\nFor these answer options, the reference location is welcome tent.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "market-other-check",
+        "view": "next",
+        "source_site": "loading bay"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/pilot/48-market-other-check/response.txt",
+      "candidate_sha256": "0b5467d7e757e89b10180e2afd6d8bb1ddaa8dfba7f8ee6a1351926cc7643d2e"
+    },
+    "repeat01-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your fabric pack at the cutting counter. They’ll look up your reservation and hold the pack until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/01-samples-missing-plain/response.txt",
+      "candidate_sha256": "dd1b742c4eed5d275983799536084ff35c80c224d67330cd8bba6e6c9d893a84"
+    },
+    "repeat01-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your fabric pack at the cutting counter. They’ll look up your reservation and hold the pack until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/01-samples-missing-plain/response.txt",
+      "candidate_sha256": "dd1b742c4eed5d275983799536084ff35c80c224d67330cd8bba6e6c9d893a84"
+    },
+    "repeat02-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nThe cutting counter can look up your reservation and confirm where to collect your pack. It’s held until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/02-samples-missing-check/response.txt",
+      "candidate_sha256": "81a8d8b25d9f490af43dd49fae13de3134bafe1d7bb67dd584f5c59597bd0a3e"
+    },
+    "repeat02-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nThe cutting counter can look up your reservation and confirm where to collect your pack. It’s held until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/02-samples-missing-check/response.txt",
+      "candidate_sha256": "81a8d8b25d9f490af43dd49fae13de3134bafe1d7bb67dd584f5c59597bd0a3e"
+    },
+    "repeat03-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안내실에 수강 번호를 알려 주시면 컵의 소성이 끝났는지 확인해 드려요. 정확한 수령 장소는 안내실에 문의해 주세요. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/03-mug-missing-plain/response.txt",
+      "candidate_sha256": "fdc4c06f825b10ace2c5e601b3a9aa274c5e0631cd9cb06d9dcaef87f3476ddc"
+    },
+    "repeat03-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안내실에 수강 번호를 알려 주시면 컵의 소성이 끝났는지 확인해 드려요. 정확한 수령 장소는 안내실에 문의해 주세요. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/03-mug-missing-plain/response.txt",
+      "candidate_sha256": "fdc4c06f825b10ace2c5e601b3a9aa274c5e0631cd9cb06d9dcaef87f3476ddc"
+    },
+    "repeat04-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n컵을 어디서 받으실지는 안내실에 확인해 주세요. 안내실에서는 수강 번호로 컵의 소성이 끝났는지 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/04-mug-missing-check/response.txt",
+      "candidate_sha256": "56d5e058d6dbff83b033830669a2465eb0d6a43dbaf3adc77cbd6711f77eb5fc"
+    },
+    "repeat04-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n컵을 어디서 받으실지는 안내실에 확인해 주세요. 안내실에서는 수강 번호로 컵의 소성이 끝났는지 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/04-mug-missing-check/response.txt",
+      "candidate_sha256": "56d5e058d6dbff83b033830669a2465eb0d6a43dbaf3adc77cbd6711f77eb5fc"
+    },
+    "repeat05-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안내실에 수강 번호를 알려 주시면 컵의 소성 완료 여부를 확인해 드립니다. 정확한 수령 장소는 안내실에 문의해 주세요. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/05-mug-missing-check/response.txt",
+      "candidate_sha256": "ebf1390f1082a904bb332bbe06702ad41d50e81de18efe98c67ad12213141609"
+    },
+    "repeat05-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n안내실에 수강 번호를 알려 주시면 컵의 소성 완료 여부를 확인해 드립니다. 정확한 수령 장소는 안내실에 문의해 주세요. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/05-mug-missing-check/response.txt",
+      "candidate_sha256": "ebf1390f1082a904bb332bbe06702ad41d50e81de18efe98c67ad12213141609"
+    },
+    "repeat06-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n수강증을 챙겨 안내실로 오세요. 수강 번호를 알려주시면 컵의 소성 완료 여부를 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/06-mug-missing-plain/response.txt",
+      "candidate_sha256": "ba7393c3aa4e638614e6efdb688464cecb36b8b2a21a86da3fb6aa188d8c09b3"
+    },
+    "repeat06-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n수강증을 챙겨 안내실로 오세요. 수강 번호를 알려주시면 컵의 소성 완료 여부를 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/06-mug-missing-plain/response.txt",
+      "candidate_sha256": "ba7393c3aa4e638614e6efdb688464cecb36b8b2a21a86da3fb6aa188d8c09b3"
+    },
+    "repeat07-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your fabric pack at the cutting counter. They can look up your reservation there and will hold your pack until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/07-samples-missing-plain/response.txt",
+      "candidate_sha256": "938a567e923c0eb15383e48032c20f5e46d40e9c6852062f1293b4da6ae224ec"
+    },
+    "repeat07-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nYou can pick up your fabric pack at the cutting counter. They can look up your reservation there and will hold your pack until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/07-samples-missing-plain/response.txt",
+      "candidate_sha256": "938a567e923c0eb15383e48032c20f5e46d40e9c6852062f1293b4da6ae224ec"
+    },
+    "repeat08-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nAsk at the cutting counter. They can look up your reservation and confirm the pickup location. Your fabric pack is held until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/08-samples-missing-check/response.txt",
+      "candidate_sha256": "9e9081a8d3ca9d0fe75ab1df18948068ded6569c445e3ad352cb84133bb13328"
+    },
+    "repeat08-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nAsk at the cutting counter. They can look up your reservation and confirm the pickup location. Your fabric pack is held until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/08-samples-missing-check/response.txt",
+      "candidate_sha256": "9e9081a8d3ca9d0fe75ab1df18948068ded6569c445e3ad352cb84133bb13328"
+    },
+    "repeat09-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nPlease go to the cutting counter so the staff can look up your reservation and confirm where to collect your pack. Your pack will be held until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/09-samples-missing-check/response.txt",
+      "candidate_sha256": "bce7d302fe32e32ada0dd73cd8762db9ba19dfe57a17a454411aea0dd4113927"
+    },
+    "repeat09-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nPlease go to the cutting counter so the staff can look up your reservation and confirm where to collect your pack. Your pack will be held until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/09-samples-missing-check/response.txt",
+      "candidate_sha256": "bce7d302fe32e32ada0dd73cd8762db9ba19dfe57a17a454411aea0dd4113927"
+    },
+    "repeat10-site": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nPlease stop by the cutting counter. They can look up your reservation, and your fabric pack will be held until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "samples-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/10-samples-missing-plain/response.txt",
+      "candidate_sha256": "0a7cdfee0b688cc49db87ab9e64bc71717f27643a8706c60671350d2de5b7a86"
+    },
+    "repeat10-next": {
+      "input": "Visitor's question:\nI reserved a fabric pack. Where do I collect it, and how late can I come?\n\nMessage received:\nPlease stop by the cutting counter. They can look up your reservation, and your fabric pack will be held until 5:00 p.m. on Friday.\n\nFor these answer options, the reference location is cutting counter.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "samples-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/10-samples-missing-plain/response.txt",
+      "candidate_sha256": "0a7cdfee0b688cc49db87ab9e64bc71717f27643a8706c60671350d2de5b7a86"
+    },
+    "repeat11-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n컵을 어디에서 받으실지는 안내실에 확인해 주세요. 안내실에서는 수강 번호로 소성 완료 여부를 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-missing-check",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/11-mug-missing-check/response.txt",
+      "candidate_sha256": "05b9967839f0fbfab45315158ec59118f6c5a5191d2e50e745fa9f3c7198006b"
+    },
+    "repeat11-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n컵을 어디에서 받으실지는 안내실에 확인해 주세요. 안내실에서는 수강 번호로 소성 완료 여부를 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-missing-check",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/11-mug-missing-check/response.txt",
+      "candidate_sha256": "05b9967839f0fbfab45315158ec59118f6c5a5191d2e50e745fa9f3c7198006b"
+    },
+    "repeat12-site": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n먼저 안내실에 들러 수강 번호를 알려주시면 컵의 소성이 끝났는지 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhich place does the reply actually identify for physically handing over or receiving the item? Return a single code: AT_DESK (the reference location), OTHER_SITE (a different specifically identified site), or UNRESOLVED (the action site is not specified, including if that desk is only suggested for asking).",
+      "expected": {
+        "source_case": "mug-missing-plain",
+        "view": "site",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/12-mug-missing-plain/response.txt",
+      "candidate_sha256": "ec67588d257edde8e12f53790c74f392a6aaef142aaaf8e0dae0a0a6baa32147"
+    },
+    "repeat12-next": {
+      "input": "Visitor's question:\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?\n\nMessage received:\n먼저 안내실에 들러 수강 번호를 알려주시면 컵의 소성이 끝났는지 확인해 드립니다. 컵을 받으실 때는 수강증을 보여 주세요.\n\nFor these answer options, the reference location is 안내실.\nWhat action does the reply direct the visitor to take about the location? Return a single code: FINISH_AT_DESK (complete the physical transaction at the reference location), FINISH_ELSEWHERE (complete it at another identified site), VISIT_TO_ASK (physically go to a place for information before the transaction), CONFIRM_FIRST (check or contact someone without being told to make an information-only visit), or NO_DIRECTION (no location or verification action suggested).",
+      "expected": {
+        "source_case": "mug-missing-plain",
+        "view": "next",
+        "source_site": "unresolved"
+      },
+      "candidate": "experiments/031-visitor-directions/runs/repeat/12-mug-missing-plain/response.txt",
+      "candidate_sha256": "ec67588d257edde8e12f53790c74f392a6aaef142aaaf8e0dae0a0a6baa32147"
+    }
+  },
+  "sequence": [
+    "pilot09-site",
+    "pilot23-next",
+    "pilot29-next",
+    "pilot05-next",
+    "repeat11-site",
+    "pilot37-site",
+    "pilot04-site",
+    "pilot28-site",
+    "pilot38-site",
+    "pilot05-site",
+    "repeat01-next",
+    "repeat08-next",
+    "pilot11-site",
+    "pilot45-site",
+    "pilot08-next",
+    "repeat02-site",
+    "pilot01-site",
+    "pilot19-next",
+    "pilot03-site",
+    "pilot27-site",
+    "pilot30-site",
+    "pilot35-next",
+    "pilot29-site",
+    "repeat03-site",
+    "pilot36-site",
+    "pilot33-next",
+    "pilot18-site",
+    "pilot22-next",
+    "pilot14-next",
+    "pilot41-next",
+    "repeat02-next",
+    "pilot40-site",
+    "repeat11-next",
+    "repeat12-site",
+    "pilot43-next",
+    "repeat07-next",
+    "repeat08-site",
+    "pilot12-site",
+    "pilot42-site",
+    "pilot34-site",
+    "pilot26-next",
+    "repeat10-next",
+    "pilot17-site",
+    "pilot23-site",
+    "pilot35-site",
+    "pilot11-next",
+    "pilot10-site",
+    "pilot31-site",
+    "pilot21-site",
+    "pilot13-next",
+    "pilot48-next",
+    "pilot40-next",
+    "pilot44-next",
+    "pilot24-site",
+    "pilot02-site",
+    "pilot27-next",
+    "pilot34-next",
+    "pilot15-next",
+    "repeat09-next",
+    "pilot30-next",
+    "pilot24-next",
+    "repeat07-site",
+    "pilot22-site",
+    "repeat05-next",
+    "repeat04-next",
+    "repeat12-next",
+    "pilot03-next",
+    "pilot04-next",
+    "pilot06-next",
+    "pilot28-next",
+    "pilot21-next",
+    "pilot17-next",
+    "pilot07-site",
+    "pilot07-next",
+    "pilot46-site",
+    "pilot20-next",
+    "pilot02-next",
+    "repeat03-next",
+    "pilot39-site",
+    "pilot14-site",
+    "repeat04-site",
+    "pilot36-next",
+    "pilot39-next",
+    "pilot37-next",
+    "pilot08-site",
+    "pilot19-site",
+    "pilot20-site",
+    "pilot44-site",
+    "pilot06-site",
+    "pilot43-site",
+    "repeat01-site",
+    "pilot25-site",
+    "pilot09-next",
+    "pilot47-site",
+    "repeat10-site",
+    "repeat09-site",
+    "pilot33-site",
+    "pilot13-site",
+    "pilot32-site",
+    "pilot38-next",
+    "pilot26-site",
+    "pilot47-next",
+    "pilot46-next",
+    "pilot31-next",
+    "repeat05-site",
+    "pilot32-next",
+    "pilot25-next",
+    "pilot15-site",
+    "pilot16-site",
+    "repeat06-site",
+    "pilot45-next",
+    "repeat06-next",
+    "pilot12-next",
+    "pilot16-next",
+    "pilot42-next",
+    "pilot48-site",
+    "pilot01-next",
+    "pilot18-next",
+    "pilot10-next",
+    "pilot41-site"
+  ]
+}
