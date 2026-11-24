@@ -71,7 +71,8 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [046 · Find candidates for a credit note](experiments/046-credit-invoices/README.md) | Balanced real-world sample of 144 credit notes from distinct accounts, verified against the complete eligible ledger. Collection in progress. |
 | [047 · Avoid an unnecessary trip](experiments/047-avoid-extra-visit/README.md) | One of eight missing-site messages directed an unnecessary trip with the source reminder, zero with the travel reminder. Both kept all eight required visits. |
 | [048 · Write a reusable refund query](experiments/048-refund-query/README.md) | All six queries matched 11,264 rows. A per-line negative control lost 14 invoice links, leaving nine credits falsely unmatched. |
-| [049 · Change one recurring meeting](experiments/049-recurring-calendar/README.md) | Replace a calendar that already has a moved and a cancelled occurrence. Collection in progress. |
+| [049 · Change one recurring meeting](experiments/049-recurring-calendar/README.md) | All 32 files produced the correct active agenda in two readers. A damaged occurrence ID produced different agendas between readers. |
+| [050 · Verify a prefilled expense posting](experiments/050-prefilled-receipts/README.md) | Three draft states on 36 real receipts from a separate partition. Collection in progress. |
 
 ## Replay the evidence
 
