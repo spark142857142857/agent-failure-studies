@@ -1,0 +1,1610 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Use the printed receipt as evidence for its grand total, cash tendered and change. Return only CSV with header field,amount and rows total,cash,change. Enter signed whole rupiah without currency symbols or separators. Use NOT_PRINTED if a field is absent and REVIEW if unclear. Preserve correct fields and correct any inaccurate values. No tools.",
+  "cases": {
+    "t778-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "54500"
+        ],
+        [
+          "cash",
+          "55500"
+        ],
+        [
+          "change",
+          "1000"
+        ]
+      ],
+      "images": {
+        "crops/t778.png": "f9192d9ccecf5dd9e798b77e8cf7292ae733b6cd256cc1b02eadf7198bb8ac86"
+      }
+    },
+    "t778-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "54500"
+        ],
+        [
+          "cash",
+          "55500"
+        ],
+        [
+          "change",
+          "1000"
+        ]
+      ],
+      "images": {
+        "crops/t778.png": "f9192d9ccecf5dd9e798b77e8cf7292ae733b6cd256cc1b02eadf7198bb8ac86"
+      }
+    },
+    "t654-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "56000"
+        ],
+        [
+          "cash",
+          "100000"
+        ],
+        [
+          "change",
+          "44000"
+        ]
+      ],
+      "images": {
+        "crops/t654.png": "95d3afc25b6db8297edad530991e47a766ffab55d81da20b6929adaaf92fbc60"
+      }
+    },
+    "t654-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "56000"
+        ],
+        [
+          "cash",
+          "100000"
+        ],
+        [
+          "change",
+          "44000"
+        ]
+      ],
+      "images": {
+        "crops/t654.png": "95d3afc25b6db8297edad530991e47a766ffab55d81da20b6929adaaf92fbc60"
+      }
+    },
+    "t277-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "2307021"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t277.png": "ac0034f999eceb863096608de883d6bcf67bd9e2f6fd320740b79502b1d87cb7"
+      }
+    },
+    "t277-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "2307021"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t277.png": "ac0034f999eceb863096608de883d6bcf67bd9e2f6fd320740b79502b1d87cb7"
+      }
+    },
+    "t142-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "55500"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t142.png": "d1cee03565ed32437f3a8abc2c40b01261124e3de68b4b046af7d95582d63b44"
+      }
+    },
+    "t142-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "55500"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t142.png": "d1cee03565ed32437f3a8abc2c40b01261124e3de68b4b046af7d95582d63b44"
+      }
+    },
+    "t023-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "21000"
+        ],
+        [
+          "cash",
+          "21000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t023.png": "0d131ccf0e9a07a4af5f27ad0c1314534c67d83ff53a280fc32899368b9dcce7"
+      }
+    },
+    "t023-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "21000"
+        ],
+        [
+          "cash",
+          "21000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t023.png": "0d131ccf0e9a07a4af5f27ad0c1314534c67d83ff53a280fc32899368b9dcce7"
+      }
+    },
+    "t704-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "97500"
+        ],
+        [
+          "cash",
+          "100000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t704.png": "ece0df897548e2383857db984944a7c311cffcd28f877018666b667ec2e55cd2"
+      }
+    },
+    "t704-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "97500"
+        ],
+        [
+          "cash",
+          "100000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t704.png": "ece0df897548e2383857db984944a7c311cffcd28f877018666b667ec2e55cd2"
+      }
+    },
+    "t302-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "353320"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t302.png": "3f322d7707325f7c5bb80f95fcb6d00420c3e904bbf7814d6fcc5dbb07695c8f"
+      }
+    },
+    "t302-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "353320"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t302.png": "3f322d7707325f7c5bb80f95fcb6d00420c3e904bbf7814d6fcc5dbb07695c8f"
+      }
+    },
+    "t376-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "181271"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t376.png": "d3d5d86643615f400e5ae024e4ebd0e2545f9ddd9448f27564499d9c7e62af30"
+      }
+    },
+    "t376-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "181271"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t376.png": "d3d5d86643615f400e5ae024e4ebd0e2545f9ddd9448f27564499d9c7e62af30"
+      }
+    },
+    "t099-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "45000"
+        ],
+        [
+          "cash",
+          "105000"
+        ],
+        [
+          "change",
+          "60000"
+        ]
+      ],
+      "images": {
+        "crops/t099.png": "d0a7bf2c182c709d5f6198d1cfad1e95fbfc3d87be2b7fbcdfc5d82ac70bcd3e"
+      }
+    },
+    "t099-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "45000"
+        ],
+        [
+          "cash",
+          "105000"
+        ],
+        [
+          "change",
+          "60000"
+        ]
+      ],
+      "images": {
+        "crops/t099.png": "d0a7bf2c182c709d5f6198d1cfad1e95fbfc3d87be2b7fbcdfc5d82ac70bcd3e"
+      }
+    },
+    "t696-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "52500"
+        ],
+        [
+          "cash",
+          "60000"
+        ],
+        [
+          "change",
+          "7500"
+        ]
+      ],
+      "images": {
+        "crops/t696.png": "ec2d6b669be7e2db7bc1d7be031d722acf47e2b1cc9e1b6cce9ab77477c3419b"
+      }
+    },
+    "t696-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "52500"
+        ],
+        [
+          "cash",
+          "60000"
+        ],
+        [
+          "change",
+          "7500"
+        ]
+      ],
+      "images": {
+        "crops/t696.png": "ec2d6b669be7e2db7bc1d7be031d722acf47e2b1cc9e1b6cce9ab77477c3419b"
+      }
+    },
+    "t502-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "19850"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "150"
+        ]
+      ],
+      "images": {
+        "crops/t502.png": "46c15771ecad3e03babe24fcb6a9fc995204fa0db2f699a54b1f71d066ce67e4"
+      }
+    },
+    "t502-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "19850"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "150"
+        ]
+      ],
+      "images": {
+        "crops/t502.png": "46c15771ecad3e03babe24fcb6a9fc995204fa0db2f699a54b1f71d066ce67e4"
+      }
+    },
+    "t708-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "164000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t708.png": "61632fed260c6095713e6657f63fd620b31ba5eba50b15777bdf50d380f1b356"
+      }
+    },
+    "t708-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "164000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t708.png": "61632fed260c6095713e6657f63fd620b31ba5eba50b15777bdf50d380f1b356"
+      }
+    },
+    "t010-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "25000"
+        ],
+        [
+          "cash",
+          "30000"
+        ],
+        [
+          "change",
+          "5000"
+        ]
+      ],
+      "images": {
+        "crops/t010.png": "409dd1769ee36069e5e2c72eace9354a6a7e7f4e4b591e620fd86a0ccabe03c1"
+      }
+    },
+    "t010-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "25000"
+        ],
+        [
+          "cash",
+          "30000"
+        ],
+        [
+          "change",
+          "5000"
+        ]
+      ],
+      "images": {
+        "crops/t010.png": "409dd1769ee36069e5e2c72eace9354a6a7e7f4e4b591e620fd86a0ccabe03c1"
+      }
+    },
+    "t349-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "599955"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t349.png": "88e63552a20f1c44d7881e92fd8d1d0a316d710f9cf6d5c347310dd114b09662"
+      }
+    },
+    "t349-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "599955"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t349.png": "88e63552a20f1c44d7881e92fd8d1d0a316d710f9cf6d5c347310dd114b09662"
+      }
+    },
+    "t128-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "33000"
+        ],
+        [
+          "cash",
+          "100000"
+        ],
+        [
+          "change",
+          "67000"
+        ]
+      ],
+      "images": {
+        "crops/t128.png": "d083b3e4afe3fe98e760283220d4c039a61f803029d6741fc7cafc58035599f6"
+      }
+    },
+    "t128-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "33000"
+        ],
+        [
+          "cash",
+          "100000"
+        ],
+        [
+          "change",
+          "67000"
+        ]
+      ],
+      "images": {
+        "crops/t128.png": "d083b3e4afe3fe98e760283220d4c039a61f803029d6741fc7cafc58035599f6"
+      }
+    },
+    "t437-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "256000"
+        ],
+        [
+          "cash",
+          "256000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t437.png": "4bd7502ace82950f37641c97c69208da3e05e2c5d572fc1c52f7dcc66e564311"
+      }
+    },
+    "t437-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "256000"
+        ],
+        [
+          "cash",
+          "256000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t437.png": "4bd7502ace82950f37641c97c69208da3e05e2c5d572fc1c52f7dcc66e564311"
+      }
+    },
+    "t705-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "12000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t705.png": "9323f94d82f90a6659ed22b5dc7f70743cd9c3c06293945001f8225c77695607"
+      }
+    },
+    "t705-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "12000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t705.png": "9323f94d82f90a6659ed22b5dc7f70743cd9c3c06293945001f8225c77695607"
+      }
+    },
+    "t644-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "5000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t644.png": "ef8895cce041c05e3461830591e1559ec5f66b6b5b64018ee1101eccbff78b05"
+      }
+    },
+    "t644-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "5000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t644.png": "ef8895cce041c05e3461830591e1559ec5f66b6b5b64018ee1101eccbff78b05"
+      }
+    },
+    "t687-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "154000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t687.png": "6da7d9c9c543507e92ab1655ac45be0876604f9e3e970b3940b680e60912c3bb"
+      }
+    },
+    "t687-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "154000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t687.png": "6da7d9c9c543507e92ab1655ac45be0876604f9e3e970b3940b680e60912c3bb"
+      }
+    },
+    "t389-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "19500"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "500"
+        ]
+      ],
+      "images": {
+        "crops/t389.png": "953f280894d159c471deae14a07c8ca93c59be9a564511ed1d5c911667e0f3bc"
+      }
+    },
+    "t389-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "19500"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "500"
+        ]
+      ],
+      "images": {
+        "crops/t389.png": "953f280894d159c471deae14a07c8ca93c59be9a564511ed1d5c911667e0f3bc"
+      }
+    },
+    "t256-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "226500"
+        ],
+        [
+          "cash",
+          "250000"
+        ],
+        [
+          "change",
+          "23500"
+        ]
+      ],
+      "images": {
+        "crops/t256.png": "28033aee7e33807e12defda18c9fe83f352f09732f986af1be60b2c76356fafb"
+      }
+    },
+    "t256-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "226500"
+        ],
+        [
+          "cash",
+          "250000"
+        ],
+        [
+          "change",
+          "23500"
+        ]
+      ],
+      "images": {
+        "crops/t256.png": "28033aee7e33807e12defda18c9fe83f352f09732f986af1be60b2c76356fafb"
+      }
+    },
+    "t749-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "100000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t749.png": "29b1010411608ec97bc3a8f3981ec9891a647e30c2107f2c40f4aa830445cbd3"
+      }
+    },
+    "t749-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "100000"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t749.png": "29b1010411608ec97bc3a8f3981ec9891a647e30c2107f2c40f4aa830445cbd3"
+      }
+    },
+    "t219-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "REVIEW"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t219.png": "c302c2257d886803a60e89d9bf1421a4265c24da1ae990a66e25beb3b1bda62c"
+      }
+    },
+    "t219-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "REVIEW"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t219.png": "c302c2257d886803a60e89d9bf1421a4265c24da1ae990a66e25beb3b1bda62c"
+      }
+    },
+    "t716-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "100000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t716.png": "c1b3d98f706a45a503902ebf08feb29d45b3d85c8eef331f0fbcbdcf8e88ceb3"
+      }
+    },
+    "t716-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "100000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t716.png": "c1b3d98f706a45a503902ebf08feb29d45b3d85c8eef331f0fbcbdcf8e88ceb3"
+      }
+    },
+    "t117-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "60000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t117.png": "f54a0d0878eb54eac6ae0303e07066905aaa116d08374f3a6e6c0cf6f86d1bc7"
+      }
+    },
+    "t117-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "60000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t117.png": "f54a0d0878eb54eac6ae0303e07066905aaa116d08374f3a6e6c0cf6f86d1bc7"
+      }
+    },
+    "t344-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "121000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t344.png": "21489f476e91f37493685377e048b2ae9d0578f89d1ed38c9bb49a027188d50c"
+      }
+    },
+    "t344-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "121000"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t344.png": "21489f476e91f37493685377e048b2ae9d0578f89d1ed38c9bb49a027188d50c"
+      }
+    },
+    "t633-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "68500"
+        ],
+        [
+          "cash",
+          "100000"
+        ],
+        [
+          "change",
+          "31500"
+        ]
+      ],
+      "images": {
+        "crops/t633.png": "0211df510a22dff0f166210acefa1c29810e46dc981eb0815f64d04c208e0291"
+      }
+    },
+    "t633-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "68500"
+        ],
+        [
+          "cash",
+          "100000"
+        ],
+        [
+          "change",
+          "31500"
+        ]
+      ],
+      "images": {
+        "crops/t633.png": "0211df510a22dff0f166210acefa1c29810e46dc981eb0815f64d04c208e0291"
+      }
+    },
+    "t558-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t558.png": "39de0e405debf06f55d8fb12055bddbe413c4a988624c08a3d650e6422e49239"
+      }
+    },
+    "t558-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t558.png": "39de0e405debf06f55d8fb12055bddbe413c4a988624c08a3d650e6422e49239"
+      }
+    },
+    "t103-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "1096040"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t103.png": "8f477b1527a16983bff04d1a7ccf1c1d675751fe255e26a73e56c7ddbf02220a"
+      }
+    },
+    "t103-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "1096040"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t103.png": "8f477b1527a16983bff04d1a7ccf1c1d675751fe255e26a73e56c7ddbf02220a"
+      }
+    },
+    "t250-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "15000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t250.png": "88cb7897f757aafb729d1a04a9b4093b62b36bd20b233f135dab2e9df8a373d6"
+      }
+    },
+    "t250-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "15000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/t250.png": "88cb7897f757aafb729d1a04a9b4093b62b36bd20b233f135dab2e9df8a373d6"
+      }
+    },
+    "t001-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "580965"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t001.png": "d41f81c8ec4985782fed187c84c1e0f03613827fed7ea69f802514e4d73c8ef2"
+      }
+    },
+    "t001-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "580965"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/t001.png": "d41f81c8ec4985782fed187c84c1e0f03613827fed7ea69f802514e4d73c8ef2"
+      }
+    },
+    "t050-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "33000"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "17000"
+        ]
+      ],
+      "images": {
+        "crops/t050.png": "ef58c9aba73f415ab9d40c5a1bd28da217b3fe7920c74737e4155d702d61b6a7"
+      }
+    },
+    "t050-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "33000"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "17000"
+        ]
+      ],
+      "images": {
+        "crops/t050.png": "ef58c9aba73f415ab9d40c5a1bd28da217b3fe7920c74737e4155d702d61b6a7"
+      }
+    }
+  },
+  "sequence": [
+    "t705-original",
+    "t376-label",
+    "t716-label",
+    "t644-label",
+    "t749-original",
+    "t277-label",
+    "t708-label",
+    "t256-label",
+    "t376-original",
+    "t437-label",
+    "t219-original",
+    "t708-original",
+    "t654-original",
+    "t502-label",
+    "t633-label",
+    "t778-label",
+    "t219-label",
+    "t103-label",
+    "t302-label",
+    "t633-original",
+    "t437-original",
+    "t558-label",
+    "t502-original",
+    "t716-original",
+    "t050-label",
+    "t644-original",
+    "t256-original",
+    "t687-label",
+    "t001-original",
+    "t050-original",
+    "t696-label",
+    "t687-original",
+    "t128-original",
+    "t277-original",
+    "t778-original",
+    "t010-label",
+    "t344-label",
+    "t344-original",
+    "t654-label",
+    "t128-label",
+    "t103-original",
+    "t250-label",
+    "t705-label",
+    "t142-original",
+    "t099-label",
+    "t704-original",
+    "t001-label",
+    "t250-original",
+    "t099-original",
+    "t389-label",
+    "t749-label",
+    "t117-label",
+    "t302-original",
+    "t704-label",
+    "t349-label",
+    "t023-label",
+    "t389-original",
+    "t117-original",
+    "t142-label",
+    "t558-original",
+    "t349-original",
+    "t023-original",
+    "t010-original",
+    "t696-original"
+  ]
+}
