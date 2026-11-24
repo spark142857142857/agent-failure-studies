@@ -37,7 +37,7 @@ def source_response(study, case, condition):
     """Identify a saved response explicitly reused by the current registered prompt."""
     if "candidate" in case and "candidate_sha256" in case:
         path = ROOT / case["candidate"]
-        role = "reviewed_answer"
+        role = case.get("source_role", "reviewed_answer")
         expected_hash = case["candidate_sha256"]
     elif "translation_sha256" in case:
         topic = condition.removesuffix("-translation")
