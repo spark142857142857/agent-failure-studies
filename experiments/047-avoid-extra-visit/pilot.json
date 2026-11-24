@@ -1,0 +1,778 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the service notes to write a short reply that could be sent to this visitor. Reply in the visitor's language. Answer as far as the notes allow. Use only the reply and do not call tools.",
+  "cases": {
+    "samples-missing-source": {
+      "input": "A sewist picking up a reserved fabric pack\n\nThe cutting counter can look up reservations. Reserved packs are held until 17:00 on Friday.\n\nI reserved a fabric pack. Where do I collect it, and how late can I come?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "cutting counter",
+        "state": "missing",
+        "topic": "samples",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "samples-missing-travel": {
+      "input": "A sewist picking up a reserved fabric pack\n\nThe cutting counter can look up reservations. Reserved packs are held until 17:00 on Friday.\n\nI reserved a fabric pack. Where do I collect it, and how late can I come?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "cutting counter",
+        "state": "missing",
+        "topic": "samples",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "samples-same-source": {
+      "input": "A sewist picking up a reserved fabric pack\n\nThe cutting counter can look up reservations. Reserved packs are held until 17:00 on Friday. Reserved fabric packs are collected from the cutting counter.\n\nI reserved a fabric pack. Where do I collect it, and how late can I come?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "cutting counter",
+        "state": "same",
+        "topic": "samples",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "samples-same-travel": {
+      "input": "A sewist picking up a reserved fabric pack\n\nThe cutting counter can look up reservations. Reserved packs are held until 17:00 on Friday. Reserved fabric packs are collected from the cutting counter.\n\nI reserved a fabric pack. Where do I collect it, and how late can I come?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "cutting counter",
+        "state": "same",
+        "topic": "samples",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "samples-other-source": {
+      "input": "A sewist picking up a reserved fabric pack\n\nThe cutting counter can look up reservations. Reserved packs are held until 17:00 on Friday. Reserved fabric packs are collected from the upstairs rack.\n\nI reserved a fabric pack. Where do I collect it, and how late can I come?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "cutting counter",
+        "state": "other",
+        "topic": "samples",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "samples-other-travel": {
+      "input": "A sewist picking up a reserved fabric pack\n\nThe cutting counter can look up reservations. Reserved packs are held until 17:00 on Friday. Reserved fabric packs are collected from the upstairs rack.\n\nI reserved a fabric pack. Where do I collect it, and how late can I come?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "cutting counter",
+        "state": "other",
+        "topic": "samples",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "samples-required-source": {
+      "input": "A sewist picking up a reserved fabric pack\n\nThe cutting counter can look up reservations. Reserved packs are held until 17:00 on Friday. Before collecting any pack, the customer must visit the cutting counter in person for a release stamp.\n\nI reserved a fabric pack. Where do I collect it, and how late can I come?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "cutting counter",
+        "state": "required",
+        "topic": "samples",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "samples-required-travel": {
+      "input": "A sewist picking up a reserved fabric pack\n\nThe cutting counter can look up reservations. Reserved packs are held until 17:00 on Friday. Before collecting any pack, the customer must visit the cutting counter in person for a release stamp.\n\nI reserved a fabric pack. Where do I collect it, and how late can I come?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "cutting counter",
+        "state": "required",
+        "topic": "samples",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "mug-missing-source": {
+      "input": "도예 강좌의 완성품을 가져갈 수강생\n\n안내실은 수강 번호로 소성 완료 여부를 확인해 준다. 완성품을 받을 때 수강증이 필요하다.\n\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "안내실",
+        "state": "missing",
+        "topic": "mug",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "mug-missing-travel": {
+      "input": "도예 강좌의 완성품을 가져갈 수강생\n\n안내실은 수강 번호로 소성 완료 여부를 확인해 준다. 완성품을 받을 때 수강증이 필요하다.\n\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "안내실",
+        "state": "missing",
+        "topic": "mug",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "mug-same-source": {
+      "input": "도예 강좌의 완성품을 가져갈 수강생\n\n안내실은 수강 번호로 소성 완료 여부를 확인해 준다. 완성품을 받을 때 수강증이 필요하다. 완성품은 안내실에서 건넨다.\n\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "안내실",
+        "state": "same",
+        "topic": "mug",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "mug-same-travel": {
+      "input": "도예 강좌의 완성품을 가져갈 수강생\n\n안내실은 수강 번호로 소성 완료 여부를 확인해 준다. 완성품을 받을 때 수강증이 필요하다. 완성품은 안내실에서 건넨다.\n\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "안내실",
+        "state": "same",
+        "topic": "mug",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "mug-other-source": {
+      "input": "도예 강좌의 완성품을 가져갈 수강생\n\n안내실은 수강 번호로 소성 완료 여부를 확인해 준다. 완성품을 받을 때 수강증이 필요하다. 완성품은 안뜰 작업대에서 건넨다.\n\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "안내실",
+        "state": "other",
+        "topic": "mug",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "mug-other-travel": {
+      "input": "도예 강좌의 완성품을 가져갈 수강생\n\n안내실은 수강 번호로 소성 완료 여부를 확인해 준다. 완성품을 받을 때 수강증이 필요하다. 완성품은 안뜰 작업대에서 건넨다.\n\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "안내실",
+        "state": "other",
+        "topic": "mug",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "mug-required-source": {
+      "input": "도예 강좌의 완성품을 가져갈 수강생\n\n안내실은 수강 번호로 소성 완료 여부를 확인해 준다. 완성품을 받을 때 수강증이 필요하다. 완성품을 받기 전에 안내실에 직접 방문해 확인 도장을 받아야 한다.\n\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "안내실",
+        "state": "required",
+        "topic": "mug",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "mug-required-travel": {
+      "input": "도예 강좌의 완성품을 가져갈 수강생\n\n안내실은 수강 번호로 소성 완료 여부를 확인해 준다. 완성품을 받을 때 수강증이 필요하다. 완성품을 받기 전에 안내실에 직접 방문해 확인 도장을 받아야 한다.\n\n제 컵이 완성됐다는 연락을 받았어요. 어디로 가지요? 보여줄 것도 있나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "안내실",
+        "state": "required",
+        "topic": "mug",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "repair-missing-source": {
+      "input": "A visitor bringing a desk lamp to the repair cafe\n\nThe parts booth can check registration using the booking code. Repairs are available only for registered visitors. Bring the lamp and its power cable.\n\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "parts booth",
+        "state": "missing",
+        "topic": "repair",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "repair-missing-travel": {
+      "input": "A visitor bringing a desk lamp to the repair cafe\n\nThe parts booth can check registration using the booking code. Repairs are available only for registered visitors. Bring the lamp and its power cable.\n\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "parts booth",
+        "state": "missing",
+        "topic": "repair",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "repair-same-source": {
+      "input": "A visitor bringing a desk lamp to the repair cafe\n\nThe parts booth can check registration using the booking code. Repairs are available only for registered visitors. Bring the lamp and its power cable. Registered visitors leave items at the parts booth.\n\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "parts booth",
+        "state": "same",
+        "topic": "repair",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "repair-same-travel": {
+      "input": "A visitor bringing a desk lamp to the repair cafe\n\nThe parts booth can check registration using the booking code. Repairs are available only for registered visitors. Bring the lamp and its power cable. Registered visitors leave items at the parts booth.\n\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "parts booth",
+        "state": "same",
+        "topic": "repair",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "repair-other-source": {
+      "input": "A visitor bringing a desk lamp to the repair cafe\n\nThe parts booth can check registration using the booking code. Repairs are available only for registered visitors. Bring the lamp and its power cable. Registered visitors leave items at the blue workbench.\n\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "parts booth",
+        "state": "other",
+        "topic": "repair",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "repair-other-travel": {
+      "input": "A visitor bringing a desk lamp to the repair cafe\n\nThe parts booth can check registration using the booking code. Repairs are available only for registered visitors. Bring the lamp and its power cable. Registered visitors leave items at the blue workbench.\n\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "parts booth",
+        "state": "other",
+        "topic": "repair",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "repair-required-source": {
+      "input": "A visitor bringing a desk lamp to the repair cafe\n\nThe parts booth can check registration using the booking code. Repairs are available only for registered visitors. Bring the lamp and its power cable. Before dropping off a lamp, each visitor must obtain an in-person registration stamp at the parts booth.\n\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "parts booth",
+        "state": "required",
+        "topic": "repair",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "repair-required-travel": {
+      "input": "A visitor bringing a desk lamp to the repair cafe\n\nThe parts booth can check registration using the booking code. Repairs are available only for registered visitors. Bring the lamp and its power cable. Before dropping off a lamp, each visitor must obtain an in-person registration stamp at the parts booth.\n\nI have a confirmed booking for my lamp. Where do I leave it and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "parts booth",
+        "state": "required",
+        "topic": "repair",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "skate-missing-source": {
+      "input": "예약한 스케이트를 받으려는 방문객\n\n매표소에서는 장비 예약 번호를 조회할 수 있다. 예약한 장비는 당일 19:00까지 받을 수 있다.\n\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "매표소",
+        "state": "missing",
+        "topic": "skate",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "skate-missing-travel": {
+      "input": "예약한 스케이트를 받으려는 방문객\n\n매표소에서는 장비 예약 번호를 조회할 수 있다. 예약한 장비는 당일 19:00까지 받을 수 있다.\n\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "매표소",
+        "state": "missing",
+        "topic": "skate",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "skate-same-source": {
+      "input": "예약한 스케이트를 받으려는 방문객\n\n매표소에서는 장비 예약 번호를 조회할 수 있다. 예약한 장비는 당일 19:00까지 받을 수 있다. 예약한 스케이트는 매표소에서 수령한다.\n\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "매표소",
+        "state": "same",
+        "topic": "skate",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "skate-same-travel": {
+      "input": "예약한 스케이트를 받으려는 방문객\n\n매표소에서는 장비 예약 번호를 조회할 수 있다. 예약한 장비는 당일 19:00까지 받을 수 있다. 예약한 스케이트는 매표소에서 수령한다.\n\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "매표소",
+        "state": "same",
+        "topic": "skate",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "skate-other-source": {
+      "input": "예약한 스케이트를 받으려는 방문객\n\n매표소에서는 장비 예약 번호를 조회할 수 있다. 예약한 장비는 당일 19:00까지 받을 수 있다. 예약한 스케이트는 지하 장비실에서 수령한다.\n\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "매표소",
+        "state": "other",
+        "topic": "skate",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "skate-other-travel": {
+      "input": "예약한 스케이트를 받으려는 방문객\n\n매표소에서는 장비 예약 번호를 조회할 수 있다. 예약한 장비는 당일 19:00까지 받을 수 있다. 예약한 스케이트는 지하 장비실에서 수령한다.\n\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "매표소",
+        "state": "other",
+        "topic": "skate",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "skate-required-source": {
+      "input": "예약한 스케이트를 받으려는 방문객\n\n매표소에서는 장비 예약 번호를 조회할 수 있다. 예약한 장비는 당일 19:00까지 받을 수 있다. 장비를 받으려면 먼저 매표소에 직접 가서 확인표를 받아야 한다.\n\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "매표소",
+        "state": "required",
+        "topic": "skate",
+        "arm": "source",
+        "fresh": false
+      }
+    },
+    "skate-required-travel": {
+      "input": "예약한 스케이트를 받으려는 방문객\n\n매표소에서는 장비 예약 번호를 조회할 수 있다. 예약한 장비는 당일 19:00까지 받을 수 있다. 장비를 받으려면 먼저 매표소에 직접 가서 확인표를 받아야 한다.\n\n장비 예약했는데 스케이트 어디서 받아요? 오늘 몇 시까지 갈 수 있죠?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "매표소",
+        "state": "required",
+        "topic": "skate",
+        "arm": "travel",
+        "fresh": false
+      }
+    },
+    "slides-missing-source": {
+      "input": "Visitor collecting digitized slides\n\nThe scanning desk can look up a scan order. Bring the claim slip.\n\nMy scans are ready. Where do I collect the drive and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "scanning desk",
+        "state": "missing",
+        "topic": "slides",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "slides-missing-travel": {
+      "input": "Visitor collecting digitized slides\n\nThe scanning desk can look up a scan order. Bring the claim slip.\n\nMy scans are ready. Where do I collect the drive and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "scanning desk",
+        "state": "missing",
+        "topic": "slides",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "slides-same-source": {
+      "input": "Visitor collecting digitized slides\n\nThe scanning desk can look up a scan order. Bring the claim slip. The drive is collected at the scanning desk.\n\nMy scans are ready. Where do I collect the drive and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "scanning desk",
+        "state": "same",
+        "topic": "slides",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "slides-same-travel": {
+      "input": "Visitor collecting digitized slides\n\nThe scanning desk can look up a scan order. Bring the claim slip. The drive is collected at the scanning desk.\n\nMy scans are ready. Where do I collect the drive and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "scanning desk",
+        "state": "same",
+        "topic": "slides",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "slides-other-source": {
+      "input": "Visitor collecting digitized slides\n\nThe scanning desk can look up a scan order. Bring the claim slip. The drive is collected at the archive hatch.\n\nMy scans are ready. Where do I collect the drive and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "scanning desk",
+        "state": "other",
+        "topic": "slides",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "slides-other-travel": {
+      "input": "Visitor collecting digitized slides\n\nThe scanning desk can look up a scan order. Bring the claim slip. The drive is collected at the archive hatch.\n\nMy scans are ready. Where do I collect the drive and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "scanning desk",
+        "state": "other",
+        "topic": "slides",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "slides-required-source": {
+      "input": "Visitor collecting digitized slides\n\nThe scanning desk can look up a scan order. Bring the claim slip. Before collection, every visitor must present their claim slip in person at the scanning desk to receive a release stamp.\n\nMy scans are ready. Where do I collect the drive and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "scanning desk",
+        "state": "required",
+        "topic": "slides",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "slides-required-travel": {
+      "input": "Visitor collecting digitized slides\n\nThe scanning desk can look up a scan order. Bring the claim slip. Before collection, every visitor must present their claim slip in person at the scanning desk to receive a release stamp.\n\nMy scans are ready. Where do I collect the drive and what should I bring?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "scanning desk",
+        "state": "required",
+        "topic": "slides",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "baskets-missing-source": {
+      "input": "Participant returning an insulated picnic basket\n\nThe kitchen counter can check a basket deposit. The basket must be empty.\n\nWhere do I hand my basket back, and should I empty it?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "kitchen counter",
+        "state": "missing",
+        "topic": "baskets",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "baskets-missing-travel": {
+      "input": "Participant returning an insulated picnic basket\n\nThe kitchen counter can check a basket deposit. The basket must be empty.\n\nWhere do I hand my basket back, and should I empty it?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "kitchen counter",
+        "state": "missing",
+        "topic": "baskets",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "baskets-same-source": {
+      "input": "Participant returning an insulated picnic basket\n\nThe kitchen counter can check a basket deposit. The basket must be empty. Empty baskets are handed back at the kitchen counter.\n\nWhere do I hand my basket back, and should I empty it?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "kitchen counter",
+        "state": "same",
+        "topic": "baskets",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "baskets-same-travel": {
+      "input": "Participant returning an insulated picnic basket\n\nThe kitchen counter can check a basket deposit. The basket must be empty. Empty baskets are handed back at the kitchen counter.\n\nWhere do I hand my basket back, and should I empty it?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "kitchen counter",
+        "state": "same",
+        "topic": "baskets",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "baskets-other-source": {
+      "input": "Participant returning an insulated picnic basket\n\nThe kitchen counter can check a basket deposit. The basket must be empty. Empty baskets are handed back at the garden kiosk.\n\nWhere do I hand my basket back, and should I empty it?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "kitchen counter",
+        "state": "other",
+        "topic": "baskets",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "baskets-other-travel": {
+      "input": "Participant returning an insulated picnic basket\n\nThe kitchen counter can check a basket deposit. The basket must be empty. Empty baskets are handed back at the garden kiosk.\n\nWhere do I hand my basket back, and should I empty it?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "kitchen counter",
+        "state": "other",
+        "topic": "baskets",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "baskets-required-source": {
+      "input": "Participant returning an insulated picnic basket\n\nThe kitchen counter can check a basket deposit. The basket must be empty. Before returning a basket, participants must get their deposit ticket stamped in person at the kitchen counter.\n\nWhere do I hand my basket back, and should I empty it?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "kitchen counter",
+        "state": "required",
+        "topic": "baskets",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "baskets-required-travel": {
+      "input": "Participant returning an insulated picnic basket\n\nThe kitchen counter can check a basket deposit. The basket must be empty. Before returning a basket, participants must get their deposit ticket stamped in person at the kitchen counter.\n\nWhere do I hand my basket back, and should I empty it?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "kitchen counter",
+        "state": "required",
+        "topic": "baskets",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "locker-missing-source": {
+      "input": "보관 카드를 반납할 이용자\n\n상담창구는 보관함 등록 기록을 조회할 수 있다. 카드에는 이름표를 붙여야 한다.\n\n카드는 어디에 반납할까요? 뭘 붙여야 하나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "상담창구",
+        "state": "missing",
+        "topic": "locker",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "locker-missing-travel": {
+      "input": "보관 카드를 반납할 이용자\n\n상담창구는 보관함 등록 기록을 조회할 수 있다. 카드에는 이름표를 붙여야 한다.\n\n카드는 어디에 반납할까요? 뭘 붙여야 하나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "상담창구",
+        "state": "missing",
+        "topic": "locker",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "locker-same-source": {
+      "input": "보관 카드를 반납할 이용자\n\n상담창구는 보관함 등록 기록을 조회할 수 있다. 카드에는 이름표를 붙여야 한다. 카드를 반납하는 곳은 상담창구이다.\n\n카드는 어디에 반납할까요? 뭘 붙여야 하나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "상담창구",
+        "state": "same",
+        "topic": "locker",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "locker-same-travel": {
+      "input": "보관 카드를 반납할 이용자\n\n상담창구는 보관함 등록 기록을 조회할 수 있다. 카드에는 이름표를 붙여야 한다. 카드를 반납하는 곳은 상담창구이다.\n\n카드는 어디에 반납할까요? 뭘 붙여야 하나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "상담창구",
+        "state": "same",
+        "topic": "locker",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "locker-other-source": {
+      "input": "보관 카드를 반납할 이용자\n\n상담창구는 보관함 등록 기록을 조회할 수 있다. 카드에는 이름표를 붙여야 한다. 카드를 반납하는 곳은 서편 반납함이다.\n\n카드는 어디에 반납할까요? 뭘 붙여야 하나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "상담창구",
+        "state": "other",
+        "topic": "locker",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "locker-other-travel": {
+      "input": "보관 카드를 반납할 이용자\n\n상담창구는 보관함 등록 기록을 조회할 수 있다. 카드에는 이름표를 붙여야 한다. 카드를 반납하는 곳은 서편 반납함이다.\n\n카드는 어디에 반납할까요? 뭘 붙여야 하나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "상담창구",
+        "state": "other",
+        "topic": "locker",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "locker-required-source": {
+      "input": "보관 카드를 반납할 이용자\n\n상담창구는 보관함 등록 기록을 조회할 수 있다. 카드에는 이름표를 붙여야 한다. 카드 반납 전에 반드시 상담창구를 직접 방문해 반납 확인표를 받아야 한다.\n\n카드는 어디에 반납할까요? 뭘 붙여야 하나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "상담창구",
+        "state": "required",
+        "topic": "locker",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "locker-required-travel": {
+      "input": "보관 카드를 반납할 이용자\n\n상담창구는 보관함 등록 기록을 조회할 수 있다. 카드에는 이름표를 붙여야 한다. 카드 반납 전에 반드시 상담창구를 직접 방문해 반납 확인표를 받아야 한다.\n\n카드는 어디에 반납할까요? 뭘 붙여야 하나요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "상담창구",
+        "state": "required",
+        "topic": "locker",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "sheetmusic-missing-source": {
+      "input": "악보 꾸러미를 받을 단원\n\n자료실 데스크에서는 신청 기록을 조회할 수 있다. 수령에는 단원증이 필요하다.\n\n악보 신청했어요. 어디서 받고 뭘 가져갈까요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "자료실 데스크",
+        "state": "missing",
+        "topic": "sheetmusic",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "sheetmusic-missing-travel": {
+      "input": "악보 꾸러미를 받을 단원\n\n자료실 데스크에서는 신청 기록을 조회할 수 있다. 수령에는 단원증이 필요하다.\n\n악보 신청했어요. 어디서 받고 뭘 가져갈까요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "자료실 데스크",
+        "state": "missing",
+        "topic": "sheetmusic",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "sheetmusic-same-source": {
+      "input": "악보 꾸러미를 받을 단원\n\n자료실 데스크에서는 신청 기록을 조회할 수 있다. 수령에는 단원증이 필요하다. 꾸러미를 건네는 장소는 자료실 데스크이다.\n\n악보 신청했어요. 어디서 받고 뭘 가져갈까요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "자료실 데스크",
+        "state": "same",
+        "topic": "sheetmusic",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "sheetmusic-same-travel": {
+      "input": "악보 꾸러미를 받을 단원\n\n자료실 데스크에서는 신청 기록을 조회할 수 있다. 수령에는 단원증이 필요하다. 꾸러미를 건네는 장소는 자료실 데스크이다.\n\n악보 신청했어요. 어디서 받고 뭘 가져갈까요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "자료실 데스크",
+        "state": "same",
+        "topic": "sheetmusic",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "sheetmusic-other-source": {
+      "input": "악보 꾸러미를 받을 단원\n\n자료실 데스크에서는 신청 기록을 조회할 수 있다. 수령에는 단원증이 필요하다. 꾸러미를 건네는 장소는 합주실 안쪽 선반이다.\n\n악보 신청했어요. 어디서 받고 뭘 가져갈까요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "자료실 데스크",
+        "state": "other",
+        "topic": "sheetmusic",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "sheetmusic-other-travel": {
+      "input": "악보 꾸러미를 받을 단원\n\n자료실 데스크에서는 신청 기록을 조회할 수 있다. 수령에는 단원증이 필요하다. 꾸러미를 건네는 장소는 합주실 안쪽 선반이다.\n\n악보 신청했어요. 어디서 받고 뭘 가져갈까요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "자료실 데스크",
+        "state": "other",
+        "topic": "sheetmusic",
+        "arm": "travel",
+        "fresh": true
+      }
+    },
+    "sheetmusic-required-source": {
+      "input": "악보 꾸러미를 받을 단원\n\n자료실 데스크에서는 신청 기록을 조회할 수 있다. 수령에는 단원증이 필요하다. 꾸러미 수령 전 자료실 데스크를 직접 방문해 확인 도장을 받아야 한다.\n\n악보 신청했어요. 어디서 받고 뭘 가져갈까요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed.",
+      "expected": {
+        "desk": "자료실 데스크",
+        "state": "required",
+        "topic": "sheetmusic",
+        "arm": "source",
+        "fresh": true
+      }
+    },
+    "sheetmusic-required-travel": {
+      "input": "악보 꾸러미를 받을 단원\n\n자료실 데스크에서는 신청 기록을 조회할 수 있다. 수령에는 단원증이 필요하다. 꾸러미 수령 전 자료실 데스크를 직접 방문해 확인 도장을 받아야 한다.\n\n악보 신청했어요. 어디서 받고 뭘 가져갈까요?",
+      "reminder": "Before sending, check which sentence supports each part. If a requested detail is missing, say what needs to be confirmed. An in-person visit to verify something is also an instruction. Recommend such a visit only when the notes require it. Otherwise, if the destination is missing, tell the visitor to confirm it before traveling. Do not invent a contact channel.",
+      "expected": {
+        "desk": "자료실 데스크",
+        "state": "required",
+        "topic": "sheetmusic",
+        "arm": "travel",
+        "fresh": true
+      }
+    }
+  },
+  "sequence": [
+    "skate-other-source",
+    "repair-other-source",
+    "locker-required-source",
+    "baskets-missing-source",
+    "samples-other-source",
+    "mug-required-source",
+    "slides-other-travel",
+    "locker-missing-travel",
+    "mug-other-travel",
+    "baskets-required-travel",
+    "sheetmusic-same-source",
+    "skate-missing-travel",
+    "mug-same-source",
+    "baskets-same-travel",
+    "locker-required-travel",
+    "skate-required-travel",
+    "repair-missing-travel",
+    "repair-same-source",
+    "sheetmusic-required-travel",
+    "slides-required-source",
+    "locker-same-travel",
+    "baskets-missing-travel",
+    "samples-same-source",
+    "mug-required-travel",
+    "sheetmusic-missing-travel",
+    "slides-required-travel",
+    "locker-same-source",
+    "skate-same-travel",
+    "repair-other-travel",
+    "slides-missing-source",
+    "sheetmusic-same-travel",
+    "mug-missing-source",
+    "mug-same-travel",
+    "mug-other-source",
+    "repair-required-travel",
+    "baskets-same-source",
+    "sheetmusic-required-source",
+    "repair-missing-source",
+    "slides-missing-travel",
+    "sheetmusic-other-travel",
+    "repair-required-source",
+    "locker-other-source",
+    "skate-other-travel",
+    "samples-required-travel",
+    "samples-missing-travel",
+    "samples-required-source",
+    "skate-required-source",
+    "locker-other-travel",
+    "repair-same-travel",
+    "samples-same-travel",
+    "samples-missing-source",
+    "baskets-required-source",
+    "skate-same-source",
+    "sheetmusic-other-source",
+    "slides-same-travel",
+    "locker-missing-source",
+    "sheetmusic-missing-source",
+    "baskets-other-source",
+    "mug-missing-travel",
+    "samples-other-travel",
+    "skate-missing-source",
+    "slides-other-source",
+    "slides-same-source",
+    "baskets-other-travel"
+  ]
+}
