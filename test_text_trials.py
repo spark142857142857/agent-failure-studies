@@ -1,10 +1,17 @@
 """Targeted grading controls. Run with python -m unittest test_text_trials."""
 import unittest
 
-from text_trials import assess
+from text_trials import assess, evidence
 
 
 class GradeControls(unittest.TestCase):
+    def test_each_form_gets_its_own_instruction(self):
+        case = {"input": "same receipt", "expected": []}
+        plan = {"instruction": "copy printed amounts", "cases": {"original": case,
+                "cashbook": {**case, "instruction_override": "compute net cash"}}}
+        self.assertEqual(evidence(None, plan, "original")[0], "copy printed amounts\n\nsame receipt")
+        self.assertEqual(evidence(None, plan, "cashbook")[0], "compute net cash\n\nsame receipt")
+
     def test_all_quantities_and_tie_preference(self):
         key={"first":1,"options":["a","b"],"best":[["a"],["a","b"],["b"]]}
         good="from,to,option\n1,2,a\n3,3,b"

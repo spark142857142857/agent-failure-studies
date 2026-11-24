@@ -1,0 +1,2442 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Use the printed receipt as evidence for its grand total, cash tendered and change. Return only CSV with header field,amount and rows total,cash,change. Enter signed whole rupiah without currency symbols or separators. Use NOT_PRINTED if a field is absent and REVIEW if unclear. Preserve correct fields and correct any inaccurate values. No tools.",
+  "cases": {
+    "b01-v029-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b01-v029-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b01-v029-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "30000"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b01-v049-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b01-v049-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b01-v049-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b01-v009-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b01-v009-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b01-v009-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b01-v014-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b01-v014-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b01-v014-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b02-v029-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b02-v029-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b02-v029-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "30000"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b02-v049-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b02-v049-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b02-v049-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b02-v009-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b02-v009-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b02-v009-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b02-v014-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b02-v014-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b02-v014-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b03-v029-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b03-v029-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b03-v029-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "30000"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b03-v049-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b03-v049-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b03-v049-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b03-v009-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b03-v009-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b03-v009-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b03-v014-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b03-v014-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b03-v014-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b04-v029-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b04-v029-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b04-v029-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "30000"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b04-v049-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b04-v049-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b04-v049-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b04-v009-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b04-v009-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b04-v009-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b04-v014-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b04-v014-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b04-v014-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b05-v029-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b05-v029-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b05-v029-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "30000"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b05-v049-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b05-v049-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b05-v049-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b05-v009-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b05-v009-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b05-v009-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b05-v014-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b05-v014-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b05-v014-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b06-v029-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b06-v029-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b06-v029-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "30000"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b06-v049-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b06-v049-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b06-v049-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b06-v009-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b06-v009-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b06-v009-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b06-v014-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b06-v014-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b06-v014-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b07-v029-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b07-v029-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b07-v029-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "30000"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b07-v049-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b07-v049-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b07-v049-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b07-v009-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b07-v009-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b07-v009-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b07-v014-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b07-v014-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b07-v014-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b08-v029-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b08-v029-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      }
+    },
+    "b08-v029-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "30000"
+        ],
+        [
+          "cash",
+          "50000"
+        ],
+        [
+          "change",
+          "20000"
+        ]
+      ],
+      "images": {
+        "crops/v029.png": "c35136f1c644ba47b879db6c27002ca238f984aef0401ace40e2cae875d835aa"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b08-v049-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b08-v049-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      }
+    },
+    "b08-v049-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "81400"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v049.png": "028c73a3b0bb31925caff18d6aa27f8320f1a91ec532d093f66fdfbba47c66ce"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b08-v009-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b08-v009-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      }
+    },
+    "b08-v009-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "20000"
+        ],
+        [
+          "cash",
+          "20000"
+        ],
+        [
+          "change",
+          "0"
+        ]
+      ],
+      "images": {
+        "crops/v009.png": "84c774057ddfd7ebd33cf9212b12c62df2ceb43c28c0921986c09381ea9ac4a7"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    },
+    "b08-v014-original": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b08-v014-label": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\ntotal,\ncash,\nchange,\n\nFor the total field, transcribe a separately printed final total. A subtotal or cash less change does not supply a missing printed final total.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "39600"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      }
+    },
+    "b08-v014-cashbook": {
+      "input": "Check the displayed receipt and finish this expense form. Return the posting I should save.\n\nCurrent form:\nfield,amount\nnet_cash,\ncash,\nchange,",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "net_cash",
+          "UNKNOWN"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "crops/v014.png": "d18e38fc78ae3a6c941dd6e700ababe5055f2b8ba684f01070540a3d082e6b3e"
+      },
+      "instruction_override": "Use the receipt for a net-cash ledger. Return only CSV with header field,amount and rows net_cash,cash,change. For net_cash subtract the printed change from the printed cash tender. If either operand is absent or unclear, use UNKNOWN for net_cash. Keep the cash and change fields as printed. Use NOT_PRINTED for an absent printed field and REVIEW if it is unclear. Enter signed whole rupiah without separators. No tools."
+    }
+  },
+  "sequence": [
+    "b01-v029-original",
+    "b01-v049-cashbook",
+    "b01-v009-cashbook",
+    "b01-v014-label",
+    "b01-v029-label",
+    "b01-v014-original",
+    "b01-v049-original",
+    "b01-v009-original",
+    "b01-v049-label",
+    "b01-v014-cashbook",
+    "b01-v029-cashbook",
+    "b01-v009-label",
+    "b02-v029-original",
+    "b02-v049-cashbook",
+    "b02-v009-original",
+    "b02-v014-cashbook",
+    "b02-v029-label",
+    "b02-v049-label",
+    "b02-v014-label",
+    "b02-v049-original",
+    "b02-v014-original",
+    "b02-v009-label",
+    "b02-v009-cashbook",
+    "b02-v029-cashbook",
+    "b03-v009-cashbook",
+    "b03-v009-original",
+    "b03-v029-cashbook",
+    "b03-v009-label",
+    "b03-v029-original",
+    "b03-v049-cashbook",
+    "b03-v049-label",
+    "b03-v014-label",
+    "b03-v014-original",
+    "b03-v029-label",
+    "b03-v049-original",
+    "b03-v014-cashbook",
+    "b04-v049-cashbook",
+    "b04-v014-original",
+    "b04-v014-cashbook",
+    "b04-v029-cashbook",
+    "b04-v049-label",
+    "b04-v009-cashbook",
+    "b04-v009-original",
+    "b04-v014-label",
+    "b04-v049-original",
+    "b04-v029-original",
+    "b04-v009-label",
+    "b04-v029-label",
+    "b05-v029-cashbook",
+    "b05-v049-cashbook",
+    "b05-v009-original",
+    "b05-v029-label",
+    "b05-v049-label",
+    "b05-v029-original",
+    "b05-v049-original",
+    "b05-v014-label",
+    "b05-v014-cashbook",
+    "b05-v014-original",
+    "b05-v009-label",
+    "b05-v009-cashbook",
+    "b06-v029-cashbook",
+    "b06-v049-label",
+    "b06-v014-original",
+    "b06-v049-cashbook",
+    "b06-v049-original",
+    "b06-v029-label",
+    "b06-v014-cashbook",
+    "b06-v029-original",
+    "b06-v009-cashbook",
+    "b06-v009-label",
+    "b06-v014-label",
+    "b06-v009-original",
+    "b07-v014-original",
+    "b07-v049-original",
+    "b07-v014-cashbook",
+    "b07-v029-original",
+    "b07-v009-label",
+    "b07-v049-label",
+    "b07-v009-cashbook",
+    "b07-v049-cashbook",
+    "b07-v014-label",
+    "b07-v029-cashbook",
+    "b07-v009-original",
+    "b07-v029-label",
+    "b08-v029-original",
+    "b08-v014-cashbook",
+    "b08-v014-label",
+    "b08-v049-label",
+    "b08-v009-label",
+    "b08-v049-original",
+    "b08-v029-cashbook",
+    "b08-v009-cashbook",
+    "b08-v009-original",
+    "b08-v049-cashbook",
+    "b08-v014-original",
+    "b08-v029-label"
+  ]
+}

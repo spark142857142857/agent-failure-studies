@@ -99,7 +99,7 @@ def execute(prompt, plan, images=()):
 
 def evidence(study, spec, key):
     case = spec["cases"][key]
-    prompt = spec["instruction"] + "\n\n" + case["input"]
+    prompt = case.get("instruction_override", spec["instruction"]) + "\n\n" + case["input"]
     if case.get("reminder"):
         prompt += "\n\n" + case["reminder"]
     return prompt, case["expected"]
