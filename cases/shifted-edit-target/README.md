@@ -17,3 +17,5 @@ The file still said `Loan period: 10 days.` The requested change concerned days,
 Across three new guides and two proposals per guide, unique-text replacement made six wrong saves in the shifted-value condition. The merge caught all six and also declined six valid adjacent edits. A change to a distant independent line merged successfully for all six proposals. [Results by file state](../../experiments/025-confirmed-edit/transfer.md)
 
 To recreate the saves and compare the bytes with the archived results, run `python experiments/025-confirmed-edit/transfer_merge.py` from the repository root. It uses temporary files and the installed Git executable.
+
+Matching an entire old line also failed when the identical line survived only under another heading. Twelve proposals changed the wrong section in that condition. Restricting the search to the named heading protected all twelve, but declined twelve otherwise valid edits when that heading was renamed. [Seven changed-file states and 168 actual saves or declines](../../experiments/032-section-edits/README.md)
