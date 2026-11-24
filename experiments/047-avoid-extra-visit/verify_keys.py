@@ -52,6 +52,8 @@ def main(write):
         from editorial import audit
         compare_readers(False)
         assert read(STUDY/"evaluations/editorial-comparison.json")==audit()
+        from paired_actions import paired
+        assert read(STUDY/"evaluations/repeat-matched.json")==paired()
 
 
 if __name__=="__main__":
