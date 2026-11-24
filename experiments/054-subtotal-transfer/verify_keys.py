@@ -80,6 +80,24 @@ def main(action):
         dest.mkdir(exist_ok=True)
     primary = collect_scores("pilot", pilot)
     store_or_check(dest / "pilot.json", primary, write)
+    from receipt_amounts import equivalent_number
+    published = read(STUDY / "published.json")
+    by_receipt = {key: {} for key in selected}
+    for row in primary["runs"]:
+        by_receipt[row["receipt"]][row["arm"]] = row
+    paired = {}
+    for key, arms in by_receipt.items():
+        pub = published[key]
+        field_rows = {}
+        for field in FIELDS:
+            value = audit[key][field]
+            official = pub[field] or ["NOT_PRINTED"]
+            agrees = None if value == "REVIEW" else [equivalent_number(value)] == [equivalent_number(x) for x in official]
+            field_rows[field] = dict(printed=value, published=official, printed_agrees_published=agrees)
+        paired[key] = dict(stratum=screened["index"][key]["stratum"], reading=audit[key]["reading"], fields=field_rows,
+                           replies={arm: dict(run=row["run"], status=row["status"], saved=row.get("saved"),
+                                              field_matches=row.get("correct")) for arm, row in arms.items()})
+    store_or_check(dest / "paired-fields.json", paired, write)
     affected = list(dict.fromkeys(r["receipt"] for r in primary["runs"]
                    if r["status"] == "completed" and r["arm"] == "original" and
                    r["expected"]["total"] != "REVIEW" and not r["correct"]["total"]))[:4]
