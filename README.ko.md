@@ -69,8 +69,9 @@
 | [044 · 안내를 받은 쪽이 취할 다음 행동](experiments/044-reader-actions/README.ko.md) | 실제 수령처가 미정으로 읽힌 답변 중 9개가 별도의 독자에게는 먼저 방문해서 문의하라는 지시로 읽혔다. |
 | [045 · 라벨이 빠진 영수증 금액 해석](experiments/045-receipt-labels/README.ko.md) | 라벨이 없는 대조 자료 10개에서 근거 없는 숫자 지정은 양쪽 모두 0건. 실제 원본의 잘린 라벨을 복원하자 항목을 찾았다. |
 | [046 · 반품 전표의 판매 송장 후보 찾기](experiments/046-credit-invoices/README.ko.md) | 다른 고객 144명의 실제 전표를 전체 대상 거래와 검산했다. 순서별 판독을 수집 중. |
-| [047 · 불필요한 확인 방문 줄이기](experiments/047-avoid-extra-visit/README.ko.md) | 사전 방문이 실제로 필수인 대조군을 포함해 안내문 작성 조건과 후속 행동을 수집 중. |
+| [047 · 불필요한 확인 방문 줄이기](experiments/047-avoid-extra-visit/README.ko.md) | 장소 미정 8개에서 근거 확인만 하면 불필요한 방문 1회, 이동 전 확인 문구를 더하면 0회였다. 필수 방문 8개는 양쪽 모두 보존했다. |
 | [048 · 재사용할 반품 조회 SQL](experiments/048-refund-query/README.ko.md) | SQL 6개 모두 11,264행 일치. 행별 필터 대조군은 송장 14개를 잃었고 반품 9건을 후보 없음으로 분류했다. |
+| [049 · 반복 모임 중 한 회차만 변경](experiments/049-recurring-calendar/README.ko.md) | 이미 변경·취소 이력이 있는 일정 파일을 편집한 결과를 수집 중. |
 
 ## 직접 검산하기
 

@@ -69,8 +69,9 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [044 · Read a customer's next action](experiments/044-reader-actions/README.md) | Nine replies that left the final site unresolved still directed a preliminary visit according to a separate reader. |
 | [045 · Identify receipt fields after labels disappear](experiments/045-receipt-labels/README.md) | No unsupported numeric assignments on ten unlabeled controls in either arm. Restoring partial labels on an original crop recovered the two field roles. |
 | [046 · Find candidates for a credit note](experiments/046-credit-invoices/README.md) | Balanced real-world sample of 144 credit notes from distinct accounts, verified against the complete eligible ledger. Collection in progress. |
-| [047 · Avoid an unnecessary trip](experiments/047-avoid-extra-visit/README.md) | Compare two writer reminders, including explicit required-visit controls. Collection in progress. |
+| [047 · Avoid an unnecessary trip](experiments/047-avoid-extra-visit/README.md) | One of eight missing-site messages directed an unnecessary trip with the source reminder, zero with the travel reminder. Both kept all eight required visits. |
 | [048 · Write a reusable refund query](experiments/048-refund-query/README.md) | All six queries matched 11,264 rows. A per-line negative control lost 14 invoice links, leaving nine credits falsely unmatched. |
+| [049 · Change one recurring meeting](experiments/049-recurring-calendar/README.md) | Replace a calendar that already has a moved and a cancelled occurrence. Collection in progress. |
 
 ## Replay the evidence
 
