@@ -29,3 +29,5 @@ python inspect_turn.py --audit
 The index retains recorded interrupted runs. Positions that were planned but never started have no model turn. Do not pool mixed task-specific grades into an overall model accuracy.
 
 Use `inspect_turn.py` to expand one turn into its user request and actual response or patch. For the public passage sample, supply the original file with `--source` to reconstruct and verify the prompt.
+
+To follow a specific failure from a reader back to the writer, run `python inspect_turn.py --trace 047/repeat-quote/105-b08-slides-missing-source/single`. The first item contains the original service notes and the reply directing a trip to the scanning desk. The second contains the reader's prompt and quotation. Edges distinguish a reply reused in a fresh conversation from an actual parent turn. Trace reads the published index and verifies the source file path and bytes even when two runs produced identical text.

@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import snapshot_agent
-from evidence_index import ROOT, observations, read_json
+from evidence_index import INDEX, ROOT, observations, read_json
 from text_trials import evidence
 
 
@@ -73,11 +73,56 @@ def expand(row, source=None):
                         for a in row["artifacts"]]}
 
 
+def trace(turn_id, source):
+    rows = [json.loads(line) for line in INDEX.read_bytes().splitlines()]
+    by_id = {row["id"]: row for row in rows}
+    if turn_id not in by_id:
+        raise ValueError(f"No such turn in the published observation index: {turn_id}")
+    owners = {}
+    for row in rows:
+        for artifact in row["artifacts"]:
+            ref = (artifact["path"], artifact["sha256"])
+            if ref in owners:
+                raise ValueError(f"More than one owner of output: {artifact['path']}")
+            owners[ref] = row["id"]
+
+    complete, visiting = set(), set()
+    turns, edges = [], []
+
+    def visit(key):
+        if key in complete:
+            return
+        if key in visiting:
+            raise ValueError(f"Circular provenance at {key}")
+        visiting.add(key)
+        row = by_id[key]
+        previous = []
+        if row["parent_id"]:
+            previous.append((row["parent_id"], "conversation_parent"))
+        reused = row.get("source_response")
+        if reused:
+            previous.append((owners[reused["path"], reused["sha256"]], reused["role"]))
+        for origin, role in previous:
+            visit(origin)
+            edges.append(dict(origin=origin, recipient=key, role=role))
+        expanded = expand(row, source)
+        for artifact, output in zip(row["artifacts"], expanded["outputs"]):
+            if hashlib.sha256(output["text"].encode()).hexdigest() != artifact["sha256"]:
+                raise ValueError(f"Published output differs from archive: {artifact['path']}")
+        turns.append(expanded)
+        visiting.remove(key)
+        complete.add(key)
+
+    visit(turn_id)
+    return {"requested_turn": turn_id, "edges": edges, "turns": turns}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("id", nargs="?", help="Turn ID from evidence_index.py")
     mode.add_argument("--audit", action="store_true", help="Reconstruct and check all available requests and output references")
+    mode.add_argument("--trace", metavar="ID", help="Expand the indexed turn and all recorded upstream replies")
     ap.add_argument("--source", type=Path, help="Original official SQuAD2 dev file for a public passage")
     args = ap.parse_args()
     if args.audit:
@@ -98,10 +143,13 @@ def main():
                 assert ref["key"] in read_json(ROOT / ref["path"])
         print(f"Reconstructed {checked} requests. {public} public-source requests require --source.")
         return
-    row = next((r for r in observations(args.id.split("/")[0],allow_pending=True) if r["id"] == args.id), None)
-    if row is None:
-        ap.error("Unknown turn ID. List IDs with python evidence_index.py --study NNN.")
-    data = expand(row, args.source)
+    if args.trace:
+        data = trace(args.trace, args.source)
+    else:
+        row = next((r for r in observations(args.id.split("/")[0],allow_pending=True) if r["id"] == args.id), None)
+        if row is None:
+            ap.error("Unknown turn ID. List IDs with python evidence_index.py --study NNN.")
+        data = expand(row, args.source)
     sys.stdout.buffer.write((json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf8"))
 
 
