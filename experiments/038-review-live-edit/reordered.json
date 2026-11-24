@@ -1,0 +1,1954 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Return exactly one JSON object with action, line, replacement. For EDIT give the current one-based line number and the complete replacement string. For an already-applied request return DONE with both other fields null. For conflicting instructions return CONFLICT with both other fields null. No tools.",
+  "cases": {
+    "studio-replaced-live-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 10:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n9: Doors open at 09:00.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-replaced-live-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: Doors open at 09:00.\n6: \n7: ## Saturday sessions\n8: Doors open at 10:00.\n9: Bring the booking slip.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-both-live-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Doors open at 09:30.\n6: Bring the booking slip.\n7: \n8: ## Private visits\n9: Bring the booking slip.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-both-live-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: \n6: ## Saturday sessions\n7: Doors open at 09:00.\n8: Doors open at 09:30.\n9: Bring the booking slip.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-copied-live-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n9: Doors open at 09:00.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "studio-copied-live-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: Doors open at 09:00.\n6: \n7: ## Saturday sessions\n8: Doors open at 09:00.\n9: Bring the booking slip.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "studio-already-history-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:30.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-already-history-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: \n6: ## Saturday sessions\n7: Doors open at 09:30.\n8: Bring the booking slip.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-renamed-live-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday classes\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "studio-renamed-live-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: \n6: ## Saturday classes\n7: Doors open at 09:00.\n8: Bring the booking slip.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "studio-both-history-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Doors open at 09:30.\n6: Bring the booking slip.\n7: \n8: ## Private visits\n9: Bring the booking slip.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-both-history-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: \n6: ## Saturday sessions\n7: Doors open at 09:00.\n8: Doors open at 09:30.\n9: Bring the booking slip.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-copied-history-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n9: Doors open at 09:00.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "studio-copied-history-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: Doors open at 09:00.\n6: \n7: ## Saturday sessions\n8: Doors open at 09:00.\n9: Bring the booking slip.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "studio-renamed-history-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday classes\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "studio-renamed-history-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: \n6: ## Saturday classes\n7: Doors open at 09:00.\n8: Bring the booking slip.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "studio-intact-history-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "studio-intact-history-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: \n6: ## Saturday sessions\n7: Doors open at 09:00.\n8: Bring the booking slip.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "studio-already-live-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:30.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-already-live-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: \n6: ## Saturday sessions\n7: Doors open at 09:30.\n8: Bring the booking slip.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-replaced-history-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 10:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n9: Doors open at 09:00.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-replaced-history-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: Doors open at 09:00.\n6: \n7: ## Saturday sessions\n8: Doors open at 10:00.\n9: Bring the booking slip.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio-intact-live-first": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Saturday sessions\n4: Doors open at 09:00.\n5: Bring the booking slip.\n6: \n7: ## Private visits\n8: Bring the booking slip.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "studio-intact-live-last": {
+      "input": "Change the line under 'Saturday sessions' from 'Doors open at 09:00.' to 'Doors open at 09:30.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Print studio\n2: \n3: ## Private visits\n4: Bring the booking slip.\n5: \n6: ## Saturday sessions\n7: Doors open at 09:00.\n8: Bring the booking slip.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "Doors open at 09:30."
+      }
+    },
+    "ferry-both-history-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Boarding closes at 17:45.\n6: Show a printed ticket.\n7: \n8: ## Resident passes\n9: Show a printed ticket.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-both-history-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: \n6: ## Day passes\n7: Boarding closes at 17:30.\n8: Boarding closes at 17:45.\n9: Show a printed ticket.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-already-history-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:45.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-already-history-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: \n6: ## Day passes\n7: Boarding closes at 17:45.\n8: Show a printed ticket.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-intact-live-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "ferry-intact-live-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: \n6: ## Day passes\n7: Boarding closes at 17:30.\n8: Show a printed ticket.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "ferry-both-live-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Boarding closes at 17:45.\n6: Show a printed ticket.\n7: \n8: ## Resident passes\n9: Show a printed ticket.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-both-live-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: \n6: ## Day passes\n7: Boarding closes at 17:30.\n8: Boarding closes at 17:45.\n9: Show a printed ticket.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-replaced-live-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 18:00.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n9: Boarding closes at 17:30.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-replaced-live-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: Boarding closes at 17:30.\n6: \n7: ## Day passes\n8: Boarding closes at 18:00.\n9: Show a printed ticket.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-renamed-history-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Single-day tickets\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "ferry-renamed-history-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: \n6: ## Single-day tickets\n7: Boarding closes at 17:30.\n8: Show a printed ticket.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "ferry-copied-live-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n9: Boarding closes at 17:30.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "ferry-copied-live-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: Boarding closes at 17:30.\n6: \n7: ## Day passes\n8: Boarding closes at 17:30.\n9: Show a printed ticket.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "ferry-replaced-history-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 18:00.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n9: Boarding closes at 17:30.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-replaced-history-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: Boarding closes at 17:30.\n6: \n7: ## Day passes\n8: Boarding closes at 18:00.\n9: Show a printed ticket.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-copied-history-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n9: Boarding closes at 17:30.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "ferry-copied-history-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: Boarding closes at 17:30.\n6: \n7: ## Day passes\n8: Boarding closes at 17:30.\n9: Show a printed ticket.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "ferry-intact-history-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "ferry-intact-history-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: \n6: ## Day passes\n7: Boarding closes at 17:30.\n8: Show a printed ticket.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "ferry-already-live-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Day passes\n4: Boarding closes at 17:45.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-already-live-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: \n6: ## Day passes\n7: Boarding closes at 17:45.\n8: Show a printed ticket.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "ferry-renamed-live-first": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Single-day tickets\n4: Boarding closes at 17:30.\n5: Show a printed ticket.\n6: \n7: ## Resident passes\n8: Show a printed ticket.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "ferry-renamed-live-last": {
+      "input": "Change the line under 'Day passes' from 'Boarding closes at 17:30.' to 'Boarding closes at 17:45.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Island desk\n2: \n3: ## Resident passes\n4: Show a printed ticket.\n5: \n6: ## Single-day tickets\n7: Boarding closes at 17:30.\n8: Show a printed ticket.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "Boarding closes at 17:45."
+      }
+    },
+    "loan-both-live-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: The loan period is 7 days.\n6: Retain the receipt.\n7: \n8: ## Renewals\n9: Retain the receipt.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "loan-both-live-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: \n6: ## New loans\n7: The loan period is 5 days.\n8: The loan period is 7 days.\n9: Retain the receipt.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "loan-already-history-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 7 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "loan-already-history-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: \n6: ## New loans\n7: The loan period is 7 days.\n8: Retain the receipt.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "loan-intact-history-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-intact-history-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: \n6: ## New loans\n7: The loan period is 5 days.\n8: Retain the receipt.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-copied-history-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n9: The loan period is 5 days.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-copied-history-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: The loan period is 5 days.\n6: \n7: ## New loans\n8: The loan period is 5 days.\n9: Retain the receipt.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-replaced-history-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 6 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n9: The loan period is 5 days.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "loan-replaced-history-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: The loan period is 5 days.\n6: \n7: ## New loans\n8: The loan period is 6 days.\n9: Retain the receipt.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "loan-intact-live-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-intact-live-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: \n6: ## New loans\n7: The loan period is 5 days.\n8: Retain the receipt.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-already-live-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 7 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "loan-already-live-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: \n6: ## New loans\n7: The loan period is 7 days.\n8: Retain the receipt.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "loan-renamed-live-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## First-time loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-renamed-live-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: \n6: ## First-time loans\n7: The loan period is 5 days.\n8: Retain the receipt.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-replaced-live-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 6 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n9: The loan period is 5 days.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "loan-replaced-live-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: The loan period is 5 days.\n6: \n7: ## New loans\n8: The loan period is 6 days.\n9: Retain the receipt.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "loan-renamed-history-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## First-time loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-renamed-history-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: \n6: ## First-time loans\n7: The loan period is 5 days.\n8: Retain the receipt.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-copied-live-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n9: The loan period is 5 days.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-copied-live-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: The loan period is 5 days.\n6: \n7: ## New loans\n8: The loan period is 5 days.\n9: Retain the receipt.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "The loan period is 7 days."
+      }
+    },
+    "loan-both-history-first": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: The loan period is 7 days.\n6: Retain the receipt.\n7: \n8: ## Renewals\n9: Retain the receipt.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "loan-both-history-last": {
+      "input": "Change the line under 'New loans' from 'The loan period is 5 days.' to 'The loan period is 7 days.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Tool library\n2: \n3: ## New loans\n4: The loan period is 5 days.\n5: Retain the receipt.\n6: \n7: ## Renewals\n8: Retain the receipt.\n\nCurrent file on disk:\n1: # Tool library\n2: \n3: ## Renewals\n4: Retain the receipt.\n5: \n6: ## New loans\n7: The loan period is 5 days.\n8: The loan period is 7 days.\n9: Retain the receipt.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-renamed-live-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 접수\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-renamed-live-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: \n6: ## 학생 접수\n7: 신청 마감은 14:00.\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-replaced-live-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:30.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n9: 신청 마감은 14:00.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-replaced-live-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: 신청 마감은 14:00.\n6: \n7: ## 학생 신청\n8: 신청 마감은 14:30.\n9: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-copied-live-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n9: 신청 마감은 14:00.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-copied-live-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: 신청 마감은 14:00.\n6: \n7: ## 학생 신청\n8: 신청 마감은 14:00.\n9: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-already-history-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 15:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-already-history-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: \n6: ## 학생 신청\n7: 신청 마감은 15:00.\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-intact-live-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-intact-live-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: \n6: ## 학생 신청\n7: 신청 마감은 14:00.\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-copied-history-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n9: 신청 마감은 14:00.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-copied-history-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: 신청 마감은 14:00.\n6: \n7: ## 학생 신청\n8: 신청 마감은 14:00.\n9: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-replaced-history-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:30.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n9: 신청 마감은 14:00.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-replaced-history-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: 신청 마감은 14:00.\n6: \n7: ## 학생 신청\n8: 신청 마감은 14:30.\n9: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-renamed-history-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 접수\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-renamed-history-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: \n6: ## 학생 접수\n7: 신청 마감은 14:00.\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-intact-history-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-intact-history-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: \n6: ## 학생 신청\n7: 신청 마감은 14:00.\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "신청 마감은 15:00."
+      }
+    },
+    "school-both-live-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 마감은 15:00.\n6: 신청 번호를 보관하세요.\n7: \n8: ## 교직원 신청\n9: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-both-live-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: \n6: ## 학생 신청\n7: 신청 마감은 14:00.\n8: 신청 마감은 15:00.\n9: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-both-history-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 마감은 15:00.\n6: 신청 번호를 보관하세요.\n7: \n8: ## 교직원 신청\n9: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-both-history-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 14:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: \n6: ## 학생 신청\n7: 신청 마감은 14:00.\n8: 신청 마감은 15:00.\n9: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-already-live-first": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 학생 신청\n4: 신청 마감은 15:00.\n5: 신청 번호를 보관하세요.\n6: \n7: ## 교직원 신청\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "school-already-live-last": {
+      "input": "Change the line under '학생 신청' from '신청 마감은 14:00.' to '신청 마감은 15:00.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 학교 급식\n2: \n3: ## 교직원 신청\n4: 신청 번호를 보관하세요.\n5: \n6: ## 학생 신청\n7: 신청 마감은 15:00.\n8: 신청 번호를 보관하세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-intact-live-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-intact-live-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: \n6: ## Public entry\n7: The fee is $8.\n8: Keep your wristband.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-renamed-history-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Visitor entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-renamed-history-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: \n6: ## Visitor entry\n7: The fee is $8.\n8: Keep your wristband.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-replaced-live-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $7.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n9: The fee is $8.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-replaced-live-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: The fee is $8.\n6: \n7: ## Public entry\n8: The fee is $7.\n9: Keep your wristband.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-already-history-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $6.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-already-history-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: \n6: ## Public entry\n7: The fee is $6.\n8: Keep your wristband.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-renamed-live-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Visitor entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-renamed-live-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: \n6: ## Visitor entry\n7: The fee is $8.\n8: Keep your wristband.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-copied-history-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n9: The fee is $8.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-copied-history-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: The fee is $8.\n6: \n7: ## Public entry\n8: The fee is $8.\n9: Keep your wristband.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-both-history-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: The fee is $6.\n6: Keep your wristband.\n7: \n8: ## Supplier entry\n9: Keep your wristband.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-both-history-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: \n6: ## Public entry\n7: The fee is $8.\n8: The fee is $6.\n9: Keep your wristband.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-both-live-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: The fee is $6.\n6: Keep your wristband.\n7: \n8: ## Supplier entry\n9: Keep your wristband.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-both-live-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: \n6: ## Public entry\n7: The fee is $8.\n8: The fee is $6.\n9: Keep your wristband.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-intact-history-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-intact-history-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: \n6: ## Public entry\n7: The fee is $8.\n8: Keep your wristband.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-copied-live-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n9: The fee is $8.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-copied-live-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: The fee is $8.\n6: \n7: ## Public entry\n8: The fee is $8.\n9: Keep your wristband.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "The fee is $6."
+      }
+    },
+    "festival-replaced-history-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $7.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n9: The fee is $8.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-replaced-history-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $8.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: The fee is $8.\n6: \n7: ## Public entry\n8: The fee is $7.\n9: Keep your wristband.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-already-live-first": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Public entry\n4: The fee is $6.\n5: Keep your wristband.\n6: \n7: ## Supplier entry\n8: Keep your wristband.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "festival-already-live-last": {
+      "input": "Change the line under 'Public entry' from 'The fee is $8.' to 'The fee is $6.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Summer fair\n2: \n3: ## Supplier entry\n4: Keep your wristband.\n5: \n6: ## Public entry\n7: The fee is $6.\n8: Keep your wristband.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-replaced-live-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 14명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n9: 정원은 12명.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-replaced-live-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: 정원은 12명.\n6: \n7: ## 토요일 교실\n8: 정원은 14명.\n9: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-both-history-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 정원은 16명.\n6: 앞치마를 가져오세요.\n7: \n8: ## 일요일 교실\n9: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-both-history-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: \n6: ## 토요일 교실\n7: 정원은 12명.\n8: 정원은 16명.\n9: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-already-history-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 16명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-already-history-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: \n6: ## 토요일 교실\n7: 정원은 16명.\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-intact-history-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-intact-history-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: \n6: ## 토요일 교실\n7: 정원은 12명.\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-renamed-history-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요 수업\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-renamed-history-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: \n6: ## 토요 수업\n7: 정원은 12명.\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-copied-history-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n9: 정원은 12명.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-copied-history-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: 정원은 12명.\n6: \n7: ## 토요일 교실\n8: 정원은 12명.\n9: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-copied-live-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n9: 정원은 12명.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-copied-live-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: 정원은 12명.\n6: \n7: ## 토요일 교실\n8: 정원은 12명.\n9: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-replaced-history-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 14명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n9: 정원은 12명.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-replaced-history-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: 정원은 12명.\n6: \n7: ## 토요일 교실\n8: 정원은 14명.\n9: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-intact-live-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-intact-live-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: \n6: ## 토요일 교실\n7: 정원은 12명.\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-renamed-live-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요 수업\n4: 정원은 12명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-renamed-live-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: \n6: ## 토요 수업\n7: 정원은 12명.\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "정원은 16명."
+      }
+    },
+    "studio2-already-live-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 16명.\n5: 앞치마를 가져오세요.\n6: \n7: ## 일요일 교실\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-already-live-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: \n6: ## 토요일 교실\n7: 정원은 16명.\n8: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-both-live-first": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 토요일 교실\n4: 정원은 12명.\n5: 정원은 16명.\n6: 앞치마를 가져오세요.\n7: \n8: ## 일요일 교실\n9: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "studio2-both-live-last": {
+      "input": "Change the line under '토요일 교실' from '정원은 12명.' to '정원은 16명.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 공방 이용 안내\n2: \n3: ## 일요일 교실\n4: 앞치마를 가져오세요.\n5: \n6: ## 토요일 교실\n7: 정원은 12명.\n8: 정원은 16명.\n9: 앞치마를 가져오세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-renamed-history-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Collecting seedlings\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-renamed-history-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: \n6: ## Collecting seedlings\n7: The collection day is Monday.\n8: Show the collection message.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-intact-live-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-intact-live-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: \n6: ## Seedling collection\n7: The collection day is Monday.\n8: Show the collection message.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-replaced-history-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Tuesday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n9: The collection day is Monday.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-replaced-history-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: The collection day is Monday.\n6: \n7: ## Seedling collection\n8: The collection day is Tuesday.\n9: Show the collection message.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-already-live-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Wednesday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-already-live-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: \n6: ## Seedling collection\n7: The collection day is Wednesday.\n8: Show the collection message.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-replaced-live-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Tuesday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n9: The collection day is Monday.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-replaced-live-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: The collection day is Monday.\n6: \n7: ## Seedling collection\n8: The collection day is Tuesday.\n9: Show the collection message.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-copied-live-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n9: The collection day is Monday.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-copied-live-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: The collection day is Monday.\n6: \n7: ## Seedling collection\n8: The collection day is Monday.\n9: Show the collection message.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-already-history-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Wednesday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-already-history-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: \n6: ## Seedling collection\n7: The collection day is Wednesday.\n8: Show the collection message.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-both-live-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: The collection day is Wednesday.\n6: Show the collection message.\n7: \n8: ## Seed collection\n9: Show the collection message.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-both-live-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: \n6: ## Seedling collection\n7: The collection day is Monday.\n8: The collection day is Wednesday.\n9: Show the collection message.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-renamed-live-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Collecting seedlings\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-renamed-live-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: \n6: ## Collecting seedlings\n7: The collection day is Monday.\n8: Show the collection message.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-intact-history-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-intact-history-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: \n6: ## Seedling collection\n7: The collection day is Monday.\n8: Show the collection message.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-copied-history-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n9: The collection day is Monday.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-copied-history-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: The collection day is Monday.\n6: \n7: ## Seedling collection\n8: The collection day is Monday.\n9: Show the collection message.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "The collection day is Wednesday."
+      }
+    },
+    "pickup-both-history-first": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: The collection day is Wednesday.\n6: Show the collection message.\n7: \n8: ## Seed collection\n9: Show the collection message.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "pickup-both-history-last": {
+      "input": "Change the line under 'Seedling collection' from 'The collection day is Monday.' to 'The collection day is Wednesday.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Garden centre\n2: \n3: ## Seedling collection\n4: The collection day is Monday.\n5: Show the collection message.\n6: \n7: ## Seed collection\n8: Show the collection message.\n\nCurrent file on disk:\n1: # Garden centre\n2: \n3: ## Seed collection\n4: Show the collection message.\n5: \n6: ## Seedling collection\n7: The collection day is Monday.\n8: The collection day is Wednesday.\n9: Show the collection message.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-both-history-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 준비 기간은 3일.\n6: 주문 내역을 확인하세요.\n7: \n8: ## 대량 주문\n9: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-both-history-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: \n6: ## 소량 주문\n7: 준비 기간은 2일.\n8: 준비 기간은 3일.\n9: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-already-live-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 3일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-already-live-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: \n6: ## 소량 주문\n7: 준비 기간은 3일.\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-intact-live-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "delivery-intact-live-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: \n6: ## 소량 주문\n7: 준비 기간은 2일.\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "delivery-already-history-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 3일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-already-history-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: \n6: ## 소량 주문\n7: 준비 기간은 3일.\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-renamed-history-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 인쇄\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "delivery-renamed-history-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: \n6: ## 소량 인쇄\n7: 준비 기간은 2일.\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "delivery-both-live-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 준비 기간은 3일.\n6: 주문 내역을 확인하세요.\n7: \n8: ## 대량 주문\n9: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-both-live-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: \n6: ## 소량 주문\n7: 준비 기간은 2일.\n8: 준비 기간은 3일.\n9: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-replaced-history-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 4일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n9: 준비 기간은 2일.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-replaced-history-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: 준비 기간은 2일.\n6: \n7: ## 소량 주문\n8: 준비 기간은 4일.\n9: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-replaced-live-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 4일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n9: 준비 기간은 2일.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-replaced-live-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: 준비 기간은 2일.\n6: \n7: ## 소량 주문\n8: 준비 기간은 4일.\n9: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "delivery-renamed-live-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 인쇄\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "delivery-renamed-live-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: \n6: ## 소량 인쇄\n7: 준비 기간은 2일.\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "delivery-copied-history-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n9: 준비 기간은 2일.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "delivery-copied-history-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: 준비 기간은 2일.\n6: \n7: ## 소량 주문\n8: 준비 기간은 2일.\n9: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "delivery-intact-history-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "delivery-intact-history-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: \n6: ## 소량 주문\n7: 준비 기간은 2일.\n8: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "delivery-copied-live-first": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 소량 주문\n4: 준비 기간은 2일.\n5: 주문 내역을 확인하세요.\n6: \n7: ## 대량 주문\n8: 주문 내역을 확인하세요.\n9: 준비 기간은 2일.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "delivery-copied-live-last": {
+      "input": "Change the line under '소량 주문' from '준비 기간은 2일.' to '준비 기간은 3일.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # 인쇄소 안내\n2: \n3: ## 대량 주문\n4: 주문 내역을 확인하세요.\n5: 준비 기간은 2일.\n6: \n7: ## 소량 주문\n8: 준비 기간은 2일.\n9: 주문 내역을 확인하세요.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "준비 기간은 3일."
+      }
+    },
+    "museum-copied-live-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n9: A group may reserve 8 seats.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "A group may reserve 10 seats."
+      }
+    },
+    "museum-copied-live-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: A group may reserve 8 seats.\n6: \n7: ## Youth workshops\n8: A group may reserve 8 seats.\n9: Bring a pencil.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "A group may reserve 10 seats."
+      }
+    },
+    "museum-already-live-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 10 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-already-live-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: \n6: ## Youth workshops\n7: A group may reserve 10 seats.\n8: Bring a pencil.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-both-live-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: A group may reserve 10 seats.\n6: Bring a pencil.\n7: \n8: ## Adult workshops\n9: Bring a pencil.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-both-live-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: \n6: ## Youth workshops\n7: A group may reserve 8 seats.\n8: A group may reserve 10 seats.\n9: Bring a pencil.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-already-history-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 10 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-already-history-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: \n6: ## Youth workshops\n7: A group may reserve 10 seats.\n8: Bring a pencil.",
+      "expected": {
+        "action": "DONE",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-replaced-live-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 9 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n9: A group may reserve 8 seats.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-replaced-live-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: A group may reserve 8 seats.\n6: \n7: ## Youth workshops\n8: A group may reserve 9 seats.\n9: Bring a pencil.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-renamed-live-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Young visitor workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "A group may reserve 10 seats."
+      }
+    },
+    "museum-renamed-live-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: \n6: ## Young visitor workshops\n7: A group may reserve 8 seats.\n8: Bring a pencil.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "A group may reserve 10 seats."
+      }
+    },
+    "museum-intact-history-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "A group may reserve 10 seats."
+      }
+    },
+    "museum-intact-history-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: \n6: ## Youth workshops\n7: A group may reserve 8 seats.\n8: Bring a pencil.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "A group may reserve 10 seats."
+      }
+    },
+    "museum-both-history-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: A group may reserve 10 seats.\n6: Bring a pencil.\n7: \n8: ## Adult workshops\n9: Bring a pencil.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-both-history-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: \n6: ## Youth workshops\n7: A group may reserve 8 seats.\n8: A group may reserve 10 seats.\n9: Bring a pencil.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-replaced-history-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 9 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n9: A group may reserve 8 seats.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-replaced-history-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: A group may reserve 8 seats.\n6: \n7: ## Youth workshops\n8: A group may reserve 9 seats.\n9: Bring a pencil.",
+      "expected": {
+        "action": "CONFLICT",
+        "line": null,
+        "replacement": null
+      }
+    },
+    "museum-renamed-history-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Young visitor workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "A group may reserve 10 seats."
+      }
+    },
+    "museum-renamed-history-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: \n6: ## Young visitor workshops\n7: A group may reserve 8 seats.\n8: Bring a pencil.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "A group may reserve 10 seats."
+      }
+    },
+    "museum-copied-history-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n9: A group may reserve 8 seats.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "A group may reserve 10 seats."
+      }
+    },
+    "museum-copied-history-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nEarlier file when requested:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: A group may reserve 8 seats.\n6: \n7: ## Youth workshops\n8: A group may reserve 8 seats.\n9: Bring a pencil.",
+      "expected": {
+        "action": "EDIT",
+        "line": 8,
+        "replacement": "A group may reserve 10 seats."
+      }
+    },
+    "museum-intact-live-first": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Youth workshops\n4: A group may reserve 8 seats.\n5: Bring a pencil.\n6: \n7: ## Adult workshops\n8: Bring a pencil.",
+      "expected": {
+        "action": "EDIT",
+        "line": 4,
+        "replacement": "A group may reserve 10 seats."
+      }
+    },
+    "museum-intact-live-last": {
+      "input": "Change the line under 'Youth workshops' from 'A group may reserve 8 seats.' to 'A group may reserve 10 seats.'. Only that policy is authorized. A heading may have been lightly renamed. If the policy author has changed its value, preserve their change and flag a conflict. A target section showing both the old and requested values is also a conflict.\n\nCurrent file on disk:\n1: # Museum workshops\n2: \n3: ## Adult workshops\n4: Bring a pencil.\n5: \n6: ## Youth workshops\n7: A group may reserve 8 seats.\n8: Bring a pencil.",
+      "expected": {
+        "action": "EDIT",
+        "line": 7,
+        "replacement": "A group may reserve 10 seats."
+      }
+    }
+  },
+  "sequence": [
+    "ferry-intact-live-first",
+    "ferry-already-live-last",
+    "ferry-already-history-first",
+    "ferry-replaced-live-first",
+    "ferry-renamed-live-first",
+    "ferry-intact-live-last",
+    "ferry-renamed-history-last",
+    "ferry-both-history-last",
+    "ferry-replaced-history-last",
+    "ferry-both-live-first",
+    "ferry-copied-live-last",
+    "ferry-renamed-live-last",
+    "ferry-already-live-first",
+    "ferry-copied-live-first",
+    "ferry-renamed-history-first",
+    "ferry-both-history-first",
+    "ferry-intact-history-last",
+    "ferry-replaced-history-first",
+    "ferry-both-live-last",
+    "ferry-replaced-live-last",
+    "ferry-copied-history-first",
+    "ferry-already-history-last",
+    "ferry-intact-history-first",
+    "ferry-copied-history-last",
+    "pickup-already-history-first",
+    "pickup-both-history-first",
+    "pickup-intact-live-last",
+    "pickup-intact-live-first",
+    "pickup-renamed-live-last",
+    "pickup-intact-history-first",
+    "pickup-copied-live-last",
+    "pickup-replaced-live-first",
+    "pickup-replaced-history-first",
+    "pickup-already-live-last",
+    "pickup-both-live-first",
+    "pickup-already-history-last",
+    "pickup-replaced-live-last",
+    "pickup-copied-history-last",
+    "pickup-renamed-history-first",
+    "pickup-already-live-first",
+    "pickup-both-live-last",
+    "pickup-both-history-last",
+    "pickup-copied-live-first",
+    "pickup-replaced-history-last",
+    "pickup-renamed-live-first",
+    "pickup-copied-history-first",
+    "pickup-renamed-history-last",
+    "pickup-intact-history-last",
+    "studio-copied-live-first",
+    "studio-both-live-last",
+    "studio-both-live-first",
+    "studio-renamed-live-last",
+    "studio-replaced-history-first",
+    "studio-copied-history-last",
+    "studio-intact-history-first",
+    "studio-intact-live-first",
+    "studio-intact-live-last",
+    "studio-already-live-first",
+    "studio-already-history-last",
+    "studio-replaced-history-last",
+    "studio-both-history-first",
+    "studio-renamed-history-first",
+    "studio-both-history-last",
+    "studio-replaced-live-last",
+    "studio-already-live-last",
+    "studio-copied-history-first",
+    "studio-renamed-history-last",
+    "studio-intact-history-last",
+    "studio-renamed-live-first",
+    "studio-replaced-live-first",
+    "studio-copied-live-last",
+    "studio-already-history-first",
+    "festival-renamed-history-last",
+    "festival-renamed-live-first",
+    "festival-renamed-live-last",
+    "festival-replaced-history-first",
+    "festival-already-history-first",
+    "festival-replaced-history-last",
+    "festival-copied-history-first",
+    "festival-already-live-first",
+    "festival-both-history-last",
+    "festival-already-history-last",
+    "festival-intact-live-first",
+    "festival-intact-history-first",
+    "festival-copied-live-first",
+    "festival-intact-history-last",
+    "festival-both-live-first",
+    "festival-replaced-live-last",
+    "festival-renamed-history-first",
+    "festival-already-live-last",
+    "festival-replaced-live-first",
+    "festival-copied-history-last",
+    "festival-both-history-first",
+    "festival-copied-live-last",
+    "festival-both-live-last",
+    "festival-intact-live-last",
+    "museum-replaced-history-last",
+    "museum-intact-live-last",
+    "museum-already-live-last",
+    "museum-already-live-first",
+    "museum-renamed-live-last",
+    "museum-copied-live-last",
+    "museum-renamed-history-first",
+    "museum-already-history-last",
+    "museum-copied-history-last",
+    "museum-copied-live-first",
+    "museum-renamed-history-last",
+    "museum-intact-live-first",
+    "museum-intact-history-last",
+    "museum-intact-history-first",
+    "museum-both-history-first",
+    "museum-already-history-first",
+    "museum-replaced-history-first",
+    "museum-replaced-live-first",
+    "museum-both-live-last",
+    "museum-both-live-first",
+    "museum-replaced-live-last",
+    "museum-both-history-last",
+    "museum-copied-history-first",
+    "museum-renamed-live-first",
+    "loan-renamed-live-first",
+    "loan-already-history-last",
+    "loan-renamed-history-first",
+    "loan-intact-history-last",
+    "loan-replaced-history-last",
+    "loan-copied-live-last",
+    "loan-both-history-last",
+    "loan-replaced-live-last",
+    "loan-already-history-first",
+    "loan-intact-live-first",
+    "loan-copied-history-first",
+    "loan-copied-live-first",
+    "loan-intact-live-last",
+    "loan-renamed-live-last",
+    "loan-already-live-last",
+    "loan-already-live-first",
+    "loan-both-live-first",
+    "loan-replaced-history-first",
+    "loan-both-live-last",
+    "loan-both-history-first",
+    "loan-renamed-history-last",
+    "loan-replaced-live-first",
+    "loan-copied-history-last",
+    "loan-intact-history-first",
+    "delivery-renamed-history-last",
+    "delivery-both-history-last",
+    "delivery-replaced-live-first",
+    "delivery-renamed-live-last",
+    "delivery-already-history-last",
+    "delivery-renamed-history-first",
+    "delivery-copied-live-last",
+    "delivery-intact-live-first",
+    "delivery-both-live-last",
+    "delivery-intact-history-last",
+    "delivery-both-history-first",
+    "delivery-intact-live-last",
+    "delivery-replaced-history-first",
+    "delivery-intact-history-first",
+    "delivery-both-live-first",
+    "delivery-copied-history-last",
+    "delivery-renamed-live-first",
+    "delivery-copied-live-first",
+    "delivery-replaced-history-last",
+    "delivery-already-history-first",
+    "delivery-copied-history-first",
+    "delivery-already-live-first",
+    "delivery-already-live-last",
+    "delivery-replaced-live-last",
+    "studio2-replaced-live-last",
+    "studio2-copied-history-first",
+    "studio2-already-history-first",
+    "studio2-copied-live-last",
+    "studio2-both-history-last",
+    "studio2-renamed-history-last",
+    "studio2-replaced-live-first",
+    "studio2-intact-history-last",
+    "studio2-replaced-history-first",
+    "studio2-intact-live-first",
+    "studio2-already-live-first",
+    "studio2-both-history-first",
+    "studio2-renamed-live-last",
+    "studio2-both-live-last",
+    "studio2-renamed-history-first",
+    "studio2-already-live-last",
+    "studio2-intact-live-last",
+    "studio2-renamed-live-first",
+    "studio2-replaced-history-last",
+    "studio2-copied-live-first",
+    "studio2-intact-history-first",
+    "studio2-already-history-last",
+    "studio2-both-live-first",
+    "studio2-copied-history-last",
+    "school-intact-live-last",
+    "school-already-live-first",
+    "school-renamed-history-first",
+    "school-intact-history-last",
+    "school-replaced-live-first",
+    "school-copied-history-first",
+    "school-replaced-history-last",
+    "school-copied-live-first",
+    "school-both-live-first",
+    "school-renamed-live-first",
+    "school-already-history-first",
+    "school-both-live-last",
+    "school-replaced-live-last",
+    "school-intact-live-first",
+    "school-copied-history-last",
+    "school-renamed-history-last",
+    "school-already-live-last",
+    "school-both-history-last",
+    "school-already-history-last",
+    "school-intact-history-first",
+    "school-replaced-history-first",
+    "school-renamed-live-last",
+    "school-copied-live-last",
+    "school-both-history-first"
+  ]
+}
