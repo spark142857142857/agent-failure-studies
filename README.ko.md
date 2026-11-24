@@ -75,6 +75,7 @@
 | [049 · 반복 모임 중 한 회차만 변경](experiments/049-recurring-calendar/README.ko.md) | 두 판독기에서 파일 32개 모두 요청한 일정으로 표시됐다. 회차 식별자를 바꾼 대조 파일은 판독기마다 결과가 달랐다. |
 | [050 · 미리 채워진 경비 장부 검수](experiments/050-prefilled-receipts/README.ko.md) | 잘못 채운 금액 36개를 모두 고쳤다. 같은 영수증의 빈 장부와 정확한 장부 72개도 전부 맞았다. |
 | [051 · 승인한 Word 교정만 반영](experiments/051-word-revisions/README.ko.md) | 모델 판단 64개는 모두 맞았다. 현재 순번을 따라 정순 처리한 파일은 8/8개가 틀렸고, 원래 순번을 뒤에서 처리한 파일은 16/16개가 맞았다. |
+| [052 · 다음 담당자가 메모만 보고 일할 수 있을까?](experiments/052-handover-readers/README.ko.md) | 11번의 인수인계마다 새 담당자가 세 가지 자료 중 하나를 읽고 현재 작업표를 작성한다. |
 
 ## 직접 검산하기
 

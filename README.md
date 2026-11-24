@@ -75,6 +75,7 @@ These studies all request `gpt-6.2-astra` at medium effort. Each report links th
 | [049 · Change one recurring meeting](experiments/049-recurring-calendar/README.md) | All 32 files produced the correct active agenda in two readers. A damaged occurrence ID produced different agendas between readers. |
 | [050 · Verify a prefilled expense posting](experiments/050-prefilled-receipts/README.md) | All 36 seeded posting errors were corrected, including copied amounts and one-digit changes. All 72 matched empty or correct controls also passed. |
 | [051 · Apply approved Word revisions](experiments/051-word-revisions/README.md) | All 64 decisions were correct. Word's shrinking live list changed the wrong wording in 8/8 top-down saves. Sorting by original revision position produced 16/16 correct copies. |
+| [052 · Can the next operator use the handover note?](experiments/052-handover-readers/README.md) | New readers fill the current work sheet using one of three sources at eleven checkpoints. |
 
 ## Replay the evidence
 
