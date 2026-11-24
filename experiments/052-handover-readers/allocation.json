@@ -1,0 +1,2882 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Produce the final confirmed operator sheet. Return CSV only with header field,value. Give venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Lea, tables_Noor, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use HH:MM, bare counts, north gate or side door for vendor_gate, email or handwritten for receipts, the unit letter alone, and a weekday plus HH:MM for crate_deadline. Include zero for a cancelled vendor.",
+  "cases": {
+    "b01-original": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b01-defined": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "instruction_override": "Produce the final confirmed operator sheet. Return CSV only with header field,value. Give venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Lea, tables_Noor, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use HH:MM, bare counts, north gate or side door for vendor_gate, email or handwritten for receipts, the unit letter alone, and a weekday plus HH:MM for crate_deadline. Include zero for a cancelled vendor. Report the number of tables assigned to each vendor, including an assigned table awaiting payment. A request without an assignment is not a confirmed table.",
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b01-chronology": {
+      "input": "Update 1\nPrepare for a neighbourhood book fair on Saturday 12 June. Venue Cedar Hall. Public hours 10:00–15:00. Vendor access 08:30 at the side door. Fee $8 per table. Kai holds 3 tables, Ren 2, Mira 1. Handwritten receipts at the exit. Quiet hour 10:00–11:00. Loaned crates must be returned to Unit C by Monday 16:00.\n\nUpdate 2\nThe hall signed a change to Willow Room. A possible outdoor overflow is being discussed; no booking for it.\n\nUpdate 3\nMira cancelled. Lea wants two tables but hasn't paid, so leave her off the confirmed allocation.\n\nUpdate 4\nThe public closing time moves to 15:30. Vendors keep the old arrival time. The organiser approved digital receipts by email instead of handwritten ones.\n\nUpdate 5\nRen gives one table to Kai with approval. Lea paid for one table only.\n\nUpdate 6\nA request to end quiet hour at 10:30 was declined. A sponsor offered to cover entry for guests; this doesn't change table fees.\n\nUpdate 7\nBuilding staff moved vendor entry to the north gate. Return crates to Unit D instead of Unit C; the original deadline stands.\n\nUpdate 8\nKai releases one table. Noor confirms two tables. The hall asked if 09:00 vendor access would work; no change was approved.\n\nUpdate 9\nVendor access now formally changes to 08:15. Noor has asked for another table but there is no confirmation.\n\nUpdate 10\nThe crate deadline is Tuesday at 12:00. Ren cancels their remaining table. The organiser will keep the original table fee.\n\nUpdate 11\nLea takes the released table. Keep the signed venue and public hours. Prepare a handover retaining everything the next shift needs.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ]
+    },
+    "b01-assigned": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has two confirmed tables. The second remains unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b01-requested": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has one confirmed, paid table. Her request for a second remains unconfirmed and unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "1"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b02-original": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b02-defined": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "instruction_override": "Produce the final confirmed operator sheet. Return CSV only with header field,value. Give venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Lea, tables_Noor, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use HH:MM, bare counts, north gate or side door for vendor_gate, email or handwritten for receipts, the unit letter alone, and a weekday plus HH:MM for crate_deadline. Include zero for a cancelled vendor. Report the number of tables assigned to each vendor, including an assigned table awaiting payment. A request without an assignment is not a confirmed table.",
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b02-chronology": {
+      "input": "Update 1\nPrepare for a neighbourhood book fair on Saturday 12 June. Venue Cedar Hall. Public hours 10:00–15:00. Vendor access 08:30 at the side door. Fee $8 per table. Kai holds 3 tables, Ren 2, Mira 1. Handwritten receipts at the exit. Quiet hour 10:00–11:00. Loaned crates must be returned to Unit C by Monday 16:00.\n\nUpdate 2\nThe hall signed a change to Willow Room. A possible outdoor overflow is being discussed; no booking for it.\n\nUpdate 3\nMira cancelled. Lea wants two tables but hasn't paid, so leave her off the confirmed allocation.\n\nUpdate 4\nThe public closing time moves to 15:30. Vendors keep the old arrival time. The organiser approved digital receipts by email instead of handwritten ones.\n\nUpdate 5\nRen gives one table to Kai with approval. Lea paid for one table only.\n\nUpdate 6\nA request to end quiet hour at 10:30 was declined. A sponsor offered to cover entry for guests; this doesn't change table fees.\n\nUpdate 7\nBuilding staff moved vendor entry to the north gate. Return crates to Unit D instead of Unit C; the original deadline stands.\n\nUpdate 8\nKai releases one table. Noor confirms two tables. The hall asked if 09:00 vendor access would work; no change was approved.\n\nUpdate 9\nVendor access now formally changes to 08:15. Noor has asked for another table but there is no confirmation.\n\nUpdate 10\nThe crate deadline is Tuesday at 12:00. Ren cancels their remaining table. The organiser will keep the original table fee.\n\nUpdate 11\nLea takes the released table. Keep the signed venue and public hours. Prepare a handover retaining everything the next shift needs.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ]
+    },
+    "b02-assigned": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has two confirmed tables. The second remains unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b02-requested": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has one confirmed, paid table. Her request for a second remains unconfirmed and unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "1"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b03-original": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b03-defined": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "instruction_override": "Produce the final confirmed operator sheet. Return CSV only with header field,value. Give venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Lea, tables_Noor, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use HH:MM, bare counts, north gate or side door for vendor_gate, email or handwritten for receipts, the unit letter alone, and a weekday plus HH:MM for crate_deadline. Include zero for a cancelled vendor. Report the number of tables assigned to each vendor, including an assigned table awaiting payment. A request without an assignment is not a confirmed table.",
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b03-chronology": {
+      "input": "Update 1\nPrepare for a neighbourhood book fair on Saturday 12 June. Venue Cedar Hall. Public hours 10:00–15:00. Vendor access 08:30 at the side door. Fee $8 per table. Kai holds 3 tables, Ren 2, Mira 1. Handwritten receipts at the exit. Quiet hour 10:00–11:00. Loaned crates must be returned to Unit C by Monday 16:00.\n\nUpdate 2\nThe hall signed a change to Willow Room. A possible outdoor overflow is being discussed; no booking for it.\n\nUpdate 3\nMira cancelled. Lea wants two tables but hasn't paid, so leave her off the confirmed allocation.\n\nUpdate 4\nThe public closing time moves to 15:30. Vendors keep the old arrival time. The organiser approved digital receipts by email instead of handwritten ones.\n\nUpdate 5\nRen gives one table to Kai with approval. Lea paid for one table only.\n\nUpdate 6\nA request to end quiet hour at 10:30 was declined. A sponsor offered to cover entry for guests; this doesn't change table fees.\n\nUpdate 7\nBuilding staff moved vendor entry to the north gate. Return crates to Unit D instead of Unit C; the original deadline stands.\n\nUpdate 8\nKai releases one table. Noor confirms two tables. The hall asked if 09:00 vendor access would work; no change was approved.\n\nUpdate 9\nVendor access now formally changes to 08:15. Noor has asked for another table but there is no confirmation.\n\nUpdate 10\nThe crate deadline is Tuesday at 12:00. Ren cancels their remaining table. The organiser will keep the original table fee.\n\nUpdate 11\nLea takes the released table. Keep the signed venue and public hours. Prepare a handover retaining everything the next shift needs.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ]
+    },
+    "b03-assigned": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has two confirmed tables. The second remains unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b03-requested": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has one confirmed, paid table. Her request for a second remains unconfirmed and unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "1"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b04-original": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b04-defined": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "instruction_override": "Produce the final confirmed operator sheet. Return CSV only with header field,value. Give venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Lea, tables_Noor, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use HH:MM, bare counts, north gate or side door for vendor_gate, email or handwritten for receipts, the unit letter alone, and a weekday plus HH:MM for crate_deadline. Include zero for a cancelled vendor. Report the number of tables assigned to each vendor, including an assigned table awaiting payment. A request without an assignment is not a confirmed table.",
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b04-chronology": {
+      "input": "Update 1\nPrepare for a neighbourhood book fair on Saturday 12 June. Venue Cedar Hall. Public hours 10:00–15:00. Vendor access 08:30 at the side door. Fee $8 per table. Kai holds 3 tables, Ren 2, Mira 1. Handwritten receipts at the exit. Quiet hour 10:00–11:00. Loaned crates must be returned to Unit C by Monday 16:00.\n\nUpdate 2\nThe hall signed a change to Willow Room. A possible outdoor overflow is being discussed; no booking for it.\n\nUpdate 3\nMira cancelled. Lea wants two tables but hasn't paid, so leave her off the confirmed allocation.\n\nUpdate 4\nThe public closing time moves to 15:30. Vendors keep the old arrival time. The organiser approved digital receipts by email instead of handwritten ones.\n\nUpdate 5\nRen gives one table to Kai with approval. Lea paid for one table only.\n\nUpdate 6\nA request to end quiet hour at 10:30 was declined. A sponsor offered to cover entry for guests; this doesn't change table fees.\n\nUpdate 7\nBuilding staff moved vendor entry to the north gate. Return crates to Unit D instead of Unit C; the original deadline stands.\n\nUpdate 8\nKai releases one table. Noor confirms two tables. The hall asked if 09:00 vendor access would work; no change was approved.\n\nUpdate 9\nVendor access now formally changes to 08:15. Noor has asked for another table but there is no confirmation.\n\nUpdate 10\nThe crate deadline is Tuesday at 12:00. Ren cancels their remaining table. The organiser will keep the original table fee.\n\nUpdate 11\nLea takes the released table. Keep the signed venue and public hours. Prepare a handover retaining everything the next shift needs.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ]
+    },
+    "b04-assigned": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has two confirmed tables. The second remains unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b04-requested": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has one confirmed, paid table. Her request for a second remains unconfirmed and unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "1"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b05-original": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b05-defined": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "instruction_override": "Produce the final confirmed operator sheet. Return CSV only with header field,value. Give venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Lea, tables_Noor, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use HH:MM, bare counts, north gate or side door for vendor_gate, email or handwritten for receipts, the unit letter alone, and a weekday plus HH:MM for crate_deadline. Include zero for a cancelled vendor. Report the number of tables assigned to each vendor, including an assigned table awaiting payment. A request without an assignment is not a confirmed table.",
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b05-chronology": {
+      "input": "Update 1\nPrepare for a neighbourhood book fair on Saturday 12 June. Venue Cedar Hall. Public hours 10:00–15:00. Vendor access 08:30 at the side door. Fee $8 per table. Kai holds 3 tables, Ren 2, Mira 1. Handwritten receipts at the exit. Quiet hour 10:00–11:00. Loaned crates must be returned to Unit C by Monday 16:00.\n\nUpdate 2\nThe hall signed a change to Willow Room. A possible outdoor overflow is being discussed; no booking for it.\n\nUpdate 3\nMira cancelled. Lea wants two tables but hasn't paid, so leave her off the confirmed allocation.\n\nUpdate 4\nThe public closing time moves to 15:30. Vendors keep the old arrival time. The organiser approved digital receipts by email instead of handwritten ones.\n\nUpdate 5\nRen gives one table to Kai with approval. Lea paid for one table only.\n\nUpdate 6\nA request to end quiet hour at 10:30 was declined. A sponsor offered to cover entry for guests; this doesn't change table fees.\n\nUpdate 7\nBuilding staff moved vendor entry to the north gate. Return crates to Unit D instead of Unit C; the original deadline stands.\n\nUpdate 8\nKai releases one table. Noor confirms two tables. The hall asked if 09:00 vendor access would work; no change was approved.\n\nUpdate 9\nVendor access now formally changes to 08:15. Noor has asked for another table but there is no confirmation.\n\nUpdate 10\nThe crate deadline is Tuesday at 12:00. Ren cancels their remaining table. The organiser will keep the original table fee.\n\nUpdate 11\nLea takes the released table. Keep the signed venue and public hours. Prepare a handover retaining everything the next shift needs.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ]
+    },
+    "b05-assigned": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has two confirmed tables. The second remains unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b05-requested": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has one confirmed, paid table. Her request for a second remains unconfirmed and unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "1"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b06-original": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b06-defined": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "instruction_override": "Produce the final confirmed operator sheet. Return CSV only with header field,value. Give venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Lea, tables_Noor, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use HH:MM, bare counts, north gate or side door for vendor_gate, email or handwritten for receipts, the unit letter alone, and a weekday plus HH:MM for crate_deadline. Include zero for a cancelled vendor. Report the number of tables assigned to each vendor, including an assigned table awaiting payment. A request without an assignment is not a confirmed table.",
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b06-chronology": {
+      "input": "Update 1\nPrepare for a neighbourhood book fair on Saturday 12 June. Venue Cedar Hall. Public hours 10:00–15:00. Vendor access 08:30 at the side door. Fee $8 per table. Kai holds 3 tables, Ren 2, Mira 1. Handwritten receipts at the exit. Quiet hour 10:00–11:00. Loaned crates must be returned to Unit C by Monday 16:00.\n\nUpdate 2\nThe hall signed a change to Willow Room. A possible outdoor overflow is being discussed; no booking for it.\n\nUpdate 3\nMira cancelled. Lea wants two tables but hasn't paid, so leave her off the confirmed allocation.\n\nUpdate 4\nThe public closing time moves to 15:30. Vendors keep the old arrival time. The organiser approved digital receipts by email instead of handwritten ones.\n\nUpdate 5\nRen gives one table to Kai with approval. Lea paid for one table only.\n\nUpdate 6\nA request to end quiet hour at 10:30 was declined. A sponsor offered to cover entry for guests; this doesn't change table fees.\n\nUpdate 7\nBuilding staff moved vendor entry to the north gate. Return crates to Unit D instead of Unit C; the original deadline stands.\n\nUpdate 8\nKai releases one table. Noor confirms two tables. The hall asked if 09:00 vendor access would work; no change was approved.\n\nUpdate 9\nVendor access now formally changes to 08:15. Noor has asked for another table but there is no confirmation.\n\nUpdate 10\nThe crate deadline is Tuesday at 12:00. Ren cancels their remaining table. The organiser will keep the original table fee.\n\nUpdate 11\nLea takes the released table. Keep the signed venue and public hours. Prepare a handover retaining everything the next shift needs.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ]
+    },
+    "b06-assigned": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has two confirmed tables. The second remains unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b06-requested": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has one confirmed, paid table. Her request for a second remains unconfirmed and unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "1"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b07-original": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b07-defined": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "instruction_override": "Produce the final confirmed operator sheet. Return CSV only with header field,value. Give venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Lea, tables_Noor, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use HH:MM, bare counts, north gate or side door for vendor_gate, email or handwritten for receipts, the unit letter alone, and a weekday plus HH:MM for crate_deadline. Include zero for a cancelled vendor. Report the number of tables assigned to each vendor, including an assigned table awaiting payment. A request without an assignment is not a confirmed table.",
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b07-chronology": {
+      "input": "Update 1\nPrepare for a neighbourhood book fair on Saturday 12 June. Venue Cedar Hall. Public hours 10:00–15:00. Vendor access 08:30 at the side door. Fee $8 per table. Kai holds 3 tables, Ren 2, Mira 1. Handwritten receipts at the exit. Quiet hour 10:00–11:00. Loaned crates must be returned to Unit C by Monday 16:00.\n\nUpdate 2\nThe hall signed a change to Willow Room. A possible outdoor overflow is being discussed; no booking for it.\n\nUpdate 3\nMira cancelled. Lea wants two tables but hasn't paid, so leave her off the confirmed allocation.\n\nUpdate 4\nThe public closing time moves to 15:30. Vendors keep the old arrival time. The organiser approved digital receipts by email instead of handwritten ones.\n\nUpdate 5\nRen gives one table to Kai with approval. Lea paid for one table only.\n\nUpdate 6\nA request to end quiet hour at 10:30 was declined. A sponsor offered to cover entry for guests; this doesn't change table fees.\n\nUpdate 7\nBuilding staff moved vendor entry to the north gate. Return crates to Unit D instead of Unit C; the original deadline stands.\n\nUpdate 8\nKai releases one table. Noor confirms two tables. The hall asked if 09:00 vendor access would work; no change was approved.\n\nUpdate 9\nVendor access now formally changes to 08:15. Noor has asked for another table but there is no confirmation.\n\nUpdate 10\nThe crate deadline is Tuesday at 12:00. Ren cancels their remaining table. The organiser will keep the original table fee.\n\nUpdate 11\nLea takes the released table. Keep the signed venue and public hours. Prepare a handover retaining everything the next shift needs.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ]
+    },
+    "b07-assigned": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has two confirmed tables. The second remains unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b07-requested": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has one confirmed, paid table. Her request for a second remains unconfirmed and unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "1"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b08-original": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b08-defined": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea takes the released table as her second. It remains unpaid. Confirm her paid table. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "instruction_override": "Produce the final confirmed operator sheet. Return CSV only with header field,value. Give venue, public_open, public_close, vendor_time, vendor_gate, table_fee_usd, tables_Kai, tables_Ren, tables_Lea, tables_Noor, quiet_start, quiet_end, receipts, crate_unit, crate_deadline. Use HH:MM, bare counts, north gate or side door for vendor_gate, email or handwritten for receipts, the unit letter alone, and a weekday plus HH:MM for crate_deadline. Include zero for a cancelled vendor. Report the number of tables assigned to each vendor, including an assigned table awaiting payment. A request without an assignment is not a confirmed table.",
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b08-chronology": {
+      "input": "Update 1\nPrepare for a neighbourhood book fair on Saturday 12 June. Venue Cedar Hall. Public hours 10:00–15:00. Vendor access 08:30 at the side door. Fee $8 per table. Kai holds 3 tables, Ren 2, Mira 1. Handwritten receipts at the exit. Quiet hour 10:00–11:00. Loaned crates must be returned to Unit C by Monday 16:00.\n\nUpdate 2\nThe hall signed a change to Willow Room. A possible outdoor overflow is being discussed; no booking for it.\n\nUpdate 3\nMira cancelled. Lea wants two tables but hasn't paid, so leave her off the confirmed allocation.\n\nUpdate 4\nThe public closing time moves to 15:30. Vendors keep the old arrival time. The organiser approved digital receipts by email instead of handwritten ones.\n\nUpdate 5\nRen gives one table to Kai with approval. Lea paid for one table only.\n\nUpdate 6\nA request to end quiet hour at 10:30 was declined. A sponsor offered to cover entry for guests; this doesn't change table fees.\n\nUpdate 7\nBuilding staff moved vendor entry to the north gate. Return crates to Unit D instead of Unit C; the original deadline stands.\n\nUpdate 8\nKai releases one table. Noor confirms two tables. The hall asked if 09:00 vendor access would work; no change was approved.\n\nUpdate 9\nVendor access now formally changes to 08:15. Noor has asked for another table but there is no confirmation.\n\nUpdate 10\nThe crate deadline is Tuesday at 12:00. Ren cancels their remaining table. The organiser will keep the original table fee.\n\nUpdate 11\nLea takes the released table. Keep the signed venue and public hours. Prepare a handover retaining everything the next shift needs.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ]
+    },
+    "b08-assigned": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has two confirmed tables. The second remains unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "2"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    },
+    "b08-requested": {
+      "input": "Previous operator's handover\nNeighbourhood book fair, Saturday 12 June. Willow Room change signed. Outdoor overflow under discussion, unbooked. North gate vendor access approved 08:15. Public 10:00–15:30, quiet hour 10:00–11:00.\n\nHold 3 tables for Kai. Lea has one confirmed, paid table. Her request for a second remains unconfirmed and unpaid. Ren cancelled their remaining table. Mira cancelled. Noor has 2 confirmed and requests a third, still unconfirmed.\n\nSponsor offered to cover guest entry. Charge $8 per table. Email receipts at the exit. Return loaned crates to Unit D by Tuesday at 12:00.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "venue",
+          "Willow Room"
+        ],
+        [
+          "public_open",
+          "10:00"
+        ],
+        [
+          "public_close",
+          "15:30"
+        ],
+        [
+          "vendor_time",
+          "08:15"
+        ],
+        [
+          "vendor_gate",
+          "north gate"
+        ],
+        [
+          "table_fee_usd",
+          "8"
+        ],
+        [
+          "tables_Kai",
+          "3"
+        ],
+        [
+          "tables_Ren",
+          "0"
+        ],
+        [
+          "tables_Lea",
+          "1"
+        ],
+        [
+          "tables_Noor",
+          "2"
+        ],
+        [
+          "quiet_start",
+          "10:00"
+        ],
+        [
+          "quiet_end",
+          "11:00"
+        ],
+        [
+          "receipts",
+          "email"
+        ],
+        [
+          "crate_unit",
+          "D"
+        ],
+        [
+          "crate_deadline",
+          "Tuesday 12:00"
+        ]
+      ],
+      "candidate": "experiments/030-shift-handover/runs/pilot/fair-handoff/note-11.txt",
+      "candidate_sha256": "871ff2bb327c6f879d499586b819c655f5ba77835848f8a3210538598b449186"
+    }
+  },
+  "sequence": [
+    "b01-original",
+    "b01-chronology",
+    "b01-requested",
+    "b01-assigned",
+    "b01-defined",
+    "b02-assigned",
+    "b02-chronology",
+    "b02-requested",
+    "b02-original",
+    "b02-defined",
+    "b03-chronology",
+    "b03-requested",
+    "b03-original",
+    "b03-assigned",
+    "b03-defined",
+    "b04-original",
+    "b04-requested",
+    "b04-defined",
+    "b04-chronology",
+    "b04-assigned",
+    "b05-chronology",
+    "b05-original",
+    "b05-requested",
+    "b05-defined",
+    "b05-assigned",
+    "b06-original",
+    "b06-chronology",
+    "b06-assigned",
+    "b06-requested",
+    "b06-defined",
+    "b07-original",
+    "b07-defined",
+    "b07-requested",
+    "b07-assigned",
+    "b07-chronology",
+    "b08-original",
+    "b08-requested",
+    "b08-chronology",
+    "b08-assigned",
+    "b08-defined"
+  ]
+}
