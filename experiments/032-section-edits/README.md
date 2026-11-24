@@ -1,0 +1,7 @@
+# 032 · Does a whole-line edit still identify its target?
+
+English · [한국어](README.ko.md)
+
+Study [025](../025-confirmed-edit/transfer.md) recorded six wrong writes when a short old value moved to another line. This time a proposal contains the complete old line, replacement line and level-two heading. Six new guides each receive two independent requests. Apply every actual proposal through two editors, one looking for the whole line anywhere and one looking only under the named heading. Both require a unique old line or a unique already-correct replacement. Each writes a temporary file and reads it back.
+
+Register seven current-file states before collection. Unchanged, an adjacent line edited, and a duplicate old line added under another heading should accept the requested change. A changed target with its complete old line copied to another heading must conflict. An already updated target should be acknowledged without another write. A renamed target heading with otherwise unique old text still calls for the edit under the renamed heading (the fixture author knows it is the same section). If the old and replacement line coexist inside the intended section, report a conflict and preserve both. Compare complete contents and action codes. Record valid edits declined alongside wrong writes. The two editors see the same proposals. [Inputs](fixtures.json) · [Collection order](pilot.json)

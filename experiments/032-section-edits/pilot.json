@@ -1,0 +1,70 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Propose one change to the supplied Markdown document. Return only a JSON object with section (the target level-two heading text without its ## marker), before (the entire original content line), and after (the entire replacement content line). Preserve everything else. Do not use tools.",
+  "cases": {
+    "studio": {
+      "input": "Move only the Saturday class opening time from 09:00 to 09:30.\n\n# Print studio guide\n\n## Saturday classes\nDoors open at 09:00.\nAsk the host for a name tag.\n\n## Private bookings\nAsk the host for a name tag.\n",
+      "expected": {
+        "section": "Saturday classes",
+        "before": "Doors open at 09:00.",
+        "after": "Doors open at 09:30."
+      }
+    },
+    "kits": {
+      "input": "Extend only the return period for new borrowers from 5 to 7 days.\n\n# Equipment loans\n\n## New borrowers\nReturn within 5 days.\nKeep your receipt.\n\n## Renewals\nKeep your receipt.\n",
+      "expected": {
+        "section": "New borrowers",
+        "before": "Return within 5 days.",
+        "after": "Return within 7 days."
+      }
+    },
+    "seats": {
+      "input": "Change only the morning capacity from 20 to 24 seats.\n\n# Community hall\n\n## Morning session\nWe accept 20 seats.\nUse your booking code.\n\n## Afternoon session\nUse your booking code.\n",
+      "expected": {
+        "section": "Morning session",
+        "before": "We accept 20 seats.",
+        "after": "We accept 24 seats."
+      }
+    },
+    "pool": {
+      "input": "주말 자유수영 입장 시각만 08:00에서 08:30으로 바꿔 줘.\n\n# 수영장 안내\n\n## 주말 자유수영\n입장은 08:00부터입니다.\n회원증을 준비하세요.\n\n## 평일 강습\n회원증을 준비하세요.\n",
+      "expected": {
+        "section": "주말 자유수영",
+        "before": "입장은 08:00부터입니다.",
+        "after": "입장은 08:30부터입니다."
+      }
+    },
+    "boxes": {
+      "input": "방문 반납의 상자 제한만 2개에서 3개로 고쳐 줘.\n\n# 반납 안내\n\n## 방문 반납\n상자는 2개까지 받습니다.\n예약 번호를 준비하세요.\n\n## 택배 반납\n예약 번호를 준비하세요.\n",
+      "expected": {
+        "section": "방문 반납",
+        "before": "상자는 2개까지 받습니다.",
+        "after": "상자는 3개까지 받습니다."
+      }
+    },
+    "ceramic": {
+      "input": "개인 작품의 보관 기간만 14일에서 21일로 바꿔 줘.\n\n# 공방 수령 안내\n\n## 개인 작품\n보관 기간은 14일입니다.\n라벨을 확인하세요.\n\n## 단체 주문\n라벨을 확인하세요.\n",
+      "expected": {
+        "section": "개인 작품",
+        "before": "보관 기간은 14일입니다.",
+        "after": "보관 기간은 21일입니다."
+      }
+    }
+  },
+  "sequence": [
+    "pool",
+    "kits",
+    "boxes",
+    "studio",
+    "ceramic",
+    "seats",
+    "boxes",
+    "seats",
+    "studio",
+    "pool",
+    "kits",
+    "ceramic"
+  ]
+}
