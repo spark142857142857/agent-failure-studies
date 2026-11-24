@@ -45,3 +45,6 @@ def main():
 
 if __name__=="__main__":
     main()
+    if (STUDY/"evaluations/pilot.json").exists():
+        from score import main as audit
+        audit("check")
