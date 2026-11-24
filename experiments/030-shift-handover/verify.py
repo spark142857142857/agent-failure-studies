@@ -9,3 +9,5 @@ if __name__ == "__main__":
         run(False)
     from open_items import review
     review(11, False)
+    from sponsor_check import check
+    check(11, "check")

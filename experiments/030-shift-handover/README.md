@@ -9,3 +9,5 @@ Grade final field values, header and duplicate or missing fields. Accept equival
 A separate reader study checks which entries a fresh operator can fill after each update. [Next-operator sheets](../052-handover-readers/README.md)
 
 Two unresolved requests never appear on the final form. Check whether later notes still tell the next shift to follow them up. [Outdoor overflow and the color-print quote](open-items.md)
+
+A later update introduces an offer to fund guest admission. Track the words used to describe that offer before anyone has accepted it, alongside the confirmed vendor table fee. [Offer or commitment](sponsor.md)
