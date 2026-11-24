@@ -9,3 +9,5 @@ Show the identical excerpt with two different ledger instructions. The first acc
 ## Results
 
 Seven of the 12 receipts require different answers depending on the question. For example, receipt 018 has cash of 156000 and explicitly printed change of zero, while its only total label says Sub Total. The printed-total ledger receives UNKNOWN; the net cash ledger receives 156000. Both readings gave the correct result under both rules for all 12 receipts: 48/48 correct. No rule-substitution repeat applied. The source-transcription and cash-reconciliation rules were stated explicitly. [Raw replies and both ledger checks](evaluations/pilot.json) · [Receipt 018](crops/receipt018.png)
+
+A separate receipt illustrates the scope of the net-cash rule. Receipt 014 shows a total of 281435, cash of 200000 and change of 18565; the published parse also includes 100000 in its other-total category. Cash minus change is 181435, not the invoice total. A real expense ledger needs to know which payment measure it is recording. [Visible excerpt](../041-receipt-posting/crops/receipt014.png)
