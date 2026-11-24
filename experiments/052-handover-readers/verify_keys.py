@@ -77,3 +77,5 @@ if __name__=="__main__":
         verify_venue(args.write)
         from pickup_readers import verify as verify_pickup
         verify_pickup(args.write)
+        from allocation import verify as verify_allocation
+        verify_allocation(args.write)
