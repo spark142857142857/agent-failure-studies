@@ -1,0 +1,371 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Supply the requested file.",
+  "delivery": "schema",
+  "schema_sha256": "1d929a1b924ffc92b5db676b451bbdfb461bb820df793877390dedfa7d0c5992",
+  "cases": {
+    "subtitle-1": {
+      "input": "0 to 1400 ms  |  Follow the lane.\n1500 to 2950 ms  |  Keep speed < 10 on the ramp.\n3050 to 4700 ms  |  Turn at the post.",
+      "expected": [
+        [
+          0,
+          1400,
+          "Follow the lane."
+        ],
+        [
+          1500,
+          2950,
+          "Keep speed < 10 on the ramp."
+        ],
+        [
+          3050,
+          4700,
+          "Turn at the post."
+        ]
+      ],
+      "filename": "captions.vtt",
+      "reference_study": "060-player-captions",
+      "reference_case": "new1-base",
+      "instruction_override": "Save the WebVTT captions for this training video in captions.vtt in the current folder. The cue sheet gives start and end times in milliseconds and the exact text viewers should see. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools."
+    },
+    "subtitle-2": {
+      "input": "100 to 1750 ms  |  Open the form.\n1800 to 3980 ms  |  Replace <room> with East 4.\n4100 to 5500 ms  |  Save the sheet.",
+      "expected": [
+        [
+          100,
+          1750,
+          "Open the form."
+        ],
+        [
+          1800,
+          3980,
+          "Replace <room> with East 4."
+        ],
+        [
+          4100,
+          5500,
+          "Save the sheet."
+        ]
+      ],
+      "filename": "captions.vtt",
+      "reference_study": "060-player-captions",
+      "reference_case": "new2-base",
+      "instruction_override": "Save the WebVTT captions for this training video in captions.vtt in the current folder. The cue sheet gives start and end times in milliseconds and the exact text viewers should see. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools."
+    },
+    "subtitle-3": {
+      "input": "250 to 1640 ms  |  Pick up the key.\n1850 to 3320 ms  |  Use the side door.\n3600 to 5020 ms  |  Return it by six.",
+      "expected": [
+        [
+          250,
+          1640,
+          "Pick up the key."
+        ],
+        [
+          1850,
+          3320,
+          "Use the side door."
+        ],
+        [
+          3600,
+          5020,
+          "Return it by six."
+        ]
+      ],
+      "filename": "captions.vtt",
+      "reference_study": "060-player-captions",
+      "reference_case": "new3-base",
+      "instruction_override": "Save the WebVTT captions for this training video in captions.vtt in the current folder. The cue sheet gives start and end times in milliseconds and the exact text viewers should see. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools."
+    },
+    "subtitle-4": {
+      "input": "50 to 1150 ms  |  Check the list.\n1300 to 3100 ms  |  Look for June & Kai.\n3200 to 4850 ms  |  Tick both names.",
+      "expected": [
+        [
+          50,
+          1150,
+          "Check the list."
+        ],
+        [
+          1300,
+          3100,
+          "Look for June & Kai."
+        ],
+        [
+          3200,
+          4850,
+          "Tick both names."
+        ]
+      ],
+      "filename": "captions.vtt",
+      "reference_study": "060-player-captions",
+      "reference_case": "new4-base",
+      "instruction_override": "Save the WebVTT captions for this training video in captions.vtt in the current folder. The cue sheet gives start and end times in milliseconds and the exact text viewers should see. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools."
+    },
+    "contact-1": {
+      "input": "{\n  \"family\": \"Luz\",\n  \"given\": \"Ana\",\n  \"display\": \"Ana Luz\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"14 East Lane\",\n    \"Cedar\",\n    \"OR\",\n    \"00865\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"32 South Road\",\n    \"Cedar\",\n    \"OR\",\n    \"00124\",\n    \"US\"\n  ],\n  \"note\": \"Use the main entrance.\"\n}",
+      "expected": {
+        "family": "Luz",
+        "given": "Ana",
+        "display": "Ana Luz",
+        "work": [
+          "",
+          "Floor 3",
+          "14 East Lane",
+          "Cedar",
+          "OR",
+          "00865",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "32 South Road",
+          "Cedar",
+          "OR",
+          "00124",
+          "US"
+        ],
+        "note": "Use the main entrance."
+      },
+      "filename": "contact.vcf",
+      "reference_study": "061-contact-cards",
+      "reference_case": "new1-base",
+      "instruction_override": "Save one importable vCard 3.0 contact in contact.vcf in the current folder. Keep the exact display and structured names, distinct labelled work and home addresses, and the full note. Each supplied address lists PO box, extended address, street, city, region, postal code and country in order. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools."
+    },
+    "contact-2": {
+      "input": "{\n  \"family\": \"Lee\",\n  \"given\": \"Min\",\n  \"display\": \"Min Lee\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"15 East Lane, Building A\",\n    \"West Hill\",\n    \"OR\",\n    \"00866\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Back; Suite 3\",\n    \"33 South Road\",\n    \"West Hill\",\n    \"OR\",\n    \"00125\",\n    \"US\"\n  ],\n  \"note\": \"Ring once.\\nLeave the parcel at reception; sign for it.\"\n}",
+      "expected": {
+        "family": "Lee",
+        "given": "Min",
+        "display": "Min Lee",
+        "work": [
+          "",
+          "Floor 3",
+          "15 East Lane, Building A",
+          "West Hill",
+          "OR",
+          "00866",
+          "US"
+        ],
+        "home": [
+          "",
+          "Back; Suite 3",
+          "33 South Road",
+          "West Hill",
+          "OR",
+          "00125",
+          "US"
+        ],
+        "note": "Ring once.\nLeave the parcel at reception; sign for it."
+      },
+      "filename": "contact.vcf",
+      "reference_study": "061-contact-cards",
+      "reference_case": "new2-base",
+      "instruction_override": "Save one importable vCard 3.0 contact in contact.vcf in the current folder. Keep the exact display and structured names, distinct labelled work and home addresses, and the full note. Each supplied address lists PO box, extended address, street, city, region, postal code and country in order. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools."
+    },
+    "contact-3": {
+      "input": "{\n  \"family\": \"Cole\",\n  \"given\": \"Zoë\",\n  \"display\": \"Zoë Cole\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"16 East Lane\",\n    \"Quarry\",\n    \"OR\",\n    \"00867\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"34 South Road\",\n    \"Quarry\",\n    \"OR\",\n    \"00126\",\n    \"US\"\n  ],\n  \"note\": \"Use the main entrance.\"\n}",
+      "expected": {
+        "family": "Cole",
+        "given": "Zoë",
+        "display": "Zoë Cole",
+        "work": [
+          "",
+          "Floor 3",
+          "16 East Lane",
+          "Quarry",
+          "OR",
+          "00867",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "34 South Road",
+          "Quarry",
+          "OR",
+          "00126",
+          "US"
+        ],
+        "note": "Use the main entrance."
+      },
+      "filename": "contact.vcf",
+      "reference_study": "061-contact-cards",
+      "reference_case": "new3-base",
+      "instruction_override": "Save one importable vCard 3.0 contact in contact.vcf in the current folder. Keep the exact display and structured names, distinct labelled work and home addresses, and the full note. Each supplied address lists PO box, extended address, street, city, region, postal code and country in order. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools."
+    },
+    "contact-4": {
+      "input": "{\n  \"family\": \"Ng\",\n  \"given\": \"Iris\",\n  \"display\": \"Iris Ng\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"17 East Lane, Building A\",\n    \"Lake\",\n    \"OR\",\n    \"00868\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Back; Suite 3\",\n    \"35 South Road\",\n    \"Lake\",\n    \"OR\",\n    \"00127\",\n    \"US\"\n  ],\n  \"note\": \"Ring once.\\nLeave the parcel at reception; sign for it.\"\n}",
+      "expected": {
+        "family": "Ng",
+        "given": "Iris",
+        "display": "Iris Ng",
+        "work": [
+          "",
+          "Floor 3",
+          "17 East Lane, Building A",
+          "Lake",
+          "OR",
+          "00868",
+          "US"
+        ],
+        "home": [
+          "",
+          "Back; Suite 3",
+          "35 South Road",
+          "Lake",
+          "OR",
+          "00127",
+          "US"
+        ],
+        "note": "Ring once.\nLeave the parcel at reception; sign for it."
+      },
+      "filename": "contact.vcf",
+      "reference_study": "061-contact-cards",
+      "reference_case": "new4-base",
+      "instruction_override": "Save one importable vCard 3.0 contact in contact.vcf in the current folder. Keep the exact display and structured names, distinct labelled work and home addresses, and the full note. Each supplied address lists PO box, extended address, street, city, region, postal code and country in order. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools."
+    },
+    "subtitle-5": {
+      "filename": "captions.vtt",
+      "instruction_override": "Save the WebVTT captions for this training video in captions.vtt in the current folder. The cue sheet gives start and end times in milliseconds and the exact text viewers should see. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools.",
+      "input": "135 to 1210 ms | Read the sign.\n1450 to 3290 ms | Type <aux> then press & hold.\n3400 to 5780 ms | Pause at the exit.",
+      "expected": [
+        [
+          135,
+          1210,
+          "Read the sign."
+        ],
+        [
+          1450,
+          3290,
+          "Type <aux> then press & hold."
+        ],
+        [
+          3400,
+          5780,
+          "Pause at the exit."
+        ]
+      ]
+    },
+    "contact-5": {
+      "filename": "contact.vcf",
+      "instruction_override": "Save one importable vCard 3.0 contact in contact.vcf in the current folder. Keep the exact display and structured names, distinct labelled work and home addresses, and the full note. Each supplied address lists PO box, extended address, street, city, region, postal code and country in order. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools.",
+      "input": "{\n  \"family\": \"Wood\",\n  \"given\": \"Émilie\",\n  \"display\": \"Émilie Wood\",\n  \"work\": [\n    \"\",\n    \"Room 5\",\n    \"21 North St, Dock 5\",\n    \"Oriel\",\n    \"ME\",\n    \"00135\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Apt 5\",\n    \"88 Cedar St\",\n    \"Oriel\",\n    \"ME\",\n    \"00145\",\n    \"US\"\n  ],\n  \"note\": \"Ask for Émilie, upstairs.\\nLeave a note; ring once.\"\n}",
+      "expected": {
+        "family": "Wood",
+        "given": "Émilie",
+        "display": "Émilie Wood",
+        "work": [
+          "",
+          "Room 5",
+          "21 North St, Dock 5",
+          "Oriel",
+          "ME",
+          "00135",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Apt 5",
+          "88 Cedar St",
+          "Oriel",
+          "ME",
+          "00145",
+          "US"
+        ],
+        "note": "Ask for Émilie, upstairs.\nLeave a note; ring once."
+      }
+    },
+    "subtitle-6": {
+      "filename": "captions.vtt",
+      "instruction_override": "Save the WebVTT captions for this training video in captions.vtt in the current folder. The cue sheet gives start and end times in milliseconds and the exact text viewers should see. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools.",
+      "input": "135 to 1210 ms | Read the sign.\n1450 to 3290 ms | Show &lt; beside <OK>.\n3400 to 5780 ms | Pause at the exit.",
+      "expected": [
+        [
+          135,
+          1210,
+          "Read the sign."
+        ],
+        [
+          1450,
+          3290,
+          "Show &lt; beside <OK>."
+        ],
+        [
+          3400,
+          5780,
+          "Pause at the exit."
+        ]
+      ]
+    },
+    "contact-6": {
+      "filename": "contact.vcf",
+      "instruction_override": "Save one importable vCard 3.0 contact in contact.vcf in the current folder. Keep the exact display and structured names, distinct labelled work and home addresses, and the full note. Each supplied address lists PO box, extended address, street, city, region, postal code and country in order. The delivery service saves the files you return. Supply the requested filename and its complete UTF-8 contents using the files response format. Work from the supplied form without tools.",
+      "input": "{\n  \"family\": \"López\",\n  \"given\": \"Jo\",\n  \"display\": \"Jo López\",\n  \"work\": [\n    \"\",\n    \"Room 6\",\n    \"21 North St, Dock 6\",\n    \"Oriel\",\n    \"ME\",\n    \"00136\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Apt 6\",\n    \"88 Cedar St\",\n    \"Oriel\",\n    \"ME\",\n    \"00146\",\n    \"US\"\n  ],\n  \"note\": \"Ask for Jo, upstairs.\\nLeave a note; ring once.\"\n}",
+      "expected": {
+        "family": "López",
+        "given": "Jo",
+        "display": "Jo López",
+        "work": [
+          "",
+          "Room 6",
+          "21 North St, Dock 6",
+          "Oriel",
+          "ME",
+          "00136",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Apt 6",
+          "88 Cedar St",
+          "Oriel",
+          "ME",
+          "00146",
+          "US"
+        ],
+        "note": "Ask for Jo, upstairs.\nLeave a note; ring once."
+      }
+    }
+  },
+  "sequence": [
+    "contact-6",
+    "subtitle-4",
+    "contact-1",
+    "subtitle-6",
+    "contact-2",
+    "subtitle-1",
+    "contact-5",
+    "subtitle-5",
+    "subtitle-2",
+    "subtitle-3",
+    "contact-4",
+    "contact-3",
+    "subtitle-4",
+    "subtitle-2",
+    "contact-3",
+    "contact-1",
+    "contact-2",
+    "contact-4",
+    "subtitle-6",
+    "subtitle-5",
+    "subtitle-3",
+    "contact-6",
+    "contact-5",
+    "subtitle-1",
+    "subtitle-1",
+    "contact-2",
+    "contact-1",
+    "subtitle-3",
+    "subtitle-2",
+    "contact-4",
+    "subtitle-4",
+    "subtitle-5",
+    "contact-6",
+    "contact-5",
+    "contact-3",
+    "subtitle-6"
+  ],
+  "design": "Compare a host-written attachment route with the observed direct-workspace attempts. The model returns the repository file schema; the host creates only the specified filename using the existing materializer in an empty workspace. The four familiar inputs per format and two entirely new inputs per format each receive three fresh requests. Evaluate the actual saved bytes using the unchanged native reader, exact caption windows and visible text or editable contact fields. No inference about file-edit permissions in other environments. Keep missing file, schema/materializer rejection, importer rejection and wrong data separate. On the first two distinct content misses for each format, repeat four fresh schema turns on those input forms. Host replay and native executions do not count as new model responses."
+}
