@@ -23,4 +23,3 @@ for (const [name, rows] of Object.entries(rosters)) {
   const image = await workbook.render({ sheetName: "Registration", range: "A1:C" + data.length, scale: 1, format: "png" });
   await fs.writeFile(path.join(destination, name + ".png"), new Uint8Array(await image.arrayBuffer()));
 }
-

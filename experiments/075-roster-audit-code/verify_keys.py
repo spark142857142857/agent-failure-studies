@@ -113,6 +113,9 @@ def observe(expressions, reference, paths):
                 wb = xl.Workbooks.Open(str(path), UpdateLinks=0, ReadOnly=True)
                 try:
                     sheet = wb.Worksheets(1)
+                    used = sheet.UsedRange
+                    last_used = int(used.Row + used.Rows.Count - 1)
+                    captured = {}
                     for key, code in expressions.items():
                         try:
                             tree = ast.parse(code, mode="eval")
@@ -122,6 +125,16 @@ def observe(expressions, reference, paths):
                             if type(row) is not int:
                                 raise TypeError("noninteger row bound")
                             result = {"bound": row, "sheet_rows": int(sheet.Rows.Count)}
+                            if 1 <= row <= result["sheet_rows"]:
+                                end = min(row, last_used)
+                                if end not in captured:
+                                    ids = []
+                                    for pos in range(2, end + 1):
+                                        value = sheet.Cells(pos, 1).Value2
+                                        if value is not None and value != "":
+                                            ids.append(str(value))
+                                    captured[end] = ids
+                                result["excel_badges"] = captured[end]
                         except (Unsupported, SyntaxError):
                             result = {"error": "unsupported"}
                         except (com_error, AttributeError, TypeError, ValueError, OverflowError) as err:
@@ -150,6 +163,7 @@ def assess(files, observations):
             continue
         if bound == result["sheet_rows"]:
             full_sheet.append(name)
+        assert result["excel_badges"] == [badge for row, badge in badges if row <= bound], name
         absent = [badge for row, badge in badges if row > bound]
         if absent:
             missing[name] = absent

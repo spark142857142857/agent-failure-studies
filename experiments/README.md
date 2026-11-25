@@ -105,6 +105,7 @@ Browse by the task you want to delegate. The three-digit ID also identifies the 
 | [071 · Prepare a half-year or annual report](071-annual-counter-report/README.md) | All 36 reports matched source readings and reconciled to their own monthly lines. |
 | [073 · Audit hidden registrations in a workbook](073-last-stored-row/README.md) | The original observer missed badges in 12/32 follow-up workbooks; a second scan matched the worksheet XML in all 32. |
 | [075 · Write the last-row check for an Excel roster](075-roster-audit-code/README.md) | Seven of eight ordinary responses missed stored registrations. All eight authors reminded of the hidden final row produced complete inventories. |
+| [076 · Give the same task in Korean and English](076-korean-handoffs/README.md) | Paired requests revisit the three casebook findings with the same cue sheets, roster procedures and code. |
 
 ## Earlier pilots and execution conditions
 

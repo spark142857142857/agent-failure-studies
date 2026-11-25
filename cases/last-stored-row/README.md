@@ -8,6 +8,10 @@ Our first inspection of an exported walking-event roster listed eight registrati
 
 Both of these files open showing the same five walkers who agreed to share their details. The organiser sorted by consent before applying the filter. In the full workbook, clear the filter and look for `WA-209`. The newly created visible-only workbook has no registration with that badge.
 
+![The same five badges appear on opening both files. Revealing the rows shows four additional opted-out walkers in the whole workbook only.](roster-comparison.png)
+
+Excel printed both actual workbooks with matched column widths. The originals were opened read-only. The badge IDs extracted from all four printouts matched the independently recorded visible lists.
+
 | What you check | [Whole workbook](../../experiments/073-last-stored-row/examples/walk-yesfirst-filter-whole.xlsx) | [Copy of visible rows](../../experiments/073-last-stored-row/examples/walk-yesfirst-filter-visible.xlsx) |
 |---|---:|---:|
 | Badges visible on open | 5 | 5 |
