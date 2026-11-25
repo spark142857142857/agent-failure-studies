@@ -19,9 +19,12 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("work",type=Path,help="Scratch directory containing source/*.xlsx built from rosters.json")
     ap.add_argument("--record",action="store_true")
+    ap.add_argument("--rosters",type=Path,default=ROOT/"rosters.json")
+    ap.add_argument("--observations",type=Path,default=ROOT/"native-exports.json")
+    ap.add_argument("--recipient-view",action="store_true",help="Also enumerate the visible registrations on reopening")
     args=ap.parse_args()
     import win32com.client
-    rosters=json.loads((ROOT/"rosters.json").read_text(encoding="utf8"))
+    rosters=json.loads(args.rosters.read_text(encoding="utf8"))
     dest=args.work.resolve()/"deliveries"
     dest.mkdir(exist_ok=True)
     excel=win32com.client.DispatchEx("Excel.Application")
@@ -69,16 +72,21 @@ def main():
                             parsed=list(csv.reader(f))
                         assert parsed[0]==["Badge","Name","Share"]
                         stored=parsed[1:]
+                        recipient_visible=stored
                     else:
                         reopened=excel.Workbooks.Open(str(path),UpdateLinks=0,ReadOnly=True)
                         try:
                             stored=cells(reopened)
+                            if args.recipient_view:
+                                recipient_visible=[r for i,r in enumerate(stored,2) if not reopened.Worksheets(1).Rows(i).Hidden]
                         finally:
                             reopened.Close(False)
                     out["results"][key]={"displayed_before":visible,"stored_after":stored}
+                    if args.recipient_view:
+                        out["results"][key]["visible_after"]=recipient_visible
     finally:
         excel.Quit()
-    path=ROOT/"native-exports.json"
+    path=args.observations
     if args.record:
         path.write_bytes((json.dumps(out,indent=2)+"\n").encode())
     else:
