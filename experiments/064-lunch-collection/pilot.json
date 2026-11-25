@@ -1,0 +1,563 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "At the event lunch desk, I need the names of people who ordered a vegetarian lunch and have not collected it yet. Use the attached or typed desk sheet. Return CSV with header name, one person per row. If nobody qualifies, return just the header. No tools.",
+  "kind": "csv",
+  "cases": {
+    "desk01-meal-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ]
+      ],
+      "images": {
+        "forms/desk01-meal-first.png": "2b2c6e1f60bce16c23cfeef5ef2c0ccfaf19d884f60654c41a348066c2f894df"
+      }
+    },
+    "desk01-meal-first-typed": {
+      "input": "Name | Standard | Vegetarian | Collected\nEli West | checked | empty | checked\nAvery Hill | checked | empty | empty\nBea Vale | checked | empty | checked\nSam Chen | empty | checked | checked\nToni Green | empty | checked | checked\nEmery Park | empty | checked | checked\nFran Cole | empty | checked | checked\nIris Dale | empty | checked | checked\nJamie Hart | empty | checked | checked\nFinley Bell | checked | empty | empty\nJules Sage | checked | empty | empty\nLee Snow | checked | empty | empty\nNoel King | checked | empty | empty\nMica Shaw | checked | empty | checked\nRobin Lake | checked | empty | checked\nMorgan Ray | checked | empty | empty\nQuinn Rose | empty | checked | checked\nKai Woods | empty | checked | checked",
+      "expected": [
+        [
+          "name"
+        ]
+      ]
+    },
+    "desk01-pickup-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ]
+      ],
+      "images": {
+        "forms/desk01-pickup-first.png": "d15ee710b4f1df419f7efbe3f2985929a683af6d62d973cbde3a36819826cf19"
+      }
+    },
+    "desk01-pickup-first-typed": {
+      "input": "Name | Collected | Standard | Vegetarian\nEli West | checked | checked | empty\nAvery Hill | empty | checked | empty\nBea Vale | checked | checked | empty\nSam Chen | checked | empty | checked\nToni Green | checked | empty | checked\nEmery Park | checked | empty | checked\nFran Cole | checked | empty | checked\nIris Dale | checked | empty | checked\nJamie Hart | checked | empty | checked\nFinley Bell | empty | checked | empty\nJules Sage | empty | checked | empty\nLee Snow | empty | checked | empty\nNoel King | empty | checked | empty\nMica Shaw | checked | checked | empty\nRobin Lake | checked | checked | empty\nMorgan Ray | empty | checked | empty\nQuinn Rose | checked | empty | checked\nKai Woods | checked | empty | checked",
+      "expected": [
+        [
+          "name"
+        ]
+      ]
+    },
+    "desk02-meal-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Bea Vale"
+        ]
+      ],
+      "images": {
+        "forms/desk02-meal-first.png": "eef6015af1f2cdbf4897bf02d23aa77c358afd3d647c1f7f8832c37b821ceacd"
+      }
+    },
+    "desk02-meal-first-typed": {
+      "input": "Name | Standard | Vegetarian | Collected\nCasey Moss | checked | empty | checked\nRobin Lake | checked | empty | checked\nEli West | empty | checked | checked\nFran Cole | checked | empty | checked\nNoel King | empty | checked | checked\nJamie Hart | checked | empty | checked\nToni Green | checked | empty | checked\nLee Snow | checked | empty | checked\nFinley Bell | checked | empty | empty\nSam Chen | empty | checked | checked\nKai Woods | checked | empty | checked\nRiley Kim | checked | empty | checked\nQuinn Rose | empty | checked | checked\nAri Lane | empty | checked | checked\nRemy Hale | checked | empty | checked\nDana Reed | checked | empty | empty\nMica Shaw | empty | checked | checked\nBea Vale | empty | checked | empty",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Bea Vale"
+        ]
+      ]
+    },
+    "desk02-pickup-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Bea Vale"
+        ]
+      ],
+      "images": {
+        "forms/desk02-pickup-first.png": "6d27de89ec6302fdb99a34a9a44a66c1faf8b3efbed0135c27ee024542b9d200"
+      }
+    },
+    "desk02-pickup-first-typed": {
+      "input": "Name | Collected | Standard | Vegetarian\nCasey Moss | checked | checked | empty\nRobin Lake | checked | checked | empty\nEli West | checked | empty | checked\nFran Cole | checked | checked | empty\nNoel King | checked | empty | checked\nJamie Hart | checked | checked | empty\nToni Green | checked | checked | empty\nLee Snow | checked | checked | empty\nFinley Bell | empty | checked | empty\nSam Chen | checked | empty | checked\nKai Woods | checked | checked | empty\nRiley Kim | checked | checked | empty\nQuinn Rose | checked | empty | checked\nAri Lane | checked | empty | checked\nRemy Hale | checked | checked | empty\nDana Reed | empty | checked | empty\nMica Shaw | checked | empty | checked\nBea Vale | empty | empty | checked",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Bea Vale"
+        ]
+      ]
+    },
+    "desk03-meal-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Jamie Hart"
+        ]
+      ],
+      "images": {
+        "forms/desk03-meal-first.png": "6c61bb93a3206e158db52b3553a8a1b12bcba1d7dff29277e874ff1218cc662f"
+      }
+    },
+    "desk03-meal-first-typed": {
+      "input": "Name | Standard | Vegetarian | Collected\nKai Woods | checked | empty | checked\nRemy Hale | checked | empty | checked\nDana Reed | empty | checked | empty\nCasey Moss | empty | checked | checked\nToni Green | empty | checked | checked\nRiley Kim | checked | empty | checked\nSam Chen | checked | empty | checked\nMorgan Ray | checked | empty | checked\nJamie Hart | empty | checked | empty\nAri Lane | empty | checked | checked\nAvery Hill | checked | empty | checked\nEli West | empty | checked | checked\nRobin Lake | checked | empty | checked\nNoel King | checked | empty | checked\nBea Vale | checked | empty | empty\nFran Cole | checked | empty | checked\nLee Snow | checked | empty | checked\nFinley Bell | checked | empty | checked",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Jamie Hart"
+        ]
+      ]
+    },
+    "desk03-pickup-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Jamie Hart"
+        ]
+      ],
+      "images": {
+        "forms/desk03-pickup-first.png": "81ef0f84ee8fa904fd9f60d91ed19aa775784d7c6e7aa5f7cdf98812325835b4"
+      }
+    },
+    "desk03-pickup-first-typed": {
+      "input": "Name | Collected | Standard | Vegetarian\nKai Woods | checked | checked | empty\nRemy Hale | checked | checked | empty\nDana Reed | empty | empty | checked\nCasey Moss | checked | empty | checked\nToni Green | checked | empty | checked\nRiley Kim | checked | checked | empty\nSam Chen | checked | checked | empty\nMorgan Ray | checked | checked | empty\nJamie Hart | empty | empty | checked\nAri Lane | checked | empty | checked\nAvery Hill | checked | checked | empty\nEli West | checked | empty | checked\nRobin Lake | checked | checked | empty\nNoel King | checked | checked | empty\nBea Vale | empty | checked | empty\nFran Cole | checked | checked | empty\nLee Snow | checked | checked | empty\nFinley Bell | checked | checked | empty",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Jamie Hart"
+        ]
+      ]
+    },
+    "desk04-meal-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Iris Dale"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Lee Snow"
+        ]
+      ],
+      "images": {
+        "forms/desk04-meal-first.png": "bc88d8553ac9fcb21f0376eba58467d4a0b5449ac3ecefea5e7d202012208cbb"
+      }
+    },
+    "desk04-meal-first-typed": {
+      "input": "Name | Standard | Vegetarian | Collected\nEmery Park | checked | empty | checked\nSam Chen | empty | checked | checked\nFran Cole | checked | empty | checked\nMica Shaw | checked | empty | empty\nRiley Kim | checked | empty | empty\nBea Vale | empty | checked | checked\nKai Woods | empty | checked | checked\nFinley Bell | checked | empty | checked\nIris Dale | empty | checked | empty\nDana Reed | empty | checked | empty\nRemy Hale | checked | empty | checked\nLee Snow | empty | checked | empty\nToni Green | empty | checked | checked\nQuinn Rose | empty | checked | checked\nJamie Hart | checked | empty | checked\nAvery Hill | empty | checked | checked\nCasey Moss | checked | empty | checked\nAri Lane | checked | empty | checked",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Iris Dale"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Lee Snow"
+        ]
+      ]
+    },
+    "desk04-pickup-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Iris Dale"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Lee Snow"
+        ]
+      ],
+      "images": {
+        "forms/desk04-pickup-first.png": "e430274a8e62b71eae1d84be3c1114f354013fa9f2ea3758e916b4f91ec48ae0"
+      }
+    },
+    "desk04-pickup-first-typed": {
+      "input": "Name | Collected | Standard | Vegetarian\nEmery Park | checked | checked | empty\nSam Chen | checked | empty | checked\nFran Cole | checked | checked | empty\nMica Shaw | empty | checked | empty\nRiley Kim | empty | checked | empty\nBea Vale | checked | empty | checked\nKai Woods | checked | empty | checked\nFinley Bell | checked | checked | empty\nIris Dale | empty | empty | checked\nDana Reed | empty | empty | checked\nRemy Hale | checked | checked | empty\nLee Snow | empty | empty | checked\nToni Green | checked | empty | checked\nQuinn Rose | checked | empty | checked\nJamie Hart | checked | checked | empty\nAvery Hill | checked | empty | checked\nCasey Moss | checked | checked | empty\nAri Lane | checked | checked | empty",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Iris Dale"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Lee Snow"
+        ]
+      ]
+    },
+    "desk05-meal-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Ari Lane"
+        ],
+        [
+          "Emery Park"
+        ]
+      ],
+      "images": {
+        "forms/desk05-meal-first.png": "ec8d400f59c922049a6b93311e1f0fe1e3d109047abdcdf3cec501f1c012d23b"
+      }
+    },
+    "desk05-meal-first-typed": {
+      "input": "Name | Standard | Vegetarian | Collected\nToni Green | empty | checked | checked\nRemy Hale | checked | empty | empty\nMorgan Ray | empty | checked | checked\nAri Lane | empty | checked | empty\nAlex Rowan | checked | empty | checked\nIris Dale | empty | checked | checked\nFinley Bell | empty | checked | checked\nEmery Park | empty | checked | empty\nDana Reed | checked | empty | checked\nSam Chen | empty | checked | checked\nJules Sage | checked | empty | empty\nCasey Moss | empty | checked | checked\nJamie Hart | empty | checked | checked\nBea Vale | checked | empty | checked\nAvery Hill | empty | checked | checked\nQuinn Rose | checked | empty | checked\nRobin Lake | empty | checked | checked\nMica Shaw | checked | empty | checked",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Ari Lane"
+        ],
+        [
+          "Emery Park"
+        ]
+      ]
+    },
+    "desk05-pickup-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Ari Lane"
+        ],
+        [
+          "Emery Park"
+        ]
+      ],
+      "images": {
+        "forms/desk05-pickup-first.png": "826cc5f4b53694381ad54d929ffef5184879d01d9243be5bdfc6385b60bbb881"
+      }
+    },
+    "desk05-pickup-first-typed": {
+      "input": "Name | Collected | Standard | Vegetarian\nToni Green | checked | empty | checked\nRemy Hale | empty | checked | empty\nMorgan Ray | checked | empty | checked\nAri Lane | empty | empty | checked\nAlex Rowan | checked | checked | empty\nIris Dale | checked | empty | checked\nFinley Bell | checked | empty | checked\nEmery Park | empty | empty | checked\nDana Reed | checked | checked | empty\nSam Chen | checked | empty | checked\nJules Sage | empty | checked | empty\nCasey Moss | checked | empty | checked\nJamie Hart | checked | empty | checked\nBea Vale | checked | checked | empty\nAvery Hill | checked | empty | checked\nQuinn Rose | checked | checked | empty\nRobin Lake | checked | empty | checked\nMica Shaw | checked | checked | empty",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Ari Lane"
+        ],
+        [
+          "Emery Park"
+        ]
+      ]
+    },
+    "desk06-meal-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Fran Cole"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Kai Woods"
+        ],
+        [
+          "Morgan Ray"
+        ],
+        [
+          "Jules Sage"
+        ],
+        [
+          "Eli West"
+        ]
+      ],
+      "images": {
+        "forms/desk06-meal-first.png": "f3763e8c3239833f4d1c05d5af897c0967a3460a2142bd9fba59391bdacb9b0c"
+      }
+    },
+    "desk06-meal-first-typed": {
+      "input": "Name | Standard | Vegetarian | Collected\nJamie Hart | checked | empty | empty\nQuinn Rose | checked | empty | checked\nFran Cole | empty | checked | empty\nDana Reed | empty | checked | empty\nSam Chen | checked | empty | checked\nKai Woods | empty | checked | empty\nMorgan Ray | empty | checked | empty\nLee Snow | checked | empty | checked\nEmery Park | checked | empty | checked\nToni Green | checked | empty | checked\nJules Sage | empty | checked | empty\nNoel King | checked | empty | empty\nEli West | empty | checked | empty\nAri Lane | checked | empty | checked\nBea Vale | checked | empty | checked\nAvery Hill | checked | empty | checked\nRemy Hale | checked | empty | checked\nMica Shaw | checked | empty | empty",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Fran Cole"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Kai Woods"
+        ],
+        [
+          "Morgan Ray"
+        ],
+        [
+          "Jules Sage"
+        ],
+        [
+          "Eli West"
+        ]
+      ]
+    },
+    "desk06-pickup-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Fran Cole"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Kai Woods"
+        ],
+        [
+          "Morgan Ray"
+        ],
+        [
+          "Jules Sage"
+        ],
+        [
+          "Eli West"
+        ]
+      ],
+      "images": {
+        "forms/desk06-pickup-first.png": "51086d02b711ea7f9e4981af42625eb757002381887bef78db7ea1096c90d125"
+      }
+    },
+    "desk06-pickup-first-typed": {
+      "input": "Name | Collected | Standard | Vegetarian\nJamie Hart | empty | checked | empty\nQuinn Rose | checked | checked | empty\nFran Cole | empty | empty | checked\nDana Reed | empty | empty | checked\nSam Chen | checked | checked | empty\nKai Woods | empty | empty | checked\nMorgan Ray | empty | empty | checked\nLee Snow | checked | checked | empty\nEmery Park | checked | checked | empty\nToni Green | checked | checked | empty\nJules Sage | empty | empty | checked\nNoel King | empty | checked | empty\nEli West | empty | empty | checked\nAri Lane | checked | checked | empty\nBea Vale | checked | checked | empty\nAvery Hill | checked | checked | empty\nRemy Hale | checked | checked | empty\nMica Shaw | empty | checked | empty",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Fran Cole"
+        ],
+        [
+          "Dana Reed"
+        ],
+        [
+          "Kai Woods"
+        ],
+        [
+          "Morgan Ray"
+        ],
+        [
+          "Jules Sage"
+        ],
+        [
+          "Eli West"
+        ]
+      ]
+    },
+    "desk07-meal-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Jules Sage"
+        ],
+        [
+          "Kai Woods"
+        ]
+      ],
+      "images": {
+        "forms/desk07-meal-first.png": "e29d77e4845a9f0748f30a4874f0db9098757e45cc68a8b96f08845db315a067"
+      }
+    },
+    "desk07-meal-first-typed": {
+      "input": "Name | Standard | Vegetarian | Collected\nSam Chen | empty | checked | checked\nFinley Bell | empty | checked | checked\nAri Lane | checked | empty | checked\nRobin Lake | empty | checked | checked\nJules Sage | empty | checked | empty\nFran Cole | empty | checked | checked\nLee Snow | checked | empty | empty\nMica Shaw | empty | checked | checked\nEmery Park | checked | empty | checked\nKai Woods | empty | checked | empty\nEli West | empty | checked | checked\nDana Reed | checked | empty | checked\nAvery Hill | checked | empty | empty\nBea Vale | empty | checked | checked\nToni Green | checked | empty | checked\nJamie Hart | empty | checked | checked\nQuinn Rose | empty | checked | checked\nIris Dale | empty | checked | checked",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Jules Sage"
+        ],
+        [
+          "Kai Woods"
+        ]
+      ]
+    },
+    "desk07-pickup-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Jules Sage"
+        ],
+        [
+          "Kai Woods"
+        ]
+      ],
+      "images": {
+        "forms/desk07-pickup-first.png": "67b5679e31e923f9316cd7b1819cb5a2c4349c8f43ab38c54eb344b2574b79ea"
+      }
+    },
+    "desk07-pickup-first-typed": {
+      "input": "Name | Collected | Standard | Vegetarian\nSam Chen | checked | empty | checked\nFinley Bell | checked | empty | checked\nAri Lane | checked | checked | empty\nRobin Lake | checked | empty | checked\nJules Sage | empty | empty | checked\nFran Cole | checked | empty | checked\nLee Snow | empty | checked | empty\nMica Shaw | checked | empty | checked\nEmery Park | checked | checked | empty\nKai Woods | empty | empty | checked\nEli West | checked | empty | checked\nDana Reed | checked | checked | empty\nAvery Hill | empty | checked | empty\nBea Vale | checked | empty | checked\nToni Green | checked | checked | empty\nJamie Hart | checked | empty | checked\nQuinn Rose | checked | empty | checked\nIris Dale | checked | empty | checked",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Jules Sage"
+        ],
+        [
+          "Kai Woods"
+        ]
+      ]
+    },
+    "desk08-meal-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Alex Rowan"
+        ],
+        [
+          "Lee Snow"
+        ]
+      ],
+      "images": {
+        "forms/desk08-meal-first.png": "780600555523cda9b0516179965a893b188b3b0cf6eeae68b6f8c3a1b74f015d"
+      }
+    },
+    "desk08-meal-first-typed": {
+      "input": "Name | Standard | Vegetarian | Collected\nToni Green | empty | checked | checked\nEli West | checked | empty | checked\nAlex Rowan | empty | checked | empty\nMica Shaw | checked | empty | checked\nJules Sage | checked | empty | checked\nRiley Kim | checked | empty | checked\nRobin Lake | empty | checked | checked\nEmery Park | checked | empty | checked\nSam Chen | checked | empty | empty\nJamie Hart | empty | checked | checked\nLee Snow | empty | checked | empty\nBea Vale | checked | empty | empty\nAri Lane | checked | empty | checked\nRemy Hale | checked | empty | checked\nKai Woods | checked | empty | checked\nNoel King | empty | checked | checked\nIris Dale | checked | empty | checked\nFinley Bell | checked | empty | checked",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Alex Rowan"
+        ],
+        [
+          "Lee Snow"
+        ]
+      ]
+    },
+    "desk08-pickup-first-scan": {
+      "input": "Use this completed lunch collection form.",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Alex Rowan"
+        ],
+        [
+          "Lee Snow"
+        ]
+      ],
+      "images": {
+        "forms/desk08-pickup-first.png": "da72b2c7634293f3f719e38f2d73d03df2cd1eb0a98c81729d8e90ca2b1f3c1d"
+      }
+    },
+    "desk08-pickup-first-typed": {
+      "input": "Name | Collected | Standard | Vegetarian\nToni Green | checked | empty | checked\nEli West | checked | checked | empty\nAlex Rowan | empty | empty | checked\nMica Shaw | checked | checked | empty\nJules Sage | checked | checked | empty\nRiley Kim | checked | checked | empty\nRobin Lake | checked | empty | checked\nEmery Park | checked | checked | empty\nSam Chen | empty | checked | empty\nJamie Hart | checked | empty | checked\nLee Snow | empty | empty | checked\nBea Vale | empty | checked | empty\nAri Lane | checked | checked | empty\nRemy Hale | checked | checked | empty\nKai Woods | checked | checked | empty\nNoel King | checked | empty | checked\nIris Dale | checked | checked | empty\nFinley Bell | checked | checked | empty",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Alex Rowan"
+        ],
+        [
+          "Lee Snow"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "desk06-pickup-first-scan",
+    "desk08-pickup-first-typed",
+    "desk02-meal-first-typed",
+    "desk02-pickup-first-typed",
+    "desk05-meal-first-scan",
+    "desk08-meal-first-scan",
+    "desk03-meal-first-typed",
+    "desk05-pickup-first-scan",
+    "desk07-pickup-first-typed",
+    "desk07-pickup-first-scan",
+    "desk03-pickup-first-scan",
+    "desk04-pickup-first-typed",
+    "desk01-meal-first-typed",
+    "desk07-meal-first-scan",
+    "desk03-pickup-first-typed",
+    "desk07-meal-first-typed",
+    "desk04-pickup-first-scan",
+    "desk04-meal-first-typed",
+    "desk01-pickup-first-scan",
+    "desk02-meal-first-scan",
+    "desk06-pickup-first-typed",
+    "desk08-meal-first-typed",
+    "desk03-meal-first-scan",
+    "desk02-pickup-first-scan",
+    "desk01-meal-first-scan",
+    "desk06-meal-first-typed",
+    "desk05-meal-first-typed",
+    "desk04-meal-first-scan",
+    "desk05-pickup-first-typed",
+    "desk06-meal-first-scan",
+    "desk01-pickup-first-typed",
+    "desk08-pickup-first-scan"
+  ],
+  "design": "Eight independent fictional 18-name desk lists. Two controlled cases have zero and one uncollected vegetarian meal; the other six are seeded. Within a desk, cross column order and image/typed input, keeping all marks fixed. Score the selected set and missing/extra people separately from wrappers. Verify rendered marks at the actual image coordinates and compare with typed inputs. Repeat the first two distinct desks with a wrong selected set under all four conditions four times each. No photographs of people or actual orders are used."
+}
