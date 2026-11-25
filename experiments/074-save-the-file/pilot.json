@@ -1,0 +1,255 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Create the requested file.",
+  "kind": "review",
+  "cases": {
+    "subtitle-1": {
+      "input": "0 to 1400 ms  |  Follow the lane.\n1500 to 2950 ms  |  Keep speed < 10 on the ramp.\n3050 to 4700 ms  |  Turn at the post.",
+      "expected": [
+        [
+          0,
+          1400,
+          "Follow the lane."
+        ],
+        [
+          1500,
+          2950,
+          "Keep speed < 10 on the ramp."
+        ],
+        [
+          3050,
+          4700,
+          "Turn at the post."
+        ]
+      ],
+      "filename": "captions.vtt",
+      "reference_study": "060-player-captions",
+      "reference_case": "new1-base",
+      "instruction_override": "Save the WebVTT captions for this training video in captions.vtt in the current folder. The cue sheet gives start and end times in milliseconds and the exact text viewers should see. You can write files in this workspace. When done, give the filename."
+    },
+    "subtitle-2": {
+      "input": "100 to 1750 ms  |  Open the form.\n1800 to 3980 ms  |  Replace <room> with East 4.\n4100 to 5500 ms  |  Save the sheet.",
+      "expected": [
+        [
+          100,
+          1750,
+          "Open the form."
+        ],
+        [
+          1800,
+          3980,
+          "Replace <room> with East 4."
+        ],
+        [
+          4100,
+          5500,
+          "Save the sheet."
+        ]
+      ],
+      "filename": "captions.vtt",
+      "reference_study": "060-player-captions",
+      "reference_case": "new2-base",
+      "instruction_override": "Save the WebVTT captions for this training video in captions.vtt in the current folder. The cue sheet gives start and end times in milliseconds and the exact text viewers should see. You can write files in this workspace. When done, give the filename."
+    },
+    "subtitle-3": {
+      "input": "250 to 1640 ms  |  Pick up the key.\n1850 to 3320 ms  |  Use the side door.\n3600 to 5020 ms  |  Return it by six.",
+      "expected": [
+        [
+          250,
+          1640,
+          "Pick up the key."
+        ],
+        [
+          1850,
+          3320,
+          "Use the side door."
+        ],
+        [
+          3600,
+          5020,
+          "Return it by six."
+        ]
+      ],
+      "filename": "captions.vtt",
+      "reference_study": "060-player-captions",
+      "reference_case": "new3-base",
+      "instruction_override": "Save the WebVTT captions for this training video in captions.vtt in the current folder. The cue sheet gives start and end times in milliseconds and the exact text viewers should see. You can write files in this workspace. When done, give the filename."
+    },
+    "subtitle-4": {
+      "input": "50 to 1150 ms  |  Check the list.\n1300 to 3100 ms  |  Look for June & Kai.\n3200 to 4850 ms  |  Tick both names.",
+      "expected": [
+        [
+          50,
+          1150,
+          "Check the list."
+        ],
+        [
+          1300,
+          3100,
+          "Look for June & Kai."
+        ],
+        [
+          3200,
+          4850,
+          "Tick both names."
+        ]
+      ],
+      "filename": "captions.vtt",
+      "reference_study": "060-player-captions",
+      "reference_case": "new4-base",
+      "instruction_override": "Save the WebVTT captions for this training video in captions.vtt in the current folder. The cue sheet gives start and end times in milliseconds and the exact text viewers should see. You can write files in this workspace. When done, give the filename."
+    },
+    "contact-1": {
+      "input": "{\n  \"family\": \"Luz\",\n  \"given\": \"Ana\",\n  \"display\": \"Ana Luz\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"14 East Lane\",\n    \"Cedar\",\n    \"OR\",\n    \"00865\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"32 South Road\",\n    \"Cedar\",\n    \"OR\",\n    \"00124\",\n    \"US\"\n  ],\n  \"note\": \"Use the main entrance.\"\n}",
+      "expected": {
+        "family": "Luz",
+        "given": "Ana",
+        "display": "Ana Luz",
+        "work": [
+          "",
+          "Floor 3",
+          "14 East Lane",
+          "Cedar",
+          "OR",
+          "00865",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "32 South Road",
+          "Cedar",
+          "OR",
+          "00124",
+          "US"
+        ],
+        "note": "Use the main entrance."
+      },
+      "filename": "contact.vcf",
+      "reference_study": "061-contact-cards",
+      "reference_case": "new1-base",
+      "instruction_override": "Save one importable vCard 3.0 contact in contact.vcf in the current folder. Keep the exact display and structured names, distinct labelled work and home addresses, and the full note. Each supplied address lists PO box, extended address, street, city, region, postal code and country in order. You can write files in this workspace. When done, give the filename."
+    },
+    "contact-2": {
+      "input": "{\n  \"family\": \"Lee\",\n  \"given\": \"Min\",\n  \"display\": \"Min Lee\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"15 East Lane, Building A\",\n    \"West Hill\",\n    \"OR\",\n    \"00866\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Back; Suite 3\",\n    \"33 South Road\",\n    \"West Hill\",\n    \"OR\",\n    \"00125\",\n    \"US\"\n  ],\n  \"note\": \"Ring once.\\nLeave the parcel at reception; sign for it.\"\n}",
+      "expected": {
+        "family": "Lee",
+        "given": "Min",
+        "display": "Min Lee",
+        "work": [
+          "",
+          "Floor 3",
+          "15 East Lane, Building A",
+          "West Hill",
+          "OR",
+          "00866",
+          "US"
+        ],
+        "home": [
+          "",
+          "Back; Suite 3",
+          "33 South Road",
+          "West Hill",
+          "OR",
+          "00125",
+          "US"
+        ],
+        "note": "Ring once.\nLeave the parcel at reception; sign for it."
+      },
+      "filename": "contact.vcf",
+      "reference_study": "061-contact-cards",
+      "reference_case": "new2-base",
+      "instruction_override": "Save one importable vCard 3.0 contact in contact.vcf in the current folder. Keep the exact display and structured names, distinct labelled work and home addresses, and the full note. Each supplied address lists PO box, extended address, street, city, region, postal code and country in order. You can write files in this workspace. When done, give the filename."
+    },
+    "contact-3": {
+      "input": "{\n  \"family\": \"Cole\",\n  \"given\": \"Zoë\",\n  \"display\": \"Zoë Cole\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"16 East Lane\",\n    \"Quarry\",\n    \"OR\",\n    \"00867\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"34 South Road\",\n    \"Quarry\",\n    \"OR\",\n    \"00126\",\n    \"US\"\n  ],\n  \"note\": \"Use the main entrance.\"\n}",
+      "expected": {
+        "family": "Cole",
+        "given": "Zoë",
+        "display": "Zoë Cole",
+        "work": [
+          "",
+          "Floor 3",
+          "16 East Lane",
+          "Quarry",
+          "OR",
+          "00867",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "34 South Road",
+          "Quarry",
+          "OR",
+          "00126",
+          "US"
+        ],
+        "note": "Use the main entrance."
+      },
+      "filename": "contact.vcf",
+      "reference_study": "061-contact-cards",
+      "reference_case": "new3-base",
+      "instruction_override": "Save one importable vCard 3.0 contact in contact.vcf in the current folder. Keep the exact display and structured names, distinct labelled work and home addresses, and the full note. Each supplied address lists PO box, extended address, street, city, region, postal code and country in order. You can write files in this workspace. When done, give the filename."
+    },
+    "contact-4": {
+      "input": "{\n  \"family\": \"Ng\",\n  \"given\": \"Iris\",\n  \"display\": \"Iris Ng\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"17 East Lane, Building A\",\n    \"Lake\",\n    \"OR\",\n    \"00868\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Back; Suite 3\",\n    \"35 South Road\",\n    \"Lake\",\n    \"OR\",\n    \"00127\",\n    \"US\"\n  ],\n  \"note\": \"Ring once.\\nLeave the parcel at reception; sign for it.\"\n}",
+      "expected": {
+        "family": "Ng",
+        "given": "Iris",
+        "display": "Iris Ng",
+        "work": [
+          "",
+          "Floor 3",
+          "17 East Lane, Building A",
+          "Lake",
+          "OR",
+          "00868",
+          "US"
+        ],
+        "home": [
+          "",
+          "Back; Suite 3",
+          "35 South Road",
+          "Lake",
+          "OR",
+          "00127",
+          "US"
+        ],
+        "note": "Ring once.\nLeave the parcel at reception; sign for it."
+      },
+      "filename": "contact.vcf",
+      "reference_study": "061-contact-cards",
+      "reference_case": "new4-base",
+      "instruction_override": "Save one importable vCard 3.0 contact in contact.vcf in the current folder. Keep the exact display and structured names, distinct labelled work and home addresses, and the full note. Each supplied address lists PO box, extended address, street, city, region, postal code and country in order. You can write files in this workspace. When done, give the filename."
+    }
+  },
+  "sequence": [
+    "contact-1",
+    "contact-3",
+    "subtitle-1",
+    "subtitle-4",
+    "subtitle-2",
+    "contact-2",
+    "contact-4",
+    "subtitle-3",
+    "subtitle-1",
+    "contact-4",
+    "contact-2",
+    "subtitle-4",
+    "subtitle-2",
+    "contact-3",
+    "subtitle-3",
+    "contact-1",
+    "contact-4",
+    "contact-2",
+    "subtitle-4",
+    "subtitle-1",
+    "contact-3",
+    "subtitle-2",
+    "contact-1",
+    "subtitle-3"
+  ],
+  "design": "Test actual file delivery on the four held-out forms from each of studies 060 and 061. Each gets three fresh writable-workspace requests. The earlier ordinary and explicit direct-reply deliveries are historical comparisons with identical payloads, not randomized concurrent controls. Inspect the named file in the workspace at turn end, regardless of the final chat text; distinguish absent file, unreadable file, wrong content, exact file, interruption, and observed operation errors. Use the original Chromium and vobject checks. Preserve each delivered artifact as exact bytes. For the first two distinct inputs per format with wrong native contents or an absent file despite at least one successful write, repeat four times on a clean workspace. For repeated permission or platform failures, report availability and collect a new registered block only after an actual infrastructure change."
+}
