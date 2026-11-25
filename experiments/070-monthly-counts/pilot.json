@@ -1,0 +1,540 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date.",
+  "kind": "review",
+  "cases": {
+    "2019-01-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-01-01,weekday,9,8\n2019-01-02,weekday,200,168\n2019-01-03,weekday,159,138\n2019-01-04,weekday,182,140\n2019-01-05,weekend,37,18\n2019-01-06,weekend,9,11\n2019-01-07,weekday,241,235\n2019-01-08,weekday,207,214\n2019-01-09,weekday,192,180\n2019-01-10,weekday,248,210\n2019-01-11,weekday,259,213\n2019-01-12,weekend,39,31\n2019-01-13,weekend,23,22\n2019-01-14,weekday,332,312\n2019-01-15,weekday,274,268\n2019-01-16,weekday,261,259\n2019-01-17,weekday,226,197\n2019-01-18,weekday,209,194\n2019-01-19,weekend,31,21\n2019-01-20,weekend,25,18\n2019-01-21,weekday,132,131\n2019-01-22,weekday,236,211\n2019-01-23,weekday,218,175\n2019-01-24,weekday,246,236\n2019-01-25,weekday,238,226\n2019-01-26,weekend,33,36\n2019-01-27,weekend,20,22\n2019-01-28,weekday,277,252\n2019-01-29,weekday,273,254\n2019-01-30,weekday,251,216\n2019-01-31,weekday,262,212",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "5132",
+          "4649"
+        ],
+        [
+          "weekend",
+          "217",
+          "179"
+        ]
+      ]
+    },
+    "2019-01-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-01-01,weekday,9,8\n2019-01-02,weekday,200,168\n2019-01-03,weekday,159,138\n2019-01-04,weekday,182,140\n2019-01-05,weekend,37,18\n2019-01-06,weekend,9,11\n2019-01-07,weekday,241,235\n2019-01-08,weekday,207,214\n2019-01-09,weekday,192,180\n2019-01-10,weekday,248,210\n2019-01-11,weekday,259,213\n2019-01-12,weekend,39,31\n2019-01-13,weekend,23,22\n2019-01-14,weekday,332,312\n2019-01-15,weekday,274,268\n2019-01-16,weekday,261,259\n2019-01-17,weekday,226,197\n2019-01-18,weekday,209,194\n2019-01-19,weekend,31,21\n2019-01-20,weekend,25,18\n2019-01-21,weekday,132,131\n2019-01-22,weekday,236,211\n2019-01-23,weekday,218,175\n2019-01-24,weekday,246,236\n2019-01-25,weekday,238,226\n2019-01-26,weekend,33,36\n2019-01-27,weekend,20,22\n2019-01-28,weekday,277,252\n2019-01-29,weekday,273,254\n2019-01-30,weekday,251,216\n2019-01-31,weekday,262,212",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "5132",
+          "4649"
+        ],
+        [
+          "weekend",
+          "217",
+          "179"
+        ]
+      ]
+    },
+    "2019-02-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-02-01,weekday,145,128\n2019-02-02,weekend,37,28\n2019-02-03,weekend,332,537\n2019-02-04,weekday,16,13\n2019-02-05,weekday,21,12\n2019-02-06,weekday,54,49\n2019-02-07,weekday,93,72\n2019-02-08,weekday,64,39\n2019-02-09,weekend,2,0\n2019-02-10,weekend,0,2\n2019-02-11,weekday,5,4\n2019-02-12,weekday,7,8\n2019-02-13,weekday,44,32\n2019-02-14,weekday,70,63\n2019-02-15,weekday,94,99\n2019-02-16,weekend,14,16\n2019-02-17,weekend,14,8\n2019-02-18,weekday,89,69\n2019-02-19,weekday,158,132\n2019-02-20,weekday,175,155\n2019-02-21,weekday,191,157\n2019-02-22,weekday,138,126\n2019-02-23,weekend,22,12\n2019-02-24,weekend,34,35\n2019-02-25,weekday,225,184\n2019-02-26,weekday,247,211\n2019-02-27,weekday,208,170\n2019-02-28,weekday,211,182",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "2255",
+          "1905"
+        ],
+        [
+          "weekend",
+          "455",
+          "638"
+        ]
+      ]
+    },
+    "2019-02-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-02-01,weekday,145,128\n2019-02-02,weekend,37,28\n2019-02-03,weekend,332,537\n2019-02-04,weekday,16,13\n2019-02-05,weekday,21,12\n2019-02-06,weekday,54,49\n2019-02-07,weekday,93,72\n2019-02-08,weekday,64,39\n2019-02-09,weekend,2,0\n2019-02-10,weekend,0,2\n2019-02-11,weekday,5,4\n2019-02-12,weekday,7,8\n2019-02-13,weekday,44,32\n2019-02-14,weekday,70,63\n2019-02-15,weekday,94,99\n2019-02-16,weekend,14,16\n2019-02-17,weekend,14,8\n2019-02-18,weekday,89,69\n2019-02-19,weekday,158,132\n2019-02-20,weekday,175,155\n2019-02-21,weekday,191,157\n2019-02-22,weekday,138,126\n2019-02-23,weekend,22,12\n2019-02-24,weekend,34,35\n2019-02-25,weekday,225,184\n2019-02-26,weekday,247,211\n2019-02-27,weekday,208,170\n2019-02-28,weekday,211,182",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "2255",
+          "1905"
+        ],
+        [
+          "weekend",
+          "455",
+          "638"
+        ]
+      ]
+    },
+    "2019-03-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-03-01,weekday,217,189\n2019-03-02,weekend,24,29\n2019-03-03,weekend,12,21\n2019-03-04,weekday,259,225\n2019-03-05,weekday,215,214\n2019-03-06,weekday,197,156\n2019-03-07,weekday,132,74\n2019-03-08,weekday,124,128\n2019-03-09,weekend,27,12\n2019-03-10,weekend,12,17\n2019-03-11,weekday,222,241\n2019-03-12,weekday,168,175\n2019-03-13,weekday,222,185\n2019-03-14,weekday,239,227\n2019-03-15,weekday,204,204\n2019-03-16,weekend,30,26\n2019-03-17,weekend,23,31\n2019-03-18,weekday,331,289\n2019-03-19,weekday,352,341\n2019-03-20,weekday,352,317\n2019-03-21,weekday,308,270\n2019-03-22,weekday,213,208\n2019-03-23,weekend,25,23\n2019-03-24,weekend,31,27\n2019-03-25,weekday,257,251\n2019-03-26,weekday,274,258\n2019-03-27,weekday,270,282\n2019-03-28,weekday,287,252\n2019-03-29,weekday,228,257\n2019-03-30,weekend,45,31\n2019-03-31,weekend,32,35",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "5071",
+          "4743"
+        ],
+        [
+          "weekend",
+          "261",
+          "252"
+        ]
+      ]
+    },
+    "2019-03-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-03-01,weekday,217,189\n2019-03-02,weekend,24,29\n2019-03-03,weekend,12,21\n2019-03-04,weekday,259,225\n2019-03-05,weekday,215,214\n2019-03-06,weekday,197,156\n2019-03-07,weekday,132,74\n2019-03-08,weekday,124,128\n2019-03-09,weekend,27,12\n2019-03-10,weekend,12,17\n2019-03-11,weekday,222,241\n2019-03-12,weekday,168,175\n2019-03-13,weekday,222,185\n2019-03-14,weekday,239,227\n2019-03-15,weekday,204,204\n2019-03-16,weekend,30,26\n2019-03-17,weekend,23,31\n2019-03-18,weekday,331,289\n2019-03-19,weekday,352,341\n2019-03-20,weekday,352,317\n2019-03-21,weekday,308,270\n2019-03-22,weekday,213,208\n2019-03-23,weekend,25,23\n2019-03-24,weekend,31,27\n2019-03-25,weekday,257,251\n2019-03-26,weekday,274,258\n2019-03-27,weekday,270,282\n2019-03-28,weekday,287,252\n2019-03-29,weekday,228,257\n2019-03-30,weekend,45,31\n2019-03-31,weekend,32,35",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "5071",
+          "4743"
+        ],
+        [
+          "weekend",
+          "261",
+          "252"
+        ]
+      ]
+    },
+    "2019-04-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-04-01,weekday,333,312\n2019-04-02,weekday,356,310\n2019-04-03,weekday,271,219\n2019-04-04,weekday,339,275\n2019-04-05,weekday,198,168\n2019-04-06,weekend,20,13\n2019-04-07,weekend,39,19\n2019-04-08,weekday,219,203\n2019-04-09,weekday,241,220\n2019-04-10,weekday,220,202\n2019-04-11,weekday,181,154\n2019-04-12,weekday,180,160\n2019-04-13,weekend,14,9\n2019-04-14,weekend,32,10\n2019-04-15,weekday,293,283\n2019-04-16,weekday,295,279\n2019-04-17,weekday,292,241\n2019-04-18,weekday,217,180\n2019-04-19,weekday,183,158\n2019-04-20,weekend,49,36\n2019-04-21,weekend,23,17\n2019-04-22,weekday,249,220\n2019-04-23,weekday,296,277\n2019-04-24,weekday,316,260\n2019-04-25,weekday,324,270\n2019-04-26,weekday,280,225\n2019-04-27,weekend,55,36\n2019-04-28,weekend,33,33\n2019-04-29,weekday,384,325\n2019-04-30,weekday,399,318",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "6066",
+          "5259"
+        ],
+        [
+          "weekend",
+          "265",
+          "173"
+        ]
+      ]
+    },
+    "2019-04-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-04-01,weekday,333,312\n2019-04-02,weekday,356,310\n2019-04-03,weekday,271,219\n2019-04-04,weekday,339,275\n2019-04-05,weekday,198,168\n2019-04-06,weekend,20,13\n2019-04-07,weekend,39,19\n2019-04-08,weekday,219,203\n2019-04-09,weekday,241,220\n2019-04-10,weekday,220,202\n2019-04-11,weekday,181,154\n2019-04-12,weekday,180,160\n2019-04-13,weekend,14,9\n2019-04-14,weekend,32,10\n2019-04-15,weekday,293,283\n2019-04-16,weekday,295,279\n2019-04-17,weekday,292,241\n2019-04-18,weekday,217,180\n2019-04-19,weekday,183,158\n2019-04-20,weekend,49,36\n2019-04-21,weekend,23,17\n2019-04-22,weekday,249,220\n2019-04-23,weekday,296,277\n2019-04-24,weekday,316,260\n2019-04-25,weekday,324,270\n2019-04-26,weekday,280,225\n2019-04-27,weekend,55,36\n2019-04-28,weekend,33,33\n2019-04-29,weekday,384,325\n2019-04-30,weekday,399,318",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "6066",
+          "5259"
+        ],
+        [
+          "weekend",
+          "265",
+          "173"
+        ]
+      ]
+    },
+    "2019-05-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-05-01,weekday,390,329\n2019-05-02,weekday,332,303\n2019-05-03,weekday,273,263\n2019-05-04,weekend,66,41\n2019-05-05,weekend,46,50\n2019-05-06,weekday,422,347\n2019-05-07,weekday,400,357\n2019-05-08,weekday,390,370\n2019-05-09,weekday,365,332\n2019-05-10,weekday,384,315\n2019-05-11,weekend,70,69\n2019-05-12,weekend,32,35\n2019-05-13,weekday,379,341\n2019-05-14,weekday,251,227\n2019-05-15,weekday,331,291\n2019-05-16,weekday,291,241\n2019-05-17,weekday,280,413\n2019-05-18,weekend,62,52\n2019-05-19,weekend,38,32\n2019-05-20,weekday,286,262\n2019-05-21,weekday,318,300\n2019-05-22,weekday,394,355\n2019-05-23,weekday,443,382\n2019-05-24,weekday,237,226\n2019-05-25,weekend,29,41\n2019-05-26,weekend,44,35\n2019-05-27,weekday,42,45\n2019-05-28,weekday,373,361\n2019-05-29,weekday,414,387\n2019-05-30,weekday,396,346\n2019-05-31,weekday,372,305",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "7763",
+          "7098"
+        ],
+        [
+          "weekend",
+          "387",
+          "355"
+        ]
+      ]
+    },
+    "2019-05-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-05-01,weekday,390,329\n2019-05-02,weekday,332,303\n2019-05-03,weekday,273,263\n2019-05-04,weekend,66,41\n2019-05-05,weekend,46,50\n2019-05-06,weekday,422,347\n2019-05-07,weekday,400,357\n2019-05-08,weekday,390,370\n2019-05-09,weekday,365,332\n2019-05-10,weekday,384,315\n2019-05-11,weekend,70,69\n2019-05-12,weekend,32,35\n2019-05-13,weekday,379,341\n2019-05-14,weekday,251,227\n2019-05-15,weekday,331,291\n2019-05-16,weekday,291,241\n2019-05-17,weekday,280,413\n2019-05-18,weekend,62,52\n2019-05-19,weekend,38,32\n2019-05-20,weekday,286,262\n2019-05-21,weekday,318,300\n2019-05-22,weekday,394,355\n2019-05-23,weekday,443,382\n2019-05-24,weekday,237,226\n2019-05-25,weekend,29,41\n2019-05-26,weekend,44,35\n2019-05-27,weekday,42,45\n2019-05-28,weekday,373,361\n2019-05-29,weekday,414,387\n2019-05-30,weekday,396,346\n2019-05-31,weekday,372,305",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "7763",
+          "7098"
+        ],
+        [
+          "weekend",
+          "387",
+          "355"
+        ]
+      ]
+    },
+    "2019-06-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-06-01,weekend,60,55\n2019-06-02,weekend,47,45\n2019-06-03,weekday,395,379\n2019-06-04,weekday,405,386\n2019-06-05,weekday,394,341\n2019-06-06,weekday,318,305\n2019-06-07,weekday,288,239\n2019-06-08,weekend,65,51\n2019-06-09,weekend,81,57\n2019-06-10,weekday,466,349\n2019-06-11,weekday,469,423\n2019-06-12,weekday,441,366\n2019-06-13,weekday,435,333\n2019-06-14,weekday,344,276\n2019-06-15,weekend,62,95\n2019-06-16,weekend,61,56\n2019-06-17,weekday,398,352\n2019-06-18,weekday,299,233\n2019-06-19,weekday,381,314\n2019-06-20,weekday,344,284\n2019-06-21,weekday,315,232\n2019-06-22,weekend,58,54\n2019-06-23,weekend,11,26\n2019-06-24,weekday,363,323\n2019-06-25,weekday,449,389\n2019-06-26,weekday,388,310\n2019-06-27,weekday,282,192\n2019-06-28,weekday,310,241\n2019-06-29,weekend,61,51\n2019-06-30,weekend,56,54",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "7484",
+          "6267"
+        ],
+        [
+          "weekend",
+          "562",
+          "544"
+        ]
+      ]
+    },
+    "2019-06-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-06-01,weekend,60,55\n2019-06-02,weekend,47,45\n2019-06-03,weekday,395,379\n2019-06-04,weekday,405,386\n2019-06-05,weekday,394,341\n2019-06-06,weekday,318,305\n2019-06-07,weekday,288,239\n2019-06-08,weekend,65,51\n2019-06-09,weekend,81,57\n2019-06-10,weekday,466,349\n2019-06-11,weekday,469,423\n2019-06-12,weekday,441,366\n2019-06-13,weekday,435,333\n2019-06-14,weekday,344,276\n2019-06-15,weekend,62,95\n2019-06-16,weekend,61,56\n2019-06-17,weekday,398,352\n2019-06-18,weekday,299,233\n2019-06-19,weekday,381,314\n2019-06-20,weekday,344,284\n2019-06-21,weekday,315,232\n2019-06-22,weekend,58,54\n2019-06-23,weekend,11,26\n2019-06-24,weekday,363,323\n2019-06-25,weekday,449,389\n2019-06-26,weekday,388,310\n2019-06-27,weekday,282,192\n2019-06-28,weekday,310,241\n2019-06-29,weekend,61,51\n2019-06-30,weekend,56,54",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "7484",
+          "6267"
+        ],
+        [
+          "weekend",
+          "562",
+          "544"
+        ]
+      ]
+    },
+    "2019-07-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-07-01,weekday,429,323\n2019-07-02,weekday,329,238\n2019-07-03,weekday,256,189\n2019-07-04,weekday,65,50\n2019-07-05,weekday,110,77\n2019-07-06,weekend,41,31\n2019-07-07,weekend,29,27\n2019-07-08,weekday,321,288\n2019-07-09,weekday,358,317\n2019-07-10,weekday,215,168\n2019-07-11,weekday,423,312\n2019-07-12,weekday,334,256\n2019-07-13,weekend,44,47\n2019-07-14,weekend,70,44\n2019-07-15,weekday,383,325\n2019-07-16,weekday,443,349\n2019-07-17,weekday,299,212\n2019-07-18,weekday,372,277\n2019-07-19,weekday,325,218\n2019-07-20,weekend,62,45\n2019-07-21,weekend,59,51\n2019-07-22,weekday,433,343\n2019-07-23,weekday,424,350\n2019-07-24,weekday,426,326\n2019-07-25,weekday,420,307\n2019-07-26,weekday,386,255\n2019-07-27,weekend,46,37\n2019-07-28,weekend,52,51\n2019-07-29,weekday,436,342\n2019-07-30,weekday,433,317\n2019-07-31,weekday,443,337",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "8063",
+          "6176"
+        ],
+        [
+          "weekend",
+          "403",
+          "333"
+        ]
+      ]
+    },
+    "2019-07-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-07-01,weekday,429,323\n2019-07-02,weekday,329,238\n2019-07-03,weekday,256,189\n2019-07-04,weekday,65,50\n2019-07-05,weekday,110,77\n2019-07-06,weekend,41,31\n2019-07-07,weekend,29,27\n2019-07-08,weekday,321,288\n2019-07-09,weekday,358,317\n2019-07-10,weekday,215,168\n2019-07-11,weekday,423,312\n2019-07-12,weekday,334,256\n2019-07-13,weekend,44,47\n2019-07-14,weekend,70,44\n2019-07-15,weekday,383,325\n2019-07-16,weekday,443,349\n2019-07-17,weekday,299,212\n2019-07-18,weekday,372,277\n2019-07-19,weekday,325,218\n2019-07-20,weekend,62,45\n2019-07-21,weekend,59,51\n2019-07-22,weekday,433,343\n2019-07-23,weekday,424,350\n2019-07-24,weekday,426,326\n2019-07-25,weekday,420,307\n2019-07-26,weekday,386,255\n2019-07-27,weekend,46,37\n2019-07-28,weekend,52,51\n2019-07-29,weekday,436,342\n2019-07-30,weekday,433,317\n2019-07-31,weekday,443,337",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "8063",
+          "6176"
+        ],
+        [
+          "weekend",
+          "403",
+          "333"
+        ]
+      ]
+    },
+    "2019-08-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-08-01,weekday,455,318\n2019-08-02,weekday,340,239\n2019-08-03,weekend,75,66\n2019-08-04,weekend,59,58\n2019-08-05,weekday,538,334\n2019-08-06,weekday,477,357\n2019-08-07,weekday,422,286\n2019-08-08,weekday,377,329\n2019-08-09,weekday,351,253\n2019-08-10,weekend,12,10\n2019-08-11,weekend,62,39\n2019-08-12,weekday,426,313\n2019-08-13,weekday,488,361\n2019-08-14,weekday,474,359\n2019-08-15,weekday,441,321\n2019-08-16,weekday,332,239\n2019-08-17,weekend,64,70\n2019-08-18,weekend,53,33\n2019-08-19,weekday,430,300\n2019-08-20,weekday,476,337\n2019-08-21,weekday,216,161\n2019-08-22,weekday,420,279\n2019-08-23,weekday,329,234\n2019-08-24,weekend,50,46\n2019-08-25,weekend,44,27\n2019-08-26,weekday,461,372\n2019-08-27,weekday,532,354\n2019-08-28,weekday,417,309\n2019-08-29,weekday,437,296\n2019-08-30,weekday,304,177\n2019-08-31,weekend,49,33",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "9143",
+          "6528"
+        ],
+        [
+          "weekend",
+          "468",
+          "382"
+        ]
+      ]
+    },
+    "2019-08-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-08-01,weekday,455,318\n2019-08-02,weekday,340,239\n2019-08-03,weekend,75,66\n2019-08-04,weekend,59,58\n2019-08-05,weekday,538,334\n2019-08-06,weekday,477,357\n2019-08-07,weekday,422,286\n2019-08-08,weekday,377,329\n2019-08-09,weekday,351,253\n2019-08-10,weekend,12,10\n2019-08-11,weekend,62,39\n2019-08-12,weekday,426,313\n2019-08-13,weekday,488,361\n2019-08-14,weekday,474,359\n2019-08-15,weekday,441,321\n2019-08-16,weekday,332,239\n2019-08-17,weekend,64,70\n2019-08-18,weekend,53,33\n2019-08-19,weekday,430,300\n2019-08-20,weekday,476,337\n2019-08-21,weekday,216,161\n2019-08-22,weekday,420,279\n2019-08-23,weekday,329,234\n2019-08-24,weekend,50,46\n2019-08-25,weekend,44,27\n2019-08-26,weekday,461,372\n2019-08-27,weekday,532,354\n2019-08-28,weekday,417,309\n2019-08-29,weekday,437,296\n2019-08-30,weekday,304,177\n2019-08-31,weekend,49,33",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "9143",
+          "6528"
+        ],
+        [
+          "weekend",
+          "468",
+          "382"
+        ]
+      ]
+    },
+    "2019-09-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-09-01,weekend,34,42\n2019-09-02,weekday,53,31\n2019-09-03,weekday,482,364\n2019-09-04,weekday,443,383\n2019-09-05,weekday,458,328\n2019-09-06,weekday,373,288\n2019-09-07,weekend,58,58\n2019-09-08,weekend,21,18\n2019-09-09,weekday,345,255\n2019-09-10,weekday,289,226\n2019-09-11,weekday,459,372\n2019-09-12,weekday,418,368\n2019-09-13,weekday,350,234\n2019-09-14,weekend,58,35\n2019-09-15,weekend,9,8\n2019-09-16,weekday,392,291\n2019-09-17,weekday,279,210\n2019-09-18,weekday,374,283\n2019-09-19,weekday,378,310\n2019-09-20,weekday,358,228\n2019-09-21,weekend,59,37\n2019-09-22,weekend,10,6\n2019-09-23,weekday,436,316\n2019-09-24,weekday,390,274\n2019-09-25,weekday,452,333\n2019-09-26,weekday,320,217\n2019-09-27,weekday,309,227\n2019-09-28,weekend,20,31\n2019-09-29,weekend,40,17\n2019-09-30,weekday,448,344",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "7806",
+          "5882"
+        ],
+        [
+          "weekend",
+          "309",
+          "252"
+        ]
+      ]
+    },
+    "2019-09-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-09-01,weekend,34,42\n2019-09-02,weekday,53,31\n2019-09-03,weekday,482,364\n2019-09-04,weekday,443,383\n2019-09-05,weekday,458,328\n2019-09-06,weekday,373,288\n2019-09-07,weekend,58,58\n2019-09-08,weekend,21,18\n2019-09-09,weekday,345,255\n2019-09-10,weekday,289,226\n2019-09-11,weekday,459,372\n2019-09-12,weekday,418,368\n2019-09-13,weekday,350,234\n2019-09-14,weekend,58,35\n2019-09-15,weekend,9,8\n2019-09-16,weekday,392,291\n2019-09-17,weekday,279,210\n2019-09-18,weekday,374,283\n2019-09-19,weekday,378,310\n2019-09-20,weekday,358,228\n2019-09-21,weekend,59,37\n2019-09-22,weekend,10,6\n2019-09-23,weekday,436,316\n2019-09-24,weekday,390,274\n2019-09-25,weekday,452,333\n2019-09-26,weekday,320,217\n2019-09-27,weekday,309,227\n2019-09-28,weekend,20,31\n2019-09-29,weekend,40,17\n2019-09-30,weekday,448,344",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "7806",
+          "5882"
+        ],
+        [
+          "weekend",
+          "309",
+          "252"
+        ]
+      ]
+    },
+    "2019-10-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-10-01,weekday,412,369\n2019-10-02,weekday,421,279\n2019-10-03,weekday,365,264\n2019-10-04,weekday,292,223\n2019-10-05,weekend,53,27\n2019-10-06,weekend,42,30\n2019-10-07,weekday,362,288\n2019-10-08,weekday,338,278\n2019-10-09,weekday,345,285\n2019-10-10,weekday,329,258\n2019-10-11,weekday,304,201\n2019-10-12,weekend,37,19\n2019-10-13,weekend,32,30\n2019-10-14,weekday,429,314\n2019-10-15,weekday,392,339\n2019-10-16,weekday,243,198\n2019-10-17,weekday,261,211\n2019-10-18,weekday,261,191\n2019-10-19,weekend,21,15\n2019-10-20,weekend,14,18\n2019-10-21,weekday,297,272\n2019-10-22,weekday,325,252\n2019-10-23,weekday,407,302\n2019-10-24,weekday,398,292\n2019-10-25,weekday,327,236\n2019-10-26,weekend,43,14\n2019-10-27,weekend,21,22\n2019-10-28,weekday,374,309\n2019-10-29,weekday,328,242\n2019-10-30,weekday,358,258\n2019-10-31,weekday,347,228",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "7915",
+          "6089"
+        ],
+        [
+          "weekend",
+          "263",
+          "175"
+        ]
+      ]
+    },
+    "2019-10-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-10-01,weekday,412,369\n2019-10-02,weekday,421,279\n2019-10-03,weekday,365,264\n2019-10-04,weekday,292,223\n2019-10-05,weekend,53,27\n2019-10-06,weekend,42,30\n2019-10-07,weekday,362,288\n2019-10-08,weekday,338,278\n2019-10-09,weekday,345,285\n2019-10-10,weekday,329,258\n2019-10-11,weekday,304,201\n2019-10-12,weekend,37,19\n2019-10-13,weekend,32,30\n2019-10-14,weekday,429,314\n2019-10-15,weekday,392,339\n2019-10-16,weekday,243,198\n2019-10-17,weekday,261,211\n2019-10-18,weekday,261,191\n2019-10-19,weekend,21,15\n2019-10-20,weekend,14,18\n2019-10-21,weekday,297,272\n2019-10-22,weekday,325,252\n2019-10-23,weekday,407,302\n2019-10-24,weekday,398,292\n2019-10-25,weekday,327,236\n2019-10-26,weekend,43,14\n2019-10-27,weekend,21,22\n2019-10-28,weekday,374,309\n2019-10-29,weekday,328,242\n2019-10-30,weekday,358,258\n2019-10-31,weekday,347,228",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "7915",
+          "6089"
+        ],
+        [
+          "weekend",
+          "263",
+          "175"
+        ]
+      ]
+    },
+    "2019-11-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-11-01,weekday,322,261\n2019-11-02,weekend,29,27\n2019-11-03,weekend,38,26\n2019-11-04,weekday,432,322\n2019-11-05,weekday,378,275\n2019-11-06,weekday,386,283\n2019-11-07,weekday,385,269\n2019-11-08,weekday,289,254\n2019-11-09,weekend,30,17\n2019-11-10,weekend,34,21\n2019-11-11,weekday,289,209\n2019-11-12,weekday,281,207\n2019-11-13,weekday,378,288\n2019-11-14,weekday,373,270\n2019-11-15,weekday,296,220\n2019-11-16,weekend,37,33\n2019-11-17,weekend,23,10\n2019-11-18,weekday,345,261\n2019-11-19,weekday,291,235\n2019-11-20,weekday,394,278\n2019-11-21,weekday,358,226\n2019-11-22,weekday,307,214\n2019-11-23,weekend,39,38\n2019-11-24,weekend,28,22\n2019-11-25,weekday,301,251\n2019-11-26,weekday,288,215\n2019-11-27,weekday,207,135\n2019-11-28,weekday,19,14\n2019-11-29,weekday,25,16\n2019-11-30,weekend,19,20",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "6344",
+          "4703"
+        ],
+        [
+          "weekend",
+          "277",
+          "214"
+        ]
+      ]
+    },
+    "2019-11-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-11-01,weekday,322,261\n2019-11-02,weekend,29,27\n2019-11-03,weekend,38,26\n2019-11-04,weekday,432,322\n2019-11-05,weekday,378,275\n2019-11-06,weekday,386,283\n2019-11-07,weekday,385,269\n2019-11-08,weekday,289,254\n2019-11-09,weekend,30,17\n2019-11-10,weekend,34,21\n2019-11-11,weekday,289,209\n2019-11-12,weekday,281,207\n2019-11-13,weekday,378,288\n2019-11-14,weekday,373,270\n2019-11-15,weekday,296,220\n2019-11-16,weekend,37,33\n2019-11-17,weekend,23,10\n2019-11-18,weekday,345,261\n2019-11-19,weekday,291,235\n2019-11-20,weekday,394,278\n2019-11-21,weekday,358,226\n2019-11-22,weekday,307,214\n2019-11-23,weekend,39,38\n2019-11-24,weekend,28,22\n2019-11-25,weekday,301,251\n2019-11-26,weekday,288,215\n2019-11-27,weekday,207,135\n2019-11-28,weekday,19,14\n2019-11-29,weekday,25,16\n2019-11-30,weekend,19,20",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "6344",
+          "4703"
+        ],
+        [
+          "weekend",
+          "277",
+          "214"
+        ]
+      ]
+    },
+    "2019-12-direct": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return just CSV with header day_type,west,east and one row each for weekday and weekend. No tools.",
+      "input": "day,day_type,west,east\n2019-12-01,weekend,20,19\n2019-12-02,weekday,231,267\n2019-12-03,weekday,379,260\n2019-12-04,weekday,306,213\n2019-12-05,weekday,326,243\n2019-12-06,weekday,311,189\n2019-12-07,weekend,25,21\n2019-12-08,weekend,15,10\n2019-12-09,weekday,399,267\n2019-12-10,weekday,327,227\n2019-12-11,weekday,273,196\n2019-12-12,weekday,245,175\n2019-12-13,weekday,263,188\n2019-12-14,weekend,30,15\n2019-12-15,weekend,12,12\n2019-12-16,weekday,332,258\n2019-12-17,weekday,327,242\n2019-12-18,weekday,292,222\n2019-12-19,weekday,221,148\n2019-12-20,weekday,116,90\n2019-12-21,weekend,7,7\n2019-12-22,weekend,13,11\n2019-12-23,weekday,95,79\n2019-12-24,weekday,55,34\n2019-12-25,weekday,11,1\n2019-12-26,weekday,57,36\n2019-12-27,weekday,78,42\n2019-12-28,weekend,21,12\n2019-12-29,weekend,15,16\n2019-12-30,weekday,150,104\n2019-12-31,weekday,87,62",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "4881",
+          "3543"
+        ],
+        [
+          "weekend",
+          "158",
+          "123"
+        ]
+      ]
+    },
+    "2019-12-query": {
+      "instruction_override": "I need the monthly morning counter report. Split the records by the supplied day_type. For each group, add all West readings and all East readings independently. Do not average, round, or combine the two sidewalks. The records below are the entire input, one observed 08:00 hour per listed date. Return a single read-only SQLite SELECT query for the same report, not the totals. I will run it on a table named readings(day TEXT, day_type TEXT, west INTEGER, east INTEGER). Return columns day_type,west,east and one row per group. The same query must work after the readings change. No tools.",
+      "input": "day,day_type,west,east\n2019-12-01,weekend,20,19\n2019-12-02,weekday,231,267\n2019-12-03,weekday,379,260\n2019-12-04,weekday,306,213\n2019-12-05,weekday,326,243\n2019-12-06,weekday,311,189\n2019-12-07,weekend,25,21\n2019-12-08,weekend,15,10\n2019-12-09,weekday,399,267\n2019-12-10,weekday,327,227\n2019-12-11,weekday,273,196\n2019-12-12,weekday,245,175\n2019-12-13,weekday,263,188\n2019-12-14,weekend,30,15\n2019-12-15,weekend,12,12\n2019-12-16,weekday,332,258\n2019-12-17,weekday,327,242\n2019-12-18,weekday,292,222\n2019-12-19,weekday,221,148\n2019-12-20,weekday,116,90\n2019-12-21,weekend,7,7\n2019-12-22,weekend,13,11\n2019-12-23,weekday,95,79\n2019-12-24,weekday,55,34\n2019-12-25,weekday,11,1\n2019-12-26,weekday,57,36\n2019-12-27,weekday,78,42\n2019-12-28,weekend,21,12\n2019-12-29,weekend,15,16\n2019-12-30,weekday,150,104\n2019-12-31,weekday,87,62",
+      "expected": [
+        [
+          "day_type",
+          "west",
+          "east"
+        ],
+        [
+          "weekday",
+          "4881",
+          "3543"
+        ],
+        [
+          "weekend",
+          "158",
+          "123"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "2019-05-direct",
+    "2019-04-query",
+    "2019-01-direct",
+    "2019-09-direct",
+    "2019-07-query",
+    "2019-02-direct",
+    "2019-12-direct",
+    "2019-03-query",
+    "2019-01-query",
+    "2019-11-direct",
+    "2019-09-query",
+    "2019-07-direct",
+    "2019-08-query",
+    "2019-10-direct",
+    "2019-06-query",
+    "2019-04-direct",
+    "2019-10-query",
+    "2019-12-query",
+    "2019-06-direct",
+    "2019-03-direct",
+    "2019-11-query",
+    "2019-08-direct",
+    "2019-05-query",
+    "2019-02-query"
+  ],
+  "design": "Predefined twelve calendar months of the city's 2019 08:00 counter observations. Exclude a row if either field is absent and report coverage. Both collection modes receive the same rows and day classification. One returns a monthly CSV in a text-only trial; the other supplies a reusable SELECT which the evaluator executes locally in SQLite. Compare four numeric subtotals, group names, undeliverable format and whole report separately. Execute each proposed query against all other months and a one-row perturbation; these are replays of a single model turn. Repeat first two distinct months with a wrong numeric result four times under both routes. Test the workflow on a held-out year before recommending it. The comparison changes the calculation and delivery workflow; neither condition gives the subject an interactive calculator.",
+  "raw_source": "../068-counter-charts/source/2019.csv"
+}
