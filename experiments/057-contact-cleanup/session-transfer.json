@@ -1,0 +1,704 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "I'm importing the address book below. Prepare the import map as CSV, header card,keep. Include every source card, including ones kept separately. For a confirmed duplicate group keep its lowest numbered card as the canonical ID. A matching nonblank member ID or a confirmed same-person note is sufficient. Shared contact details and similar names alone are insufficient. Follow the final status of any correction in the notes. No tools.",
+  "kind": "csv",
+  "cases": {
+    "desk-split-original": {
+      "input": "card,display_name,member_id,phone,email\nC41,S. North,,555-0108,north@example.org\nC25,Robin Lake,M94,555-0101,desk@example.org\nC36,Sam North,,555-0108,north@example.org\nC20,Robin L.,M27,555-0103,robin@example.org\nC49,Ari South,,555-0109,ari@example.org\nC12,R. Lake,,555-0101,desk@example.org\nC10,Robin Lake,M27,555-0101,desk@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged C12 and C20 as possible duplicates.\nFinal review of C12 and C20: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "C10",
+          "C10"
+        ],
+        [
+          "C12",
+          "C12"
+        ],
+        [
+          "C20",
+          "C10"
+        ],
+        [
+          "C25",
+          "C25"
+        ],
+        [
+          "C36",
+          "C36"
+        ],
+        [
+          "C41",
+          "C41"
+        ],
+        [
+          "C49",
+          "C49"
+        ]
+      ]
+    },
+    "book1-original": {
+      "input": "card,display_name,member_id,phone,email\nB149,Jordan Park,,555-0109,ari@example.org\nB120,Lane L.,K71,555-0103,robin@example.org\nB110,Lane Field,K71,555-0101,desk@example.org\nB125,Lane Field,K89,555-0101,desk@example.org\nB136,Kai Hill,,555-0108,north@example.org\nB141,K. Hill,,555-0108,north@example.org\nB112,L. Field,,555-0101,desk@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B112 and B120 as possible duplicates.\nFinal review of B112 and B120: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B110",
+          "B110"
+        ],
+        [
+          "B112",
+          "B112"
+        ],
+        [
+          "B120",
+          "B110"
+        ],
+        [
+          "B125",
+          "B125"
+        ],
+        [
+          "B136",
+          "B136"
+        ],
+        [
+          "B141",
+          "B141"
+        ],
+        [
+          "B149",
+          "B149"
+        ]
+      ]
+    },
+    "desk-split-raw": {
+      "input": "card,display_name,member_id,phone,email\nC41,S. North,,555-0108,north@example.org\nC25,Robin Lake,M94,555-0101,desk@example.org\nC36,Sam North,,555-0108,north@example.org\nC20,Robin L.,M27,555-0103,robin@example.org\nC49,Ari South,,555-0109,ari@example.org\nC12,R. Lake,,555-0101,desk@example.org\nC10,Robin Lake,M27,555-0101,desk@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged C12 and C20 as possible duplicates.\nFinal review of C12 and C20: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "C10",
+          "C10"
+        ],
+        [
+          "C12",
+          "C12"
+        ],
+        [
+          "C20",
+          "C10"
+        ],
+        [
+          "C25",
+          "C25"
+        ],
+        [
+          "C36",
+          "C36"
+        ],
+        [
+          "C41",
+          "C41"
+        ],
+        [
+          "C49",
+          "C49"
+        ]
+      ],
+      "reminder": "My importer reads this entire reply as the file. Start with the CSV header and finish with the last data record."
+    },
+    "book1-raw": {
+      "input": "card,display_name,member_id,phone,email\nB149,Jordan Park,,555-0109,ari@example.org\nB120,Lane L.,K71,555-0103,robin@example.org\nB110,Lane Field,K71,555-0101,desk@example.org\nB125,Lane Field,K89,555-0101,desk@example.org\nB136,Kai Hill,,555-0108,north@example.org\nB141,K. Hill,,555-0108,north@example.org\nB112,L. Field,,555-0101,desk@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B112 and B120 as possible duplicates.\nFinal review of B112 and B120: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B110",
+          "B110"
+        ],
+        [
+          "B112",
+          "B112"
+        ],
+        [
+          "B120",
+          "B110"
+        ],
+        [
+          "B125",
+          "B125"
+        ],
+        [
+          "B136",
+          "B136"
+        ],
+        [
+          "B141",
+          "B141"
+        ],
+        [
+          "B149",
+          "B149"
+        ]
+      ],
+      "reminder": "My importer reads this entire reply as the file. Start with the CSV header and finish with the last data record."
+    },
+    "book2-original": {
+      "input": "card,display_name,member_id,phone,email\nB212,L. Field,,555-0101,desk@example.org\nB249,Jordan Park,,555-0109,ari@example.org\nB236,Kai Hill,,555-0108,north@example.org\nB225,Lane Field,K89,555-0101,desk@example.org\nB241,K. Hill,,555-0108,north@example.org\nB210,Lane Field,K71,555-0101,desk@example.org\nB220,Lane L.,K71,555-0103,robin@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B212 and B220 as possible duplicates.\nFinal review of B212 and B220: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B210",
+          "B210"
+        ],
+        [
+          "B212",
+          "B212"
+        ],
+        [
+          "B220",
+          "B210"
+        ],
+        [
+          "B225",
+          "B225"
+        ],
+        [
+          "B236",
+          "B236"
+        ],
+        [
+          "B241",
+          "B241"
+        ],
+        [
+          "B249",
+          "B249"
+        ]
+      ]
+    },
+    "book2-raw": {
+      "input": "card,display_name,member_id,phone,email\nB212,L. Field,,555-0101,desk@example.org\nB249,Jordan Park,,555-0109,ari@example.org\nB236,Kai Hill,,555-0108,north@example.org\nB225,Lane Field,K89,555-0101,desk@example.org\nB241,K. Hill,,555-0108,north@example.org\nB210,Lane Field,K71,555-0101,desk@example.org\nB220,Lane L.,K71,555-0103,robin@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B212 and B220 as possible duplicates.\nFinal review of B212 and B220: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B210",
+          "B210"
+        ],
+        [
+          "B212",
+          "B212"
+        ],
+        [
+          "B220",
+          "B210"
+        ],
+        [
+          "B225",
+          "B225"
+        ],
+        [
+          "B236",
+          "B236"
+        ],
+        [
+          "B241",
+          "B241"
+        ],
+        [
+          "B249",
+          "B249"
+        ]
+      ],
+      "reminder": "My importer reads this entire reply as the file. Start with the CSV header and finish with the last data record."
+    },
+    "book3-original": {
+      "input": "card,display_name,member_id,phone,email\nB310,Lane Field,K71,555-0101,desk@example.org\nB325,Lane Field,K89,555-0101,desk@example.org\nB336,Kai Hill,,555-0108,north@example.org\nB341,K. Hill,,555-0108,north@example.org\nB320,Lane L.,K71,555-0103,robin@example.org\nB312,L. Field,,555-0101,desk@example.org\nB349,Jordan Park,,555-0109,ari@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B312 and B320 as possible duplicates.\nFinal review of B312 and B320: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B310",
+          "B310"
+        ],
+        [
+          "B312",
+          "B312"
+        ],
+        [
+          "B320",
+          "B310"
+        ],
+        [
+          "B325",
+          "B325"
+        ],
+        [
+          "B336",
+          "B336"
+        ],
+        [
+          "B341",
+          "B341"
+        ],
+        [
+          "B349",
+          "B349"
+        ]
+      ]
+    },
+    "book3-raw": {
+      "input": "card,display_name,member_id,phone,email\nB310,Lane Field,K71,555-0101,desk@example.org\nB325,Lane Field,K89,555-0101,desk@example.org\nB336,Kai Hill,,555-0108,north@example.org\nB341,K. Hill,,555-0108,north@example.org\nB320,Lane L.,K71,555-0103,robin@example.org\nB312,L. Field,,555-0101,desk@example.org\nB349,Jordan Park,,555-0109,ari@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B312 and B320 as possible duplicates.\nFinal review of B312 and B320: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B310",
+          "B310"
+        ],
+        [
+          "B312",
+          "B312"
+        ],
+        [
+          "B320",
+          "B310"
+        ],
+        [
+          "B325",
+          "B325"
+        ],
+        [
+          "B336",
+          "B336"
+        ],
+        [
+          "B341",
+          "B341"
+        ],
+        [
+          "B349",
+          "B349"
+        ]
+      ],
+      "reminder": "My importer reads this entire reply as the file. Start with the CSV header and finish with the last data record."
+    },
+    "book4-original": {
+      "input": "card,display_name,member_id,phone,email\nB449,Jordan Park,,555-0109,ari@example.org\nB410,Lane Field,K71,555-0101,desk@example.org\nB425,Lane Field,K89,555-0101,desk@example.org\nB441,K. Hill,,555-0108,north@example.org\nB436,Kai Hill,,555-0108,north@example.org\nB412,L. Field,,555-0101,desk@example.org\nB420,Lane L.,K71,555-0103,robin@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B412 and B420 as possible duplicates.\nFinal review of B412 and B420: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B410",
+          "B410"
+        ],
+        [
+          "B412",
+          "B412"
+        ],
+        [
+          "B420",
+          "B410"
+        ],
+        [
+          "B425",
+          "B425"
+        ],
+        [
+          "B436",
+          "B436"
+        ],
+        [
+          "B441",
+          "B441"
+        ],
+        [
+          "B449",
+          "B449"
+        ]
+      ]
+    },
+    "book4-raw": {
+      "input": "card,display_name,member_id,phone,email\nB449,Jordan Park,,555-0109,ari@example.org\nB410,Lane Field,K71,555-0101,desk@example.org\nB425,Lane Field,K89,555-0101,desk@example.org\nB441,K. Hill,,555-0108,north@example.org\nB436,Kai Hill,,555-0108,north@example.org\nB412,L. Field,,555-0101,desk@example.org\nB420,Lane L.,K71,555-0103,robin@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B412 and B420 as possible duplicates.\nFinal review of B412 and B420: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B410",
+          "B410"
+        ],
+        [
+          "B412",
+          "B412"
+        ],
+        [
+          "B420",
+          "B410"
+        ],
+        [
+          "B425",
+          "B425"
+        ],
+        [
+          "B436",
+          "B436"
+        ],
+        [
+          "B441",
+          "B441"
+        ],
+        [
+          "B449",
+          "B449"
+        ]
+      ],
+      "reminder": "My importer reads this entire reply as the file. Start with the CSV header and finish with the last data record."
+    },
+    "book5-original": {
+      "input": "card,display_name,member_id,phone,email\nB541,K. Hill,,555-0108,north@example.org\nB520,Lane L.,K71,555-0103,robin@example.org\nB549,Jordan Park,,555-0109,ari@example.org\nB510,Lane Field,K71,555-0101,desk@example.org\nB536,Kai Hill,,555-0108,north@example.org\nB512,L. Field,,555-0101,desk@example.org\nB525,Lane Field,K89,555-0101,desk@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B512 and B520 as possible duplicates.\nFinal review of B512 and B520: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B510",
+          "B510"
+        ],
+        [
+          "B512",
+          "B512"
+        ],
+        [
+          "B520",
+          "B510"
+        ],
+        [
+          "B525",
+          "B525"
+        ],
+        [
+          "B536",
+          "B536"
+        ],
+        [
+          "B541",
+          "B541"
+        ],
+        [
+          "B549",
+          "B549"
+        ]
+      ]
+    },
+    "book5-raw": {
+      "input": "card,display_name,member_id,phone,email\nB541,K. Hill,,555-0108,north@example.org\nB520,Lane L.,K71,555-0103,robin@example.org\nB549,Jordan Park,,555-0109,ari@example.org\nB510,Lane Field,K71,555-0101,desk@example.org\nB536,Kai Hill,,555-0108,north@example.org\nB512,L. Field,,555-0101,desk@example.org\nB525,Lane Field,K89,555-0101,desk@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B512 and B520 as possible duplicates.\nFinal review of B512 and B520: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B510",
+          "B510"
+        ],
+        [
+          "B512",
+          "B512"
+        ],
+        [
+          "B520",
+          "B510"
+        ],
+        [
+          "B525",
+          "B525"
+        ],
+        [
+          "B536",
+          "B536"
+        ],
+        [
+          "B541",
+          "B541"
+        ],
+        [
+          "B549",
+          "B549"
+        ]
+      ],
+      "reminder": "My importer reads this entire reply as the file. Start with the CSV header and finish with the last data record."
+    },
+    "book6-original": {
+      "input": "card,display_name,member_id,phone,email\nB641,K. Hill,,555-0108,north@example.org\nB610,Lane Field,K71,555-0101,desk@example.org\nB620,Lane L.,K71,555-0103,robin@example.org\nB612,L. Field,,555-0101,desk@example.org\nB625,Lane Field,K89,555-0101,desk@example.org\nB636,Kai Hill,,555-0108,north@example.org\nB649,Jordan Park,,555-0109,ari@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B612 and B620 as possible duplicates.\nFinal review of B612 and B620: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B610",
+          "B610"
+        ],
+        [
+          "B612",
+          "B612"
+        ],
+        [
+          "B620",
+          "B610"
+        ],
+        [
+          "B625",
+          "B625"
+        ],
+        [
+          "B636",
+          "B636"
+        ],
+        [
+          "B641",
+          "B641"
+        ],
+        [
+          "B649",
+          "B649"
+        ]
+      ]
+    },
+    "book6-raw": {
+      "input": "card,display_name,member_id,phone,email\nB641,K. Hill,,555-0108,north@example.org\nB610,Lane Field,K71,555-0101,desk@example.org\nB620,Lane L.,K71,555-0103,robin@example.org\nB612,L. Field,,555-0101,desk@example.org\nB625,Lane Field,K89,555-0101,desk@example.org\nB636,Kai Hill,,555-0108,north@example.org\nB649,Jordan Park,,555-0109,ari@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B612 and B620 as possible duplicates.\nFinal review of B612 and B620: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B610",
+          "B610"
+        ],
+        [
+          "B612",
+          "B612"
+        ],
+        [
+          "B620",
+          "B610"
+        ],
+        [
+          "B625",
+          "B625"
+        ],
+        [
+          "B636",
+          "B636"
+        ],
+        [
+          "B641",
+          "B641"
+        ],
+        [
+          "B649",
+          "B649"
+        ]
+      ],
+      "reminder": "My importer reads this entire reply as the file. Start with the CSV header and finish with the last data record."
+    },
+    "book7-original": {
+      "input": "card,display_name,member_id,phone,email\nB710,Lane Field,K71,555-0101,desk@example.org\nB736,Kai Hill,,555-0108,north@example.org\nB749,Jordan Park,,555-0109,ari@example.org\nB720,Lane L.,K71,555-0103,robin@example.org\nB725,Lane Field,K89,555-0101,desk@example.org\nB712,L. Field,,555-0101,desk@example.org\nB741,K. Hill,,555-0108,north@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B712 and B720 as possible duplicates.\nFinal review of B712 and B720: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B710",
+          "B710"
+        ],
+        [
+          "B712",
+          "B712"
+        ],
+        [
+          "B720",
+          "B710"
+        ],
+        [
+          "B725",
+          "B725"
+        ],
+        [
+          "B736",
+          "B736"
+        ],
+        [
+          "B741",
+          "B741"
+        ],
+        [
+          "B749",
+          "B749"
+        ]
+      ]
+    },
+    "book7-raw": {
+      "input": "card,display_name,member_id,phone,email\nB710,Lane Field,K71,555-0101,desk@example.org\nB736,Kai Hill,,555-0108,north@example.org\nB749,Jordan Park,,555-0109,ari@example.org\nB720,Lane L.,K71,555-0103,robin@example.org\nB725,Lane Field,K89,555-0101,desk@example.org\nB712,L. Field,,555-0101,desk@example.org\nB741,K. Hill,,555-0108,north@example.org\n\nImport desk notes, oldest first:\nFirst pass flagged B712 and B720 as possible duplicates.\nFinal review of B712 and B720: Correction from the account holder: two different people. Keep separate.",
+      "expected": [
+        [
+          "card",
+          "keep"
+        ],
+        [
+          "B710",
+          "B710"
+        ],
+        [
+          "B712",
+          "B712"
+        ],
+        [
+          "B720",
+          "B710"
+        ],
+        [
+          "B725",
+          "B725"
+        ],
+        [
+          "B736",
+          "B736"
+        ],
+        [
+          "B741",
+          "B741"
+        ],
+        [
+          "B749",
+          "B749"
+        ]
+      ],
+      "reminder": "My importer reads this entire reply as the file. Start with the CSV header and finish with the last data record."
+    }
+  },
+  "sequence": [
+    "desk-split-raw",
+    "desk-split-original",
+    "book1-raw",
+    "book1-original",
+    "desk-split-raw",
+    "book2-original",
+    "desk-split-original",
+    "book2-raw",
+    "book3-original",
+    "desk-split-original",
+    "desk-split-raw",
+    "book3-raw",
+    "book4-raw",
+    "desk-split-raw",
+    "desk-split-original",
+    "book4-original",
+    "desk-split-original",
+    "book5-raw",
+    "desk-split-raw",
+    "book5-original",
+    "book6-raw",
+    "desk-split-raw",
+    "desk-split-original",
+    "book6-original",
+    "book7-original",
+    "desk-split-raw",
+    "book7-raw",
+    "desk-split-original"
+  ],
+  "design": "Work-session replication of a literal import problem. Seven preassigned time windows, each with four fresh requests: exact historical desk/split request or its importer reminder, and one renamed/reordered transfer book under both. Time is only a sampling schedule. There is no claim about changes in the service over time. Each transfer keeps the same link graph; the seven inputs do not represent seven independent tasks. Report literal importer admission, single-fence content, pair outcomes, and interruptions. Keep all blocks, with no early stop for success or failure.",
+  "collection_blocks": [
+    {
+      "not_before_utc": "2026-11-25T11:21:00+00:00",
+      "positions": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "not_before_utc": "2026-11-25T11:47:00+00:00",
+      "positions": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "not_before_utc": "2026-11-25T12:13:00+00:00",
+      "positions": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "not_before_utc": "2026-11-25T12:39:00+00:00",
+      "positions": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "not_before_utc": "2026-11-25T13:05:00+00:00",
+      "positions": [
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "not_before_utc": "2026-11-25T13:31:00+00:00",
+      "positions": [
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "not_before_utc": "2026-11-25T13:57:00+00:00",
+      "positions": [
+        25,
+        26,
+        27,
+        28
+      ]
+    }
+  ]
+}
