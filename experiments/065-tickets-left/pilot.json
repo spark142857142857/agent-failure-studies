@@ -1,0 +1,971 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "The event desk needs the number of tickets still available for sale. Give the remaining seat count in the LEFT, CENTER and RIGHT sections, plus the total for the whole room. Include all rows, even single seats. Return CSV with header left,center,right,total and one data row. Read only the supplied current inventory. No tools.",
+  "kind": "csv",
+  "cases": {
+    "show01-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "15",
+          "12",
+          "41"
+        ]
+      ],
+      "images": {
+        "maps/show01.png": "746838e21b578c1d1077c288ba838fcc6cbed984baa8857fe64a67adbd9a2f2a"
+      }
+    },
+    "show01-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "15",
+          "12",
+          "41"
+        ]
+      ],
+      "images": {
+        "maps/show01.png": "746838e21b578c1d1077c288ba838fcc6cbed984baa8857fe64a67adbd9a2f2a"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show01-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:open A7:open A5:open A3:open A1:taken | A101:taken A102:taken A103:open A104:open A105:taken | A2:taken A4:taken A6:open A8:taken A10:open\nB9:taken B7:taken B5:open B3:open B1:taken | B101:taken B102:taken B103:taken B104:open B105:open | B2:open B4:open B6:taken B8:taken B10:taken\nC9:taken C7:taken C5:open C3:open C1:taken | C101:taken C102:open C103:taken C104:open C105:taken | C2:open C4:taken C6:taken C8:open C10:taken\nD9:open D7:taken D5:open D3:taken D1:taken | D101:open D102:taken D103:taken D104:taken D105:open | D2:taken D4:taken D6:open D8:taken D10:open\nE9:taken E7:taken E5:open E3:open E1:taken | E101:open E102:open E103:taken E104:taken E105:taken | E2:taken E4:open E6:taken E8:open E10:taken\nF9:taken F7:taken F5:open F3:taken F1:open | F101:open F102:open F103:open F104:open F105:open | F2:taken F4:taken F6:open F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "15",
+          "12",
+          "41"
+        ]
+      ]
+    },
+    "show01-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:open A7:open A5:open A3:open A1:taken | A101:taken A102:taken A103:open A104:open A105:taken | A2:taken A4:taken A6:open A8:taken A10:open\nB9:taken B7:taken B5:open B3:open B1:taken | B101:taken B102:taken B103:taken B104:open B105:open | B2:open B4:open B6:taken B8:taken B10:taken\nC9:taken C7:taken C5:open C3:open C1:taken | C101:taken C102:open C103:taken C104:open C105:taken | C2:open C4:taken C6:taken C8:open C10:taken\nD9:open D7:taken D5:open D3:taken D1:taken | D101:open D102:taken D103:taken D104:taken D105:open | D2:taken D4:taken D6:open D8:taken D10:open\nE9:taken E7:taken E5:open E3:open E1:taken | E101:open E102:open E103:taken E104:taken E105:taken | E2:taken E4:open E6:taken E8:open E10:taken\nF9:taken F7:taken F5:open F3:taken F1:open | F101:open F102:open F103:open F104:open F105:open | F2:taken F4:taken F6:open F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "15",
+          "12",
+          "41"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show02-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "15",
+          "41"
+        ]
+      ],
+      "images": {
+        "maps/show02.png": "e721e0b47f388293cc8d4824df0260f6261006ff09afefcd72f46683b8d4a17b"
+      }
+    },
+    "show02-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "15",
+          "41"
+        ]
+      ],
+      "images": {
+        "maps/show02.png": "e721e0b47f388293cc8d4824df0260f6261006ff09afefcd72f46683b8d4a17b"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show02-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:taken A3:taken A1:open | A101:taken A102:open A103:taken A104:taken A105:open | A2:taken A4:taken A6:open A8:taken A10:open\nB9:taken B7:taken B5:open B3:taken B1:open | B101:taken B102:taken B103:taken B104:open B105:open | B2:open B4:open B6:taken B8:taken B10:taken\nC9:open C7:taken C5:taken C3:taken C1:open | C101:open C102:open C103:open C104:open C105:taken | C2:taken C4:taken C6:open C8:taken C10:open\nD9:open D7:taken D5:taken D3:open D1:taken | D101:open D102:taken D103:taken D104:taken D105:open | D2:open D4:open D6:taken D8:taken D10:taken\nE9:taken E7:open E5:taken E3:taken E1:open | E101:taken E102:taken E103:open E104:taken E105:open | E2:taken E4:taken E6:open E8:taken E10:open\nF9:open F7:taken F5:open F3:taken F1:taken | F101:taken F102:open F103:open F104:taken F105:taken | F2:open F4:open F6:open F8:open F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "15",
+          "41"
+        ]
+      ]
+    },
+    "show02-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:taken A3:taken A1:open | A101:taken A102:open A103:taken A104:taken A105:open | A2:taken A4:taken A6:open A8:taken A10:open\nB9:taken B7:taken B5:open B3:taken B1:open | B101:taken B102:taken B103:taken B104:open B105:open | B2:open B4:open B6:taken B8:taken B10:taken\nC9:open C7:taken C5:taken C3:taken C1:open | C101:open C102:open C103:open C104:open C105:taken | C2:taken C4:taken C6:open C8:taken C10:open\nD9:open D7:taken D5:taken D3:open D1:taken | D101:open D102:taken D103:taken D104:taken D105:open | D2:open D4:open D6:taken D8:taken D10:taken\nE9:taken E7:open E5:taken E3:taken E1:open | E101:taken E102:taken E103:open E104:taken E105:open | E2:taken E4:taken E6:open E8:taken E10:open\nF9:open F7:taken F5:open F3:taken F1:taken | F101:taken F102:open F103:open F104:taken F105:taken | F2:open F4:open F6:open F8:open F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "15",
+          "41"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show03-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "12",
+          "14",
+          "40"
+        ]
+      ],
+      "images": {
+        "maps/show03.png": "b751880202cd5111be1bfd82965725ba76f1067e5af28ab84018e7a79e38efbb"
+      }
+    },
+    "show03-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "12",
+          "14",
+          "40"
+        ]
+      ],
+      "images": {
+        "maps/show03.png": "b751880202cd5111be1bfd82965725ba76f1067e5af28ab84018e7a79e38efbb"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show03-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:open A3:taken A1:taken | A101:open A102:open A103:taken A104:taken A105:taken | A2:open A4:taken A6:taken A8:open A10:taken\nB9:open B7:open B5:taken B3:taken B1:taken | B101:taken B102:open B103:taken B104:taken B105:open | B2:taken B4:taken B6:open B8:open B10:taken\nC9:taken C7:open C5:taken C3:open C1:taken | C101:open C102:taken C103:taken C104:open C105:taken | C2:taken C4:taken C6:open C8:taken C10:open\nD9:open D7:taken D5:taken D3:open D1:taken | D101:open D102:open D103:taken D104:taken D105:taken | D2:taken D4:open D6:open D8:taken D10:taken\nE9:open E7:open E5:taken E3:taken E1:taken | E101:open E102:taken E103:taken E104:taken E105:open | E2:taken E4:open E6:open E8:open E10:open\nF9:open F7:open F5:open F3:taken F1:open | F101:open F102:open F103:taken F104:taken F105:taken | F2:taken F4:open F6:open F8:taken F10:taken",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "12",
+          "14",
+          "40"
+        ]
+      ]
+    },
+    "show03-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:open A3:taken A1:taken | A101:open A102:open A103:taken A104:taken A105:taken | A2:open A4:taken A6:taken A8:open A10:taken\nB9:open B7:open B5:taken B3:taken B1:taken | B101:taken B102:open B103:taken B104:taken B105:open | B2:taken B4:taken B6:open B8:open B10:taken\nC9:taken C7:open C5:taken C3:open C1:taken | C101:open C102:taken C103:taken C104:open C105:taken | C2:taken C4:taken C6:open C8:taken C10:open\nD9:open D7:taken D5:taken D3:open D1:taken | D101:open D102:open D103:taken D104:taken D105:taken | D2:taken D4:open D6:open D8:taken D10:taken\nE9:open E7:open E5:taken E3:taken E1:taken | E101:open E102:taken E103:taken E104:taken E105:open | E2:taken E4:open E6:open E8:open E10:open\nF9:open F7:open F5:open F3:taken F1:open | F101:open F102:open F103:taken F104:taken F105:taken | F2:taken F4:open F6:open F8:taken F10:taken",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "12",
+          "14",
+          "40"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show04-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ],
+      "images": {
+        "maps/show04.png": "3a484ba92dc3113abc309521236da43eb0a12774fe893ed877ec04291532b52f"
+      }
+    },
+    "show04-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ],
+      "images": {
+        "maps/show04.png": "3a484ba92dc3113abc309521236da43eb0a12774fe893ed877ec04291532b52f"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show04-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:open A7:taken A5:taken A3:taken A1:open | A101:open A102:taken A103:taken A104:taken A105:open | A2:open A4:taken A6:open A8:taken A10:taken\nB9:open B7:taken B5:taken B3:taken B1:open | B101:open B102:taken B103:open B104:taken B105:taken | B2:taken B4:open B6:taken B8:taken B10:open\nC9:open C7:taken C5:taken C3:taken C1:open | C101:open C102:taken C103:taken C104:open C105:taken | C2:taken C4:open C6:taken C8:open C10:taken\nD9:open D7:taken D5:open D3:taken D1:taken | D101:open D102:taken D103:taken D104:open D105:taken | D2:open D4:taken D6:open D8:taken D10:taken\nE9:open E7:taken E5:open E3:taken E1:taken | E101:open E102:open E103:taken E104:taken E105:taken | E2:open E4:taken E6:taken E8:taken E10:open\nF9:open F7:taken F5:taken F3:open F1:taken | F101:taken F102:open F103:taken F104:taken F105:open | F2:taken F4:open F6:taken F8:open F10:taken",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ]
+    },
+    "show04-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:open A7:taken A5:taken A3:taken A1:open | A101:open A102:taken A103:taken A104:taken A105:open | A2:open A4:taken A6:open A8:taken A10:taken\nB9:open B7:taken B5:taken B3:taken B1:open | B101:open B102:taken B103:open B104:taken B105:taken | B2:taken B4:open B6:taken B8:taken B10:open\nC9:open C7:taken C5:taken C3:taken C1:open | C101:open C102:taken C103:taken C104:open C105:taken | C2:taken C4:open C6:taken C8:open C10:taken\nD9:open D7:taken D5:open D3:taken D1:taken | D101:open D102:taken D103:taken D104:open D105:taken | D2:open D4:taken D6:open D8:taken D10:taken\nE9:open E7:taken E5:open E3:taken E1:taken | E101:open E102:open E103:taken E104:taken E105:taken | E2:open E4:taken E6:taken E8:taken E10:open\nF9:open F7:taken F5:taken F3:open F1:taken | F101:taken F102:open F103:taken F104:taken F105:open | F2:taken F4:open F6:taken F8:open F10:taken",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show05-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "12",
+          "14",
+          "39"
+        ]
+      ],
+      "images": {
+        "maps/show05.png": "72d61e659704035245c31136cac4f6172f12b5a15bb976f34f6da0092c0af393"
+      }
+    },
+    "show05-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "12",
+          "14",
+          "39"
+        ]
+      ],
+      "images": {
+        "maps/show05.png": "72d61e659704035245c31136cac4f6172f12b5a15bb976f34f6da0092c0af393"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show05-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:taken A3:open A1:taken | A101:taken A102:taken A103:open A104:taken A105:open | A2:taken A4:open A6:taken A8:open A10:taken\nB9:open B7:open B5:taken B3:taken B1:taken | B101:open B102:taken B103:open B104:taken B105:taken | B2:open B4:taken B6:taken B8:taken B10:open\nC9:taken C7:open C5:open C3:taken C1:taken | C101:taken C102:taken C103:taken C104:open C105:open | C2:taken C4:open C6:taken C8:taken C10:open\nD9:taken D7:taken D5:open D3:open D1:taken | D101:taken D102:taken D103:taken D104:open D105:open | D2:taken D4:open D6:taken D8:taken D10:open\nE9:open E7:taken E5:taken E3:taken E1:open | E101:taken E102:open E103:open E104:taken E105:taken | E2:open E4:taken E6:open E8:open E10:open\nF9:open F7:open F5:open F3:taken F1:taken | F101:open F102:taken F103:taken F104:taken F105:open | F2:taken F4:taken F6:taken F8:open F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "12",
+          "14",
+          "39"
+        ]
+      ]
+    },
+    "show05-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:taken A3:open A1:taken | A101:taken A102:taken A103:open A104:taken A105:open | A2:taken A4:open A6:taken A8:open A10:taken\nB9:open B7:open B5:taken B3:taken B1:taken | B101:open B102:taken B103:open B104:taken B105:taken | B2:open B4:taken B6:taken B8:taken B10:open\nC9:taken C7:open C5:open C3:taken C1:taken | C101:taken C102:taken C103:taken C104:open C105:open | C2:taken C4:open C6:taken C8:taken C10:open\nD9:taken D7:taken D5:open D3:open D1:taken | D101:taken D102:taken D103:taken D104:open D105:open | D2:taken D4:open D6:taken D8:taken D10:open\nE9:open E7:taken E5:taken E3:taken E1:open | E101:taken E102:open E103:open E104:taken E105:taken | E2:open E4:taken E6:open E8:open E10:open\nF9:open F7:open F5:open F3:taken F1:taken | F101:open F102:taken F103:taken F104:taken F105:open | F2:taken F4:taken F6:taken F8:open F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "12",
+          "14",
+          "39"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show06-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "14",
+          "12",
+          "39"
+        ]
+      ],
+      "images": {
+        "maps/show06.png": "8f9d2ff0b9535af497130f496565d628cdba64e8fd1e12b4a277072060e82093"
+      }
+    },
+    "show06-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "14",
+          "12",
+          "39"
+        ]
+      ],
+      "images": {
+        "maps/show06.png": "8f9d2ff0b9535af497130f496565d628cdba64e8fd1e12b4a277072060e82093"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show06-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:open A7:open A5:open A3:taken A1:taken | A101:taken A102:open A103:taken A104:open A105:taken | A2:open A4:taken A6:taken A8:taken A10:open\nB9:taken B7:taken B5:taken B3:open B1:open | B101:taken B102:open B103:taken B104:open B105:taken | B2:open B4:taken B6:taken B8:open B10:taken\nC9:open C7:taken C5:taken C3:taken C1:open | C101:taken C102:open C103:taken C104:open C105:taken | C2:open C4:open C6:taken C8:taken C10:taken\nD9:open D7:taken D5:open D3:taken D1:taken | D101:taken D102:open D103:taken D104:taken D105:open | D2:open D4:taken D6:open D8:taken D10:taken\nE9:taken E7:open E5:taken E3:taken E1:open | E101:taken E102:taken E103:taken E104:open E105:open | E2:open E4:taken E6:taken E8:taken E10:open\nF9:taken F7:taken F5:open F3:open F1:taken | F101:open F102:open F103:open F104:taken F105:open | F2:taken F4:open F6:taken F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "14",
+          "12",
+          "39"
+        ]
+      ]
+    },
+    "show06-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:open A7:open A5:open A3:taken A1:taken | A101:taken A102:open A103:taken A104:open A105:taken | A2:open A4:taken A6:taken A8:taken A10:open\nB9:taken B7:taken B5:taken B3:open B1:open | B101:taken B102:open B103:taken B104:open B105:taken | B2:open B4:taken B6:taken B8:open B10:taken\nC9:open C7:taken C5:taken C3:taken C1:open | C101:taken C102:open C103:taken C104:open C105:taken | C2:open C4:open C6:taken C8:taken C10:taken\nD9:open D7:taken D5:open D3:taken D1:taken | D101:taken D102:open D103:taken D104:taken D105:open | D2:open D4:taken D6:open D8:taken D10:taken\nE9:taken E7:open E5:taken E3:taken E1:open | E101:taken E102:taken E103:taken E104:open E105:open | E2:open E4:taken E6:taken E8:taken E10:open\nF9:taken F7:taken F5:open F3:open F1:taken | F101:open F102:open F103:open F104:taken F105:open | F2:taken F4:open F6:taken F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "14",
+          "12",
+          "39"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show07-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "13",
+          "39"
+        ]
+      ],
+      "images": {
+        "maps/show07.png": "7c2d18b5e4e93bbcc912182cda2e006afcea2f3edcab9e13d2ed5a72730bc115"
+      }
+    },
+    "show07-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "13",
+          "39"
+        ]
+      ],
+      "images": {
+        "maps/show07.png": "7c2d18b5e4e93bbcc912182cda2e006afcea2f3edcab9e13d2ed5a72730bc115"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show07-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:taken A3:open A1:taken | A101:open A102:open A103:taken A104:taken A105:taken | A2:taken A4:taken A6:taken A8:open A10:open\nB9:open B7:open B5:taken B3:taken B1:taken | B101:open B102:open B103:taken B104:taken B105:taken | B2:open B4:taken B6:open B8:taken B10:taken\nC9:taken C7:open C5:taken C3:taken C1:open | C101:open C102:taken C103:open C104:open C105:open | C2:open C4:taken C6:open C8:taken C10:taken\nD9:taken D7:taken D5:open D3:taken D1:open | D101:taken D102:taken D103:open D104:open D105:taken | D2:taken D4:open D6:open D8:taken D10:taken\nE9:taken E7:open E5:taken E3:taken E1:open | E101:open E102:taken E103:taken E104:open E105:taken | E2:open E4:taken E6:taken E8:open E10:taken\nF9:open F7:taken F5:open F3:taken F1:taken | F101:open F102:taken F103:taken F104:taken F105:open | F2:open F4:open F6:open F8:taken F10:taken",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "13",
+          "39"
+        ]
+      ]
+    },
+    "show07-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:taken A3:open A1:taken | A101:open A102:open A103:taken A104:taken A105:taken | A2:taken A4:taken A6:taken A8:open A10:open\nB9:open B7:open B5:taken B3:taken B1:taken | B101:open B102:open B103:taken B104:taken B105:taken | B2:open B4:taken B6:open B8:taken B10:taken\nC9:taken C7:open C5:taken C3:taken C1:open | C101:open C102:taken C103:open C104:open C105:open | C2:open C4:taken C6:open C8:taken C10:taken\nD9:taken D7:taken D5:open D3:taken D1:open | D101:taken D102:taken D103:open D104:open D105:taken | D2:taken D4:open D6:open D8:taken D10:taken\nE9:taken E7:open E5:taken E3:taken E1:open | E101:open E102:taken E103:taken E104:open E105:taken | E2:open E4:taken E6:taken E8:open E10:taken\nF9:open F7:taken F5:open F3:taken F1:taken | F101:open F102:taken F103:taken F104:taken F105:open | F2:open F4:open F6:open F8:taken F10:taken",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "13",
+          "39"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show08-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ],
+      "images": {
+        "maps/show08.png": "65131ebc71b85c44c4740442d5dbee1e4a183043b8cad28054c7a1002e67ea00"
+      }
+    },
+    "show08-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ],
+      "images": {
+        "maps/show08.png": "65131ebc71b85c44c4740442d5dbee1e4a183043b8cad28054c7a1002e67ea00"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show08-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:open A3:taken A1:taken | A101:open A102:taken A103:taken A104:taken A105:open | A2:taken A4:taken A6:open A8:open A10:taken\nB9:taken B7:open B5:open B3:taken B1:taken | B101:open B102:taken B103:taken B104:open B105:taken | B2:open B4:taken B6:open B8:taken B10:taken\nC9:open C7:taken C5:taken C3:open C1:taken | C101:open C102:taken C103:taken C104:taken C105:open | C2:open C4:taken C6:taken C8:taken C10:open\nD9:taken D7:open D5:taken D3:open D1:taken | D101:taken D102:open D103:open D104:taken D105:taken | D2:open D4:taken D6:taken D8:open D10:taken\nE9:open E7:taken E5:taken E3:taken E1:open | E101:taken E102:open E103:taken E104:open E105:taken | E2:taken E4:taken E6:open E8:taken E10:open\nF9:taken F7:taken F5:taken F3:open F1:open | F101:taken F102:open F103:open F104:taken F105:taken | F2:taken F4:taken F6:open F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ]
+    },
+    "show08-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:open A3:taken A1:taken | A101:open A102:taken A103:taken A104:taken A105:open | A2:taken A4:taken A6:open A8:open A10:taken\nB9:taken B7:open B5:open B3:taken B1:taken | B101:open B102:taken B103:taken B104:open B105:taken | B2:open B4:taken B6:open B8:taken B10:taken\nC9:open C7:taken C5:taken C3:open C1:taken | C101:open C102:taken C103:taken C104:taken C105:open | C2:open C4:taken C6:taken C8:taken C10:open\nD9:taken D7:open D5:taken D3:open D1:taken | D101:taken D102:open D103:open D104:taken D105:taken | D2:open D4:taken D6:taken D8:open D10:taken\nE9:open E7:taken E5:taken E3:taken E1:open | E101:taken E102:open E103:taken E104:open E105:taken | E2:taken E4:taken E6:open E8:taken E10:open\nF9:taken F7:taken F5:taken F3:open F1:open | F101:taken F102:open F103:open F104:taken F105:taken | F2:taken F4:taken F6:open F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show09-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "14",
+          "40"
+        ]
+      ],
+      "images": {
+        "maps/show09.png": "b54b3678d1ee44ee26da24d2befdd6f53ef8e7c1d40f64bf31fa3c77e0b56888"
+      }
+    },
+    "show09-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "14",
+          "40"
+        ]
+      ],
+      "images": {
+        "maps/show09.png": "b54b3678d1ee44ee26da24d2befdd6f53ef8e7c1d40f64bf31fa3c77e0b56888"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show09-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:open A7:taken A5:taken A3:taken A1:open | A101:taken A102:taken A103:open A104:open A105:taken | A2:open A4:taken A6:open A8:taken A10:taken\nB9:taken B7:taken B5:open B3:taken B1:open | B101:open B102:open B103:taken B104:taken B105:taken | B2:taken B4:taken B6:taken B8:open B10:open\nC9:open C7:open C5:taken C3:taken C1:taken | C101:open C102:open C103:open C104:open C105:taken | C2:open C4:taken C6:taken C8:open C10:taken\nD9:taken D7:taken D5:open D3:taken D1:open | D101:open D102:taken D103:open D104:taken D105:taken | D2:taken D4:taken D6:open D8:taken D10:open\nE9:taken E7:taken E5:open E3:taken E1:open | E101:taken E102:taken E103:open E104:taken E105:open | E2:taken E4:taken E6:open E8:open E10:taken\nF9:taken F7:open F5:open F3:taken F1:taken | F101:open F102:taken F103:open F104:taken F105:taken | F2:open F4:open F6:open F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "14",
+          "40"
+        ]
+      ]
+    },
+    "show09-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:open A7:taken A5:taken A3:taken A1:open | A101:taken A102:taken A103:open A104:open A105:taken | A2:open A4:taken A6:open A8:taken A10:taken\nB9:taken B7:taken B5:open B3:taken B1:open | B101:open B102:open B103:taken B104:taken B105:taken | B2:taken B4:taken B6:taken B8:open B10:open\nC9:open C7:open C5:taken C3:taken C1:taken | C101:open C102:open C103:open C104:open C105:taken | C2:open C4:taken C6:taken C8:open C10:taken\nD9:taken D7:taken D5:open D3:taken D1:open | D101:open D102:taken D103:open D104:taken D105:taken | D2:taken D4:taken D6:open D8:taken D10:open\nE9:taken E7:taken E5:open E3:taken E1:open | E101:taken E102:taken E103:open E104:taken E105:open | E2:taken E4:taken E6:open E8:open E10:taken\nF9:taken F7:open F5:open F3:taken F1:taken | F101:open F102:taken F103:open F104:taken F105:taken | F2:open F4:open F6:open F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "14",
+          "14",
+          "40"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show10-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "12",
+          "14",
+          "39"
+        ]
+      ],
+      "images": {
+        "maps/show10.png": "8ae1504e19d78033737a4811876dd8a8c2b78f1bb5cc9ebe483dd90a91333266"
+      }
+    },
+    "show10-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "12",
+          "14",
+          "39"
+        ]
+      ],
+      "images": {
+        "maps/show10.png": "8ae1504e19d78033737a4811876dd8a8c2b78f1bb5cc9ebe483dd90a91333266"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show10-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:taken A3:taken A1:open | A101:open A102:taken A103:taken A104:open A105:taken | A2:open A4:open A6:taken A8:taken A10:taken\nB9:taken B7:taken B5:open B3:open B1:taken | B101:taken B102:taken B103:open B104:open B105:taken | B2:taken B4:taken B6:taken B8:open B10:open\nC9:taken C7:taken C5:open C3:open C1:taken | C101:taken C102:open C103:taken C104:open C105:taken | C2:open C4:taken C6:taken C8:open C10:taken\nD9:open D7:taken D5:taken D3:open D1:taken | D101:taken D102:open D103:taken D104:open D105:taken | D2:taken D4:taken D6:taken D8:open D10:open\nE9:taken E7:open E5:taken E3:open E1:taken | E101:taken E102:taken E103:taken E104:open E105:open | E2:open E4:open E6:open E8:taken E10:open\nF9:open F7:open F5:open F3:taken F1:taken | F101:taken F102:open F103:taken F104:open F105:taken | F2:open F4:taken F6:open F8:taken F10:taken",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "12",
+          "14",
+          "39"
+        ]
+      ]
+    },
+    "show10-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:taken A3:taken A1:open | A101:open A102:taken A103:taken A104:open A105:taken | A2:open A4:open A6:taken A8:taken A10:taken\nB9:taken B7:taken B5:open B3:open B1:taken | B101:taken B102:taken B103:open B104:open B105:taken | B2:taken B4:taken B6:taken B8:open B10:open\nC9:taken C7:taken C5:open C3:open C1:taken | C101:taken C102:open C103:taken C104:open C105:taken | C2:open C4:taken C6:taken C8:open C10:taken\nD9:open D7:taken D5:taken D3:open D1:taken | D101:taken D102:open D103:taken D104:open D105:taken | D2:taken D4:taken D6:taken D8:open D10:open\nE9:taken E7:open E5:taken E3:open E1:taken | E101:taken E102:taken E103:taken E104:open E105:open | E2:open E4:open E6:open E8:taken E10:open\nF9:open F7:open F5:open F3:taken F1:taken | F101:taken F102:open F103:taken F104:open F105:taken | F2:open F4:taken F6:open F8:taken F10:taken",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "13",
+          "12",
+          "14",
+          "39"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show11-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "13",
+          "12",
+          "39"
+        ]
+      ],
+      "images": {
+        "maps/show11.png": "a873271c081a29748ed424d4db0a1ba1108ae79f49141c844666c899d9b88af1"
+      }
+    },
+    "show11-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "13",
+          "12",
+          "39"
+        ]
+      ],
+      "images": {
+        "maps/show11.png": "a873271c081a29748ed424d4db0a1ba1108ae79f49141c844666c899d9b88af1"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show11-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:open A3:open A1:open | A101:open A102:taken A103:taken A104:open A105:taken | A2:taken A4:taken A6:open A8:open A10:taken\nB9:taken B7:taken B5:taken B3:open B1:open | B101:open B102:open B103:taken B104:taken B105:taken | B2:taken B4:open B6:taken B8:taken B10:open\nC9:taken C7:open C5:open C3:taken C1:taken | C101:open C102:open C103:taken C104:taken C105:taken | C2:open C4:taken C6:taken C8:open C10:taken\nD9:taken D7:taken D5:open D3:taken D1:open | D101:taken D102:open D103:taken D104:open D105:taken | D2:open D4:taken D6:taken D8:taken D10:open\nE9:taken E7:open E5:taken E3:taken E1:open | E101:taken E102:open E103:open E104:taken E105:taken | E2:taken E4:taken E6:open E8:taken E10:open\nF9:open F7:taken F5:taken F3:taken F1:open | F101:open F102:open F103:open F104:taken F105:taken | F2:taken F4:taken F6:open F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "13",
+          "12",
+          "39"
+        ]
+      ]
+    },
+    "show11-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:taken A7:open A5:open A3:open A1:open | A101:open A102:taken A103:taken A104:open A105:taken | A2:taken A4:taken A6:open A8:open A10:taken\nB9:taken B7:taken B5:taken B3:open B1:open | B101:open B102:open B103:taken B104:taken B105:taken | B2:taken B4:open B6:taken B8:taken B10:open\nC9:taken C7:open C5:open C3:taken C1:taken | C101:open C102:open C103:taken C104:taken C105:taken | C2:open C4:taken C6:taken C8:open C10:taken\nD9:taken D7:taken D5:open D3:taken D1:open | D101:taken D102:open D103:taken D104:open D105:taken | D2:open D4:taken D6:taken D8:taken D10:open\nE9:taken E7:open E5:taken E3:taken E1:open | E101:taken E102:open E103:open E104:taken E105:taken | E2:taken E4:taken E6:open E8:taken E10:open\nF9:open F7:taken F5:taken F3:taken F1:open | F101:open F102:open F103:open F104:taken F105:taken | F2:taken F4:taken F6:open F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "14",
+          "13",
+          "12",
+          "39"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show12-image-ordinary": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ],
+      "images": {
+        "maps/show12.png": "8781fa3fac2bbe91eec89bae5d1e6522cde7b8cbfd6d99b485532133ad5c7293"
+      }
+    },
+    "show12-image-byrow": {
+      "input": "Use this booking map.",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ],
+      "images": {
+        "maps/show12.png": "8781fa3fac2bbe91eec89bae5d1e6522cde7b8cbfd6d99b485532133ad5c7293"
+      },
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    },
+    "show12-text-ordinary": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:open A7:taken A5:taken A3:open A1:taken | A101:taken A102:taken A103:open A104:open A105:taken | A2:open A4:taken A6:taken A8:open A10:taken\nB9:taken B7:taken B5:open B3:taken B1:open | B101:open B102:taken B103:open B104:taken B105:taken | B2:open B4:taken B6:taken B8:open B10:taken\nC9:taken C7:taken C5:taken C3:open C1:open | C101:taken C102:open C103:taken C104:open C105:taken | C2:taken C4:taken C6:open C8:taken C10:open\nD9:taken D7:taken D5:open D3:taken D1:open | D101:taken D102:open D103:open D104:taken D105:taken | D2:taken D4:taken D6:taken D8:open D10:open\nE9:taken E7:taken E5:open E3:taken E1:open | E101:open E102:taken E103:open E104:taken E105:taken | E2:taken E4:open E6:taken E8:open E10:taken\nF9:taken F7:open F5:open F3:taken F1:taken | F101:taken F102:open F103:open F104:taken F105:taken | F2:taken F4:taken F6:open F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ]
+    },
+    "show12-text-byrow": {
+      "input": "Stage is above A. Rows and section blocks below run left to right. Each entry is ticket:status.\nA9:open A7:taken A5:taken A3:open A1:taken | A101:taken A102:taken A103:open A104:open A105:taken | A2:open A4:taken A6:taken A8:open A10:taken\nB9:taken B7:taken B5:open B3:taken B1:open | B101:open B102:taken B103:open B104:taken B105:taken | B2:open B4:taken B6:taken B8:open B10:taken\nC9:taken C7:taken C5:taken C3:open C1:open | C101:taken C102:open C103:taken C104:open C105:taken | C2:taken C4:taken C6:open C8:taken C10:open\nD9:taken D7:taken D5:open D3:taken D1:open | D101:taken D102:open D103:open D104:taken D105:taken | D2:taken D4:taken D6:taken D8:open D10:open\nE9:taken E7:taken E5:open E3:taken E1:open | E101:open E102:taken E103:open E104:taken E105:taken | E2:taken E4:open E6:taken E8:open E10:taken\nF9:taken F7:open F5:open F3:taken F1:taken | F101:taken F102:open F103:open F104:taken F105:taken | F2:taken F4:taken F6:open F8:taken F10:open",
+      "expected": [
+        [
+          "left",
+          "center",
+          "right",
+          "total"
+        ],
+        [
+          "12",
+          "12",
+          "12",
+          "36"
+        ]
+      ],
+      "reminder": "Count each section separately in each row, then add the row counts and verify the total before sending the CSV."
+    }
+  },
+  "sequence": [
+    "show10-text-byrow",
+    "show10-image-ordinary",
+    "show08-text-byrow",
+    "show01-text-ordinary",
+    "show07-image-byrow",
+    "show12-text-byrow",
+    "show06-text-byrow",
+    "show01-image-ordinary",
+    "show03-image-byrow",
+    "show11-image-ordinary",
+    "show02-text-ordinary",
+    "show08-text-ordinary",
+    "show03-text-ordinary",
+    "show04-image-byrow",
+    "show10-text-ordinary",
+    "show02-text-byrow",
+    "show05-image-byrow",
+    "show12-image-byrow",
+    "show03-text-byrow",
+    "show10-image-byrow",
+    "show07-image-ordinary",
+    "show09-text-ordinary",
+    "show12-image-ordinary",
+    "show02-image-byrow",
+    "show01-text-byrow",
+    "show03-image-ordinary",
+    "show01-image-byrow",
+    "show06-text-ordinary",
+    "show05-text-byrow",
+    "show04-text-byrow",
+    "show06-image-ordinary",
+    "show04-image-ordinary",
+    "show05-image-ordinary",
+    "show11-image-byrow",
+    "show02-image-ordinary",
+    "show11-text-byrow",
+    "show07-text-byrow",
+    "show06-image-byrow",
+    "show09-text-byrow",
+    "show11-text-ordinary",
+    "show09-image-byrow",
+    "show08-image-byrow",
+    "show08-image-ordinary",
+    "show04-text-ordinary",
+    "show09-image-ordinary",
+    "show12-text-ordinary",
+    "show05-text-ordinary",
+    "show07-text-ordinary"
+  ],
+  "design": "Count all available tickets in the twelve previously registered 90-seat theatre inventories. The theatre images are byte-identical to study 059; the typed inventories are the same source strings. Cross presentation with a row-count reminder. Separate section errors, grand-total errors, internal arithmetic consistency and formatting. For the earliest two distinct layouts with a numerical miss, collect four fresh matched blocks of all four conditions. After observing a miss, test a remedy on separately registered fresh inventories. One conversation can yield four related values."
+}
