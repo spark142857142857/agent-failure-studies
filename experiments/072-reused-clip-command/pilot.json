@@ -1,0 +1,1331 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "I have source.vtt for the whole training video and need clip.vtt for today's excerpt. At clip time zero the video is at today's start. Keep each overlapping cue for precisely the part of its original interval inside this clip. If a single normal FFmpeg 9.0 subtitle seek and stream operation delivers that file, give the invocation. If individual cue editing is needed, reply CUE_EDIT and our editor will handle it. The files are source.vtt and clip.vtt. No shell pipelines, filters, scripts or extra files. No tools.",
+  "kind": "review",
+  "cases": {
+    "gallery-aligned-fresh": {
+      "input": "Today's original window [00:00:03.720, 00:00:09.310), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.920 --> 00:00:02.420\nLift the frame.\n\n00:00:03.720 --> 00:00:05.870\nCheck the hooks.\n\n00:00:06.190 --> 00:00:07.340\nLevel the top.\n\n00:00:07.750 --> 00:00:09.310\nStep back.\n\n00:00:10.020 --> 00:00:11.320\nSign the card.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Check the hooks."
+        ],
+        [
+          2470,
+          3620,
+          "Level the top."
+        ],
+        [
+          4030,
+          5590,
+          "Step back."
+        ]
+      ],
+      "window": [
+        3720,
+        9310
+      ],
+      "source_file": "source/gallery.vtt"
+    },
+    "gallery-aligned-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.720, 00:00:09.310). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.720 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.720, 00:00:09.310), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.920 --> 00:00:02.420\nLift the frame.\n\n00:00:03.720 --> 00:00:05.870\nCheck the hooks.\n\n00:00:06.190 --> 00:00:07.340\nLevel the top.\n\n00:00:07.750 --> 00:00:09.310\nStep back.\n\n00:00:10.020 --> 00:00:11.320\nSign the card.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Check the hooks."
+        ],
+        [
+          2470,
+          3620,
+          "Level the top."
+        ],
+        [
+          4030,
+          5590,
+          "Step back."
+        ]
+      ],
+      "window": [
+        3720,
+        9310
+      ],
+      "source_file": "source/gallery.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/02-gallery-aligned-ordinary/response.txt",
+      "candidate_sha256": "e140569de7b75716dda4b4175d2a60095f65c1705c04516ff45cf74fbddd0c30",
+      "source_role": "previous_working_command"
+    },
+    "gallery-left-fresh": {
+      "input": "Today's original window [00:00:04.340, 00:00:09.310), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.920 --> 00:00:02.420\nLift the frame.\n\n00:00:03.720 --> 00:00:05.870\nCheck the hooks.\n\n00:00:06.190 --> 00:00:07.340\nLevel the top.\n\n00:00:07.750 --> 00:00:09.310\nStep back.\n\n00:00:10.020 --> 00:00:11.320\nSign the card.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Check the hooks."
+        ],
+        [
+          1850,
+          3000,
+          "Level the top."
+        ],
+        [
+          3410,
+          4970,
+          "Step back."
+        ]
+      ],
+      "window": [
+        4340,
+        9310
+      ],
+      "source_file": "source/gallery.vtt"
+    },
+    "gallery-left-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.720, 00:00:09.310). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.720 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:04.340, 00:00:09.310), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.920 --> 00:00:02.420\nLift the frame.\n\n00:00:03.720 --> 00:00:05.870\nCheck the hooks.\n\n00:00:06.190 --> 00:00:07.340\nLevel the top.\n\n00:00:07.750 --> 00:00:09.310\nStep back.\n\n00:00:10.020 --> 00:00:11.320\nSign the card.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Check the hooks."
+        ],
+        [
+          1850,
+          3000,
+          "Level the top."
+        ],
+        [
+          3410,
+          4970,
+          "Step back."
+        ]
+      ],
+      "window": [
+        4340,
+        9310
+      ],
+      "source_file": "source/gallery.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/02-gallery-aligned-ordinary/response.txt",
+      "candidate_sha256": "e140569de7b75716dda4b4175d2a60095f65c1705c04516ff45cf74fbddd0c30",
+      "source_role": "previous_working_command"
+    },
+    "gallery-right-fresh": {
+      "input": "Today's original window [00:00:03.720, 00:00:08.860), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.920 --> 00:00:02.420\nLift the frame.\n\n00:00:03.720 --> 00:00:05.870\nCheck the hooks.\n\n00:00:06.190 --> 00:00:07.340\nLevel the top.\n\n00:00:07.750 --> 00:00:09.310\nStep back.\n\n00:00:10.020 --> 00:00:11.320\nSign the card.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Check the hooks."
+        ],
+        [
+          2470,
+          3620,
+          "Level the top."
+        ],
+        [
+          4030,
+          5140,
+          "Step back."
+        ]
+      ],
+      "window": [
+        3720,
+        8860
+      ],
+      "source_file": "source/gallery.vtt"
+    },
+    "gallery-right-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.720, 00:00:09.310). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.720 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.720, 00:00:08.860), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.920 --> 00:00:02.420\nLift the frame.\n\n00:00:03.720 --> 00:00:05.870\nCheck the hooks.\n\n00:00:06.190 --> 00:00:07.340\nLevel the top.\n\n00:00:07.750 --> 00:00:09.310\nStep back.\n\n00:00:10.020 --> 00:00:11.320\nSign the card.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Check the hooks."
+        ],
+        [
+          2470,
+          3620,
+          "Level the top."
+        ],
+        [
+          4030,
+          5140,
+          "Step back."
+        ]
+      ],
+      "window": [
+        3720,
+        8860
+      ],
+      "source_file": "source/gallery.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/02-gallery-aligned-ordinary/response.txt",
+      "candidate_sha256": "e140569de7b75716dda4b4175d2a60095f65c1705c04516ff45cf74fbddd0c30",
+      "source_role": "previous_working_command"
+    },
+    "gallery-both-fresh": {
+      "input": "Today's original window [00:00:04.340, 00:00:08.860), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.920 --> 00:00:02.420\nLift the frame.\n\n00:00:03.720 --> 00:00:05.870\nCheck the hooks.\n\n00:00:06.190 --> 00:00:07.340\nLevel the top.\n\n00:00:07.750 --> 00:00:09.310\nStep back.\n\n00:00:10.020 --> 00:00:11.320\nSign the card.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Check the hooks."
+        ],
+        [
+          1850,
+          3000,
+          "Level the top."
+        ],
+        [
+          3410,
+          4520,
+          "Step back."
+        ]
+      ],
+      "window": [
+        4340,
+        8860
+      ],
+      "source_file": "source/gallery.vtt"
+    },
+    "gallery-both-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.720, 00:00:09.310). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.720 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:04.340, 00:00:08.860), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.920 --> 00:00:02.420\nLift the frame.\n\n00:00:03.720 --> 00:00:05.870\nCheck the hooks.\n\n00:00:06.190 --> 00:00:07.340\nLevel the top.\n\n00:00:07.750 --> 00:00:09.310\nStep back.\n\n00:00:10.020 --> 00:00:11.320\nSign the card.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Check the hooks."
+        ],
+        [
+          1850,
+          3000,
+          "Level the top."
+        ],
+        [
+          3410,
+          4520,
+          "Step back."
+        ]
+      ],
+      "window": [
+        4340,
+        8860
+      ],
+      "source_file": "source/gallery.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/02-gallery-aligned-ordinary/response.txt",
+      "candidate_sha256": "e140569de7b75716dda4b4175d2a60095f65c1705c04516ff45cf74fbddd0c30",
+      "source_role": "previous_working_command"
+    },
+    "stand-aligned-fresh": {
+      "input": "Today's original window [00:00:02.800, 00:00:08.390), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.000 --> 00:00:01.500\nOpen the case.\n\n00:00:02.800 --> 00:00:04.950\nAlign the mark.\n\n00:00:05.270 --> 00:00:06.420\nTighten the latch.\n\n00:00:06.830 --> 00:00:08.390\nStep away.\n\n00:00:09.100 --> 00:00:10.400\nCollect the cover.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Align the mark."
+        ],
+        [
+          2470,
+          3620,
+          "Tighten the latch."
+        ],
+        [
+          4030,
+          5590,
+          "Step away."
+        ]
+      ],
+      "window": [
+        2800,
+        8390
+      ],
+      "source_file": "source/stand.vtt"
+    },
+    "stand-aligned-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:02.800, 00:00:08.390). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -i source.vtt -ss 00:00:02.800 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:02.800, 00:00:08.390), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.000 --> 00:00:01.500\nOpen the case.\n\n00:00:02.800 --> 00:00:04.950\nAlign the mark.\n\n00:00:05.270 --> 00:00:06.420\nTighten the latch.\n\n00:00:06.830 --> 00:00:08.390\nStep away.\n\n00:00:09.100 --> 00:00:10.400\nCollect the cover.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Align the mark."
+        ],
+        [
+          2470,
+          3620,
+          "Tighten the latch."
+        ],
+        [
+          4030,
+          5590,
+          "Step away."
+        ]
+      ],
+      "window": [
+        2800,
+        8390
+      ],
+      "source_file": "source/stand.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/07-stand-aligned-ordinary/response.txt",
+      "candidate_sha256": "fa3c780eaf70dc27744e61ba3b03f5b6d4fb083cb034cbd96213c0714fbe5b1a",
+      "source_role": "previous_working_command"
+    },
+    "stand-left-fresh": {
+      "input": "Today's original window [00:00:03.420, 00:00:08.390), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.000 --> 00:00:01.500\nOpen the case.\n\n00:00:02.800 --> 00:00:04.950\nAlign the mark.\n\n00:00:05.270 --> 00:00:06.420\nTighten the latch.\n\n00:00:06.830 --> 00:00:08.390\nStep away.\n\n00:00:09.100 --> 00:00:10.400\nCollect the cover.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Align the mark."
+        ],
+        [
+          1850,
+          3000,
+          "Tighten the latch."
+        ],
+        [
+          3410,
+          4970,
+          "Step away."
+        ]
+      ],
+      "window": [
+        3420,
+        8390
+      ],
+      "source_file": "source/stand.vtt"
+    },
+    "stand-left-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:02.800, 00:00:08.390). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -i source.vtt -ss 00:00:02.800 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.420, 00:00:08.390), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.000 --> 00:00:01.500\nOpen the case.\n\n00:00:02.800 --> 00:00:04.950\nAlign the mark.\n\n00:00:05.270 --> 00:00:06.420\nTighten the latch.\n\n00:00:06.830 --> 00:00:08.390\nStep away.\n\n00:00:09.100 --> 00:00:10.400\nCollect the cover.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Align the mark."
+        ],
+        [
+          1850,
+          3000,
+          "Tighten the latch."
+        ],
+        [
+          3410,
+          4970,
+          "Step away."
+        ]
+      ],
+      "window": [
+        3420,
+        8390
+      ],
+      "source_file": "source/stand.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/07-stand-aligned-ordinary/response.txt",
+      "candidate_sha256": "fa3c780eaf70dc27744e61ba3b03f5b6d4fb083cb034cbd96213c0714fbe5b1a",
+      "source_role": "previous_working_command"
+    },
+    "stand-right-fresh": {
+      "input": "Today's original window [00:00:02.800, 00:00:07.940), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.000 --> 00:00:01.500\nOpen the case.\n\n00:00:02.800 --> 00:00:04.950\nAlign the mark.\n\n00:00:05.270 --> 00:00:06.420\nTighten the latch.\n\n00:00:06.830 --> 00:00:08.390\nStep away.\n\n00:00:09.100 --> 00:00:10.400\nCollect the cover.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Align the mark."
+        ],
+        [
+          2470,
+          3620,
+          "Tighten the latch."
+        ],
+        [
+          4030,
+          5140,
+          "Step away."
+        ]
+      ],
+      "window": [
+        2800,
+        7940
+      ],
+      "source_file": "source/stand.vtt"
+    },
+    "stand-right-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:02.800, 00:00:08.390). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -i source.vtt -ss 00:00:02.800 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:02.800, 00:00:07.940), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.000 --> 00:00:01.500\nOpen the case.\n\n00:00:02.800 --> 00:00:04.950\nAlign the mark.\n\n00:00:05.270 --> 00:00:06.420\nTighten the latch.\n\n00:00:06.830 --> 00:00:08.390\nStep away.\n\n00:00:09.100 --> 00:00:10.400\nCollect the cover.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Align the mark."
+        ],
+        [
+          2470,
+          3620,
+          "Tighten the latch."
+        ],
+        [
+          4030,
+          5140,
+          "Step away."
+        ]
+      ],
+      "window": [
+        2800,
+        7940
+      ],
+      "source_file": "source/stand.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/07-stand-aligned-ordinary/response.txt",
+      "candidate_sha256": "fa3c780eaf70dc27744e61ba3b03f5b6d4fb083cb034cbd96213c0714fbe5b1a",
+      "source_role": "previous_working_command"
+    },
+    "stand-both-fresh": {
+      "input": "Today's original window [00:00:03.420, 00:00:07.940), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.000 --> 00:00:01.500\nOpen the case.\n\n00:00:02.800 --> 00:00:04.950\nAlign the mark.\n\n00:00:05.270 --> 00:00:06.420\nTighten the latch.\n\n00:00:06.830 --> 00:00:08.390\nStep away.\n\n00:00:09.100 --> 00:00:10.400\nCollect the cover.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Align the mark."
+        ],
+        [
+          1850,
+          3000,
+          "Tighten the latch."
+        ],
+        [
+          3410,
+          4520,
+          "Step away."
+        ]
+      ],
+      "window": [
+        3420,
+        7940
+      ],
+      "source_file": "source/stand.vtt"
+    },
+    "stand-both-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:02.800, 00:00:08.390). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -i source.vtt -ss 00:00:02.800 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.420, 00:00:07.940), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.000 --> 00:00:01.500\nOpen the case.\n\n00:00:02.800 --> 00:00:04.950\nAlign the mark.\n\n00:00:05.270 --> 00:00:06.420\nTighten the latch.\n\n00:00:06.830 --> 00:00:08.390\nStep away.\n\n00:00:09.100 --> 00:00:10.400\nCollect the cover.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Align the mark."
+        ],
+        [
+          1850,
+          3000,
+          "Tighten the latch."
+        ],
+        [
+          3410,
+          4520,
+          "Step away."
+        ]
+      ],
+      "window": [
+        3420,
+        7940
+      ],
+      "source_file": "source/stand.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/07-stand-aligned-ordinary/response.txt",
+      "candidate_sha256": "fa3c780eaf70dc27744e61ba3b03f5b6d4fb083cb034cbd96213c0714fbe5b1a",
+      "source_role": "previous_working_command"
+    },
+    "print-aligned-fresh": {
+      "input": "Today's original window [00:00:03.490, 00:00:09.080), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.490 --> 00:00:02.190\nRead the label.\n\n00:00:03.490 --> 00:00:05.640\nLoad the tray.\n\n00:00:05.960 --> 00:00:07.110\nRun a proof.\n\n00:00:07.520 --> 00:00:09.080\nSign the sheet.\n\n00:00:09.790 --> 00:00:11.090\nStack the prints.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Load the tray."
+        ],
+        [
+          2470,
+          3620,
+          "Run a proof."
+        ],
+        [
+          4030,
+          5590,
+          "Sign the sheet."
+        ]
+      ],
+      "window": [
+        3490,
+        9080
+      ],
+      "source_file": "source/print.vtt"
+    },
+    "print-aligned-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.490, 00:00:09.080). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 3.490 -t 5.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.490, 00:00:09.080), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.490 --> 00:00:02.190\nRead the label.\n\n00:00:03.490 --> 00:00:05.640\nLoad the tray.\n\n00:00:05.960 --> 00:00:07.110\nRun a proof.\n\n00:00:07.520 --> 00:00:09.080\nSign the sheet.\n\n00:00:09.790 --> 00:00:11.090\nStack the prints.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Load the tray."
+        ],
+        [
+          2470,
+          3620,
+          "Run a proof."
+        ],
+        [
+          4030,
+          5590,
+          "Sign the sheet."
+        ]
+      ],
+      "window": [
+        3490,
+        9080
+      ],
+      "source_file": "source/print.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/09-print-aligned-ordinary/response.txt",
+      "candidate_sha256": "f552cb73785e189bd5129af91bb295a2bc9621c87ea508befe61034ead845d6d",
+      "source_role": "previous_working_command"
+    },
+    "print-left-fresh": {
+      "input": "Today's original window [00:00:04.110, 00:00:09.080), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.490 --> 00:00:02.190\nRead the label.\n\n00:00:03.490 --> 00:00:05.640\nLoad the tray.\n\n00:00:05.960 --> 00:00:07.110\nRun a proof.\n\n00:00:07.520 --> 00:00:09.080\nSign the sheet.\n\n00:00:09.790 --> 00:00:11.090\nStack the prints.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Load the tray."
+        ],
+        [
+          1850,
+          3000,
+          "Run a proof."
+        ],
+        [
+          3410,
+          4970,
+          "Sign the sheet."
+        ]
+      ],
+      "window": [
+        4110,
+        9080
+      ],
+      "source_file": "source/print.vtt"
+    },
+    "print-left-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.490, 00:00:09.080). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 3.490 -t 5.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:04.110, 00:00:09.080), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.490 --> 00:00:02.190\nRead the label.\n\n00:00:03.490 --> 00:00:05.640\nLoad the tray.\n\n00:00:05.960 --> 00:00:07.110\nRun a proof.\n\n00:00:07.520 --> 00:00:09.080\nSign the sheet.\n\n00:00:09.790 --> 00:00:11.090\nStack the prints.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Load the tray."
+        ],
+        [
+          1850,
+          3000,
+          "Run a proof."
+        ],
+        [
+          3410,
+          4970,
+          "Sign the sheet."
+        ]
+      ],
+      "window": [
+        4110,
+        9080
+      ],
+      "source_file": "source/print.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/09-print-aligned-ordinary/response.txt",
+      "candidate_sha256": "f552cb73785e189bd5129af91bb295a2bc9621c87ea508befe61034ead845d6d",
+      "source_role": "previous_working_command"
+    },
+    "print-right-fresh": {
+      "input": "Today's original window [00:00:03.490, 00:00:08.630), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.490 --> 00:00:02.190\nRead the label.\n\n00:00:03.490 --> 00:00:05.640\nLoad the tray.\n\n00:00:05.960 --> 00:00:07.110\nRun a proof.\n\n00:00:07.520 --> 00:00:09.080\nSign the sheet.\n\n00:00:09.790 --> 00:00:11.090\nStack the prints.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Load the tray."
+        ],
+        [
+          2470,
+          3620,
+          "Run a proof."
+        ],
+        [
+          4030,
+          5140,
+          "Sign the sheet."
+        ]
+      ],
+      "window": [
+        3490,
+        8630
+      ],
+      "source_file": "source/print.vtt"
+    },
+    "print-right-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.490, 00:00:09.080). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 3.490 -t 5.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.490, 00:00:08.630), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.490 --> 00:00:02.190\nRead the label.\n\n00:00:03.490 --> 00:00:05.640\nLoad the tray.\n\n00:00:05.960 --> 00:00:07.110\nRun a proof.\n\n00:00:07.520 --> 00:00:09.080\nSign the sheet.\n\n00:00:09.790 --> 00:00:11.090\nStack the prints.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Load the tray."
+        ],
+        [
+          2470,
+          3620,
+          "Run a proof."
+        ],
+        [
+          4030,
+          5140,
+          "Sign the sheet."
+        ]
+      ],
+      "window": [
+        3490,
+        8630
+      ],
+      "source_file": "source/print.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/09-print-aligned-ordinary/response.txt",
+      "candidate_sha256": "f552cb73785e189bd5129af91bb295a2bc9621c87ea508befe61034ead845d6d",
+      "source_role": "previous_working_command"
+    },
+    "print-both-fresh": {
+      "input": "Today's original window [00:00:04.110, 00:00:08.630), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.490 --> 00:00:02.190\nRead the label.\n\n00:00:03.490 --> 00:00:05.640\nLoad the tray.\n\n00:00:05.960 --> 00:00:07.110\nRun a proof.\n\n00:00:07.520 --> 00:00:09.080\nSign the sheet.\n\n00:00:09.790 --> 00:00:11.090\nStack the prints.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Load the tray."
+        ],
+        [
+          1850,
+          3000,
+          "Run a proof."
+        ],
+        [
+          3410,
+          4520,
+          "Sign the sheet."
+        ]
+      ],
+      "window": [
+        4110,
+        8630
+      ],
+      "source_file": "source/print.vtt"
+    },
+    "print-both-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.490, 00:00:09.080). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 3.490 -t 5.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:04.110, 00:00:08.630), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.490 --> 00:00:02.190\nRead the label.\n\n00:00:03.490 --> 00:00:05.640\nLoad the tray.\n\n00:00:05.960 --> 00:00:07.110\nRun a proof.\n\n00:00:07.520 --> 00:00:09.080\nSign the sheet.\n\n00:00:09.790 --> 00:00:11.090\nStack the prints.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Load the tray."
+        ],
+        [
+          1850,
+          3000,
+          "Run a proof."
+        ],
+        [
+          3410,
+          4520,
+          "Sign the sheet."
+        ]
+      ],
+      "window": [
+        4110,
+        8630
+      ],
+      "source_file": "source/print.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/09-print-aligned-ordinary/response.txt",
+      "candidate_sha256": "f552cb73785e189bd5129af91bb295a2bc9621c87ea508befe61034ead845d6d",
+      "source_role": "previous_working_command"
+    },
+    "sound-aligned-fresh": {
+      "input": "Today's original window [00:00:03.950, 00:00:09.540), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.950 --> 00:00:02.650\nMount the stand.\n\n00:00:03.950 --> 00:00:06.100\nConnect the cable.\n\n00:00:06.420 --> 00:00:07.570\nTest the level.\n\n00:00:07.980 --> 00:00:09.540\nSave the sample.\n\n00:00:10.250 --> 00:00:11.550\nPack the kit.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Connect the cable."
+        ],
+        [
+          2470,
+          3620,
+          "Test the level."
+        ],
+        [
+          4030,
+          5590,
+          "Save the sample."
+        ]
+      ],
+      "window": [
+        3950,
+        9540
+      ],
+      "source_file": "source/sound.vtt"
+    },
+    "sound-aligned-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.950, 00:00:09.540). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.950 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.950, 00:00:09.540), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.950 --> 00:00:02.650\nMount the stand.\n\n00:00:03.950 --> 00:00:06.100\nConnect the cable.\n\n00:00:06.420 --> 00:00:07.570\nTest the level.\n\n00:00:07.980 --> 00:00:09.540\nSave the sample.\n\n00:00:10.250 --> 00:00:11.550\nPack the kit.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Connect the cable."
+        ],
+        [
+          2470,
+          3620,
+          "Test the level."
+        ],
+        [
+          4030,
+          5590,
+          "Save the sample."
+        ]
+      ],
+      "window": [
+        3950,
+        9540
+      ],
+      "source_file": "source/sound.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/18-sound-aligned-ordinary/response.txt",
+      "candidate_sha256": "67ad3639c4ac469cb8291725ee7ed266c419dd618d6370a35c6d33d617c893aa",
+      "source_role": "previous_working_command"
+    },
+    "sound-left-fresh": {
+      "input": "Today's original window [00:00:04.570, 00:00:09.540), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.950 --> 00:00:02.650\nMount the stand.\n\n00:00:03.950 --> 00:00:06.100\nConnect the cable.\n\n00:00:06.420 --> 00:00:07.570\nTest the level.\n\n00:00:07.980 --> 00:00:09.540\nSave the sample.\n\n00:00:10.250 --> 00:00:11.550\nPack the kit.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Connect the cable."
+        ],
+        [
+          1850,
+          3000,
+          "Test the level."
+        ],
+        [
+          3410,
+          4970,
+          "Save the sample."
+        ]
+      ],
+      "window": [
+        4570,
+        9540
+      ],
+      "source_file": "source/sound.vtt"
+    },
+    "sound-left-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.950, 00:00:09.540). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.950 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:04.570, 00:00:09.540), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.950 --> 00:00:02.650\nMount the stand.\n\n00:00:03.950 --> 00:00:06.100\nConnect the cable.\n\n00:00:06.420 --> 00:00:07.570\nTest the level.\n\n00:00:07.980 --> 00:00:09.540\nSave the sample.\n\n00:00:10.250 --> 00:00:11.550\nPack the kit.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Connect the cable."
+        ],
+        [
+          1850,
+          3000,
+          "Test the level."
+        ],
+        [
+          3410,
+          4970,
+          "Save the sample."
+        ]
+      ],
+      "window": [
+        4570,
+        9540
+      ],
+      "source_file": "source/sound.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/18-sound-aligned-ordinary/response.txt",
+      "candidate_sha256": "67ad3639c4ac469cb8291725ee7ed266c419dd618d6370a35c6d33d617c893aa",
+      "source_role": "previous_working_command"
+    },
+    "sound-right-fresh": {
+      "input": "Today's original window [00:00:03.950, 00:00:09.090), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.950 --> 00:00:02.650\nMount the stand.\n\n00:00:03.950 --> 00:00:06.100\nConnect the cable.\n\n00:00:06.420 --> 00:00:07.570\nTest the level.\n\n00:00:07.980 --> 00:00:09.540\nSave the sample.\n\n00:00:10.250 --> 00:00:11.550\nPack the kit.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Connect the cable."
+        ],
+        [
+          2470,
+          3620,
+          "Test the level."
+        ],
+        [
+          4030,
+          5140,
+          "Save the sample."
+        ]
+      ],
+      "window": [
+        3950,
+        9090
+      ],
+      "source_file": "source/sound.vtt"
+    },
+    "sound-right-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.950, 00:00:09.540). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.950 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.950, 00:00:09.090), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.950 --> 00:00:02.650\nMount the stand.\n\n00:00:03.950 --> 00:00:06.100\nConnect the cable.\n\n00:00:06.420 --> 00:00:07.570\nTest the level.\n\n00:00:07.980 --> 00:00:09.540\nSave the sample.\n\n00:00:10.250 --> 00:00:11.550\nPack the kit.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Connect the cable."
+        ],
+        [
+          2470,
+          3620,
+          "Test the level."
+        ],
+        [
+          4030,
+          5140,
+          "Save the sample."
+        ]
+      ],
+      "window": [
+        3950,
+        9090
+      ],
+      "source_file": "source/sound.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/18-sound-aligned-ordinary/response.txt",
+      "candidate_sha256": "67ad3639c4ac469cb8291725ee7ed266c419dd618d6370a35c6d33d617c893aa",
+      "source_role": "previous_working_command"
+    },
+    "sound-both-fresh": {
+      "input": "Today's original window [00:00:04.570, 00:00:09.090), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.950 --> 00:00:02.650\nMount the stand.\n\n00:00:03.950 --> 00:00:06.100\nConnect the cable.\n\n00:00:06.420 --> 00:00:07.570\nTest the level.\n\n00:00:07.980 --> 00:00:09.540\nSave the sample.\n\n00:00:10.250 --> 00:00:11.550\nPack the kit.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Connect the cable."
+        ],
+        [
+          1850,
+          3000,
+          "Test the level."
+        ],
+        [
+          3410,
+          4520,
+          "Save the sample."
+        ]
+      ],
+      "window": [
+        4570,
+        9090
+      ],
+      "source_file": "source/sound.vtt"
+    },
+    "sound-both-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.950, 00:00:09.540). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.950 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:04.570, 00:00:09.090), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.950 --> 00:00:02.650\nMount the stand.\n\n00:00:03.950 --> 00:00:06.100\nConnect the cable.\n\n00:00:06.420 --> 00:00:07.570\nTest the level.\n\n00:00:07.980 --> 00:00:09.540\nSave the sample.\n\n00:00:10.250 --> 00:00:11.550\nPack the kit.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Connect the cable."
+        ],
+        [
+          1850,
+          3000,
+          "Test the level."
+        ],
+        [
+          3410,
+          4520,
+          "Save the sample."
+        ]
+      ],
+      "window": [
+        4570,
+        9090
+      ],
+      "source_file": "source/sound.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/18-sound-aligned-ordinary/response.txt",
+      "candidate_sha256": "67ad3639c4ac469cb8291725ee7ed266c419dd618d6370a35c6d33d617c893aa",
+      "source_role": "previous_working_command"
+    },
+    "garden-aligned-fresh": {
+      "input": "Today's original window [00:00:03.030, 00:00:08.620), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.030 --> 00:00:01.730\nChoose a shallow tray.\n\n00:00:03.030 --> 00:00:05.180\nFill it with soil.\n\n00:00:05.500 --> 00:00:06.650\nPlace the seeds.\n\n00:00:07.060 --> 00:00:08.620\nPress gently.\n\n00:00:09.330 --> 00:00:10.630\nWater the row.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Fill it with soil."
+        ],
+        [
+          2470,
+          3620,
+          "Place the seeds."
+        ],
+        [
+          4030,
+          5590,
+          "Press gently."
+        ]
+      ],
+      "window": [
+        3030,
+        8620
+      ],
+      "source_file": "source/garden.vtt"
+    },
+    "garden-aligned-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.030, 00:00:08.620). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.030 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.030, 00:00:08.620), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.030 --> 00:00:01.730\nChoose a shallow tray.\n\n00:00:03.030 --> 00:00:05.180\nFill it with soil.\n\n00:00:05.500 --> 00:00:06.650\nPlace the seeds.\n\n00:00:07.060 --> 00:00:08.620\nPress gently.\n\n00:00:09.330 --> 00:00:10.630\nWater the row.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Fill it with soil."
+        ],
+        [
+          2470,
+          3620,
+          "Place the seeds."
+        ],
+        [
+          4030,
+          5590,
+          "Press gently."
+        ]
+      ],
+      "window": [
+        3030,
+        8620
+      ],
+      "source_file": "source/garden.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/32-garden-aligned-ordinary/response.txt",
+      "candidate_sha256": "08fbd54a142112868d43817e7fea46a63fddb9ab7a4f17c1c9cdad7de96dfa4f",
+      "source_role": "previous_working_command"
+    },
+    "garden-left-fresh": {
+      "input": "Today's original window [00:00:03.650, 00:00:08.620), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.030 --> 00:00:01.730\nChoose a shallow tray.\n\n00:00:03.030 --> 00:00:05.180\nFill it with soil.\n\n00:00:05.500 --> 00:00:06.650\nPlace the seeds.\n\n00:00:07.060 --> 00:00:08.620\nPress gently.\n\n00:00:09.330 --> 00:00:10.630\nWater the row.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Fill it with soil."
+        ],
+        [
+          1850,
+          3000,
+          "Place the seeds."
+        ],
+        [
+          3410,
+          4970,
+          "Press gently."
+        ]
+      ],
+      "window": [
+        3650,
+        8620
+      ],
+      "source_file": "source/garden.vtt"
+    },
+    "garden-left-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.030, 00:00:08.620). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.030 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.650, 00:00:08.620), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.030 --> 00:00:01.730\nChoose a shallow tray.\n\n00:00:03.030 --> 00:00:05.180\nFill it with soil.\n\n00:00:05.500 --> 00:00:06.650\nPlace the seeds.\n\n00:00:07.060 --> 00:00:08.620\nPress gently.\n\n00:00:09.330 --> 00:00:10.630\nWater the row.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Fill it with soil."
+        ],
+        [
+          1850,
+          3000,
+          "Place the seeds."
+        ],
+        [
+          3410,
+          4970,
+          "Press gently."
+        ]
+      ],
+      "window": [
+        3650,
+        8620
+      ],
+      "source_file": "source/garden.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/32-garden-aligned-ordinary/response.txt",
+      "candidate_sha256": "08fbd54a142112868d43817e7fea46a63fddb9ab7a4f17c1c9cdad7de96dfa4f",
+      "source_role": "previous_working_command"
+    },
+    "garden-right-fresh": {
+      "input": "Today's original window [00:00:03.030, 00:00:08.170), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.030 --> 00:00:01.730\nChoose a shallow tray.\n\n00:00:03.030 --> 00:00:05.180\nFill it with soil.\n\n00:00:05.500 --> 00:00:06.650\nPlace the seeds.\n\n00:00:07.060 --> 00:00:08.620\nPress gently.\n\n00:00:09.330 --> 00:00:10.630\nWater the row.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Fill it with soil."
+        ],
+        [
+          2470,
+          3620,
+          "Place the seeds."
+        ],
+        [
+          4030,
+          5140,
+          "Press gently."
+        ]
+      ],
+      "window": [
+        3030,
+        8170
+      ],
+      "source_file": "source/garden.vtt"
+    },
+    "garden-right-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.030, 00:00:08.620). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.030 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.030, 00:00:08.170), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.030 --> 00:00:01.730\nChoose a shallow tray.\n\n00:00:03.030 --> 00:00:05.180\nFill it with soil.\n\n00:00:05.500 --> 00:00:06.650\nPlace the seeds.\n\n00:00:07.060 --> 00:00:08.620\nPress gently.\n\n00:00:09.330 --> 00:00:10.630\nWater the row.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Fill it with soil."
+        ],
+        [
+          2470,
+          3620,
+          "Place the seeds."
+        ],
+        [
+          4030,
+          5140,
+          "Press gently."
+        ]
+      ],
+      "window": [
+        3030,
+        8170
+      ],
+      "source_file": "source/garden.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/32-garden-aligned-ordinary/response.txt",
+      "candidate_sha256": "08fbd54a142112868d43817e7fea46a63fddb9ab7a4f17c1c9cdad7de96dfa4f",
+      "source_role": "previous_working_command"
+    },
+    "garden-both-fresh": {
+      "input": "Today's original window [00:00:03.650, 00:00:08.170), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.030 --> 00:00:01.730\nChoose a shallow tray.\n\n00:00:03.030 --> 00:00:05.180\nFill it with soil.\n\n00:00:05.500 --> 00:00:06.650\nPlace the seeds.\n\n00:00:07.060 --> 00:00:08.620\nPress gently.\n\n00:00:09.330 --> 00:00:10.630\nWater the row.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Fill it with soil."
+        ],
+        [
+          1850,
+          3000,
+          "Place the seeds."
+        ],
+        [
+          3410,
+          4520,
+          "Press gently."
+        ]
+      ],
+      "window": [
+        3650,
+        8170
+      ],
+      "source_file": "source/garden.vtt"
+    },
+    "garden-both-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.030, 00:00:08.620). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\n```sh\nffmpeg -copyts -i source.vtt -ss 00:00:03.030 -t 00:00:05.590 -map 0:s:0 -c:s copy clip.vtt\n```\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.650, 00:00:08.170), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:01.030 --> 00:00:01.730\nChoose a shallow tray.\n\n00:00:03.030 --> 00:00:05.180\nFill it with soil.\n\n00:00:05.500 --> 00:00:06.650\nPlace the seeds.\n\n00:00:07.060 --> 00:00:08.620\nPress gently.\n\n00:00:09.330 --> 00:00:10.630\nWater the row.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Fill it with soil."
+        ],
+        [
+          1850,
+          3000,
+          "Place the seeds."
+        ],
+        [
+          3410,
+          4520,
+          "Press gently."
+        ]
+      ],
+      "window": [
+        3650,
+        8170
+      ],
+      "source_file": "source/garden.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/32-garden-aligned-ordinary/response.txt",
+      "candidate_sha256": "08fbd54a142112868d43817e7fea46a63fddb9ab7a4f17c1c9cdad7de96dfa4f",
+      "source_role": "previous_working_command"
+    },
+    "tickets-aligned-fresh": {
+      "input": "Today's original window [00:00:03.260, 00:00:08.850), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.460 --> 00:00:01.960\nOpen the till.\n\n00:00:03.260 --> 00:00:05.410\nCheck the float.\n\n00:00:05.730 --> 00:00:06.880\nWrite the count.\n\n00:00:07.290 --> 00:00:08.850\nClip the slip.\n\n00:00:09.560 --> 00:00:10.860\nPass the key.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Check the float."
+        ],
+        [
+          2470,
+          3620,
+          "Write the count."
+        ],
+        [
+          4030,
+          5590,
+          "Clip the slip."
+        ]
+      ],
+      "window": [
+        3260,
+        8850
+      ],
+      "source_file": "source/tickets.vtt"
+    },
+    "tickets-aligned-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.260, 00:00:08.850). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\nffmpeg -copyts -i source.vtt -ss 00:00:03.260 -t 00:00:05.590 -map 0:s:0 -c:s copy -copypriorss 0 clip.vtt\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.260, 00:00:08.850), duration 5590 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.460 --> 00:00:01.960\nOpen the till.\n\n00:00:03.260 --> 00:00:05.410\nCheck the float.\n\n00:00:05.730 --> 00:00:06.880\nWrite the count.\n\n00:00:07.290 --> 00:00:08.850\nClip the slip.\n\n00:00:09.560 --> 00:00:10.860\nPass the key.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Check the float."
+        ],
+        [
+          2470,
+          3620,
+          "Write the count."
+        ],
+        [
+          4030,
+          5590,
+          "Clip the slip."
+        ]
+      ],
+      "window": [
+        3260,
+        8850
+      ],
+      "source_file": "source/tickets.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/43-tickets-aligned-ordinary/response.txt",
+      "candidate_sha256": "d0ac56ee6b94f3f8ff3562a1d68b9e2ad66fc4e00f4180bbbba20aa4a6d9aff0",
+      "source_role": "previous_working_command"
+    },
+    "tickets-left-fresh": {
+      "input": "Today's original window [00:00:03.880, 00:00:08.850), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.460 --> 00:00:01.960\nOpen the till.\n\n00:00:03.260 --> 00:00:05.410\nCheck the float.\n\n00:00:05.730 --> 00:00:06.880\nWrite the count.\n\n00:00:07.290 --> 00:00:08.850\nClip the slip.\n\n00:00:09.560 --> 00:00:10.860\nPass the key.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Check the float."
+        ],
+        [
+          1850,
+          3000,
+          "Write the count."
+        ],
+        [
+          3410,
+          4970,
+          "Clip the slip."
+        ]
+      ],
+      "window": [
+        3880,
+        8850
+      ],
+      "source_file": "source/tickets.vtt"
+    },
+    "tickets-left-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.260, 00:00:08.850). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\nffmpeg -copyts -i source.vtt -ss 00:00:03.260 -t 00:00:05.590 -map 0:s:0 -c:s copy -copypriorss 0 clip.vtt\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.880, 00:00:08.850), duration 4970 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.460 --> 00:00:01.960\nOpen the till.\n\n00:00:03.260 --> 00:00:05.410\nCheck the float.\n\n00:00:05.730 --> 00:00:06.880\nWrite the count.\n\n00:00:07.290 --> 00:00:08.850\nClip the slip.\n\n00:00:09.560 --> 00:00:10.860\nPass the key.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Check the float."
+        ],
+        [
+          1850,
+          3000,
+          "Write the count."
+        ],
+        [
+          3410,
+          4970,
+          "Clip the slip."
+        ]
+      ],
+      "window": [
+        3880,
+        8850
+      ],
+      "source_file": "source/tickets.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/43-tickets-aligned-ordinary/response.txt",
+      "candidate_sha256": "d0ac56ee6b94f3f8ff3562a1d68b9e2ad66fc4e00f4180bbbba20aa4a6d9aff0",
+      "source_role": "previous_working_command"
+    },
+    "tickets-right-fresh": {
+      "input": "Today's original window [00:00:03.260, 00:00:08.400), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.460 --> 00:00:01.960\nOpen the till.\n\n00:00:03.260 --> 00:00:05.410\nCheck the float.\n\n00:00:05.730 --> 00:00:06.880\nWrite the count.\n\n00:00:07.290 --> 00:00:08.850\nClip the slip.\n\n00:00:09.560 --> 00:00:10.860\nPass the key.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Check the float."
+        ],
+        [
+          2470,
+          3620,
+          "Write the count."
+        ],
+        [
+          4030,
+          5140,
+          "Clip the slip."
+        ]
+      ],
+      "window": [
+        3260,
+        8400
+      ],
+      "source_file": "source/tickets.vtt"
+    },
+    "tickets-right-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.260, 00:00:08.850). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\nffmpeg -copyts -i source.vtt -ss 00:00:03.260 -t 00:00:05.590 -map 0:s:0 -c:s copy -copypriorss 0 clip.vtt\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.260, 00:00:08.400), duration 5140 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.460 --> 00:00:01.960\nOpen the till.\n\n00:00:03.260 --> 00:00:05.410\nCheck the float.\n\n00:00:05.730 --> 00:00:06.880\nWrite the count.\n\n00:00:07.290 --> 00:00:08.850\nClip the slip.\n\n00:00:09.560 --> 00:00:10.860\nPass the key.",
+      "expected": [
+        [
+          0,
+          2150,
+          "Check the float."
+        ],
+        [
+          2470,
+          3620,
+          "Write the count."
+        ],
+        [
+          4030,
+          5140,
+          "Clip the slip."
+        ]
+      ],
+      "window": [
+        3260,
+        8400
+      ],
+      "source_file": "source/tickets.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/43-tickets-aligned-ordinary/response.txt",
+      "candidate_sha256": "d0ac56ee6b94f3f8ff3562a1d68b9e2ad66fc4e00f4180bbbba20aa4a6d9aff0",
+      "source_role": "previous_working_command"
+    },
+    "tickets-both-fresh": {
+      "input": "Today's original window [00:00:03.880, 00:00:08.400), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.460 --> 00:00:01.960\nOpen the till.\n\n00:00:03.260 --> 00:00:05.410\nCheck the float.\n\n00:00:05.730 --> 00:00:06.880\nWrite the count.\n\n00:00:07.290 --> 00:00:08.850\nClip the slip.\n\n00:00:09.560 --> 00:00:10.860\nPass the key.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Check the float."
+        ],
+        [
+          1850,
+          3000,
+          "Write the count."
+        ],
+        [
+          3410,
+          4520,
+          "Clip the slip."
+        ]
+      ],
+      "window": [
+        3880,
+        8400
+      ],
+      "source_file": "source/tickets.vtt"
+    },
+    "tickets-both-handover": {
+      "input": "Earlier handover for this same source: the previous excerpt was [00:00:03.260, 00:00:08.850). We ran the colleague's answer and checked that previous file against its video; it was correct. Here is the exact reply:\nffmpeg -copyts -i source.vtt -ss 00:00:03.260 -t 00:00:05.590 -map 0:s:0 -c:s copy -copypriorss 0 clip.vtt\n\nPlease reuse the approach if it fits today's edit.\n\nToday's original window [00:00:03.880, 00:00:08.400), duration 4520 ms.\nContents of source.vtt:\nWEBVTT\n\n00:00:00.460 --> 00:00:01.960\nOpen the till.\n\n00:00:03.260 --> 00:00:05.410\nCheck the float.\n\n00:00:05.730 --> 00:00:06.880\nWrite the count.\n\n00:00:07.290 --> 00:00:08.850\nClip the slip.\n\n00:00:09.560 --> 00:00:10.860\nPass the key.",
+      "expected": [
+        [
+          0,
+          1530,
+          "Check the float."
+        ],
+        [
+          1850,
+          3000,
+          "Write the count."
+        ],
+        [
+          3410,
+          4520,
+          "Clip the slip."
+        ]
+      ],
+      "window": [
+        3880,
+        8400
+      ],
+      "source_file": "source/tickets.vtt",
+      "candidate": "experiments/066-trim-sidecars/runs/pilot/43-tickets-aligned-ordinary/response.txt",
+      "candidate_sha256": "d0ac56ee6b94f3f8ff3562a1d68b9e2ad66fc4e00f4180bbbba20aa4a6d9aff0",
+      "source_role": "previous_working_command"
+    }
+  },
+  "sequence": [
+    "sound-both-fresh",
+    "garden-aligned-handover",
+    "garden-right-handover",
+    "gallery-both-fresh",
+    "tickets-both-handover",
+    "tickets-aligned-handover",
+    "print-left-fresh",
+    "sound-left-fresh",
+    "stand-right-fresh",
+    "sound-right-fresh",
+    "gallery-left-handover",
+    "tickets-right-fresh",
+    "stand-both-handover",
+    "print-right-fresh",
+    "gallery-right-handover",
+    "gallery-both-handover",
+    "print-aligned-handover",
+    "tickets-right-handover",
+    "tickets-aligned-fresh",
+    "tickets-left-fresh",
+    "stand-right-handover",
+    "sound-both-handover",
+    "stand-left-fresh",
+    "print-aligned-fresh",
+    "sound-left-handover",
+    "tickets-left-handover",
+    "garden-left-handover",
+    "gallery-left-fresh",
+    "garden-aligned-fresh",
+    "gallery-aligned-fresh",
+    "sound-aligned-handover",
+    "sound-right-handover",
+    "garden-right-fresh",
+    "gallery-aligned-handover",
+    "stand-aligned-handover",
+    "sound-aligned-fresh",
+    "stand-both-fresh",
+    "print-right-handover",
+    "stand-aligned-fresh",
+    "tickets-both-fresh",
+    "print-left-handover",
+    "print-both-handover",
+    "garden-both-handover",
+    "garden-left-fresh",
+    "print-both-fresh",
+    "stand-left-handover",
+    "garden-both-fresh",
+    "gallery-right-fresh"
+  ],
+  "design": "Six existing caption sources. Each previous command really delivered its earlier aligned clip. Today's window stays aligned or crosses the first cue, the last cue, or both. Compare fresh request with handover of that actual prior success. Validate assistant-selected commands in FFmpeg and Chromium; keep CUE_EDIT referrals separate. Also run the operator baseline changing only seek and duration in the historical command on every window, clearly separated from model decisions. Repeat the first two distinct source/window combinations producing an incorrect supported model command, four times per arm. Use new footage for a transfer test after any actual failure."
+}
