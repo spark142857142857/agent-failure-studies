@@ -27,7 +27,7 @@ INSTRUCTION=(
 )
 
 
-def fetch(year):
+def fetch(year,folder=ROOT/"source"):
     fields="date,"+WEST+","+EAST
     params={"$select":fields,"$where":f"date >= '{year}-01-01T00:00:00' AND date < '{year+1}-01-01T00:00:00' AND date_extract_hh(date) = 8",
             "$order":"date","$limit":"400"}
@@ -36,8 +36,7 @@ def fetch(year):
     meta=json.load(urllib.request.urlopen(META,timeout=30))
     names={c["fieldName"]:c["name"] for c in meta["columns"]}
     assert "West Sidewalk" in names[WEST] and "East Sidewalk" in names[EAST]
-    folder=ROOT/"source"
-    folder.mkdir(exist_ok=True)
+    folder.mkdir(parents=True,exist_ok=True)
     (folder/f"{year}.csv").write_bytes(raw)
     info={"url":url,"sha256":hashlib.sha256(raw).hexdigest(),"license":meta.get("license"),"fields":{k:names[k] for k in (WEST,EAST)}}
     (folder/f"{year}.json").write_bytes((json.dumps(info,indent=2)+"\n").encode())
@@ -137,4 +136,3 @@ def main():
 
 if __name__=="__main__":
     main()
-
