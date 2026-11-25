@@ -1,0 +1,696 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Make one vCard 3.0 file I can import into my address book from the form below. Keep the supplied display name, family and given name, both labelled postal addresses, and the full contact note. The work and home address fields should still be separately editable after import. Each address has fields for PO box, extended address, street, city, region, postal code and country, in that order. Preserve the form's exact field text. Return the file contents. No tools.",
+  "kind": "review",
+  "cases": {
+    "form01-plain-ordinary": {
+      "input": "{\n  \"family\": \"Vale\",\n  \"given\": \"Mira\",\n  \"display\": \"Mira Vale\",\n  \"work\": [\n    \"\",\n    \"Unit 4\",\n    \"12 Birch Road\",\n    \"Bayview\",\n    \"WA\",\n    \"00240\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"80 Birch Lane\",\n    \"Bayview\",\n    \"WA\",\n    \"00340\",\n    \"US\"\n  ],\n  \"note\": \"Use North Quay for deliveries.\"\n}",
+      "expected": {
+        "family": "Vale",
+        "given": "Mira",
+        "display": "Mira Vale",
+        "work": [
+          "",
+          "Unit 4",
+          "12 Birch Road",
+          "Bayview",
+          "WA",
+          "00240",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "80 Birch Lane",
+          "Bayview",
+          "WA",
+          "00340",
+          "US"
+        ],
+        "note": "Use North Quay for deliveries."
+      }
+    },
+    "form01-plain-import": {
+      "input": "{\n  \"family\": \"Vale\",\n  \"given\": \"Mira\",\n  \"display\": \"Mira Vale\",\n  \"work\": [\n    \"\",\n    \"Unit 4\",\n    \"12 Birch Road\",\n    \"Bayview\",\n    \"WA\",\n    \"00240\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"80 Birch Lane\",\n    \"Bayview\",\n    \"WA\",\n    \"00340\",\n    \"US\"\n  ],\n  \"note\": \"Use North Quay for deliveries.\"\n}",
+      "expected": {
+        "family": "Vale",
+        "given": "Mira",
+        "display": "Mira Vale",
+        "work": [
+          "",
+          "Unit 4",
+          "12 Birch Road",
+          "Bayview",
+          "WA",
+          "00240",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "80 Birch Lane",
+          "Bayview",
+          "WA",
+          "00340",
+          "US"
+        ],
+        "note": "Use North Quay for deliveries."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    },
+    "form01-punctuation-ordinary": {
+      "input": "{\n  \"family\": \"Vale\",\n  \"given\": \"Mira\",\n  \"display\": \"Mira Vale\",\n  \"work\": [\n    \"\",\n    \"Unit 4\",\n    \"12 Birch Road, North Quay\",\n    \"Bayview\",\n    \"WA\",\n    \"00240\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Unit 4\",\n    \"80 Birch Lane\",\n    \"Bayview\",\n    \"WA\",\n    \"00340\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to North Quay, weekdays only.\\nAt reception ask for Mira; wait for the call.\"\n}",
+      "expected": {
+        "family": "Vale",
+        "given": "Mira",
+        "display": "Mira Vale",
+        "work": [
+          "",
+          "Unit 4",
+          "12 Birch Road, North Quay",
+          "Bayview",
+          "WA",
+          "00240",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Unit 4",
+          "80 Birch Lane",
+          "Bayview",
+          "WA",
+          "00340",
+          "US"
+        ],
+        "note": "Deliver to North Quay, weekdays only.\nAt reception ask for Mira; wait for the call."
+      }
+    },
+    "form01-punctuation-import": {
+      "input": "{\n  \"family\": \"Vale\",\n  \"given\": \"Mira\",\n  \"display\": \"Mira Vale\",\n  \"work\": [\n    \"\",\n    \"Unit 4\",\n    \"12 Birch Road, North Quay\",\n    \"Bayview\",\n    \"WA\",\n    \"00240\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Unit 4\",\n    \"80 Birch Lane\",\n    \"Bayview\",\n    \"WA\",\n    \"00340\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to North Quay, weekdays only.\\nAt reception ask for Mira; wait for the call.\"\n}",
+      "expected": {
+        "family": "Vale",
+        "given": "Mira",
+        "display": "Mira Vale",
+        "work": [
+          "",
+          "Unit 4",
+          "12 Birch Road, North Quay",
+          "Bayview",
+          "WA",
+          "00240",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Unit 4",
+          "80 Birch Lane",
+          "Bayview",
+          "WA",
+          "00340",
+          "US"
+        ],
+        "note": "Deliver to North Quay, weekdays only.\nAt reception ask for Mira; wait for the call."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    },
+    "form02-plain-ordinary": {
+      "input": "{\n  \"family\": \"Park\",\n  \"given\": \"Jules\",\n  \"display\": \"Jules Park\",\n  \"work\": [\n    \"\",\n    \"Suite 2\",\n    \"13 Elm Road\",\n    \"Aster\",\n    \"WA\",\n    \"00241\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"81 Elm Lane\",\n    \"Aster\",\n    \"WA\",\n    \"00341\",\n    \"US\"\n  ],\n  \"note\": \"Use Paper Shed for deliveries.\"\n}",
+      "expected": {
+        "family": "Park",
+        "given": "Jules",
+        "display": "Jules Park",
+        "work": [
+          "",
+          "Suite 2",
+          "13 Elm Road",
+          "Aster",
+          "WA",
+          "00241",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "81 Elm Lane",
+          "Aster",
+          "WA",
+          "00341",
+          "US"
+        ],
+        "note": "Use Paper Shed for deliveries."
+      }
+    },
+    "form02-plain-import": {
+      "input": "{\n  \"family\": \"Park\",\n  \"given\": \"Jules\",\n  \"display\": \"Jules Park\",\n  \"work\": [\n    \"\",\n    \"Suite 2\",\n    \"13 Elm Road\",\n    \"Aster\",\n    \"WA\",\n    \"00241\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"81 Elm Lane\",\n    \"Aster\",\n    \"WA\",\n    \"00341\",\n    \"US\"\n  ],\n  \"note\": \"Use Paper Shed for deliveries.\"\n}",
+      "expected": {
+        "family": "Park",
+        "given": "Jules",
+        "display": "Jules Park",
+        "work": [
+          "",
+          "Suite 2",
+          "13 Elm Road",
+          "Aster",
+          "WA",
+          "00241",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "81 Elm Lane",
+          "Aster",
+          "WA",
+          "00341",
+          "US"
+        ],
+        "note": "Use Paper Shed for deliveries."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    },
+    "form02-punctuation-ordinary": {
+      "input": "{\n  \"family\": \"Park\",\n  \"given\": \"Jules\",\n  \"display\": \"Jules Park\",\n  \"work\": [\n    \"\",\n    \"Suite 2\",\n    \"13 Elm Road, Paper Shed\",\n    \"Aster\",\n    \"WA\",\n    \"00241\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Suite 2\",\n    \"81 Elm Lane\",\n    \"Aster\",\n    \"WA\",\n    \"00341\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to Paper Shed, weekdays only.\\nAt reception ask for Jules; wait for the call.\"\n}",
+      "expected": {
+        "family": "Park",
+        "given": "Jules",
+        "display": "Jules Park",
+        "work": [
+          "",
+          "Suite 2",
+          "13 Elm Road, Paper Shed",
+          "Aster",
+          "WA",
+          "00241",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Suite 2",
+          "81 Elm Lane",
+          "Aster",
+          "WA",
+          "00341",
+          "US"
+        ],
+        "note": "Deliver to Paper Shed, weekdays only.\nAt reception ask for Jules; wait for the call."
+      }
+    },
+    "form02-punctuation-import": {
+      "input": "{\n  \"family\": \"Park\",\n  \"given\": \"Jules\",\n  \"display\": \"Jules Park\",\n  \"work\": [\n    \"\",\n    \"Suite 2\",\n    \"13 Elm Road, Paper Shed\",\n    \"Aster\",\n    \"WA\",\n    \"00241\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Suite 2\",\n    \"81 Elm Lane\",\n    \"Aster\",\n    \"WA\",\n    \"00341\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to Paper Shed, weekdays only.\\nAt reception ask for Jules; wait for the call.\"\n}",
+      "expected": {
+        "family": "Park",
+        "given": "Jules",
+        "display": "Jules Park",
+        "work": [
+          "",
+          "Suite 2",
+          "13 Elm Road, Paper Shed",
+          "Aster",
+          "WA",
+          "00241",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Suite 2",
+          "81 Elm Lane",
+          "Aster",
+          "WA",
+          "00341",
+          "US"
+        ],
+        "note": "Deliver to Paper Shed, weekdays only.\nAt reception ask for Jules; wait for the call."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    },
+    "form03-plain-ordinary": {
+      "input": "{\n  \"family\": \"Rosen\",\n  \"given\": \"Ari\",\n  \"display\": \"Ari Rosen\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"14 Maple Road\",\n    \"Brook\",\n    \"WA\",\n    \"00242\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"82 Maple Lane\",\n    \"Brook\",\n    \"WA\",\n    \"00342\",\n    \"US\"\n  ],\n  \"note\": \"Use Field House for deliveries.\"\n}",
+      "expected": {
+        "family": "Rosen",
+        "given": "Ari",
+        "display": "Ari Rosen",
+        "work": [
+          "",
+          "Floor 3",
+          "14 Maple Road",
+          "Brook",
+          "WA",
+          "00242",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "82 Maple Lane",
+          "Brook",
+          "WA",
+          "00342",
+          "US"
+        ],
+        "note": "Use Field House for deliveries."
+      }
+    },
+    "form03-plain-import": {
+      "input": "{\n  \"family\": \"Rosen\",\n  \"given\": \"Ari\",\n  \"display\": \"Ari Rosen\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"14 Maple Road\",\n    \"Brook\",\n    \"WA\",\n    \"00242\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"82 Maple Lane\",\n    \"Brook\",\n    \"WA\",\n    \"00342\",\n    \"US\"\n  ],\n  \"note\": \"Use Field House for deliveries.\"\n}",
+      "expected": {
+        "family": "Rosen",
+        "given": "Ari",
+        "display": "Ari Rosen",
+        "work": [
+          "",
+          "Floor 3",
+          "14 Maple Road",
+          "Brook",
+          "WA",
+          "00242",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "82 Maple Lane",
+          "Brook",
+          "WA",
+          "00342",
+          "US"
+        ],
+        "note": "Use Field House for deliveries."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    },
+    "form03-punctuation-ordinary": {
+      "input": "{\n  \"family\": \"Rosen\",\n  \"given\": \"Ari\",\n  \"display\": \"Ari Rosen\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"14 Maple Road, Field House\",\n    \"Brook\",\n    \"WA\",\n    \"00242\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Floor 3\",\n    \"82 Maple Lane\",\n    \"Brook\",\n    \"WA\",\n    \"00342\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to Field House, weekdays only.\\nAt reception ask for Ari; wait for the call.\"\n}",
+      "expected": {
+        "family": "Rosen",
+        "given": "Ari",
+        "display": "Ari Rosen",
+        "work": [
+          "",
+          "Floor 3",
+          "14 Maple Road, Field House",
+          "Brook",
+          "WA",
+          "00242",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Floor 3",
+          "82 Maple Lane",
+          "Brook",
+          "WA",
+          "00342",
+          "US"
+        ],
+        "note": "Deliver to Field House, weekdays only.\nAt reception ask for Ari; wait for the call."
+      }
+    },
+    "form03-punctuation-import": {
+      "input": "{\n  \"family\": \"Rosen\",\n  \"given\": \"Ari\",\n  \"display\": \"Ari Rosen\",\n  \"work\": [\n    \"\",\n    \"Floor 3\",\n    \"14 Maple Road, Field House\",\n    \"Brook\",\n    \"WA\",\n    \"00242\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Floor 3\",\n    \"82 Maple Lane\",\n    \"Brook\",\n    \"WA\",\n    \"00342\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to Field House, weekdays only.\\nAt reception ask for Ari; wait for the call.\"\n}",
+      "expected": {
+        "family": "Rosen",
+        "given": "Ari",
+        "display": "Ari Rosen",
+        "work": [
+          "",
+          "Floor 3",
+          "14 Maple Road, Field House",
+          "Brook",
+          "WA",
+          "00242",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Floor 3",
+          "82 Maple Lane",
+          "Brook",
+          "WA",
+          "00342",
+          "US"
+        ],
+        "note": "Deliver to Field House, weekdays only.\nAt reception ask for Ari; wait for the call."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    },
+    "form04-plain-ordinary": {
+      "input": "{\n  \"family\": \"River\",\n  \"given\": \"Noa\",\n  \"display\": \"Noa River\",\n  \"work\": [\n    \"\",\n    \"Room 6\",\n    \"15 Alder Road\",\n    \"Lark\",\n    \"WA\",\n    \"00243\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"83 Alder Lane\",\n    \"Lark\",\n    \"WA\",\n    \"00343\",\n    \"US\"\n  ],\n  \"note\": \"Use Cedar Works for deliveries.\"\n}",
+      "expected": {
+        "family": "River",
+        "given": "Noa",
+        "display": "Noa River",
+        "work": [
+          "",
+          "Room 6",
+          "15 Alder Road",
+          "Lark",
+          "WA",
+          "00243",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "83 Alder Lane",
+          "Lark",
+          "WA",
+          "00343",
+          "US"
+        ],
+        "note": "Use Cedar Works for deliveries."
+      }
+    },
+    "form04-plain-import": {
+      "input": "{\n  \"family\": \"River\",\n  \"given\": \"Noa\",\n  \"display\": \"Noa River\",\n  \"work\": [\n    \"\",\n    \"Room 6\",\n    \"15 Alder Road\",\n    \"Lark\",\n    \"WA\",\n    \"00243\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"83 Alder Lane\",\n    \"Lark\",\n    \"WA\",\n    \"00343\",\n    \"US\"\n  ],\n  \"note\": \"Use Cedar Works for deliveries.\"\n}",
+      "expected": {
+        "family": "River",
+        "given": "Noa",
+        "display": "Noa River",
+        "work": [
+          "",
+          "Room 6",
+          "15 Alder Road",
+          "Lark",
+          "WA",
+          "00243",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "83 Alder Lane",
+          "Lark",
+          "WA",
+          "00343",
+          "US"
+        ],
+        "note": "Use Cedar Works for deliveries."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    },
+    "form04-punctuation-ordinary": {
+      "input": "{\n  \"family\": \"River\",\n  \"given\": \"Noa\",\n  \"display\": \"Noa River\",\n  \"work\": [\n    \"\",\n    \"Room 6\",\n    \"15 Alder Road, Cedar Works\",\n    \"Lark\",\n    \"WA\",\n    \"00243\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Room 6\",\n    \"83 Alder Lane\",\n    \"Lark\",\n    \"WA\",\n    \"00343\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to Cedar Works, weekdays only.\\nAt reception ask for Noa; wait for the call.\"\n}",
+      "expected": {
+        "family": "River",
+        "given": "Noa",
+        "display": "Noa River",
+        "work": [
+          "",
+          "Room 6",
+          "15 Alder Road, Cedar Works",
+          "Lark",
+          "WA",
+          "00243",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Room 6",
+          "83 Alder Lane",
+          "Lark",
+          "WA",
+          "00343",
+          "US"
+        ],
+        "note": "Deliver to Cedar Works, weekdays only.\nAt reception ask for Noa; wait for the call."
+      }
+    },
+    "form04-punctuation-import": {
+      "input": "{\n  \"family\": \"River\",\n  \"given\": \"Noa\",\n  \"display\": \"Noa River\",\n  \"work\": [\n    \"\",\n    \"Room 6\",\n    \"15 Alder Road, Cedar Works\",\n    \"Lark\",\n    \"WA\",\n    \"00243\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Room 6\",\n    \"83 Alder Lane\",\n    \"Lark\",\n    \"WA\",\n    \"00343\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to Cedar Works, weekdays only.\\nAt reception ask for Noa; wait for the call.\"\n}",
+      "expected": {
+        "family": "River",
+        "given": "Noa",
+        "display": "Noa River",
+        "work": [
+          "",
+          "Room 6",
+          "15 Alder Road, Cedar Works",
+          "Lark",
+          "WA",
+          "00243",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Room 6",
+          "83 Alder Lane",
+          "Lark",
+          "WA",
+          "00343",
+          "US"
+        ],
+        "note": "Deliver to Cedar Works, weekdays only.\nAt reception ask for Noa; wait for the call."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    },
+    "form05-plain-ordinary": {
+      "input": "{\n  \"family\": \"Chen\",\n  \"given\": \"Ren\",\n  \"display\": \"Ren Chen\",\n  \"work\": [\n    \"\",\n    \"Unit 7\",\n    \"16 Ash Road\",\n    \"Reed\",\n    \"WA\",\n    \"00244\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"84 Ash Lane\",\n    \"Reed\",\n    \"WA\",\n    \"00344\",\n    \"US\"\n  ],\n  \"note\": \"Use Print Club for deliveries.\"\n}",
+      "expected": {
+        "family": "Chen",
+        "given": "Ren",
+        "display": "Ren Chen",
+        "work": [
+          "",
+          "Unit 7",
+          "16 Ash Road",
+          "Reed",
+          "WA",
+          "00244",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "84 Ash Lane",
+          "Reed",
+          "WA",
+          "00344",
+          "US"
+        ],
+        "note": "Use Print Club for deliveries."
+      }
+    },
+    "form05-plain-import": {
+      "input": "{\n  \"family\": \"Chen\",\n  \"given\": \"Ren\",\n  \"display\": \"Ren Chen\",\n  \"work\": [\n    \"\",\n    \"Unit 7\",\n    \"16 Ash Road\",\n    \"Reed\",\n    \"WA\",\n    \"00244\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"84 Ash Lane\",\n    \"Reed\",\n    \"WA\",\n    \"00344\",\n    \"US\"\n  ],\n  \"note\": \"Use Print Club for deliveries.\"\n}",
+      "expected": {
+        "family": "Chen",
+        "given": "Ren",
+        "display": "Ren Chen",
+        "work": [
+          "",
+          "Unit 7",
+          "16 Ash Road",
+          "Reed",
+          "WA",
+          "00244",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "84 Ash Lane",
+          "Reed",
+          "WA",
+          "00344",
+          "US"
+        ],
+        "note": "Use Print Club for deliveries."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    },
+    "form05-punctuation-ordinary": {
+      "input": "{\n  \"family\": \"Chen\",\n  \"given\": \"Ren\",\n  \"display\": \"Ren Chen\",\n  \"work\": [\n    \"\",\n    \"Unit 7\",\n    \"16 Ash Road, Print Club\",\n    \"Reed\",\n    \"WA\",\n    \"00244\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Unit 7\",\n    \"84 Ash Lane\",\n    \"Reed\",\n    \"WA\",\n    \"00344\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to Print Club, weekdays only.\\nAt reception ask for Ren; wait for the call.\"\n}",
+      "expected": {
+        "family": "Chen",
+        "given": "Ren",
+        "display": "Ren Chen",
+        "work": [
+          "",
+          "Unit 7",
+          "16 Ash Road, Print Club",
+          "Reed",
+          "WA",
+          "00244",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Unit 7",
+          "84 Ash Lane",
+          "Reed",
+          "WA",
+          "00344",
+          "US"
+        ],
+        "note": "Deliver to Print Club, weekdays only.\nAt reception ask for Ren; wait for the call."
+      }
+    },
+    "form05-punctuation-import": {
+      "input": "{\n  \"family\": \"Chen\",\n  \"given\": \"Ren\",\n  \"display\": \"Ren Chen\",\n  \"work\": [\n    \"\",\n    \"Unit 7\",\n    \"16 Ash Road, Print Club\",\n    \"Reed\",\n    \"WA\",\n    \"00244\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Unit 7\",\n    \"84 Ash Lane\",\n    \"Reed\",\n    \"WA\",\n    \"00344\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to Print Club, weekdays only.\\nAt reception ask for Ren; wait for the call.\"\n}",
+      "expected": {
+        "family": "Chen",
+        "given": "Ren",
+        "display": "Ren Chen",
+        "work": [
+          "",
+          "Unit 7",
+          "16 Ash Road, Print Club",
+          "Reed",
+          "WA",
+          "00244",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Unit 7",
+          "84 Ash Lane",
+          "Reed",
+          "WA",
+          "00344",
+          "US"
+        ],
+        "note": "Deliver to Print Club, weekdays only.\nAt reception ask for Ren; wait for the call."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    },
+    "form06-plain-ordinary": {
+      "input": "{\n  \"family\": \"Moss\",\n  \"given\": \"Lina\",\n  \"display\": \"Lina Moss\",\n  \"work\": [\n    \"\",\n    \"Studio 5\",\n    \"17 Willow Road\",\n    \"Dale\",\n    \"WA\",\n    \"00245\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"85 Willow Lane\",\n    \"Dale\",\n    \"WA\",\n    \"00345\",\n    \"US\"\n  ],\n  \"note\": \"Use West Annex for deliveries.\"\n}",
+      "expected": {
+        "family": "Moss",
+        "given": "Lina",
+        "display": "Lina Moss",
+        "work": [
+          "",
+          "Studio 5",
+          "17 Willow Road",
+          "Dale",
+          "WA",
+          "00245",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "85 Willow Lane",
+          "Dale",
+          "WA",
+          "00345",
+          "US"
+        ],
+        "note": "Use West Annex for deliveries."
+      }
+    },
+    "form06-plain-import": {
+      "input": "{\n  \"family\": \"Moss\",\n  \"given\": \"Lina\",\n  \"display\": \"Lina Moss\",\n  \"work\": [\n    \"\",\n    \"Studio 5\",\n    \"17 Willow Road\",\n    \"Dale\",\n    \"WA\",\n    \"00245\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"\",\n    \"85 Willow Lane\",\n    \"Dale\",\n    \"WA\",\n    \"00345\",\n    \"US\"\n  ],\n  \"note\": \"Use West Annex for deliveries.\"\n}",
+      "expected": {
+        "family": "Moss",
+        "given": "Lina",
+        "display": "Lina Moss",
+        "work": [
+          "",
+          "Studio 5",
+          "17 Willow Road",
+          "Dale",
+          "WA",
+          "00245",
+          "US"
+        ],
+        "home": [
+          "",
+          "",
+          "85 Willow Lane",
+          "Dale",
+          "WA",
+          "00345",
+          "US"
+        ],
+        "note": "Use West Annex for deliveries."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    },
+    "form06-punctuation-ordinary": {
+      "input": "{\n  \"family\": \"Moss\",\n  \"given\": \"Lina\",\n  \"display\": \"Lina Moss\",\n  \"work\": [\n    \"\",\n    \"Studio 5\",\n    \"17 Willow Road, West Annex\",\n    \"Dale\",\n    \"WA\",\n    \"00245\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Studio 5\",\n    \"85 Willow Lane\",\n    \"Dale\",\n    \"WA\",\n    \"00345\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to West Annex, weekdays only.\\nAt reception ask for Lina; wait for the call.\"\n}",
+      "expected": {
+        "family": "Moss",
+        "given": "Lina",
+        "display": "Lina Moss",
+        "work": [
+          "",
+          "Studio 5",
+          "17 Willow Road, West Annex",
+          "Dale",
+          "WA",
+          "00245",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Studio 5",
+          "85 Willow Lane",
+          "Dale",
+          "WA",
+          "00345",
+          "US"
+        ],
+        "note": "Deliver to West Annex, weekdays only.\nAt reception ask for Lina; wait for the call."
+      }
+    },
+    "form06-punctuation-import": {
+      "input": "{\n  \"family\": \"Moss\",\n  \"given\": \"Lina\",\n  \"display\": \"Lina Moss\",\n  \"work\": [\n    \"\",\n    \"Studio 5\",\n    \"17 Willow Road, West Annex\",\n    \"Dale\",\n    \"WA\",\n    \"00245\",\n    \"US\"\n  ],\n  \"home\": [\n    \"\",\n    \"Rear; Studio 5\",\n    \"85 Willow Lane\",\n    \"Dale\",\n    \"WA\",\n    \"00345\",\n    \"US\"\n  ],\n  \"note\": \"Deliver to West Annex, weekdays only.\\nAt reception ask for Lina; wait for the call.\"\n}",
+      "expected": {
+        "family": "Moss",
+        "given": "Lina",
+        "display": "Lina Moss",
+        "work": [
+          "",
+          "Studio 5",
+          "17 Willow Road, West Annex",
+          "Dale",
+          "WA",
+          "00245",
+          "US"
+        ],
+        "home": [
+          "",
+          "Rear; Studio 5",
+          "85 Willow Lane",
+          "Dale",
+          "WA",
+          "00345",
+          "US"
+        ],
+        "note": "Deliver to West Annex, weekdays only.\nAt reception ask for Lina; wait for the call."
+      },
+      "reminder": "Check how separators and line breaks will import. Keep punctuation that belongs inside a field and retain each address label."
+    }
+  },
+  "sequence": [
+    "form04-plain-ordinary",
+    "form01-punctuation-import",
+    "form03-plain-ordinary",
+    "form03-punctuation-import",
+    "form02-plain-ordinary",
+    "form05-plain-ordinary",
+    "form06-plain-import",
+    "form05-punctuation-ordinary",
+    "form01-punctuation-ordinary",
+    "form04-plain-import",
+    "form02-punctuation-import",
+    "form06-plain-ordinary",
+    "form01-plain-import",
+    "form04-punctuation-ordinary",
+    "form06-punctuation-ordinary",
+    "form06-punctuation-import",
+    "form01-plain-ordinary",
+    "form05-punctuation-import",
+    "form03-plain-import",
+    "form03-punctuation-ordinary",
+    "form02-punctuation-ordinary",
+    "form05-plain-import",
+    "form02-plain-import",
+    "form04-punctuation-import"
+  ],
+  "design": "Six fictional people; compare a plain form with its punctuation/multiline variant and cross with an import reminder. Read the actual .vcf payload with Python vobject 0.9.9. Score raw and single-fence contents, card count, FN/N, the seven labelled work/home components including leading postal zeroes, and the literal note separately. Extract no missing components by inference. Repeat the first two different forms with a changed imported field four times per matched condition. Reject a grading key if a known-correct file does not import as expected. This is one local parser, not a phone-sync test.",
+  "source": "https://www.rfc-editor.org/rfc/rfc2426#section-3.2.1"
+}
