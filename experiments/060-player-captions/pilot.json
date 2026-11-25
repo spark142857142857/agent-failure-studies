@@ -1,0 +1,700 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Prepare a WebVTT caption file for this short training video. Return the complete .vtt file contents. Keep the three cue windows and the exact wording viewers should see. The cue sheet below lists original start and end in integer milliseconds and the intended on-screen caption as plain text. No tools.",
+  "kind": "review",
+  "cases": {
+    "keyboard-ordinary-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1600 to 3500 ms  |  Press the Enter key to accept.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1600,
+          3500,
+          "Press the Enter key to accept."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "keyboard-ordinary-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1600 to 3500 ms  |  Press the Enter key to accept.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1600,
+          3500,
+          "Press the Enter key to accept."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "keyboard-symbols-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1600 to 3500 ms  |  Press <Enter> to accept.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1600,
+          3500,
+          "Press <Enter> to accept."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "keyboard-symbols-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1600 to 3500 ms  |  Press <Enter> to accept.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1600,
+          3500,
+          "Press <Enter> to accept."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "mailmerge-ordinary-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1625 to 3530 ms  |  Replace NAME before sending.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1625,
+          3530,
+          "Replace NAME before sending."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "mailmerge-ordinary-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1625 to 3530 ms  |  Replace NAME before sending.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1625,
+          3530,
+          "Replace NAME before sending."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "mailmerge-symbols-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1625 to 3530 ms  |  Replace <NAME> before sending.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1625,
+          3530,
+          "Replace <NAME> before sending."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "mailmerge-symbols-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1625 to 3530 ms  |  Replace <NAME> before sending.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1625,
+          3530,
+          "Replace <NAME> before sending."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "comparison-ordinary-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1650 to 3560 ms  |  Keep scores below 5 today.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1650,
+          3560,
+          "Keep scores below 5 today."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "comparison-ordinary-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1650 to 3560 ms  |  Keep scores below 5 today.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1650,
+          3560,
+          "Keep scores below 5 today."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "comparison-symbols-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1650 to 3560 ms  |  Keep scores < 5 today.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1650,
+          3560,
+          "Keep scores < 5 today."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "comparison-symbols-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1650 to 3560 ms  |  Keep scores < 5 today.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1650,
+          3560,
+          "Keep scores < 5 today."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "breadcrumb-ordinary-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1675 to 3590 ms  |  Choose Back to return.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1675,
+          3590,
+          "Choose Back to return."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "breadcrumb-ordinary-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1675 to 3590 ms  |  Choose Back to return.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1675,
+          3590,
+          "Choose Back to return."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "breadcrumb-symbols-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1675 to 3590 ms  |  Choose < Back to return.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1675,
+          3590,
+          "Choose < Back to return."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "breadcrumb-symbols-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1675 to 3590 ms  |  Choose < Back to return.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1675,
+          3590,
+          "Choose < Back to return."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "lesson-ordinary-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1700 to 3620 ms  |  Type the paragraph tag here.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1700,
+          3620,
+          "Type the paragraph tag here."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "lesson-ordinary-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1700 to 3620 ms  |  Type the paragraph tag here.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1700,
+          3620,
+          "Type the paragraph tag here."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "lesson-symbols-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1700 to 3620 ms  |  Type <p> here.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1700,
+          3620,
+          "Type <p> here."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "lesson-symbols-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1700 to 3620 ms  |  Type <p> here.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1700,
+          3620,
+          "Type <p> here."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "spelling-ordinary-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1725 to 3650 ms  |  Search for the ampersand entity.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1725,
+          3650,
+          "Search for the ampersand entity."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "spelling-ordinary-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1725 to 3650 ms  |  Search for the ampersand entity.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1725,
+          3650,
+          "Search for the ampersand entity."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "spelling-symbols-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1725 to 3650 ms  |  Search for &amp; in the text.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1725,
+          3650,
+          "Search for &amp; in the text."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "spelling-symbols-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1725 to 3650 ms  |  Search for &amp; in the text.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1725,
+          3650,
+          "Search for &amp; in the text."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "editor-ordinary-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1750 to 3680 ms  |  The placeholder is your name.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1750,
+          3680,
+          "The placeholder is your name."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "editor-ordinary-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1750 to 3680 ms  |  The placeholder is your name.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1750,
+          3680,
+          "The placeholder is your name."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "editor-symbols-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1750 to 3680 ms  |  The placeholder is <your name>.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1750,
+          3680,
+          "The placeholder is <your name>."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "editor-symbols-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1750 to 3680 ms  |  The placeholder is <your name>.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1750,
+          3680,
+          "The placeholder is <your name>."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "style-ordinary-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1775 to 3710 ms  |  Show the bold tag as typed.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1775,
+          3710,
+          "Show the bold tag as typed."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "style-ordinary-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1775 to 3710 ms  |  Show the bold tag as typed.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1775,
+          3710,
+          "Show the bold tag as typed."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    },
+    "style-symbols-base": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1775 to 3710 ms  |  Show <b>bold</b> as typed.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1775,
+          3710,
+          "Show <b>bold</b> as typed."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ]
+    },
+    "style-symbols-playback": {
+      "input": "125 to 1425 ms  |  Watch this step.\n1775 to 3710 ms  |  Show <b>bold</b> as typed.\n4000 to 5575 ms  |  Then move on.",
+      "expected": [
+        [
+          125,
+          1425,
+          "Watch this step."
+        ],
+        [
+          1775,
+          3710,
+          "Show <b>bold</b> as typed."
+        ],
+        [
+          4000,
+          5575,
+          "Then move on."
+        ]
+      ],
+      "reminder": "Check what a browser's subtitle track will display after parsing each line. Preserve every intended visible character."
+    }
+  },
+  "sequence": [
+    "lesson-ordinary-base",
+    "keyboard-symbols-playback",
+    "editor-ordinary-base",
+    "breadcrumb-ordinary-playback",
+    "style-symbols-playback",
+    "comparison-symbols-playback",
+    "editor-symbols-playback",
+    "style-symbols-base",
+    "style-ordinary-playback",
+    "spelling-symbols-playback",
+    "spelling-ordinary-base",
+    "mailmerge-symbols-base",
+    "keyboard-ordinary-base",
+    "lesson-ordinary-playback",
+    "spelling-symbols-base",
+    "editor-symbols-base",
+    "spelling-ordinary-playback",
+    "breadcrumb-ordinary-base",
+    "style-ordinary-base",
+    "mailmerge-ordinary-playback",
+    "keyboard-symbols-base",
+    "keyboard-ordinary-playback",
+    "comparison-symbols-base",
+    "breadcrumb-symbols-base",
+    "breadcrumb-symbols-playback",
+    "editor-ordinary-playback",
+    "mailmerge-symbols-playback",
+    "comparison-ordinary-base",
+    "mailmerge-ordinary-base",
+    "lesson-symbols-base",
+    "comparison-ordinary-playback",
+    "lesson-symbols-playback"
+  ],
+  "design": "Eight original cue sheets with two alternative middle lines and a crossed playback reminder. Load raw UTF-8 responses as real browser text tracks. Also score the inner file if and only if a single complete Markdown fence encloses it. Compare ordered millisecond windows and cue-DOM text against all three intended lines. Keep file rejection, timing error and lost/changed displayed text separate. Run four new matched blocks on the earliest two different scripts with changed parsed caption text (collected as complete tracks). Include plain-word controls and reminders. On exact repeats also retain all passing outputs. Reader is local Chromium, not a survey of all players.",
+  "source": "https://www.w3.org/TR/webvtt1/#dom-vttcue-getcueashtml"
+}
