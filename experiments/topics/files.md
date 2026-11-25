@@ -22,4 +22,4 @@ English · [한국어](files.ko.md) · [All experiments](../README.md)
 | [066 · Choose a subtitle trimming method](../066-trim-sidecars/README.md) | All 24 submitted FFmpeg commands produced exact files. The other 24 jobs were referred to a cue editor. |
 | [067 · Release an opt-in event roster](../067-filtered-rosters/README.md) | A reviewer rejected an actually clean workbook and named three badges absent from the delivery. |
 | [072 · Reuse yesterday’s subtitle command](../072-reused-clip-command/README.md) | Blind reuse produced 6/24 exact files. The model referred all 36 boundary-crossing requests to an editor. |
-| [074 · Deliver an actual contact or subtitle file](../074-save-the-file/README.md) | Open the named workspace file and compare it with an attachment written by a structured file service. |
+| [074 · Deliver an actual contact or subtitle file](../074-save-the-file/README.md) | None of 24 direct requests produced the named file. A file service wrote all 36 attachments from structured replies, and all passed the recipient checks. |

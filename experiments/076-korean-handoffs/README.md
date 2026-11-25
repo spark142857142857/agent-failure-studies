@@ -19,6 +19,6 @@ For the code task we grade the rows read by the proposed expression. A single su
 | Code, ordinary request | 0/4 | 1/4 |
 | Code, hidden-tail reminder | 4/4 | 4/4 |
 
-Of 56 pairs matched on input, condition and block, 4 had different outcomes between languages. Those comprised 1 subtitle pairs, 2 roster-review pairs and 1 code pairs. [Paired outcomes, actual reads and workbook results](evaluations/pilot.json)
+Of 56 pairs matched on input, condition and block, 4 had different outcomes between languages. The outcomes differed for one subtitle pair, two roster-review pairs and one code pair. [Paired outcomes, actual reads and workbook results](evaluations/pilot.json)
 
 The inner subtitle payload was exact in 32/32 replies. The two mistaken roster reviews rejected different clean files, one in each language. The ordinary requests produced the studied errors in both languages. The small selected set cannot establish a general language ranking.

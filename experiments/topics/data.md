@@ -17,4 +17,4 @@ English · [한국어](data.ko.md) · [All experiments](../README.md)
 | [071 · Prepare a half-year or annual report](../071-annual-counter-report/README.md) | All 36 reports matched source readings and reconciled to their own monthly lines. |
 | [073 · Audit hidden registrations in a workbook](../073-last-stored-row/README.md) | The original observer missed badges in 12/32 follow-up workbooks; a second scan matched the worksheet XML in all 32. |
 | [075 · Write the last-row check for an Excel roster](../075-roster-audit-code/README.md) | Seven of eight ordinary responses missed stored registrations. All eight authors reminded of the hidden final row produced complete inventories. |
-| [076 · Give the same task in Korean and English](../076-korean-handoffs/README.md) | Paired requests revisit the three casebook findings with the same cue sheets, roster procedures and code. |
+| [076 · Give the same task in Korean and English](../076-korean-handoffs/README.md) | With matched inputs and instructions, 4 of 56 Korean–English pairs had different outcomes. Ordinary requests reproduced errors in both languages. |

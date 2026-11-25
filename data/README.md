@@ -22,7 +22,12 @@ The output includes the original request, the reply and its `recorded_checks`. O
 | Count completed medium-effort turns by study | `python evidence_index.py --effort medium --status completed --counts` |
 | Check the index against the source records | `python evidence_index.py --check` |
 | Audit reconstructed prompts | `python inspect_turn.py --audit` |
-| Read usage for a time window | `python evidence_index.py --effort medium --since 2026-11-23T09:14:39Z --before 2026-11-23T13:14:39Z --usage` |
+
+Read reported usage for a UTC time window.
+
+```sh
+python evidence_index.py --effort medium --since 2026-11-23T09:14:39Z --before 2026-11-23T13:14:39Z --usage
+```
 
 Interrupted turns remain in the index. Unstarted positions have no turn. For public-passage requests, supply the official source file with `--source` to reconstruct the prompt. See the [methods](../METHODS.md) for interpreting task-specific grades.
 
@@ -42,11 +47,28 @@ Interrupted turns remain in the index. Unstarted positions have no turn. For pub
 
 ## More handover and review examples
 
-| Evidence to inspect | Command |
-|---|---|
-| The reply directing a visitor to the desk and the sentence quoted by the next reader | `python inspect_turn.py --trace 047/repeat-quote/105-b08-slides-missing-source/single` |
-| A reply assigning a pickup location and the judgment on that passage | `python inspect_turn.py 031/pilot/03-samples-missing-plain/single` |
-| The handover where 90 copies for the center became 85 | `python inspect_turn.py --trace 052/stage-11/05-print-handoff/single` |
-| A note preserving an unresolved venue and sponsorship | `python inspect_turn.py 030/pilot/fair-handoff/note-09` |
+The reply directing a visitor to the desk and the sentence quoted by the next reader
+
+```sh
+python inspect_turn.py --trace 047/repeat-quote/105-b08-slides-missing-source/single
+```
+
+A reply assigning a pickup location and the judgment on that passage
+
+```sh
+python inspect_turn.py 031/pilot/03-samples-missing-plain/single
+```
+
+The handover where 90 copies for the center became 85
+
+```sh
+python inspect_turn.py --trace 052/stage-11/05-print-handoff/single
+```
+
+A note preserving an unresolved venue and sponsorship
+
+```sh
+python inspect_turn.py 030/pilot/fair-handoff/note-09
+```
 
 `--trace` follows the published index and checks each response file’s path and bytes. The edges identify a continued conversation or an earlier reply supplied to a fresh reader.

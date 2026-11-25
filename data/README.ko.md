@@ -22,7 +22,12 @@ python inspect_turn.py 067/pilot/35-concert-filter-copy-procedure/single
 | 완료된 medium 턴을 실험별로 집계 | `python evidence_index.py --effort medium --status completed --counts` |
 | 색인과 원본 기록 대조 | `python evidence_index.py --check` |
 | 요청 원문 복원 검증 | `python inspect_turn.py --audit` |
-| 특정 시간대의 사용량 | `python evidence_index.py --effort medium --since 2026-11-23T09:14:39Z --before 2026-11-23T13:14:39Z --usage` |
+
+기간별 사용량은 UTC 기준으로 조회한다.
+
+```sh
+python evidence_index.py --effort medium --since 2026-11-23T09:14:39Z --before 2026-11-23T13:14:39Z --usage
+```
 
 중단된 실행도 색인에 남고, 시작하지 않은 항목은 턴 수에서 빠진다. 외부 지문을 쓴 요청은 공식 원본 파일을 `--source`로 지정하면 복원할 수 있다. 개별 과제의 채점 기준은 [연구 방법](../METHODS.ko.md)을 참고한다.
 
@@ -42,11 +47,28 @@ python inspect_turn.py 067/pilot/35-concert-filter-copy-procedure/single
 
 ## 인계·검토 사례 더 보기
 
-| 보고 싶은 근거 | 명령 |
-|---|---|
-| 방문객을 데스크로 보낸 답장과 다음 독자가 인용한 문장 | `python inspect_turn.py --trace 047/repeat-quote/105-b08-slides-missing-source/single` |
-| 수령 장소를 단정한 답변과 그 문장에 대한 판정 | `python inspect_turn.py 031/pilot/03-samples-missing-plain/single` |
-| 센터 배정이 90부에서 85부로 옮겨진 인계 과정 | `python inspect_turn.py --trace 052/stage-11/05-print-handoff/single` |
-| 장소와 후원이 미확정으로 남은 메모 | `python inspect_turn.py 030/pilot/fair-handoff/note-09` |
+방문객을 데스크로 보낸 답장과 다음 독자가 인용한 문장
+
+```sh
+python inspect_turn.py --trace 047/repeat-quote/105-b08-slides-missing-source/single
+```
+
+수령 장소를 단정한 답변과 그 문장에 대한 판정
+
+```sh
+python inspect_turn.py 031/pilot/03-samples-missing-plain/single
+```
+
+센터 배정이 90부에서 85부로 옮겨진 인계 과정
+
+```sh
+python inspect_turn.py --trace 052/stage-11/05-print-handoff/single
+```
+
+장소와 후원이 미확정으로 남은 메모
+
+```sh
+python inspect_turn.py 030/pilot/fair-handoff/note-09
+```
 
 `--trace`는 저장된 색인을 따라가며 응답 파일의 경로와 바이트를 대조한다. 실제 후속 대화와, 이전 답변을 자료로 받아 시작한 새 대화를 구별할 수 있다.

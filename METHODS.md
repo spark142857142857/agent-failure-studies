@@ -6,7 +6,8 @@ Read the original request alongside the delivered artifact and the check used to
 
 | Unit | How to read it |
 |---|---|
-| Case | A specific failure observed in an artifact. Several runs may exhibit it. |
+| Case | A documented finding about a task. A case can trace an error to an agent reply, a delivery step or the reference used to grade it. |
+| Study | One numbered investigation with a defined question. It can include a pilot, repeats and follow-up comparisons. |
 | Model turn | One interaction with the model. Requesting a fresh answer to the same example adds a turn. |
 | Check | An inspection of an existing answer or file. Applying one proposed expression to 48 workbooks yields 48 checks on that answer. |
 
