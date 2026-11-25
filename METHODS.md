@@ -21,6 +21,8 @@ Interrupted attempts have no task-accuracy verdict. Elapsed time covers the CLI 
 
 Look for a check you can perform on your own output. For an order correction, reconstruct the last basket for the person who spoke. For a public notice, compare the date and the details attendees rely on. Follow an actual miss through a clean repeat before recommending a remedy. Test the proposed remedy on an example it was not written for.
 
+When a checker supplies an incomplete reference, preserve what the model was shown. Reopen the same artifact through an independent reader, list the omitted records and report which verdicts change. In the roster study four file inventories changed and zero release labels changed. A separate model-writing task then tested whether fresh code would repeat the mistake. [Original and corrected inventories](cases/last-stored-row/README.md)
+
 ## Count a model turn separately from its checks
 
 The Excel study applied six model formulas to 32 rows each. Six model turns generated 192 native cell observations. In the document-editing study a wrong-line write arose from a proposal combined with an editor’s policy after the file had changed. The proposal, current document and actual saved difference are separate evidence. [Excel checks](experiments/019-order-formula/README.md) · [Compared saving policies](experiments/025-confirmed-edit/transfer.md)

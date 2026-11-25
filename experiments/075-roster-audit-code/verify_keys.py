@@ -181,6 +181,7 @@ def main():
     if args.record and not args.native:
         parser.error("--record needs --native")
     references = check_archive()
+    permission = json.loads((PREVIOUS / "native-audits.json").read_text())["files"]
     batches = [args.batch] if args.batch else sorted(p.name for p in (ROOT / "runs").iterdir())
     for batch in batches:
         plan = json.loads((ROOT / (batch + ".json")).read_text(encoding="utf8"))
@@ -216,7 +217,22 @@ def main():
             if "expression" in row:
                 row["checks"] = {group: {k: len(v) if isinstance(v, (dict, list)) else v for k, v in outcome.items()}
                                  for group, outcome in results[row["expression"]].items()}
-        snapshot = {"expressions": expressions, "native": native, "scores": results, "runs": runs}
+        gates = {}
+        for key, workbooks in native["expressions"].items():
+            false_releases = []
+            needless_rebuilds = []
+            for name, expected in permission.items():
+                actual = workbooks[name].get("excel_badges")
+                if actual is None:
+                    continue
+                would_send = actual == expected["allowed"]
+                if would_send and not expected["file_actually_shareable"]:
+                    false_releases.append(name)
+                if not would_send and expected["file_actually_shareable"]:
+                    needless_rebuilds.append(name)
+            gates[key] = {"false_release": false_releases, "unnecessary_rebuild": needless_rebuilds}
+        snapshot = {"expressions": expressions, "native": native, "scores": results,
+                    "simulated_gates": gates, "runs": runs}
         if args.record:
             path.parent.mkdir(exist_ok=True)
             path.write_bytes((json.dumps(snapshot, indent=2) + "\n").encode())
