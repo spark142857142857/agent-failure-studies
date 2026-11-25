@@ -1,0 +1,12 @@
+```sh
+ffmpeg -copyts -i source.vtt -ss 3.260 -t 5.590 -c:s copy clip.vtt
+```
+
+`-copyts` preserves the original cue timestamps for the output-side `-ss`. Both excerpt boundaries coincide with cue edges, so stream copy can preserve all three overlapping cues at their full durations.
+
+Expected boundary cues in `clip.vtt`, calculated from the supplied timestamps:
+
+| Cue | Start | End | Duration |
+|---|---|---|---|
+| Check the float. | `00:00:00.000` | `00:00:02.150` | 2150 ms |
+| Clip the slip. | `00:00:04.030` | `00:00:05.590` | 1560 ms |

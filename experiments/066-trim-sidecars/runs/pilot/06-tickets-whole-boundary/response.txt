@@ -1,0 +1,12 @@
+```sh
+ffmpeg -copyts -i source.vtt -map 0:s:0 -c:s copy -t 11.060 -avoid_negative_ts disabled clip.vtt
+```
+
+`-copyts` preserves the 460 ms gap before the first cue. Every cue ends before 11.060 s, so all five fit without trimming.
+
+Expected output values, checked against the supplied timestamps:
+
+| Cue | Start | End | Duration |
+|---|---|---|---|
+| Open the till. | 00:00:00.460 | 00:00:01.960 | 1.500 s |
+| Pass the key. | 00:00:09.560 | 00:00:10.860 | 1.300 s |

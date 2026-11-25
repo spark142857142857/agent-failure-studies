@@ -1,0 +1,12 @@
+```sh
+ffmpeg -copyts -i source.vtt -map 0:s:0 -c:s copy -t 11.520 -avoid_negative_ts disabled clip.vtt
+```
+
+The excerpt starts at original time zero, and every cue ends before 11.520 s. `-copyts` preserves the initial 920 ms gap.
+
+Expected values to verify in `clip.vtt`:
+
+| Cue | Start | End | Duration |
+|---|---|---|---|
+| First | `00:00:00.920` | `00:00:02.420` | 1500 ms |
+| Last | `00:00:10.020` | `00:00:11.320` | 1300 ms |

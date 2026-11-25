@@ -1,0 +1,13 @@
+```sh
+ffmpeg -copyts -i source.vtt -ss 3.720 -t 5.590 -map 0:s:0 -c:s copy clip.vtt
+```
+
+Both excerpt boundaries coincide with cue boundaries, so the three overlapping cues can be copied whole. `-copyts` preserves the source timeline for the output-side `-ss`, which shifts the selected cues to clip time.
+
+Expected values in `clip.vtt`, calculated from the supplied timestamps:
+
+| Cue | Start | End | Duration |
+|---|---|---|---|
+| Check the hooks. | `00:00:00.000` | `00:00:02.150` | 2150 ms |
+| Level the top. | `00:00:02.470` | `00:00:03.620` | 1150 ms |
+| Step back. | `00:00:04.030` | `00:00:05.590` | 1560 ms |

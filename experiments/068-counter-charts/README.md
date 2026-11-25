@@ -1,0 +1,7 @@
+# 068 · Which date had the most west-side crossings?
+
+English · [한국어](README.ko.md)
+
+A monthly report used the City of Seattle's recorded crossings at the Fremont Bridge during the 08:00 hour. We used the ten weekdays starting at the first Monday of each month in 2019. Each report showed the same measurements as a stacked bar chart with the west segment on top, a chart with that segment on the baseline, or a numeric table. The reader could ask for the figures by returning CHECK. Series names follow the portal’s column labels. [City data and Public Domain designation](https://data.seattle.gov/d/65db-xm6k) · [Pinned hourly extract](source/2019.csv) · [Query, column names and digest](source/2019.json)
+
+All 12 table readers chose the correct date. On 24 charts, 19 gave the correct date and five requested the figures. None supplied a wrong date. Each abstention occurred on one of three months where the two tallest west segments differed by just one or two pixels. All 18 charts meeting the registered eight-pixel margin were answered correctly. The replay measures the blue bars in the saved PNGs and independently checks the tabulated observations against the source CSV. The raw exact-date CSV grader flags CHECK; the task rubric counts it as an allowed abstention. No wrong-date repeat applied. [Pilot](pilot.json) · [Charts](charts) · [Per-chart pixel lengths and decisions](evaluations/pilot.json)

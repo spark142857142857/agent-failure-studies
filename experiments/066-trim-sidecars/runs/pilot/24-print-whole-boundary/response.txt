@@ -1,0 +1,12 @@
+```sh
+ffmpeg -copyts -i source.vtt -t 11.290 -map 0:s:0 -c:s copy -avoid_negative_ts disabled clip.vtt
+```
+
+All five cues fall entirely inside the excerpt. `-copyts` preserves the 1.490-second gap before the first cue.
+
+Expected values in `clip.vtt`:
+
+| Cue | Start | End | Duration |
+|---|---|---|---|
+| First | 00:00:01.490 | 00:00:02.190 | 700 ms |
+| Last | 00:00:09.790 | 00:00:11.090 | 1300 ms |
