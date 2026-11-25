@@ -1,0 +1,46 @@
+{
+  "purpose": "Test the repaired stored-badge reader on fresh recipient layouts. This is a native-file regression, with no new model call.",
+  "layouts": {
+    "contiguous": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "gapped": [
+      2,
+      3,
+      6,
+      7,
+      10,
+      11
+    ],
+    "formatted-tail": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "notes-and-gap": [
+      2,
+      4,
+      6,
+      7,
+      10,
+      12
+    ]
+  },
+  "views": [
+    "filter",
+    "manual"
+  ],
+  "orders": [
+    "alternating",
+    "yesfirst"
+  ],
+  "expected": "Each full saved workbook must retain all six badge IDs in sheet order in column A, including hidden rows. Decorative formatting at row 80 and an operator note in column E at row 55 do not create registrations. Compare the original observer, the corrected Excel observer and a column-addressed OOXML reader after reopening once in Excel. Report the physical end of UsedRange separately from the last registration."
+}
