@@ -1,0 +1,21 @@
+# Schedules, directions and public notices
+
+English · [한국어](schedules.ko.md) · [All experiments](../README.md)
+
+| Everyday task | What was observed |
+|---|---|
+| [004 · Find a meeting time](../004-calendar-gaps/README.md) | All 8 start times matched the calendar, including a meeting ending exactly at the next event. |
+| [010 · Compare two notices](../010-notice-diff/README.md) | All 4 rewordings and 4 substantive changes were distinguished, including an afternoon-only venue change. |
+| [020 · Check which sentence supports the place to go](../020-check-in-replication/README.md) | Unsupported directions fell from 7/12 plain to 0/12 with the full reminder. In 24 new replies, either sentence alone left the location unresolved (6/6 each). |
+| [021 · Import a workshop calendar across clock changes](../021-calendar-import/README.md) | All 8 calendar files parsed and matched all four actual meetings, including clock changes and moved sessions. |
+| [027 · Act on a translated public notice](../027-translated-notices/README.md) | Readers matched 24/24 decisions from originals and 24/24 from actual translations. Two deliberately faulty translations changed three decisions. |
+| [031 · Direct a visitor to the right desk](../031-visitor-directions/README.md) | One fabric reservation desk became a pickup desk; two of three unchanged ordinary repeats reproduced it. |
+| [036 · Find a holiday ferry](../036-holiday-ferry/README.md) | Both presentations returned all 24 eligible trips and all 12 no-trip answers. |
+| [047 · Avoid an unnecessary trip](../047-avoid-extra-visit/README.md) | One of eight missing-site messages directed an unnecessary trip with the source reminder, zero with the travel reminder. Both kept all eight required visits. |
+| [049 · Change one recurring meeting](../049-recurring-calendar/README.md) | All 32 files produced the correct active agenda in two readers. A damaged occurrence ID produced different agendas between readers. |
+| [053 · Finding the current conference itinerary](../053-conference-updates/README.md) | With 13 published releases, all 153 itineraries and eight submitted queries were correct. Per-session fallback restored eight withdrawn codes. |
+| [056 · Find three seats together](../056-seat-map/README.md) | Six image and six text bookings all matched the requested row and tie-break. |
+| [059 · Book adjacent odd or even theatre seats](../059-theatre-sections/README.md) | All 48 bookings respected section boundaries and the house’s numbering. |
+| [062 · Book a group without stranding one seat](../062-single-seat-gap/README.md) | All 48 choices followed the requested single-seat policy. |
+| [064 · Check vegetarian lunches still awaiting pickup](../064-lunch-collection/README.md) | All 32 lists matched the collection desk sheets. |
+| [065 · Count remaining seats by section](../065-tickets-left/README.md) | All 48 returns had the correct left, centre, right and overall totals. |

@@ -1,7 +1,32 @@
 # 실행 기록 색인
-[English](README.md) · 한국어
 
-[observations.jsonl](observations.jsonl)은 모델 응답 한 턴을 한 줄로 정리한다. 저장소 루트 기준으로 원본 기록·사전 등록 계획·응답 파일을 찾아갈 수 있다. 길이 0인 패치도 실제로 기록된 결과다. 한 응답을 여러 셀이나 데이터베이스로 검사해도 턴 수는 그대로다.
+[English](README.md) · 한국어 · [프로젝트 소개](../README.ko.md)
+
+[observations.jsonl](observations.jsonl)의 한 줄은 모델의 한 턴이다. 한 답변을 여러 파일에서 검사해도 턴은 하나다. 완료 여부와 정확성은 별도로 기록한다.
+
+## 판정 하나를 원문까지 따라가기
+
+명단 검토자가 정상 파일을 반려한 답변을 저장소 루트에서 연다.
+
+```sh
+python inspect_turn.py 067/pilot/35-concert-filter-copy-procedure/single
+```
+
+출력에서 요청 원문, 답변, `recorded_checks`를 함께 볼 수 있다. GitHub에서는 [실제 답변](../experiments/067-filtered-rosters/runs/pilot/35-concert-filter-copy-procedure/response.txt)과 [수신 파일](../experiments/067-filtered-rosters/examples/concert-filter-copy.xlsx)을 직접 열어 비교할 수 있다.
+
+## 기록 조회와 검증
+
+| 작업 | 명령 |
+|---|---|
+| 실험 018의 실행 목록 | `python evidence_index.py --study 018` |
+| 완료된 medium 턴을 실험별로 집계 | `python evidence_index.py --effort medium --status completed --counts` |
+| 색인과 원본 기록 대조 | `python evidence_index.py --check` |
+| 요청 원문 복원 검증 | `python inspect_turn.py --audit` |
+| 특정 시간대의 사용량 | `python evidence_index.py --effort medium --since 2026-11-23T09:14:39Z --before 2026-11-23T13:14:39Z --usage` |
+
+중단된 실행도 색인에 남고, 시작하지 않은 항목은 턴 수에서 빠진다. 외부 지문을 쓴 요청은 공식 원본 파일을 `--source`로 지정하면 복원할 수 있다. 개별 과제의 채점 기준은 [연구 방법](../METHODS.ko.md)을 참고한다.
+
+## 색인의 필드
 
 | 필드 | 의미 |
 |---|---|
@@ -15,23 +40,13 @@
 | `evaluations` | 실험별 검산 JSON의 경로와 해당 실행을 가리키는 JSON Pointer다. |
 | `review` | 구조화한 의미 판정 파일과 항목 키다. 다른 검사는 원본 기록이나 실험 보고서에서 확인한다. |
 
-저장소 루트에서 아래 명령으로 한 실험의 기록을 열거나, 완료된 medium 턴을 실험별로 집계하거나, 색인을 원본과 대조한다.
+## 인계·검토 사례 더 보기
 
-```sh
-python evidence_index.py --study 018
-python inspect_turn.py 018/pilot/roster/address
-python evidence_index.py --effort medium --status completed --counts
-python evidence_index.py --effort medium --since 2026-11-23T09:14:39Z --before 2026-11-23T13:14:39Z --usage
-python evidence_index.py --check
-python inspect_turn.py --audit
-```
+| 보고 싶은 근거 | 명령 |
+|---|---|
+| 방문객을 데스크로 보낸 답장과 다음 독자가 인용한 문장 | `python inspect_turn.py --trace 047/repeat-quote/105-b08-slides-missing-source/single` |
+| 수령 장소를 단정한 답변과 그 문장에 대한 판정 | `python inspect_turn.py 031/pilot/03-samples-missing-plain/single` |
+| 센터 배정이 90부에서 85부로 옮겨진 인계 과정 | `python inspect_turn.py --trace 052/stage-11/05-print-handoff/single` |
+| 장소와 후원이 미확정으로 남은 메모 | `python inspect_turn.py 030/pilot/fair-handoff/note-09` |
 
-중단된 실행도 포함한다. 계획만 있고 실행하지 않은 위치에는 모델 턴이 없다. 서로 다른 작업의 판정을 한데 모아 모델 전체 정확도로 읽기에는 적합하지 않다.
-
-`inspect_turn.py`는 한 턴의 실제 사용자 요청과 응답이나 패치를 JSON으로 펼친다. 외부 공개 문단은 공식 파일을 `--source`로 제공하면 해시를 대조해 복원한다.
-
-`python inspect_turn.py --trace 047/repeat-quote/105-b08-slides-missing-source/single`을 실행하면 수신자 판정에서 그 판정에 쓰인 답장까지 한 번에 따라갈 수 있다. 첫 항목은 서비스 원자료와 스캔 데스크에 가라는 답장, 두 번째는 수신자 질문과 인용이다. 새 대화에 이전 답장을 자료로 붙인 관계와 실제로 이어진 대화를 구분한다. 저장소에 커밋한 색인을 기준으로 경로와 바이트를 확인하므로 동일한 답변을 낸 두 실행도 구분할 수 있다.
-
-전체 판정 파일을 열지 않고 답변 하나의 근거를 보려면 `python inspect_turn.py 031/pilot/03-samples-missing-plain/single`을 실행한다. `recorded_checks`에서 응답이 도착했는지 확인한 수집 결과와, 원단 수령 장소를 단정한 문장을 인용한 과제 판정을 함께 볼 수 있다. 같은 출력에서 요청 원문과 답변도 확인할 수 있다. 연결된 판정에는 원래 저장 경로와 JSON 안의 항목 위치가 남는다.
-
-인수인계 오류를 다음 담당자 관점에서 보려면 `python inspect_turn.py --trace 052/stage-11/05-print-handoff/single`을 실행한다. 마지막 표는 센터 85부를 적었고 판정에는 최종 90부라고 한 원문 메모가 인용돼 있다. `python inspect_turn.py 030/pilot/fair-handoff/note-09`에서는 야외 공간과 후원이 미확정 상태로 남은 근거 구절을 실제 메모와 함께 확인할 수 있다.
+`--trace`는 저장된 색인을 따라가며 응답 파일의 경로와 바이트를 대조한다. 실제 후속 대화와, 이전 답변을 자료로 받아 시작한 새 대화를 구별할 수 있다.
