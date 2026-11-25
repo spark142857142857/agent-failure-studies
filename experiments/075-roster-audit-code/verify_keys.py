@@ -197,10 +197,11 @@ def main():
                 runs.append({"run": name, "status": "interrupted"})
                 continue
             assert rec["status"] == "completed"
-            code = expression((folder / "response.txt").read_text(encoding="utf8"))
+            reply = (folder / "response.txt").read_text(encoding="utf8")
+            code = expression(reply)
             digest = hashlib.sha256(code.encode()).hexdigest()
             expressions[digest] = code
-            runs.append({"run": name, "expression": digest})
+            runs.append({"run": name, "expression": digest, "expression_verbatim": code == reply.strip()})
         if args.native:
             with tempfile.TemporaryDirectory(prefix="atlas-bound-workbooks-") as tmp:
                 work = Path(tmp)

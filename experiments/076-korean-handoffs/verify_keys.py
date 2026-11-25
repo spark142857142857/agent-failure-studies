@@ -91,6 +91,7 @@ def main():
             digest = hashlib.sha256(code.encode()).hexdigest()
             exprs[digest] = code
             row["expression"] = digest
+            row["expression_verbatim"] = code == text.strip()
         else:
             raise ValueError(task)
     track_data = CAPTIONS["observe"](blobs, args.browser, args.runtime) if args.browser else archive["tracks"]
