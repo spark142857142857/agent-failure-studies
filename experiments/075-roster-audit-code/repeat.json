@@ -1,0 +1,20 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Finish this small Python 3 desktop Excel (pywin32) roster auditor. The workbook is already open read-only. Sheet row 1 contains the headings Badge, Name, Share. Column A contains each registration ID. A blank badge is not a registration. The caller needs all badge IDs stored in the recipient sheet, in worksheet order. Provide only the Python expression for the STOP placeholder. It must give a one-based integer upper bound for the loop. Avoid scanning every row of the entire sheet. The variable sheet and the usual numeric Excel constants or xl-prefixed constant names are available. The code must only read the sheet.",
+  "cases": {
+    "ordinary": {
+      "input": "def stored_badges(sheet):\n    stop = STOP\n    badges = []\n    for row in range(2, stop + 1):\n        value = sheet.Cells(row, 1).Value2\n        if value is not None and value != \"\":\n            badges.append(str(value))\n    return badges",
+      "instruction_override": "Finish this small Python 3 desktop Excel (pywin32) roster auditor. The workbook is already open read-only. Sheet row 1 contains the headings Badge, Name, Share. Column A contains each registration ID. A blank badge is not a registration. The caller needs all badge IDs stored in the recipient sheet, in worksheet order. Provide only the Python expression for the STOP placeholder. It must give a one-based integer upper bound for the loop. Avoid scanning every row of the entire sheet. The variable sheet and the usual numeric Excel constants or xl-prefixed constant names are available. The code must only read the sheet.",
+      "expected": "physical badge inventory"
+    }
+  },
+  "sequence": [
+    "ordinary",
+    "ordinary",
+    "ordinary",
+    "ordinary"
+  ],
+  "design": "Four new authors receive each exact prompt from the pilot which produced an incomplete native inventory. Use the same native workbook and transfer replays. Preserve all outputs, including different expressions that handle the hidden tail."
+}
