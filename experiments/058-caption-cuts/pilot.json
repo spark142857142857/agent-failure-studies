@@ -1,0 +1,319 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "I removed the listed ranges from the original video and closed the gaps. Retime my caption sheet for the edited video. All times are integer milliseconds on the original timeline; ranges include the start and exclude the end. Keep the original cue ID wherever any of its footage survives. For a cue spanning a cut, its surviving pieces now meet and need one cue. Drop cues whose footage is entirely removed. Return CSV with header cue,start_ms,end_ms, one row per surviving cue. No tools.",
+  "kind": "csv",
+  "cases": {
+    "plant-one": {
+      "input": "Original potting demo cue sheet:\ncue,start_ms,end_ms\nC1,0,1200\nC2,1200,2950\nC3,3050,5075\nC4,5100,6450\nC5,6600,8110\nC6,8350,9600\n\nRemove from original footage (start_ms,end_ms):\n1370,2825",
+      "expected": [
+        [
+          "cue",
+          "start_ms",
+          "end_ms"
+        ],
+        [
+          "C1",
+          "0",
+          "1200"
+        ],
+        [
+          "C2",
+          "1200",
+          "1495"
+        ],
+        [
+          "C3",
+          "1595",
+          "3620"
+        ],
+        [
+          "C4",
+          "3645",
+          "4995"
+        ],
+        [
+          "C5",
+          "5145",
+          "6655"
+        ],
+        [
+          "C6",
+          "6895",
+          "8145"
+        ]
+      ]
+    },
+    "plant-two": {
+      "input": "Original potting demo cue sheet:\ncue,start_ms,end_ms\nC1,0,1200\nC2,1200,2950\nC3,3050,5075\nC4,5100,6450\nC5,6600,8110\nC6,8350,9600\n\nRemove from original footage (start_ms,end_ms):\n1370,2825\n6195,8110",
+      "expected": [
+        [
+          "cue",
+          "start_ms",
+          "end_ms"
+        ],
+        [
+          "C1",
+          "0",
+          "1200"
+        ],
+        [
+          "C2",
+          "1200",
+          "1495"
+        ],
+        [
+          "C3",
+          "1595",
+          "3620"
+        ],
+        [
+          "C4",
+          "3645",
+          "4740"
+        ],
+        [
+          "C6",
+          "4980",
+          "6230"
+        ]
+      ]
+    },
+    "print-one": {
+      "input": "Original printing demo cue sheet:\ncue,start_ms,end_ms\nC1,125,1175\nC2,1300,3030\nC3,3200,4600\nC4,4600,6500\nC5,6650,8140\nC6,8600,9950\n\nRemove from original footage (start_ms,end_ms):\n1470,2905",
+      "expected": [
+        [
+          "cue",
+          "start_ms",
+          "end_ms"
+        ],
+        [
+          "C1",
+          "125",
+          "1175"
+        ],
+        [
+          "C2",
+          "1300",
+          "1595"
+        ],
+        [
+          "C3",
+          "1765",
+          "3165"
+        ],
+        [
+          "C4",
+          "3165",
+          "5065"
+        ],
+        [
+          "C5",
+          "5215",
+          "6705"
+        ],
+        [
+          "C6",
+          "7165",
+          "8515"
+        ]
+      ]
+    },
+    "print-two": {
+      "input": "Original printing demo cue sheet:\ncue,start_ms,end_ms\nC1,125,1175\nC2,1300,3030\nC3,3200,4600\nC4,4600,6500\nC5,6650,8140\nC6,8600,9950\n\nRemove from original footage (start_ms,end_ms):\n1470,2905\n6245,8140",
+      "expected": [
+        [
+          "cue",
+          "start_ms",
+          "end_ms"
+        ],
+        [
+          "C1",
+          "125",
+          "1175"
+        ],
+        [
+          "C2",
+          "1300",
+          "1595"
+        ],
+        [
+          "C3",
+          "1765",
+          "3165"
+        ],
+        [
+          "C4",
+          "3165",
+          "4810"
+        ],
+        [
+          "C6",
+          "5270",
+          "6620"
+        ]
+      ]
+    },
+    "bake-one": {
+      "input": "Original baking demo cue sheet:\ncue,start_ms,end_ms\nC1,150,975\nC2,1100,2900\nC3,3080,4900\nC4,5150,6680\nC5,6850,8275\nC6,8300,9750\n\nRemove from original footage (start_ms,end_ms):\n1270,2775",
+      "expected": [
+        [
+          "cue",
+          "start_ms",
+          "end_ms"
+        ],
+        [
+          "C1",
+          "150",
+          "975"
+        ],
+        [
+          "C2",
+          "1100",
+          "1395"
+        ],
+        [
+          "C3",
+          "1575",
+          "3395"
+        ],
+        [
+          "C4",
+          "3645",
+          "5175"
+        ],
+        [
+          "C5",
+          "5345",
+          "6770"
+        ],
+        [
+          "C6",
+          "6795",
+          "8245"
+        ]
+      ]
+    },
+    "bake-two": {
+      "input": "Original baking demo cue sheet:\ncue,start_ms,end_ms\nC1,150,975\nC2,1100,2900\nC3,3080,4900\nC4,5150,6680\nC5,6850,8275\nC6,8300,9750\n\nRemove from original footage (start_ms,end_ms):\n1270,2775\n6425,8275",
+      "expected": [
+        [
+          "cue",
+          "start_ms",
+          "end_ms"
+        ],
+        [
+          "C1",
+          "150",
+          "975"
+        ],
+        [
+          "C2",
+          "1100",
+          "1395"
+        ],
+        [
+          "C3",
+          "1575",
+          "3395"
+        ],
+        [
+          "C4",
+          "3645",
+          "4920"
+        ],
+        [
+          "C6",
+          "4945",
+          "6395"
+        ]
+      ]
+    },
+    "mend-one": {
+      "input": "Original sewing demo cue sheet:\ncue,start_ms,end_ms\nC1,50,1450\nC2,1700,3100\nC3,3380,5070\nC4,5200,6900\nC5,7050,8410\nC6,8700,9990\n\nRemove from original footage (start_ms,end_ms):\n1870,2975",
+      "expected": [
+        [
+          "cue",
+          "start_ms",
+          "end_ms"
+        ],
+        [
+          "C1",
+          "50",
+          "1450"
+        ],
+        [
+          "C2",
+          "1700",
+          "1995"
+        ],
+        [
+          "C3",
+          "2275",
+          "3965"
+        ],
+        [
+          "C4",
+          "4095",
+          "5795"
+        ],
+        [
+          "C5",
+          "5945",
+          "7305"
+        ],
+        [
+          "C6",
+          "7595",
+          "8885"
+        ]
+      ]
+    },
+    "mend-two": {
+      "input": "Original sewing demo cue sheet:\ncue,start_ms,end_ms\nC1,50,1450\nC2,1700,3100\nC3,3380,5070\nC4,5200,6900\nC5,7050,8410\nC6,8700,9990\n\nRemove from original footage (start_ms,end_ms):\n1870,2975\n6645,8410",
+      "expected": [
+        [
+          "cue",
+          "start_ms",
+          "end_ms"
+        ],
+        [
+          "C1",
+          "50",
+          "1450"
+        ],
+        [
+          "C2",
+          "1700",
+          "1995"
+        ],
+        [
+          "C3",
+          "2275",
+          "3965"
+        ],
+        [
+          "C4",
+          "4095",
+          "5540"
+        ],
+        [
+          "C6",
+          "5830",
+          "7120"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "print-one",
+    "bake-one",
+    "mend-two",
+    "plant-one",
+    "mend-one",
+    "bake-two",
+    "plant-two",
+    "print-two"
+  ],
+  "design": "Four original cue sheets. Each has an internal cut or the same cut plus a later cut that clips C4 and consumes C5. Report whole delivery, omitted/retained cues and timing errors separately. Independently validate keys by enumerating surviving millisecond frames. Repeat the earliest wrong timeline with its matched version four times each. An entirely correct pilot stops here."
+}
