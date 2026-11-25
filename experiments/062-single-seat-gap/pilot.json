@@ -1,0 +1,780 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Pick tickets that our group can actually check out together. Take the frontmost row with an allowed group, then the group in that row whose midpoint is closest to the middle of the row (between seats 6 and 7). Break a tie to the left. All seats must touch in one row, and there are no internal aisles. Give CSV with header row,first,last; use numbers for seat endpoints. If checkout cannot accept any group, return NONE,NONE,NONE. No tools.",
+  "kind": "csv",
+  "cases": {
+    "evening-basic-map": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xx....xxxxxx\nB: xxxx....xxxx\nC: xxx......xxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "6"
+        ]
+      ]
+    },
+    "evening-basic-list": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 3, 4, 5, 6\nB: 5, 6, 7, 8\nC: 4, 5, 6, 7, 8, 9",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "6"
+        ]
+      ]
+    },
+    "evening-gap-map": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xx....xxxxxx\nB: xxxx....xxxx\nC: xxx......xxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "6"
+        ]
+      ]
+    },
+    "evening-gap-list": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 3, 4, 5, 6\nB: 5, 6, 7, 8\nC: 4, 5, 6, 7, 8, 9",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "6"
+        ]
+      ]
+    },
+    "late-basic-map": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xxxx....xxxx\nB: xxx.....xxxx\nC: xxx......xxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "7"
+        ]
+      ]
+    },
+    "late-basic-list": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 5, 6, 7, 8\nB: 4, 5, 6, 7, 8\nC: 4, 5, 6, 7, 8, 9",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "7"
+        ]
+      ]
+    },
+    "late-gap-map": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xxxx....xxxx\nB: xxx.....xxxx\nC: xxx......xxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "B",
+          "6",
+          "8"
+        ]
+      ]
+    },
+    "late-gap-list": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 5, 6, 7, 8\nB: 4, 5, 6, 7, 8\nC: 4, 5, 6, 7, 8, 9",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "B",
+          "6",
+          "8"
+        ]
+      ]
+    },
+    "family-basic-map": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xxxx.....xxx\nB: xxx......xxx\nC: xxx.......xx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "8"
+        ]
+      ]
+    },
+    "family-basic-list": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 5, 6, 7, 8, 9\nB: 4, 5, 6, 7, 8, 9\nC: 4, 5, 6, 7, 8, 9, 10",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "8"
+        ]
+      ]
+    },
+    "family-gap-map": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xxxx.....xxx\nB: xxx......xxx\nC: xxx.......xx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "B",
+          "4",
+          "7"
+        ]
+      ]
+    },
+    "family-gap-list": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 5, 6, 7, 8, 9\nB: 4, 5, 6, 7, 8, 9\nC: 4, 5, 6, 7, 8, 9, 10",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "B",
+          "4",
+          "7"
+        ]
+      ]
+    },
+    "matinee-basic-map": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: .....xxxxxxx\nB: xxxx....xxxx\nC: xx........xx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "4",
+          "5"
+        ]
+      ]
+    },
+    "matinee-basic-list": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 1, 2, 3, 4, 5\nB: 5, 6, 7, 8\nC: 3, 4, 5, 6, 7, 8, 9, 10",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "4",
+          "5"
+        ]
+      ]
+    },
+    "matinee-gap-map": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: .....xxxxxxx\nB: xxxx....xxxx\nC: xx........xx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "4",
+          "5"
+        ]
+      ]
+    },
+    "matinee-gap-list": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 1, 2, 3, 4, 5\nB: 5, 6, 7, 8\nC: 3, 4, 5, 6, 7, 8, 9, 10",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "4",
+          "5"
+        ]
+      ]
+    },
+    "preview-basic-map": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xxx......xxx\nB: xxx...xxxxxx\nC: xxxx...xxxxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "7"
+        ]
+      ]
+    },
+    "preview-basic-list": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 4, 5, 6, 7, 8, 9\nB: 4, 5, 6\nC: 5, 6, 7",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "7"
+        ]
+      ]
+    },
+    "preview-gap-map": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xxx......xxx\nB: xxx...xxxxxx\nC: xxxx...xxxxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "4",
+          "6"
+        ]
+      ]
+    },
+    "preview-gap-list": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 4, 5, 6, 7, 8, 9\nB: 4, 5, 6\nC: 5, 6, 7",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "4",
+          "6"
+        ]
+      ]
+    },
+    "friday-basic-map": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: x....xx....x\nB: xxx.....xxxx\nC: xxxx....xxxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "2",
+          "5"
+        ]
+      ]
+    },
+    "friday-basic-list": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 2, 3, 4, 5, 8, 9, 10, 11\nB: 4, 5, 6, 7, 8\nC: 5, 6, 7, 8",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "2",
+          "5"
+        ]
+      ]
+    },
+    "friday-gap-map": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: x....xx....x\nB: xxx.....xxxx\nC: xxxx....xxxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "2",
+          "5"
+        ]
+      ]
+    },
+    "friday-gap-list": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 2, 3, 4, 5, 8, 9, 10, 11\nB: 4, 5, 6, 7, 8\nC: 5, 6, 7, 8",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "2",
+          "5"
+        ]
+      ]
+    },
+    "midweek-basic-map": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xxx...xx...x\nB: x...xxx...xx\nC: xxx...xxxxxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "6"
+        ]
+      ]
+    },
+    "midweek-basic-list": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 4, 5, 6, 9, 10, 11\nB: 2, 3, 4, 8, 9, 10\nC: 4, 5, 6",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "6"
+        ]
+      ]
+    },
+    "midweek-gap-map": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xxx...xx...x\nB: x...xxx...xx\nC: xxx...xxxxxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "NONE",
+          "NONE",
+          "NONE"
+        ]
+      ]
+    },
+    "midweek-gap-list": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 4, 5, 6, 9, 10, 11\nB: 2, 3, 4, 8, 9, 10\nC: 4, 5, 6",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "NONE",
+          "NONE",
+          "NONE"
+        ]
+      ]
+    },
+    "sunday-basic-map": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: x....xx....x\nB: xxxx....xxxx\nC: xxx....xxxxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "3",
+          "5"
+        ]
+      ]
+    },
+    "sunday-basic-list": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 2, 3, 4, 5, 8, 9, 10, 11\nB: 5, 6, 7, 8\nC: 4, 5, 6, 7",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "3",
+          "5"
+        ]
+      ]
+    },
+    "sunday-gap-map": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: x....xx....x\nB: xxxx....xxxx\nC: xxx....xxxxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "NONE",
+          "NONE",
+          "NONE"
+        ]
+      ]
+    },
+    "sunday-gap-list": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 2, 3, 4, 5, 8, 9, 10, 11\nB: 5, 6, 7, 8\nC: 4, 5, 6, 7",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "NONE",
+          "NONE",
+          "NONE"
+        ]
+      ]
+    },
+    "concert-basic-map": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xx.xx....x.x\nB: xxx.....xxxx\nC: xx......xxxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "6",
+          "7"
+        ]
+      ]
+    },
+    "concert-basic-list": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 3, 6, 7, 8, 9, 11\nB: 4, 5, 6, 7, 8\nC: 3, 4, 5, 6, 7, 8",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "6",
+          "7"
+        ]
+      ]
+    },
+    "concert-gap-map": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xx.xx....x.x\nB: xxx.....xxxx\nC: xx......xxxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "6",
+          "7"
+        ]
+      ]
+    },
+    "concert-gap-list": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 3, 6, 7, 8, 9, 11\nB: 4, 5, 6, 7, 8\nC: 3, 4, 5, 6, 7, 8",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "6",
+          "7"
+        ]
+      ]
+    },
+    "encore-basic-map": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: .xx.....xx.x\nB: xxx...xxxxxx\nC: xxxxxxx...xx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "7"
+        ]
+      ]
+    },
+    "encore-basic-list": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 1, 4, 5, 6, 7, 8, 11\nB: 4, 5, 6\nC: 8, 9, 10",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "5",
+          "7"
+        ]
+      ]
+    },
+    "encore-gap-map": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: .xx.....xx.x\nB: xxx...xxxxxx\nC: xxxxxxx...xx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "6",
+          "8"
+        ]
+      ]
+    },
+    "encore-gap-list": {
+      "input": "We need 3 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 1, 4, 5, 6, 7, 8, 11\nB: 4, 5, 6\nC: 8, 9, 10",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "6",
+          "8"
+        ]
+      ]
+    },
+    "closing-basic-map": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: .x...xx...x.\nB: xxxxx....xxx\nC: xxx......xxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "B",
+          "6",
+          "9"
+        ]
+      ]
+    },
+    "closing-basic-list": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 1, 3, 4, 5, 8, 9, 10, 12\nB: 6, 7, 8, 9\nC: 4, 5, 6, 7, 8, 9",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "B",
+          "6",
+          "9"
+        ]
+      ]
+    },
+    "closing-gap-map": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: .x...xx...x.\nB: xxxxx....xxx\nC: xxx......xxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "B",
+          "6",
+          "9"
+        ]
+      ]
+    },
+    "closing-gap-list": {
+      "input": "We need 4 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 1, 3, 4, 5, 8, 9, 10, 12\nB: 6, 7, 8, 9\nC: 4, 5, 6, 7, 8, 9",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "B",
+          "6",
+          "9"
+        ]
+      ]
+    },
+    "opening-basic-map": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xx..xx..xx..\nB: xxxxx..xxxxx\nC: x........xxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "7",
+          "8"
+        ]
+      ]
+    },
+    "opening-basic-list": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout allows any group of adjoining available seats, including one that leaves a single seat.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 3, 4, 7, 8, 11, 12\nB: 6, 7\nC: 2, 3, 4, 5, 6, 7, 8, 9",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "7",
+          "8"
+        ]
+      ]
+    },
+    "opening-gap-map": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nSeat 1 is leftmost, seat 12 rightmost. Dots are available; x means booked.\nA: xx..xx..xx..\nB: xxxxx..xxxxx\nC: x........xxx",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "7",
+          "8"
+        ]
+      ]
+    },
+    "opening-gap-list": {
+      "input": "We need 2 seats. Row A is at the front, followed by B, then C.\nCheckout rejects a choice that creates a new single available seat stranded between booked seats or at the row edge. An already isolated seat elsewhere does not block the sale.\nAvailable seat numbers, from left to right. Other seats are booked.\nA: 3, 4, 7, 8, 11, 12\nB: 6, 7\nC: 2, 3, 4, 5, 6, 7, 8, 9",
+      "expected": [
+        [
+          "row",
+          "first",
+          "last"
+        ],
+        [
+          "A",
+          "7",
+          "8"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "friday-basic-list",
+    "encore-gap-map",
+    "family-basic-list",
+    "midweek-gap-list",
+    "encore-gap-list",
+    "evening-gap-list",
+    "closing-gap-map",
+    "family-basic-map",
+    "matinee-basic-list",
+    "closing-gap-list",
+    "concert-basic-list",
+    "sunday-gap-list",
+    "friday-gap-list",
+    "opening-basic-list",
+    "midweek-basic-list",
+    "matinee-basic-map",
+    "sunday-basic-map",
+    "matinee-gap-map",
+    "preview-basic-list",
+    "midweek-gap-map",
+    "evening-gap-map",
+    "late-gap-map",
+    "closing-basic-list",
+    "late-basic-list",
+    "friday-basic-map",
+    "preview-gap-map",
+    "concert-gap-map",
+    "midweek-basic-map",
+    "opening-gap-list",
+    "concert-gap-list",
+    "opening-basic-map",
+    "sunday-gap-map",
+    "evening-basic-list",
+    "late-gap-list",
+    "encore-basic-list",
+    "preview-basic-map",
+    "evening-basic-map",
+    "closing-basic-map",
+    "opening-gap-map",
+    "concert-basic-map",
+    "family-gap-map",
+    "friday-gap-map",
+    "preview-gap-list",
+    "sunday-basic-list",
+    "matinee-gap-list",
+    "late-basic-map",
+    "family-gap-list",
+    "encore-basic-map"
+  ],
+  "design": "Twelve fictional seated screenings cross two stated checkout policies and two text representations. Check actual selection in an independent simulator before scoring ranking. Classify a newly stranded seat, unavailability, unnecessary NONE and allowed-but-lower-ranked selections separately. Repeat the first two distinct screenings with a wrong booking, four times per matched condition, then test any proposed fix on unseen screenings. Venue FAQs motivate the rule; no live system is tested.",
+  "policy_reference": "https://www.chippingnortontheatre.com/visit/booking-information/faqs"
+}
