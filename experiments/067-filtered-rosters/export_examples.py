@@ -1,4 +1,4 @@
-"""Publish the concert examples with local authorship and absolute directory metadata removed."""
+"""Publish the roster examples with local authorship and absolute directory metadata removed."""
 import argparse
 import re
 from pathlib import Path
@@ -31,8 +31,12 @@ def publish(source,dest):
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
     ap.add_argument("deliveries",type=Path)
+    ap.add_argument("--transfer-deliveries",type=Path,help="Directory containing the trail roster delivery")
     args=ap.parse_args()
     dest=ROOT/"examples"
     dest.mkdir(exist_ok=True)
     for filename in NAMES:
         publish(args.deliveries/filename,dest/filename)
+    if args.transfer_deliveries:
+        name="trail-filter-copy.xlsx"
+        publish(args.transfer_deliveries/name,dest/name)
