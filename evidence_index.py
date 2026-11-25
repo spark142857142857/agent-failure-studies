@@ -133,6 +133,12 @@ def observations(study_filter=None, allow_pending=False):
                 if stage == "single":
                     outputs = [p for p in (folder / "response.txt", folder / "reply.txt", folder / "change.patch")
                                if p.is_file()]
+                    if "delivered_file" in info:
+                        delivered = info["delivered_file"]
+                        target = folder / delivered["name"]
+                        if target.parent != folder or attachment(target)["sha256"] != delivered["sha256"]:
+                            raise ValueError(f"Delivered file differs from its recorded bytes: {record}")
+                        outputs.append(target)
                 else:
                     outputs = [p for p in (folder / (stage + ".txt"), folder / (stage + ".md")) if p.is_file()]
                 review = study / "reviews" / (batch + ".json")

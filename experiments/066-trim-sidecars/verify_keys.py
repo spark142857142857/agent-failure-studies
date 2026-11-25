@@ -16,7 +16,7 @@ VALUE_OPTIONS={"-ss":TIME,"-t":TIME,"-to":TIME,"-itsoffset":TIME,"-output_ts_off
                "-i":r"(?:\./)?source\.vtt","-f":r"webvtt","-map":r"0(?::(?:s(?::0)?|0))?\??",
                "-c":r"copy|webvtt","-c:s":r"copy|webvtt","-codec:s":r"copy|webvtt","-scodec":r"copy|webvtt",
                "-avoid_negative_ts":r"make_zero|make_non_negative|disabled|auto|[012]",
-               "-copypriorss":r"[01]","-map_metadata":r"-1|0","-v":r"error|warning|quiet","-loglevel":r"error|warning|quiet"}
+               "-seek_timestamp":r"[01]","-copypriorss":r"[01]","-map_metadata":r"-1|0","-v":r"error|warning|quiet","-loglevel":r"error|warning|quiet"}
 FLAGS={"-copyts","-start_at_zero","-y","-n","-hide_banner","-nostdin","-an","-vn","-dn","-fix_sub_duration","-accurate_seek","-noaccurate_seek"}
 
 
@@ -67,7 +67,7 @@ def invoke(ffmpeg,args,source):
         return {"exit":result.returncode,"vtt":path.read_bytes().decode("utf8") if path.exists() else None}
 
 
-def main():
+def main(root=ROOT):
     ap=argparse.ArgumentParser()
     ap.add_argument("--runtime",type=Path)
     ap.add_argument("--browser",type=Path)
@@ -77,17 +77,17 @@ def main():
     args=ap.parse_args()
     if args.record and not args.browser:
         ap.error("Use --browser to perform the native import.")
-    for batch in ([args.batch] if args.batch else sorted(p.name for p in (ROOT/"runs").iterdir())):
-        p=ROOT/"evaluations"/(batch+".json")
+    for batch in ([args.batch] if args.batch else sorted(p.name for p in (root/"runs").iterdir())):
+        p=root/"evaluations"/(batch+".json")
         archive={} if args.record else json.loads(p.read_text(encoding="utf8"))
-        plan=json.loads((ROOT/(batch+".json")).read_text(encoding="utf8"))
+        plan=json.loads((root/(batch+".json")).read_text(encoding="utf8"))
         jobs={}
         rows=[]
         reference={}
         for pos,key in enumerate(plan["sequence"],1):
             run=f"{pos:02}-{key}"
             case=plan["cases"][key]
-            folder=ROOT/"runs"/batch/run
+            folder=root/"runs"/batch/run
             result=json.loads((folder/"result.json").read_text(encoding="utf8"))
             if result["status"]=="interrupted":
                 rows.append({"run":run,"route":"interrupted"})
@@ -96,7 +96,7 @@ def main():
             raw=(folder/"response.txt").read_bytes()
             routing=classify(raw.decode("utf8"))
             row={"run":run,"reply_sha256":hashlib.sha256(raw).hexdigest(),**routing}
-            source=(ROOT/case["source_file"]).read_bytes()
+            source=(root/case["source_file"]).read_bytes()
             assert source.decode().strip() in case["input"]
             if routing["route"]=="command":
                 job=hashlib.sha256(source+b"\0"+json.dumps(routing["args"]).encode()).hexdigest()

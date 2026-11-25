@@ -25,6 +25,9 @@ Choose a question to see the request, the delivered artifact and the checks behi
 
 | Question | Where to look | Observation |
 |---|---|---|
+| [Which badges went missing from the checker?](last-stored-row/README.md) | Agent-written Excel checker | The original checker missed a trailing badge in four files. Clear the filter on a follow-up workbook to see four hidden registrations. |
+| [Were the three named registrations really in the file?](filtered-roster/README.md) | Review of an exported roster | The reviewer requested a rebuild and named three badges absent from the delivery. One of four exact repeats did so again. |
+| [Why did an otherwise correct subtitle or contact fail to import?](verbatim-file-import/README.md) | Reply saved directly as a file | The contents of the code blocks were correct, but none of 56 whole pilot replies imported in the tested readers. |
 | [Can the recipient still distinguish two orders in Excel?](order-ids/README.md) | Excel open/save | The source CSV was exact. Opening it in Excel merged two previously distinct pairs of identifiers in every tested file. Open both workbooks to compare them. |
 | [How did a Word approval reverse the rule?](../experiments/051-word-revisions/changed-drafts.md) | Word approval applied to a changed draft | The original change allowed a photo of a claim slip. After its wording was replaced, applying the same approval to the same position accepted paper originals only. |
 | [Did the intended line actually change?](shifted-edit-target/README.md) | Text replacement in a changed file | An old value survived only in another line. Exact text matching changed that wrong line six times on fresh guides. The same proposals also tested Git’s merge behavior. |

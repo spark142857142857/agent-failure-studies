@@ -14,3 +14,5 @@ A contact import showed the same boundary. A work street contained a comma, a ho
 | Same fresh inputs, explicit verbatim-file request, whole reply | 12/12 | 12/12 |
 
 The last two rows each use four new inputs, each repeated three times per format. The instruction said the entire reply would be saved, named the required first line, and asked to omit Markdown and commentary. These results cover Chrome’s text-track reader and vobject 0.9.9. A person copying just the content of these blocks already has a working file. An integration that saves the whole message can check the file by loading it in the receiving reader before reporting success. [Subtitle trials and native replay](../../experiments/060-player-captions/README.md) · [Contact trials and parser replay](../../experiments/061-contact-cards/README.md)
+
+A separate test asked for named attachments in an actual workspace. The 24 direct requests produced no named file in this environment. A service that wrote the model’s structured file contents delivered 36/36 exact files, including 12 for previously unseen forms. [Compare actual saved files](../../experiments/074-save-the-file/README.md)

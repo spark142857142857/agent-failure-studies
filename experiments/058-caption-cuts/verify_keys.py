@@ -16,4 +16,3 @@ for name, case in plan["cases"].items():
             expected.append([cue,str(kept[0]),str(kept[-1]+1)])
     assert expected == case["expected"], name
 print("Eight pilot cue sheets checked against the edited frames.")
-

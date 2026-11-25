@@ -65,4 +65,3 @@ if __name__=="__main__":
     files=snapshot["files"]
     print(len(files),"files;",sum(bool(r["missing_from_original_read"]) for r in files.values()),"incomplete original reads;",
           sum(r["verdict_changed"] for r in files.values()),"changed release labels.")
-

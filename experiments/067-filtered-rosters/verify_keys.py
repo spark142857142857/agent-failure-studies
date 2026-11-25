@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+from datetime import datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
@@ -61,6 +62,7 @@ def main():
     for batch in batches:
         plan=json.loads((ROOT/(batch+".json")).read_text(encoding="utf8"))
         rows=[]
+        windows={i:block["not_before_utc"] for block in plan.get("collection_blocks",[]) for i in block["positions"]}
         sources={**native,**plan.get("new_exports",{})}
         inputs={**rosters,**plan.get("new_rosters",{})}
         for i,key in enumerate(plan["sequence"],1):
@@ -74,6 +76,8 @@ def main():
             run=f"{i:02}-{key}"
             folder=ROOT/"runs"/batch/run
             record=json.loads((folder/"result.json").read_text(encoding="utf8"))
+            if i in windows:
+                assert datetime.fromisoformat(record["started_utc"])>=datetime.fromisoformat(windows[i])
             if record["status"]=="interrupted":
                 rows.append({"run":run,"status":"interrupted"})
                 continue
@@ -97,4 +101,3 @@ def main():
 
 if __name__=="__main__":
     main()
-

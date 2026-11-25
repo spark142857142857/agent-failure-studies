@@ -36,4 +36,3 @@ if __name__=="__main__":
     dest.mkdir(exist_ok=True)
     for filename in NAMES:
         publish(args.deliveries/filename,dest/filename)
-

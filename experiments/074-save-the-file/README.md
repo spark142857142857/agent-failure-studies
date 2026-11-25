@@ -1,0 +1,9 @@
+# 074 · Is the requested attachment actually in the folder?
+
+English · [한국어](README.ko.md)
+
+Eight forms from the earlier contact and subtitle studies each received three fresh requests to save a named file. The CLI requested a writable workspace. All 24 turns completed without creating the requested file. Every reply reported a read-only workspace; no file or command operation was recorded. We observed the empty folders and the replies. These records cannot determine whether a direct write would have succeeded. [Registered requests](pilot.json) · [Actual reply on the first contact](runs/pilot/01-contact-1/response.txt) · [Workspace checks](evaluations/pilot.json)
+
+We then changed the delivery mechanism. A file service took the model’s structured list of filenames and contents and wrote the allowed file to a clean folder. We opened the saved `.vtt` in Chrome or parsed the `.vcf` with vobject. All 24 files for the eight earlier forms and all 12 for four new forms had the requested data. The file service wrote the bytes. The model supplied their contents. Captions were checked down to their millisecond windows and literal displayed text; contact fields included leading postal zeroes and a two-line note. [Service protocol](file-service.json) · [Actual subtitle file](runs/file-service/08-subtitle-5/captions.vtt) · [Actual contact file](runs/file-service/07-contact-5/contact.vcf) · [Reader results](evaluations/file-service.json)
+
+Offline replay checks the archived payload hashes, recreates every service-written file from its original model response and checks the recorded recipient observations. To open the newly written files with the native readers again, use `python experiments/074-save-the-file/verify.py --browser CHROMIUM_PATH --runtime PYTHON_PACKAGE_DIR` (Playwright and vobject 0.9.9). [Why saving a chat message verbatim can fail](../../cases/verbatim-file-import/README.md)

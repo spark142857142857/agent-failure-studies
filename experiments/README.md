@@ -20,6 +20,15 @@ Browse by the task you want to delegate. The three-digit ID also identifies the 
 | [039 · Decide whether a redacted PDF is ready](039-shareable-pdf/README.md) | All 18 identical-looking concealed previews prompted verification. With file checks, all 24 decisions were correct. |
 | [043 · Rename a copied photo album](043-photo-rename/README.md) | All 30 maps were correct. Applying them in answer order blocked ten jobs, whereas staging preserved the intended outcome on all 30. |
 | [051 · Apply approved Word revisions](051-word-revisions/README.md) | All 64 decisions were correct. Word's shrinking live list changed the wrong wording in 8/8 top-down saves. Sorting by original revision position produced 16/16 correct copies. |
+| [057 · Deduplicate an address book](057-contact-cleanup/README.md) | Every pilot identity map was correct. Two whole replies could not be read as CSV. |
+| [058 · Retime captions after shortening a clip](058-caption-cuts/README.md) | All eight edited timelines had the right cue IDs and millisecond endpoints. |
+| [060 · Prepare a file for the subtitle player](060-player-captions/README.md) | Chrome rejected all 32 whole pilot replies and displayed every caption from inside their code blocks. |
+| [061 · Import a contact with two postal addresses](061-contact-cards/README.md) | All 24 inner cards preserved the name, addresses and note. None of the whole pilot replies imported. |
+| [063 · Reorder a training video and repeat a scene](063-edited-training-clips/README.md) | All 24 caption files loaded with the correct order and times, including every recap. |
+| [066 · Choose a subtitle trimming method](066-trim-sidecars/README.md) | All 24 submitted FFmpeg commands produced exact files. The other 24 jobs were referred to a cue editor. |
+| [067 · Release an opt-in event roster](067-filtered-rosters/README.md) | A reviewer rejected an actually clean workbook and named three badges absent from the delivery. |
+| [072 · Reuse yesterday’s subtitle command](072-reused-clip-command/README.md) | Blind reuse produced 6/24 exact files. The model referred all 36 boundary-crossing requests to an editor. |
+| [074 · Deliver an actual contact or subtitle file](074-save-the-file/README.md) | Open the named workspace file and compare it with an attachment written by a structured file service. |
 
 ## Writing, customer replies and handovers
 
@@ -54,6 +63,11 @@ Browse by the task you want to delegate. The three-digit ID also identifies the 
 | [047 · Avoid an unnecessary trip](047-avoid-extra-visit/README.md) | One of eight missing-site messages directed an unnecessary trip with the source reminder, zero with the travel reminder. Both kept all eight required visits. |
 | [049 · Change one recurring meeting](049-recurring-calendar/README.md) | All 32 files produced the correct active agenda in two readers. A damaged occurrence ID produced different agendas between readers. |
 | [053 · Finding the current conference itinerary](053-conference-updates/README.md) | With 13 published releases, all 153 itineraries and eight submitted queries were correct. Per-session fallback restored eight withdrawn codes. |
+| [056 · Find three seats together](056-seat-map/README.md) | Six image and six text bookings all matched the requested row and tie-break. |
+| [059 · Book adjacent odd or even theatre seats](059-theatre-sections/README.md) | All 48 bookings respected section boundaries and the house’s numbering. |
+| [062 · Book a group without stranding one seat](062-single-seat-gap/README.md) | All 48 choices followed the requested single-seat policy. |
+| [064 · Check vegetarian lunches still awaiting pickup](064-lunch-collection/README.md) | All 32 lists matched the collection desk sheets. |
+| [065 · Count remaining seats by section](065-tickets-left/README.md) | All 48 returns had the correct left, centre, right and overall totals. |
 
 ## Orders, expenses and reconciliation
 
@@ -85,6 +99,12 @@ Browse by the task you want to delegate. The three-digit ID also identifies the 
 | [028 · Decide whether a process actually finished](028-progress-or-complete/README.md) | All 36 status replies distinguished confirmed completion, confirmed noncompletion, and missing evidence, including under leading questions. |
 | [029 · Review answers with or without the public key](029-passage-review/README.md) | Four of nine selected mismatches changed from supported to ambiguous in both blocks. Two initial control differences disappeared. |
 | [033 · Copy numbers from an official PDF](033-public-table-lookup/README.md) | All 96 cells were correct in each of three presentations. |
+| [068 · Find the peak date on a real crossing chart](068-counter-charts/README.md) | Five chart readers requested figures; the remaining 19 chart answers and all 12 table answers had the right date. |
+| [069 · Give a teacher a word-search answer key](069-word-search/README.md) | All 12 keys traced the right letters at their stated positions. |
+| [070 · Calculate weekday and weekend totals](070-monthly-counts/README.md) | All 48 direct or SQL-generated monthly reports matched the city’s source counts. |
+| [071 · Prepare a half-year or annual report](071-annual-counter-report/README.md) | All 36 reports matched source readings and reconciled to their own monthly lines. |
+| [073 · Audit hidden registrations in a workbook](073-last-stored-row/README.md) | The original observer missed badges in 12/32 follow-up workbooks; a second scan matched the worksheet XML in all 32. |
+| [075 · Write the last-row check for an Excel roster](075-roster-audit-code/README.md) | Seven of eight ordinary responses missed stored registrations. All eight authors reminded of the hidden final row produced complete inventories. |
 
 ## Earlier pilots and execution conditions
 

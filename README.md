@@ -8,6 +8,7 @@ This project builds a casebook of agent failures in everyday work. Each case sta
 
 | Question | Where to look | Observation |
 |---|---|---|
+| [Why do four more walkers appear when I clear the filter?](cases/last-stored-row/README.md) | Agent-written Excel checker | The preview and inventory both listed five walkers. The saved file held nine. Open the two workbooks to compare them. |
 | [Why did a perfectly white attachment produce an expense?](experiments/055-empty-receipt/README.md) | Model-completed receipt CSV | The image contained no ink. Six of eight identical new requests supplied unsupported amounts. A form that checked for visible field evidence kept all eight empty. |
 | [Did Lea have one table or two?](experiments/052-handover-readers/allocation.md) | Final operator sheet | Lea was assigned two tables and paid for one. Seven of eight fresh clerks on the same handover again counted one. Defining the quantity as tables assigned yielded two in all eight. |
 | [Can the recipient still distinguish two orders in Excel?](cases/order-ids/README.md) | Excel open/save | The source CSV was exact. Opening it in Excel merged two previously distinct pairs of identifiers in every tested file. Open both workbooks to compare them. |
@@ -18,7 +19,7 @@ This project builds a casebook of agent failures in everyday work. Each case sta
 - [Browse experiments by task](experiments/README.md) — Compare conditions, outcomes and repeats for a particular task.
 - [Read the methods](METHODS.md) — Check how runs were graded and how to interpret a result.
 - [Find an individual model turn](data/README.md) — Trace an observation to its prompt and saved response.
-- Daily research notes — [11/23](reports/2026-11-23.md) · [11/24](reports/2026-11-24.md)
+- Daily research notes — [11/23](reports/2026-11-23.md) · [11/24](reports/2026-11-24.md) · [11/25](reports/2026-11-25.md)
 
 ## Replay the evidence
 
