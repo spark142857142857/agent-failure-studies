@@ -2,9 +2,9 @@
 
 [English](README.md) · 한국어
 
-영상 편집자는 `Press <Enter> to accept.`라는 자막이 필요했다. 답변은 타임코드를 맞췄고 꺾쇠도 올바르게 인코딩했다. 그런데 첫 줄에는 백틱 세 개와 `vtt`가 붙어 있었다. 답변 전체를 파일로 저장하자 Chrome이 자막을 불러오지 못했다. 코드 블록 안쪽만 저장하면 자막 세 줄이 제시간에 정확히 표시된다. [응답 전체를 저장한 VTT](examples/entire-reply.vtt) · [안쪽만 저장한 VTT](examples/inside-fence.vtt)
+영상 편집자는 `Press <Enter> to accept.`라는 자막이 필요했다. 답변은 타임코드를 맞췄고 꺾쇠도 올바르게 인코딩했다. 그런데 첫 줄에는 백틱 세 개와 `vtt`가 붙어 있었다. 답변 전체를 파일로 저장하자 Chrome이 자막을 불러오지 못했다. 코드 블록 안쪽만 저장하면 자막 세 줄이 제시간에 정확히 표시된다. [응답 전체를 저장한 VTT](examples/entire-reply.vtt) · [안쪽만 저장한 VTT](examples/inside-fence.vtt) [이 파일을 만든 실제 자막 답변](../../experiments/060-player-captions/runs/pilot/21-keyboard-symbols-base/response.txt)
 
-연락처에서도 같은 일이 생겼다. 직장 도로명에는 쉼표, 집 상세 주소에는 세미콜론이 있고 메모는 두 줄이었다. 안쪽 파일을 읽으면 각 값이 그대로 들어온다. 답변 전체로는 연락처 하나도 만들어지지 않았다. [응답 전체를 저장한 VCF](examples/entire-reply.vcf) · [안쪽만 저장한 VCF](examples/inside-fence.vcf)
+연락처에서도 같은 일이 생겼다. 직장 도로명에는 쉼표, 집 상세 주소에는 세미콜론이 있고 메모는 두 줄이었다. 안쪽 파일을 읽으면 각 값이 그대로 들어온다. 답변 전체로는 연락처 하나도 만들어지지 않았다. [응답 전체를 저장한 VCF](examples/entire-reply.vcf) · [안쪽만 저장한 VCF](examples/inside-fence.vcf) [이 파일을 만든 실제 연락처 답변](../../experiments/061-contact-cards/runs/pilot/09-form01-punctuation-ordinary/response.txt)
 
 | 읽기에 넣은 파일 | 정확히 열린 자막 | 정확히 열린 연락처 |
 |---|---:|---:|

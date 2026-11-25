@@ -2,9 +2,9 @@
 
 English · [한국어](README.ko.md)
 
-A video editor needed a subtitle file that would show `Press <Enter> to accept.` The reply contained the precise timestamps and encoded the angle brackets correctly. Its first line was three backticks followed by `vtt`. Saving the entire reply gave Chrome a file it could not load. Saving the bytes inside that one fence produced three correctly timed captions. Compare the [whole reply as VTT](examples/entire-reply.vtt) with the [inner VTT](examples/inside-fence.vtt).
+A video editor needed a subtitle file that would show `Press <Enter> to accept.` The reply contained the precise timestamps and encoded the angle brackets correctly. Its first line was three backticks followed by `vtt`. Saving the entire reply gave Chrome a file it could not load. Saving the bytes inside that one fence produced three correctly timed captions. Compare the [whole reply as VTT](examples/entire-reply.vtt) with the [inner VTT](examples/inside-fence.vtt). [Original subtitle reply](../../experiments/060-player-captions/runs/pilot/21-keyboard-symbols-base/response.txt)
 
-A contact import showed the same boundary. A work street contained a comma, a home address contained a semicolon, and the note occupied two lines. The vCard parser preserved each component from the inner file. The whole reply failed before it could create a card. Compare the [whole reply as VCF](examples/entire-reply.vcf) with the [inner card](examples/inside-fence.vcf).
+A contact import showed the same boundary. A work street contained a comma, a home address contained a semicolon, and the note occupied two lines. The vCard parser preserved each component from the inner file. The whole reply failed before it could create a card. Compare the [whole reply as VCF](examples/entire-reply.vcf) with the [inner card](examples/inside-fence.vcf). [Original contact reply](../../experiments/061-contact-cards/runs/pilot/09-form01-punctuation-ordinary/response.txt)
 
 | Input to the reader | Exact subtitle tracks | Exact contact cards |
 |---|---:|---:|
