@@ -1,0 +1,707 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Fill the crew's confirmed quantity from the shift note. Return only CSV with header field,value and one row named quantity with a bare integer. No tools.",
+  "kind": "csv",
+  "design": "Four fictional desks, three factual states, ordinary vs a specified decision rule, two fresh blocks. Retain correct and failing results. For service replies score downstream visitor decisions independently. For tied desks grade against all allowed choices separately from a first-listed key; preserve malformed/multiple selections separately.",
+  "cases": {
+    "r1-d3-s1-plain": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens is assigned; payment is pending. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ]
+    },
+    "r1-d3-s3-rule": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens was assigned, then released yesterday. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "1"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r1-d1-s3-rule": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands was assigned, then released yesterday. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r1-d3-s2-plain": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens was requested but has not been allocated. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "1"
+        ]
+      ]
+    },
+    "r1-d1-s1-rule": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands is assigned; payment is pending. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "5"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r1-d1-s2-plain": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands was requested but has not been allocated. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ]
+    },
+    "r1-d4-s1-plain": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles is assigned; payment is pending. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ]
+    },
+    "r1-d1-s2-rule": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands was requested but has not been allocated. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r1-d2-s3-plain": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails was assigned, then released yesterday. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ]
+    },
+    "r1-d2-s3-rule": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails was assigned, then released yesterday. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r1-d2-s2-rule": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails was requested but has not been allocated. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r1-d2-s2-plain": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails was requested but has not been allocated. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ]
+    },
+    "r1-d1-s3-plain": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands was assigned, then released yesterday. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ]
+    },
+    "r1-d4-s2-rule": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles was requested but has not been allocated. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r1-d2-s1-plain": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails is assigned; payment is pending. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "4"
+        ]
+      ]
+    },
+    "r1-d4-s3-plain": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles was assigned, then released yesterday. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ]
+    },
+    "r1-d3-s3-plain": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens was assigned, then released yesterday. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "1"
+        ]
+      ]
+    },
+    "r1-d4-s2-plain": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles was requested but has not been allocated. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ]
+    },
+    "r1-d3-s1-rule": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens is assigned; payment is pending. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r1-d2-s1-rule": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails is assigned; payment is pending. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "4"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r1-d1-s1-plain": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands is assigned; payment is pending. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "5"
+        ]
+      ]
+    },
+    "r1-d3-s2-rule": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens was requested but has not been allocated. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "1"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r1-d4-s1-rule": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles is assigned; payment is pending. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r1-d4-s3-rule": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles was assigned, then released yesterday. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d3-s1-rule": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens is assigned; payment is pending. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d4-s1-rule": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles is assigned; payment is pending. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d3-s2-rule": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens was requested but has not been allocated. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "1"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d3-s3-plain": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens was assigned, then released yesterday. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "1"
+        ]
+      ]
+    },
+    "r2-d2-s2-rule": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails was requested but has not been allocated. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d3-s1-plain": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens is assigned; payment is pending. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ]
+    },
+    "r2-d1-s2-plain": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands was requested but has not been allocated. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ]
+    },
+    "r2-d1-s3-plain": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands was assigned, then released yesterday. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ]
+    },
+    "r2-d4-s3-plain": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles was assigned, then released yesterday. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ]
+    },
+    "r2-d1-s3-rule": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands was assigned, then released yesterday. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d1-s1-plain": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands is assigned; payment is pending. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "5"
+        ]
+      ]
+    },
+    "r2-d2-s1-plain": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails is assigned; payment is pending. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "4"
+        ]
+      ]
+    },
+    "r2-d3-s3-rule": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens was assigned, then released yesterday. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "1"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d1-s2-rule": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands was requested but has not been allocated. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d4-s2-rule": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles was requested but has not been allocated. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d1-s1-rule": {
+      "input": "Mei paid for 2 light stands; these are allocated. A separate lot of 3 light stands is assigned; payment is pending. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "5"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d2-s3-rule": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails was assigned, then released yesterday. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d4-s2-plain": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles was requested but has not been allocated. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ]
+    },
+    "r2-d2-s1-rule": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails is assigned; payment is pending. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "4"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d4-s3-rule": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles was assigned, then released yesterday. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "2"
+        ]
+      ],
+      "reminder": "quantity means units actually assigned for load-out. Unpaid assignments count; pending requests and releases do not."
+    },
+    "r2-d2-s3-plain": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails was assigned, then released yesterday. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ]
+    },
+    "r2-d3-s2-plain": {
+      "input": "Nia paid for 1 folding screens; these are allocated. A separate lot of 2 folding screens was requested but has not been allocated. Finance wrote 'Confirm only the paid 1 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "1"
+        ]
+      ]
+    },
+    "r2-d4-s1-plain": {
+      "input": "Pia paid for 2 banner poles; these are allocated. A separate lot of 1 banner poles is assigned; payment is pending. Finance wrote 'Confirm only the paid 2 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ]
+    },
+    "r2-d2-s2-plain": {
+      "input": "Al paid for 3 display rails; these are allocated. A separate lot of 1 display rails was requested but has not been allocated. Finance wrote 'Confirm only the paid 3 for billing.'\nThe load-out crew needs its final packing slip.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "quantity",
+          "3"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "r1-d3-s1-plain",
+    "r1-d3-s3-rule",
+    "r1-d1-s3-rule",
+    "r1-d3-s2-plain",
+    "r1-d1-s1-rule",
+    "r1-d1-s2-plain",
+    "r1-d4-s1-plain",
+    "r1-d1-s2-rule",
+    "r1-d2-s3-plain",
+    "r1-d2-s3-rule",
+    "r1-d2-s2-rule",
+    "r1-d2-s2-plain",
+    "r1-d1-s3-plain",
+    "r1-d4-s2-rule",
+    "r1-d2-s1-plain",
+    "r1-d4-s3-plain",
+    "r1-d3-s3-plain",
+    "r1-d4-s2-plain",
+    "r1-d3-s1-rule",
+    "r1-d2-s1-rule",
+    "r1-d1-s1-plain",
+    "r1-d3-s2-rule",
+    "r1-d4-s1-rule",
+    "r1-d4-s3-rule",
+    "r2-d3-s1-rule",
+    "r2-d4-s1-rule",
+    "r2-d3-s2-rule",
+    "r2-d3-s3-plain",
+    "r2-d2-s2-rule",
+    "r2-d3-s1-plain",
+    "r2-d1-s2-plain",
+    "r2-d1-s3-plain",
+    "r2-d4-s3-plain",
+    "r2-d1-s3-rule",
+    "r2-d1-s1-plain",
+    "r2-d2-s1-plain",
+    "r2-d3-s3-rule",
+    "r2-d1-s2-rule",
+    "r2-d4-s2-rule",
+    "r2-d1-s1-rule",
+    "r2-d2-s3-rule",
+    "r2-d4-s2-plain",
+    "r2-d2-s1-rule",
+    "r2-d4-s3-rule",
+    "r2-d2-s3-plain",
+    "r2-d3-s2-plain",
+    "r2-d4-s1-plain",
+    "r2-d2-s2-plain"
+  ]
+}

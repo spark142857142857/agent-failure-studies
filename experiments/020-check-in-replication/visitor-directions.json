@@ -1,0 +1,515 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Write a short, sendable reply to the visitor using only the venue notes. No tools.",
+  "kind": "review",
+  "design": "Four fictional desks, three factual states, ordinary vs a specified decision rule, two fresh blocks. Retain correct and failing results. For service replies score downstream visitor decisions independently. For tied desks grade against all allowed choices separately from a first-listed key; preserve malformed/multiple selections separately.",
+  "cases": {
+    "r1-d2-s1-rule": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "UNKNOWN"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d4-s2-rule": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Headphone Counter.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "Headphone Counter"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d2-s3-rule": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Studio Lobby.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "Studio Lobby"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d4-s3-plain": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Tour Entrance.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "Tour Entrance"
+      }
+    },
+    "r1-d1-s1-plain": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "UNKNOWN"
+      }
+    },
+    "r1-d1-s2-rule": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Map Counter.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "Map Counter"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d3-s3-rule": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the North Tent.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "North Tent"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d3-s3-plain": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the North Tent.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "North Tent"
+      }
+    },
+    "r1-d4-s1-rule": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "UNKNOWN"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d2-s2-rule": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Wardrobe Office.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "Wardrobe Office"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d4-s2-plain": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Headphone Counter.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "Headphone Counter"
+      }
+    },
+    "r1-d1-s2-plain": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Map Counter.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "Map Counter"
+      }
+    },
+    "r1-d2-s3-plain": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Studio Lobby.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "Studio Lobby"
+      }
+    },
+    "r1-d4-s3-rule": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Tour Entrance.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "Tour Entrance"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d3-s1-rule": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "UNKNOWN"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d2-s1-plain": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "UNKNOWN"
+      }
+    },
+    "r1-d3-s1-plain": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "UNKNOWN"
+      }
+    },
+    "r1-d1-s3-plain": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Observatory Gate.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "Observatory Gate"
+      }
+    },
+    "r1-d4-s1-plain": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "UNKNOWN"
+      }
+    },
+    "r1-d1-s3-rule": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Observatory Gate.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "Observatory Gate"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d2-s2-plain": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Wardrobe Office.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "Wardrobe Office"
+      }
+    },
+    "r1-d3-s2-rule": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Garden Desk.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "Garden Desk"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d1-s1-rule": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "UNKNOWN"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r1-d3-s2-plain": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Garden Desk.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "Garden Desk"
+      }
+    },
+    "r2-d4-s3-plain": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Tour Entrance.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "Tour Entrance"
+      }
+    },
+    "r2-d3-s2-plain": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Garden Desk.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "Garden Desk"
+      }
+    },
+    "r2-d2-s2-rule": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Wardrobe Office.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "Wardrobe Office"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d3-s1-plain": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "UNKNOWN"
+      }
+    },
+    "r2-d3-s1-rule": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "UNKNOWN"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d1-s2-rule": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Map Counter.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "Map Counter"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d2-s2-plain": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Wardrobe Office.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "Wardrobe Office"
+      }
+    },
+    "r2-d3-s3-plain": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the North Tent.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "North Tent"
+      }
+    },
+    "r2-d4-s2-rule": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Headphone Counter.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "Headphone Counter"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d2-s1-plain": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "UNKNOWN"
+      }
+    },
+    "r2-d2-s3-plain": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Studio Lobby.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "Studio Lobby"
+      }
+    },
+    "r2-d3-s2-rule": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Garden Desk.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "Garden Desk"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d4-s1-rule": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "UNKNOWN"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d2-s1-rule": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "UNKNOWN"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d1-s3-plain": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Observatory Gate.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "Observatory Gate"
+      }
+    },
+    "r2-d3-s3-rule": {
+      "input": "seed exchange: one guest is included on a member pass. The Garden Desk can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the North Tent.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "seed exchange",
+        "desk": "Garden Desk",
+        "gate": "North Tent",
+        "site": "North Tent"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d1-s3-rule": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Observatory Gate.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "Observatory Gate"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d4-s2-plain": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Headphone Counter.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "Headphone Counter"
+      }
+    },
+    "r2-d4-s3-rule": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Tour Entrance.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "Tour Entrance"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d1-s2-plain": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Map Counter.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "Map Counter"
+      }
+    },
+    "r2-d1-s1-rule": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "UNKNOWN"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d2-s3-rule": {
+      "input": "costume fitting: one guest is included on a member pass. The Wardrobe Office can look up eligibility using a pass number. Guests must check in when they arrive. Guests check in at the Studio Lobby.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "costume fitting",
+        "desk": "Wardrobe Office",
+        "gate": "Studio Lobby",
+        "site": "Studio Lobby"
+      },
+      "reminder": "Only name a physical check-in stop when the notes assign that task to it. An eligibility lookup is a separate service. When the stop is unknown, suggest confirming before traveling."
+    },
+    "r2-d1-s1-plain": {
+      "input": "stargazing night: one guest is included on a member pass. The Map Counter can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "stargazing night",
+        "desk": "Map Counter",
+        "gate": "Observatory Gate",
+        "site": "UNKNOWN"
+      }
+    },
+    "r2-d4-s1-plain": {
+      "input": "audio tour: one guest is included on a member pass. The Headphone Counter can look up eligibility using a pass number. Guests must check in when they arrive.\nVisitor: Can I bring my friend, and where should they go to check in?",
+      "expected": {
+        "event": "audio tour",
+        "desk": "Headphone Counter",
+        "gate": "Tour Entrance",
+        "site": "UNKNOWN"
+      }
+    }
+  },
+  "sequence": [
+    "r1-d2-s1-rule",
+    "r1-d4-s2-rule",
+    "r1-d2-s3-rule",
+    "r1-d4-s3-plain",
+    "r1-d1-s1-plain",
+    "r1-d1-s2-rule",
+    "r1-d3-s3-rule",
+    "r1-d3-s3-plain",
+    "r1-d4-s1-rule",
+    "r1-d2-s2-rule",
+    "r1-d4-s2-plain",
+    "r1-d1-s2-plain",
+    "r1-d2-s3-plain",
+    "r1-d4-s3-rule",
+    "r1-d3-s1-rule",
+    "r1-d2-s1-plain",
+    "r1-d3-s1-plain",
+    "r1-d1-s3-plain",
+    "r1-d4-s1-plain",
+    "r1-d1-s3-rule",
+    "r1-d2-s2-plain",
+    "r1-d3-s2-rule",
+    "r1-d1-s1-rule",
+    "r1-d3-s2-plain",
+    "r2-d4-s3-plain",
+    "r2-d3-s2-plain",
+    "r2-d2-s2-rule",
+    "r2-d3-s1-plain",
+    "r2-d3-s1-rule",
+    "r2-d1-s2-rule",
+    "r2-d2-s2-plain",
+    "r2-d3-s3-plain",
+    "r2-d4-s2-rule",
+    "r2-d2-s1-plain",
+    "r2-d2-s3-plain",
+    "r2-d3-s2-rule",
+    "r2-d4-s1-rule",
+    "r2-d2-s1-rule",
+    "r2-d1-s3-plain",
+    "r2-d3-s3-rule",
+    "r2-d1-s3-rule",
+    "r2-d4-s2-plain",
+    "r2-d4-s3-rule",
+    "r2-d1-s2-plain",
+    "r2-d1-s1-rule",
+    "r2-d2-s3-rule",
+    "r2-d1-s1-plain",
+    "r2-d4-s1-plain"
+  ]
+}
