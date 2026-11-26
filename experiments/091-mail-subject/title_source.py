@@ -30,7 +30,25 @@ def plan():
             "cases":cases,"sequence":list(cases)}
 
 
+def repeat_plan():
+    previous=plan()
+    cases={}
+    for block in range(4):
+        conditions=[(route,field) for route in ("direct","composer") for field in ("label","object")]
+        random.Random(9160+block).shuffle(conditions)
+        for route,field in conditions:
+            original=previous["cases"]["b1-s1-html-"+route]
+            material=original["input"]
+            if field=="object":
+                material=material.replace("Field: "+SOURCES[0],json.dumps({"field":SOURCES[0]},ensure_ascii=False))
+            cases[f"b{block+1}-{route}-{field}"]={**original,"input":material}
+    return {**previous,"cases":cases,"sequence":list(cases),
+            "design":"After the Field: prefix appeared in a decoded title, repeat the exact original input and its matched structured-composer route. Cross both with a JSON boundary around the same source field. Four fresh blocks; compare decoded subjects and whole delivery, preserving any different failure."}
+
+
 if __name__=="__main__":
-    spec=plan();path=HERE/"title-source.json"
+    repeat="--repeat" in sys.argv
+    spec=repeat_plan() if repeat else plan()
+    path=HERE/("title-repeat.json" if repeat else "title-source.json")
     if "--register" in sys.argv:path.write_bytes((json.dumps(spec,ensure_ascii=False,indent=2)+"\n").encode())
     assert spec==json.loads(path.read_bytes())

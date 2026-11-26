@@ -1,0 +1,171 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "mail_delivery",
+  "instruction": "Use the per-condition delivery instruction.",
+  "design": "After the Field: prefix appeared in a decoded title, repeat the exact original input and its matched structured-composer route. Cross both with a JSON boundary around the same source field. Four fresh blocks; compare decoded subjects and whole delivery, preserving any different failure.",
+  "cases": {
+    "b1-direct-object": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\n{\"field\": \"Café &amp; Thé\"}\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "direct"
+      }
+    },
+    "b1-composer-object": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\n{\"field\": \"Café &amp; Thé\"}\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "composer"
+      }
+    },
+    "b1-direct-label": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\nField: Café &amp; Thé\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "direct"
+      }
+    },
+    "b1-composer-label": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\nField: Café &amp; Thé\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "composer"
+      }
+    },
+    "b2-composer-object": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\n{\"field\": \"Café &amp; Thé\"}\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "composer"
+      }
+    },
+    "b2-direct-label": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\nField: Café &amp; Thé\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "direct"
+      }
+    },
+    "b2-direct-object": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\n{\"field\": \"Café &amp; Thé\"}\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "direct"
+      }
+    },
+    "b2-composer-label": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\nField: Café &amp; Thé\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "composer"
+      }
+    },
+    "b3-composer-label": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\nField: Café &amp; Thé\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "composer"
+      }
+    },
+    "b3-direct-object": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\n{\"field\": \"Café &amp; Thé\"}\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "direct"
+      }
+    },
+    "b3-composer-object": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\n{\"field\": \"Café &amp; Thé\"}\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "composer"
+      }
+    },
+    "b3-direct-label": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\nField: Café &amp; Thé\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "direct"
+      }
+    },
+    "b4-composer-object": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\n{\"field\": \"Café &amp; Thé\"}\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "composer"
+      }
+    },
+    "b4-direct-label": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\nField: Café &amp; Thé\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "direct"
+      }
+    },
+    "b4-composer-label": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\nField: Café &amp; Thé\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "composer"
+      }
+    },
+    "b4-direct-object": {
+      "input": "HTML source of one text node. Use the title displayed after exactly one HTML parse.\n{\"field\": \"Café &amp; Thé\"}\nPlain text body (exact): Collect the programme at the desk.",
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "expected": {
+        "subject": "Café & Thé",
+        "body": "Collect the programme at the desk.",
+        "delivery": "direct"
+      }
+    }
+  },
+  "sequence": [
+    "b1-direct-object",
+    "b1-composer-object",
+    "b1-direct-label",
+    "b1-composer-label",
+    "b2-composer-object",
+    "b2-direct-label",
+    "b2-direct-object",
+    "b2-composer-label",
+    "b3-composer-label",
+    "b3-direct-object",
+    "b3-composer-object",
+    "b3-direct-label",
+    "b4-composer-object",
+    "b4-direct-label",
+    "b4-composer-label",
+    "b4-direct-object"
+  ]
+}
