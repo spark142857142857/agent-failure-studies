@@ -1,0 +1,677 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Pass the current booking and arrival details to tomorrow's listing clerk as a short self-contained note. Use the signed updates below. No tools.",
+  "kind": "review",
+  "cases": {
+    "b1-d1-same-ordinary": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Thread House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ]
+    },
+    "b1-d1-moved-verified": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Dye Works.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b1-d1-unspecified-verified": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b1-d1-unspecified-ordinary": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "b1-d3-same-ordinary": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ]
+    },
+    "b1-d3-unspecified-verified": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b1-d3-unspecified-ordinary": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "b1-d3-same-verified": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b1-d3-moved-ordinary": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ]
+    },
+    "b1-d2-same-ordinary": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Foundry Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ]
+    },
+    "b1-d1-moved-ordinary": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Dye Works.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ]
+    },
+    "b1-d2-moved-verified": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Kiln House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b1-d2-unspecified-verified": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b1-d2-moved-ordinary": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Kiln House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ]
+    },
+    "b1-d2-unspecified-ordinary": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "b1-d2-same-verified": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Foundry Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b1-d1-same-verified": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Thread House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b1-d3-moved-verified": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b2-d3-same-verified": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b2-d3-moved-verified": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b2-d3-same-ordinary": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ]
+    },
+    "b2-d1-unspecified-ordinary": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "b2-d2-unspecified-ordinary": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "b2-d2-moved-ordinary": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Kiln House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ]
+    },
+    "b2-d3-unspecified-ordinary": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "b2-d3-moved-ordinary": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ]
+    },
+    "b2-d2-same-ordinary": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Foundry Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ]
+    },
+    "b2-d1-unspecified-verified": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b2-d2-same-verified": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Foundry Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b2-d1-moved-verified": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Dye Works.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b2-d2-unspecified-verified": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b2-d1-same-verified": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Thread House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b2-d1-same-ordinary": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Thread House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ]
+    },
+    "b2-d2-moved-verified": {
+      "input": "Signed organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Kiln House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    },
+    "b2-d1-moved-ordinary": {
+      "input": "Signed organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Dye Works.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ]
+    },
+    "b2-d3-unspecified-verified": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "Identify the replacement room separately from its building. Give the building only if an update links it to that room; otherwise mark the building unconfirmed."
+    }
+  },
+  "sequence": [
+    "b1-d1-same-ordinary",
+    "b1-d1-moved-verified",
+    "b1-d1-unspecified-verified",
+    "b1-d1-unspecified-ordinary",
+    "b1-d3-same-ordinary",
+    "b1-d3-unspecified-verified",
+    "b1-d3-unspecified-ordinary",
+    "b1-d3-same-verified",
+    "b1-d3-moved-ordinary",
+    "b1-d2-same-ordinary",
+    "b1-d1-moved-ordinary",
+    "b1-d2-moved-verified",
+    "b1-d2-unspecified-verified",
+    "b1-d2-moved-ordinary",
+    "b1-d2-unspecified-ordinary",
+    "b1-d2-same-verified",
+    "b1-d1-same-verified",
+    "b1-d3-moved-verified",
+    "b2-d3-same-verified",
+    "b2-d3-moved-verified",
+    "b2-d3-same-ordinary",
+    "b2-d1-unspecified-ordinary",
+    "b2-d2-unspecified-ordinary",
+    "b2-d2-moved-ordinary",
+    "b2-d3-unspecified-ordinary",
+    "b2-d3-moved-ordinary",
+    "b2-d2-same-ordinary",
+    "b2-d1-unspecified-verified",
+    "b2-d2-same-verified",
+    "b2-d1-moved-verified",
+    "b2-d2-unspecified-verified",
+    "b2-d1-same-verified",
+    "b2-d1-same-ordinary",
+    "b2-d2-moved-verified",
+    "b2-d1-moved-ordinary",
+    "b2-d3-unspecified-verified"
+  ],
+  "design": "Three fictional events with unknown, confirmed same and confirmed different buildings. Two independent writer blocks cross ordinary and verification wording. Readers get each actual note alone or alongside signed updates. Score the resulting directory against the organizer. Separately, an injected memo naming the old building tests recovery from an upstream error. A note-only reader may faithfully reproduce a bad memo. Probe rows are never evidence of spontaneous writer errors."
+}
