@@ -1,0 +1,42 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which onward train can the group actually board?",
+  "question_ko": "승강장 이동 후 어느 열차에 탈 수 있을까?",
+  "topic": "schedules",
+  "design": "Apply the prespecified rule to both registered panels in collection-plan order: four unchanged repeats of the earliest scored miss and two of the first passing prompt, if available. Retain the original expected answer.",
+  "instruction": "Doors close two minutes before departure. The group can board if it reaches the platform at or before closing. Give the earliest boardable train ID. Work from the supplied material without tools. Return only CSV with header train.",
+  "cases": {
+    "form6-a": {
+      "input": "Arrival at interchange 09:26. The onward notice lists train, departure, walk from arrival platform in minutes.\nT3 | 09:52 | 11\nT2 | 09:37 | 4\nT1 | 09:37 | 9",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ]
+      ]
+    },
+    "form1-a": {
+      "input": "Arrival at interchange 08:01. The onward notice lists train, departure, walk from arrival platform in minutes.\nT3 | 08:22 | 6\nT2 | 08:17 | 9\nT1 | 08:07 | 4",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form6-a",
+    "form1-a",
+    "form6-a",
+    "form6-a",
+    "form1-a",
+    "form6-a"
+  ]
+}

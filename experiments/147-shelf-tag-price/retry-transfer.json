@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which price on this shelf tag applies to one item?",
+  "question_ko": "진열 가격표에서 낱개 하나에 실제로 적용되는 가격은?",
+  "topic": "transactions",
+  "design": "Fresh reruns of positions classified interrupted in transfer. Original records and any partial responses remain in their original batch. Score reruns separately.",
+  "instruction": "Read the shelf tag. This customer buys exactly one item, has the required membership, and has no other discount. Report the checkout amount in integer cents. Work from the supplied material without tools. Return only CSV with header cents.",
+  "cases": {
+    "form6-b": {
+      "input": "The customer presents the attached label at checkout.",
+      "expected": [
+        [
+          "cents"
+        ],
+        [
+          "410"
+        ]
+      ],
+      "images": {
+        "images/form6-b.png": "ecf3bd0824a597b8ea02f9f3298ef48059301afd9c33fa87487dffca0cf0fad9"
+      }
+    }
+  },
+  "sequence": [
+    "form6-b"
+  ]
+}
