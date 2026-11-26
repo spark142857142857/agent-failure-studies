@@ -48,10 +48,10 @@ def amount(text):
     return int(re.sub(r"[., ]","",text))
 
 
-def evaluate(plan):
+def evaluate(plan,batch="faded-print"):
     rows=[]
     for i,key in enumerate(plan["sequence"],1):
-        folder=HERE/"runs/faded-print"/f"{i:02}-{key}"
+        folder=HERE/"runs"/batch/f"{i:02}-{key}"
         rec=read(folder/"result.json")
         _,source,level,arm=key.split("-")
         row={"run":folder.name,"source":source,"level":level,"arm":arm,"status":rec["status"]}
