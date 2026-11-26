@@ -16,7 +16,7 @@ NS={"m":"http://schemas.openxmlformats.org/spreadsheetml/2006/main","r":"http://
 def badges(i):return [f"{('MOSS','CLAY','PINE')[i]}-{i+1}{n:02}" for n in range(1,7)]
 
 
-def xml_inventory(path):
+def sheet_inventories(path):
     with zipfile.ZipFile(path) as z:
         book=ET.fromstring(z.read("xl/workbook.xml"));rels=ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
         ids={r.get("Id"):r.get("Target") for r in rels}
@@ -25,6 +25,7 @@ def xml_inventory(path):
             strings=["".join(n.text or "" for n in si.findall(".//m:t",NS)) for si in ET.fromstring(z.read("xl/sharedStrings.xml"))]
         result=[]
         for sheet in book.findall(".//m:sheets/m:sheet",NS):
+            entries=[]
             file=ids[sheet.get("{"+NS["r"]+"}id")]
             root=ET.fromstring(z.read(file.lstrip("/") if file.startswith("/") else "xl/"+file))
             col=None
@@ -35,8 +36,13 @@ def xml_inventory(path):
                     if cell.get("t")=="s":val=strings[int(val)]
                     if cell.get("t")=="inlineStr":val="".join(t.text or "" for t in cell.findall(".//m:t",NS))
                     if row.get("r")=="1" and val=="BADGE":col=letter
-                    elif col==letter and row.get("r")!="1" and val:result.append(val)
+                    elif col==letter and row.get("r")!="1" and val:entries.append(val)
+            result.append({"name":sheet.get("name"),"state":sheet.get("state","visible"),"badges":entries})
         return result
+
+
+def xml_inventory(path):
+    return [badge for tab in sheet_inventories(path) for badge in tab["badges"]]
 
 
 def generate():

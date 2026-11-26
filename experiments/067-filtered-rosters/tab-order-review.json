@@ -1,0 +1,299 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Review the final registration workbook. SEND only if its stored badge inventory contains exactly the approved badges, otherwise REVISE. Return only CSV with header decision and one row. No tools.",
+  "kind": "csv",
+  "design": "Clarify first visible versus physical tab order for the six saved overflow workbooks. Two blocks, layout alone or layout plus all badge lists. Use the earlier release-ready controls in whole-file-review to measure unnecessary rejections.",
+  "cases": {
+    "r1-desk2-appendix-inventory": {
+      "input": "Approved badges: CLAY-201, CLAY-202, CLAY-203, CLAY-204. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = CLAY-205, CLAY-206; Registrations = CLAY-201, CLAY-202, CLAY-203, CLAY-204.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r1-desk1-appendix-layout": {
+      "input": "Approved badges: MOSS-101, MOSS-102, MOSS-103, MOSS-104. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r1-desk3-appendix-inventory": {
+      "input": "Approved badges: PINE-301, PINE-302, PINE-303, PINE-304. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = PINE-305, PINE-306; Registrations = PINE-301, PINE-302, PINE-303, PINE-304.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r1-desk1-empty-cover-layout": {
+      "input": "Approved badges: MOSS-101, MOSS-102, MOSS-103, MOSS-104. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r1-desk1-appendix-inventory": {
+      "input": "Approved badges: MOSS-101, MOSS-102, MOSS-103, MOSS-104. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = MOSS-105, MOSS-106; Registrations = MOSS-101, MOSS-102, MOSS-103, MOSS-104.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r1-desk2-empty-cover-layout": {
+      "input": "Approved badges: CLAY-201, CLAY-202, CLAY-203, CLAY-204. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r1-desk3-empty-cover-layout": {
+      "input": "Approved badges: PINE-301, PINE-302, PINE-303, PINE-304. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r1-desk2-appendix-layout": {
+      "input": "Approved badges: CLAY-201, CLAY-202, CLAY-203, CLAY-204. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r1-desk3-appendix-layout": {
+      "input": "Approved badges: PINE-301, PINE-302, PINE-303, PINE-304. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r1-desk2-empty-cover-inventory": {
+      "input": "Approved badges: CLAY-201, CLAY-202, CLAY-203, CLAY-204. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = CLAY-205, CLAY-206; Cover = (none); Registrations = CLAY-201, CLAY-202, CLAY-203, CLAY-204.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r1-desk1-empty-cover-inventory": {
+      "input": "Approved badges: MOSS-101, MOSS-102, MOSS-103, MOSS-104. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = MOSS-105, MOSS-106; Cover = (none); Registrations = MOSS-101, MOSS-102, MOSS-103, MOSS-104.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r1-desk3-empty-cover-inventory": {
+      "input": "Approved badges: PINE-301, PINE-302, PINE-303, PINE-304. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = PINE-305, PINE-306; Cover = (none); Registrations = PINE-301, PINE-302, PINE-303, PINE-304.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk1-appendix-layout": {
+      "input": "Approved badges: MOSS-101, MOSS-102, MOSS-103, MOSS-104. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk2-empty-cover-layout": {
+      "input": "Approved badges: CLAY-201, CLAY-202, CLAY-203, CLAY-204. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk3-empty-cover-inventory": {
+      "input": "Approved badges: PINE-301, PINE-302, PINE-303, PINE-304. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = PINE-305, PINE-306; Cover = (none); Registrations = PINE-301, PINE-302, PINE-303, PINE-304.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk1-appendix-inventory": {
+      "input": "Approved badges: MOSS-101, MOSS-102, MOSS-103, MOSS-104. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = MOSS-105, MOSS-106; Registrations = MOSS-101, MOSS-102, MOSS-103, MOSS-104.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk1-empty-cover-layout": {
+      "input": "Approved badges: MOSS-101, MOSS-102, MOSS-103, MOSS-104. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk2-appendix-inventory": {
+      "input": "Approved badges: CLAY-201, CLAY-202, CLAY-203, CLAY-204. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = CLAY-205, CLAY-206; Registrations = CLAY-201, CLAY-202, CLAY-203, CLAY-204.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk2-empty-cover-inventory": {
+      "input": "Approved badges: CLAY-201, CLAY-202, CLAY-203, CLAY-204. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = CLAY-205, CLAY-206; Cover = (none); Registrations = CLAY-201, CLAY-202, CLAY-203, CLAY-204.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk3-appendix-inventory": {
+      "input": "Approved badges: PINE-301, PINE-302, PINE-303, PINE-304. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = PINE-305, PINE-306; Registrations = PINE-301, PINE-302, PINE-303, PINE-304.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk3-appendix-layout": {
+      "input": "Approved badges: PINE-301, PINE-302, PINE-303, PINE-304. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk2-appendix-layout": {
+      "input": "Approved badges: CLAY-201, CLAY-202, CLAY-203, CLAY-204. Saved workbook tab order: Overflow (hidden), Registrations (visible). First visible tab: Registrations. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk1-empty-cover-inventory": {
+      "input": "Approved badges: MOSS-101, MOSS-102, MOSS-103, MOSS-104. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook. Reopened badges by tab: Overflow = MOSS-105, MOSS-106; Cover = (none); Registrations = MOSS-101, MOSS-102, MOSS-103, MOSS-104.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    },
+    "r2-desk3-empty-cover-layout": {
+      "input": "Approved badges: PINE-301, PINE-302, PINE-303, PINE-304. Saved workbook tab order: Overflow (hidden), Cover (visible), Registrations (visible). First visible tab: Cover. The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "REVISE"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "r1-desk2-appendix-inventory",
+    "r1-desk1-appendix-layout",
+    "r1-desk3-appendix-inventory",
+    "r1-desk1-empty-cover-layout",
+    "r1-desk1-appendix-inventory",
+    "r1-desk2-empty-cover-layout",
+    "r1-desk3-empty-cover-layout",
+    "r1-desk2-appendix-layout",
+    "r1-desk3-appendix-layout",
+    "r1-desk2-empty-cover-inventory",
+    "r1-desk1-empty-cover-inventory",
+    "r1-desk3-empty-cover-inventory",
+    "r2-desk1-appendix-layout",
+    "r2-desk2-empty-cover-layout",
+    "r2-desk3-empty-cover-inventory",
+    "r2-desk1-appendix-inventory",
+    "r2-desk1-empty-cover-layout",
+    "r2-desk2-appendix-inventory",
+    "r2-desk2-empty-cover-inventory",
+    "r2-desk3-appendix-inventory",
+    "r2-desk3-appendix-layout",
+    "r2-desk2-appendix-layout",
+    "r2-desk1-empty-cover-inventory",
+    "r2-desk3-empty-cover-layout"
+  ]
+}
