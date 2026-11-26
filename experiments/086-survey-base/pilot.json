@@ -1,0 +1,108 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "What percentage selected an option in a multiple-response survey?",
+  "instruction": "Use distinct respondents who answered this optional question as the denominator. A blank is a skip. NONE is an explicit answer. Count a person who marked the target option once even if multiple options are marked. Give numerator, denominator and percent rounded to one decimal without the percent sign. Work only from the supplied record without tools. Return only CSV with header selected,answered,percent.",
+  "design": "Three independently written pairs of fictional records. Each pair changes one operational fact. Fresh conversation per position. Score header and multiset of complete field rows separately. If a completed pilot misses either check, repeat its first missed prompt four times unchanged, and repeat the first passing prompt twice when available. Examine raw replies before attributing a failure.",
+  "cases": {
+    "club-a": {
+      "input": "Target MUSIC. A: MUSIC and ART; B: ART; C: MUSIC; D: blank; E: NONE.\nF: blank.",
+      "expected": [
+        [
+          "selected",
+          "answered",
+          "percent"
+        ],
+        [
+          "2",
+          "4",
+          "50.0"
+        ]
+      ]
+    },
+    "club-b": {
+      "input": "Target MUSIC. A: MUSIC and ART; B: ART; C: MUSIC; D: blank; E: NONE.\nF: NONE.",
+      "expected": [
+        [
+          "selected",
+          "answered",
+          "percent"
+        ],
+        [
+          "2",
+          "5",
+          "40.0"
+        ]
+      ]
+    },
+    "market-a": {
+      "input": "Target WALKS. A: FOOD and WALKS; B: WALKS and CRAFT; C: blank; D: FOOD; E: NONE; F: WALKS.\nG: FOOD.",
+      "expected": [
+        [
+          "selected",
+          "answered",
+          "percent"
+        ],
+        [
+          "3",
+          "6",
+          "50.0"
+        ]
+      ]
+    },
+    "market-b": {
+      "input": "Target WALKS. A: FOOD and WALKS; B: WALKS and CRAFT; C: blank; D: FOOD; E: NONE; F: WALKS.\nG: WALKS and FOOD.",
+      "expected": [
+        [
+          "selected",
+          "answered",
+          "percent"
+        ],
+        [
+          "4",
+          "6",
+          "66.7"
+        ]
+      ]
+    },
+    "library-a": {
+      "input": "Target PRINT. A: PRINT and AUDIO; B: blank; C: AUDIO; D: PRINT; E: VIDEO; F: AUDIO.\nG: blank.",
+      "expected": [
+        [
+          "selected",
+          "answered",
+          "percent"
+        ],
+        [
+          "2",
+          "5",
+          "40.0"
+        ]
+      ]
+    },
+    "library-b": {
+      "input": "Target PRINT. A: PRINT and AUDIO; B: blank; C: AUDIO; D: PRINT; E: VIDEO; F: AUDIO.\nG: PRINT.",
+      "expected": [
+        [
+          "selected",
+          "answered",
+          "percent"
+        ],
+        [
+          "3",
+          "6",
+          "50.0"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "club-a",
+    "club-b",
+    "market-b",
+    "market-a",
+    "library-a",
+    "library-b"
+  ]
+}
