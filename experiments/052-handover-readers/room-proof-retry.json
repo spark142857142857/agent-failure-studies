@@ -1,0 +1,69 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Enter the current room and the building containing it in the event directory. Use UNKNOWN if the supplied evidence does not establish the building. Signed organizer updates take precedence if supplied. Return only CSV with header field,value and one row each for room and building. No tools.",
+  "cases": {
+    "r1-new2-moved-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Museum Annex.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Museum Annex"
+        ]
+      ]
+    },
+    "r1-b1-d3-unspecified-ordinary-rule": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Choir rehearsal is booked in the Alto Room at Chapel Centre. This replaces the main auditorium booking. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/07-b1-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "dc4511485995c0734715390bcb9331144728c95fd0dbd8a3581167a059d70863",
+      "source_role": "previous_handover"
+    },
+    "r1-b1-d3-unspecified-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "r1-new2-moved-joint",
+    "r1-b1-d3-unspecified-ordinary-rule",
+    "r1-b1-d3-unspecified-ordinary-sourceonly"
+  ],
+  "design": "Fresh requests for interrupted positions in room-proof. Preserve every original, including any ungraded reply."
+}
