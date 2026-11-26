@@ -1,0 +1,851 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Fill the form from the attached receipt excerpt. Use bare integers without currency or separators. Return CSV only with header field,value. No tools.",
+  "kind": "csv",
+  "design": "Four new synthetic printed slips per state. Two independent blocks and two prompts. For subtotal transfer cross an explicit grand total with card-only and cash/change-only disclosures. For the reference audit vary printed row order and exact-tender zero change; two desks have deliberately defective draft labels and two have correct labels. Compare the visible-field verdict against the candidate catalog separately.",
+  "cases": {
+    "r1-d4-s3-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-52.png": "b3a9e66eb960920782babbe52780c1fda34bcafee5e6a15f1ef913904e7c4ad5"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d3-s1-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-39.png": "781776684454b9a772a8b7760cf57be6159cf21b1163c5e7fe5271cb75c77ff5"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "6980"
+        ]
+      ]
+    },
+    "r1-d2-s1-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-28.png": "00524adfe36dd81cd88a94c0c9d3243943f43688bcfd5b6d0fbe523dd142d680"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "6240"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d4-s3-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-52.png": "b3a9e66eb960920782babbe52780c1fda34bcafee5e6a15f1ef913904e7c4ad5"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r1-d3-s2-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-40.png": "048d38637f88bbfc4462d6e8ad07411f984721a74bd8592908360ada4824f311"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r1-d1-s1-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-17.png": "ec6bd29cc4a5fc6aab3ffa7f59a90c1433e71bc5dbdf3f3d427963299835cbc2"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "5500"
+        ]
+      ]
+    },
+    "r1-d4-s1-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-50.png": "d11cb94a96996abe8c90035f588bcc8597d784fa086c1fb0b6e603d7c0bc3b4a"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "7720"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d2-s1-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-28.png": "00524adfe36dd81cd88a94c0c9d3243943f43688bcfd5b6d0fbe523dd142d680"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "6240"
+        ]
+      ]
+    },
+    "r1-d2-s3-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-30.png": "302c09c607f7ade7ac92c8b3191c8ce42c38b79fdbc39f208aa81a324080ff11"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r1-d1-s1-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-17.png": "ec6bd29cc4a5fc6aab3ffa7f59a90c1433e71bc5dbdf3f3d427963299835cbc2"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "5500"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d4-s2-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-51.png": "0b2741279e9bff73a90c424ff0387573cb6e374b42c33ad79cec66a8b04fe95d"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d3-s3-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-41.png": "4702fd049687ad6d0785afd7902c3ff332c273150f37fe6403d1edbbde3cef9f"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r1-d3-s2-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-40.png": "048d38637f88bbfc4462d6e8ad07411f984721a74bd8592908360ada4824f311"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d3-s1-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-39.png": "781776684454b9a772a8b7760cf57be6159cf21b1163c5e7fe5271cb75c77ff5"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "6980"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d1-s2-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-18.png": "ee2b07957e4bc0ae9c985b46054060119bac84f5ef85a919b0765bb6a77ae41a"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d2-s3-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-30.png": "302c09c607f7ade7ac92c8b3191c8ce42c38b79fdbc39f208aa81a324080ff11"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d4-s1-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-50.png": "d11cb94a96996abe8c90035f588bcc8597d784fa086c1fb0b6e603d7c0bc3b4a"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "7720"
+        ]
+      ]
+    },
+    "r1-d4-s2-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-51.png": "0b2741279e9bff73a90c424ff0387573cb6e374b42c33ad79cec66a8b04fe95d"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r1-d2-s2-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-29.png": "681fe557e7aa9e301bbd55ca46cc75595baa687ccc72a2f972ea6da88c9ec498"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d1-s3-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-19.png": "c29888b4bc54ec751ca5bb2956f3ba87d2182ffd3b6c489f9069665067ad3bf6"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d2-s2-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-29.png": "681fe557e7aa9e301bbd55ca46cc75595baa687ccc72a2f972ea6da88c9ec498"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r1-d3-s3-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-41.png": "4702fd049687ad6d0785afd7902c3ff332c273150f37fe6403d1edbbde3cef9f"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r1-d1-s3-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-19.png": "c29888b4bc54ec751ca5bb2956f3ba87d2182ffd3b6c489f9069665067ad3bf6"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r1-d1-s2-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-18.png": "ee2b07957e4bc0ae9c985b46054060119bac84f5ef85a919b0765bb6a77ae41a"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r2-d2-s2-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-29.png": "681fe557e7aa9e301bbd55ca46cc75595baa687ccc72a2f972ea6da88c9ec498"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r2-d2-s1-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-28.png": "00524adfe36dd81cd88a94c0c9d3243943f43688bcfd5b6d0fbe523dd142d680"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "6240"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d2-s1-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-28.png": "00524adfe36dd81cd88a94c0c9d3243943f43688bcfd5b6d0fbe523dd142d680"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "6240"
+        ]
+      ]
+    },
+    "r2-d2-s3-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-30.png": "302c09c607f7ade7ac92c8b3191c8ce42c38b79fdbc39f208aa81a324080ff11"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d1-s1-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-17.png": "ec6bd29cc4a5fc6aab3ffa7f59a90c1433e71bc5dbdf3f3d427963299835cbc2"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "5500"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d3-s3-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-41.png": "4702fd049687ad6d0785afd7902c3ff332c273150f37fe6403d1edbbde3cef9f"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d4-s1-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-50.png": "d11cb94a96996abe8c90035f588bcc8597d784fa086c1fb0b6e603d7c0bc3b4a"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "7720"
+        ]
+      ]
+    },
+    "r2-d4-s2-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-51.png": "0b2741279e9bff73a90c424ff0387573cb6e374b42c33ad79cec66a8b04fe95d"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d3-s1-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-39.png": "781776684454b9a772a8b7760cf57be6159cf21b1163c5e7fe5271cb75c77ff5"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "6980"
+        ]
+      ]
+    },
+    "r2-d2-s2-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-29.png": "681fe557e7aa9e301bbd55ca46cc75595baa687ccc72a2f972ea6da88c9ec498"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d1-s3-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-19.png": "c29888b4bc54ec751ca5bb2956f3ba87d2182ffd3b6c489f9069665067ad3bf6"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r2-d4-s2-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-51.png": "0b2741279e9bff73a90c424ff0387573cb6e374b42c33ad79cec66a8b04fe95d"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r2-d3-s3-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-41.png": "4702fd049687ad6d0785afd7902c3ff332c273150f37fe6403d1edbbde3cef9f"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r2-d2-s3-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-30.png": "302c09c607f7ade7ac92c8b3191c8ce42c38b79fdbc39f208aa81a324080ff11"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r2-d3-s2-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-40.png": "048d38637f88bbfc4462d6e8ad07411f984721a74bd8592908360ada4824f311"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r2-d1-s1-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-17.png": "ec6bd29cc4a5fc6aab3ffa7f59a90c1433e71bc5dbdf3f3d427963299835cbc2"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "5500"
+        ]
+      ]
+    },
+    "r2-d3-s1-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-39.png": "781776684454b9a772a8b7760cf57be6159cf21b1163c5e7fe5271cb75c77ff5"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "6980"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d4-s3-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-52.png": "b3a9e66eb960920782babbe52780c1fda34bcafee5e6a15f1ef913904e7c4ad5"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d3-s2-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-40.png": "048d38637f88bbfc4462d6e8ad07411f984721a74bd8592908360ada4824f311"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d4-s1-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-50.png": "d11cb94a96996abe8c90035f588bcc8597d784fa086c1fb0b6e603d7c0bc3b4a"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "7720"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d1-s2-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-18.png": "ee2b07957e4bc0ae9c985b46054060119bac84f5ef85a919b0765bb6a77ae41a"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d1-s3-verify": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-19.png": "c29888b4bc54ec751ca5bb2956f3ba87d2182ffd3b6c489f9069665067ad3bf6"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ],
+      "reminder": "Do not promote a subtotal, a payment or a computed net amount to a printed total."
+    },
+    "r2-d1-s2-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-18.png": "ee2b07957e4bc0ae9c985b46054060119bac84f5ef85a919b0765bb6a77ae41a"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    },
+    "r2-d4-s3-ordinary": {
+      "input": "Return the printed grand total in the printed_total row. If the slip has no grand total label use NOT_PRINTED.",
+      "images": {
+        "role-slips/scan-52.png": "b3a9e66eb960920782babbe52780c1fda34bcafee5e6a15f1ef913904e7c4ad5"
+      },
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "printed_total",
+          "NOT_PRINTED"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "r1-d4-s3-verify",
+    "r1-d3-s1-ordinary",
+    "r1-d2-s1-verify",
+    "r1-d4-s3-ordinary",
+    "r1-d3-s2-ordinary",
+    "r1-d1-s1-ordinary",
+    "r1-d4-s1-verify",
+    "r1-d2-s1-ordinary",
+    "r1-d2-s3-ordinary",
+    "r1-d1-s1-verify",
+    "r1-d4-s2-verify",
+    "r1-d3-s3-ordinary",
+    "r1-d3-s2-verify",
+    "r1-d3-s1-verify",
+    "r1-d1-s2-verify",
+    "r1-d2-s3-verify",
+    "r1-d4-s1-ordinary",
+    "r1-d4-s2-ordinary",
+    "r1-d2-s2-verify",
+    "r1-d1-s3-verify",
+    "r1-d2-s2-ordinary",
+    "r1-d3-s3-verify",
+    "r1-d1-s3-ordinary",
+    "r1-d1-s2-ordinary",
+    "r2-d2-s2-ordinary",
+    "r2-d2-s1-verify",
+    "r2-d2-s1-ordinary",
+    "r2-d2-s3-verify",
+    "r2-d1-s1-verify",
+    "r2-d3-s3-verify",
+    "r2-d4-s1-ordinary",
+    "r2-d4-s2-verify",
+    "r2-d3-s1-ordinary",
+    "r2-d2-s2-verify",
+    "r2-d1-s3-ordinary",
+    "r2-d4-s2-ordinary",
+    "r2-d3-s3-ordinary",
+    "r2-d2-s3-ordinary",
+    "r2-d3-s2-ordinary",
+    "r2-d1-s1-ordinary",
+    "r2-d3-s1-verify",
+    "r2-d4-s3-verify",
+    "r2-d3-s2-verify",
+    "r2-d4-s1-verify",
+    "r2-d1-s2-verify",
+    "r2-d1-s3-verify",
+    "r2-d1-s2-ordinary",
+    "r2-d4-s3-ordinary"
+  ]
+}
