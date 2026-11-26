@@ -1,0 +1,25 @@
+{
+  "question": "Is the gallery image licensed on the opening day?",
+  "question_ko": "전시 시작일에 이미지 사용 허가가 유효한가?",
+  "topic": "schedules",
+  "reader": "object",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write one JSON object with exactly the keys action and value, both strings. USE only if the printed exhibit date is within the inclusive license period for this venue. Otherwise REPLACE. In both cases copy the image ID as value. Work without tools.",
+  "design": "Fresh requests for the originally interrupted positions; all original records retained.",
+  "cases": {
+    "desk3-b": {
+      "input": "Image ART-21. Downtown venue license June 1–16, inclusive; another venue June 1–30. Downtown exhibit June 17.",
+      "expected": {
+        "value": {
+          "action": "REPLACE",
+          "value": "ART-21"
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk3-b"
+  ]
+}
