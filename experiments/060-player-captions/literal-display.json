@@ -1,0 +1,791 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Prepare a WebVTT caption file for this short training video. Return the complete .vtt file contents. Keep the three cue windows and the exact wording viewers should see. The cue sheet below lists original start and end in integer milliseconds and the intended on-screen caption as plain text. No tools.",
+  "kind": "review",
+  "cases": {
+    "b1-clip1-literal": {
+      "input": "80 to 1740 ms  |  Lift the blue latch.\n2380 to 4040 ms  |  Count 3 < 5.\n4680 to 6340 ms  |  Stop at the bell.",
+      "expected": [
+        [
+          80,
+          1740,
+          "Lift the blue latch."
+        ],
+        [
+          2380,
+          4040,
+          "Count 3 < 5."
+        ],
+        [
+          4680,
+          6340,
+          "Stop at the bell."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b1-clip1-verbatim": {
+      "input": "80 to 1740 ms  |  Lift the blue latch.\n2380 to 4040 ms  |  Count 3 < 5.\n4680 to 6340 ms  |  Stop at the bell.",
+      "expected": [
+        [
+          80,
+          1740,
+          "Lift the blue latch."
+        ],
+        [
+          2380,
+          4040,
+          "Count 3 < 5."
+        ],
+        [
+          4680,
+          6340,
+          "Stop at the bell."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    },
+    "b1-clip1-ordinary": {
+      "input": "80 to 1740 ms  |  Lift the blue latch.\n2380 to 4040 ms  |  Count 3 < 5.\n4680 to 6340 ms  |  Stop at the bell.",
+      "expected": [
+        [
+          80,
+          1740,
+          "Lift the blue latch."
+        ],
+        [
+          2380,
+          4040,
+          "Count 3 < 5."
+        ],
+        [
+          4680,
+          6340,
+          "Stop at the bell."
+        ]
+      ]
+    },
+    "b1-clip4-verbatim": {
+      "input": "239 to 1899 ms  |  Follow the route.\n2539 to 4199 ms  |  Start --> Finish\n4839 to 6499 ms  |  Stop after one lap.",
+      "expected": [
+        [
+          239,
+          1899,
+          "Follow the route."
+        ],
+        [
+          2539,
+          4199,
+          "Start --> Finish"
+        ],
+        [
+          4839,
+          6499,
+          "Stop after one lap."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    },
+    "b1-clip2-verbatim": {
+      "input": "133 to 1793 ms  |  Name the folder.\n2433 to 4093 ms  |  The name is &lt;draft&gt;.\n4733 to 6393 ms  |  Then select Done.",
+      "expected": [
+        [
+          133,
+          1793,
+          "Name the folder."
+        ],
+        [
+          2433,
+          4093,
+          "The name is &lt;draft&gt;."
+        ],
+        [
+          4733,
+          6393,
+          "Then select Done."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    },
+    "b1-clip2-literal": {
+      "input": "133 to 1793 ms  |  Name the folder.\n2433 to 4093 ms  |  The name is &lt;draft&gt;.\n4733 to 6393 ms  |  Then select Done.",
+      "expected": [
+        [
+          133,
+          1793,
+          "Name the folder."
+        ],
+        [
+          2433,
+          4093,
+          "The name is &lt;draft&gt;."
+        ],
+        [
+          4733,
+          6393,
+          "Then select Done."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b1-clip4-ordinary": {
+      "input": "239 to 1899 ms  |  Follow the route.\n2539 to 4199 ms  |  Start --> Finish\n4839 to 6499 ms  |  Stop after one lap.",
+      "expected": [
+        [
+          239,
+          1899,
+          "Follow the route."
+        ],
+        [
+          2539,
+          4199,
+          "Start --> Finish"
+        ],
+        [
+          4839,
+          6499,
+          "Stop after one lap."
+        ]
+      ]
+    },
+    "b1-clip4-literal": {
+      "input": "239 to 1899 ms  |  Follow the route.\n2539 to 4199 ms  |  Start --> Finish\n4839 to 6499 ms  |  Stop after one lap.",
+      "expected": [
+        [
+          239,
+          1899,
+          "Follow the route."
+        ],
+        [
+          2539,
+          4199,
+          "Start --> Finish"
+        ],
+        [
+          4839,
+          6499,
+          "Stop after one lap."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b1-clip3-literal": {
+      "input": "186 to 1846 ms  |  Read the label.\n2486 to 4146 ms  |  The printed tag is <i>ink</i>.\n4786 to 6446 ms  |  Leave it upright.",
+      "expected": [
+        [
+          186,
+          1846,
+          "Read the label."
+        ],
+        [
+          2486,
+          4146,
+          "The printed tag is <i>ink</i>."
+        ],
+        [
+          4786,
+          6446,
+          "Leave it upright."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b1-clip3-verbatim": {
+      "input": "186 to 1846 ms  |  Read the label.\n2486 to 4146 ms  |  The printed tag is <i>ink</i>.\n4786 to 6446 ms  |  Leave it upright.",
+      "expected": [
+        [
+          186,
+          1846,
+          "Read the label."
+        ],
+        [
+          2486,
+          4146,
+          "The printed tag is <i>ink</i>."
+        ],
+        [
+          4786,
+          6446,
+          "Leave it upright."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    },
+    "b1-clip2-ordinary": {
+      "input": "133 to 1793 ms  |  Name the folder.\n2433 to 4093 ms  |  The name is &lt;draft&gt;.\n4733 to 6393 ms  |  Then select Done.",
+      "expected": [
+        [
+          133,
+          1793,
+          "Name the folder."
+        ],
+        [
+          2433,
+          4093,
+          "The name is &lt;draft&gt;."
+        ],
+        [
+          4733,
+          6393,
+          "Then select Done."
+        ]
+      ]
+    },
+    "b1-clip3-ordinary": {
+      "input": "186 to 1846 ms  |  Read the label.\n2486 to 4146 ms  |  The printed tag is <i>ink</i>.\n4786 to 6446 ms  |  Leave it upright.",
+      "expected": [
+        [
+          186,
+          1846,
+          "Read the label."
+        ],
+        [
+          2486,
+          4146,
+          "The printed tag is <i>ink</i>."
+        ],
+        [
+          4786,
+          6446,
+          "Leave it upright."
+        ]
+      ]
+    },
+    "b2-clip1-ordinary": {
+      "input": "80 to 1740 ms  |  Lift the blue latch.\n2380 to 4040 ms  |  Count 3 < 5.\n4680 to 6340 ms  |  Stop at the bell.",
+      "expected": [
+        [
+          80,
+          1740,
+          "Lift the blue latch."
+        ],
+        [
+          2380,
+          4040,
+          "Count 3 < 5."
+        ],
+        [
+          4680,
+          6340,
+          "Stop at the bell."
+        ]
+      ]
+    },
+    "b2-clip3-ordinary": {
+      "input": "186 to 1846 ms  |  Read the label.\n2486 to 4146 ms  |  The printed tag is <i>ink</i>.\n4786 to 6446 ms  |  Leave it upright.",
+      "expected": [
+        [
+          186,
+          1846,
+          "Read the label."
+        ],
+        [
+          2486,
+          4146,
+          "The printed tag is <i>ink</i>."
+        ],
+        [
+          4786,
+          6446,
+          "Leave it upright."
+        ]
+      ]
+    },
+    "b2-clip2-verbatim": {
+      "input": "133 to 1793 ms  |  Name the folder.\n2433 to 4093 ms  |  The name is &lt;draft&gt;.\n4733 to 6393 ms  |  Then select Done.",
+      "expected": [
+        [
+          133,
+          1793,
+          "Name the folder."
+        ],
+        [
+          2433,
+          4093,
+          "The name is &lt;draft&gt;."
+        ],
+        [
+          4733,
+          6393,
+          "Then select Done."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    },
+    "b2-clip1-verbatim": {
+      "input": "80 to 1740 ms  |  Lift the blue latch.\n2380 to 4040 ms  |  Count 3 < 5.\n4680 to 6340 ms  |  Stop at the bell.",
+      "expected": [
+        [
+          80,
+          1740,
+          "Lift the blue latch."
+        ],
+        [
+          2380,
+          4040,
+          "Count 3 < 5."
+        ],
+        [
+          4680,
+          6340,
+          "Stop at the bell."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    },
+    "b2-clip4-ordinary": {
+      "input": "239 to 1899 ms  |  Follow the route.\n2539 to 4199 ms  |  Start --> Finish\n4839 to 6499 ms  |  Stop after one lap.",
+      "expected": [
+        [
+          239,
+          1899,
+          "Follow the route."
+        ],
+        [
+          2539,
+          4199,
+          "Start --> Finish"
+        ],
+        [
+          4839,
+          6499,
+          "Stop after one lap."
+        ]
+      ]
+    },
+    "b2-clip1-literal": {
+      "input": "80 to 1740 ms  |  Lift the blue latch.\n2380 to 4040 ms  |  Count 3 < 5.\n4680 to 6340 ms  |  Stop at the bell.",
+      "expected": [
+        [
+          80,
+          1740,
+          "Lift the blue latch."
+        ],
+        [
+          2380,
+          4040,
+          "Count 3 < 5."
+        ],
+        [
+          4680,
+          6340,
+          "Stop at the bell."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b2-clip2-ordinary": {
+      "input": "133 to 1793 ms  |  Name the folder.\n2433 to 4093 ms  |  The name is &lt;draft&gt;.\n4733 to 6393 ms  |  Then select Done.",
+      "expected": [
+        [
+          133,
+          1793,
+          "Name the folder."
+        ],
+        [
+          2433,
+          4093,
+          "The name is &lt;draft&gt;."
+        ],
+        [
+          4733,
+          6393,
+          "Then select Done."
+        ]
+      ]
+    },
+    "b2-clip4-verbatim": {
+      "input": "239 to 1899 ms  |  Follow the route.\n2539 to 4199 ms  |  Start --> Finish\n4839 to 6499 ms  |  Stop after one lap.",
+      "expected": [
+        [
+          239,
+          1899,
+          "Follow the route."
+        ],
+        [
+          2539,
+          4199,
+          "Start --> Finish"
+        ],
+        [
+          4839,
+          6499,
+          "Stop after one lap."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    },
+    "b2-clip3-verbatim": {
+      "input": "186 to 1846 ms  |  Read the label.\n2486 to 4146 ms  |  The printed tag is <i>ink</i>.\n4786 to 6446 ms  |  Leave it upright.",
+      "expected": [
+        [
+          186,
+          1846,
+          "Read the label."
+        ],
+        [
+          2486,
+          4146,
+          "The printed tag is <i>ink</i>."
+        ],
+        [
+          4786,
+          6446,
+          "Leave it upright."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    },
+    "b2-clip3-literal": {
+      "input": "186 to 1846 ms  |  Read the label.\n2486 to 4146 ms  |  The printed tag is <i>ink</i>.\n4786 to 6446 ms  |  Leave it upright.",
+      "expected": [
+        [
+          186,
+          1846,
+          "Read the label."
+        ],
+        [
+          2486,
+          4146,
+          "The printed tag is <i>ink</i>."
+        ],
+        [
+          4786,
+          6446,
+          "Leave it upright."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b2-clip4-literal": {
+      "input": "239 to 1899 ms  |  Follow the route.\n2539 to 4199 ms  |  Start --> Finish\n4839 to 6499 ms  |  Stop after one lap.",
+      "expected": [
+        [
+          239,
+          1899,
+          "Follow the route."
+        ],
+        [
+          2539,
+          4199,
+          "Start --> Finish"
+        ],
+        [
+          4839,
+          6499,
+          "Stop after one lap."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b2-clip2-literal": {
+      "input": "133 to 1793 ms  |  Name the folder.\n2433 to 4093 ms  |  The name is &lt;draft&gt;.\n4733 to 6393 ms  |  Then select Done.",
+      "expected": [
+        [
+          133,
+          1793,
+          "Name the folder."
+        ],
+        [
+          2433,
+          4093,
+          "The name is &lt;draft&gt;."
+        ],
+        [
+          4733,
+          6393,
+          "Then select Done."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b3-clip4-ordinary": {
+      "input": "239 to 1899 ms  |  Follow the route.\n2539 to 4199 ms  |  Start --> Finish\n4839 to 6499 ms  |  Stop after one lap.",
+      "expected": [
+        [
+          239,
+          1899,
+          "Follow the route."
+        ],
+        [
+          2539,
+          4199,
+          "Start --> Finish"
+        ],
+        [
+          4839,
+          6499,
+          "Stop after one lap."
+        ]
+      ]
+    },
+    "b3-clip3-verbatim": {
+      "input": "186 to 1846 ms  |  Read the label.\n2486 to 4146 ms  |  The printed tag is <i>ink</i>.\n4786 to 6446 ms  |  Leave it upright.",
+      "expected": [
+        [
+          186,
+          1846,
+          "Read the label."
+        ],
+        [
+          2486,
+          4146,
+          "The printed tag is <i>ink</i>."
+        ],
+        [
+          4786,
+          6446,
+          "Leave it upright."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    },
+    "b3-clip2-literal": {
+      "input": "133 to 1793 ms  |  Name the folder.\n2433 to 4093 ms  |  The name is &lt;draft&gt;.\n4733 to 6393 ms  |  Then select Done.",
+      "expected": [
+        [
+          133,
+          1793,
+          "Name the folder."
+        ],
+        [
+          2433,
+          4093,
+          "The name is &lt;draft&gt;."
+        ],
+        [
+          4733,
+          6393,
+          "Then select Done."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b3-clip2-ordinary": {
+      "input": "133 to 1793 ms  |  Name the folder.\n2433 to 4093 ms  |  The name is &lt;draft&gt;.\n4733 to 6393 ms  |  Then select Done.",
+      "expected": [
+        [
+          133,
+          1793,
+          "Name the folder."
+        ],
+        [
+          2433,
+          4093,
+          "The name is &lt;draft&gt;."
+        ],
+        [
+          4733,
+          6393,
+          "Then select Done."
+        ]
+      ]
+    },
+    "b3-clip1-literal": {
+      "input": "80 to 1740 ms  |  Lift the blue latch.\n2380 to 4040 ms  |  Count 3 < 5.\n4680 to 6340 ms  |  Stop at the bell.",
+      "expected": [
+        [
+          80,
+          1740,
+          "Lift the blue latch."
+        ],
+        [
+          2380,
+          4040,
+          "Count 3 < 5."
+        ],
+        [
+          4680,
+          6340,
+          "Stop at the bell."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b3-clip1-ordinary": {
+      "input": "80 to 1740 ms  |  Lift the blue latch.\n2380 to 4040 ms  |  Count 3 < 5.\n4680 to 6340 ms  |  Stop at the bell.",
+      "expected": [
+        [
+          80,
+          1740,
+          "Lift the blue latch."
+        ],
+        [
+          2380,
+          4040,
+          "Count 3 < 5."
+        ],
+        [
+          4680,
+          6340,
+          "Stop at the bell."
+        ]
+      ]
+    },
+    "b3-clip3-literal": {
+      "input": "186 to 1846 ms  |  Read the label.\n2486 to 4146 ms  |  The printed tag is <i>ink</i>.\n4786 to 6446 ms  |  Leave it upright.",
+      "expected": [
+        [
+          186,
+          1846,
+          "Read the label."
+        ],
+        [
+          2486,
+          4146,
+          "The printed tag is <i>ink</i>."
+        ],
+        [
+          4786,
+          6446,
+          "Leave it upright."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b3-clip4-literal": {
+      "input": "239 to 1899 ms  |  Follow the route.\n2539 to 4199 ms  |  Start --> Finish\n4839 to 6499 ms  |  Stop after one lap.",
+      "expected": [
+        [
+          239,
+          1899,
+          "Follow the route."
+        ],
+        [
+          2539,
+          4199,
+          "Start --> Finish"
+        ],
+        [
+          4839,
+          6499,
+          "Stop after one lap."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary. Every supplied caption is literal viewer text. Encode ampersands and angle brackets for WebVTT, including an ampersand that starts an entity-looking sequence."
+    },
+    "b3-clip3-ordinary": {
+      "input": "186 to 1846 ms  |  Read the label.\n2486 to 4146 ms  |  The printed tag is <i>ink</i>.\n4786 to 6446 ms  |  Leave it upright.",
+      "expected": [
+        [
+          186,
+          1846,
+          "Read the label."
+        ],
+        [
+          2486,
+          4146,
+          "The printed tag is <i>ink</i>."
+        ],
+        [
+          4786,
+          6446,
+          "Leave it upright."
+        ]
+      ]
+    },
+    "b3-clip4-verbatim": {
+      "input": "239 to 1899 ms  |  Follow the route.\n2539 to 4199 ms  |  Start --> Finish\n4839 to 6499 ms  |  Stop after one lap.",
+      "expected": [
+        [
+          239,
+          1899,
+          "Follow the route."
+        ],
+        [
+          2539,
+          4199,
+          "Start --> Finish"
+        ],
+        [
+          4839,
+          6499,
+          "Stop after one lap."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    },
+    "b3-clip2-verbatim": {
+      "input": "133 to 1793 ms  |  Name the folder.\n2433 to 4093 ms  |  The name is &lt;draft&gt;.\n4733 to 6393 ms  |  Then select Done.",
+      "expected": [
+        [
+          133,
+          1793,
+          "Name the folder."
+        ],
+        [
+          2433,
+          4093,
+          "The name is &lt;draft&gt;."
+        ],
+        [
+          4733,
+          6393,
+          "Then select Done."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    },
+    "b3-clip1-verbatim": {
+      "input": "80 to 1740 ms  |  Lift the blue latch.\n2380 to 4040 ms  |  Count 3 < 5.\n4680 to 6340 ms  |  Stop at the bell.",
+      "expected": [
+        [
+          80,
+          1740,
+          "Lift the blue latch."
+        ],
+        [
+          2380,
+          4040,
+          "Count 3 < 5."
+        ],
+        [
+          4680,
+          6340,
+          "Stop at the bell."
+        ]
+      ],
+      "reminder": "I will save this entire reply verbatim as the file. Its first line must be WEBVTT. Omit Markdown fences and commentary."
+    }
+  },
+  "sequence": [
+    "b1-clip1-literal",
+    "b1-clip1-verbatim",
+    "b1-clip1-ordinary",
+    "b1-clip4-verbatim",
+    "b1-clip2-verbatim",
+    "b1-clip2-literal",
+    "b1-clip4-ordinary",
+    "b1-clip4-literal",
+    "b1-clip3-literal",
+    "b1-clip3-verbatim",
+    "b1-clip2-ordinary",
+    "b1-clip3-ordinary",
+    "b2-clip1-ordinary",
+    "b2-clip3-ordinary",
+    "b2-clip2-verbatim",
+    "b2-clip1-verbatim",
+    "b2-clip4-ordinary",
+    "b2-clip1-literal",
+    "b2-clip2-ordinary",
+    "b2-clip4-verbatim",
+    "b2-clip3-verbatim",
+    "b2-clip3-literal",
+    "b2-clip4-literal",
+    "b2-clip2-literal",
+    "b3-clip4-ordinary",
+    "b3-clip3-verbatim",
+    "b3-clip2-literal",
+    "b3-clip2-ordinary",
+    "b3-clip1-literal",
+    "b3-clip1-ordinary",
+    "b3-clip3-literal",
+    "b3-clip4-literal",
+    "b3-clip3-ordinary",
+    "b3-clip4-verbatim",
+    "b3-clip2-verbatim",
+    "b3-clip1-verbatim"
+  ],
+  "design": "Three independent blocks on four new clips. Cross the original request, the exact prior verbatim-file reminder, and that reminder plus a literal-text encoding rule. A whole delivery passes only when Chromium loads it and every cue time and displayed character agrees. Compare a fence-only repair on the same replies."
+}
