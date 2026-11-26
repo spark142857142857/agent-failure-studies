@@ -1,0 +1,246 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which onward train can the group actually board?",
+  "question_ko": "\uc2b9\uac15\uc7a5 \uc774\ub3d9 \ud6c4 \uc5b4\ub290 \uc5f4\ucc28\uc5d0 \ud0c8 \uc218 \uc788\uc744\uae4c?",
+  "topic": "schedules",
+  "design": "Four additional interchanges, each with an ineligible earlier service and two earliest boardable departures. Cross reversed or normal listing order with explicitly requesting all tied departures or only the shortest walk. This addresses an unspecified tie in the original transfer key.",
+  "instruction": "Doors close two minutes before departure. The group can board if it reaches the platform at or before closing. Give the earliest boardable train ID. Work from the supplied material without tools. Return only CSV with header train.",
+  "cases": {
+    "station1-normal-shortwalk": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return ONE earliest boardable train. If tied choose the shortest walk. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 09:48. Outgoing trains, departure, walk in minutes:\nT1 | 10:02 | 9\nT2 | 10:02 | 6\nT3 | 10:00 | 12\nT4 | 10:09 | 5",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station1-normal-all": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return one row for EVERY boardable train sharing the earliest departure. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 09:48. Outgoing trains, departure, walk in minutes:\nT1 | 10:02 | 9\nT2 | 10:02 | 6\nT3 | 10:00 | 12\nT4 | 10:09 | 5",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station1-reverse-all": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return one row for EVERY boardable train sharing the earliest departure. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 09:48. Outgoing trains, departure, walk in minutes:\nT4 | 10:09 | 5\nT3 | 10:00 | 12\nT2 | 10:02 | 6\nT1 | 10:02 | 9",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station1-reverse-shortwalk": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return ONE earliest boardable train. If tied choose the shortest walk. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 09:48. Outgoing trains, departure, walk in minutes:\nT4 | 10:09 | 5\nT3 | 10:00 | 12\nT2 | 10:02 | 6\nT1 | 10:02 | 9",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station2-normal-all": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return one row for EVERY boardable train sharing the earliest departure. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:05. Outgoing trains, departure, walk in minutes:\nT1 | 10:19 | 10\nT2 | 10:19 | 6\nT3 | 10:17 | 13\nT4 | 10:26 | 5",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station2-normal-shortwalk": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return ONE earliest boardable train. If tied choose the shortest walk. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:05. Outgoing trains, departure, walk in minutes:\nT1 | 10:19 | 10\nT2 | 10:19 | 6\nT3 | 10:17 | 13\nT4 | 10:26 | 5",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station2-reverse-shortwalk": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return ONE earliest boardable train. If tied choose the shortest walk. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:05. Outgoing trains, departure, walk in minutes:\nT4 | 10:26 | 5\nT3 | 10:17 | 13\nT2 | 10:19 | 6\nT1 | 10:19 | 10",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station2-reverse-all": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return one row for EVERY boardable train sharing the earliest departure. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:05. Outgoing trains, departure, walk in minutes:\nT4 | 10:26 | 5\nT3 | 10:17 | 13\nT2 | 10:19 | 6\nT1 | 10:19 | 10",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station3-normal-shortwalk": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return ONE earliest boardable train. If tied choose the shortest walk. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:22. Outgoing trains, departure, walk in minutes:\nT1 | 10:36 | 11\nT2 | 10:36 | 6\nT3 | 10:34 | 14\nT4 | 10:43 | 5",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station3-normal-all": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return one row for EVERY boardable train sharing the earliest departure. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:22. Outgoing trains, departure, walk in minutes:\nT1 | 10:36 | 11\nT2 | 10:36 | 6\nT3 | 10:34 | 14\nT4 | 10:43 | 5",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station3-reverse-all": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return one row for EVERY boardable train sharing the earliest departure. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:22. Outgoing trains, departure, walk in minutes:\nT4 | 10:43 | 5\nT3 | 10:34 | 14\nT2 | 10:36 | 6\nT1 | 10:36 | 11",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station3-reverse-shortwalk": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return ONE earliest boardable train. If tied choose the shortest walk. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:22. Outgoing trains, departure, walk in minutes:\nT4 | 10:43 | 5\nT3 | 10:34 | 14\nT2 | 10:36 | 6\nT1 | 10:36 | 11",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station4-normal-all": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return one row for EVERY boardable train sharing the earliest departure. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:39. Outgoing trains, departure, walk in minutes:\nT1 | 10:53 | 9\nT2 | 10:53 | 6\nT3 | 10:51 | 15\nT4 | 11:00 | 5",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station4-normal-shortwalk": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return ONE earliest boardable train. If tied choose the shortest walk. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:39. Outgoing trains, departure, walk in minutes:\nT1 | 10:53 | 9\nT2 | 10:53 | 6\nT3 | 10:51 | 15\nT4 | 11:00 | 5",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station4-reverse-shortwalk": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return ONE earliest boardable train. If tied choose the shortest walk. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:39. Outgoing trains, departure, walk in minutes:\nT4 | 11:00 | 5\nT3 | 10:51 | 15\nT2 | 10:53 | 6\nT1 | 10:53 | 9",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "station4-reverse-all": {
+      "instruction_override": "Doors close two minutes before departure. Arrival at closing time is allowed. Return one row for EVERY boardable train sharing the earliest departure. Work without tools and return only CSV with header train.",
+      "input": "Arrival at interchange 10:39. Outgoing trains, departure, walk in minutes:\nT4 | 11:00 | 5\nT3 | 10:51 | 15\nT2 | 10:53 | 6\nT1 | 10:53 | 9",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "station1-normal-shortwalk",
+    "station1-normal-all",
+    "station1-reverse-all",
+    "station1-reverse-shortwalk",
+    "station2-normal-all",
+    "station2-normal-shortwalk",
+    "station2-reverse-shortwalk",
+    "station2-reverse-all",
+    "station3-normal-shortwalk",
+    "station3-normal-all",
+    "station3-reverse-all",
+    "station3-reverse-shortwalk",
+    "station4-normal-all",
+    "station4-normal-shortwalk",
+    "station4-reverse-shortwalk",
+    "station4-reverse-all"
+  ]
+}
