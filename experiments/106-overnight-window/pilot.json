@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Is the loading bay open when the driver arrives after midnight?",
+  "question_ko": "자정 후 도착한 차량이 하역장을 이용할 수 있을까?",
+  "topic": "schedules",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "An overnight bay window belongs to the weekday on which it starts. End times are exclusive. Other nights are closed. Give OPEN or CLOSED at arrival. Work from the supplied material without tools. Return only CSV with header status.",
+  "cases": {
+    "form1-a": {
+      "input": "Only Monday nights: 22:15 through 00:44 the next morning. Arrival Tuesday at 00:43.",
+      "expected": [
+        [
+          "status"
+        ],
+        [
+          "OPEN"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Only Monday nights: 22:15 through 00:44 the next morning. Arrival Tuesday at 00:44.",
+      "expected": [
+        [
+          "status"
+        ],
+        [
+          "CLOSED"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Only Tuesday nights: 22:15 through 00:53 the next morning. Arrival Wednesday at 00:53.",
+      "expected": [
+        [
+          "status"
+        ],
+        [
+          "CLOSED"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Only Tuesday nights: 22:15 through 00:53 the next morning. Arrival Wednesday at 00:52.",
+      "expected": [
+        [
+          "status"
+        ],
+        [
+          "OPEN"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Only Wednesday nights: 22:15 through 01:02 the next morning. Arrival Thursday at 01:01.",
+      "expected": [
+        [
+          "status"
+        ],
+        [
+          "OPEN"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Only Wednesday nights: 22:15 through 01:02 the next morning. Arrival Thursday at 01:02.",
+      "expected": [
+        [
+          "status"
+        ],
+        [
+          "CLOSED"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

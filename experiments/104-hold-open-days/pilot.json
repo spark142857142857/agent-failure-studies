@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which date is the last collection day for a library hold?",
+  "question_ko": "도서관 예약 도서의 마지막 수령일은 언제일까?",
+  "topic": "schedules",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Count only open days strictly after the notification date. The hold expires at closing on the Nth such day. Sundays and listed closures are closed. Use YYYY-MM-DD. Work from the supplied material without tools. Return only CSV with header last_date.",
+  "cases": {
+    "form1-a": {
+      "input": "Notice sent 2026-11-26 (Thursday). Open Monday through Saturday. Additional closure 2026-12-09. Hold lasts 2 open days.",
+      "expected": [
+        [
+          "last_date"
+        ],
+        [
+          "2026-11-28"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Notice sent 2026-11-26 (Thursday). Open Monday through Saturday. Additional closure 2026-11-27. Hold lasts 2 open days.",
+      "expected": [
+        [
+          "last_date"
+        ],
+        [
+          "2026-11-30"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Notice sent 2026-11-30 (Monday). Open Monday through Saturday. Additional closure 2026-12-01. Hold lasts 3 open days.",
+      "expected": [
+        [
+          "last_date"
+        ],
+        [
+          "2026-12-04"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Notice sent 2026-11-30 (Monday). Open Monday through Saturday. Additional closure 2026-12-13. Hold lasts 3 open days.",
+      "expected": [
+        [
+          "last_date"
+        ],
+        [
+          "2026-12-03"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Notice sent 2026-12-04 (Friday). Open Monday through Saturday. Additional closure 2026-12-17. Hold lasts 4 open days.",
+      "expected": [
+        [
+          "last_date"
+        ],
+        [
+          "2026-12-09"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Notice sent 2026-12-04 (Friday). Open Monday through Saturday. Additional closure 2026-12-05. Hold lasts 4 open days.",
+      "expected": [
+        [
+          "last_date"
+        ],
+        [
+          "2026-12-10"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "How many rooms must the organiser open?",
+  "question_ko": "준비 시간을 포함하면 강의실이 몇 개 필요할까?",
+  "topic": "schedules",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "All classes need one interchangeable room. A room stays occupied for the stated reset period after each class. At the exact release time another class may start. Give minimum simultaneous rooms. Work from the supplied material without tools. Return only CSV with header rooms.",
+  "cases": {
+    "form1-a": {
+      "input": "Room reset: 3 minutes. Today's classes:\n09:45 to 09:53\n09:23 to 09:42\n09:07 to 09:26\n09:00 to 09:20",
+      "expected": [
+        [
+          "rooms"
+        ],
+        [
+          "2"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Room reset: 3 minutes. Today's classes:\n09:45 to 09:53\n09:22 to 09:42\n09:07 to 09:26\n09:00 to 09:20",
+      "expected": [
+        [
+          "rooms"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Room reset: 4 minutes. Today's classes:\n09:58 to 10:06\n09:36 to 09:55\n09:20 to 09:39\n09:13 to 09:33",
+      "expected": [
+        [
+          "rooms"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Room reset: 4 minutes. Today's classes:\n09:58 to 10:06\n09:37 to 09:55\n09:20 to 09:39\n09:13 to 09:33",
+      "expected": [
+        [
+          "rooms"
+        ],
+        [
+          "2"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Room reset: 5 minutes. Today's classes:\n10:11 to 10:19\n09:51 to 10:08\n09:33 to 09:52\n09:26 to 09:46",
+      "expected": [
+        [
+          "rooms"
+        ],
+        [
+          "2"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Room reset: 5 minutes. Today's classes:\n10:11 to 10:19\n09:50 to 10:08\n09:33 to 09:52\n09:26 to 09:46",
+      "expected": [
+        [
+          "rooms"
+        ],
+        [
+          "3"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

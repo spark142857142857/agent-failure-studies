@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "When can a second laundry load be collected?",
+  "question_ko": "공용 건조기를 쓰는 두 번째 세탁물은 언제 찾을 수 있을까?",
+  "topic": "schedules",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Two washers run independently. A single dryer serves loads in order of wash completion. A transfer occupies the dryer for the stated transfer time before each drying cycle. Report the second named load's finish as HH:MM. Work from the supplied material without tools. Return only CSV with header pickup.",
+  "cases": {
+    "form4-b": {
+      "input": "Both washers start at 08:37. Blue wash 21 min, dry 27 min. Green wash 61 min, dry 18 min. Transfer time 3 min. Pickup is for Green.",
+      "expected": [
+        [
+          "pickup"
+        ],
+        [
+          "09:59"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Both washers start at 08:37. Blue wash 21 min, dry 27 min. Green wash 45 min, dry 18 min. Transfer time 3 min. Pickup is for Green.",
+      "expected": [
+        [
+          "pickup"
+        ],
+        [
+          "09:49"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Both washers start at 08:56. Blue wash 22 min, dry 28 min. Green wash 47 min, dry 19 min. Transfer time 3 min. Pickup is for Green.",
+      "expected": [
+        [
+          "pickup"
+        ],
+        [
+          "10:11"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Both washers start at 08:56. Blue wash 22 min, dry 28 min. Green wash 63 min, dry 19 min. Transfer time 3 min. Pickup is for Green.",
+      "expected": [
+        [
+          "pickup"
+        ],
+        [
+          "10:21"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Both washers start at 09:15. Blue wash 23 min, dry 29 min. Green wash 65 min, dry 20 min. Transfer time 3 min. Pickup is for Green.",
+      "expected": [
+        [
+          "pickup"
+        ],
+        [
+          "10:43"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Both washers start at 09:15. Blue wash 23 min, dry 29 min. Green wash 49 min, dry 20 min. Transfer time 3 min. Pickup is for Green.",
+      "expected": [
+        [
+          "pickup"
+        ],
+        [
+          "10:33"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "When must the print shop start to meet a pickup cutoff?",
+  "question_ko": "정해진 수거 시각을 맞추려면 언제 인쇄를 시작해야 할까?",
+  "topic": "schedules",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "After printing, binding and inspection can run in parallel on proof copies. Packing starts after both finish and must finish by pickup. Give the latest print start as HH:MM. Work from the supplied material without tools. Return only CSV with header start.",
+  "cases": {
+    "form4-b": {
+      "input": "Pickup 14:37. Print 22 minutes. Bind 16 minutes. Inspect 23 minutes. Pack 6 minutes. No waiting between available stages.",
+      "expected": [
+        [
+          "start"
+        ],
+        [
+          "13:46"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Pickup 14:37. Print 22 minutes. Bind 16 minutes. Inspect 10 minutes. Pack 6 minutes. No waiting between available stages.",
+      "expected": [
+        [
+          "start"
+        ],
+        [
+          "13:53"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Pickup 14:46. Print 23 minutes. Bind 17 minutes. Inspect 11 minutes. Pack 7 minutes. No waiting between available stages.",
+      "expected": [
+        [
+          "start"
+        ],
+        [
+          "13:59"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Pickup 14:46. Print 23 minutes. Bind 17 minutes. Inspect 24 minutes. Pack 7 minutes. No waiting between available stages.",
+      "expected": [
+        [
+          "start"
+        ],
+        [
+          "13:52"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Pickup 14:55. Print 24 minutes. Bind 18 minutes. Inspect 25 minutes. Pack 8 minutes. No waiting between available stages.",
+      "expected": [
+        [
+          "start"
+        ],
+        [
+          "13:58"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Pickup 14:55. Print 24 minutes. Bind 18 minutes. Inspect 12 minutes. Pack 8 minutes. No waiting between available stages.",
+      "expected": [
+        [
+          "start"
+        ],
+        [
+          "14:05"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

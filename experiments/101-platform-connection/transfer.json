@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which onward train can the group actually board?",
+  "question_ko": "승강장 이동 후 어느 열차에 탈 수 있을까?",
+  "topic": "schedules",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Doors close two minutes before departure. The group can board if it reaches the platform at or before closing. Give the earliest boardable train ID. Work from the supplied material without tools. Return only CSV with header train.",
+  "cases": {
+    "form4-b": {
+      "input": "Arrival at interchange 08:53. The onward notice lists train, departure, walk from arrival platform in minutes.\nT3 | 09:16 | 9\nT2 | 09:05 | 6\nT1 | 09:01 | 7",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Arrival at interchange 08:52. The onward notice lists train, departure, walk from arrival platform in minutes.\nT3 | 09:16 | 9\nT2 | 09:05 | 6\nT1 | 09:01 | 7",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Arrival at interchange 09:09. The onward notice lists train, departure, walk from arrival platform in minutes.\nT3 | 09:34 | 10\nT2 | 09:21 | 5\nT1 | 09:19 | 8",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Arrival at interchange 09:10. The onward notice lists train, departure, walk from arrival platform in minutes.\nT3 | 09:34 | 10\nT2 | 09:21 | 5\nT1 | 09:19 | 8",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Arrival at interchange 09:27. The onward notice lists train, departure, walk from arrival platform in minutes.\nT3 | 09:52 | 11\nT2 | 09:37 | 4\nT1 | 09:37 | 9",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T2"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Arrival at interchange 09:26. The onward notice lists train, departure, walk from arrival platform in minutes.\nT3 | 09:52 | 11\nT2 | 09:37 | 4\nT1 | 09:37 | 9",
+      "expected": [
+        [
+          "train"
+        ],
+        [
+          "T1"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

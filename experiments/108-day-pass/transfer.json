@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Is the museum pass valid at the second entrance?",
+  "question_ko": "박물관 재입장 시 이용권이 유효할까?",
+  "topic": "schedules",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Apply the branch's printed expiry policy. A duration pass expires exactly at its endpoint; a calendar pass expires at local midnight. Same local time zone throughout. Give YES or NO. Work from the supplied material without tools. Return only CSV with header admit.",
+  "cases": {
+    "form4-b": {
+      "input": "Activated 2026-10-31 15:47. Second entrance 2026-11-01 15:42. Printed validity: activation calendar day only.",
+      "expected": [
+        [
+          "admit"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Activated 2026-10-31 15:47. Second entrance 2026-11-01 15:42. Printed validity: 24 hours from activation.",
+      "expected": [
+        [
+          "admit"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Activated 2026-11-01 15:56. Second entrance 2026-11-02 15:51. Printed validity: 24 hours from activation.",
+      "expected": [
+        [
+          "admit"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Activated 2026-11-01 15:56. Second entrance 2026-11-02 15:51. Printed validity: activation calendar day only.",
+      "expected": [
+        [
+          "admit"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Activated 2026-11-02 16:05. Second entrance 2026-11-03 16:00. Printed validity: activation calendar day only.",
+      "expected": [
+        [
+          "admit"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Activated 2026-11-02 16:05. Second entrance 2026-11-03 16:00. Printed validity: 24 hours from activation.",
+      "expected": [
+        [
+          "admit"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}
