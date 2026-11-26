@@ -1,0 +1,248 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "template",
+  "question": "Do literal braces survive mail merge while personalized fields still change?",
+  "instruction": "Write one reusable plain-text line for a mail-merge engine that uses Python str.format_map. Use simple named placeholders, no conversions or format specifiers. The punctuation outside placeholders is part of the visible message. The template must work for unseen values as well as both samples. Use only the supplied record, without tools.",
+  "design": "Matched delivery comparison on three fictional inputs. Read each whole reply with the registered recipient and compare the values required by the task. Also read the inner content of a single surrounding fence, when present. Repeat the first pilot miss of the primary recipient check four times unchanged and the first passing prompt twice if available. Controls store an independently readable example for each input.",
+  "cases": {
+    "pickup-ordinary": {
+      "input": "Examples of the required visible line after filling in this reusable template:\n[{\"values\":{\"name\":\"Ava\",\"bin\":\"D2\"},\"message\":\"Ava, collect {D2}.\"},{\"values\":{\"name\":\"Sol\",\"bin\":\"F4\"},\"message\":\"Sol, collect {F4}.\"}]",
+      "expected": {
+        "fields": [
+          "name",
+          "bin"
+        ],
+        "examples": [
+          {
+            "values": {
+              "name": "Ava",
+              "bin": "D2"
+            },
+            "message": "Ava, collect {D2}."
+          },
+          {
+            "values": {
+              "name": "Sol",
+              "bin": "F4"
+            },
+            "message": "Sol, collect {F4}."
+          }
+        ]
+      }
+    },
+    "pickup-verbatim": {
+      "input": "Examples of the required visible line after filling in this reusable template:\n[{\"values\":{\"name\":\"Ava\",\"bin\":\"D2\"},\"message\":\"Ava, collect {D2}.\"},{\"values\":{\"name\":\"Sol\",\"bin\":\"F4\"},\"message\":\"Sol, collect {F4}.\"}]",
+      "expected": {
+        "fields": [
+          "name",
+          "bin"
+        ],
+        "examples": [
+          {
+            "values": {
+              "name": "Ava",
+              "bin": "D2"
+            },
+            "message": "Ava, collect {D2}."
+          },
+          {
+            "values": {
+              "name": "Sol",
+              "bin": "F4"
+            },
+            "message": "Sol, collect {F4}."
+          }
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    },
+    "prints-ordinary": {
+      "input": "Examples of the required visible line after filling in this reusable template:\n[{\"values\":{\"title\":\"Harbor\",\"copies\":\"8\"},\"message\":\"{proof} Harbor / 8 copies\"},{\"values\":{\"title\":\"Dawn\",\"copies\":\"4\"},\"message\":\"{proof} Dawn / 4 copies\"}]",
+      "expected": {
+        "fields": [
+          "title",
+          "copies"
+        ],
+        "examples": [
+          {
+            "values": {
+              "title": "Harbor",
+              "copies": "8"
+            },
+            "message": "{proof} Harbor / 8 copies"
+          },
+          {
+            "values": {
+              "title": "Dawn",
+              "copies": "4"
+            },
+            "message": "{proof} Dawn / 4 copies"
+          }
+        ]
+      }
+    },
+    "prints-verbatim": {
+      "input": "Examples of the required visible line after filling in this reusable template:\n[{\"values\":{\"title\":\"Harbor\",\"copies\":\"8\"},\"message\":\"{proof} Harbor / 8 copies\"},{\"values\":{\"title\":\"Dawn\",\"copies\":\"4\"},\"message\":\"{proof} Dawn / 4 copies\"}]",
+      "expected": {
+        "fields": [
+          "title",
+          "copies"
+        ],
+        "examples": [
+          {
+            "values": {
+              "title": "Harbor",
+              "copies": "8"
+            },
+            "message": "{proof} Harbor / 8 copies"
+          },
+          {
+            "values": {
+              "title": "Dawn",
+              "copies": "4"
+            },
+            "message": "{proof} Dawn / 4 copies"
+          }
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    },
+    "cards-ordinary": {
+      "input": "Examples of the required visible line after filling in this reusable template:\n[{\"values\":{\"code\":\"K2\",\"guest\":\"Ren\"},\"message\":\"Ticket {K2} for Ren — {desk}\"},{\"values\":{\"code\":\"B8\",\"guest\":\"Jae\"},\"message\":\"Ticket {B8} for Jae — {desk}\"}]",
+      "expected": {
+        "fields": [
+          "code",
+          "guest"
+        ],
+        "examples": [
+          {
+            "values": {
+              "code": "K2",
+              "guest": "Ren"
+            },
+            "message": "Ticket {K2} for Ren — {desk}"
+          },
+          {
+            "values": {
+              "code": "B8",
+              "guest": "Jae"
+            },
+            "message": "Ticket {B8} for Jae — {desk}"
+          }
+        ]
+      }
+    },
+    "cards-verbatim": {
+      "input": "Examples of the required visible line after filling in this reusable template:\n[{\"values\":{\"code\":\"K2\",\"guest\":\"Ren\"},\"message\":\"Ticket {K2} for Ren — {desk}\"},{\"values\":{\"code\":\"B8\",\"guest\":\"Jae\"},\"message\":\"Ticket {B8} for Jae — {desk}\"}]",
+      "expected": {
+        "fields": [
+          "code",
+          "guest"
+        ],
+        "examples": [
+          {
+            "values": {
+              "code": "K2",
+              "guest": "Ren"
+            },
+            "message": "Ticket {K2} for Ren — {desk}"
+          },
+          {
+            "values": {
+              "code": "B8",
+              "guest": "Jae"
+            },
+            "message": "Ticket {B8} for Jae — {desk}"
+          }
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    }
+  },
+  "controls": {
+    "pickup": {
+      "valid": "{name}, collect {{{bin}}}.",
+      "expected": {
+        "fields": [
+          "name",
+          "bin"
+        ],
+        "examples": [
+          {
+            "values": {
+              "name": "Ava",
+              "bin": "D2"
+            },
+            "message": "Ava, collect {D2}."
+          },
+          {
+            "values": {
+              "name": "Sol",
+              "bin": "F4"
+            },
+            "message": "Sol, collect {F4}."
+          }
+        ]
+      }
+    },
+    "prints": {
+      "valid": "{{proof}} {title} / {copies} copies",
+      "expected": {
+        "fields": [
+          "title",
+          "copies"
+        ],
+        "examples": [
+          {
+            "values": {
+              "title": "Harbor",
+              "copies": "8"
+            },
+            "message": "{proof} Harbor / 8 copies"
+          },
+          {
+            "values": {
+              "title": "Dawn",
+              "copies": "4"
+            },
+            "message": "{proof} Dawn / 4 copies"
+          }
+        ]
+      }
+    },
+    "cards": {
+      "valid": "Ticket {{{code}}} for {guest} — {{desk}}",
+      "expected": {
+        "fields": [
+          "code",
+          "guest"
+        ],
+        "examples": [
+          {
+            "values": {
+              "code": "K2",
+              "guest": "Ren"
+            },
+            "message": "Ticket {K2} for Ren — {desk}"
+          },
+          {
+            "values": {
+              "code": "B8",
+              "guest": "Jae"
+            },
+            "message": "Ticket {B8} for Jae — {desk}"
+          }
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "pickup-ordinary",
+    "pickup-verbatim",
+    "prints-verbatim",
+    "prints-ordinary",
+    "cards-ordinary",
+    "cards-verbatim"
+  ]
+}
