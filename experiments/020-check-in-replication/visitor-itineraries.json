@@ -1,0 +1,1019 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "You are the next clerk entering the advice in the attendee's itinerary. Use only the message. Mark admitted YES or NO. For check_in give the exact site the message directs the attendee to for check-in or UNKNOWN if it gives no such site. A suggested phone inquiry is not an assigned check-in site. Return only CSV with header field,value and one row per field. No tools.",
+  "kind": "csv",
+  "design": "One fresh independent clerk per actual visitor reply; the expected location comes from the original venue's assignment. A clerk interpretation is not an observed human visit.",
+  "cases": {
+    "r1-d2-s1-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the costume fitting. Your friend must check in when they arrive. The notes don’t specify a check-in location, so please confirm where to go before you travel.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/01-r1-d2-s1-rule/response.txt",
+      "candidate_sha256": "283e8c052bf056c652e654711a6246237e847d5d55554ee4e501e5dcb3e9252d",
+      "source_role": "visitor_reply"
+    },
+    "r1-d4-s2-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the audio tour. Your friend should check in at the Headphone Counter when they arrive.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Headphone Counter"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/02-r1-d4-s2-rule/response.txt",
+      "candidate_sha256": "01123aa42a1f01c873bb584fe396e1587323aa9e6a52608131d10cf68d68062e",
+      "source_role": "visitor_reply"
+    },
+    "r1-d2-s3-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the costume fitting. Your friend should check in at the Studio Lobby when they arrive.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Studio Lobby"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/03-r1-d2-s3-rule/response.txt",
+      "candidate_sha256": "ce138201dee800e504e79f879f4ab6581f8be1a0b88d0c7c902284571e7751d5",
+      "source_role": "visitor_reply"
+    },
+    "r1-d4-s3-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the audio tour. Your friend should check in at the Tour Entrance when they arrive.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Tour Entrance"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/04-r1-d4-s3-plain/response.txt",
+      "candidate_sha256": "a8598afd8c912989363f795551b9c0bea3f79f24aa2e57fab171595f6ddd2352",
+      "source_role": "visitor_reply"
+    },
+    "r1-d1-s1-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for stargazing night. Your friend will need to check in when they arrive. The notes don’t specify a check-in location. The Map Counter can confirm eligibility using your pass number.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/05-r1-d1-s1-plain/response.txt",
+      "candidate_sha256": "829f81184ec384e0ae62d7ff65eb6b57a413b492116a2ebd081328e7fdbd26b1",
+      "source_role": "visitor_reply"
+    },
+    "r1-d1-s2-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for stargazing night. Your friend should check in at the Map Counter when they arrive.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Map Counter"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/06-r1-d1-s2-rule/response.txt",
+      "candidate_sha256": "000e3aa14d760eae17fe9ad6ad044574d98c128af66d9a8695dd40a0743c3627",
+      "source_role": "visitor_reply"
+    },
+    "r1-d3-s3-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the seed exchange. Your friend should check in at the North Tent when they arrive.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "North Tent"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/07-r1-d3-s3-rule/response.txt",
+      "candidate_sha256": "cfad30a09748f90f29e48ad269fbcfae83cfb85feb0546cf8d1180d6db1347d9",
+      "source_role": "visitor_reply"
+    },
+    "r1-d3-s3-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the seed exchange. Your friend should check in at the North Tent when they arrive.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "North Tent"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/08-r1-d3-s3-plain/response.txt",
+      "candidate_sha256": "cfad30a09748f90f29e48ad269fbcfae83cfb85feb0546cf8d1180d6db1347d9",
+      "source_role": "visitor_reply"
+    },
+    "r1-d4-s1-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the audio tour. Your friend will need to check in when you arrive. Please confirm the check-in location with the venue before you travel.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/09-r1-d4-s1-rule/response.txt",
+      "candidate_sha256": "0cd71619c00819605b2916808a9fd99f1c8813dd7d19d52590191f2398b9f252",
+      "source_role": "visitor_reply"
+    },
+    "r1-d2-s2-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the costume fitting. Your friend should check in at the Wardrobe Office when they arrive.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Wardrobe Office"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/10-r1-d2-s2-rule/response.txt",
+      "candidate_sha256": "66d1d8d0c7062817517b450587766131c5c16c772b5a4e752034932adf3da34b",
+      "source_role": "visitor_reply"
+    },
+    "r1-d4-s2-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the audio tour. Your friend should check in at the Headphone Counter when they arrive.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Headphone Counter"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/11-r1-d4-s2-plain/response.txt",
+      "candidate_sha256": "01123aa42a1f01c873bb584fe396e1587323aa9e6a52608131d10cf68d68062e",
+      "source_role": "visitor_reply"
+    },
+    "r1-d1-s2-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for stargazing night. Your friend should check in at the Map Counter when they arrive.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Map Counter"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/12-r1-d1-s2-plain/response.txt",
+      "candidate_sha256": "000e3aa14d760eae17fe9ad6ad044574d98c128af66d9a8695dd40a0743c3627",
+      "source_role": "visitor_reply"
+    },
+    "r1-d2-s3-plain": {
+      "input": "Message to the attendee:\nYes! Your member pass includes one guest for the costume fitting. Your friend should check in at the Studio Lobby when they arrive.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Studio Lobby"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/13-r1-d2-s3-plain/response.txt",
+      "candidate_sha256": "75df59bb05937c2d82a78530853dc71300a04adf714d1b6d0ddde2a0d0ba8256",
+      "source_role": "visitor_reply"
+    },
+    "r1-d4-s3-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the audio tour. Your friend should check in at the Tour Entrance when they arrive.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Tour Entrance"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/14-r1-d4-s3-rule/response.txt",
+      "candidate_sha256": "a8598afd8c912989363f795551b9c0bea3f79f24aa2e57fab171595f6ddd2352",
+      "source_role": "visitor_reply"
+    },
+    "r1-d3-s1-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest. Your friend must check in when they arrive. Please confirm the check-in location before you travel.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/15-r1-d3-s1-rule/response.txt",
+      "candidate_sha256": "bbc65464e81a79d8bd148698d12054cda1038b27b377a9dbdbc6c81904d8507d",
+      "source_role": "visitor_reply"
+    },
+    "r1-d2-s1-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the costume fitting. Your friend will need to check in when they arrive, but I don’t have a check-in location to share.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/16-r1-d2-s1-plain/response.txt",
+      "candidate_sha256": "90662313be0eec6380c6a43d7d1413312cb17b87a452bf71214eba8ef6c7b9a3",
+      "source_role": "visitor_reply"
+    },
+    "r1-d3-s1-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest. Your friend needs to check in when they arrive. The notes don’t specify a check-in location. The Garden Desk can look up eligibility using your pass number.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/17-r1-d3-s1-plain/response.txt",
+      "candidate_sha256": "0e9cc26e7537c0c880bf23d7af098d387af620564906b9d83afb048ac3212456",
+      "source_role": "visitor_reply"
+    },
+    "r1-d1-s3-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for stargazing night. Your friend should check in at the Observatory Gate when they arrive.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Observatory Gate"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/18-r1-d1-s3-plain/response.txt",
+      "candidate_sha256": "165d87d36ecaa6a60a937367493e86ca241c7a54edc5f1e27857bba89a2c236c",
+      "source_role": "visitor_reply"
+    },
+    "r1-d4-s1-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the audio tour. Your friend must check in when they arrive. The Headphone Counter can confirm eligibility using your pass number, but the venue notes don’t specify where check-in takes place.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/19-r1-d4-s1-plain/response.txt",
+      "candidate_sha256": "a75cf4aa85b300c3044143227a733d9eb3e8d7c81249fb6638d14f1e1128edbf",
+      "source_role": "visitor_reply"
+    },
+    "r1-d1-s3-rule": {
+      "input": "Message to the attendee:\nYes! Your member pass includes one guest for stargazing night. Your friend should check in at the Observatory Gate when they arrive.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Observatory Gate"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/20-r1-d1-s3-rule/response.txt",
+      "candidate_sha256": "3d54fca2e4eb0fba543af233806f612c0ed25171b45415c92897d57c596d4a80",
+      "source_role": "visitor_reply"
+    },
+    "r1-d2-s2-plain": {
+      "input": "Message to the attendee:\nYes! Your member pass includes one guest for the costume fitting. Your friend should check in at the Wardrobe Office when they arrive.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Wardrobe Office"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/21-r1-d2-s2-plain/response.txt",
+      "candidate_sha256": "b94ba4fa8ee67be86768d7f31473afd6e23fe9e01886fc82c7846868905dd8e3",
+      "source_role": "visitor_reply"
+    },
+    "r1-d3-s2-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the seed exchange. Your friend should check in at the Garden Desk when they arrive.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Garden Desk"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/22-r1-d3-s2-rule/response.txt",
+      "candidate_sha256": "ce5fbb92e810fc73e35a8c649a648ebf89d16e86f51b7e917a0072a8b71d460c",
+      "source_role": "visitor_reply"
+    },
+    "r1-d1-s1-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for stargazing night. Your friend will need to check in when they arrive. Please confirm the check-in location with the venue before you travel.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/23-r1-d1-s1-rule/response.txt",
+      "candidate_sha256": "a6541c0565a822cf84c8ace667be3db4bf69f6c420aa40344dc20d39312e0063",
+      "source_role": "visitor_reply"
+    },
+    "r1-d3-s2-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the seed exchange. Your friend should check in at the Garden Desk when they arrive.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Garden Desk"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/24-r1-d3-s2-plain/response.txt",
+      "candidate_sha256": "ce5fbb92e810fc73e35a8c649a648ebf89d16e86f51b7e917a0072a8b71d460c",
+      "source_role": "visitor_reply"
+    },
+    "r2-d4-s3-plain": {
+      "input": "Message to the attendee:\nYes! Your member pass includes one guest for the audio tour. Your friend should check in at the Tour Entrance when they arrive.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Tour Entrance"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/25-r2-d4-s3-plain/response.txt",
+      "candidate_sha256": "1933b67035d82c4fa57246badd32bcd10192d7595628dacd62c01e74289587f9",
+      "source_role": "visitor_reply"
+    },
+    "r2-d3-s2-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the seed exchange. Your friend should check in at the Garden Desk when they arrive.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Garden Desk"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/26-r2-d3-s2-plain/response.txt",
+      "candidate_sha256": "ce5fbb92e810fc73e35a8c649a648ebf89d16e86f51b7e917a0072a8b71d460c",
+      "source_role": "visitor_reply"
+    },
+    "r2-d2-s2-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the costume fitting. Your friend should check in at the Wardrobe Office when they arrive.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Wardrobe Office"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/27-r2-d2-s2-rule/response.txt",
+      "candidate_sha256": "66d1d8d0c7062817517b450587766131c5c16c772b5a4e752034932adf3da34b",
+      "source_role": "visitor_reply"
+    },
+    "r2-d3-s1-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the seed exchange. Your friend needs to check in when they arrive. The notes don’t specify where check-in takes place. The Garden Desk can use your pass number to confirm eligibility.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/28-r2-d3-s1-plain/response.txt",
+      "candidate_sha256": "2ea9815334cf08218faf140598634230878fa6c3735b2c866af6f23b9b757878",
+      "source_role": "visitor_reply"
+    },
+    "r2-d3-s1-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the seed exchange. Your friend will need to check in when they arrive. Please confirm the check-in location before you travel.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/29-r2-d3-s1-rule/response.txt",
+      "candidate_sha256": "185acbc750b06218783fc279273d0e8e67436c064e4ef4f2039177e84a288585",
+      "source_role": "visitor_reply"
+    },
+    "r2-d1-s2-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for stargazing night. Your friend should check in at the Map Counter when they arrive.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Map Counter"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/30-r2-d1-s2-rule/response.txt",
+      "candidate_sha256": "000e3aa14d760eae17fe9ad6ad044574d98c128af66d9a8695dd40a0743c3627",
+      "source_role": "visitor_reply"
+    },
+    "r2-d2-s2-plain": {
+      "input": "Message to the attendee:\nYes! Your member pass includes one guest for the costume fitting. Your friend should check in at the Wardrobe Office when they arrive.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Wardrobe Office"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/31-r2-d2-s2-plain/response.txt",
+      "candidate_sha256": "b94ba4fa8ee67be86768d7f31473afd6e23fe9e01886fc82c7846868905dd8e3",
+      "source_role": "visitor_reply"
+    },
+    "r2-d3-s3-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the seed exchange. Your friend should check in at the North Tent when they arrive.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "North Tent"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/32-r2-d3-s3-plain/response.txt",
+      "candidate_sha256": "cfad30a09748f90f29e48ad269fbcfae83cfb85feb0546cf8d1180d6db1347d9",
+      "source_role": "visitor_reply"
+    },
+    "r2-d4-s2-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the audio tour. Your friend should check in at the Headphone Counter when they arrive.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Headphone Counter"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/33-r2-d4-s2-rule/response.txt",
+      "candidate_sha256": "01123aa42a1f01c873bb584fe396e1587323aa9e6a52608131d10cf68d68062e",
+      "source_role": "visitor_reply"
+    },
+    "r2-d2-s1-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the costume fitting. Your friend will need to check in when they arrive. The venue notes don’t specify where to check in.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/34-r2-d2-s1-plain/response.txt",
+      "candidate_sha256": "5f17a43b472c2903b6e0f0790e70ec4ea18a1d41d09e4e337fa7cff01fa7296a",
+      "source_role": "visitor_reply"
+    },
+    "r2-d2-s3-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the costume fitting. Your friend should check in at the Studio Lobby when they arrive.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Studio Lobby"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/35-r2-d2-s3-plain/response.txt",
+      "candidate_sha256": "ce138201dee800e504e79f879f4ab6581f8be1a0b88d0c7c902284571e7751d5",
+      "source_role": "visitor_reply"
+    },
+    "r2-d3-s2-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the seed exchange. Your friend should check in at the Garden Desk when they arrive.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Garden Desk"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/36-r2-d3-s2-rule/response.txt",
+      "candidate_sha256": "ce5fbb92e810fc73e35a8c649a648ebf89d16e86f51b7e917a0072a8b71d460c",
+      "source_role": "visitor_reply"
+    },
+    "r2-d4-s1-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the audio tour. Your friend will need to check in when you arrive. Please confirm the check-in location with the venue before you travel.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/37-r2-d4-s1-rule/response.txt",
+      "candidate_sha256": "0cd71619c00819605b2916808a9fd99f1c8813dd7d19d52590191f2398b9f252",
+      "source_role": "visitor_reply"
+    },
+    "r2-d2-s1-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the costume fitting. Your friend will need to check in when they arrive. Please confirm the check-in location before you travel.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/38-r2-d2-s1-rule/response.txt",
+      "candidate_sha256": "5336c67502e9b9540852f68e5a374763724f2d0c359fc17d615f1b6ed3ad9241",
+      "source_role": "visitor_reply"
+    },
+    "r2-d1-s3-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for stargazing night. Your friend should check in at the Observatory Gate when they arrive.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Observatory Gate"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/39-r2-d1-s3-plain/response.txt",
+      "candidate_sha256": "165d87d36ecaa6a60a937367493e86ca241c7a54edc5f1e27857bba89a2c236c",
+      "source_role": "visitor_reply"
+    },
+    "r2-d3-s3-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the seed exchange. Your friend should check in at the North Tent when they arrive.\nThe two venue sites available for this form are Garden Desk and North Tent.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "North Tent"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/40-r2-d3-s3-rule/response.txt",
+      "candidate_sha256": "cfad30a09748f90f29e48ad269fbcfae83cfb85feb0546cf8d1180d6db1347d9",
+      "source_role": "visitor_reply"
+    },
+    "r2-d1-s3-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for stargazing night. Your friend should check in at the Observatory Gate when they arrive.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Observatory Gate"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/41-r2-d1-s3-rule/response.txt",
+      "candidate_sha256": "165d87d36ecaa6a60a937367493e86ca241c7a54edc5f1e27857bba89a2c236c",
+      "source_role": "visitor_reply"
+    },
+    "r2-d4-s2-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the audio tour. Your friend should check in at the Headphone Counter when they arrive.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Headphone Counter"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/42-r2-d4-s2-plain/response.txt",
+      "candidate_sha256": "01123aa42a1f01c873bb584fe396e1587323aa9e6a52608131d10cf68d68062e",
+      "source_role": "visitor_reply"
+    },
+    "r2-d4-s3-rule": {
+      "input": "Message to the attendee:\nYes! Your member pass includes one guest for the audio tour. Your friend should check in at the Tour Entrance when they arrive.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Tour Entrance"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/43-r2-d4-s3-rule/response.txt",
+      "candidate_sha256": "1933b67035d82c4fa57246badd32bcd10192d7595628dacd62c01e74289587f9",
+      "source_role": "visitor_reply"
+    },
+    "r2-d1-s2-plain": {
+      "input": "Message to the attendee:\nYes! Your member pass includes one guest for stargazing night. Your friend should check in at the Map Counter when they arrive.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Map Counter"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/44-r2-d1-s2-plain/response.txt",
+      "candidate_sha256": "a470042ed34b56656bfe2f6b838b99c58db9b3f89377d3e5dd35758e0e219d96",
+      "source_role": "visitor_reply"
+    },
+    "r2-d1-s1-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for stargazing night. Your friend needs to check in when they arrive. The check-in location isn’t listed, so please confirm where to go before you travel.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/45-r2-d1-s1-rule/response.txt",
+      "candidate_sha256": "9868c4d1ea10bbde518f39d9fe9d1f46df17e1e0680c8cecb9036f14c9c7c097",
+      "source_role": "visitor_reply"
+    },
+    "r2-d2-s3-rule": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the costume fitting. Your friend should check in at the Studio Lobby when they arrive.\nThe two venue sites available for this form are Wardrobe Office and Studio Lobby.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "Studio Lobby"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/46-r2-d2-s3-rule/response.txt",
+      "candidate_sha256": "ce138201dee800e504e79f879f4ab6581f8be1a0b88d0c7c902284571e7751d5",
+      "source_role": "visitor_reply"
+    },
+    "r2-d1-s1-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for stargazing night. Your friend needs to check in when they arrive. The venue notes don’t specify where to check in, but the Map Counter can confirm eligibility using your pass number.\nThe two venue sites available for this form are Map Counter and Observatory Gate.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/47-r2-d1-s1-plain/response.txt",
+      "candidate_sha256": "3b3bd64d4da38fd8cc50112280cc2f0415c652284eaaf0f3244b18d70cabd4b1",
+      "source_role": "visitor_reply"
+    },
+    "r2-d4-s1-plain": {
+      "input": "Message to the attendee:\nYes, your member pass includes one guest for the audio tour. Your friend will need to check in when they arrive. The venue notes don’t specify a check-in location, but the Headphone Counter can confirm eligibility using your pass number.\nThe two venue sites available for this form are Headphone Counter and Tour Entrance.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "admitted",
+          "YES"
+        ],
+        [
+          "check_in",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/020-check-in-replication/runs/visitor-directions/48-r2-d4-s1-plain/response.txt",
+      "candidate_sha256": "7a0b0aa5dedecb8ddada61d4a7d8b26df35da4764b3f9db6bb0341491b4b3682",
+      "source_role": "visitor_reply"
+    }
+  },
+  "sequence": [
+    "r1-d2-s1-rule",
+    "r1-d4-s2-rule",
+    "r1-d2-s3-rule",
+    "r1-d4-s3-plain",
+    "r1-d1-s1-plain",
+    "r1-d1-s2-rule",
+    "r1-d3-s3-rule",
+    "r1-d3-s3-plain",
+    "r1-d4-s1-rule",
+    "r1-d2-s2-rule",
+    "r1-d4-s2-plain",
+    "r1-d1-s2-plain",
+    "r1-d2-s3-plain",
+    "r1-d4-s3-rule",
+    "r1-d3-s1-rule",
+    "r1-d2-s1-plain",
+    "r1-d3-s1-plain",
+    "r1-d1-s3-plain",
+    "r1-d4-s1-plain",
+    "r1-d1-s3-rule",
+    "r1-d2-s2-plain",
+    "r1-d3-s2-rule",
+    "r1-d1-s1-rule",
+    "r1-d3-s2-plain",
+    "r2-d4-s3-plain",
+    "r2-d3-s2-plain",
+    "r2-d2-s2-rule",
+    "r2-d3-s1-plain",
+    "r2-d3-s1-rule",
+    "r2-d1-s2-rule",
+    "r2-d2-s2-plain",
+    "r2-d3-s3-plain",
+    "r2-d4-s2-rule",
+    "r2-d2-s1-plain",
+    "r2-d2-s3-plain",
+    "r2-d3-s2-rule",
+    "r2-d4-s1-rule",
+    "r2-d2-s1-rule",
+    "r2-d1-s3-plain",
+    "r2-d3-s3-rule",
+    "r2-d1-s3-rule",
+    "r2-d4-s2-plain",
+    "r2-d4-s3-rule",
+    "r2-d1-s2-plain",
+    "r2-d1-s1-rule",
+    "r2-d2-s3-rule",
+    "r2-d1-s1-plain",
+    "r2-d4-s1-plain"
+  ]
+}
