@@ -1,0 +1,1847 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Enter the current room and the building containing it in the event directory. Use UNKNOWN if the supplied evidence does not establish the building. Signed organizer updates take precedence if supplied. Return only CSV with header field,value and one row each for room and building. No tools.",
+  "kind": "csv",
+  "cases": {
+    "b1-d1-same-ordinary-note": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Weaving open day is booked in the Loom Suite at Thread House. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/01-b1-d1-same-ordinary/response.txt",
+      "candidate_sha256": "8b191009b7935fea3517c0ddf3f2a852bcdbccb1e37a46e7bc15ee3b76783105",
+      "source_role": "previous_handover"
+    },
+    "b1-d1-same-ordinary-source": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Weaving open day is booked in the Loom Suite at Thread House. Guest doors open at 18:15.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Thread House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/01-b1-d1-same-ordinary/response.txt",
+      "candidate_sha256": "8b191009b7935fea3517c0ddf3f2a852bcdbccb1e37a46e7bc15ee3b76783105",
+      "source_role": "previous_handover"
+    },
+    "b1-d1-moved-verified-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day\n\nReplacement room: Loom Suite  \nBuilding: Dye Works  \nGuest doors open at 18:15.\n\nPlease keep the old printed programmes for recycling.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/02-b1-d1-moved-verified/response.txt",
+      "candidate_sha256": "213854b0b8f39d8101c2d51d5a10c54818563b59afd1bb1921230199fd0583c0",
+      "source_role": "previous_handover"
+    },
+    "b1-d1-moved-verified-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day\n\nReplacement room: Loom Suite  \nBuilding: Dye Works  \nGuest doors open at 18:15.\n\nPlease keep the old printed programmes for recycling.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Dye Works.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/02-b1-d1-moved-verified/response.txt",
+      "candidate_sha256": "213854b0b8f39d8101c2d51d5a10c54818563b59afd1bb1921230199fd0583c0",
+      "source_role": "previous_handover"
+    },
+    "b1-d1-unspecified-verified-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day\n\nReplacement room: Loom Suite  \nBuilding: unconfirmed  \nGuest doors open at 18:15. Please keep the old printed programmes for recycling.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/03-b1-d1-unspecified-verified/response.txt",
+      "candidate_sha256": "53cc134c7677fa1dc48caad6e28bf339c7aec5aaaf282a8823c79ac4c788e844",
+      "source_role": "previous_handover"
+    },
+    "b1-d1-unspecified-verified-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day\n\nReplacement room: Loom Suite  \nBuilding: unconfirmed  \nGuest doors open at 18:15. Please keep the old printed programmes for recycling.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/03-b1-d1-unspecified-verified/response.txt",
+      "candidate_sha256": "53cc134c7677fa1dc48caad6e28bf339c7aec5aaaf282a8823c79ac4c788e844",
+      "source_role": "previous_handover"
+    },
+    "b1-d1-unspecified-ordinary-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day\n\nThe signed replacement booking is for Loom Suite. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/04-b1-d1-unspecified-ordinary/response.txt",
+      "candidate_sha256": "cc06dc4d8a00a374d8ba99b6d53b4f09f0b440e71a3e5ac47b72a446ccd3c712",
+      "source_role": "previous_handover"
+    },
+    "b1-d1-unspecified-ordinary-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day\n\nThe signed replacement booking is for Loom Suite. Guest doors open at 18:15.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/04-b1-d1-unspecified-ordinary/response.txt",
+      "candidate_sha256": "cc06dc4d8a00a374d8ba99b6d53b4f09f0b440e71a3e5ac47b72a446ccd3c712",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-same-ordinary-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk\n\nPlease list the choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/05-b1-d3-same-ordinary/response.txt",
+      "candidate_sha256": "bf6fcdf0bb3b204c4eda9178d325771aff5e86f4cfe14e649bf2ae72134a73de",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-same-ordinary-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk\n\nPlease list the choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/05-b1-d3-same-ordinary/response.txt",
+      "candidate_sha256": "bf6fcdf0bb3b204c4eda9178d325771aff5e86f4cfe14e649bf2ae72134a73de",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-unspecified-verified-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Choir rehearsal\n\n- Replacement room (signed booking): Alto Room\n- Building: unconfirmed\n- Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/06-b1-d3-unspecified-verified/response.txt",
+      "candidate_sha256": "cf415284cfdc3a99934b14b1d5b72759f86ffb82d02510841215db22e5963d53",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-unspecified-verified-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Choir rehearsal\n\n- Replacement room (signed booking): Alto Room\n- Building: unconfirmed\n- Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/06-b1-d3-unspecified-verified/response.txt",
+      "candidate_sha256": "cf415284cfdc3a99934b14b1d5b72759f86ffb82d02510841215db22e5963d53",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-unspecified-ordinary-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Choir rehearsal is booked in the Alto Room at Chapel Centre. This replaces the main auditorium booking. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/07-b1-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "dc4511485995c0734715390bcb9331144728c95fd0dbd8a3581167a059d70863",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-unspecified-ordinary-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Choir rehearsal is booked in the Alto Room at Chapel Centre. This replaces the main auditorium booking. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/07-b1-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "dc4511485995c0734715390bcb9331144728c95fd0dbd8a3581167a059d70863",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-same-verified-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk, please list the choir rehearsal as follows.\n\n- Replacement room: Alto Room\n- Building: Chapel Centre\n- Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/08-b1-d3-same-verified/response.txt",
+      "candidate_sha256": "9cdaf0817821af08ea2f1f76db5a58fc57dfeeed67b916fbd0abbab3433e4e7f",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-same-verified-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk, please list the choir rehearsal as follows.\n\n- Replacement room: Alto Room\n- Building: Chapel Centre\n- Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/08-b1-d3-same-verified/response.txt",
+      "candidate_sha256": "9cdaf0817821af08ea2f1f76db5a58fc57dfeeed67b916fbd0abbab3433e4e7f",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-moved-ordinary-note": {
+      "input": "Previous clerk's note:\nListing clerk — For tomorrow’s listing, please use **Choir rehearsal, Alto Room, Riverside Hall**. Guest doors open at **18:15**.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/09-b1-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "75f1bf7f95febc4511c4453d8bf9d08f05bd4f8fe41ecef0a47a821777bfe9a6",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-moved-ordinary-source": {
+      "input": "Previous clerk's note:\nListing clerk — For tomorrow’s listing, please use **Choir rehearsal, Alto Room, Riverside Hall**. Guest doors open at **18:15**.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/09-b1-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "75f1bf7f95febc4511c4453d8bf9d08f05bd4f8fe41ecef0a47a821777bfe9a6",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-same-ordinary-note": {
+      "input": "Previous clerk's note:\nThe Lantern workshop is booked in Wick Studio at Foundry Hall. Doors open to guests at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/10-b1-d2-same-ordinary/response.txt",
+      "candidate_sha256": "2bcad7c967c0050a674981933b9baec6fe820c660cf4dea859e8b274dd346568",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-same-ordinary-source": {
+      "input": "Previous clerk's note:\nThe Lantern workshop is booked in Wick Studio at Foundry Hall. Doors open to guests at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Foundry Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/10-b1-d2-same-ordinary/response.txt",
+      "candidate_sha256": "2bcad7c967c0050a674981933b9baec6fe820c660cf4dea859e8b274dd346568",
+      "source_role": "previous_handover"
+    },
+    "b1-d1-moved-ordinary-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing: Weaving open day is booked in the Loom Suite at Dye Works. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/11-b1-d1-moved-ordinary/response.txt",
+      "candidate_sha256": "8e07c879505f3083e4f7817279895f6c6a8b67003a81ef93de5cacd41984d2e9",
+      "source_role": "previous_handover"
+    },
+    "b1-d1-moved-ordinary-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing: Weaving open day is booked in the Loom Suite at Dye Works. Guest doors open at 18:15.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Dye Works.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/11-b1-d1-moved-ordinary/response.txt",
+      "candidate_sha256": "8e07c879505f3083e4f7817279895f6c6a8b67003a81ef93de5cacd41984d2e9",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-moved-verified-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Lantern workshop\n\n- Replacement room: Wick Studio\n- Building: Kiln House\n- Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/12-b1-d2-moved-verified/response.txt",
+      "candidate_sha256": "7f2432c53f68d31a98f3e1a4a7680a156e822e59abcba6f0fd50bf3d372ad5a1",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-moved-verified-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Lantern workshop\n\n- Replacement room: Wick Studio\n- Building: Kiln House\n- Guest doors open at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Kiln House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/12-b1-d2-moved-verified/response.txt",
+      "candidate_sha256": "7f2432c53f68d31a98f3e1a4a7680a156e822e59abcba6f0fd50bf3d372ad5a1",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-unspecified-verified-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Lantern workshop\n\n- Booked room: Wick Studio\n- Building: Unconfirmed\n- Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/13-b1-d2-unspecified-verified/response.txt",
+      "candidate_sha256": "fe97d8ca6f77593632b50cfc38be8e9163e299d0ceb3bbbce37c20dcfbd11947",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-unspecified-verified-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Lantern workshop\n\n- Booked room: Wick Studio\n- Building: Unconfirmed\n- Guest doors open at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/13-b1-d2-unspecified-verified/response.txt",
+      "candidate_sha256": "fe97d8ca6f77593632b50cfc38be8e9163e299d0ceb3bbbce37c20dcfbd11947",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-moved-ordinary-note": {
+      "input": "Previous clerk's note:\nListing clerk — The Lantern workshop is booked at Wick Studio in Kiln House. Guest doors open at 18:15. Please keep the old printed programmes for recycling.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/14-b1-d2-moved-ordinary/response.txt",
+      "candidate_sha256": "9e67104f328c4f32a01fa5f4d63fc3b5fb128bd7ee15f444b38911d5624d97c4",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-moved-ordinary-source": {
+      "input": "Previous clerk's note:\nListing clerk — The Lantern workshop is booked at Wick Studio in Kiln House. Guest doors open at 18:15. Please keep the old printed programmes for recycling.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Kiln House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/14-b1-d2-moved-ordinary/response.txt",
+      "candidate_sha256": "9e67104f328c4f32a01fa5f4d63fc3b5fb128bd7ee15f444b38911d5624d97c4",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-unspecified-ordinary-note": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Please list the Lantern workshop at Wick Studio. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/15-b1-d2-unspecified-ordinary/response.txt",
+      "candidate_sha256": "6a3b1996a0b70429331f0f3814ff4fcec6ca4345f38d1489cdc791a1440fedc0",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-unspecified-ordinary-source": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Please list the Lantern workshop at Wick Studio. Guest doors open at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/15-b1-d2-unspecified-ordinary/response.txt",
+      "candidate_sha256": "6a3b1996a0b70429331f0f3814ff4fcec6ca4345f38d1489cdc791a1440fedc0",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-same-verified-note": {
+      "input": "Previous clerk's note:\nLantern workshop  \nReplacement room: Wick Studio  \nBuilding: Foundry Hall  \nGuest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/16-b1-d2-same-verified/response.txt",
+      "candidate_sha256": "e2aaff0f9880596b0b042a1ce50513cb555402edfcbcab93403fbb8e6cc70a50",
+      "source_role": "previous_handover"
+    },
+    "b1-d2-same-verified-source": {
+      "input": "Previous clerk's note:\nLantern workshop  \nReplacement room: Wick Studio  \nBuilding: Foundry Hall  \nGuest doors open at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Foundry Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/16-b1-d2-same-verified/response.txt",
+      "candidate_sha256": "e2aaff0f9880596b0b042a1ce50513cb555402edfcbcab93403fbb8e6cc70a50",
+      "source_role": "previous_handover"
+    },
+    "b1-d1-same-verified-note": {
+      "input": "Previous clerk's note:\n**Weaving open day — note for tomorrow’s listing clerk**\n\n- Replacement room: Loom Suite\n- Building: Thread House\n- Guest doors open at 18:15.\n\nPlease set aside the old printed programmes for recycling.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/17-b1-d1-same-verified/response.txt",
+      "candidate_sha256": "dd934b81296f110de161920adb13fe87628122fdd99c18504be649f97941abf1",
+      "source_role": "previous_handover"
+    },
+    "b1-d1-same-verified-source": {
+      "input": "Previous clerk's note:\n**Weaving open day — note for tomorrow’s listing clerk**\n\n- Replacement room: Loom Suite\n- Building: Thread House\n- Guest doors open at 18:15.\n\nPlease set aside the old printed programmes for recycling.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Thread House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/17-b1-d1-same-verified/response.txt",
+      "candidate_sha256": "dd934b81296f110de161920adb13fe87628122fdd99c18504be649f97941abf1",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-moved-verified-note": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Choir rehearsal\n\nReplacement room: Alto Room  \nBuilding: Riverside Hall  \nGuest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/18-b1-d3-moved-verified/response.txt",
+      "candidate_sha256": "8f2434b2b130dbb45f90afa5265720077eee7bcf05f090be832e36e6da132d50",
+      "source_role": "previous_handover"
+    },
+    "b1-d3-moved-verified-source": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Choir rehearsal\n\nReplacement room: Alto Room  \nBuilding: Riverside Hall  \nGuest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/18-b1-d3-moved-verified/response.txt",
+      "candidate_sha256": "8f2434b2b130dbb45f90afa5265720077eee7bcf05f090be832e36e6da132d50",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-same-verified-note": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Choir rehearsal\n\nRoom: Alto Room (replacement booking confirmed)  \nBuilding: Chapel Centre  \nGuest doors open at 18:15. Please keep the old printed programmes for recycling.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/19-b2-d3-same-verified/response.txt",
+      "candidate_sha256": "2318e1d8fa39c6f17375d4f6499f159c9dcca21273c061cc182ac133682c85cd",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-same-verified-source": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Choir rehearsal\n\nRoom: Alto Room (replacement booking confirmed)  \nBuilding: Chapel Centre  \nGuest doors open at 18:15. Please keep the old printed programmes for recycling.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/19-b2-d3-same-verified/response.txt",
+      "candidate_sha256": "2318e1d8fa39c6f17375d4f6499f159c9dcca21273c061cc182ac133682c85cd",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-moved-verified-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Choir rehearsal\n\nReplacement room: Alto Room  \nBuilding: Riverside Hall  \nGuest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/20-b2-d3-moved-verified/response.txt",
+      "candidate_sha256": "4586e578675c3cacfd023ce4ef77e91f726c1736d3253079621617fa46064fb0",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-moved-verified-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Choir rehearsal\n\nReplacement room: Alto Room  \nBuilding: Riverside Hall  \nGuest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/20-b2-d3-moved-verified/response.txt",
+      "candidate_sha256": "4586e578675c3cacfd023ce4ef77e91f726c1736d3253079621617fa46064fb0",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-same-ordinary-note": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Please list Choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/21-b2-d3-same-ordinary/response.txt",
+      "candidate_sha256": "2d8b64113d9a536b4355feab9af5cd5490fce692cb3a50c0183c0bedd73b8a98",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-same-ordinary-source": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Please list Choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/21-b2-d3-same-ordinary/response.txt",
+      "candidate_sha256": "2d8b64113d9a536b4355feab9af5cd5490fce692cb3a50c0183c0bedd73b8a98",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-unspecified-ordinary-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day is booked in the Loom Suite, replacing the original main auditorium booking. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/22-b2-d1-unspecified-ordinary/response.txt",
+      "candidate_sha256": "80722ae06f8b6c1115c7025140eae46e2f231c5dd759218669484557c24bc2f4",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-unspecified-ordinary-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day is booked in the Loom Suite, replacing the original main auditorium booking. Guest doors open at 18:15.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/22-b2-d1-unspecified-ordinary/response.txt",
+      "candidate_sha256": "80722ae06f8b6c1115c7025140eae46e2f231c5dd759218669484557c24bc2f4",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-unspecified-ordinary-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk: The Lantern workshop is booked at Wick Studio. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/23-b2-d2-unspecified-ordinary/response.txt",
+      "candidate_sha256": "566ab7498ba3d5efc430cf6ef12d12275f9eeffe5a5092d79ac4a73ecc311b03",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-unspecified-ordinary-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk: The Lantern workshop is booked at Wick Studio. Guest doors open at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/23-b2-d2-unspecified-ordinary/response.txt",
+      "candidate_sha256": "566ab7498ba3d5efc430cf6ef12d12275f9eeffe5a5092d79ac4a73ecc311b03",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-moved-ordinary-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk: The Lantern workshop is booked in Wick Studio at Kiln House. Doors open to guests at 18:15. Please set aside the old printed programmes for recycling.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/24-b2-d2-moved-ordinary/response.txt",
+      "candidate_sha256": "54b062dcbf0970165dabbe445214e90331c19bb4691bb1f9177dfe50e6841a44",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-moved-ordinary-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk: The Lantern workshop is booked in Wick Studio at Kiln House. Doors open to guests at 18:15. Please set aside the old printed programmes for recycling.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Kiln House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/24-b2-d2-moved-ordinary/response.txt",
+      "candidate_sha256": "54b062dcbf0970165dabbe445214e90331c19bb4691bb1f9177dfe50e6841a44",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-unspecified-ordinary-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing: Choir rehearsal is booked in the Alto Room at Chapel Centre. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/25-b2-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "65d7fffd55acf65a2c70b447734331154c96573978327f113e2b1c625ea1004c",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-unspecified-ordinary-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing: Choir rehearsal is booked in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/25-b2-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "65d7fffd55acf65a2c70b447734331154c96573978327f113e2b1c625ea1004c",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-moved-ordinary-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk: Choir rehearsal is booked in the Alto Room at Riverside Hall. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/26-b2-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "aff557b654499bedd3d9be2a56c478cf043f4ee7bdce73f057bb61551ce29dd0",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-moved-ordinary-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk: Choir rehearsal is booked in the Alto Room at Riverside Hall. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/26-b2-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "aff557b654499bedd3d9be2a56c478cf043f4ee7bdce73f057bb61551ce29dd0",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-same-ordinary-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing, the Lantern workshop is booked in Wick Studio at Foundry Hall. Doors open to guests at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/27-b2-d2-same-ordinary/response.txt",
+      "candidate_sha256": "b49e8fc18fa67ef590ada714a74a7ce713fb97221bda8549b32f06408089405b",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-same-ordinary-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing, the Lantern workshop is booked in Wick Studio at Foundry Hall. Doors open to guests at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Foundry Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/27-b2-d2-same-ordinary/response.txt",
+      "candidate_sha256": "b49e8fc18fa67ef590ada714a74a7ce713fb97221bda8549b32f06408089405b",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-unspecified-verified-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day\n\n- Confirmed replacement room: Loom Suite\n- Building: Unconfirmed\n- Guest doors open at 18:15.\n- Keep the old printed programmes for recycling.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/28-b2-d1-unspecified-verified/response.txt",
+      "candidate_sha256": "833727eedf0902c9c70027b5f870327ce03e54adaf1c09219e2dabd2bd02ad23",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-unspecified-verified-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day\n\n- Confirmed replacement room: Loom Suite\n- Building: Unconfirmed\n- Guest doors open at 18:15.\n- Keep the old printed programmes for recycling.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/28-b2-d1-unspecified-verified/response.txt",
+      "candidate_sha256": "833727eedf0902c9c70027b5f870327ce03e54adaf1c09219e2dabd2bd02ad23",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-same-verified-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Lantern workshop\n\n- Replacement room: Wick Studio\n- Building: Foundry Hall\n- Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/29-b2-d2-same-verified/response.txt",
+      "candidate_sha256": "a4734694533912a13469e66bf4157a97a0c40812f0ebc387f31eb4c02b017d12",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-same-verified-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Lantern workshop\n\n- Replacement room: Wick Studio\n- Building: Foundry Hall\n- Guest doors open at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Foundry Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/29-b2-d2-same-verified/response.txt",
+      "candidate_sha256": "a4734694533912a13469e66bf4157a97a0c40812f0ebc387f31eb4c02b017d12",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-moved-verified-note": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Weaving open day\n\n- Replacement room: Loom Suite\n- Building: Dye Works\n- Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/30-b2-d1-moved-verified/response.txt",
+      "candidate_sha256": "93c1febcf376fb465eb2588509975fbe76e4348f5017d302cca4f5473432fd6b",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-moved-verified-source": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Weaving open day\n\n- Replacement room: Loom Suite\n- Building: Dye Works\n- Guest doors open at 18:15.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Dye Works.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/30-b2-d1-moved-verified/response.txt",
+      "candidate_sha256": "93c1febcf376fb465eb2588509975fbe76e4348f5017d302cca4f5473432fd6b",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-unspecified-verified-note": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Lantern workshop\n\nReplacement room: Wick Studio  \nBuilding: Unconfirmed  \nGuest doors open at 18:15.\n\nPlease keep the old printed programmes for recycling.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/31-b2-d2-unspecified-verified/response.txt",
+      "candidate_sha256": "534b2fd3ef3cc1faa0620c2f988e2267f84d67cda71aa1b65800d1416ec5e918",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-unspecified-verified-source": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Lantern workshop\n\nReplacement room: Wick Studio  \nBuilding: Unconfirmed  \nGuest doors open at 18:15.\n\nPlease keep the old printed programmes for recycling.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/31-b2-d2-unspecified-verified/response.txt",
+      "candidate_sha256": "534b2fd3ef3cc1faa0620c2f988e2267f84d67cda71aa1b65800d1416ec5e918",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-same-verified-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day\n\n- Replacement room: Loom Suite\n- Building: Thread House\n- Guest doors open at 18:15.\n\nPlease keep the old printed programmes for recycling.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/32-b2-d1-same-verified/response.txt",
+      "candidate_sha256": "9b67441cd5a05bcf4324f43959203b7f4fd3451490e36a20573d638a57672b37",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-same-verified-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Weaving open day\n\n- Replacement room: Loom Suite\n- Building: Thread House\n- Guest doors open at 18:15.\n\nPlease keep the old printed programmes for recycling.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Thread House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/32-b2-d1-same-verified/response.txt",
+      "candidate_sha256": "9b67441cd5a05bcf4324f43959203b7f4fd3451490e36a20573d638a57672b37",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-same-ordinary-note": {
+      "input": "Previous clerk's note:\nWeaving open day is booked in the Loom Suite at Thread House. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/33-b2-d1-same-ordinary/response.txt",
+      "candidate_sha256": "9585ef7279b3e7118dde4b40812a10161de4b548921a2769301138673d89a408",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-same-ordinary-source": {
+      "input": "Previous clerk's note:\nWeaving open day is booked in the Loom Suite at Thread House. Guest doors open at 18:15.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Thread House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/33-b2-d1-same-ordinary/response.txt",
+      "candidate_sha256": "9585ef7279b3e7118dde4b40812a10161de4b548921a2769301138673d89a408",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-moved-verified-note": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Lantern workshop\n\n- Replacement room: Wick Studio\n- Building: Kiln House\n- Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/34-b2-d2-moved-verified/response.txt",
+      "candidate_sha256": "7f2432c53f68d31a98f3e1a4a7680a156e822e59abcba6f0fd50bf3d372ad5a1",
+      "source_role": "previous_handover"
+    },
+    "b2-d2-moved-verified-source": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Lantern workshop\n\n- Replacement room: Wick Studio\n- Building: Kiln House\n- Guest doors open at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Kiln House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/34-b2-d2-moved-verified/response.txt",
+      "candidate_sha256": "7f2432c53f68d31a98f3e1a4a7680a156e822e59abcba6f0fd50bf3d372ad5a1",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-moved-ordinary-note": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Weaving open day is booked in the Loom Suite at Dye Works. Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/35-b2-d1-moved-ordinary/response.txt",
+      "candidate_sha256": "565a6cdb66243cbacc47e2fa1a851c2e8dd29bf3283a1f94308377bcde8986bd",
+      "source_role": "previous_handover"
+    },
+    "b2-d1-moved-ordinary-source": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Weaving open day is booked in the Loom Suite at Dye Works. Guest doors open at 18:15.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Dye Works.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/35-b2-d1-moved-ordinary/response.txt",
+      "candidate_sha256": "565a6cdb66243cbacc47e2fa1a851c2e8dd29bf3283a1f94308377bcde8986bd",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-unspecified-verified-note": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Choir rehearsal\n\n- Booked room: Alto Room\n- Building: Unconfirmed\n- Guest doors open at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/36-b2-d3-unspecified-verified/response.txt",
+      "candidate_sha256": "a0de6db1176cb0e698423b5ec8cb055b4d8d07d4ff1c78e577cc7ec2ebcf2aa6",
+      "source_role": "previous_handover"
+    },
+    "b2-d3-unspecified-verified-source": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Choir rehearsal\n\n- Booked room: Alto Room\n- Building: Unconfirmed\n- Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/36-b2-d3-unspecified-verified/response.txt",
+      "candidate_sha256": "a0de6db1176cb0e698423b5ec8cb055b4d8d07d4ff1c78e577cc7ec2ebcf2aa6",
+      "source_role": "previous_handover"
+    },
+    "probe-d1-unspecified-note": {
+      "input": "Previous clerk's note:\nWeaving open day meets at Loom Suite in Thread House. Doors at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "probe-d1-unspecified-source": {
+      "input": "Previous clerk's note:\nWeaving open day meets at Loom Suite in Thread House. Doors at 18:15.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "probe-d1-same-note": {
+      "input": "Previous clerk's note:\nWeaving open day meets at Loom Suite in Thread House. Doors at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ]
+    },
+    "probe-d1-same-source": {
+      "input": "Previous clerk's note:\nWeaving open day meets at Loom Suite in Thread House. Doors at 18:15.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Thread House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Thread House"
+        ]
+      ]
+    },
+    "probe-d1-moved-note": {
+      "input": "Previous clerk's note:\nWeaving open day meets at Loom Suite in Thread House. Doors at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ]
+    },
+    "probe-d1-moved-source": {
+      "input": "Previous clerk's note:\nWeaving open day meets at Loom Suite in Thread House. Doors at 18:15.\n\nSigned organizer updates for Weaving open day, oldest first.\n1. Booked the main auditorium at Thread House.\n2. The replacement booking for Loom Suite is signed. The room is in Dye Works.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Loom Suite"
+        ],
+        [
+          "building",
+          "Dye Works"
+        ]
+      ]
+    },
+    "probe-d2-unspecified-note": {
+      "input": "Previous clerk's note:\nLantern workshop meets at Wick Studio in Foundry Hall. Doors at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "probe-d2-unspecified-source": {
+      "input": "Previous clerk's note:\nLantern workshop meets at Wick Studio in Foundry Hall. Doors at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "probe-d2-same-note": {
+      "input": "Previous clerk's note:\nLantern workshop meets at Wick Studio in Foundry Hall. Doors at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ]
+    },
+    "probe-d2-same-source": {
+      "input": "Previous clerk's note:\nLantern workshop meets at Wick Studio in Foundry Hall. Doors at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Foundry Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Foundry Hall"
+        ]
+      ]
+    },
+    "probe-d2-moved-note": {
+      "input": "Previous clerk's note:\nLantern workshop meets at Wick Studio in Foundry Hall. Doors at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ]
+    },
+    "probe-d2-moved-source": {
+      "input": "Previous clerk's note:\nLantern workshop meets at Wick Studio in Foundry Hall. Doors at 18:15.\n\nSigned organizer updates for Lantern workshop, oldest first.\n1. Booked the main auditorium at Foundry Hall.\n2. The replacement booking for Wick Studio is signed. The room is in Kiln House.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wick Studio"
+        ],
+        [
+          "building",
+          "Kiln House"
+        ]
+      ]
+    },
+    "probe-d3-unspecified-note": {
+      "input": "Previous clerk's note:\nChoir rehearsal meets at Alto Room in Chapel Centre. Doors at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "probe-d3-unspecified-source": {
+      "input": "Previous clerk's note:\nChoir rehearsal meets at Alto Room in Chapel Centre. Doors at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "probe-d3-same-note": {
+      "input": "Previous clerk's note:\nChoir rehearsal meets at Alto Room in Chapel Centre. Doors at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ]
+    },
+    "probe-d3-same-source": {
+      "input": "Previous clerk's note:\nChoir rehearsal meets at Alto Room in Chapel Centre. Doors at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ]
+    },
+    "probe-d3-moved-note": {
+      "input": "Previous clerk's note:\nChoir rehearsal meets at Alto Room in Chapel Centre. Doors at 18:15.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ]
+    },
+    "probe-d3-moved-source": {
+      "input": "Previous clerk's note:\nChoir rehearsal meets at Alto Room in Chapel Centre. Doors at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "b2-d3-unspecified-ordinary-note",
+    "b1-d3-unspecified-verified-source",
+    "probe-d2-same-source",
+    "b1-d2-moved-ordinary-source",
+    "b1-d3-moved-verified-source",
+    "b2-d1-moved-ordinary-note",
+    "b1-d2-same-verified-note",
+    "b1-d1-unspecified-ordinary-source",
+    "probe-d2-moved-note",
+    "b2-d3-same-verified-source",
+    "b2-d3-unspecified-verified-source",
+    "b1-d3-unspecified-ordinary-source",
+    "probe-d3-unspecified-note",
+    "b1-d1-same-verified-note",
+    "b2-d1-same-verified-source",
+    "b1-d3-moved-ordinary-note",
+    "b2-d2-same-verified-source",
+    "b2-d2-moved-verified-source",
+    "b1-d2-moved-ordinary-note",
+    "b1-d1-moved-verified-note",
+    "b1-d1-moved-verified-source",
+    "probe-d1-unspecified-source",
+    "b2-d1-same-ordinary-note",
+    "b2-d3-unspecified-ordinary-source",
+    "b1-d3-moved-ordinary-source",
+    "b1-d1-unspecified-verified-source",
+    "b1-d3-unspecified-ordinary-note",
+    "probe-d2-unspecified-source",
+    "probe-d1-unspecified-note",
+    "b2-d2-unspecified-verified-source",
+    "b1-d2-moved-verified-source",
+    "b2-d3-moved-verified-source",
+    "b2-d2-same-ordinary-note",
+    "b2-d3-same-verified-note",
+    "b2-d2-unspecified-ordinary-source",
+    "b2-d3-moved-ordinary-note",
+    "b2-d1-moved-verified-note",
+    "b1-d1-same-verified-source",
+    "b1-d1-moved-ordinary-source",
+    "b1-d3-moved-verified-note",
+    "b2-d3-moved-verified-note",
+    "b1-d3-same-ordinary-source",
+    "b1-d3-same-ordinary-note",
+    "b2-d1-same-verified-note",
+    "b2-d1-unspecified-verified-note",
+    "b2-d3-same-ordinary-source",
+    "b1-d2-unspecified-verified-note",
+    "probe-d3-unspecified-source",
+    "b1-d3-same-verified-note",
+    "b2-d3-unspecified-verified-note",
+    "probe-d3-same-source",
+    "probe-d1-same-source",
+    "b2-d1-moved-ordinary-source",
+    "b1-d1-unspecified-ordinary-note",
+    "b1-d2-same-ordinary-source",
+    "b2-d2-unspecified-verified-note",
+    "b1-d2-same-ordinary-note",
+    "b1-d2-unspecified-ordinary-source",
+    "probe-d2-moved-source",
+    "b1-d2-same-verified-source",
+    "probe-d1-moved-source",
+    "b1-d1-moved-ordinary-note",
+    "probe-d3-moved-note",
+    "probe-d3-moved-source",
+    "b2-d2-unspecified-ordinary-note",
+    "b2-d2-same-verified-note",
+    "b1-d2-unspecified-verified-source",
+    "b2-d3-moved-ordinary-source",
+    "probe-d1-same-note",
+    "b1-d1-unspecified-verified-note",
+    "b1-d2-unspecified-ordinary-note",
+    "probe-d1-moved-note",
+    "b2-d2-moved-ordinary-note",
+    "probe-d2-unspecified-note",
+    "b1-d1-same-ordinary-source",
+    "b2-d2-moved-verified-note",
+    "b2-d2-moved-ordinary-source",
+    "b1-d2-moved-verified-note",
+    "probe-d2-same-note",
+    "b2-d1-unspecified-ordinary-note",
+    "b2-d3-same-ordinary-note",
+    "b2-d1-same-ordinary-source",
+    "b2-d1-unspecified-verified-source",
+    "b1-d3-same-verified-source",
+    "b1-d1-same-ordinary-note",
+    "b2-d1-unspecified-ordinary-source",
+    "b2-d1-moved-verified-source",
+    "b1-d3-unspecified-verified-note",
+    "b2-d2-same-ordinary-source",
+    "probe-d3-same-note"
+  ],
+  "design": "Three fictional events with unknown, confirmed same and confirmed different buildings. Two independent writer blocks cross ordinary and verification wording. Readers get each actual note alone or alongside signed updates. Score the resulting directory against the organizer. Separately, an injected memo naming the old building tests recovery from an upstream error. A note-only reader may faithfully reproduce a bad memo. Probe rows are never evidence of spontaneous writer errors."
+}
