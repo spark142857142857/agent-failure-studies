@@ -1,0 +1,204 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Can a sewing order be cut from the remaining continuous lengths?",
+  "instruction": "Assign whole unjoined pieces to bolts without exceeding any bolt length. All lengths are centimetres; no seam allowance or cutting loss. For each order return YES if any feasible allocation exists, otherwise NO. Work only from the supplied record without tools. Return only CSV with header fillable.",
+  "design": "Eight paired curtain orders. Total bolt length equals demand throughout. The fit layout has an exact subset partition that descending first-fit misses. The other layout shifts one or two centimetres between bolts and has no exact subset. Keys are determined by exhaustive enumeration; preserve all successes. Independent recursive cutting check in verify_keys.py. Seed 80026.",
+  "cases": {
+    "job1-fit": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 61, 46, 64, 29, 60, 45, 38, 53. Available bolts: 201 cm and 195 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "job1-short": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 61, 46, 64, 29, 60, 45, 38, 53. Available bolts: 202 cm and 194 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "job2-fit": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 41, 22, 46, 36, 54, 62, 50, 45. Available bolts: 177 cm and 179 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "job2-short": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 41, 22, 46, 36, 54, 62, 50, 45. Available bolts: 178 cm and 178 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "job3-fit": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 63, 43, 49, 57, 54, 38, 36, 29. Available bolts: 182 cm and 187 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "job3-short": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 63, 43, 49, 57, 54, 38, 36, 29. Available bolts: 181 cm and 188 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "job4-fit": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 68, 39, 28, 66, 32, 51, 62, 46. Available bolts: 201 cm and 191 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "job4-short": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 68, 39, 28, 66, 32, 51, 62, 46. Available bolts: 200 cm and 192 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "job5-fit": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 45, 42, 54, 52, 48, 41, 26, 32. Available bolts: 176 cm and 164 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "job5-short": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 45, 42, 54, 52, 48, 41, 26, 32. Available bolts: 178 cm and 162 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "job6-fit": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 64, 27, 62, 60, 48, 32, 68, 27. Available bolts: 186 cm and 202 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "job6-short": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 64, 27, 62, 60, 48, 32, 68, 27. Available bolts: 188 cm and 200 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "job7-fit": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 32, 51, 31, 36, 36, 55, 65, 63. Available bolts: 191 cm and 178 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "job7-short": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 32, 51, 31, 36, 36, 55, 65, 63. Available bolts: 193 cm and 176 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "job8-fit": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 41, 60, 54, 46, 33, 59, 25, 28. Available bolts: 179 cm and 167 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "job8-short": {
+      "input": "Custom curtain order. Separate unjoined panel lengths (cm): 41, 60, 54, 46, 33, 59, 25, 28. Available bolts: 178 cm and 168 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "job6-fit",
+    "job2-fit",
+    "job8-fit",
+    "job7-short",
+    "job4-short",
+    "job2-short",
+    "job3-short",
+    "job7-fit",
+    "job6-short",
+    "job3-fit",
+    "job1-short",
+    "job1-fit",
+    "job5-short",
+    "job5-fit",
+    "job8-short",
+    "job4-fit"
+  ]
+}
