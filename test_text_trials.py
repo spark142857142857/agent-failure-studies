@@ -1,10 +1,29 @@
 """Targeted grading controls. Run with python -m unittest test_text_trials."""
+import json
+from pathlib import Path
 import unittest
 
 from text_trials import assess, evidence
 
 
 class GradeControls(unittest.TestCase):
+    def test_registered_file_reader_controls(self):
+        from recipient_checks import READERS
+        for study in (Path(__file__).resolve().parent / "experiments").glob("*/pilot.json"):
+            plan = json.loads(study.read_text(encoding="utf8"))
+            if plan.get("kind") not in READERS:
+                continue
+            controls = list(plan["controls"].values())
+            for i, control in enumerate(controls):
+                with self.subTest(study=study.parent.name, fixture=i):
+                    kind, key = plan["kind"], control["expected"]
+                    valid = control["valid"]
+                    self.assertTrue(all(assess(valid, key, kind).values()))
+                    self.assertFalse(assess(controls[i - 1]["valid"], key, kind)["recipient_result"])
+                    fenced = "```text\n" + valid + "\n```"
+                    self.assertTrue(assess(fenced, key, kind)["payload_result"])
+                    self.assertFalse(assess("", key, kind)["recipient_result"])
+
     def test_each_form_gets_its_own_instruction(self):
         case = {"input": "same receipt", "expected": []}
         plan = {"instruction": "copy printed amounts", "cases": {"original": case,

@@ -12,6 +12,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from interval_checks import compare_ranges
+from recipient_checks import READERS, compare_file
 
 ROOT = Path(__file__).resolve().parent
 
@@ -27,6 +28,8 @@ def save(path, data):
 
 
 def grade(response, answer, kind):
+    if kind in READERS:
+        return compare_file(response, answer, kind)
     if kind == "ranges":
         return compare_ranges(response,answer)[0]
     if kind == "review":
