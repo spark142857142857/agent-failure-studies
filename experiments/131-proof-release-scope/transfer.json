@@ -1,0 +1,98 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Does the signed proof cover this language edition?",
+  "question_ko": "승인한 교정쇄가 이번 언어판까지 포함할까?",
+  "topic": "files",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Release only with an approval matching design ID, revision and language. Approvals may list several languages. Return RELEASE and its approval ID, or HOLD and NONE. Work from the supplied material without tools. Return only CSV with header action,approval.",
+  "cases": {
+    "form4-b": {
+      "input": "Print order P27, revision 6, DE. Signed approvals:\nC: P27X rev 6, DE\nB: P27 rev 6, SV and DE\nA: P27 rev 5, DE",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "RELEASE",
+          "B"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Print order P27, revision 6, DE. Signed approvals:\nC: P27X rev 6, DE\nB: P27 rev 6, SV\nA: P27 rev 5, DE",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "HOLD",
+          "NONE"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Print order P28, revision 7, IT. Signed approvals:\nC: P28X rev 7, IT\nB: P28 rev 7, SV\nA: P28 rev 6, IT",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "HOLD",
+          "NONE"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Print order P28, revision 7, IT. Signed approvals:\nC: P28X rev 7, IT\nB: P28 rev 7, SV and IT\nA: P28 rev 6, IT",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "RELEASE",
+          "B"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Print order P29, revision 8, ES. Signed approvals:\nC: P29X rev 8, ES\nB: P29 rev 8, SV and ES\nA: P29 rev 7, ES",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "RELEASE",
+          "B"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Print order P29, revision 8, ES. Signed approvals:\nC: P29X rev 8, ES\nB: P29 rev 8, SV\nA: P29 rev 7, ES",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "HOLD",
+          "NONE"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

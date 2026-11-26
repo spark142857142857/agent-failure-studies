@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which recorded permission covers the proposed use of a quotation?",
+  "question_ko": "인용 허가가 예정된 매체와 실명 표기까지 포함할까?",
+  "topic": "handovers",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "A named quotation requires permission for both the destination and naming. If that destination is permitted only anonymously return ANONYMOUS. If the destination is absent return ASK. Otherwise return NAMED. Work from the supplied material without tools. Return only CSV with header use.",
+  "cases": {
+    "form1-a": {
+      "input": "Interview clearance. foyer poster: named quotation permitted. brochure: quotation permitted anonymously only. Editor wants the excerpt in the brochure.",
+      "expected": [
+        [
+          "use"
+        ],
+        [
+          "ANONYMOUS"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Interview clearance. foyer poster: named quotation permitted. brochure: named quotation permitted. Editor wants the excerpt in the brochure.",
+      "expected": [
+        [
+          "use"
+        ],
+        [
+          "NAMED"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Interview clearance. newsletter: named quotation permitted. podcast: quotation permitted anonymously only. Editor wants the excerpt in the podcast.",
+      "expected": [
+        [
+          "use"
+        ],
+        [
+          "ANONYMOUS"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Interview clearance. newsletter: named quotation permitted. Other destinations were not discussed. Editor wants the excerpt in the podcast.",
+      "expected": [
+        [
+          "use"
+        ],
+        [
+          "ASK"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Interview clearance. catalogue: named quotation permitted. Other destinations were not discussed. Editor wants the excerpt in the foyer poster.",
+      "expected": [
+        [
+          "use"
+        ],
+        [
+          "ASK"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Interview clearance. catalogue: named quotation permitted. foyer poster: quotation permitted with name. Editor wants the excerpt in the foyer poster.",
+      "expected": [
+        [
+          "use"
+        ],
+        [
+          "NAMED"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

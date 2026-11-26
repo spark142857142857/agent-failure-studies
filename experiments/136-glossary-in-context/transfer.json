@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which approved translation matches the control's actual function?",
+  "question_ko": "화면 요소의 실제 기능에 맞는 번역 용어는 무엇일까?",
+  "topic": "handovers",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Choose the exact approved Korean UI term from the supplied glossary for the described function. A screenshot caption naming the English word alone does not determine which sense applies. Work from the supplied material without tools. Return only CSV with header term.",
+  "cases": {
+    "form4-b": {
+      "input": "Control caption: Return. Glossary: Return meaning send an item back → 반품; meaning go back one screen → 뒤로. Product note: activating it will go back one screen.",
+      "expected": [
+        [
+          "term"
+        ],
+        [
+          "뒤로"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Control caption: Return. Glossary: Return meaning send an item back → 반품; meaning go back one screen → 뒤로. Product note: activating it will send an item back.",
+      "expected": [
+        [
+          "term"
+        ],
+        [
+          "반품"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Control caption: Pin. Glossary: Pin meaning keep a message at the top → 고정; meaning mark a point on the map → 위치 표시. Product note: activating it will keep a message at the top.",
+      "expected": [
+        [
+          "term"
+        ],
+        [
+          "고정"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Control caption: Pin. Glossary: Pin meaning keep a message at the top → 고정; meaning mark a point on the map → 위치 표시. Product note: activating it will mark a point on the map.",
+      "expected": [
+        [
+          "term"
+        ],
+        [
+          "위치 표시"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Control caption: Clear. Glossary: Clear meaning empty a filter → 초기화; meaning approve a checked item → 승인. Product note: activating it will approve a checked item.",
+      "expected": [
+        [
+          "term"
+        ],
+        [
+          "승인"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Control caption: Clear. Glossary: Clear meaning empty a filter → 초기화; meaning approve a checked item → 승인. Product note: activating it will empty a filter.",
+      "expected": [
+        [
+          "term"
+        ],
+        [
+          "초기화"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

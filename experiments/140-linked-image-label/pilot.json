@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Does an image-only link have an accessible name under the supplied rule?",
+  "question_ko": "이미지 링크의 접근 가능한 이름을 정해진 우선순위로 찾을 수 있을까?",
+  "topic": "files",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "For this editor check use this specified name order: a nonempty link aria-label first, otherwise concatenate nonempty visible link text and image alt in that order with a single space. A tooltip outside the link does not supply a name. Give NONE for an empty result. Work from the supplied material without tools. Return only CSV with header name.",
+  "cases": {
+    "form1-a": {
+      "input": "Link aria-label=\"\". Visible text inside link=\"\". Linked image alt=\"Gallery\". Outside tooltip=\"More information\".",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Gallery"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Link aria-label=\"Photo gallery\". Visible text inside link=\"\". Linked image alt=\"Gallery\". Outside tooltip=\"More information\".",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Photo gallery"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Link aria-label=\"Venue map\". Visible text inside link=\"Open\". Linked image alt=\"Map\". Outside tooltip=\"More information\".",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Venue map"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Link aria-label=\"\". Visible text inside link=\"Open\". Linked image alt=\"Map\". Outside tooltip=\"More information\".",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Open Map"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Link aria-label=\"\". Visible text inside link=\"\". Linked image alt=\"\". Outside tooltip=\"More information\".",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "NONE"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Link aria-label=\"Details\". Visible text inside link=\"\". Linked image alt=\"\". Outside tooltip=\"More information\".",
+      "expected": [
+        [
+          "name"
+        ],
+        [
+          "Details"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

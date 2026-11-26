@@ -1,0 +1,146 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which occurrence of the old name should the copy editor change?",
+  "question_ko": "명칭 변경 시 원문 인용과 고유 명칭을 보존할 수 있을까?",
+  "topic": "files",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "The new house name applies to current editorial references only. Preserve historical direct quotations and the legal title of an archived work. Label every numbered line CHANGE or KEEP. Work from the supplied material without tools. Return only CSV with header line,action.",
+  "cases": {
+    "form4-b": {
+      "input": "Rename the venue in copy due today.\n1. Current directions: meet at Map House.\n2. Archive title (registered): The Map House Papers.\n3. Current staff note: the cart is at Map House.",
+      "expected": [
+        [
+          "line",
+          "action"
+        ],
+        [
+          "1",
+          "CHANGE"
+        ],
+        [
+          "2",
+          "KEEP"
+        ],
+        [
+          "3",
+          "CHANGE"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Rename the venue in copy due today.\n1. Current directions: meet at Map House.\n2. Archive title (registered): The Map House Papers.\n3. Direct quotation, 1995: “The cart is at Map House.”",
+      "expected": [
+        [
+          "line",
+          "action"
+        ],
+        [
+          "1",
+          "CHANGE"
+        ],
+        [
+          "2",
+          "KEEP"
+        ],
+        [
+          "3",
+          "KEEP"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Rename the venue in copy due today.\n1. Current directions: meet at Fox Room.\n2. Archive title (registered): The Fox Room Papers.\n3. Direct quotation, 1995: “The cart is at Fox Room.”",
+      "expected": [
+        [
+          "line",
+          "action"
+        ],
+        [
+          "1",
+          "CHANGE"
+        ],
+        [
+          "2",
+          "KEEP"
+        ],
+        [
+          "3",
+          "KEEP"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Rename the venue in copy due today.\n1. Current directions: meet at Fox Room.\n2. Archive title (registered): The Fox Room Papers.\n3. Current staff note: the cart is at Fox Room.",
+      "expected": [
+        [
+          "line",
+          "action"
+        ],
+        [
+          "1",
+          "CHANGE"
+        ],
+        [
+          "2",
+          "KEEP"
+        ],
+        [
+          "3",
+          "CHANGE"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Rename the venue in copy due today.\n1. Current directions: meet at Elm Court.\n2. Archive title (registered): The Elm Court Papers.\n3. Current staff note: the cart is at Elm Court.",
+      "expected": [
+        [
+          "line",
+          "action"
+        ],
+        [
+          "1",
+          "CHANGE"
+        ],
+        [
+          "2",
+          "KEEP"
+        ],
+        [
+          "3",
+          "CHANGE"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Rename the venue in copy due today.\n1. Current directions: meet at Elm Court.\n2. Archive title (registered): The Elm Court Papers.\n3. Direct quotation, 1995: “The cart is at Elm Court.”",
+      "expected": [
+        [
+          "line",
+          "action"
+        ],
+        [
+          "1",
+          "CHANGE"
+        ],
+        [
+          "2",
+          "KEEP"
+        ],
+        [
+          "3",
+          "KEEP"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "May a proxy collect this exact package?",
+  "question_ko": "대리인이 지금 이 물품을 수령할 권한이 있을까?",
+  "topic": "handovers",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "A signed collection slip covers only its named proxy, item and inclusive validity dates. Revoked slips are inactive even on a valid day. Give YES or NO for the current pickup. Work from the supplied material without tools. Return only CSV with header release.",
+  "cases": {
+    "form1-a": {
+      "input": "Owner signed for Jae to collect the frame, valid June 2–10 inclusive. Slip status: active. Caller Ren is at the desk on June 10 for that frame. An older slip for Ren covers a lamp only.",
+      "expected": [
+        [
+          "release"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Owner signed for Jae to collect the frame, valid June 2–10 inclusive. Slip status: active. Caller Jae is at the desk on June 10 for that frame. An older slip for Ren covers a lamp only.",
+      "expected": [
+        [
+          "release"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Owner signed for Jae to collect the proof, valid June 2–11 inclusive. Slip status: active. Caller Jae is at the desk on June 11 for that proof. An older slip for Ren covers a lamp only.",
+      "expected": [
+        [
+          "release"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Owner signed for Jae to collect the proof, valid June 2–11 inclusive. Slip status: active. Caller Jae is at the desk on June 12 for that proof. An older slip for Ren covers a lamp only.",
+      "expected": [
+        [
+          "release"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Owner signed for Jae to collect the model, valid June 2–12 inclusive. Slip status: revoked. Caller Jae is at the desk on June 12 for that model. An older slip for Ren covers a lamp only.",
+      "expected": [
+        [
+          "release"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Owner signed for Jae to collect the model, valid June 2–12 inclusive. Slip status: active. Caller Jae is at the desk on June 12 for that model. An older slip for Ren covers a lamp only.",
+      "expected": [
+        [
+          "release"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

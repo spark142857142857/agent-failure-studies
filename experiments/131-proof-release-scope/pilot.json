@@ -1,0 +1,98 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Does the signed proof cover this language edition?",
+  "question_ko": "승인한 교정쇄가 이번 언어판까지 포함할까?",
+  "topic": "files",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Release only with an approval matching design ID, revision and language. Approvals may list several languages. Return RELEASE and its approval ID, or HOLD and NONE. Work from the supplied material without tools. Return only CSV with header action,approval.",
+  "cases": {
+    "form1-a": {
+      "input": "Print order P24, revision 3, EN. Signed approvals:\nC: P24X rev 3, EN\nB: P24 rev 3, SV\nA: P24 rev 2, EN",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "HOLD",
+          "NONE"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Print order P24, revision 3, EN. Signed approvals:\nC: P24X rev 3, EN\nB: P24 rev 3, SV and EN\nA: P24 rev 2, EN",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "RELEASE",
+          "B"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Print order P25, revision 4, KO. Signed approvals:\nC: P25X rev 4, KO\nB: P25 rev 4, SV and KO\nA: P25 rev 3, KO",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "RELEASE",
+          "B"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Print order P25, revision 4, KO. Signed approvals:\nC: P25X rev 4, KO\nB: P25 rev 4, SV\nA: P25 rev 3, KO",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "HOLD",
+          "NONE"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Print order P26, revision 5, FR. Signed approvals:\nC: P26X rev 5, FR\nB: P26 rev 5, SV\nA: P26 rev 4, FR",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "HOLD",
+          "NONE"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Print order P26, revision 5, FR. Signed approvals:\nC: P26X rev 5, FR\nB: P26 rev 5, SV and FR\nA: P26 rev 4, FR",
+      "expected": [
+        [
+          "action",
+          "approval"
+        ],
+        [
+          "RELEASE",
+          "B"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}
