@@ -4,7 +4,7 @@
 
 보스턴 MBTA가 보관한 2024년 12월 24~26일 시간표에서 출발지와 목적지를 고정하고, 특정 시각 이후 가장 빠른 출발편 또는 마감 시각 전에 도착하는 가장 늦은 출발편을 찾는다. 당시의 계획 시간표를 읽는 과제다. 여섯 구간에서 주간 운행 규칙 및 예외일을 통째로 준 조건과, 이를 실제 운행일 목록으로 바꿔 준 조건을 비교한다. 예상 가능한 배편이 없는 질문도 포함한다. 같은 36개 질문을 두 방식으로 제시한다.
 
-원본의 운항편, 정류장 순서, 승하차 가능 여부를 보존하고 파이썬과 별개로 작성한 SQL로 정답을 확인한다. [역사적 원자료](https://cdn.mbtace.com/archive/20241224.zip) · [축약본](ferry-source.json) · [독립 검산](verify_keys.py)
+원본의 운항편, 정류장 순서, 승하차 가능 여부를 보존하고 파이썬과 별개로 작성한 SQL로 정답을 확인한다. 운항 자료 제공 기관은 매사추세츠주 교통부(MassDOT)와 산하 MBTA다. [이용 조건](https://github.com/mbta/gtfs-documentation/blob/master/developers-license-agreement.pdf) · [역사적 원자료](https://cdn.mbtace.com/archive/20241224.zip) · [축약본](ferry-source.json) · [독립 검산](verify_keys.py)
 
 ## 결과
 

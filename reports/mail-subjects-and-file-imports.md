@@ -1,10 +1,10 @@
-# November 26 · Closing the atlas at 100 studies
+# Mail subjects, file imports and shift counts
 
-English · [한국어](2026-11-26.ko.md) · [Project overview](../README.md)
+English · [한국어](mail-subjects-and-file-imports.ko.md) · [Project overview](../README.md)
 
-[Later that day: studies 101–150](2026-11-26-extension.md)
+[Grading rules and measurements in studies 101–150](grading-rules-and-measurements.md)
 
-Studies 077–100 added **24 questions, 332 completed model turns and one new casebook entry**. The full collection now contains **100 studies, 16 selected cases and 5,110 model turns**. Each new turn requested `gpt-6.2-astra` at medium effort in a fresh conversation. The new studies use fictional desk records with registered expected results.
+Studies 077–100 added **24 questions, 332 completed model turns and one new casebook entry**. At study 100, the archive held **100 studies, 16 selected cases and 5,110 model turns**. Each new turn requested `gpt-6.2-astra` at medium effort in a fresh conversation. The new studies use fictional desk records with registered expected results.
 
 ## What a reader can take away
 

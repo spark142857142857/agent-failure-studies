@@ -1,11 +1,11 @@
-# What a failed agent task can tell us
-English · [한국어](2026-11-23.ko.md)
+# Locating a failure in the answer, the key or the edit
+English · [한국어](diagnosing-failures.ko.md)
 
 **Collection.** This session added 26 studies and repeated the three earlier tasks at `gpt-6.2-astra` medium. All 525 new model turns across the 29 studies completed. The index also retains 17 earlier turns, including four interruptions. [Individual turns and how to look them up](../data/README.md)
 
 The study calls ran from 09:17 to 13:05 UTC. The CLI reported 13,951,567 input tokens across the 525 study turns, including 11,935,232 cached input tokens, and 31,472 output tokens. This count covers the study calls. [Usage query and field definitions](../data/README.md)
 
-A wrong answer, a mistaken answer key and an edit applied to the wrong file location call for different fixes. Three examples from the November 23 collection show how to tell them apart.
+A wrong answer, a mistaken answer key and an edit applied to the wrong file location call for different fixes. Three examples from studies 001–029 show how to tell them apart.
 
 | What the user relied on | How to inspect it | What to do on a similar task |
 |---|---|---|

@@ -1,8 +1,8 @@
-# November 25 · Verify the file the recipient actually gets
+# What recipients find when they open a file
 
-English · [한국어](2026-11-25.ko.md) · [Project overview](../README.md)
+English · [한국어](recipient-file-checks.ko.md) · [Project overview](../README.md)
 
-Today’s **21 studies (056–076)** recorded **1,084 completed model turns** and 0 interruptions. We added three distinct entries to the casebook and retained successful controls, exact repeats and transfers alongside them. Every new turn requested `gpt-6.2-astra` at medium effort.
+The **21 studies (056–076)** recorded **1,084 completed model turns** and 0 interruptions. We added three distinct entries to the casebook and retained successful controls, exact repeats and transfers alongside them. Every new turn requested `gpt-6.2-astra` at medium effort.
 
 ## Three cases to open
 

@@ -1,8 +1,8 @@
-# November 26 · Studies 101–150
+# Grading rules, measurements and counts
 
-English · [한국어](2026-11-26-extension.ko.md) · [Project overview](../README.md)
+English · [한국어](grading-rules-and-measurements.ko.md) · [Project overview](../README.md)
 
-The extension added **50 studies, 1,007 recorded model turns and one casebook entry**. Of those turns, 1,002 completed and five were interrupted. Each interrupted position received a fresh, separately recorded rerun. The atlas now contains **150 studies, 17 selected cases and 6,117 turns**. All new requests used the CLI settings `gpt-6.2-astra` and medium effort. [Machine-readable counts by study and batch](round-101-150.json)
+The extension added **50 studies, 1,007 recorded model turns and one casebook entry**. Of those turns, 1,002 completed and five were interrupted. Each interrupted position received a fresh, separately recorded rerun. At study 150, the archive held **150 studies, 17 selected cases and 6,117 turns**. All new requests used the CLI settings `gpt-6.2-astra` and medium effort. [Machine-readable counts by study and batch](round-101-150.json)
 
 ## Where the 76 misses came from
 
@@ -26,4 +26,4 @@ Each study started with three matched input pairs and three additional pairs res
 
 Six studies received additional question-specific comparisons beyond the two standard panels or interruption recovery. These covered tied departures, public pooled counts, executable query delivery, Unicode title handoffs, obscured measurements and the printed PDF. The combined count of 76 misses is specific to this mix of selected tasks and repeats. [Experiment catalog](../experiments/README.md) · [Methods](../METHODS.md)
 
-Across both November 26 collections, studies 077–150 added 74 questions and 1,339 recorded turns. The earlier report contains the separate 100-study checkpoint. [Studies 077–100](2026-11-26.md)
+Together, studies 077–150 added 74 questions and 1,339 recorded turns. The earlier report contains the separate 100-study checkpoint. [Studies 077–100](mail-subjects-and-file-imports.md)

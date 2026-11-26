@@ -4,7 +4,7 @@ English · [한국어](README.ko.md)
 
 A casebook of AI agents doing everyday work. What should you check before sending an agent’s file, approving its edit or passing its notes to the next shift? Each case follows the work from the original request to the result someone would use. You can inspect the reply, open the supporting material and see how the finding was checked.
 
-[Portfolio · Three investigations](portfolio/README.md) · [Read the casebook](cases/README.md) · [Browse all experiments](experiments/README.md) · [Research notes](reports/README.md)
+[Portfolio · Three investigations](portfolio/README.md) · [Read the casebook](cases/README.md) · [Browse all experiments](experiments/README.md) · [Research reports](reports/README.md)
 
 ## What the atlas covers
 

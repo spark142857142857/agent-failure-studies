@@ -4,7 +4,7 @@
 
 AI 에이전트가 만든 파일을 보내거나, 수정을 승인하거나, 다음 담당자에게 메모를 넘기기 전에 무엇을 확인해야 할까? 이 사례집은 일상 업무를 맡긴 순간부터 누군가 그 결과를 실제로 쓰는 단계까지 따라간다. 원래 요청과 답변을 읽고, 판정에 쓰인 자료를 열어 어디에서 문제가 생겼는지 직접 확인할 수 있다.
 
-[포트폴리오 · 세 가지 조사 기록](portfolio/README.ko.md) · [사례집 읽기](cases/README.ko.md) · [전체 실험 목록](experiments/README.ko.md) · [연구 일지](reports/README.ko.md)
+[포트폴리오 · 세 가지 조사 기록](portfolio/README.ko.md) · [사례집 읽기](cases/README.ko.md) · [전체 실험 목록](experiments/README.ko.md) · [실험 보고서](reports/README.ko.md)
 
 ## 어떤 업무를 다루나
 

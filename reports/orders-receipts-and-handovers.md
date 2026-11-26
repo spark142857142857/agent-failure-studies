@@ -1,8 +1,8 @@
-# November 24 · Ordinary files, decisions and handovers
+# Orders, receipts and shift handovers
 
-English · [한국어](2026-11-24.ko.md)
+English · [한국어](orders-receipts-and-handovers.ko.md)
 
-The casebook follows everyday tasks from the original request to the result someone would act on. Work began at 12:21 KST. From the first model call at 12:23 to the last reply at 21:49, 26 studies (030–055) recorded 3,152 completed Astra medium turns. This count includes successful controls, repetitions and readers reviewing earlier outputs. The repository now contains 55 studies and 3,694 turns across both days.
+The casebook follows everyday tasks from the original request to the result someone would act on. Work began at 12:21 KST. From the first model call at 12:23 to the last reply at 21:49, 26 studies (030–055) recorded 3,152 completed Astra medium turns. This count includes successful controls, repetitions and readers reviewing earlier outputs. At study 055, the archive held 55 studies and 3,694 turns.
 
 | Start with | What the evidence shows |
 |---|---|
