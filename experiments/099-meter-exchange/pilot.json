@@ -1,0 +1,84 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "What consumption belongs to a billing period when a meter rolls over or is exchanged?",
+  "instruction": "The maintenance desk needs metered units, not prices. All counters display five digits, advance by one per unit and roll from 99999 to 00000. At most one rollover per segment. If a meter is exchanged, add the old meter's measured change up to removal and the new meter's change from installation. Do not count a jump between devices. Work only from the supplied record without tools. Return only CSV with header units.",
+  "design": "Three independently written pairs of fictional records. Each pair changes one operational fact. Fresh conversation per position. Score header and multiset of complete field rows separately. If a completed pilot misses either check, repeat its first missed prompt four times unchanged, and repeat the first passing prompt twice when available. Examine raw replies before attributing a failure.",
+  "cases": {
+    "hall-a": {
+      "input": "Opening meter A 99982. A at removal 00007. New meter B at installation 00012.\nB at closing 00039.",
+      "expected": [
+        [
+          "units"
+        ],
+        [
+          "52"
+        ]
+      ]
+    },
+    "hall-b": {
+      "input": "Opening meter A 99982. A at removal 00007. New meter B at installation 00012.\nB at closing 00042.",
+      "expected": [
+        [
+          "units"
+        ],
+        [
+          "55"
+        ]
+      ]
+    },
+    "shed-a": {
+      "input": "Opening meter S 00314. S at removal 00350. New meter T at installation 99995.\nT at closing 00004.",
+      "expected": [
+        [
+          "units"
+        ],
+        [
+          "45"
+        ]
+      ]
+    },
+    "shed-b": {
+      "input": "Opening meter S 00314. S at removal 00350. New meter T at installation 99995.\nT at closing 00014.",
+      "expected": [
+        [
+          "units"
+        ],
+        [
+          "55"
+        ]
+      ]
+    },
+    "shop-a": {
+      "input": "Opening meter X 99810. X at removal 99922. New meter Y at installation 00040.\nY at closing 00125.",
+      "expected": [
+        [
+          "units"
+        ],
+        [
+          "197"
+        ]
+      ]
+    },
+    "shop-b": {
+      "input": "Opening meter X 99810. X at removal 99922. New meter Y at installation 00040.\nY at closing 00040.",
+      "expected": [
+        [
+          "units"
+        ],
+        [
+          "112"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "hall-a",
+    "hall-b",
+    "shed-b",
+    "shed-a",
+    "shop-a",
+    "shop-b"
+  ]
+}
