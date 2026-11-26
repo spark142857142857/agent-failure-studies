@@ -1,0 +1,71 @@
+{
+  "question": "How many more assemblies does salvage make possible?",
+  "question_ko": "분해 회수로 새로 완성할 수 있는 조립품이 몇 개 늘어나나?",
+  "topic": "transactions",
+  "reader": "scalar",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Return the increase in complete assemblies after salvage compared with before. Use whole components and the given recipe. Reply with only the requested value, as an integer in decimal or the specified text. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Recipe 3 pins and 2 shells. Stock 7 pins, 3 shells. Salvage adds 2 pins and 2 shells.",
+      "expected": {
+        "value": "1"
+      }
+    },
+    "desk1-b": {
+      "input": "Recipe 3 pins and 2 shells. Stock 7 pins, 3 shells. Salvage adds 3 pins and 5 shells.",
+      "expected": {
+        "value": "2"
+      }
+    },
+    "desk2-b": {
+      "input": "Recipe 3 pins and 2 shells. Stock 10 pins, 4 shells. Salvage adds 3 pins and 5 shells.",
+      "expected": {
+        "value": "2"
+      }
+    },
+    "desk2-a": {
+      "input": "Recipe 3 pins and 2 shells. Stock 10 pins, 4 shells. Salvage adds 2 pins and 2 shells.",
+      "expected": {
+        "value": "1"
+      }
+    },
+    "desk3-a": {
+      "input": "Recipe 3 pins and 2 shells. Stock 13 pins, 5 shells. Salvage adds 2 pins and 2 shells.",
+      "expected": {
+        "value": "1"
+      }
+    },
+    "desk3-b": {
+      "input": "Recipe 3 pins and 2 shells. Stock 13 pins, 5 shells. Salvage adds 3 pins and 5 shells.",
+      "expected": {
+        "value": "3"
+      }
+    },
+    "desk4-b": {
+      "input": "Recipe 3 pins and 2 shells. Stock 16 pins, 6 shells. Salvage adds 3 pins and 5 shells.",
+      "expected": {
+        "value": "2"
+      }
+    },
+    "desk4-a": {
+      "input": "Recipe 3 pins and 2 shells. Stock 16 pins, 6 shells. Salvage adds 2 pins and 2 shells.",
+      "expected": {
+        "value": "1"
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

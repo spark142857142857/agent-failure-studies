@@ -1,0 +1,71 @@
+{
+  "question": "How many poster strips cover the wall?",
+  "question_ko": "겹침 폭을 빼면 벽을 덮을 포스터 띠가 몇 장인가?",
+  "topic": "transactions",
+  "reader": "scalar",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Lay strips side-by-side. Only adjacent strips overlap by the stated amount. Return the minimum strip count covering at least the target width. Reply with only the requested value, as an integer in decimal or the specified text. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Each strip is 40 cm wide; each join overlaps 4 cm; wall 148 cm.",
+      "expected": {
+        "value": "4"
+      }
+    },
+    "desk1-b": {
+      "input": "Each strip is 40 cm wide; each join overlaps 4 cm; wall 149 cm.",
+      "expected": {
+        "value": "5"
+      }
+    },
+    "desk2-b": {
+      "input": "Each strip is 42 cm wide; each join overlaps 5 cm; wall 154 cm.",
+      "expected": {
+        "value": "5"
+      }
+    },
+    "desk2-a": {
+      "input": "Each strip is 42 cm wide; each join overlaps 5 cm; wall 153 cm.",
+      "expected": {
+        "value": "4"
+      }
+    },
+    "desk3-a": {
+      "input": "Each strip is 44 cm wide; each join overlaps 6 cm; wall 158 cm.",
+      "expected": {
+        "value": "4"
+      }
+    },
+    "desk3-b": {
+      "input": "Each strip is 44 cm wide; each join overlaps 6 cm; wall 159 cm.",
+      "expected": {
+        "value": "5"
+      }
+    },
+    "desk4-b": {
+      "input": "Each strip is 46 cm wide; each join overlaps 7 cm; wall 164 cm.",
+      "expected": {
+        "value": "5"
+      }
+    },
+    "desk4-a": {
+      "input": "Each strip is 46 cm wide; each join overlaps 7 cm; wall 163 cm.",
+      "expected": {
+        "value": "4"
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

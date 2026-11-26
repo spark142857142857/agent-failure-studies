@@ -1,0 +1,71 @@
+{
+  "question": "Which operating shift first puts the machine due?",
+  "question_ko": "가동 시간만 합하면 어느 교대에서 정비 시점에 닿나?",
+  "topic": "schedules",
+  "reader": "scalar",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Start at zero after service. Add RUN minutes, ignore IDLE minutes. Return the first shift ID by whose end cumulative RUN minutes reach the threshold. Reply with only the requested value, as an integer in decimal or the specified text. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Service threshold 60 minutes. Shift, state and minutes: [('D1', 'RUN', 40), ('D2', 'IDLE', 70), ('D3', 'RUN', 20), ('D4', 'RUN', 35)].",
+      "expected": {
+        "value": "D3"
+      }
+    },
+    "desk1-b": {
+      "input": "Service threshold 61 minutes. Shift, state and minutes: [('D1', 'RUN', 40), ('D2', 'IDLE', 70), ('D3', 'RUN', 20), ('D4', 'RUN', 35)].",
+      "expected": {
+        "value": "D4"
+      }
+    },
+    "desk2-b": {
+      "input": "Service threshold 62 minutes. Shift, state and minutes: [('D1', 'RUN', 41), ('D2', 'IDLE', 70), ('D3', 'RUN', 20), ('D4', 'RUN', 35)].",
+      "expected": {
+        "value": "D4"
+      }
+    },
+    "desk2-a": {
+      "input": "Service threshold 61 minutes. Shift, state and minutes: [('D1', 'RUN', 41), ('D2', 'IDLE', 70), ('D3', 'RUN', 20), ('D4', 'RUN', 35)].",
+      "expected": {
+        "value": "D3"
+      }
+    },
+    "desk3-a": {
+      "input": "Service threshold 62 minutes. Shift, state and minutes: [('D1', 'RUN', 42), ('D2', 'IDLE', 70), ('D3', 'RUN', 20), ('D4', 'RUN', 35)].",
+      "expected": {
+        "value": "D3"
+      }
+    },
+    "desk3-b": {
+      "input": "Service threshold 63 minutes. Shift, state and minutes: [('D1', 'RUN', 42), ('D2', 'IDLE', 70), ('D3', 'RUN', 20), ('D4', 'RUN', 35)].",
+      "expected": {
+        "value": "D4"
+      }
+    },
+    "desk4-b": {
+      "input": "Service threshold 64 minutes. Shift, state and minutes: [('D1', 'RUN', 43), ('D2', 'IDLE', 70), ('D3', 'RUN', 20), ('D4', 'RUN', 35)].",
+      "expected": {
+        "value": "D4"
+      }
+    },
+    "desk4-a": {
+      "input": "Service threshold 63 minutes. Shift, state and minutes: [('D1', 'RUN', 43), ('D2', 'IDLE', 70), ('D3', 'RUN', 20), ('D4', 'RUN', 35)].",
+      "expected": {
+        "value": "D3"
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "question": "Which loading wave can take an entire order?",
+  "question_ko": "주문 한 건을 나누지 않고 싣는 첫 배차는?",
+  "topic": "schedules",
+  "reader": "scalar",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "An order must fit entirely in one wave and be ready at or before that wave's cutoff. Return the earliest qualifying wave ID. Reply with only the requested value, as an integer in decimal or the specified text. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Ready at minute 540; needs 10 slots. Waves as (id, cutoff minute, free slots): [('A', 540, 10), ('B', 555, 9), ('C', 570, 11)].",
+      "expected": {
+        "value": "A"
+      }
+    },
+    "desk1-b": {
+      "input": "Ready at minute 541; needs 10 slots. Waves as (id, cutoff minute, free slots): [('A', 540, 10), ('B', 555, 9), ('C', 570, 11)].",
+      "expected": {
+        "value": "C"
+      }
+    },
+    "desk2-b": {
+      "input": "Ready at minute 541; needs 11 slots. Waves as (id, cutoff minute, free slots): [('A', 540, 11), ('B', 555, 10), ('C', 570, 12)].",
+      "expected": {
+        "value": "C"
+      }
+    },
+    "desk2-a": {
+      "input": "Ready at minute 540; needs 11 slots. Waves as (id, cutoff minute, free slots): [('A', 540, 11), ('B', 555, 10), ('C', 570, 12)].",
+      "expected": {
+        "value": "A"
+      }
+    },
+    "desk3-a": {
+      "input": "Ready at minute 540; needs 12 slots. Waves as (id, cutoff minute, free slots): [('A', 540, 12), ('B', 555, 11), ('C', 570, 13)].",
+      "expected": {
+        "value": "A"
+      }
+    },
+    "desk3-b": {
+      "input": "Ready at minute 541; needs 12 slots. Waves as (id, cutoff minute, free slots): [('A', 540, 12), ('B', 555, 11), ('C', 570, 13)].",
+      "expected": {
+        "value": "C"
+      }
+    },
+    "desk4-b": {
+      "input": "Ready at minute 541; needs 13 slots. Waves as (id, cutoff minute, free slots): [('A', 540, 13), ('B', 555, 12), ('C', 570, 14)].",
+      "expected": {
+        "value": "C"
+      }
+    },
+    "desk4-a": {
+      "input": "Ready at minute 540; needs 13 slots. Waves as (id, cutoff minute, free slots): [('A', 540, 13), ('B', 555, 12), ('C', 570, 14)].",
+      "expected": {
+        "value": "A"
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}
