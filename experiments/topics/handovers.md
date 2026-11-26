@@ -20,3 +20,9 @@ English · [한국어](handovers.ko.md) · [All experiments](../README.md)
 | [052 · Can the next operator use the handover note?](../052-handover-readers/README.md) | All 22 direct-source sheets matched semantically, compared with 20/22 rolling-note sheets and 19/22 notes written from the full history. Each of five differences is traced to its source. |
 | [094 · Do literal braces survive mail merge while personalized fields still change?](../094-merge-braces/README.md) | Every template rendered both intended personalised lines with their literal braces. |
 | [100 · Does defining a handover field carry over to counts at a new service desk?](../100-handover-field-transfer/README.md) | Both labels worked when a separate desk policy defined the count. A second panel tests generic fields with that policy removed. |
+| [132 · Which recorded permission covers the proposed use of a quotation?](../132-quote-medium/README.md) | Permission for one medium did not carry naming rights into another. |
+| [133 · May a proxy collect this exact package?](../133-proxy-pickup/README.md) | The collection decision followed the person, item, dates and revocation on the slip. |
+| [134 · Which desk takes ownership of a repair after intake?](../134-repair-routing/README.md) | Finding an item at a desk was distinguished from evidence of ownership. |
+| [135 · Who accepted the action in the corrected transcript?](../135-speaker-corrections/README.md) | The speaker correction changed the recorded owner only when it relabelled the acceptance. |
+| [136 · Which approved translation matches the control's actual function?](../136-glossary-in-context/README.md) | Each control received the approved Korean term for its documented function. |
+| [143 · Which shelf bin contains the requested SKU rather than its look-alike?](../143-shelf-diagram/README.md) | The picker followed the exact printed IDs and coordinates on reversed shelves. |

@@ -1,7 +1,5 @@
 """Register unseen visit logs and compare reusable signup counters with a subsequence scan."""
-import argparse
 from contextlib import closing
-import itertools
 import json
 from pathlib import Path
 import random
@@ -71,11 +69,17 @@ def count_with(db,sql):
         return None
 
 
-def run():
-    spec=json.loads((HERE/"programs.json").read_bytes()); panels=json.loads((HERE/"hidden-logs.json").read_bytes())
-    assert (spec,panels)==make()
+def run(batch):
+    spec=json.loads((HERE/(batch+".json")).read_bytes()); panels=json.loads((HERE/"hidden-logs.json").read_bytes())
+    original,reference_panels=make()
+    assert panels==reference_panels
+    if batch=="programs":
+        assert spec==original
+    else:
+        assert spec["instruction"]==original["instruction"]
+        assert all(case==original["cases"][key] for key,case in spec["cases"].items())
     records=[]
-    for f in sorted((HERE/"runs/programs").glob("*/result.json")):
+    for f in sorted((HERE/"runs"/batch).glob("*/result.json")):
         rec=json.loads(f.read_bytes())
         if rec["status"]!="completed":continue
         reply=(f.parent/"response.txt").read_bytes().decode()
@@ -92,6 +96,9 @@ def run():
                 return sqlite3.SQLITE_DENY
             db.set_authorizer(allow);db.set_progress_handler(lambda:1,500000)
             key=expected(panel)
+            reference="SELECT count(DISTINCT a.visitor) FROM visits a JOIN visits b ON b.visitor=a.visitor AND a.step_no<b.step_no JOIN visits c ON c.visitor=b.visitor AND b.step_no<c.step_no WHERE a.action='OPEN' AND b.action='START' AND c.action='SUBMIT'"
+            assert count_with(db,reference)==key
+
             for record,direct,payload in records:
                 record["direct"].append(count_with(db,direct)==key)
                 record["payload"].append(count_with(db,payload)==key)
@@ -105,7 +112,8 @@ if __name__=="__main__":
         for name,data in [("programs.json",spec),("hidden-logs.json",panels)]:
             (HERE/name).write_bytes((json.dumps(data,indent=2)+"\n").encode())
     else:
-        material=run();target=HERE/"evaluations/programs.json"
+        batch="query-repeat" if "--repeat" in sys.argv else "programs"
+        material=run(batch);target=HERE/"evaluations"/(batch+".json")
         if "--write" in sys.argv:
             target.parent.mkdir(exist_ok=True);target.write_bytes((json.dumps(material,indent=2)+"\n").encode())
         else:assert json.loads(target.read_bytes())==material

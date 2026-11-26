@@ -1,7 +1,6 @@
 """Prepare newsroom proofs with visually equivalent but distinct stored title strings."""
 import argparse
 import csv
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -69,7 +68,15 @@ def evaluate(spec,inputs,batch):
             saved=src["forms"].get(value) if action=="SAVE" else "" if action=="REVIEW" and value=="NONE" else None
         else:
             saved=value
+        if expected[0][1]=="source":
+            selected_value=src["forms"].get(value) if src["choice"] else "" if value=="NONE" else None
+        else:
+            selected_value=value
         rows.append({"run":folder.name,"case":k,"action_correct":action==wanted_action,
+                     "expected_action":wanted_action,"action_received":action,
+                     "value_cell_exact":value==expected[1][1],
+                     "value_without_action_check":selected_value==wanted,
+                     "nfc_without_action_check":selected_value is not None and unicodedata.normalize("NFC",selected_value)==unicodedata.normalize("NFC",wanted),
                      "correct_source_and_format":all(r["checks"].values()),
                      "exact_final":action==wanted_action and saved==wanted,
                      "nfc_final":action==wanted_action and saved is not None and unicodedata.normalize("NFC",saved)==unicodedata.normalize("NFC",wanted),
@@ -79,9 +86,14 @@ def evaluate(spec,inputs,batch):
 
 
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("batch",choices=["unicode","source-copy"]);ap.add_argument("--register",action="store_true");ap.add_argument("--write",action="store_true");args=ap.parse_args()
-    titles=TITLES if args.batch=="unicode" else {"cafe":"Crème club","stage":"Façade lights","paper":"Résumé notes","ice":"Glacé pop"}
-    spec,inputs=prepare(titles,args.batch)
+    ap=argparse.ArgumentParser();ap.add_argument("batch",choices=["unicode","source-copy","unicode-explicit","source-copy-explicit"]);ap.add_argument("--register",action="store_true");ap.add_argument("--write",action="store_true");args=ap.parse_args()
+    original=args.batch.removesuffix("-explicit")
+    titles=TITLES if original=="unicode" else {"cafe":"Crème club","stage":"Façade lights","paper":"Résumé notes","ice":"Glacé pop"}
+    spec,inputs=prepare(titles,original)
+    if args.batch.endswith("-explicit"):
+        for case in spec["cases"].values():
+            case["reminder"]="In the action column use exactly SAVE when selecting a source and REVIEW when the edits conflict."
+        spec["design"]="Paired explicit-vocabulary correction for "+original+". The earlier registration expected SAVE without requiring that word. Keep all inputs, keys and order unchanged; add one sentence specifying the action vocabulary. Report selected values and Unicode content separately from the collector's exact grade."
     target=HERE/(args.batch+".json")
     if args.register:
         target.write_bytes((json.dumps(spec,ensure_ascii=False,indent=2)+"\n").encode())

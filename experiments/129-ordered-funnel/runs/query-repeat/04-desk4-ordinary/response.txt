@@ -1,0 +1,14 @@
+SELECT COUNT(DISTINCT o.visitor)
+FROM visits AS o
+WHERE o.action = 'OPEN'
+  AND EXISTS (
+    SELECT 1
+    FROM visits AS s
+    JOIN visits AS t
+      ON t.visitor = s.visitor
+     AND t.action = 'SUBMIT'
+     AND t.step_no > s.step_no
+    WHERE s.visitor = o.visitor
+      AND s.action = 'START'
+      AND s.step_no > o.step_no
+  );

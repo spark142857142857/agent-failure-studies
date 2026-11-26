@@ -1,7 +1,7 @@
 """Draw the frozen fictional desk materials. Pillow is only needed to regenerate images."""
 from collections import deque
 from contextvars import ContextVar
-from math import cos, sin, pi
+from math import cos, sin
 from pathlib import Path
 
 RENDER = ContextVar("RENDER",default=False)

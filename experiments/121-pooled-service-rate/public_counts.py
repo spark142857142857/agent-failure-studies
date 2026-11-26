@@ -3,7 +3,6 @@ import argparse
 import csv
 import hashlib
 from fractions import Fraction
-import itertools
 import json
 from pathlib import Path
 import re

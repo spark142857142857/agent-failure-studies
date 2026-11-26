@@ -21,7 +21,6 @@ def digest(path):
 def create(key,title,day,time,short,suffix):
     import fitz
     from PIL import Image
-    import io
     FOLDER.mkdir(exist_ok=True)
     pixels={};other={}
     for kind in ("full","clipped","genuine-short"):

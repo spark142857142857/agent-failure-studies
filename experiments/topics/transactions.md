@@ -23,3 +23,16 @@ English · [한국어](transactions.ko.md) · [All experiments](../README.md)
 | [083 · Which supplier fills the order at the lowest delivered price?](../083-supplier-packs/README.md) | All six supplier choices and delivered prices matched the pack and shipping rules. |
 | [087 · Where is stock at close of business while a transfer is open?](../087-stock-in-transit/README.md) | All six closing sheets put signed receipts and goods still in transit in the correct locations. |
 | [097 · Which loose materials must be packed after counting sealed kits?](../097-workshop-kits/README.md) | All six pick lists preserved sealed kits and included the loose spares. |
+| [111 · Which ingredient pack costs less per usable gram?](../111-usable-yield/README.md) | Pack choices tracked cost per gram left after draining and trimming. |
+| [112 · Which team pays the extra cents on a shared print bill?](../112-rounding-shares/README.md) | The final cents followed fractional remainders and reconciled to the bill. |
+| [113 · Which lots should the store pick for a dated delivery?](../113-expiry-picking/README.md) | Moving the required use-through date changed which lots supplied the order. |
+| [114 · How much of a mixed basket can a restricted voucher cover?](../114-restricted-voucher/README.md) | Voucher use, cash due and remaining credit matched after the eligibility change. |
+| [115 · How many crate deposits remain on the customer account?](../115-crate-deposits/README.md) | Only accepted returns released deposits; a one-for-one exchange left the balance unchanged. |
+| [116 · How much should a bookshop remit on its consignment statement?](../116-bookstore-remittance/README.md) | Remittances included confirmed losses and reversed the prior sale correctly. |
+| [117 · At what first whole quantity is the second printer strictly cheaper?](../117-print-quote-crossover/README.md) | The answer crossed the equality point to find the first strictly cheaper integer run. |
+| [118 · Which weight band does the parcel desk bill?](../118-parcel-volume/README.md) | The weight band changed when a one-centimetre size change crossed a whole-kilogram boundary. |
+| [119 · Which till units were actually sold after the offline log synced?](../119-till-event-replay/README.md) | Repeated event IDs were removed while separate sales of the same SKU were retained. |
+| [120 · How many sealed cases should the pantry reorder today?](../120-reorder-par/README.md) | Late or tentative deliveries did not reduce the case order. |
+| [145 · How many verified visits remain toward a stamp-card reward?](../145-stamp-card/README.md) | Crossed-out stamps were excluded from the reward counter. |
+| [147 · Which price on this shelf tag applies to one item?](../147-shelf-tag-price/README.md) | The membership price applied only when one item met the printed minimum. |
+| [149 · What net weight should be entered from the packing scale?](../149-scale-indicator/README.md) | The tray was deducted in gross mode. The already-tared net reading was copied directly. |

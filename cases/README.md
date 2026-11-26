@@ -31,6 +31,7 @@ These cases follow a task from the request to the delivered result. Some trace a
 | [A subtotal was recorded as the printed grand total](subtotal-as-total/README.md) | Locate the printed subtotal, then check which field received it in the completed form. |
 | [A receipt answer key counted change as cash](receipt-total/README.md) | Read the labels beside the amounts and compare them with the public answer key. |
 | [A land-area answer key gave total area](land-area/README.md) | Find the land and total area in the passage, then check which one the question asks for. |
+| [The key required a choice the request left open](unstated-scoring-rule/README.md) | Compare two tied departures and a verbatim title with the extra rules imposed by their graders. |
 
 ## Handing work to another person
 

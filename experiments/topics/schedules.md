@@ -21,3 +21,15 @@ English · [한국어](schedules.ko.md) · [All experiments](../README.md)
 | [065 · Count remaining seats by section](../065-tickets-left/README.md) | All 48 returns had the correct left, centre, right and overall totals. |
 | [079 · Who gets the next available tool at the lending desk?](../079-tool-waitlist/README.md) | All six assignments respected signup order, presence and the next reservation, including a one-minute shortfall. |
 | [084 · When does the last track end after overlaps and pauses?](../084-playlist-runtime/README.md) | All six end times included overlaps or silence correctly, including the midnight rollover. |
+| [101 · Which onward train can the group actually board?](../101-platform-connection/README.md) | Both 09:37 trains were boardable. The registered single-ID key rejected both IDs together on the first reply and four repeats. |
+| [102 · How many rooms must the organiser open?](../102-booking-room-count/README.md) | The peak room count included the reset interval after each class. |
+| [103 · When can a second laundry load be collected?](../103-laundry-dryer/README.md) | The green load’s pickup time reflected the longer wait for either the washer or the shared dryer. |
+| [104 · Which date is the last collection day for a library hold?](../104-hold-open-days/README.md) | Sunday and the extra closure were excluded when counting hold days. |
+| [105 · Which room has both resources free for the whole recording?](../105-equipment-pair/README.md) | Choices respected both resources in one room, including an exact end-to-start handoff. |
+| [106 · Is the loading bay open when the driver arrives after midnight?](../106-overnight-window/README.md) | The bay closed at its printed next-morning endpoint. |
+| [107 · Does the usher's longest continuous duty exceed the desk limit?](../107-usher-breaks/README.md) | The qualifying break reset the duty clock; a one-minute-short break did not. |
+| [108 · Is the museum pass valid at the second entrance?](../108-day-pass/README.md) | The same next-day visit was admitted on a duration pass and declined on a calendar-day pass. |
+| [109 · When must the print shop start to meet a pickup cutoff?](../109-reverse-dispatch/README.md) | The print start time reflected the slower of the parallel finishing jobs. |
+| [110 · Which whole parties board a shuttle under the queue rule?](../110-shuttle-parties/README.md) | Boarding stopped with the first whole party that could not fit. |
+| [141 · What time does the wall clock on the pickup slip show?](../141-clock-photo/README.md) | The clock reads followed one-minute movements near the hour as well as mid-hour. |
+| [148 · How long is the shortest open route across the venue floor?](../148-floor-grid/README.md) | The maps with an open gateway yielded a route; a closed wall disconnected the exit. |

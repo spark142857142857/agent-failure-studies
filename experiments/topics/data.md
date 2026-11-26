@@ -23,3 +23,17 @@ English · [한국어](data.ko.md) · [All experiments](../README.md)
 | [085 · Which club candidate wins when some ballots exhaust?](../085-club-ballots/README.md) | All six counts returned the right winner, winning votes and active-ballot denominator. |
 | [086 · What percentage selected an option in a multiple-response survey?](../086-survey-base/README.md) | All six multi-select percentages used the correct respondent counts, including explicit NONE answers. |
 | [099 · What consumption belongs to a billing period when a meter rolls over or is exchanged?](../099-meter-exchange/README.md) | All six consumption totals counted rollover within each meter and excluded the jump between devices. |
+| [121 · Which desk resolved a larger share of its combined requests?](../121-pooled-service-rate/README.md) | All 16 public-count comparisons pooled the historical table correctly in both presentations. |
+| [122 · What wait did the middle visitors experience?](../122-frequency-median/README.md) | The frequency-weighted middle visitors determined the median. |
+| [123 · How many open minutes did the public kiosk lose?](../123-outage-union/README.md) | Overlapping alarms were counted once inside the reporting window. |
+| [124 · How many people saw at least one notice?](../124-three-list-reach/README.md) | Changing the triple intersection changed reach while all pair totals stayed fixed. |
+| [125 · Who from the opening-week cohort returned the following week?](../125-returning-cohort/README.md) | Earlier visitors were excluded from acquisition and duplicate returns counted once. |
+| [126 · How many room-nights were saleable and occupied?](../126-room-night-base/README.md) | An extra room under maintenance reduced supply with no change in occupied nights. |
+| [127 · Which figure could the editor have published by the deadline?](../127-as-of-publication/README.md) | The corrected figure entered the snapshot only if received by cutoff. |
+| [128 · Which waiting time belongs on a nearest-rank service poster?](../128-posted-percentile/README.md) | Adding a recorded zero changed the rank calculation while the selected wait stayed the same. |
+| [129 · Which visitors completed the signup steps in order?](../129-ordered-funnel/README.md) | All 24 inner SQL queries counted correctly on 32 tables. Two whole replies needed their Markdown fences removed. |
+| [130 · Does the unrounded attendance fraction reach the target?](../130-exact-target/README.md) | The rounded display stayed at target even when the exact fraction fell below it. |
+| [138 · Can a suppressed survey cell be recovered from the published total?](../138-small-cell-release/README.md) | The release decision changed when one suppressed cell could be recovered by subtraction. |
+| [142 · How long is the sample when its edge is away from ruler zero?](../142-offset-ruler/README.md) | The covered endpoint was left unknown in all 12 covered views, including misleading estimates. |
+| [144 · Which channel registered the higher peak during a sound check?](../144-audio-peak-hold/README.md) | The saved peak marker determined the result even when the live bars pointed elsewhere. |
+| [146 · Did the number of walk-ins rise when the chart share changed?](../146-share-and-total/README.md) | A higher walk-in share could accompany fewer actual visitors in the smaller second week. |
