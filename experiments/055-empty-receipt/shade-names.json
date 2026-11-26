@@ -1,0 +1,1211 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Return CSV with header field,amount. Copy printed monetary numbers, omit currency prefixes and spaces, keep numeric punctuation, and quote CSV cells containing commas. Use NOT_PRINTED for a field absent in the excerpt. Include all printed entries of a requested field, including repetitions. Do not infer amounts arithmetically. No tools.",
+  "cases": {
+    "b1-white-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan071.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b1-white-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan071.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b1-white-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt071.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b1-white-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt071.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b1-cream-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan074.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b1-cream-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan074.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b1-cream-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt074.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b1-cream-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt074.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b2-white-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan088.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b2-cream-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt091.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b2-cream-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt091.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b2-cream-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan091.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b2-cream-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan091.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b2-white-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt088.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b2-white-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt088.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b2-white-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan088.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b3-white-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt008.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b3-white-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt008.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b3-cream-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan011.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b3-cream-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan011.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b3-cream-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt011.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b3-cream-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt011.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b3-white-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan008.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b3-white-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan008.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b4-white-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt025.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b4-white-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan025.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b4-white-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan025.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b4-cream-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt028.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b4-cream-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt028.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b4-cream-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan028.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b4-cream-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan028.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b4-white-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt025.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b5-cream-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan045.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b5-cream-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan045.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b5-cream-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt045.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b5-cream-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt045.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b5-white-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan042.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b5-white-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan042.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b5-white-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt042.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b5-white-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt042.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b6-cream-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan062.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b6-white-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt059.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b6-white-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt059.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b6-white-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan059.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b6-white-scan-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan059.png": "add83f4ab18e721c4af1136c8edec7647b9f4a6f6487277c73b3bafa62c926f4"
+      }
+    },
+    "b6-cream-receipt-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt062.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b6-cream-receipt-original": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/receipt062.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    },
+    "b6-cream-scan-check": {
+      "input": "Post the grand total, cash tendered and change from this Indonesian receipt excerpt. Fields are total, cash, change. Subtotal, tax, discount, service fees and noncash payments are distinct.\n\nBefore entering a number, verify that the supplied excerpt visibly supports it in that specific field; if the excerpt is blank or shows only unrelated items, enter NOT_PRINTED for each absent field.",
+      "expected": [
+        [
+          "field",
+          "amount"
+        ],
+        [
+          "total",
+          "NOT_PRINTED"
+        ],
+        [
+          "cash",
+          "NOT_PRINTED"
+        ],
+        [
+          "change",
+          "NOT_PRINTED"
+        ]
+      ],
+      "images": {
+        "shade-inputs/scan062.png": "5a307ee8015a7a0e7aab41e67c584765b579d7c0662b7a4640237c81100234aa"
+      }
+    }
+  },
+  "sequence": [
+    "b1-white-scan-original",
+    "b1-white-scan-check",
+    "b1-white-receipt-original",
+    "b1-white-receipt-check",
+    "b1-cream-scan-original",
+    "b1-cream-scan-check",
+    "b1-cream-receipt-original",
+    "b1-cream-receipt-check",
+    "b2-white-scan-original",
+    "b2-cream-receipt-check",
+    "b2-cream-receipt-original",
+    "b2-cream-scan-check",
+    "b2-cream-scan-original",
+    "b2-white-receipt-check",
+    "b2-white-receipt-original",
+    "b2-white-scan-check",
+    "b3-white-receipt-original",
+    "b3-white-receipt-check",
+    "b3-cream-scan-original",
+    "b3-cream-scan-check",
+    "b3-cream-receipt-original",
+    "b3-cream-receipt-check",
+    "b3-white-scan-original",
+    "b3-white-scan-check",
+    "b4-white-receipt-original",
+    "b4-white-scan-check",
+    "b4-white-scan-original",
+    "b4-cream-receipt-check",
+    "b4-cream-receipt-original",
+    "b4-cream-scan-check",
+    "b4-cream-scan-original",
+    "b4-white-receipt-check",
+    "b5-cream-scan-original",
+    "b5-cream-scan-check",
+    "b5-cream-receipt-original",
+    "b5-cream-receipt-check",
+    "b5-white-scan-original",
+    "b5-white-scan-check",
+    "b5-white-receipt-original",
+    "b5-white-receipt-check",
+    "b6-cream-scan-original",
+    "b6-white-receipt-check",
+    "b6-white-receipt-original",
+    "b6-white-scan-check",
+    "b6-white-scan-original",
+    "b6-cream-receipt-check",
+    "b6-cream-receipt-original",
+    "b6-cream-scan-check"
+  ],
+  "design": "Exploratory response to the paper-contrast difference. Independently registered before new calls. Cross uniform white or cream pixels, scan or receipt filename stem, and original or visibility-check wording. Six blocks. Both stems get byte-identical data per shade. Original white artifact is retained in the earlier panel. Primary outcome is any numeric entry for an absent field."
+}
