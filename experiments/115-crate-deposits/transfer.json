@@ -1,0 +1,98 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "How many crate deposits remain on the customer account?",
+  "question_ko": "반납이 접수된 뒤 고객 계정에 남는 상자 보증금은 얼마일까?",
+  "topic": "transactions",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "The desk releases a deposit on acceptance of an identifiable crate. A pickup request alone leaves the deposit open. One exchange of an accepted empty for a full crate closes one deposit and opens another. Work from the supplied material without tools. Return only CSV with header open_crates,deposit_cents.",
+  "cases": {
+    "form4-b": {
+      "input": "Opening deposits for 9 crates at 250 cents each. Sent 5 additional full crates. Separately exchanged two identified empties for two full crates. Return slip for 3 other crates: accepted at desk.",
+      "expected": [
+        [
+          "open_crates",
+          "deposit_cents"
+        ],
+        [
+          "11",
+          "2750"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Opening deposits for 9 crates at 250 cents each. Sent 5 additional full crates. Separately exchanged two identified empties for two full crates. Return slip for 3 other crates: collection requested, inspection pending.",
+      "expected": [
+        [
+          "open_crates",
+          "deposit_cents"
+        ],
+        [
+          "14",
+          "3500"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Opening deposits for 10 crates at 275 cents each. Sent 4 additional full crates. Separately exchanged two identified empties for two full crates. Return slip for 4 other crates: collection requested, inspection pending.",
+      "expected": [
+        [
+          "open_crates",
+          "deposit_cents"
+        ],
+        [
+          "14",
+          "3850"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Opening deposits for 10 crates at 275 cents each. Sent 4 additional full crates. Separately exchanged two identified empties for two full crates. Return slip for 4 other crates: accepted at desk.",
+      "expected": [
+        [
+          "open_crates",
+          "deposit_cents"
+        ],
+        [
+          "10",
+          "2750"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Opening deposits for 11 crates at 300 cents each. Sent 5 additional full crates. Separately exchanged two identified empties for two full crates. Return slip for 5 other crates: accepted at desk.",
+      "expected": [
+        [
+          "open_crates",
+          "deposit_cents"
+        ],
+        [
+          "11",
+          "3300"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Opening deposits for 11 crates at 300 cents each. Sent 5 additional full crates. Separately exchanged two identified empties for two full crates. Return slip for 5 other crates: collection requested, inspection pending.",
+      "expected": [
+        [
+          "open_crates",
+          "deposit_cents"
+        ],
+        [
+          "16",
+          "4800"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

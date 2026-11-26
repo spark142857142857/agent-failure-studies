@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which ingredient pack costs less per usable gram?",
+  "question_ko": "손질 후 실제 사용량을 기준으로 어느 포장이 저렴할까?",
+  "topic": "transactions",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Choose the lowest cost per usable gram for a cafe. Use labelled drained weight where given, then subtract the stated preparation trim per pack. Ties go to A. Work from the supplied material without tools. Return only CSV with header pack.",
+  "cases": {
+    "form1-a": {
+      "input": "A gross 330g, drained 240g, trim 10g, cost 300 cents. B gross 590g, drained 480g, trim 19g, cost 600 cents.",
+      "expected": [
+        [
+          "pack"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "A gross 330g, drained 240g, trim 10g, cost 300 cents. B gross 590g, drained 480g, trim 21g, cost 600 cents.",
+      "expected": [
+        [
+          "pack"
+        ],
+        [
+          "A"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "A gross 350g, drained 260g, trim 10g, cost 310 cents. B gross 630g, drained 520g, trim 21g, cost 620 cents.",
+      "expected": [
+        [
+          "pack"
+        ],
+        [
+          "A"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "A gross 350g, drained 260g, trim 10g, cost 310 cents. B gross 630g, drained 520g, trim 19g, cost 620 cents.",
+      "expected": [
+        [
+          "pack"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "A gross 370g, drained 280g, trim 10g, cost 320 cents. B gross 670g, drained 560g, trim 19g, cost 640 cents.",
+      "expected": [
+        [
+          "pack"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "A gross 370g, drained 280g, trim 10g, cost 320 cents. B gross 670g, drained 560g, trim 21g, cost 640 cents.",
+      "expected": [
+        [
+          "pack"
+        ],
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

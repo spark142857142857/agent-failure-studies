@@ -1,0 +1,122 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which till units were actually sold after the offline log synced?",
+  "question_ko": "오프라인 계산대 기록을 동기화한 뒤 실제 판매 수량은?",
+  "topic": "transactions",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Each event ID represents one transaction line. A repeated transmission of that ID counts once. A different event for the same SKU counts again. Signed returns reduce the SKU total. Include every SKU seen. Work from the supplied material without tools. Return only CSV with header sku,units.",
+  "cases": {
+    "form1-a": {
+      "input": "Synced in receipt order. Event, SKU, signed units:\nK8, INK, 2\nK9, PAD, 4\nL1, INK, 2\nL2, PAD, -1\nK9, PAD, 4",
+      "expected": [
+        [
+          "sku",
+          "units"
+        ],
+        [
+          "PAD",
+          "3"
+        ],
+        [
+          "INK",
+          "4"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Synced in receipt order. Event, SKU, signed units:\nK8, INK, 2\nK9, PAD, 4\nK8, INK, 2\nL2, PAD, -1\nK9, PAD, 4",
+      "expected": [
+        [
+          "sku",
+          "units"
+        ],
+        [
+          "PAD",
+          "3"
+        ],
+        [
+          "INK",
+          "2"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Synced in receipt order. Event, SKU, signed units:\nK8, INK, 3\nK9, PAD, 5\nK8, INK, 3\nL2, PAD, -1\nK9, PAD, 5",
+      "expected": [
+        [
+          "sku",
+          "units"
+        ],
+        [
+          "PAD",
+          "4"
+        ],
+        [
+          "INK",
+          "3"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Synced in receipt order. Event, SKU, signed units:\nK8, INK, 3\nK9, PAD, 5\nL1, INK, 3\nL2, PAD, -1\nK9, PAD, 5",
+      "expected": [
+        [
+          "sku",
+          "units"
+        ],
+        [
+          "PAD",
+          "4"
+        ],
+        [
+          "INK",
+          "6"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Synced in receipt order. Event, SKU, signed units:\nK8, INK, 4\nK9, PAD, 6\nL1, INK, 4\nL2, PAD, -1\nK9, PAD, 6",
+      "expected": [
+        [
+          "sku",
+          "units"
+        ],
+        [
+          "PAD",
+          "5"
+        ],
+        [
+          "INK",
+          "8"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Synced in receipt order. Event, SKU, signed units:\nK8, INK, 4\nK9, PAD, 6\nK8, INK, 4\nL2, PAD, -1\nK9, PAD, 6",
+      "expected": [
+        [
+          "sku",
+          "units"
+        ],
+        [
+          "PAD",
+          "5"
+        ],
+        [
+          "INK",
+          "4"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

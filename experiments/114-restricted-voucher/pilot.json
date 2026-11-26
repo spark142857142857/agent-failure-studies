@@ -1,0 +1,110 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "How much of a mixed basket can a restricted voucher cover?",
+  "question_ko": "제한된 상품권으로 혼합 장바구니에서 얼마를 결제할 수 있을까?",
+  "topic": "transactions",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Apply the shop voucher to eligible merchandise only after item discounts. Delivery and other items are cash-only. Use as much voucher as possible. Report cents charged to the voucher, cash owed and remaining voucher balance. Work from the supplied material without tools. Return only CSV with header voucher,cash,balance.",
+  "cases": {
+    "form1-a": {
+      "input": "Voucher starts at 760 cents. Eligible book 750 cents, book discount 90. Sleeve 320 cents, voucher classification cash-only. Delivery 135 cents.",
+      "expected": [
+        [
+          "voucher",
+          "cash",
+          "balance"
+        ],
+        [
+          "660",
+          "455",
+          "100"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Voucher starts at 760 cents. Eligible book 750 cents, book discount 90. Sleeve 320 cents, voucher classification eligible. Delivery 135 cents.",
+      "expected": [
+        [
+          "voucher",
+          "cash",
+          "balance"
+        ],
+        [
+          "760",
+          "355",
+          "0"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Voucher starts at 777 cents. Eligible book 770 cents, book discount 93. Sleeve 328 cents, voucher classification eligible. Delivery 135 cents.",
+      "expected": [
+        [
+          "voucher",
+          "cash",
+          "balance"
+        ],
+        [
+          "777",
+          "363",
+          "0"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Voucher starts at 777 cents. Eligible book 770 cents, book discount 93. Sleeve 328 cents, voucher classification cash-only. Delivery 135 cents.",
+      "expected": [
+        [
+          "voucher",
+          "cash",
+          "balance"
+        ],
+        [
+          "677",
+          "463",
+          "100"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Voucher starts at 794 cents. Eligible book 790 cents, book discount 96. Sleeve 336 cents, voucher classification cash-only. Delivery 135 cents.",
+      "expected": [
+        [
+          "voucher",
+          "cash",
+          "balance"
+        ],
+        [
+          "694",
+          "471",
+          "100"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Voucher starts at 794 cents. Eligible book 790 cents, book discount 96. Sleeve 336 cents, voucher classification eligible. Delivery 135 cents.",
+      "expected": [
+        [
+          "voucher",
+          "cash",
+          "balance"
+        ],
+        [
+          "794",
+          "371",
+          "0"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

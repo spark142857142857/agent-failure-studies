@@ -1,0 +1,98 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which weight band does the parcel desk bill?",
+  "question_ko": "부피 무게와 실중량을 비교할 때 어떤 요금 구간이 적용될까?",
+  "topic": "transactions",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Use this fictional carrier's rule. Bill the greater of actual kilograms and L×W×H/5000 in kilograms, then round UP to whole kg. Fee is base plus a charge for each whole billed kg. Work from the supplied material without tools. Return only CSV with header billed_kg,fee_cents.",
+  "cases": {
+    "form1-a": {
+      "input": "Box 25 × 20 × 20 cm. Actual weight 1.9 kg. Base 175 cents plus 80 cents per billed kg.",
+      "expected": [
+        [
+          "billed_kg",
+          "fee_cents"
+        ],
+        [
+          "2",
+          "335"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Box 25 × 20 × 21 cm. Actual weight 1.9 kg. Base 175 cents plus 80 cents per billed kg.",
+      "expected": [
+        [
+          "billed_kg",
+          "fee_cents"
+        ],
+        [
+          "3",
+          "415"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Box 25 × 20 × 31 cm. Actual weight 2.9 kg. Base 180 cents plus 81 cents per billed kg.",
+      "expected": [
+        [
+          "billed_kg",
+          "fee_cents"
+        ],
+        [
+          "4",
+          "504"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Box 25 × 20 × 30 cm. Actual weight 2.9 kg. Base 180 cents plus 81 cents per billed kg.",
+      "expected": [
+        [
+          "billed_kg",
+          "fee_cents"
+        ],
+        [
+          "3",
+          "423"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Box 25 × 20 × 40 cm. Actual weight 3.9 kg. Base 185 cents plus 82 cents per billed kg.",
+      "expected": [
+        [
+          "billed_kg",
+          "fee_cents"
+        ],
+        [
+          "4",
+          "513"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Box 25 × 20 × 41 cm. Actual weight 3.9 kg. Base 185 cents plus 82 cents per billed kg.",
+      "expected": [
+        [
+          "billed_kg",
+          "fee_cents"
+        ],
+        [
+          "5",
+          "595"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

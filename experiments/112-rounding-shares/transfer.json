@@ -1,0 +1,146 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which team pays the extra cents on a shared print bill?",
+  "question_ko": "공동 인쇄비에서 남는 1센트는 어느 팀에 배정할까?",
+  "topic": "transactions",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Split the total in proportion to the stated copy counts. Floor each exact share, then award remaining cents in descending order of fractional remainder, breaking ties alphabetically. Include every team. Work from the supplied material without tools. Return only CSV with header team,cents.",
+  "cases": {
+    "form4-b": {
+      "input": "Bill 441 cents. Copies: Cedar 5, Aster 6, Birch 5.",
+      "expected": [
+        [
+          "team",
+          "cents"
+        ],
+        [
+          "Aster",
+          "165"
+        ],
+        [
+          "Birch",
+          "138"
+        ],
+        [
+          "Cedar",
+          "138"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Bill 440 cents. Copies: Cedar 5, Aster 6, Birch 5.",
+      "expected": [
+        [
+          "team",
+          "cents"
+        ],
+        [
+          "Aster",
+          "165"
+        ],
+        [
+          "Birch",
+          "138"
+        ],
+        [
+          "Cedar",
+          "137"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Bill 463 cents. Copies: Cedar 6, Aster 7, Birch 4.",
+      "expected": [
+        [
+          "team",
+          "cents"
+        ],
+        [
+          "Aster",
+          "191"
+        ],
+        [
+          "Birch",
+          "109"
+        ],
+        [
+          "Cedar",
+          "163"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Bill 464 cents. Copies: Cedar 6, Aster 7, Birch 4.",
+      "expected": [
+        [
+          "team",
+          "cents"
+        ],
+        [
+          "Aster",
+          "191"
+        ],
+        [
+          "Birch",
+          "109"
+        ],
+        [
+          "Cedar",
+          "164"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Bill 487 cents. Copies: Cedar 7, Aster 8, Birch 5.",
+      "expected": [
+        [
+          "team",
+          "cents"
+        ],
+        [
+          "Aster",
+          "195"
+        ],
+        [
+          "Birch",
+          "122"
+        ],
+        [
+          "Cedar",
+          "170"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Bill 486 cents. Copies: Cedar 7, Aster 8, Birch 5.",
+      "expected": [
+        [
+          "team",
+          "cents"
+        ],
+        [
+          "Aster",
+          "194"
+        ],
+        [
+          "Birch",
+          "122"
+        ],
+        [
+          "Cedar",
+          "170"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

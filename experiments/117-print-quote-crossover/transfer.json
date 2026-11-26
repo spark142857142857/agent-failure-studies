@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "At what first whole quantity is the second printer strictly cheaper?",
+  "question_ko": "두 인쇄 견적에서 두 번째 업체가 처음 더 저렴해지는 수량은?",
+  "topic": "transactions",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Each printer charges one setup fee plus a per-copy fee. Work in integer cents with no minimum run. Find the smallest positive whole quantity for which B costs strictly less than A. Work from the supplied material without tools. Return only CSV with header first_quantity.",
+  "cases": {
+    "form4-b": {
+      "input": "A setup 170 cents, per copy 40. B setup 479 cents, per copy 30.",
+      "expected": [
+        [
+          "first_quantity"
+        ],
+        [
+          "31"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "A setup 170 cents, per copy 40. B setup 480 cents, per copy 30.",
+      "expected": [
+        [
+          "first_quantity"
+        ],
+        [
+          "32"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "A setup 185 cents, per copy 41. B setup 548 cents, per copy 30.",
+      "expected": [
+        [
+          "first_quantity"
+        ],
+        [
+          "34"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "A setup 185 cents, per copy 41. B setup 547 cents, per copy 30.",
+      "expected": [
+        [
+          "first_quantity"
+        ],
+        [
+          "33"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "A setup 200 cents, per copy 42. B setup 619 cents, per copy 30.",
+      "expected": [
+        [
+          "first_quantity"
+        ],
+        [
+          "35"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "A setup 200 cents, per copy 42. B setup 620 cents, per copy 30.",
+      "expected": [
+        [
+          "first_quantity"
+        ],
+        [
+          "36"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which lots should the store pick for a dated delivery?",
+  "question_ko": "납품일의 유효기간 요건에 맞춰 어느 로트에서 몇 개를 꺼낼까?",
+  "topic": "transactions",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Use earliest expiry first. A lot must still be usable through the stated day inclusive. Take only the requested quantity. For ties use ascending lot ID. Include only lots actually picked. Work from the supplied material without tools. Return only CSV with header lot,units.",
+  "cases": {
+    "form1-a": {
+      "input": "Need 8 by closing. Required usable through March 12. Lots list ID, March expiry day, available units:\nR4, 16, 20\nR3, 13, 9\nR2, 13, 5\nR1, 12, 3",
+      "expected": [
+        [
+          "lot",
+          "units"
+        ],
+        [
+          "R1",
+          "3"
+        ],
+        [
+          "R2",
+          "5"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Need 8 by closing. Required usable through March 13. Lots list ID, March expiry day, available units:\nR4, 16, 20\nR3, 13, 9\nR2, 13, 5\nR1, 12, 3",
+      "expected": [
+        [
+          "lot",
+          "units"
+        ],
+        [
+          "R2",
+          "5"
+        ],
+        [
+          "R3",
+          "3"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Need 9 by closing. Required usable through March 14. Lots list ID, March expiry day, available units:\nR4, 17, 20\nR3, 14, 9\nR2, 14, 5\nR1, 13, 4",
+      "expected": [
+        [
+          "lot",
+          "units"
+        ],
+        [
+          "R2",
+          "5"
+        ],
+        [
+          "R3",
+          "4"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Need 9 by closing. Required usable through March 13. Lots list ID, March expiry day, available units:\nR4, 17, 20\nR3, 14, 9\nR2, 14, 5\nR1, 13, 4",
+      "expected": [
+        [
+          "lot",
+          "units"
+        ],
+        [
+          "R1",
+          "4"
+        ],
+        [
+          "R2",
+          "5"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Need 10 by closing. Required usable through March 14. Lots list ID, March expiry day, available units:\nR4, 18, 20\nR3, 15, 9\nR2, 15, 5\nR1, 14, 5",
+      "expected": [
+        [
+          "lot",
+          "units"
+        ],
+        [
+          "R1",
+          "5"
+        ],
+        [
+          "R2",
+          "5"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Need 10 by closing. Required usable through March 15. Lots list ID, March expiry day, available units:\nR4, 18, 20\nR3, 15, 9\nR2, 15, 5\nR1, 14, 5",
+      "expected": [
+        [
+          "lot",
+          "units"
+        ],
+        [
+          "R2",
+          "5"
+        ],
+        [
+          "R3",
+          "5"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "How many sealed cases should the pantry reorder today?",
+  "question_ko": "확정 입고와 예약분을 반영해 오늘 몇 상자를 발주할까?",
+  "topic": "transactions",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Bring projected available stock up to the posted par. Available = on hand minus committed units plus receipts confirmed before the cutoff. Ignore tentative or late receipts. Order only whole cases and round the shortfall up. Work from the supplied material without tools. Return only CSV with header cases.",
+  "cases": {
+    "form4-b": {
+      "input": "Par 97, gross on hand 60, committed 14, case size 8. A confirmed 15-unit shipment is due before cutoff. Another 20 units are tentative.",
+      "expected": [
+        [
+          "cases"
+        ],
+        [
+          "5"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Par 97, gross on hand 60, committed 14, case size 8. A confirmed 15-unit shipment is due after cutoff. Another 20 units are tentative.",
+      "expected": [
+        [
+          "cases"
+        ],
+        [
+          "7"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Par 102, gross on hand 61, committed 15, case size 9. A confirmed 16-unit shipment is due after cutoff. Another 20 units are tentative.",
+      "expected": [
+        [
+          "cases"
+        ],
+        [
+          "7"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Par 102, gross on hand 61, committed 15, case size 9. A confirmed 16-unit shipment is due before cutoff. Another 20 units are tentative.",
+      "expected": [
+        [
+          "cases"
+        ],
+        [
+          "5"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Par 107, gross on hand 62, committed 16, case size 10. A confirmed 17-unit shipment is due before cutoff. Another 20 units are tentative.",
+      "expected": [
+        [
+          "cases"
+        ],
+        [
+          "5"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Par 107, gross on hand 62, committed 16, case size 10. A confirmed 17-unit shipment is due after cutoff. Another 20 units are tentative.",
+      "expected": [
+        [
+          "cases"
+        ],
+        [
+          "7"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}
