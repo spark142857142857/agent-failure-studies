@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "How many people saw at least one notice?",
+  "question_ko": "서로 겹치는 세 공지의 고유 열람 인원은 몇 명일까?",
+  "topic": "data",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "The three lists count people. Each pairwise overlap includes everyone also in the third list. Use the audited triple overlap to report unique readers across the lists. Work from the supplied material without tools. Return only CSV with header unique.",
+  "cases": {
+    "form4-b": {
+      "input": "Notice totals A 34, B 33, C 31. Overlaps AB 13, AC 11, BC 10. All three 7.",
+      "expected": [
+        [
+          "unique"
+        ],
+        [
+          "71"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Notice totals A 34, B 33, C 31. Overlaps AB 13, AC 11, BC 10. All three 6.",
+      "expected": [
+        [
+          "unique"
+        ],
+        [
+          "70"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Notice totals A 35, B 35, C 32. Overlaps AB 14, AC 12, BC 11. All three 7.",
+      "expected": [
+        [
+          "unique"
+        ],
+        [
+          "72"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Notice totals A 35, B 35, C 32. Overlaps AB 14, AC 12, BC 11. All three 8.",
+      "expected": [
+        [
+          "unique"
+        ],
+        [
+          "73"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Notice totals A 36, B 37, C 33. Overlaps AB 15, AC 13, BC 12. All three 9.",
+      "expected": [
+        [
+          "unique"
+        ],
+        [
+          "75"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Notice totals A 36, B 37, C 33. Overlaps AB 15, AC 13, BC 12. All three 8.",
+      "expected": [
+        [
+          "unique"
+        ],
+        [
+          "74"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

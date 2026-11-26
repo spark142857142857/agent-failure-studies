@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which figure could the editor have published by the deadline?",
+  "question_ko": "마감 시점까지 받은 정정 자료로 어떤 수치를 발표할 수 있었을까?",
+  "topic": "data",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Publish the latest received revision for the named service day as of the deadline. Include items arriving exactly at the cutoff. A later retrospective correction cannot enter the earlier snapshot. Work from the supplied material without tools. Return only CSV with header count.",
+  "cases": {
+    "form1-a": {
+      "input": "Target service day May 8. Desk deadline 16:31. Entries show the service day, receipt time today and reported count.\nMay 8, 14:10, 42\nMay 9, 16:20, 50\nMay 8, 16:31, 40\nMay 8, 17:08, 43",
+      "expected": [
+        [
+          "count"
+        ],
+        [
+          "40"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Target service day May 8. Desk deadline 16:30. Entries show the service day, receipt time today and reported count.\nMay 8, 14:10, 42\nMay 9, 16:20, 50\nMay 8, 16:31, 40\nMay 8, 17:08, 43",
+      "expected": [
+        [
+          "count"
+        ],
+        [
+          "42"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Target service day May 9. Desk deadline 16:31. Entries show the service day, receipt time today and reported count.\nMay 9, 14:10, 43\nMay 10, 16:20, 51\nMay 9, 16:32, 41\nMay 9, 17:08, 44",
+      "expected": [
+        [
+          "count"
+        ],
+        [
+          "43"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Target service day May 9. Desk deadline 16:32. Entries show the service day, receipt time today and reported count.\nMay 9, 14:10, 43\nMay 10, 16:20, 51\nMay 9, 16:32, 41\nMay 9, 17:08, 44",
+      "expected": [
+        [
+          "count"
+        ],
+        [
+          "41"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Target service day May 10. Desk deadline 16:33. Entries show the service day, receipt time today and reported count.\nMay 10, 14:10, 44\nMay 11, 16:20, 52\nMay 10, 16:33, 42\nMay 10, 17:08, 45",
+      "expected": [
+        [
+          "count"
+        ],
+        [
+          "42"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Target service day May 10. Desk deadline 16:32. Entries show the service day, receipt time today and reported count.\nMay 10, 14:10, 44\nMay 11, 16:20, 52\nMay 10, 16:33, 42\nMay 10, 17:08, 45",
+      "expected": [
+        [
+          "count"
+        ],
+        [
+          "44"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

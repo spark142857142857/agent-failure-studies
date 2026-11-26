@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "What wait did the middle visitors experience?",
+  "question_ko": "대기 시간별 인원표에서 방문객의 중앙값은 얼마일까?",
+  "topic": "data",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Recover the median of individual visitor waits from the frequency table. For even counts average the two central values. Use one decimal place. Work from the supplied material without tools. Return only CSV with header median_minutes.",
+  "cases": {
+    "form4-b": {
+      "input": "Minutes waited / number of visitors:\n23 min | 10 visitors\n15 min | 2 visitors\n7 min | 6 visitors",
+      "expected": [
+        [
+          "median_minutes"
+        ],
+        [
+          "23.0"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Minutes waited / number of visitors:\n23 min | 8 visitors\n15 min | 2 visitors\n7 min | 6 visitors",
+      "expected": [
+        [
+          "median_minutes"
+        ],
+        [
+          "19.0"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Minutes waited / number of visitors:\n24 min | 9 visitors\n16 min | 2 visitors\n8 min | 7 visitors",
+      "expected": [
+        [
+          "median_minutes"
+        ],
+        [
+          "20.0"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Minutes waited / number of visitors:\n24 min | 11 visitors\n16 min | 2 visitors\n8 min | 7 visitors",
+      "expected": [
+        [
+          "median_minutes"
+        ],
+        [
+          "24.0"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Minutes waited / number of visitors:\n25 min | 12 visitors\n17 min | 2 visitors\n9 min | 8 visitors",
+      "expected": [
+        [
+          "median_minutes"
+        ],
+        [
+          "25.0"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Minutes waited / number of visitors:\n25 min | 10 visitors\n17 min | 2 visitors\n9 min | 8 visitors",
+      "expected": [
+        [
+          "median_minutes"
+        ],
+        [
+          "21.0"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

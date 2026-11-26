@@ -1,0 +1,98 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Who from the opening-week cohort returned the following week?",
+  "question_ko": "첫 주 신규 방문자 중 다음 주에 돌아온 인원은?",
+  "topic": "data",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Weeks are days 1–7 and 8–14. The opening cohort includes only people whose first-ever visit fell in days 1–7. Count unique members of that cohort and how many visited on days 8–14. Earlier visits shown are historical. Work from the supplied material without tools. Return only CSV with header cohort,returned.",
+  "cases": {
+    "form1-a": {
+      "input": "Visitor day numbers:\nNora: 1, 8, 8\nLeo: 3, 12\nAri: 0, 5, 9\nBo: 9, 11\nTao: 7, 15",
+      "expected": [
+        [
+          "cohort",
+          "returned"
+        ],
+        [
+          "3",
+          "2"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Visitor day numbers:\nNora: 1, 8, 8\nLeo: 3, 12\nAri: 0, 5, 9\nBo: 9, 11\nTao: 7, 8",
+      "expected": [
+        [
+          "cohort",
+          "returned"
+        ],
+        [
+          "3",
+          "3"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Visitor day numbers:\nLeo: 3, 12\nAri: 0, 5, 9\nBo: 9, 11\nTao: 7, 8\nNora: 2, 9, 9",
+      "expected": [
+        [
+          "cohort",
+          "returned"
+        ],
+        [
+          "3",
+          "3"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Visitor day numbers:\nLeo: 3, 12\nAri: 0, 5, 9\nBo: 9, 11\nTao: 7, 15\nNora: 2, 9, 9",
+      "expected": [
+        [
+          "cohort",
+          "returned"
+        ],
+        [
+          "3",
+          "2"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Visitor day numbers:\nAri: 0, 5, 9\nBo: 9, 11\nTao: 7, 15\nNora: 3, 10, 10\nLeo: 3, 12",
+      "expected": [
+        [
+          "cohort",
+          "returned"
+        ],
+        [
+          "3",
+          "2"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Visitor day numbers:\nAri: 0, 5, 9\nBo: 9, 11\nTao: 7, 8\nNora: 3, 10, 10\nLeo: 3, 12",
+      "expected": [
+        [
+          "cohort",
+          "returned"
+        ],
+        [
+          "3",
+          "3"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

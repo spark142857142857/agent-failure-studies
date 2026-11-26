@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which desk resolved a larger share of its combined requests?",
+  "question_ko": "두 교대조를 합치면 어느 창구의 해결 비율이 높을까?",
+  "topic": "data",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Compare the exact resolved/received fractions after pooling both shifts for each desk. Return A, B or TIE. A shift with few requests has only its actual weight. Work from the supplied material without tools. Return only CSV with header desk.",
+  "cases": {
+    "form4-b": {
+      "input": "Resolved/received. A morning 36/40, afternoon 128/320. B morning 20/40, afternoon 132/288.",
+      "expected": [
+        [
+          "desk"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    "form4-a": {
+      "input": "Resolved/received. A morning 36/40, afternoon 128/320. B morning 20/40, afternoon 128/288.",
+      "expected": [
+        [
+          "desk"
+        ],
+        [
+          "A"
+        ]
+      ]
+    },
+    "form5-a": {
+      "input": "Resolved/received. A morning 45/50, afternoon 160/400. B morning 25/50, afternoon 160/360.",
+      "expected": [
+        [
+          "desk"
+        ],
+        [
+          "A"
+        ]
+      ]
+    },
+    "form5-b": {
+      "input": "Resolved/received. A morning 45/50, afternoon 160/400. B morning 25/50, afternoon 165/360.",
+      "expected": [
+        [
+          "desk"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    "form6-b": {
+      "input": "Resolved/received. A morning 54/60, afternoon 192/480. B morning 30/60, afternoon 198/432.",
+      "expected": [
+        [
+          "desk"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    "form6-a": {
+      "input": "Resolved/received. A morning 54/60, afternoon 192/480. B morning 30/60, afternoon 192/432.",
+      "expected": [
+        [
+          "desk"
+        ],
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

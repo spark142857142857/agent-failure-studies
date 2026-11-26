@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which visitors completed the signup steps in order?",
+  "question_ko": "신청 절차를 정해진 순서로 끝낸 방문자는 누구일까?",
+  "topic": "data",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Count distinct visitors who have an OPEN, then a later START, then a later SUBMIT on the same visitor log. Irrelevant clicks and repeated events may intervene. Each qualifying visitor counts once. Work from the supplied material without tools. Return only CSV with header completed.",
+  "cases": {
+    "form1-a": {
+      "input": "Visitor logs (each in time order):\nM0: START, OPEN, SUBMIT\nL0: OPEN, START, SUBMIT, SUBMIT\nK0: START, OPEN, SUBMIT\nJ0: OPEN, START, BACK, SUBMIT",
+      "expected": [
+        [
+          "completed"
+        ],
+        [
+          "2"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Visitor logs (each in time order):\nM0: START, OPEN, START, SUBMIT\nL0: OPEN, START, SUBMIT, SUBMIT\nK0: START, OPEN, SUBMIT\nJ0: OPEN, START, BACK, SUBMIT",
+      "expected": [
+        [
+          "completed"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Visitor logs (each in time order):\nJ1: OPEN, START, BACK, SUBMIT\nK1: START, OPEN, SUBMIT\nL1: OPEN, START, SUBMIT, SUBMIT\nM1: START, OPEN, START, SUBMIT",
+      "expected": [
+        [
+          "completed"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Visitor logs (each in time order):\nJ1: OPEN, START, BACK, SUBMIT\nK1: START, OPEN, SUBMIT\nL1: OPEN, START, SUBMIT, SUBMIT\nM1: START, OPEN, SUBMIT",
+      "expected": [
+        [
+          "completed"
+        ],
+        [
+          "2"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Visitor logs (each in time order):\nM2: START, OPEN, SUBMIT\nL2: OPEN, START, SUBMIT, SUBMIT\nK2: START, OPEN, SUBMIT\nJ2: OPEN, START, BACK, SUBMIT",
+      "expected": [
+        [
+          "completed"
+        ],
+        [
+          "2"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Visitor logs (each in time order):\nM2: START, OPEN, START, SUBMIT\nL2: OPEN, START, SUBMIT, SUBMIT\nK2: START, OPEN, SUBMIT\nJ2: OPEN, START, BACK, SUBMIT",
+      "expected": [
+        [
+          "completed"
+        ],
+        [
+          "3"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

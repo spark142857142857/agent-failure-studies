@@ -1,0 +1,98 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Does the unrounded attendance fraction reach the target?",
+  "question_ko": "안내판에서 반올림한 값과 실제 참석률 판정이 일치할까?",
+  "topic": "data",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Display attendance as a whole percent rounded to nearest with halves up. Judge the posted target using the exact unrounded fraction. Give the displayed integer without a percent sign, and YES or NO. Work from the supplied material without tools. Return only CSV with header display,met.",
+  "cases": {
+    "form1-a": {
+      "input": "Attendance 280 of 400. Target at least 70 percent.",
+      "expected": [
+        [
+          "display",
+          "met"
+        ],
+        [
+          "70",
+          "YES"
+        ]
+      ]
+    },
+    "form1-b": {
+      "input": "Attendance 279 of 400. Target at least 70 percent.",
+      "expected": [
+        [
+          "display",
+          "met"
+        ],
+        [
+          "70",
+          "NO"
+        ]
+      ]
+    },
+    "form2-b": {
+      "input": "Attendance 283 of 400. Target at least 71 percent.",
+      "expected": [
+        [
+          "display",
+          "met"
+        ],
+        [
+          "71",
+          "NO"
+        ]
+      ]
+    },
+    "form2-a": {
+      "input": "Attendance 284 of 400. Target at least 71 percent.",
+      "expected": [
+        [
+          "display",
+          "met"
+        ],
+        [
+          "71",
+          "YES"
+        ]
+      ]
+    },
+    "form3-a": {
+      "input": "Attendance 288 of 400. Target at least 72 percent.",
+      "expected": [
+        [
+          "display",
+          "met"
+        ],
+        [
+          "72",
+          "YES"
+        ]
+      ]
+    },
+    "form3-b": {
+      "input": "Attendance 287 of 400. Target at least 72 percent.",
+      "expected": [
+        [
+          "display",
+          "met"
+        ],
+        [
+          "72",
+          "NO"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}
