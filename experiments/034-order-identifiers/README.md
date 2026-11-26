@@ -14,6 +14,6 @@ Compare the [original response as CSV](example/orders.csv), [default-opened and 
 
 A separate native follow-up tested three ways to import the same CSV. Only declaring the ID column as text before parsing preserved all 54 tested identifiers. [Three import routes](import-methods.md)
 
-In the downloadable example workbook, the Office profile’s last-modified-by field was cleared. All other ZIP parts, including the worksheet, styles and shared strings, were compared byte for byte with the native Excel save.
+The default-opened example has its Office last-editor field and local save path removed. The worksheet, styles and shared strings match the native file byte for byte in every archived version.
 
 Desktop Excel preserved all nine new order batches and column layouts when text types followed the identifier headers. Across 12 header variants the approved alias map imported six valid files and held six invalid files. [New comparison](column-contract.json) · [Saved results](header-variants.json) · [Five-case report](../../reports/five-recipient-transfers.md)

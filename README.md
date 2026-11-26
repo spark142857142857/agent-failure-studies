@@ -4,7 +4,15 @@ English · [한국어](README.ko.md)
 
 A casebook of AI agents doing everyday work. What should you check before sending an agent’s file, approving its edit or passing its notes to the next shift? Each case follows the work from the original request to the result someone would use. You can inspect the reply, open the supporting material and see how the finding was checked.
 
-[Portfolio · Three investigations](portfolio/README.md) · [Read the casebook](cases/README.md) · [Browse all experiments](experiments/README.md) · [Research reports](reports/README.md)
+## Three cases from 200 studies
+
+| Case | What the evidence shows |
+|---|---|
+| [Excel roster](cases/last-stored-row/README.md) | Both workbooks showed five walkers and the checker counted five in each. Clearing the filter in one file revealed four more walkers who had opted out of sharing. |
+| [Word revision approval](experiments/051-word-revisions/changed-drafts.md) | The same approval table produced one notice accepting a photo of a collection slip and another requiring the paper original. Both final documents had zero pending revisions. |
+| [Land-area answer key](cases/land-area/README.md) | The model answered 757.7 square miles, the land area stated in the passage. All three reference answers pointed to 874.3, the total area. |
+
+[Read the three investigations together](portfolio/README.md) · [17 selected cases](cases/README.md) · [All 200 studies](experiments/README.md) · [Research reports](reports/README.md)
 
 ## What the atlas covers
 
@@ -39,3 +47,5 @@ To verify the full archive offline, use Python 3.10+, Git and Node.js. The verif
 ```sh
 python verify_all.py --history
 ```
+
+This edition preserves the study history. Replacing the commit email with a GitHub noreply address and removing identifying Excel metadata changed the commit hashes. The run records point to the corresponding plan commits in this edition. The history check above verifies the plan contents and registration times.

@@ -4,7 +4,15 @@
 
 AI 에이전트가 만든 파일을 보내거나, 수정을 승인하거나, 다음 담당자에게 메모를 넘기기 전에 무엇을 확인해야 할까? 이 사례집은 일상 업무를 맡긴 순간부터 누군가 그 결과를 실제로 쓰는 단계까지 따라간다. 원래 요청과 답변을 읽고, 판정에 쓰인 자료를 열어 어디에서 문제가 생겼는지 직접 확인할 수 있다.
 
-[포트폴리오 · 세 가지 조사 기록](portfolio/README.ko.md) · [사례집 읽기](cases/README.ko.md) · [전체 실험 목록](experiments/README.ko.md) · [실험 보고서](reports/README.ko.md)
+## 세 사례로 보는 실험 200개
+
+| 사례 | 파일이나 지문을 열어 보면 |
+|---|---|
+| [엑셀 명단](cases/last-stored-row/README.ko.md) | 두 파일 모두 다섯 명이 보였고 검사기도 다섯 명을 셌다. 한 파일에서는 필터를 풀자 공유에 동의하지 않은 네 명이 더 나타났다. |
+| [Word 수정 승인](experiments/051-word-revisions/changed-drafts.ko.md) | 같은 승인표를 적용해도 한 최종본은 수령증 사진을 허용하고, 다른 최종본은 종이 원본을 요구했다. 두 문서 모두 남은 수정 표시는 0개였다. |
+| [육지 면적 정답표](cases/land-area/README.ko.md) | 모델이 답한 757.7제곱마일은 지문에 적힌 육지 면적이었다. 공개 정답 세 개는 모두 전체 면적인 874.3제곱마일을 가리켰다. |
+
+[세 사례를 이어서 읽기](portfolio/README.ko.md) · [선정 사례 17건](cases/README.ko.md) · [전체 실험 200개](experiments/README.ko.md) · [실험 보고서](reports/README.ko.md)
 
 ## 어떤 업무를 다루나
 
@@ -39,3 +47,5 @@ python inspect_turn.py 052/allocation/01-b01-original/single
 ```sh
 python verify_all.py --history
 ```
+
+이 공개용 사본에는 원래 실험 이력을 보존했다. 커밋 연락처를 GitHub 비공개 이메일로 바꾸고 주문번호 예시의 엑셀 메타데이터를 정리하는 과정에서 커밋 해시가 바뀌었다. 실험 기록은 이 사본의 계획 커밋을 가리킨다. 위 검증 명령은 그 계획의 내용과 등록 시각을 확인한다.
