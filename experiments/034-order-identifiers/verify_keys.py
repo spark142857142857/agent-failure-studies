@@ -82,6 +82,10 @@ def main(write):
     if (STUDY/"import-observations.json").exists():
         from verify_imports import verify
         print(verify())
+    from column_contract import verify as verify_columns
+    from header_variants import replay as verify_headers
+    verify_columns()
+    verify_headers()
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser()

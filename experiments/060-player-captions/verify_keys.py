@@ -115,4 +115,6 @@ def main(root=ROOT):
 
 
 if __name__=="__main__":
+    from literal_display import plan as literal_plan
+    assert literal_plan()==json.loads((ROOT/"literal-display.json").read_bytes())
     main()

@@ -125,3 +125,7 @@ if __name__ == "__main__":
     else:
         assert output["results"] == read(path)
     print({k:dict(v) for k,v in output["counts"].items()})
+    import subprocess
+    import sys
+    for script in ("section_identity.py","moved_markers.py"):
+        subprocess.run([sys.executable,STUDY/script],check=True)

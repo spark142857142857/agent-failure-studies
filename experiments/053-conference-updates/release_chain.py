@@ -71,7 +71,7 @@ def run(write=False):
         for i in range(4):
             for state in STATES:
                 for mode in ("latest_only","cumulative","contract"):
-                    with path.open("w",encoding="utf8",newline="") as f:csv.writer(f).writerows(import_rows(packet(i,state),mode))
+                    with path.open("w",encoding="utf8",newline="") as f:csv.writer(f,lineterminator="\n").writerows(import_rows(packet(i,state),mode))
                     with path.open(encoding="utf8",newline="") as f:got=list(csv.reader(f))
                     rows.append({"desk":i+1,"state":state,"reader":mode,"matched":same(got,expected(i,state)),"saved":got})
                     if i==0:

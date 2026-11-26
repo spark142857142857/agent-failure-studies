@@ -17,3 +17,5 @@ A separate test asked for reusable SQL instead of a single attendee list. Eight 
 ## What the desk returned
 
 All 51 watchlists were correct in each of the three presentations. Each presentation covered the same 96 changed entries and 108 unchanged controls. Reversing the attachment order did not produce an outdated appointment in any saved answer. The 153 independent replies are evidence about these four-session watchlists. A separate eight replies supplied SQL, which we executed on 47 combinations of releases to check whether a reusable importer could preserve withdrawals. [153 itinerary grades](evaluations/pilot.json) · [Eight executed queries](queries.md)
+
+Distinguishing full snapshots and patches recovered all 16 initial schedules. On a later branch panel, following the published parents recovered or correctly held 24/24 schedules; chronological application scored 8/24. [New comparison](release-chain.json) · [Saved results](release-branches.json) · [Five-case report](../../reports/five-recipient-transfers.md)

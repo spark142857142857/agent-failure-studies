@@ -92,6 +92,14 @@ def run(action):
         compare(False)
         from import_query import evaluate as verify_imports
         verify_imports(False)
+        import subprocess
+        import sys
+        for script in ("release_chain.py","branch_lineage.py"):
+            subprocess.run([sys.executable,STUDY/script],check=True)
+        chain=read(STUDY/"release-chain.json")
+        retry=read(STUDY/"release-chain-retry.json")
+        interrupted=[key for i,key in enumerate(chain["sequence"],1) if read(STUDY/"runs/release-chain"/f"{i:02}-{key}"/"result.json")["status"]=="interrupted"]
+        assert retry["sequence"]==interrupted and retry["cases"]=={k:chain["cases"][k] for k in interrupted}
 
 
 if __name__=="__main__":

@@ -83,6 +83,7 @@ def verify(record=False):
         for idx,key in enumerate(spec["sequence"],1):
             name=f"{idx:02}-{key}";folder=HERE/"runs/column-contract"/name
             result=json.loads((folder/"result.json").read_bytes());row={"run":name,"status":result["status"]}
+            assert result["status"] in ("completed","interrupted")
             rows.append(row)
             if result["status"]!="completed":continue
             raw=(folder/"response.txt").read_bytes();expected=spec["cases"][key]["expected"]

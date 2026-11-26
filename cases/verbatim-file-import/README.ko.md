@@ -20,3 +20,5 @@
 다섯 수신 도구에서도 같은 전달 문제가 나타났다. 사진 파일 선택 패턴, OPML 독서 목록, PLS 재생목록, URL 인코딩 신청서, GPX 걷기 기록에서 일반 요청 15개는 모두 원문 그대로 쓰면 실패했고, 답변 전체를 쓴다고 명시한 15개는 모두 통과했다. 사진 패턴은 양끝의 인라인 코드 표시를 한 쌍 제거하자 원하는 파일들이 선택됐다. 다른 네 형식은 코드 블록 안쪽을 읽으면 요구한 데이터가 나왔다. [사진 선택 결과](../../experiments/090-photo-picker/evaluations/pilot.json) · [독서 목록](../../experiments/092-reading-outline/README.ko.md) · [재생목록](../../experiments/093-radio-playlist/README.ko.md) · [신청서](../../experiments/095-form-export/README.ko.md) · [걷기 기록](../../experiments/096-walking-tracks/README.ko.md)
 
 신청 완료 인원을 세는 SQL 후속 실험에서도 같은 현상이 나왔다. 쿼리 제안 24개 중 2개, 최초 실패 조건과 대조 조건을 반복한 6개 중 1개가 코드 블록으로 둘러싸여 있었다. 안쪽 SQL 30개는 각각 32개 테이블에서 모두 올바른 수를 반환했다. [SQL 원문과 SQLite 결과](../../experiments/129-ordered-funnel/README.ko.md)
+
+새 영상 네 개에서 일반 요청의 답변 전체는 12개 모두 Chrome에서 열리지 않았다. 답변 전체를 파일로 저장한다고 지정하자 엔티티처럼 보이는 글자를 포함해 12개 모두 시각과 표시 문구가 맞았다. [새 비교 조건](../../experiments/060-player-captions/literal-display.json) · [저장 결과](../../experiments/060-player-captions/evaluations/literal-display.json) · [다섯 사례 보고서](../../reports/five-recipient-transfers.ko.md)

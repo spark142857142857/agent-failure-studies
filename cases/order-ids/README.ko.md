@@ -17,3 +17,5 @@
 원본 주문 목록이 따로 남아 있다면 어떨까? 새 택배 묶음 8개에서는 품목·수량·실물 태그가 구분해 주는 건을 모두 연결했고, 가능한 배정이 둘 이상인 건은 모두 비워 뒀다. 한 태그만 남아도 짝이 되는 주문을 소거법으로 알아낸 경우가 있다. [보조 증거에 따른 복원 실험](../../experiments/037-recover-orders/README.ko.md)
 
 같은 원본 6개로 복구 방법도 확인했다. 모든 칸을 큰따옴표로 감싸거나 일반 열기 뒤에 셀 서식을 텍스트로 바꾼 경우, 각 방식에서 54건 중 12쌍이 그대로 충돌했다. 파일을 읽기 전에 가져오기 단계에서 주문번호를 텍스트로 지정하면 54건 모두 원문과 일치했고 수량은 숫자로 남았다. [엑셀 가져오기 세 방법 비교](../../experiments/034-order-identifiers/import-methods.ko.md)
+
+Excel에서 식별자 열을 헤더로 찾아 텍스트로 읽자 새 주문표 9개가 모두 보존됐다. 열 이름을 바꾼 12개 입력에서 승인된 별칭만 인정하는 방식은 정상 파일 6개를 읽고 잘못된 파일 6개를 보류했다. [새 비교 조건](../../experiments/034-order-identifiers/column-contract.json) · [저장 결과](../../experiments/034-order-identifiers/header-variants.json) · [다섯 사례 보고서](../../reports/five-recipient-transfers.ko.md)

@@ -18,3 +18,5 @@ All 12 proposals named the intended section and edited the original correctly. R
 | Old and replacement lines coexist in the target section | 12 correct conflicts | 12 correct conflicts |
 
 In the pool guide the request concerned weekend swimming. Once the weekend line had changed to 09:00 and the old 08:00 line existed only under weekday lessons, document-wide replacement altered the weekday time. The section-aware editor preserved the file. A stable section name helped on these fixtures. The renamed-heading control shows the cost when that name changes. [Actual pool proposal](runs/pilot/01-pool/response.txt) · [All saved hashes and wrong-file snapshots](file-results.json) · [Recreate the writes](verify_keys.py)
+
+A reused title redirected the saved edit to an annex. A recorded section ID passed 108/108 applications, but moving both the section and line markers still defeated the two-marker editor on 12/12 proposals. [New comparison](section-identity.json) · [Saved results](marker-replay.json) · [Five-case report](../../reports/five-recipient-transfers.md)

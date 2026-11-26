@@ -79,3 +79,5 @@ if __name__=="__main__":
         verify_pickup(args.write)
         from allocation import verify as verify_allocation
         verify_allocation(args.write)
+        from directory_results import verify as verify_directory
+        verify_directory(args.write)
