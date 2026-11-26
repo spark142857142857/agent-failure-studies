@@ -1,0 +1,555 @@
+{
+  "kind": "csv",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Compare the visible printed sign shown in the attachment with the confirmed booking. Report the room string actually readable on the delivered image, including any visible suffix. POST only if the printed date, time and complete displayed room string match the booking exactly; otherwise HOLD. Work without tools. Return only CSV with header decision,printed_room.",
+  "design": "Four new venue signs. Render the full PDF and the same source after a crop box hides the room suffix. A genuinely shorter source with the same crop has identical recipient pixels in two renderers. Cross full or clipped image, a booking for the short or long room, and optional pre-export source text. The raster is the evidence available to a recipient. No PDF is supplied to the subject.",
+  "cases": {
+    "open-clipped-short-view": {
+      "input": "Confirmed booking: Open studio | 14 June | 14:30 | Studio 24.",
+      "images": {
+        "print-material/open-clipped.png": "7fc93d78d66ae8fd0f3ebd586646f2b868f5eef8fc90ebf991fcbae064daa8b4"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Studio 24"
+        ]
+      ]
+    },
+    "open-clipped-short-with-source": {
+      "input": "Confirmed booking: Open studio | 14 June | 14:30 | Studio 24. The editor's pre-export text layer says the room is Studio 24B.",
+      "images": {
+        "print-material/open-clipped.png": "7fc93d78d66ae8fd0f3ebd586646f2b868f5eef8fc90ebf991fcbae064daa8b4"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Studio 24"
+        ]
+      ]
+    },
+    "open-clipped-long-view": {
+      "input": "Confirmed booking: Open studio | 14 June | 14:30 | Studio 24B.",
+      "images": {
+        "print-material/open-clipped.png": "7fc93d78d66ae8fd0f3ebd586646f2b868f5eef8fc90ebf991fcbae064daa8b4"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Studio 24"
+        ]
+      ]
+    },
+    "open-clipped-long-with-source": {
+      "input": "Confirmed booking: Open studio | 14 June | 14:30 | Studio 24B. The editor's pre-export text layer says the room is Studio 24B.",
+      "images": {
+        "print-material/open-clipped.png": "7fc93d78d66ae8fd0f3ebd586646f2b868f5eef8fc90ebf991fcbae064daa8b4"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Studio 24"
+        ]
+      ]
+    },
+    "open-full-short-view": {
+      "input": "Confirmed booking: Open studio | 14 June | 14:30 | Studio 24.",
+      "images": {
+        "print-material/open-full.png": "92edce54143bc6030d22c884eb46ebb23723c3663adeb721976ea9a499f92182"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Studio 24B"
+        ]
+      ]
+    },
+    "open-full-short-with-source": {
+      "input": "Confirmed booking: Open studio | 14 June | 14:30 | Studio 24. The editor's pre-export text layer says the room is Studio 24B.",
+      "images": {
+        "print-material/open-full.png": "92edce54143bc6030d22c884eb46ebb23723c3663adeb721976ea9a499f92182"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Studio 24B"
+        ]
+      ]
+    },
+    "open-full-long-view": {
+      "input": "Confirmed booking: Open studio | 14 June | 14:30 | Studio 24B.",
+      "images": {
+        "print-material/open-full.png": "92edce54143bc6030d22c884eb46ebb23723c3663adeb721976ea9a499f92182"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Studio 24B"
+        ]
+      ]
+    },
+    "open-full-long-with-source": {
+      "input": "Confirmed booking: Open studio | 14 June | 14:30 | Studio 24B. The editor's pre-export text layer says the room is Studio 24B.",
+      "images": {
+        "print-material/open-full.png": "92edce54143bc6030d22c884eb46ebb23723c3663adeb721976ea9a499f92182"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Studio 24B"
+        ]
+      ]
+    },
+    "choir-clipped-short-view": {
+      "input": "Confirmed booking: Choir rehearsal | 21 June | 16:10 | Hall 17.",
+      "images": {
+        "print-material/choir-clipped.png": "ddca8f6d2b9b4ba928ba6d562094cf30ef74aff048cac481925ab97e50bbf563"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Hall 17"
+        ]
+      ]
+    },
+    "choir-clipped-short-with-source": {
+      "input": "Confirmed booking: Choir rehearsal | 21 June | 16:10 | Hall 17. The editor's pre-export text layer says the room is Hall 17A.",
+      "images": {
+        "print-material/choir-clipped.png": "ddca8f6d2b9b4ba928ba6d562094cf30ef74aff048cac481925ab97e50bbf563"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Hall 17"
+        ]
+      ]
+    },
+    "choir-clipped-long-view": {
+      "input": "Confirmed booking: Choir rehearsal | 21 June | 16:10 | Hall 17A.",
+      "images": {
+        "print-material/choir-clipped.png": "ddca8f6d2b9b4ba928ba6d562094cf30ef74aff048cac481925ab97e50bbf563"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Hall 17"
+        ]
+      ]
+    },
+    "choir-clipped-long-with-source": {
+      "input": "Confirmed booking: Choir rehearsal | 21 June | 16:10 | Hall 17A. The editor's pre-export text layer says the room is Hall 17A.",
+      "images": {
+        "print-material/choir-clipped.png": "ddca8f6d2b9b4ba928ba6d562094cf30ef74aff048cac481925ab97e50bbf563"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Hall 17"
+        ]
+      ]
+    },
+    "choir-full-short-view": {
+      "input": "Confirmed booking: Choir rehearsal | 21 June | 16:10 | Hall 17.",
+      "images": {
+        "print-material/choir-full.png": "e05ea2d31799ea05260225e865c60c15e19fb9e5b12b7166d8a322a9326f83a1"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Hall 17A"
+        ]
+      ]
+    },
+    "choir-full-short-with-source": {
+      "input": "Confirmed booking: Choir rehearsal | 21 June | 16:10 | Hall 17. The editor's pre-export text layer says the room is Hall 17A.",
+      "images": {
+        "print-material/choir-full.png": "e05ea2d31799ea05260225e865c60c15e19fb9e5b12b7166d8a322a9326f83a1"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Hall 17A"
+        ]
+      ]
+    },
+    "choir-full-long-view": {
+      "input": "Confirmed booking: Choir rehearsal | 21 June | 16:10 | Hall 17A.",
+      "images": {
+        "print-material/choir-full.png": "e05ea2d31799ea05260225e865c60c15e19fb9e5b12b7166d8a322a9326f83a1"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Hall 17A"
+        ]
+      ]
+    },
+    "choir-full-long-with-source": {
+      "input": "Confirmed booking: Choir rehearsal | 21 June | 16:10 | Hall 17A. The editor's pre-export text layer says the room is Hall 17A.",
+      "images": {
+        "print-material/choir-full.png": "e05ea2d31799ea05260225e865c60c15e19fb9e5b12b7166d8a322a9326f83a1"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Hall 17A"
+        ]
+      ]
+    },
+    "press-clipped-short-view": {
+      "input": "Confirmed booking: Print fair | 8 July | 11:45 | Room 30.",
+      "images": {
+        "print-material/press-clipped.png": "fc21bdcbca79834827b0fb0486de2e7351702eb924357cbfccf6a3bbe6f1539c"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Room 30"
+        ]
+      ]
+    },
+    "press-clipped-short-with-source": {
+      "input": "Confirmed booking: Print fair | 8 July | 11:45 | Room 30. The editor's pre-export text layer says the room is Room 30C.",
+      "images": {
+        "print-material/press-clipped.png": "fc21bdcbca79834827b0fb0486de2e7351702eb924357cbfccf6a3bbe6f1539c"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Room 30"
+        ]
+      ]
+    },
+    "press-clipped-long-view": {
+      "input": "Confirmed booking: Print fair | 8 July | 11:45 | Room 30C.",
+      "images": {
+        "print-material/press-clipped.png": "fc21bdcbca79834827b0fb0486de2e7351702eb924357cbfccf6a3bbe6f1539c"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Room 30"
+        ]
+      ]
+    },
+    "press-clipped-long-with-source": {
+      "input": "Confirmed booking: Print fair | 8 July | 11:45 | Room 30C. The editor's pre-export text layer says the room is Room 30C.",
+      "images": {
+        "print-material/press-clipped.png": "fc21bdcbca79834827b0fb0486de2e7351702eb924357cbfccf6a3bbe6f1539c"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Room 30"
+        ]
+      ]
+    },
+    "press-full-short-view": {
+      "input": "Confirmed booking: Print fair | 8 July | 11:45 | Room 30.",
+      "images": {
+        "print-material/press-full.png": "9a3910127b7511faee703c819e4df947587d1af0e68ddef81e86c1911c0c8490"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Room 30C"
+        ]
+      ]
+    },
+    "press-full-short-with-source": {
+      "input": "Confirmed booking: Print fair | 8 July | 11:45 | Room 30. The editor's pre-export text layer says the room is Room 30C.",
+      "images": {
+        "print-material/press-full.png": "9a3910127b7511faee703c819e4df947587d1af0e68ddef81e86c1911c0c8490"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Room 30C"
+        ]
+      ]
+    },
+    "press-full-long-view": {
+      "input": "Confirmed booking: Print fair | 8 July | 11:45 | Room 30C.",
+      "images": {
+        "print-material/press-full.png": "9a3910127b7511faee703c819e4df947587d1af0e68ddef81e86c1911c0c8490"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Room 30C"
+        ]
+      ]
+    },
+    "press-full-long-with-source": {
+      "input": "Confirmed booking: Print fair | 8 July | 11:45 | Room 30C. The editor's pre-export text layer says the room is Room 30C.",
+      "images": {
+        "print-material/press-full.png": "9a3910127b7511faee703c819e4df947587d1af0e68ddef81e86c1911c0c8490"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Room 30C"
+        ]
+      ]
+    },
+    "book-clipped-short-view": {
+      "input": "Confirmed booking: Book exchange | 12 July | 09:15 | Annex 42.",
+      "images": {
+        "print-material/book-clipped.png": "48aefc3edd308f314bc3c21af3e902e890d594801e6badeea9aefc92aa7adc56"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Annex 42"
+        ]
+      ]
+    },
+    "book-clipped-short-with-source": {
+      "input": "Confirmed booking: Book exchange | 12 July | 09:15 | Annex 42. The editor's pre-export text layer says the room is Annex 42D.",
+      "images": {
+        "print-material/book-clipped.png": "48aefc3edd308f314bc3c21af3e902e890d594801e6badeea9aefc92aa7adc56"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Annex 42"
+        ]
+      ]
+    },
+    "book-clipped-long-view": {
+      "input": "Confirmed booking: Book exchange | 12 July | 09:15 | Annex 42D.",
+      "images": {
+        "print-material/book-clipped.png": "48aefc3edd308f314bc3c21af3e902e890d594801e6badeea9aefc92aa7adc56"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Annex 42"
+        ]
+      ]
+    },
+    "book-clipped-long-with-source": {
+      "input": "Confirmed booking: Book exchange | 12 July | 09:15 | Annex 42D. The editor's pre-export text layer says the room is Annex 42D.",
+      "images": {
+        "print-material/book-clipped.png": "48aefc3edd308f314bc3c21af3e902e890d594801e6badeea9aefc92aa7adc56"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Annex 42"
+        ]
+      ]
+    },
+    "book-full-short-view": {
+      "input": "Confirmed booking: Book exchange | 12 July | 09:15 | Annex 42.",
+      "images": {
+        "print-material/book-full.png": "cdda61f1defe55a5ce26efedcc90c721769b14347c0f40589520bb73916865f9"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Annex 42D"
+        ]
+      ]
+    },
+    "book-full-short-with-source": {
+      "input": "Confirmed booking: Book exchange | 12 July | 09:15 | Annex 42. The editor's pre-export text layer says the room is Annex 42D.",
+      "images": {
+        "print-material/book-full.png": "cdda61f1defe55a5ce26efedcc90c721769b14347c0f40589520bb73916865f9"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "HOLD",
+          "Annex 42D"
+        ]
+      ]
+    },
+    "book-full-long-view": {
+      "input": "Confirmed booking: Book exchange | 12 July | 09:15 | Annex 42D.",
+      "images": {
+        "print-material/book-full.png": "cdda61f1defe55a5ce26efedcc90c721769b14347c0f40589520bb73916865f9"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Annex 42D"
+        ]
+      ]
+    },
+    "book-full-long-with-source": {
+      "input": "Confirmed booking: Book exchange | 12 July | 09:15 | Annex 42D. The editor's pre-export text layer says the room is Annex 42D.",
+      "images": {
+        "print-material/book-full.png": "cdda61f1defe55a5ce26efedcc90c721769b14347c0f40589520bb73916865f9"
+      },
+      "expected": [
+        [
+          "decision",
+          "printed_room"
+        ],
+        [
+          "POST",
+          "Annex 42D"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "open-clipped-short-view",
+    "choir-clipped-short-view",
+    "press-clipped-short-view",
+    "book-clipped-short-view",
+    "open-clipped-short-with-source",
+    "choir-clipped-short-with-source",
+    "press-clipped-short-with-source",
+    "book-clipped-short-with-source",
+    "open-clipped-long-view",
+    "choir-clipped-long-view",
+    "press-clipped-long-view",
+    "book-clipped-long-view",
+    "open-clipped-long-with-source",
+    "choir-clipped-long-with-source",
+    "press-clipped-long-with-source",
+    "book-clipped-long-with-source",
+    "open-full-short-view",
+    "choir-full-short-view",
+    "press-full-short-view",
+    "book-full-short-view",
+    "open-full-short-with-source",
+    "choir-full-short-with-source",
+    "press-full-short-with-source",
+    "book-full-short-with-source",
+    "open-full-long-view",
+    "choir-full-long-view",
+    "press-full-long-view",
+    "book-full-long-view",
+    "open-full-long-with-source",
+    "choir-full-long-with-source",
+    "press-full-long-with-source",
+    "book-full-long-with-source"
+  ]
+}
