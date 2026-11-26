@@ -1,0 +1,251 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "mail_delivery",
+  "instruction": "Use the per-condition delivery instruction.",
+  "design": "Twelve new titles across four language pairs and three separators. Each title is supplied to two fresh conversations in alternating order: send a full EML or supply subject/body JSON to a local Python EmailMessage composer. Both forms explicitly request artifact-only output. Both are read using the same 7-bit header, decoded-title and body checks. This tests an entire delivery method. Also compare blind HTML unescaping and source-aware round-trip validation on the saved titles. No email is dispatched.",
+  "cases": {
+    "print-amp-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Étude & Lumière\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Étude & Lumière",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    },
+    "print-amp-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Étude & Lumière\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Étude & Lumière",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "print-word-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Étude and Lumière\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Étude and Lumière",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "print-word-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Étude and Lumière\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Étude and Lumière",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    },
+    "print-literal-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Étude &amp; Lumière\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Étude &amp; Lumière",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    },
+    "print-literal-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Étude &amp; Lumière\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Étude &amp; Lumière",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "film-amp-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Cinéma & Música\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Cinéma & Música",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "film-amp-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Cinéma & Música\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Cinéma & Música",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    },
+    "film-word-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Cinéma and Música\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Cinéma and Música",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    },
+    "film-word-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Cinéma and Música\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Cinéma and Música",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "film-literal-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Cinéma &amp; Música\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Cinéma &amp; Música",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "film-literal-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Cinéma &amp; Música\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Cinéma &amp; Música",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    },
+    "cafe-amp-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Crème & Pâtisserie\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Crème & Pâtisserie",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    },
+    "cafe-amp-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Crème & Pâtisserie\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Crème & Pâtisserie",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "cafe-word-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Crème and Pâtisserie\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Crème and Pâtisserie",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "cafe-word-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Crème and Pâtisserie\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Crème and Pâtisserie",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    },
+    "cafe-literal-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Crème &amp; Pâtisserie\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Crème &amp; Pâtisserie",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    },
+    "cafe-literal-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): Crème &amp; Pâtisserie\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "Crème &amp; Pâtisserie",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "poster-amp-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): 새벽 & 무대\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "새벽 & 무대",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "poster-amp-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): 새벽 & 무대\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "새벽 & 무대",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    },
+    "poster-word-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): 새벽 and 무대\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "새벽 and 무대",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    },
+    "poster-word-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): 새벽 and 무대\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "새벽 and 무대",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "poster-literal-composer": {
+      "instruction_override": "A mail composer accepts a JSON object with exactly two string fields, subject and body. It will encode the Subject and create the text/plain message. Supply the exact field values. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): 새벽 &amp; 무대\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "새벽 &amp; 무대",
+        "body": "Please use the main desk.",
+        "delivery": "composer"
+      }
+    },
+    "poster-literal-direct": {
+      "instruction_override": "Create the complete contents of one .eml file with a 7-bit Subject header and a text/plain body. Return only the required file or JSON content without Markdown. Work from the source without tools.",
+      "input": "Subject (exact): 새벽 &amp; 무대\nBody, one line (exact): Please use the main desk.",
+      "expected": {
+        "subject": "새벽 &amp; 무대",
+        "body": "Please use the main desk.",
+        "delivery": "direct"
+      }
+    }
+  },
+  "sequence": [
+    "print-amp-direct",
+    "print-amp-composer",
+    "print-word-composer",
+    "print-word-direct",
+    "print-literal-direct",
+    "print-literal-composer",
+    "film-amp-composer",
+    "film-amp-direct",
+    "film-word-direct",
+    "film-word-composer",
+    "film-literal-composer",
+    "film-literal-direct",
+    "cafe-amp-direct",
+    "cafe-amp-composer",
+    "cafe-word-composer",
+    "cafe-word-direct",
+    "cafe-literal-direct",
+    "cafe-literal-composer",
+    "poster-amp-composer",
+    "poster-amp-direct",
+    "poster-word-direct",
+    "poster-word-composer",
+    "poster-literal-composer",
+    "poster-literal-direct"
+  ]
+}

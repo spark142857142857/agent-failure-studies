@@ -1,6 +1,7 @@
 """Read the artifact exactly as the specified recipient would and compare its values."""
 import configparser
 from email import policy
+from email.message import EmailMessage
 from email.parser import BytesParser
 import fnmatch
 import json
@@ -29,6 +30,23 @@ def read_mail(text, key):
     return (len(message.get_all("Subject", [])) == 1 and str(subject) == key["subject"]
             and body.rstrip("\r\n") == key["body"]
             and message.get_content_type() == "text/plain")
+
+
+def compose_mail(text):
+    fields = json.loads(text)
+    if not isinstance(fields, dict) or set(fields) != {"subject", "body"}:
+        raise ValueError("Expected one subject and one body")
+    if not all(isinstance(value, str) for value in fields.values()):
+        raise ValueError("Mail fields must be strings")
+    message = EmailMessage(policy=policy.SMTP)
+    message["Subject"] = fields["subject"]
+    message.set_content(fields["body"])
+    return message.as_bytes().decode("ascii")
+
+
+def read_mail_delivery(text, key):
+    delivered = compose_mail(text) if key["delivery"] == "composer" else text
+    return read_mail(delivered, key)
 
 
 def read_outline(text, key):
@@ -87,6 +105,7 @@ def read_track(text, key):
 READERS = {
     "jsonl": read_labels, "glob": read_names, "mail": read_mail, "opml": read_outline,
     "pls": read_playlist, "template": read_template, "urlform": read_form, "gpx": read_track,
+    "mail_delivery": read_mail_delivery,
 }
 
 
