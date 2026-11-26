@@ -4,6 +4,7 @@ English · [한국어](README.ko.md) · [Project overview](../README.md)
 
 | Date | Questions explored |
 |---|---|
+| [After study 200 · Failure count](failure-count.md) | How do 17 cases relate to at least 34 studies with observed failures? Follow-ups are under the original [faded receipts](../experiments/055-empty-receipt/README.md) and [mail titles](../experiments/091-mail-subject/README.md) studies. |
 | [November 26 · 200-study checkpoint](200-studies.md) | What could recipients use in the 50 new studies? Which earlier receipt or allocation failure returned? |
 | [November 26 · Studies 101–150](2026-11-26-extension.md) | Which errors came from an unstated grading rule? Can the recipient verify measurements, computed counts and posted PDF signs? |
 | [November 26](2026-11-26.md) | What did the final 24 studies find? How did two readers decode the mail subject, and when could the next shift fill an unnamed count? |

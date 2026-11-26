@@ -64,7 +64,10 @@ if __name__ == "__main__":
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     dest = STUDY / "evaluations"
-    for batch in ("pilot", "repeat", "transfer", "delivery", "confirmation"):
+    from title_source import plan, repeat_plan
+    assert plan() == json.loads((STUDY / "title-source.json").read_bytes())
+    assert repeat_plan() == json.loads((STUDY / "title-repeat.json").read_bytes())
+    for batch in ("pilot", "repeat", "transfer", "delivery", "confirmation", "title-source", "title-repeat"):
         data = build(batch)
         file = dest / (batch + ".json")
         if args.write:

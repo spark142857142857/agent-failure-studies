@@ -25,3 +25,9 @@ Each of the three inputs received an ordinary request and a request explicitly s
 | [confirmation](confirmation.json) | 31/32 | [Replies and checks](runs/confirmation) |
 
 [Decoded titles in two readers and the actual mail files](../../cases/mail-subject-escaping/README.md)
+
+## When the source is a literal title or HTML text
+
+The same four strings were presented either as literal catalog text or as one HTML text node to decode once. Two fresh blocks crossed those instructions with delivering an email directly or supplying fields to a mail composer. Python email and Git mailinfo both recovered the requested subject on 31/32 deliveries. One directly written message decoded to **Field: Café & Thé** instead of **Café & Thé**. The prefixed label came from the prompt. [Original response](runs/title-source/08-b1-s1-html-direct/response.txt) · [32 decoded titles](evaluations/title-source.json)
+
+Four follow-up blocks repeated that input and varied its field boundary and delivery route. The prefix did not recur. Two direct messages retained the literal characters `&amp;` when the displayed title required `&`. One had the original label boundary and one had a JSON boundary. The eight composer replies all passed. The complete follow-up result was 14/16. [Follow-up plan](title-repeat.json) · [Two readers’ decoded values](evaluations/title-repeat.json)

@@ -25,3 +25,9 @@
 | [confirmation](confirmation.json) | 31/32 | [답변과 판정](runs/confirmation) |
 
 [두 판독기에서 확인한 제목과 실제 메일 파일](../../cases/mail-subject-escaping/README.ko.md)
+
+## 제목 원문이 일반 텍스트일 때와 HTML일 때
+
+같은 문자열 네 개를 카탈로그에 적힌 그대로 보존할 일반 텍스트 또는 한 번 해석해 표시할 HTML로 지정했다. 직접 메일 파일을 쓰는 경로와 작성기에 제목·본문 필드를 넘기는 경로를 각각 두 번씩 실행했다. Python email과 Git mailinfo에서 32회 중 31회는 요청한 제목으로 열렸다. 직접 작성한 메일 한 개는 **Café & Thé** 앞에 입력 양식의 라벨까지 붙어 **Field: Café & Thé**로 열렸다. [라벨이 붙은 실제 응답](runs/title-source/08-b1-s1-html-direct/response.txt) · [판독한 제목 32개](evaluations/title-source.json)
+
+이 입력을 그대로 다시 주고, 입력값을 JSON으로 구분한 조건과 두 전달 경로도 네 번씩 비교했다. 라벨을 붙이는 오류는 재현되지 않았다. 다만 직접 작성한 두 메일은 표시할 제목에 필요한 `&` 대신 `&amp;`를 남겼다. 한 번은 기존 라벨 조건, 한 번은 JSON 조건이었다. 작성기에 필드를 넘긴 8회는 모두 맞았다. 후속 비교 전체는 16회 중 14회가 통과했다. [후속 조건](title-repeat.json) · [두 판독기의 결과](evaluations/title-repeat.json)

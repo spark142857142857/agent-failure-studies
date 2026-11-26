@@ -99,3 +99,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--write", action="store_true")
     verify(ap.parse_args().write)
+    from faded_print import design, evaluate
+    faded_plan = design()
+    assert faded_plan == read(STUDY / "faded-print.json")
+    assert evaluate(faded_plan) == read(STUDY / "evaluations/faded-print.json")
+    import subprocess
+    import sys
+    for args in ([], ["--source-controls"]):
+        subprocess.run([sys.executable, STUDY / "restore_print.py", *args], check=True)

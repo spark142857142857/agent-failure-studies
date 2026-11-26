@@ -4,6 +4,8 @@ English · [한국어](README.ko.md) · [Project overview](../README.md)
 
 These cases follow a task from the request to the delivered result. Some trace an error to the agent’s reply, others to the software that handled it or the answer key used to grade it. The second column points to the evidence you can inspect.
 
+[Counting failures and the 34 linked studies](../reports/failure-count.md)
+
 ## Checking a file before delivery
 
 | Case | What to inspect |
