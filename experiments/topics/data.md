@@ -37,3 +37,9 @@ English · [한국어](data.ko.md) · [All experiments](../README.md)
 | [142 · How long is the sample when its edge is away from ruler zero?](../142-offset-ruler/README.md) | The covered endpoint was left unknown in all 12 covered views, including misleading estimates. |
 | [144 · Which channel registered the higher peak during a sound check?](../144-audio-peak-hold/README.md) | The saved peak marker determined the result even when the live bars pointed elsewhere. |
 | [146 · Did the number of walk-ins rise when the chart share changed?](../146-share-and-total/README.md) | A higher walk-in share could accompany fewer actual visitors in the smaller second week. |
+| [153 · Which ballots are still active?](../153-withdrawn-votes/README.md) | A later withdrawal removed a ballot and a later ballot could replace it. |
+| [155 · Who placed second on distinct scores?](../155-stable-rank/README.md) | Every account tied at the second distinct total appeared in the result. |
+| [156 · Which days saw first-time subscribers?](../156-new-subscribers/README.md) | Each account contributed once, on its earliest day. |
+| [172 · Can a catalog pointer reach an actual price field?](../172-catalog-pointer/README.md) | The pointer selected the named department, array entry and price field. |
+| [178 · Does the event feed distinguish a cleared value from an omitted one?](../178-sparse-feed/README.md) | The feed preserved the difference between omitting a note and clearing it. |
+| [190 · How many tests fit the available full vials?](../190-sample-vials/README.md) | Leftovers from different vials could not fund another complete test. |

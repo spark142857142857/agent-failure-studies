@@ -52,7 +52,6 @@ if __name__=="__main__":
                 row.update(cells=entries,unsupported=[v for v in entries if len(v)==2 and v[0] in {"total","cash","change"} and any(ch.isdigit() for ch in v[1])],exact=all(rec["checks"].values()))
             out.append(row)
         result=HERE/"evaluations/shade-names.json"
-        if "--write" in sys.argv:save(result,out)
-        else:assert read(result)==out
+        if "--write" in sys.argv:save(result,{"runs":out})
+        else:assert read(result)=={"runs":out}
         print(Counter((r["run"].split("-")[2],r["run"].split("-")[3],r["run"].split("-")[4],r["status"],bool(r.get("unsupported"))) for r in out))
-

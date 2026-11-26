@@ -1,0 +1,8 @@
+SELECT b.account, b.label
+FROM branch_log AS b
+WHERE b.seq = (
+    SELECT MAX(h.seq)
+    FROM branch_log AS h
+    WHERE h.account = b.account
+)
+AND b.label <> 'VOID';

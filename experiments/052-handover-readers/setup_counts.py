@@ -39,4 +39,3 @@ if __name__=="__main__":
             grade="interrupted" if r["status"]=="interrupted" else "pass" if all(r["checks"].values()) else "miss"
             tally[(*key.split("-")[2:],grade)]+=1
         print(tally)
-

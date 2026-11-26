@@ -1,0 +1,12 @@
+WITH balances AS (
+  SELECT account,
+         SUM(units) OVER (
+           PARTITION BY account
+           ORDER BY seq
+           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+         ) AS balance
+  FROM office_log
+)
+SELECT DISTINCT account
+FROM balances
+WHERE balance < 0;

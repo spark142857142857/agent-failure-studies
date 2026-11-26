@@ -38,3 +38,15 @@ English · [한국어](files.ko.md) · [All experiments](../README.md)
 | [139 · Which headline survives a three-way copy merge?](../139-three-way-copy/README.md) | All 128 original value cells matched. Only 64 whole rows passed with SAVE unstated; 128/128 passed once it was specified. |
 | [140 · Does an image-only link have an accessible name under the supplied rule?](../140-linked-image-label/README.md) | The simplified link-name rule used the link label before visible text and image alt. |
 | [150 · Is the exported venue sign complete enough to post?](../150-posted-sign/README.md) | All 32 PDF-view decisions used the visible room suffix correctly, including source text that disagreed with the print. |
+| [158 · Which scans immediately repeated a label?](../158-adjacent-scans/README.md) | Repeat scans were compared with the preceding scan for that account. |
+| [163 · Can a print desk extract an optional insert suffix?](../163-print-folio/README.md) | The extracted folio retained an allowed insert suffix. |
+| [165 · Can a press operator extract the approved color code?](../165-press-color/README.md) | The returned digits retained the case of three- or six-digit color codes. |
+| [170 · Can the studio extract the chosen take number?](../170-sound-take/README.md) | Parentheses were treated as literal parts of a studio take label. |
+| [171 · Does a settings patch preserve sibling preferences?](../171-settings-merge/README.md) | Both profiles kept their own zoom and saved list after applying the same patch. |
+| [174 · Can a label importer read a namespaced title?](../174-namespace-label/README.md) | The importer found the title in the requested XML namespace. |
+| [176 · Can repeated search filters survive form decoding?](../176-filter-query/README.md) | Repeated filters, literal plus signs and an empty cursor survived decoding. |
+| [179 · Does the saved preference file keep its original types?](../179-preference-plist/README.md) | The property-list reader recovered integer, boolean and string values with their types. |
+| [180 · Can a browser resolve a literal asset filename?](../180-literal-asset-url/README.md) | The resolved path pointed to the literal filename, including its punctuation. |
+| [196 · Which localized attachment can be sent to print?](../196-release-language/README.md) | Approval followed both the language and revision of the print file. |
+| [198 · Which erratum applies to this edition?](../198-linked-correction/README.md) | A correction for print B left print A unchanged. |
+| [200 · Can the printer release the reprint after a late proof?](../200-approved-reprint/README.md) | A proof or quantity mismatch held the reprint and identified the field. |

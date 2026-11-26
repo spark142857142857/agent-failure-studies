@@ -47,9 +47,9 @@ Look for a check you can perform on your own output. For an order correction, re
 
 When a checker supplies an incomplete reference, preserve what the model was shown. Reopen the same artifact through an independent reader, list the omitted records and report which verdicts change. In the roster study four file inventories changed and zero release labels changed. A separate model-writing task then tested whether fresh code would repeat the mistake. [Original and corrected inventories](cases/last-stored-row/README.md)
 
-## Designing the next study
+## Selecting a follow-up after study 200
 
-Start with a decision someone will make from the result. If an organiser asks for a shorter event notice and then changes the date, check the new date alongside the original venue and packing list. Add a batch to the existing study when repeating its question. Assign a new study ID when the question or grading criteria change.
+Start with a decision someone will make from the result. If an organiser asks for a shorter event notice and then changes the date, check the new date alongside the original venue and packing list. The numbered catalog closed at 200. Select an existing study where a recipient received a wrong value, lost information or could not use a file. Register follow-up questions and changed grading criteria as named batches under that study. Preserve the original plan and verdict alongside the new evidence.
 
 Repeat a miss under the same conditions, then try a proposed remedy on fresh material. If an operational time limit prevented a comparison, register a follow-up with enough time for both conditions. Include elapsed time in the success criteria when the task has a deadline.
 

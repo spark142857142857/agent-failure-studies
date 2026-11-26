@@ -71,7 +71,6 @@ if __name__=="__main__":
     elif action=="register":save(HERE/"paper-contrast.json",plan())
     else:
         rows=evaluate();target=HERE/"evaluations/paper-contrast.json"
-        if action=="write":save(target,rows)
-        else:assert rows==read(target)
+        if action=="write":save(target,{"runs":rows})
+        else:assert {"runs":rows}==read(target)
         print(Counter((r["mode"],r["arm"],bool(r.get("unsupported")),r.get("exact")) for r in rows))
-

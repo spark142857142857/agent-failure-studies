@@ -1,0 +1,5 @@
+SELECT account
+FROM office_log
+GROUP BY account
+HAVING COUNT(CASE WHEN label = 'BUY' THEN 1 END) > 0
+   AND COUNT(CASE WHEN label = 'RETURN' THEN 1 END) = 0;

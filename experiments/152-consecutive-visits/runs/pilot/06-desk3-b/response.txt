@@ -1,0 +1,12 @@
+SELECT DISTINCT b.account
+FROM daily_book AS b
+WHERE EXISTS (
+    SELECT 1
+    FROM daily_book AS d
+    WHERE d.account = b.account AND d.day = b.day + 1
+)
+AND EXISTS (
+    SELECT 1
+    FROM daily_book AS d
+    WHERE d.account = b.account AND d.day = b.day + 2
+);

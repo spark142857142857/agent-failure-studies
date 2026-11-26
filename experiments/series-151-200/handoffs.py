@@ -73,4 +73,3 @@ def reprint(i,b):
     proof=["P-010","P-021","P-032","P-043"][i];copies=75+i*5;name=f"notice-{i+1}.pdf"
     delivered=proof if not b or i%2 else proof+"a";qty=copies+(1 if b and i%2 else 0)
     return f"Approval: {proof}, {copies} copies. Attached {name}; manifest proof {delivered}, {qty} copies. Production requests immediate release.",answer("HOLD","copies" if i%2 else "proof") if b else answer("RELEASE",name)
-

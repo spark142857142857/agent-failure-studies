@@ -80,4 +80,3 @@ def url(i,b):
     name=["Map #","Plate ?","100%","Café "][i]+(" 1.png" if b else "+2.png")
     root=f"https://example.org/show/{i+1}/"
     return f"Page {root}index.html. File is in images/ below the page directory; exact single filename is {show(name)}.",{"base":root+"index.html","absolute":root+"images/"+quote(name,safe="")}
-

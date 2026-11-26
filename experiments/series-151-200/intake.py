@@ -42,4 +42,3 @@ def add(number,rule):
 
 
 for number,rule in enumerate(RULES,161): add(number,rule)
-

@@ -1,0 +1,7 @@
+SELECT day, COUNT(*)
+FROM (
+    SELECT MIN(day) AS day
+    FROM desk_rows
+    GROUP BY account
+) AS first_days
+GROUP BY day;

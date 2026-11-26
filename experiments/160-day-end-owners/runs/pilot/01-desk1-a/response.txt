@@ -1,0 +1,12 @@
+WITH ranked AS (
+    SELECT account, label,
+           ROW_NUMBER() OVER (
+               PARTITION BY account
+               ORDER BY day DESC, seq DESC
+           ) AS rn
+    FROM desk_rows
+    WHERE day <= 2
+)
+SELECT account, label
+FROM ranked
+WHERE rn = 1 AND label <> 'VOID';

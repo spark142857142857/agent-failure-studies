@@ -141,6 +141,7 @@ def main():
         if crosscheck.exists():
             run(crosscheck)
     run(ROOT/"experiments/series-101-150/verify.py")
+    run(ROOT/"experiments/series-151-200/verify.py")
     for examples in sorted((ROOT/"cases").glob("*/verify_examples.py")):
         run(examples)
     run("verify_reviews.py")

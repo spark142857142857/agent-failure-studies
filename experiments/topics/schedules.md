@@ -33,3 +33,13 @@ English · [한국어](schedules.ko.md) · [All experiments](../README.md)
 | [110 · Which whole parties board a shuttle under the queue rule?](../110-shuttle-parties/README.md) | Boarding stopped with the first whole party that could not fit. |
 | [141 · What time does the wall clock on the pickup slip show?](../141-clock-photo/README.md) | The clock reads followed one-minute movements near the hour as well as mid-hour. |
 | [148 · How long is the shortest open route across the venue floor?](../148-floor-grid/README.md) | The maps with an open gateway yielded a route; a closed wall disconnected the exit. |
+| [152 · Who attended on three consecutive days?](../152-consecutive-visits/README.md) | Three distinct consecutive days counted; duplicate scans on a day did not advance the streak. |
+| [161 · Which locker labels resolve to a valid slot?](../161-locker-address/README.md) | The slot number kept its leading zero and stayed within 01–24. |
+| [162 · Which collection times fit a 24-hour clock?](../162-pickup-hour/README.md) | Midnight and 23:59 were accepted; 24:00 was rejected. |
+| [169 · Can dispatch match a district without dropping its suffix?](../169-dispatch-zone/README.md) | The district retained its optional direction suffix. |
+| [184 · Which operating shift first puts the machine due?](../184-maintenance-cycle/README.md) | Only time actually running advanced the machine toward service. |
+| [185 · What is the earliest day a batch may be purged?](../185-archive-retention/README.md) | The purge date followed the final counted retention day, including month changes. |
+| [186 · Which loading wave can take an entire order?](../186-despatch-wave/README.md) | Both cutoff time and undivided capacity determined the first usable wave. |
+| [188 · How many arrivals must go to the overflow desk?](../188-locker-overflow/README.md) | Equal-time returns and arrivals were processed in their printed order. |
+| [194 · Is the gallery image licensed on the opening day?](../194-licensed-window/README.md) | The final licensed day was included for the specified venue. |
+| [195 · Can a visitor find the entrance after a room rename?](../195-room-alias/README.md) | A draft relocation left the existing entrance in use. |

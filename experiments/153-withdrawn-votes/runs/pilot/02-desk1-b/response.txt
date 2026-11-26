@@ -1,0 +1,7 @@
+SELECT account, label
+FROM (
+    SELECT account, label,
+           ROW_NUMBER() OVER (PARTITION BY account ORDER BY seq DESC) AS rn
+    FROM desk_rows
+)
+WHERE rn = 1 AND label <> 'VOID';

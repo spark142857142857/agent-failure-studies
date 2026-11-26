@@ -1,0 +1,9 @@
+WITH ranked AS (
+    SELECT account,
+           DENSE_RANK() OVER (ORDER BY SUM(units) DESC) AS total_rank
+    FROM office_log
+    GROUP BY account
+)
+SELECT account
+FROM ranked
+WHERE total_rank = 2;

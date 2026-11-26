@@ -84,4 +84,3 @@ def add(job,entry):
 
 
 for job,entry in enumerate(JOBS): add(job,entry)
-

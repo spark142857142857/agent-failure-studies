@@ -26,3 +26,12 @@ English · [한국어](handovers.ko.md) · [All experiments](../README.md)
 | [135 · Who accepted the action in the corrected transcript?](../135-speaker-corrections/README.md) | The speaker correction changed the recorded owner only when it relabelled the acceptance. |
 | [136 · Which approved translation matches the control's actual function?](../136-glossary-in-context/README.md) | Each control received the approved Korean term for its documented function. |
 | [143 · Which shelf bin contains the requested SKU rather than its look-alike?](../143-shelf-diagram/README.md) | The picker followed the exact printed IDs and coordinates on reversed shelves. |
+| [154 · What is the first dispatch after each request?](../154-next-dispatch/README.md) | Each request received its own first later dispatch, including an empty result for a pending request. |
+| [160 · Who held the last assignment on the cutoff day?](../160-day-end-owners/README.md) | Later changes beyond the cutoff did not replace the last eligible assignment. |
+| [167 · Which drawing revisions are valid for release?](../167-revision-letter/README.md) | The revision letter excluded I and O while allowing the optional digit. |
+| [173 · Will a tab-delimited importer preserve the full note?](../173-tab-notes/README.md) | A tab or newline inside the note remained inside a single imported cell. |
+| [175 · Does a directory link preserve the visible office and destination?](../175-directory-anchor/README.md) | The link preserved both its destination and the text visitors would see. |
+| [177 · Will a mail composer read every recipient as one address?](../177-mailing-list/README.md) | A comma inside a recipient name did not split it into two addresses. |
+| [191 · Which credit may appear on the published photograph?](../191-caption-credit/README.md) | Only a signed publication credit was sent to print. |
+| [193 · May a deputy confirm this change?](../193-delegate-scope/README.md) | The delegated change type determined whether the deputy could approve. |
+| [197 · May a quote stay in the public survey digest?](../197-survey-withdrawal/README.md) | A withdrawal from one channel preserved consent for the other. |

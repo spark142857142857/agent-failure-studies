@@ -48,4 +48,3 @@ if __name__ == "__main__":
             write_json(target, expected)
         assert json.loads(target.read_bytes()) == expected, target
     print(len(DESIGNS), "study protocols matched")
-

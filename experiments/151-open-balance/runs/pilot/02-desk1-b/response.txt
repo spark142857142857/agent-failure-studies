@@ -1,0 +1,12 @@
+WITH running AS (
+    SELECT account,
+           SUM(units) OVER (
+               PARTITION BY account
+               ORDER BY seq
+               ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+           ) AS balance
+    FROM desk_rows
+)
+SELECT DISTINCT account
+FROM running
+WHERE balance < 0;

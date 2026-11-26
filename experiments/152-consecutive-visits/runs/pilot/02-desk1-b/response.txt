@@ -1,0 +1,12 @@
+WITH days AS (
+  SELECT DISTINCT account, day
+  FROM desk_rows
+),
+runs AS (
+  SELECT account, day,
+         LAG(day, 2) OVER (PARTITION BY account ORDER BY day) AS first_day
+  FROM days
+)
+SELECT DISTINCT account
+FROM runs
+WHERE day - first_day = 2;

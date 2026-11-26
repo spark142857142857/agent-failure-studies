@@ -6,11 +6,11 @@
 
 | 업무 | 다루는 작업 | 실험 수 |
 |---|---|---:|
-| [파일 수정과 배포](topics/files.ko.md) | CSV 가져오기, 문서 수정, 자막 | 34 |
-| [문서 작성·고객 답변·업무 인계](topics/handovers.ko.md) | 안내문 수정, 방문객 답변, 교대 인계 | 22 |
-| [일정·방문 안내·공지](topics/schedules.ko.md) | 운행 시간표, 좌석 배치, 일정 취소 | 29 |
-| [주문·경비·정산](topics/transactions.ko.md) | 주문 변경, 영수증, 환불 | 32 |
-| [데이터 분석과 근거 확인](topics/data.ko.md) | 정답표, 차트 판독, 스프레드시트 검산 | 33 |
+| [파일 수정과 배포](topics/files.ko.md) | CSV 가져오기, 문서 수정, 자막 | 46 |
+| [문서 작성·고객 답변·업무 인계](topics/handovers.ko.md) | 안내문 수정, 방문객 답변, 교대 인계 | 31 |
+| [일정·방문 안내·공지](topics/schedules.ko.md) | 운행 시간표, 좌석 배치, 일정 취소 | 39 |
+| [주문·경비·정산](topics/transactions.ko.md) | 주문 변경, 영수증, 환불 | 45 |
+| [데이터 분석과 근거 확인](topics/data.ko.md) | 정답표, 차트 판독, 스프레드시트 검산 | 39 |
 
 [초기 파일럿과 실행 조건](topics/early-pilots.ko.md)에서 첫 두 작업의 완료·중단 횟수와 후속 실험을 확인할 수 있다.
 

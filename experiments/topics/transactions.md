@@ -36,3 +36,16 @@ English · [한국어](transactions.ko.md) · [All experiments](../README.md)
 | [145 · How many verified visits remain toward a stamp-card reward?](../145-stamp-card/README.md) | Crossed-out stamps were excluded from the reward counter. |
 | [147 · Which price on this shelf tag applies to one item?](../147-shelf-tag-price/README.md) | The membership price applied only when one item met the printed minimum. |
 | [149 · What net weight should be entered from the packing scale?](../149-scale-indicator/README.md) | The tray was deducted in gross mode. The already-tared net reading was copied directly. |
+| [151 · Which accounts ever went below zero?](../151-open-balance/README.md) | A negative intermediate balance counted even if later deposits restored it. |
+| [157 · When did stock first reach the threshold?](../157-bin-crossing/README.md) | The first threshold crossing survived later negative adjustments. |
+| [159 · Which accounts have purchases but no returns?](../159-two-sided-orders/README.md) | A return disqualified an account even when a purchase was separately recorded. |
+| [164 · Can a warehouse accept only quarter-kilo increments?](../164-bin-weight/README.md) | Quarter-unit increments retained both decimal places. |
+| [166 · Can the picking sheet distinguish front and back faces?](../166-rack-face/README.md) | The slot range was checked before extracting its rack face. |
+| [168 · Can a copy order reject zero and excessive quantities?](../168-copy-count/README.md) | The order limit included 120 but rejected zero and leading zeros. |
+| [181 · How many exact blanks fit after the saw cuts?](../181-saw-kerf/README.md) | The boundary pair checked the last blank with one millimeter less stock. |
+| [182 · How many physical sheets leave the printer?](../182-shared-print-sheets/README.md) | Starting an odd-page job on a new sheet affected the physical sheet count. |
+| [183 · How many poster strips cover the wall?](../183-tile-overlap/README.md) | The first strip covered its full width; subsequent strips lost overlap. |
+| [187 · How many more assemblies does salvage make possible?](../187-component-salvage/README.md) | The result counted additional complete assemblies after salvage. |
+| [189 · How many hire days are chargeable across pauses?](../189-net-hire-period/README.md) | Overlapping pauses removed a chargeable day only once. |
+| [192 · Can the return desk attach a warranty to this unit?](../192-serial-warranty/README.md) | Leading zeros kept a similar serial from linking to another purchase. |
+| [199 · Which warehouse count can close a variance?](../199-counted-stocktake/README.md) | A partial physical count kept the bin variance open. |

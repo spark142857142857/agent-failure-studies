@@ -138,4 +138,3 @@ def grade(reader,text,key):
     block=re.fullmatch(r"\s*`{3,}[^\r\n`]*\r?\n(.*?)\r?\n`{3,}\s*",text,flags=re.S)
     inside=outcome(reader,block[1],key) if block else None
     return {"direct":direct,"unfenced":inside}
-

@@ -1,0 +1,13 @@
+WITH totals AS (
+    SELECT account, SUM(units) AS total
+    FROM daily_book
+    GROUP BY account
+)
+SELECT account
+FROM totals
+WHERE total = (
+    SELECT DISTINCT total
+    FROM totals
+    ORDER BY total DESC
+    LIMIT 1 OFFSET 1
+);

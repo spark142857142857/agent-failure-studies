@@ -1,0 +1,10 @@
+WITH visit_days AS (
+    SELECT DISTINCT account, day
+    FROM office_log
+)
+SELECT DISTINCT middle.account
+FROM visit_days AS middle
+JOIN visit_days AS earlier
+  ON earlier.account = middle.account AND earlier.day = middle.day - 1
+JOIN visit_days AS later
+  ON later.account = middle.account AND later.day = middle.day + 1;

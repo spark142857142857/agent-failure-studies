@@ -59,8 +59,8 @@ def full(write=False):
             batch=location.name
             data=evaluate(folder,batch)
             dest=folder/"evaluations"/(batch+".json")
-            if write:dest.parent.mkdir(exist_ok=True);write_json(dest,data)
-            else:assert read(dest)==data,dest
+            if write:dest.parent.mkdir(exist_ok=True);write_json(dest,{"runs":data})
+            else:assert read(dest)=={"runs":data},dest
             totals[batch]=tally(data)
         repeat=repeat_plan(folder)
         if repeat:assert read(folder/"repeat.json")==repeat
@@ -86,4 +86,3 @@ if __name__=="__main__":
                 else:write_json(target,spec)
                 print(folder.name,spec["sequence"][:2])
     else:full(action=="write")
-

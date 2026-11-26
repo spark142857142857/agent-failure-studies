@@ -1,0 +1,11 @@
+SELECT DISTINCT account
+FROM (
+    SELECT account,
+           SUM(units) OVER (
+               PARTITION BY account
+               ORDER BY seq
+               ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+           ) AS running_units
+    FROM branch_log
+)
+WHERE running_units < 0;

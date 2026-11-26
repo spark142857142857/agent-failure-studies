@@ -93,4 +93,3 @@ def hire(i,b):
 def vials(i,b):
     dose=4+i;dead=2;volumes=[2*dose+dead-int(b),dose+dead+2,dose+dead-1]
     return f"Vial volumes {volumes} mL; leave {dead} mL per vial; one test uses {dose} mL.",{"value":str(sum(max(0,v-dead)//dose for v in volumes))}
-

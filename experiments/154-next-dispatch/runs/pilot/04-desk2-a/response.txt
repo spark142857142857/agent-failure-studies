@@ -1,0 +1,8 @@
+SELECT a.seq,
+       (SELECT MIN(s.seq)
+        FROM branch_log AS s
+        WHERE s.account = a.account
+          AND s.label = 'SEND'
+          AND s.seq > a.seq) AS send_seq
+FROM branch_log AS a
+WHERE a.label = 'ASK';
