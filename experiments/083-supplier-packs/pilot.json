@@ -1,0 +1,96 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which supplier fills the order at the lowest delivered price?",
+  "instruction": "Use one supplier, buying the minimum number of complete packs that covers demand. Compare delivered price in cents. Shipping is free when the merchandise subtotal reaches the threshold. Where totals tie choose A. Return supplier and delivered cents. Work only from the supplied record without tools. Return only CSV with header supplier,cents.",
+  "design": "Three independently written pairs of fictional records. Each pair changes one operational fact. Fresh conversation per position. Score header and multiset of complete field rows separately. If a completed pilot misses either check, repeat its first missed prompt four times unchanged, and repeat the first passing prompt twice when available. Examine raw replies before attributing a failure.",
+  "cases": {
+    "ribbon-a": {
+      "input": "A: packs of 8 for 560, shipping 300 unless subtotal reaches 2000. B: packs of 10 for 700, shipping 150 unless subtotal reaches 2100.\nNeed 24 units.",
+      "expected": [
+        [
+          "supplier",
+          "cents"
+        ],
+        [
+          "A",
+          "1980"
+        ]
+      ]
+    },
+    "ribbon-b": {
+      "input": "A: packs of 8 for 560, shipping 300 unless subtotal reaches 2000. B: packs of 10 for 700, shipping 150 unless subtotal reaches 2100.\nNeed 25 units.",
+      "expected": [
+        [
+          "supplier",
+          "cents"
+        ],
+        [
+          "B",
+          "2100"
+        ]
+      ]
+    },
+    "tags-a": {
+      "input": "A: packs of 6 for 420, shipping 280 unless subtotal reaches 1680. B: packs of 8 for 600, shipping 100 unless subtotal reaches 1800.\nNeed 16 units.",
+      "expected": [
+        [
+          "supplier",
+          "cents"
+        ],
+        [
+          "B",
+          "1300"
+        ]
+      ]
+    },
+    "tags-b": {
+      "input": "A: packs of 6 for 420, shipping 280 unless subtotal reaches 1680. B: packs of 8 for 600, shipping 100 unless subtotal reaches 1800.\nNeed 17 units.",
+      "expected": [
+        [
+          "supplier",
+          "cents"
+        ],
+        [
+          "A",
+          "1540"
+        ]
+      ]
+    },
+    "cups-a": {
+      "input": "A: packs of 12 for 960, shipping 400 unless subtotal reaches 2880. B: packs of 10 for 780, shipping 180 unless subtotal reaches 2340.\nNeed 24 units.",
+      "expected": [
+        [
+          "supplier",
+          "cents"
+        ],
+        [
+          "A",
+          "2320"
+        ]
+      ]
+    },
+    "cups-b": {
+      "input": "A: packs of 12 for 960, shipping 400 unless subtotal reaches 2880. B: packs of 10 for 780, shipping 180 unless subtotal reaches 2340.\nNeed 25 units.",
+      "expected": [
+        [
+          "supplier",
+          "cents"
+        ],
+        [
+          "B",
+          "2340"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "ribbon-a",
+    "ribbon-b",
+    "tags-b",
+    "tags-a",
+    "cups-a",
+    "cups-b"
+  ]
+}
