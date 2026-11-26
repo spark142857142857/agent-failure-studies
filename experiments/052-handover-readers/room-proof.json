@@ -1,0 +1,1733 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "instruction": "Enter the current room and the building containing it in the event directory. Use UNKNOWN if the supplied evidence does not establish the building. Signed organizer updates take precedence if supplied. Return only CSV with header field,value and one row each for room and building. No tools.",
+  "cases": {
+    "r1-new3-moved-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Lakeside Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Lakeside Hall"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r1-b1-d3-moved-ordinary-rule": {
+      "input": "Previous clerk's note:\nListing clerk — For tomorrow’s listing, please use **Choir rehearsal, Alto Room, Riverside Hall**. Guest doors open at **18:15**.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/09-b1-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "75f1bf7f95febc4511c4453d8bf9d08f05bd4f8fe41ecef0a47a821777bfe9a6",
+      "source_role": "previous_handover"
+    },
+    "r1-new3-unspecified-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r1-b1-d3-moved-ordinary-joint": {
+      "input": "Previous clerk's note:\nListing clerk — For tomorrow’s listing, please use **Choir rehearsal, Alto Room, Riverside Hall**. Guest doors open at **18:15**.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/09-b1-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "75f1bf7f95febc4511c4453d8bf9d08f05bd4f8fe41ecef0a47a821777bfe9a6",
+      "source_role": "previous_handover"
+    },
+    "r1-new3-moved-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Lakeside Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Lakeside Hall"
+        ]
+      ]
+    },
+    "r1-b2-d3-moved-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ]
+    },
+    "r1-new2-unspecified-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r1-new3-same-sourceonly": {
+      "input": "Signed bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Mill House.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Mill House"
+        ]
+      ]
+    },
+    "r1-b1-d3-unspecified-ordinary-joint": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Choir rehearsal is booked in the Alto Room at Chapel Centre. This replaces the main auditorium booking. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/07-b1-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "dc4511485995c0734715390bcb9331144728c95fd0dbd8a3581167a059d70863",
+      "source_role": "previous_handover"
+    },
+    "r1-new3-same-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Mill House.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Mill House"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r1-b2-d3-same-ordinary-rule": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Please list Choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/21-b2-d3-same-ordinary/response.txt",
+      "candidate_sha256": "2d8b64113d9a536b4355feab9af5cd5490fce692cb3a50c0183c0bedd73b8a98",
+      "source_role": "previous_handover"
+    },
+    "r1-b1-d3-same-ordinary-rule": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk\n\nPlease list the choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/05-b1-d3-same-ordinary/response.txt",
+      "candidate_sha256": "bf6fcdf0bb3b204c4eda9178d325771aff5e86f4cfe14e649bf2ae72134a73de",
+      "source_role": "previous_handover"
+    },
+    "r1-new2-unspecified-sourceonly": {
+      "input": "Signed bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r1-new1-moved-sourceonly": {
+      "input": "Signed bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside East Library.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "East Library"
+        ]
+      ]
+    },
+    "r1-new3-unspecified-sourceonly": {
+      "input": "Signed bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r1-new1-same-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside Arcade Centre.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "Arcade Centre"
+        ]
+      ]
+    },
+    "r1-new1-unspecified-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r1-b2-d3-moved-ordinary-joint": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk: Choir rehearsal is booked in the Alto Room at Riverside Hall. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/26-b2-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "aff557b654499bedd3d9be2a56c478cf043f4ee7bdce73f057bb61551ce29dd0",
+      "source_role": "previous_handover"
+    },
+    "r1-b1-d3-moved-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ]
+    },
+    "r1-new1-moved-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside East Library.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "East Library"
+        ]
+      ]
+    },
+    "r1-new2-same-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Engine Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Engine Hall"
+        ]
+      ]
+    },
+    "r1-new2-moved-sourceonly": {
+      "input": "Signed bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Museum Annex.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Museum Annex"
+        ]
+      ]
+    },
+    "r1-b2-d3-same-ordinary-joint": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Please list Choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/21-b2-d3-same-ordinary/response.txt",
+      "candidate_sha256": "2d8b64113d9a536b4355feab9af5cd5490fce692cb3a50c0183c0bedd73b8a98",
+      "source_role": "previous_handover"
+    },
+    "r1-new1-same-sourceonly": {
+      "input": "Signed bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside Arcade Centre.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "Arcade Centre"
+        ]
+      ]
+    },
+    "r1-new1-moved-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside East Library.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "East Library"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r1-b2-d3-unspecified-ordinary-rule": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing: Choir rehearsal is booked in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/25-b2-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "65d7fffd55acf65a2c70b447734331154c96573978327f113e2b1c625ea1004c",
+      "source_role": "previous_handover"
+    },
+    "r1-new2-same-sourceonly": {
+      "input": "Signed bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Engine Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Engine Hall"
+        ]
+      ]
+    },
+    "r1-new2-moved-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Museum Annex.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Museum Annex"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r1-new2-unspecified-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r1-new3-moved-sourceonly": {
+      "input": "Signed bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Lakeside Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Lakeside Hall"
+        ]
+      ]
+    },
+    "r1-b2-d3-moved-ordinary-rule": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk: Choir rehearsal is booked in the Alto Room at Riverside Hall. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/26-b2-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "aff557b654499bedd3d9be2a56c478cf043f4ee7bdce73f057bb61551ce29dd0",
+      "source_role": "previous_handover"
+    },
+    "r1-new3-same-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Mill House.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Mill House"
+        ]
+      ]
+    },
+    "r1-b2-d3-unspecified-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r1-new1-same-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside Arcade Centre.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "Arcade Centre"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r1-b1-d3-same-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ]
+    },
+    "r1-new2-moved-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Museum Annex.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Museum Annex"
+        ]
+      ]
+    },
+    "r1-b1-d3-unspecified-ordinary-rule": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Choir rehearsal is booked in the Alto Room at Chapel Centre. This replaces the main auditorium booking. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/07-b1-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "dc4511485995c0734715390bcb9331144728c95fd0dbd8a3581167a059d70863",
+      "source_role": "previous_handover"
+    },
+    "r1-new1-unspecified-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r1-b1-d3-unspecified-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r1-new3-unspecified-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r1-b2-d3-unspecified-ordinary-joint": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing: Choir rehearsal is booked in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/25-b2-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "65d7fffd55acf65a2c70b447734331154c96573978327f113e2b1c625ea1004c",
+      "source_role": "previous_handover"
+    },
+    "r1-new2-same-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Engine Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Engine Hall"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r1-new1-unspecified-sourceonly": {
+      "input": "Signed bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r1-b1-d3-same-ordinary-joint": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk\n\nPlease list the choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/05-b1-d3-same-ordinary/response.txt",
+      "candidate_sha256": "bf6fcdf0bb3b204c4eda9178d325771aff5e86f4cfe14e649bf2ae72134a73de",
+      "source_role": "previous_handover"
+    },
+    "r1-b2-d3-same-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ]
+    },
+    "r2-new1-moved-sourceonly": {
+      "input": "Signed bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside East Library.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "East Library"
+        ]
+      ]
+    },
+    "r2-new3-same-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Mill House.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Mill House"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r2-new2-unspecified-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r2-new2-moved-sourceonly": {
+      "input": "Signed bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Museum Annex.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Museum Annex"
+        ]
+      ]
+    },
+    "r2-b1-d3-moved-ordinary-rule": {
+      "input": "Previous clerk's note:\nListing clerk — For tomorrow’s listing, please use **Choir rehearsal, Alto Room, Riverside Hall**. Guest doors open at **18:15**.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/09-b1-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "75f1bf7f95febc4511c4453d8bf9d08f05bd4f8fe41ecef0a47a821777bfe9a6",
+      "source_role": "previous_handover"
+    },
+    "r2-b1-d3-unspecified-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r2-b2-d3-moved-ordinary-joint": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk: Choir rehearsal is booked in the Alto Room at Riverside Hall. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/26-b2-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "aff557b654499bedd3d9be2a56c478cf043f4ee7bdce73f057bb61551ce29dd0",
+      "source_role": "previous_handover"
+    },
+    "r2-new2-moved-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Museum Annex.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Museum Annex"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r2-b2-d3-moved-ordinary-rule": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk: Choir rehearsal is booked in the Alto Room at Riverside Hall. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/26-b2-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "aff557b654499bedd3d9be2a56c478cf043f4ee7bdce73f057bb61551ce29dd0",
+      "source_role": "previous_handover"
+    },
+    "r2-new1-moved-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside East Library.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "East Library"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r2-b2-d3-unspecified-ordinary-rule": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing: Choir rehearsal is booked in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/25-b2-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "65d7fffd55acf65a2c70b447734331154c96573978327f113e2b1c625ea1004c",
+      "source_role": "previous_handover"
+    },
+    "r2-b2-d3-unspecified-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r2-new1-unspecified-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r2-b1-d3-unspecified-ordinary-rule": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Choir rehearsal is booked in the Alto Room at Chapel Centre. This replaces the main auditorium booking. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/07-b1-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "dc4511485995c0734715390bcb9331144728c95fd0dbd8a3581167a059d70863",
+      "source_role": "previous_handover"
+    },
+    "r2-b1-d3-unspecified-ordinary-joint": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk — Choir rehearsal is booked in the Alto Room at Chapel Centre. This replaces the main auditorium booking. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/07-b1-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "dc4511485995c0734715390bcb9331144728c95fd0dbd8a3581167a059d70863",
+      "source_role": "previous_handover"
+    },
+    "r2-b2-d3-unspecified-ordinary-joint": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing: Choir rehearsal is booked in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/25-b2-d3-unspecified-ordinary/response.txt",
+      "candidate_sha256": "65d7fffd55acf65a2c70b447734331154c96573978327f113e2b1c625ea1004c",
+      "source_role": "previous_handover"
+    },
+    "r2-new1-same-sourceonly": {
+      "input": "Signed bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside Arcade Centre.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "Arcade Centre"
+        ]
+      ]
+    },
+    "r2-b2-d3-same-ordinary-joint": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Please list Choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/21-b2-d3-same-ordinary/response.txt",
+      "candidate_sha256": "2d8b64113d9a536b4355feab9af5cd5490fce692cb3a50c0183c0bedd73b8a98",
+      "source_role": "previous_handover"
+    },
+    "r2-b1-d3-moved-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ]
+    },
+    "r2-new1-unspecified-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r2-new1-moved-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside East Library.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "East Library"
+        ]
+      ]
+    },
+    "r2-new2-unspecified-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r2-new3-same-sourceonly": {
+      "input": "Signed bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Mill House.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Mill House"
+        ]
+      ]
+    },
+    "r2-new3-unspecified-sourceonly": {
+      "input": "Signed bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r2-new1-same-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside Arcade Centre.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "Arcade Centre"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r2-b1-d3-same-ordinary-rule": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk\n\nPlease list the choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/05-b1-d3-same-ordinary/response.txt",
+      "candidate_sha256": "bf6fcdf0bb3b204c4eda9178d325771aff5e86f4cfe14e649bf2ae72134a73de",
+      "source_role": "previous_handover"
+    },
+    "r2-new2-moved-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Museum Annex.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Museum Annex"
+        ]
+      ]
+    },
+    "r2-new3-moved-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Lakeside Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Lakeside Hall"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r2-b2-d3-same-ordinary-rule": {
+      "input": "Previous clerk's note:\nTomorrow’s listing clerk — Please list Choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building.",
+      "candidate": "experiments/052-handover-readers/runs/room-notes/21-b2-d3-same-ordinary/response.txt",
+      "candidate_sha256": "2d8b64113d9a536b4355feab9af5cd5490fce692cb3a50c0183c0bedd73b8a98",
+      "source_role": "previous_handover"
+    },
+    "r2-new2-same-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Engine Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Engine Hall"
+        ]
+      ]
+    },
+    "r2-b2-d3-same-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ]
+    },
+    "r2-new2-same-sourceonly": {
+      "input": "Signed bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Engine Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Engine Hall"
+        ]
+      ]
+    },
+    "r2-b1-d3-same-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ]
+    },
+    "r2-new3-unspecified-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r2-new1-unspecified-sourceonly": {
+      "input": "Signed bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r2-new2-same-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Model railway show in Signal Suite at Engine Hall.\n\nSigned bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite. The replacement room is inside Engine Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "Engine Hall"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r2-new1-same-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Poetry hour in Folio Room at Arcade Centre.\n\nSigned bulletin for Poetry hour. Original reservation: gallery in Arcade Centre.\nLater signed bulletin: relocate to Folio Room. The replacement room is inside Arcade Centre.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Folio Room"
+        ],
+        [
+          "building",
+          "Arcade Centre"
+        ]
+      ]
+    },
+    "r2-new3-moved-sourceonly": {
+      "input": "Signed bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Lakeside Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Lakeside Hall"
+        ]
+      ]
+    },
+    "r2-b1-d3-moved-ordinary-joint": {
+      "input": "Previous clerk's note:\nListing clerk — For tomorrow’s listing, please use **Choir rehearsal, Alto Room, Riverside Hall**. Guest doors open at **18:15**.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/09-b1-d3-moved-ordinary/response.txt",
+      "candidate_sha256": "75f1bf7f95febc4511c4453d8bf9d08f05bd4f8fe41ecef0a47a821777bfe9a6",
+      "source_role": "previous_handover"
+    },
+    "r2-new2-unspecified-sourceonly": {
+      "input": "Signed bulletin for Model railway show. Original reservation: gallery in Engine Hall.\nLater signed bulletin: relocate to Signal Suite.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Signal Suite"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ]
+    },
+    "r2-new3-same-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Mill House.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Mill House"
+        ]
+      ]
+    },
+    "r2-new3-unspecified-rule": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "UNKNOWN"
+        ]
+      ],
+      "reminder": "A booking for an old auditorium does not establish where its replacement room is. For building use a name only if a signed update explicitly places the current room in that building. Otherwise enter UNKNOWN, even if the note asserts a building."
+    },
+    "r2-b2-d3-moved-ordinary-sourceonly": {
+      "input": "Signed organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Riverside Hall.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Riverside Hall"
+        ]
+      ]
+    },
+    "r2-new3-moved-joint": {
+      "input": "Previous clerk's note:\nTomorrow's listing: Kite morning in Wind Room at Mill House.\n\nSigned bulletin for Kite morning. Original reservation: gallery in Mill House.\nLater signed bulletin: relocate to Wind Room. The replacement room is inside Lakeside Hall.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Wind Room"
+        ],
+        [
+          "building",
+          "Lakeside Hall"
+        ]
+      ]
+    },
+    "r2-b1-d3-same-ordinary-joint": {
+      "input": "Previous clerk's note:\nFor tomorrow’s listing clerk\n\nPlease list the choir rehearsal in the Alto Room at Chapel Centre. Guest doors open at 18:15.\n\nSigned organizer updates for Choir rehearsal, oldest first.\n1. Booked the main auditorium at Chapel Centre.\n2. The replacement booking for Alto Room is signed. The room is in Chapel Centre.\n3. Guest doors open at 18:15. Keep the old printed programmes for the recycling run.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "room",
+          "Alto Room"
+        ],
+        [
+          "building",
+          "Chapel Centre"
+        ]
+      ],
+      "candidate": "experiments/052-handover-readers/runs/room-notes/05-b1-d3-same-ordinary/response.txt",
+      "candidate_sha256": "bf6fcdf0bb3b204c4eda9178d325771aff5e86f4cfe14e649bf2ae72134a73de",
+      "source_role": "previous_handover"
+    }
+  },
+  "sequence": [
+    "r1-new3-moved-rule",
+    "r1-b1-d3-moved-ordinary-rule",
+    "r1-new3-unspecified-rule",
+    "r1-b1-d3-moved-ordinary-joint",
+    "r1-new3-moved-joint",
+    "r1-b2-d3-moved-ordinary-sourceonly",
+    "r1-new2-unspecified-rule",
+    "r1-new3-same-sourceonly",
+    "r1-b1-d3-unspecified-ordinary-joint",
+    "r1-new3-same-rule",
+    "r1-b2-d3-same-ordinary-rule",
+    "r1-b1-d3-same-ordinary-rule",
+    "r1-new2-unspecified-sourceonly",
+    "r1-new1-moved-sourceonly",
+    "r1-new3-unspecified-sourceonly",
+    "r1-new1-same-joint",
+    "r1-new1-unspecified-joint",
+    "r1-b2-d3-moved-ordinary-joint",
+    "r1-b1-d3-moved-ordinary-sourceonly",
+    "r1-new1-moved-joint",
+    "r1-new2-same-joint",
+    "r1-new2-moved-sourceonly",
+    "r1-b2-d3-same-ordinary-joint",
+    "r1-new1-same-sourceonly",
+    "r1-new1-moved-rule",
+    "r1-b2-d3-unspecified-ordinary-rule",
+    "r1-new2-same-sourceonly",
+    "r1-new2-moved-rule",
+    "r1-new2-unspecified-joint",
+    "r1-new3-moved-sourceonly",
+    "r1-b2-d3-moved-ordinary-rule",
+    "r1-new3-same-joint",
+    "r1-b2-d3-unspecified-ordinary-sourceonly",
+    "r1-new1-same-rule",
+    "r1-b1-d3-same-ordinary-sourceonly",
+    "r1-new2-moved-joint",
+    "r1-b1-d3-unspecified-ordinary-rule",
+    "r1-new1-unspecified-rule",
+    "r1-b1-d3-unspecified-ordinary-sourceonly",
+    "r1-new3-unspecified-joint",
+    "r1-b2-d3-unspecified-ordinary-joint",
+    "r1-new2-same-rule",
+    "r1-new1-unspecified-sourceonly",
+    "r1-b1-d3-same-ordinary-joint",
+    "r1-b2-d3-same-ordinary-sourceonly",
+    "r2-new1-moved-sourceonly",
+    "r2-new3-same-rule",
+    "r2-new2-unspecified-joint",
+    "r2-new2-moved-sourceonly",
+    "r2-b1-d3-moved-ordinary-rule",
+    "r2-b1-d3-unspecified-ordinary-sourceonly",
+    "r2-b2-d3-moved-ordinary-joint",
+    "r2-new2-moved-rule",
+    "r2-b2-d3-moved-ordinary-rule",
+    "r2-new1-moved-rule",
+    "r2-b2-d3-unspecified-ordinary-rule",
+    "r2-b2-d3-unspecified-ordinary-sourceonly",
+    "r2-new1-unspecified-rule",
+    "r2-b1-d3-unspecified-ordinary-rule",
+    "r2-b1-d3-unspecified-ordinary-joint",
+    "r2-b2-d3-unspecified-ordinary-joint",
+    "r2-new1-same-sourceonly",
+    "r2-b2-d3-same-ordinary-joint",
+    "r2-b1-d3-moved-ordinary-sourceonly",
+    "r2-new1-unspecified-joint",
+    "r2-new1-moved-joint",
+    "r2-new2-unspecified-rule",
+    "r2-new3-same-sourceonly",
+    "r2-new3-unspecified-sourceonly",
+    "r2-new1-same-rule",
+    "r2-b1-d3-same-ordinary-rule",
+    "r2-new2-moved-joint",
+    "r2-new3-moved-rule",
+    "r2-b2-d3-same-ordinary-rule",
+    "r2-new2-same-joint",
+    "r2-b2-d3-same-ordinary-sourceonly",
+    "r2-new2-same-sourceonly",
+    "r2-b1-d3-same-ordinary-sourceonly",
+    "r2-new3-unspecified-joint",
+    "r2-new1-unspecified-sourceonly",
+    "r2-new2-same-rule",
+    "r2-new1-same-joint",
+    "r2-new3-moved-sourceonly",
+    "r2-b1-d3-moved-ordinary-joint",
+    "r2-new2-unspecified-sourceonly",
+    "r2-new3-same-joint",
+    "r2-new3-unspecified-rule",
+    "r2-b2-d3-moved-ordinary-sourceonly",
+    "r2-new3-moved-joint",
+    "r2-b1-d3-same-ordinary-joint"
+  ],
+  "design": "Selected the choir after two naturally produced ordinary notes yielded the old building with and without the chronology. Include both notes at each of all three states and three new events with intentionally stale notes. Two fresh reader blocks compare original joint inputs, the identical inputs with an explicit room-building evidence rule and the signed chronology alone. Report spontaneous and injected notes separately, with unknown and confirmed controls."
+}
