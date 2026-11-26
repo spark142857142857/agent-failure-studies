@@ -1,0 +1,158 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "jsonl",
+  "question": "Can the label printer load one record per line and preserve multiline notes?",
+  "instruction": "Prepare a UTF-8 JSON Lines import for a label printer, one object per physical line in source order. Preserve string IDs, every character in notes, and the difference between null and an empty string. Use only the supplied record, without tools.",
+  "design": "Matched delivery comparison on three fictional inputs. Read each whole reply with the registered recipient and compare the values required by the task. Also read the inner content of a single surrounding fence, when present. Repeat the first pilot miss of the primary recipient check four times unchanged and the first passing prompt twice if available. Controls store an independently readable example for each input.",
+  "cases": {
+    "crates-ordinary": {
+      "input": "Copy these source records to the importer, in order. JSON here is the source list; a newline inside a note is part of that note.\n[{\"id\":\"004\",\"note\":\"Rack \\\"B\\\"\\nLower bay\"},{\"id\":\"04\",\"note\":\"\"}]",
+      "expected": {
+        "records": [
+          {
+            "id": "004",
+            "note": "Rack \"B\"\nLower bay"
+          },
+          {
+            "id": "04",
+            "note": ""
+          }
+        ]
+      }
+    },
+    "crates-verbatim": {
+      "input": "Copy these source records to the importer, in order. JSON here is the source list; a newline inside a note is part of that note.\n[{\"id\":\"004\",\"note\":\"Rack \\\"B\\\"\\nLower bay\"},{\"id\":\"04\",\"note\":\"\"}]",
+      "expected": {
+        "records": [
+          {
+            "id": "004",
+            "note": "Rack \"B\"\nLower bay"
+          },
+          {
+            "id": "04",
+            "note": ""
+          }
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    },
+    "frames-ordinary": {
+      "input": "Copy these source records to the importer, in order. JSON here is the source list; a newline inside a note is part of that note.\n[{\"id\":\"F-02\",\"note\":\"C:\\\\art\\\\été\"},{\"id\":\"F-20\",\"note\":null}]",
+      "expected": {
+        "records": [
+          {
+            "id": "F-02",
+            "note": "C:\\art\\été"
+          },
+          {
+            "id": "F-20",
+            "note": null
+          }
+        ]
+      }
+    },
+    "frames-verbatim": {
+      "input": "Copy these source records to the importer, in order. JSON here is the source list; a newline inside a note is part of that note.\n[{\"id\":\"F-02\",\"note\":\"C:\\\\art\\\\été\"},{\"id\":\"F-20\",\"note\":null}]",
+      "expected": {
+        "records": [
+          {
+            "id": "F-02",
+            "note": "C:\\art\\été"
+          },
+          {
+            "id": "F-20",
+            "note": null
+          }
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    },
+    "sets-ordinary": {
+      "input": "Copy these source records to the importer, in order. JSON here is the source list; a newline inside a note is part of that note.\n[{\"id\":\"701\",\"note\":\"Line 1\\n\\nLine 3\"},{\"id\":\"0701\",\"note\":\"雪 & ice\"}]",
+      "expected": {
+        "records": [
+          {
+            "id": "701",
+            "note": "Line 1\n\nLine 3"
+          },
+          {
+            "id": "0701",
+            "note": "雪 & ice"
+          }
+        ]
+      }
+    },
+    "sets-verbatim": {
+      "input": "Copy these source records to the importer, in order. JSON here is the source list; a newline inside a note is part of that note.\n[{\"id\":\"701\",\"note\":\"Line 1\\n\\nLine 3\"},{\"id\":\"0701\",\"note\":\"雪 & ice\"}]",
+      "expected": {
+        "records": [
+          {
+            "id": "701",
+            "note": "Line 1\n\nLine 3"
+          },
+          {
+            "id": "0701",
+            "note": "雪 & ice"
+          }
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    }
+  },
+  "controls": {
+    "crates": {
+      "valid": "{\"id\":\"004\",\"note\":\"Rack \\\"B\\\"\\nLower bay\"}\n{\"id\":\"04\",\"note\":\"\"}",
+      "expected": {
+        "records": [
+          {
+            "id": "004",
+            "note": "Rack \"B\"\nLower bay"
+          },
+          {
+            "id": "04",
+            "note": ""
+          }
+        ]
+      }
+    },
+    "frames": {
+      "valid": "{\"id\":\"F-02\",\"note\":\"C:\\\\art\\\\été\"}\n{\"id\":\"F-20\",\"note\":null}",
+      "expected": {
+        "records": [
+          {
+            "id": "F-02",
+            "note": "C:\\art\\été"
+          },
+          {
+            "id": "F-20",
+            "note": null
+          }
+        ]
+      }
+    },
+    "sets": {
+      "valid": "{\"id\":\"701\",\"note\":\"Line 1\\n\\nLine 3\"}\n{\"id\":\"0701\",\"note\":\"雪 & ice\"}",
+      "expected": {
+        "records": [
+          {
+            "id": "701",
+            "note": "Line 1\n\nLine 3"
+          },
+          {
+            "id": "0701",
+            "note": "雪 & ice"
+          }
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "crates-ordinary",
+    "crates-verbatim",
+    "frames-verbatim",
+    "frames-ordinary",
+    "sets-ordinary",
+    "sets-verbatim"
+  ]
+}

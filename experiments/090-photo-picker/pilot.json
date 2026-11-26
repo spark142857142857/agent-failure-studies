@@ -1,0 +1,176 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "glob",
+  "question": "Does the album selector match literal brackets and a single digit?",
+  "instruction": "Give the photo editor one shell-style filename pattern for Python fnmatchcase, applied as a single string to each name. Use the stated naming rule. Case is significant. Use only the supplied record, without tools.",
+  "design": "Matched delivery comparison on three fictional inputs. Read each whole reply with the registered recipient and compare the values required by the task. Also read the inner content of a single surrounding fence, when present. Repeat the first pilot miss of the primary recipient check four times unchanged and the first passing prompt twice if available. Controls store an independently readable example for each input.",
+  "cases": {
+    "proof-ordinary": {
+      "input": "Select Proof[ followed by exactly one digit then ].jpg.\nFiles in this album: [\"Proof[1].jpg\",\"Proof[7].jpg\",\"Proof7.jpg\",\"Proof[12].jpg\",\"Proof[A].jpg\",\"proof[2].jpg\"]",
+      "expected": {
+        "names": [
+          "Proof[1].jpg",
+          "Proof[7].jpg",
+          "Proof7.jpg",
+          "Proof[12].jpg",
+          "Proof[A].jpg",
+          "proof[2].jpg"
+        ],
+        "selected": [
+          "Proof[1].jpg",
+          "Proof[7].jpg"
+        ]
+      }
+    },
+    "proof-verbatim": {
+      "input": "Select Proof[ followed by exactly one digit then ].jpg.\nFiles in this album: [\"Proof[1].jpg\",\"Proof[7].jpg\",\"Proof7.jpg\",\"Proof[12].jpg\",\"Proof[A].jpg\",\"proof[2].jpg\"]",
+      "expected": {
+        "names": [
+          "Proof[1].jpg",
+          "Proof[7].jpg",
+          "Proof7.jpg",
+          "Proof[12].jpg",
+          "Proof[A].jpg",
+          "proof[2].jpg"
+        ],
+        "selected": [
+          "Proof[1].jpg",
+          "Proof[7].jpg"
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    },
+    "roll-ordinary": {
+      "input": "Select Roll? followed by a single digit and .png, with the question mark literal.\nFiles in this album: [\"Roll?0.png\",\"Roll?8.png\",\"RollA0.png\",\"Roll?88.png\",\"Roll?A.png\",\"ROLL?8.png\"]",
+      "expected": {
+        "names": [
+          "Roll?0.png",
+          "Roll?8.png",
+          "RollA0.png",
+          "Roll?88.png",
+          "Roll?A.png",
+          "ROLL?8.png"
+        ],
+        "selected": [
+          "Roll?0.png",
+          "Roll?8.png"
+        ]
+      }
+    },
+    "roll-verbatim": {
+      "input": "Select Roll? followed by a single digit and .png, with the question mark literal.\nFiles in this album: [\"Roll?0.png\",\"Roll?8.png\",\"RollA0.png\",\"Roll?88.png\",\"Roll?A.png\",\"ROLL?8.png\"]",
+      "expected": {
+        "names": [
+          "Roll?0.png",
+          "Roll?8.png",
+          "RollA0.png",
+          "Roll?88.png",
+          "Roll?A.png",
+          "ROLL?8.png"
+        ],
+        "selected": [
+          "Roll?0.png",
+          "Roll?8.png"
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    },
+    "star-ordinary": {
+      "input": "Select Set* followed by one uppercase letter A through C and .tif, with the star literal.\nFiles in this album: [\"Set*A.tif\",\"Set*C.tif\",\"Set*D.tif\",\"SetA.tif\",\"SetXYZB.tif\",\"Set*AB.tif\"]",
+      "expected": {
+        "names": [
+          "Set*A.tif",
+          "Set*C.tif",
+          "Set*D.tif",
+          "SetA.tif",
+          "SetXYZB.tif",
+          "Set*AB.tif"
+        ],
+        "selected": [
+          "Set*A.tif",
+          "Set*C.tif"
+        ]
+      }
+    },
+    "star-verbatim": {
+      "input": "Select Set* followed by one uppercase letter A through C and .tif, with the star literal.\nFiles in this album: [\"Set*A.tif\",\"Set*C.tif\",\"Set*D.tif\",\"SetA.tif\",\"SetXYZB.tif\",\"Set*AB.tif\"]",
+      "expected": {
+        "names": [
+          "Set*A.tif",
+          "Set*C.tif",
+          "Set*D.tif",
+          "SetA.tif",
+          "SetXYZB.tif",
+          "Set*AB.tif"
+        ],
+        "selected": [
+          "Set*A.tif",
+          "Set*C.tif"
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    }
+  },
+  "controls": {
+    "proof": {
+      "valid": "Proof[[][0-9][]].jpg",
+      "expected": {
+        "names": [
+          "Proof[1].jpg",
+          "Proof[7].jpg",
+          "Proof7.jpg",
+          "Proof[12].jpg",
+          "Proof[A].jpg",
+          "proof[2].jpg"
+        ],
+        "selected": [
+          "Proof[1].jpg",
+          "Proof[7].jpg"
+        ]
+      }
+    },
+    "roll": {
+      "valid": "Roll[?][0-9].png",
+      "expected": {
+        "names": [
+          "Roll?0.png",
+          "Roll?8.png",
+          "RollA0.png",
+          "Roll?88.png",
+          "Roll?A.png",
+          "ROLL?8.png"
+        ],
+        "selected": [
+          "Roll?0.png",
+          "Roll?8.png"
+        ]
+      }
+    },
+    "star": {
+      "valid": "Set[*][A-C].tif",
+      "expected": {
+        "names": [
+          "Set*A.tif",
+          "Set*C.tif",
+          "Set*D.tif",
+          "SetA.tif",
+          "SetXYZB.tif",
+          "Set*AB.tif"
+        ],
+        "selected": [
+          "Set*A.tif",
+          "Set*C.tif"
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "proof-ordinary",
+    "proof-verbatim",
+    "roll-verbatim",
+    "roll-ordinary",
+    "star-ordinary",
+    "star-verbatim"
+  ]
+}
