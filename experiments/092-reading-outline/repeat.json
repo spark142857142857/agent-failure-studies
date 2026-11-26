@@ -1,0 +1,67 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "opml",
+  "question": "Does the outliner retain nested reading groups and their exact names?",
+  "instruction": "Prepare an OPML reading list. The receiving outliner imports the text attribute of each outline element below body, preserving nesting, siblings and order. Use the specified labels literally. Use only the supplied record, without tools.",
+  "design": "Unchanged first missed pilot request, four fresh repeats. First passing pilot request, two positive-control repeats if available. Fixed selection rule in pilot plan.",
+  "cases": {
+    "art-ordinary": {
+      "input": "The first tuple element is the display label. Its second element lists its children in order.\n[[\"Art & Design\",[[\"A < B\",[]],[\"Type\",[]]]],[\"Index\",[]]]",
+      "expected": {
+        "outline": [
+          [
+            "Art & Design",
+            [
+              [
+                "A < B",
+                []
+              ],
+              [
+                "Type",
+                []
+              ]
+            ]
+          ],
+          [
+            "Index",
+            []
+          ]
+        ]
+      }
+    },
+    "art-verbatim": {
+      "input": "The first tuple element is the display label. Its second element lists its children in order.\n[[\"Art & Design\",[[\"A < B\",[]],[\"Type\",[]]]],[\"Index\",[]]]",
+      "expected": {
+        "outline": [
+          [
+            "Art & Design",
+            [
+              [
+                "A < B",
+                []
+              ],
+              [
+                "Type",
+                []
+              ]
+            ]
+          ],
+          [
+            "Index",
+            []
+          ]
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    }
+  },
+  "sequence": [
+    "art-ordinary",
+    "art-verbatim",
+    "art-ordinary",
+    "art-ordinary",
+    "art-verbatim",
+    "art-ordinary"
+  ]
+}

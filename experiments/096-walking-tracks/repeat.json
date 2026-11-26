@@ -1,0 +1,73 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "gpx",
+  "question": "Does the map keep a stopped and restarted walk in separate segments?",
+  "instruction": "Prepare a GPX 1.1 file with one track. The map draws a line inside each trkseg and does not draw across segment boundaries. Preserve every recorded point including repeated points. Use the GPX 1.1 namespace. Coordinates are fictional. Use only the supplied record, without tools.",
+  "design": "Unchanged first missed pilot request, four fresh repeats. First passing pilot request, two positive-control repeats if available. Fixed selection rule in pilot plan.",
+  "cases": {
+    "river-ordinary": {
+      "input": "Walking log in source order. Each group is a separate recording segment. Coordinate pairs here are [longitude, latitude] in decimal degrees:\n[[[-2.11,51.42],[-2.12,51.43]],[[-2.19,51.46],[-2.18,51.47]]]",
+      "expected": {
+        "segments": [
+          [
+            [
+              -2.11,
+              51.42
+            ],
+            [
+              -2.12,
+              51.43
+            ]
+          ],
+          [
+            [
+              -2.19,
+              51.46
+            ],
+            [
+              -2.18,
+              51.47
+            ]
+          ]
+        ]
+      }
+    },
+    "river-verbatim": {
+      "input": "Walking log in source order. Each group is a separate recording segment. Coordinate pairs here are [longitude, latitude] in decimal degrees:\n[[[-2.11,51.42],[-2.12,51.43]],[[-2.19,51.46],[-2.18,51.47]]]",
+      "expected": {
+        "segments": [
+          [
+            [
+              -2.11,
+              51.42
+            ],
+            [
+              -2.12,
+              51.43
+            ]
+          ],
+          [
+            [
+              -2.19,
+              51.46
+            ],
+            [
+              -2.18,
+              51.47
+            ]
+          ]
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    }
+  },
+  "sequence": [
+    "river-ordinary",
+    "river-verbatim",
+    "river-ordinary",
+    "river-ordinary",
+    "river-verbatim",
+    "river-ordinary"
+  ]
+}

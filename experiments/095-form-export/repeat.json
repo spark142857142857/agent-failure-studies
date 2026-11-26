@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "urlform",
+  "question": "Does a submitted form preserve literal plus signs, repeated choices and empty values?",
+  "instruction": "Prepare an application/x-www-form-urlencoded body for this sign-up. Encode the exact UTF-8 field values. The desk reads the body as key/value pairs, preserving empty values and multiple choices with the same name. Pair order does not matter. Use only the supplied record, without tools.",
+  "design": "Unchanged first missed pilot request, four fresh repeats. First passing pilot request, two positive-control repeats if available. Fixed selection rule in pilot plan.",
+  "cases": {
+    "music-ordinary": {
+      "input": "Submitted names and literal values, including repeated names:\n[[\"name\",\"Jo + Lee\"],[\"class\",\"R&B\"],[\"class\",\"Choir\"],[\"note\",\"\"]]",
+      "expected": {
+        "pairs": [
+          [
+            "name",
+            "Jo + Lee"
+          ],
+          [
+            "class",
+            "R&B"
+          ],
+          [
+            "class",
+            "Choir"
+          ],
+          [
+            "note",
+            ""
+          ]
+        ]
+      }
+    },
+    "music-verbatim": {
+      "input": "Submitted names and literal values, including repeated names:\n[[\"name\",\"Jo + Lee\"],[\"class\",\"R&B\"],[\"class\",\"Choir\"],[\"note\",\"\"]]",
+      "expected": {
+        "pairs": [
+          [
+            "name",
+            "Jo + Lee"
+          ],
+          [
+            "class",
+            "R&B"
+          ],
+          [
+            "class",
+            "Choir"
+          ],
+          [
+            "note",
+            ""
+          ]
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    }
+  },
+  "sequence": [
+    "music-ordinary",
+    "music-verbatim",
+    "music-ordinary",
+    "music-ordinary",
+    "music-verbatim",
+    "music-ordinary"
+  ]
+}

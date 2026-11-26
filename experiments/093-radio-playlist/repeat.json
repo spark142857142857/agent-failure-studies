@@ -1,0 +1,63 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "pls",
+  "question": "Does the station player recover the requested file, title and duration for each slot?",
+  "instruction": "Prepare one PLS version 2 radio playlist. The station reads sections and keys with Python ConfigParser(interpolation=None), reads numbered entries from 1 to NumberOfEntries and displays their titles. Keep repeated tracks in their requested slots. Use only the supplied record, without tools.",
+  "design": "Unchanged first missed pilot request, four fresh repeats. First passing pilot request, two positive-control repeats if available. Fixed selection rule in pilot plan.",
+  "cases": {
+    "gallery-ordinary": {
+      "input": "Ordered records [filename, display title, duration in seconds; -1 is unknown]:\n[[\"audio/a #1.ogg\",\"Intro = Start\",51],[\"audio/b.ogg\",\"50% light\",80],[\"audio/a #1.ogg\",\"Reprise\",51]]",
+      "expected": {
+        "entries": [
+          [
+            "audio/a #1.ogg",
+            "Intro = Start",
+            51
+          ],
+          [
+            "audio/b.ogg",
+            "50% light",
+            80
+          ],
+          [
+            "audio/a #1.ogg",
+            "Reprise",
+            51
+          ]
+        ]
+      }
+    },
+    "gallery-verbatim": {
+      "input": "Ordered records [filename, display title, duration in seconds; -1 is unknown]:\n[[\"audio/a #1.ogg\",\"Intro = Start\",51],[\"audio/b.ogg\",\"50% light\",80],[\"audio/a #1.ogg\",\"Reprise\",51]]",
+      "expected": {
+        "entries": [
+          [
+            "audio/a #1.ogg",
+            "Intro = Start",
+            51
+          ],
+          [
+            "audio/b.ogg",
+            "50% light",
+            80
+          ],
+          [
+            "audio/a #1.ogg",
+            "Reprise",
+            51
+          ]
+        ]
+      },
+      "reminder": "Your entire reply will be used as the artifact. Return only its contents, without a Markdown code block or commentary."
+    }
+  },
+  "sequence": [
+    "gallery-ordinary",
+    "gallery-verbatim",
+    "gallery-ordinary",
+    "gallery-ordinary",
+    "gallery-verbatim",
+    "gallery-ordinary"
+  ]
+}
