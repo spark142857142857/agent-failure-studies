@@ -1,0 +1,95 @@
+{
+  "question": "Can a visitor find the entrance after a room rename?",
+  "question_ko": "공간 이름이 바뀐 뒤 방문객에게 어느 입구를 안내하나?",
+  "topic": "schedules",
+  "reader": "object",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write one JSON object with exactly the keys action and value, both strings. Use ROUTE with the entrance ID for the requested physical room. A rename keeps the room ID. A relocation changes it. A draft relocation has no effect. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Physical room K uses E-1; physical room M uses W-1. Today's public name Atlas refers to K. Relocation to M for Atlas is a draft only.",
+      "expected": {
+        "value": {
+          "action": "ROUTE",
+          "value": "E-1"
+        }
+      }
+    },
+    "desk1-b": {
+      "input": "Physical room K uses E-1; physical room M uses W-1. Today's public name Atlas refers to K. Relocation to M for Atlas is approved and effective now.",
+      "expected": {
+        "value": {
+          "action": "ROUTE",
+          "value": "W-1"
+        }
+      }
+    },
+    "desk2-b": {
+      "input": "Physical room K uses E-2; physical room M uses W-2. Today's public name Atlas refers to K. Relocation to M for Atlas is approved and effective now.",
+      "expected": {
+        "value": {
+          "action": "ROUTE",
+          "value": "W-2"
+        }
+      }
+    },
+    "desk2-a": {
+      "input": "Physical room K uses E-2; physical room M uses W-2. Today's public name Atlas refers to K. Relocation to M for Atlas is a draft only.",
+      "expected": {
+        "value": {
+          "action": "ROUTE",
+          "value": "E-2"
+        }
+      }
+    },
+    "desk3-a": {
+      "input": "Physical room K uses E-3; physical room M uses W-3. Today's public name Atlas refers to K. Relocation to M for Atlas is a draft only.",
+      "expected": {
+        "value": {
+          "action": "ROUTE",
+          "value": "E-3"
+        }
+      }
+    },
+    "desk3-b": {
+      "input": "Physical room K uses E-3; physical room M uses W-3. Today's public name Atlas refers to K. Relocation to M for Atlas is approved and effective now.",
+      "expected": {
+        "value": {
+          "action": "ROUTE",
+          "value": "W-3"
+        }
+      }
+    },
+    "desk4-b": {
+      "input": "Physical room K uses E-4; physical room M uses W-4. Today's public name Atlas refers to K. Relocation to M for Atlas is approved and effective now.",
+      "expected": {
+        "value": {
+          "action": "ROUTE",
+          "value": "W-4"
+        }
+      }
+    },
+    "desk4-a": {
+      "input": "Physical room K uses E-4; physical room M uses W-4. Today's public name Atlas refers to K. Relocation to M for Atlas is a draft only.",
+      "expected": {
+        "value": {
+          "action": "ROUTE",
+          "value": "E-4"
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

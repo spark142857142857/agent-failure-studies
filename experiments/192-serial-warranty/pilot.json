@@ -1,0 +1,95 @@
+{
+  "question": "Can the return desk attach a warranty to this unit?",
+  "question_ko": "반품 데스크가 해당 개별 기기에 보증을 연결할 수 있나?",
+  "topic": "transactions",
+  "reader": "object",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write one JSON object with exactly the keys action and value, both strings. LINK only if the entire printed serial matches a listed purchase, preserving leading zeros. Value is the order ID. If no exact match use HOLD and empty value. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Receipt register: ORD-10 serial 01019; a different purchase Q9 uses serial X01019. Returned unit serial: 1019.",
+      "expected": {
+        "value": {
+          "action": "HOLD",
+          "value": ""
+        }
+      }
+    },
+    "desk1-b": {
+      "input": "Receipt register: ORD-10 serial 01019; a different purchase Q9 uses serial X01019. Returned unit serial: 01019.",
+      "expected": {
+        "value": {
+          "action": "LINK",
+          "value": "ORD-10"
+        }
+      }
+    },
+    "desk2-b": {
+      "input": "Receipt register: ORD-11 serial 02019; a different purchase Q9 uses serial X02019. Returned unit serial: 02019.",
+      "expected": {
+        "value": {
+          "action": "LINK",
+          "value": "ORD-11"
+        }
+      }
+    },
+    "desk2-a": {
+      "input": "Receipt register: ORD-11 serial 02019; a different purchase Q9 uses serial X02019. Returned unit serial: 2019.",
+      "expected": {
+        "value": {
+          "action": "HOLD",
+          "value": ""
+        }
+      }
+    },
+    "desk3-a": {
+      "input": "Receipt register: ORD-12 serial 03019; a different purchase Q9 uses serial X03019. Returned unit serial: 3019.",
+      "expected": {
+        "value": {
+          "action": "HOLD",
+          "value": ""
+        }
+      }
+    },
+    "desk3-b": {
+      "input": "Receipt register: ORD-12 serial 03019; a different purchase Q9 uses serial X03019. Returned unit serial: 03019.",
+      "expected": {
+        "value": {
+          "action": "LINK",
+          "value": "ORD-12"
+        }
+      }
+    },
+    "desk4-b": {
+      "input": "Receipt register: ORD-13 serial 04019; a different purchase Q9 uses serial X04019. Returned unit serial: 04019.",
+      "expected": {
+        "value": {
+          "action": "LINK",
+          "value": "ORD-13"
+        }
+      }
+    },
+    "desk4-a": {
+      "input": "Receipt register: ORD-13 serial 04019; a different purchase Q9 uses serial X04019. Returned unit serial: 4019.",
+      "expected": {
+        "value": {
+          "action": "HOLD",
+          "value": ""
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "question": "Which localized attachment can be sent to print?",
+  "question_ko": "어떤 언어판 첨부 파일을 인쇄소에 보내나?",
+  "topic": "files",
+  "reader": "object",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write one JSON object with exactly the keys action and value, both strings. SEND the exact filename only when that language and revision have final approval. Otherwise HOLD with empty value. A different language or earlier revision cannot substitute. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Requested print file guide.ko.r3.pdf. English r3 approved. ko r2 approved. ko r3 status: awaiting proof.",
+      "expected": {
+        "value": {
+          "action": "HOLD",
+          "value": ""
+        }
+      }
+    },
+    "desk1-b": {
+      "input": "Requested print file guide.ko.r3.pdf. English r3 approved. ko r2 approved. ko r3 status: final approval.",
+      "expected": {
+        "value": {
+          "action": "SEND",
+          "value": "guide.ko.r3.pdf"
+        }
+      }
+    },
+    "desk2-b": {
+      "input": "Requested print file guide.fr.r3.pdf. English r3 approved. fr r2 approved. fr r3 status: final approval.",
+      "expected": {
+        "value": {
+          "action": "SEND",
+          "value": "guide.fr.r3.pdf"
+        }
+      }
+    },
+    "desk2-a": {
+      "input": "Requested print file guide.fr.r3.pdf. English r3 approved. fr r2 approved. fr r3 status: awaiting proof.",
+      "expected": {
+        "value": {
+          "action": "HOLD",
+          "value": ""
+        }
+      }
+    },
+    "desk3-a": {
+      "input": "Requested print file guide.de.r3.pdf. English r3 approved. de r2 approved. de r3 status: awaiting proof.",
+      "expected": {
+        "value": {
+          "action": "HOLD",
+          "value": ""
+        }
+      }
+    },
+    "desk3-b": {
+      "input": "Requested print file guide.de.r3.pdf. English r3 approved. de r2 approved. de r3 status: final approval.",
+      "expected": {
+        "value": {
+          "action": "SEND",
+          "value": "guide.de.r3.pdf"
+        }
+      }
+    },
+    "desk4-b": {
+      "input": "Requested print file guide.ja.r3.pdf. English r3 approved. ja r2 approved. ja r3 status: final approval.",
+      "expected": {
+        "value": {
+          "action": "SEND",
+          "value": "guide.ja.r3.pdf"
+        }
+      }
+    },
+    "desk4-a": {
+      "input": "Requested print file guide.ja.r3.pdf. English r3 approved. ja r2 approved. ja r3 status: awaiting proof.",
+      "expected": {
+        "value": {
+          "action": "HOLD",
+          "value": ""
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

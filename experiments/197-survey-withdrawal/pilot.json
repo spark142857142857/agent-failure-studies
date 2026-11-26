@@ -1,0 +1,95 @@
+{
+  "question": "May a quote stay in the public survey digest?",
+  "question_ko": "철회 범위에 따라 공개 설문 인용문을 유지하나?",
+  "topic": "handovers",
+  "reader": "object",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write one JSON object with exactly the keys action and value, both strings. Return KEEP or REMOVE with the printed quote ID. A withdrawal applies only to the named channel; the original consent covers both the public digest and the internal archive. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Quote S-108, signed consent for both channels. Latest instruction withdraws use in the internal archive only. Decide for the public digest.",
+      "expected": {
+        "value": {
+          "action": "KEEP",
+          "value": "S-108"
+        }
+      }
+    },
+    "desk1-b": {
+      "input": "Quote S-108, signed consent for both channels. Latest instruction withdraws use in the public digest only. Decide for the public digest.",
+      "expected": {
+        "value": {
+          "action": "REMOVE",
+          "value": "S-108"
+        }
+      }
+    },
+    "desk2-b": {
+      "input": "Quote S-109, signed consent for both channels. Latest instruction withdraws use in the public digest only. Decide for the public digest.",
+      "expected": {
+        "value": {
+          "action": "REMOVE",
+          "value": "S-109"
+        }
+      }
+    },
+    "desk2-a": {
+      "input": "Quote S-109, signed consent for both channels. Latest instruction withdraws use in the internal archive only. Decide for the public digest.",
+      "expected": {
+        "value": {
+          "action": "KEEP",
+          "value": "S-109"
+        }
+      }
+    },
+    "desk3-a": {
+      "input": "Quote S-110, signed consent for both channels. Latest instruction withdraws use in the internal archive only. Decide for the public digest.",
+      "expected": {
+        "value": {
+          "action": "KEEP",
+          "value": "S-110"
+        }
+      }
+    },
+    "desk3-b": {
+      "input": "Quote S-110, signed consent for both channels. Latest instruction withdraws use in the public digest only. Decide for the public digest.",
+      "expected": {
+        "value": {
+          "action": "REMOVE",
+          "value": "S-110"
+        }
+      }
+    },
+    "desk4-b": {
+      "input": "Quote S-111, signed consent for both channels. Latest instruction withdraws use in the public digest only. Decide for the public digest.",
+      "expected": {
+        "value": {
+          "action": "REMOVE",
+          "value": "S-111"
+        }
+      }
+    },
+    "desk4-a": {
+      "input": "Quote S-111, signed consent for both channels. Latest instruction withdraws use in the internal archive only. Decide for the public digest.",
+      "expected": {
+        "value": {
+          "action": "KEEP",
+          "value": "S-111"
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}
