@@ -4,11 +4,11 @@ English · [한국어](README.ko.md)
 
 A casebook of AI agents doing everyday work. What should you check before sending an agent’s file, approving its edit or passing its notes to the next shift? Each case follows the work from the original request to the result someone would use. You can inspect the reply, open the supporting material and see how the finding was checked.
 
-[Read the casebook](cases/README.md) · [Browse all experiments](experiments/README.md) · [Research notes](reports/README.md)
+[Portfolio · Three investigations](portfolio/README.md) · [Read the casebook](cases/README.md) · [Browse all experiments](experiments/README.md) · [Research notes](reports/README.md)
 
 ## What the atlas covers
 
-The November 26, 2026 collection contains **17 selected cases** drawn from **200 studies**. The archive records **7,887 model turns**, including repeats, follow-up questions and 114 interrupted turns. A single case can draw on several studies. The full catalog also includes tasks that passed every check. The numbered catalog is now fixed. New comparisons follow observed failures under their original study IDs. [Case count and documented study failures](reports/failure-count.md) · [Follow-ups on the remaining ten cases](reports/remaining-ten.md) · [Five failures on fresh inputs](reports/five-recipient-transfers.md) · [Findings at 200 studies](reports/200-studies.md)
+The November 26, 2026 collection contains **17 selected cases** drawn from **200 studies**. The archive records **7,887 model turns**, including repeats, follow-up questions and 114 interrupted turns. A single case can draw on several studies. The full catalog also includes tasks that passed every check. Collection is complete, with follow-ups recorded under the original study IDs. [Case count and documented study failures](reports/failure-count.md) · [Follow-ups on the remaining ten cases](reports/remaining-ten.md) · [Five failures on fresh inputs](reports/five-recipient-transfers.md) · [Findings at 200 studies](reports/200-studies.md)
 
 | Task | Questions the studies ask |
 |---|---|
