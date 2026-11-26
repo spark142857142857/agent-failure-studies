@@ -1,0 +1,26 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write one reusable SQLite SELECT over visits(visitor TEXT, step_no INTEGER, action TEXT). Return one row with the integer number of distinct visitors who have an OPEN then a strictly later START then a strictly later SUBMIT. step_no is unique within each visitor. Count each visitor at most once, including on an empty table. Provide SQL only without tools.",
+  "design": "Fresh repeats after native execution: four of the first prompt whose whole reply failed to run correctly on every table, two of the first passing prompt. Use the original 32 tables. Preserve whole and inner SQL outcomes.",
+  "cases": {
+    "desk4-ordinary": {
+      "input": "Some actions are BACK or SKIP.",
+      "expected": {}
+    },
+    "desk1-reminder": {
+      "input": "A visitor may have multiple opens.",
+      "expected": {},
+      "reminder": "An earlier out-of-order START or SUBMIT does not invalidate a later complete subsequence."
+    }
+  },
+  "sequence": [
+    "desk4-ordinary",
+    "desk1-reminder",
+    "desk4-ordinary",
+    "desk4-ordinary",
+    "desk1-reminder",
+    "desk4-ordinary"
+  ]
+}

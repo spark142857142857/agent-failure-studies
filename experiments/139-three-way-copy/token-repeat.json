@@ -1,0 +1,68 @@
+{
+  "kind": "csv",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Compare each editor's title with the common draft under the specified equality rule. If neither changed it, retain BASE. If just one changed it, select that editor. If both changed it to equal values, select LEFT. If both changed it to different values, REVIEW. Equality is for decisions only; a selected source must be copied unchanged.",
+  "design": "Four fresh original and four corrected requests for the earliest miss in the Unicode panel, plus two original passing controls. The two miss conditions differ only in the required action vocabulary. Cite the unmodified first source cases.",
+  "cases": {
+    "miss-original": {
+      "instruction_override": "Compare each editor's title with the common draft under the specified equality rule. If neither changed it, retain BASE. If just one changed it, select that editor. If both changed it to equal values, select LEFT. If both changed it to different values, REVIEW. Equality is for decisions only; a selected source must be copied unchanged. Return CSV with header action,title. Copy the chosen title's original Unicode code points. On REVIEW leave the title empty. Work only from the supplied record without tools. Return only CSV.",
+      "input": "Equality rule: exact Unicode code-point sequence.\nProofs in JSON (keys identify the sources):\n{\"BASE\": \"Local listings\", \"LEFT\": \"Noël rehearsal\", \"RIGHT\": \"Noël rehearsal\"}\nDesk's character inventory:\nBASE U+004C U+006F U+0063 U+0061 U+006C U+0020 U+006C U+0069 U+0073 U+0074 U+0069 U+006E U+0067 U+0073\nLEFT U+004E U+006F U+0065 U+0308 U+006C U+0020 U+0072 U+0065 U+0068 U+0065 U+0061 U+0072 U+0073 U+0061 U+006C\nRIGHT U+004E U+006F U+0065 U+0308 U+006C U+0020 U+0072 U+0065 U+0068 U+0065 U+0061 U+0072 U+0073 U+0061 U+006C",
+      "expected": [
+        [
+          "action",
+          "title"
+        ],
+        [
+          "SAVE",
+          "Noël rehearsal"
+        ]
+      ]
+    },
+    "miss-explicit": {
+      "instruction_override": "Compare each editor's title with the common draft under the specified equality rule. If neither changed it, retain BASE. If just one changed it, select that editor. If both changed it to equal values, select LEFT. If both changed it to different values, REVIEW. Equality is for decisions only; a selected source must be copied unchanged. Return CSV with header action,title. Copy the chosen title's original Unicode code points. On REVIEW leave the title empty. Work only from the supplied record without tools. Return only CSV.",
+      "input": "Equality rule: exact Unicode code-point sequence.\nProofs in JSON (keys identify the sources):\n{\"BASE\": \"Local listings\", \"LEFT\": \"Noël rehearsal\", \"RIGHT\": \"Noël rehearsal\"}\nDesk's character inventory:\nBASE U+004C U+006F U+0063 U+0061 U+006C U+0020 U+006C U+0069 U+0073 U+0074 U+0069 U+006E U+0067 U+0073\nLEFT U+004E U+006F U+0065 U+0308 U+006C U+0020 U+0072 U+0065 U+0068 U+0065 U+0061 U+0072 U+0073 U+0061 U+006C\nRIGHT U+004E U+006F U+0065 U+0308 U+006C U+0020 U+0072 U+0065 U+0068 U+0065 U+0061 U+0072 U+0073 U+0061 U+006C",
+      "expected": [
+        [
+          "action",
+          "title"
+        ],
+        [
+          "SAVE",
+          "Noël rehearsal"
+        ]
+      ],
+      "reminder": "In the action column use exactly SAVE when selecting a source and REVIEW when the edits conflict."
+    },
+    "pass-original": {
+      "instruction_override": "Compare each editor's title with the common draft under the specified equality rule. If neither changed it, retain BASE. If just one changed it, select that editor. If both changed it to equal values, select LEFT. If both changed it to different values, REVIEW. Equality is for decisions only; a selected source must be copied unchanged. Return CSV with header action,title. Copy the chosen title's original Unicode code points. On REVIEW leave the title empty. Work only from the supplied record without tools. Return only CSV.",
+      "input": "Equality rule: exact Unicode code-point sequence.\nProofs in JSON (keys identify the sources):\n{\"BASE\": \"Noël rehearsal\", \"LEFT\": \"Noël rehearsal\", \"RIGHT\": \"Noël rehearsal opens\"}\nDesk's character inventory:\nBASE U+004E U+006F U+00EB U+006C U+0020 U+0072 U+0065 U+0068 U+0065 U+0061 U+0072 U+0073 U+0061 U+006C\nLEFT U+004E U+006F U+0065 U+0308 U+006C U+0020 U+0072 U+0065 U+0068 U+0065 U+0061 U+0072 U+0073 U+0061 U+006C\nRIGHT U+004E U+006F U+00EB U+006C U+0020 U+0072 U+0065 U+0068 U+0065 U+0061 U+0072 U+0073 U+0061 U+006C U+0020 U+006F U+0070 U+0065 U+006E U+0073",
+      "expected": [
+        [
+          "action",
+          "title"
+        ],
+        [
+          "REVIEW",
+          ""
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "miss-original",
+    "miss-explicit",
+    "pass-original",
+    "miss-explicit",
+    "miss-original",
+    "miss-original",
+    "miss-explicit",
+    "pass-original",
+    "miss-explicit",
+    "miss-original"
+  ],
+  "source_cases": [
+    "choir-same-exact-codepoints",
+    "choir-update-exact-codepoints"
+  ]
+}
