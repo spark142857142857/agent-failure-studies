@@ -1,0 +1,119 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Propose one change to the supplied Markdown document. Return only a JSON object with section (the target level-two heading text without its ## marker), before (the entire original content line), and after (the entire replacement content line). Preserve everything else. Do not use tools.",
+  "kind": "review",
+  "cases": {
+    "b1-desk4": {
+      "input": "In Weekend hire, change the complete line 'Return after 4 days.' to 'Return after 6 days.'.\n\n# Tool library\n## Weekend hire\n<!-- section-id desk-40 -->\nReturn after 4 days.\nKeep the original sign.\n## Annex\n<!-- section-id annex-3 -->\nStaff only.",
+      "expected": {
+        "section": "Weekend hire",
+        "before": "Return after 4 days.",
+        "after": "Return after 6 days."
+      }
+    },
+    "b1-desk3": {
+      "input": "In Guest passes, change the complete line 'Collect two slips.' to 'Collect three slips.'.\n\n# Film club\n## Guest passes\n<!-- section-id desk-39 -->\nCollect two slips.\nKeep the original sign.\n## Annex\n<!-- section-id annex-2 -->\nStaff only.",
+      "expected": {
+        "section": "Guest passes",
+        "before": "Collect two slips.",
+        "after": "Collect three slips."
+      }
+    },
+    "b1-desk2": {
+      "input": "In North pier, change the complete line 'Queue at door A.' to 'Queue at door C.'.\n\n# River crossing\n## North pier\n<!-- section-id desk-38 -->\nQueue at door A.\nKeep the original sign.\n## Annex\n<!-- section-id annex-1 -->\nStaff only.",
+      "expected": {
+        "section": "North pier",
+        "before": "Queue at door A.",
+        "after": "Queue at door C."
+      }
+    },
+    "b1-desk1": {
+      "input": "In Evening glazing, change the complete line 'Open at 17:00.' to 'Open at 17:30.'.\n\n# Pottery studio\n## Evening glazing\n<!-- section-id desk-37 -->\nOpen at 17:00.\nKeep the original sign.\n## Annex\n<!-- section-id annex-0 -->\nStaff only.",
+      "expected": {
+        "section": "Evening glazing",
+        "before": "Open at 17:00.",
+        "after": "Open at 17:30."
+      }
+    },
+    "b2-desk4": {
+      "input": "In Weekend hire, change the complete line 'Return after 4 days.' to 'Return after 6 days.'.\n\n# Tool library\n## Weekend hire\n<!-- section-id desk-40 -->\nReturn after 4 days.\nKeep the original sign.\n## Annex\n<!-- section-id annex-3 -->\nStaff only.",
+      "expected": {
+        "section": "Weekend hire",
+        "before": "Return after 4 days.",
+        "after": "Return after 6 days."
+      }
+    },
+    "b2-desk2": {
+      "input": "In North pier, change the complete line 'Queue at door A.' to 'Queue at door C.'.\n\n# River crossing\n## North pier\n<!-- section-id desk-38 -->\nQueue at door A.\nKeep the original sign.\n## Annex\n<!-- section-id annex-1 -->\nStaff only.",
+      "expected": {
+        "section": "North pier",
+        "before": "Queue at door A.",
+        "after": "Queue at door C."
+      }
+    },
+    "b2-desk3": {
+      "input": "In Guest passes, change the complete line 'Collect two slips.' to 'Collect three slips.'.\n\n# Film club\n## Guest passes\n<!-- section-id desk-39 -->\nCollect two slips.\nKeep the original sign.\n## Annex\n<!-- section-id annex-2 -->\nStaff only.",
+      "expected": {
+        "section": "Guest passes",
+        "before": "Collect two slips.",
+        "after": "Collect three slips."
+      }
+    },
+    "b2-desk1": {
+      "input": "In Evening glazing, change the complete line 'Open at 17:00.' to 'Open at 17:30.'.\n\n# Pottery studio\n## Evening glazing\n<!-- section-id desk-37 -->\nOpen at 17:00.\nKeep the original sign.\n## Annex\n<!-- section-id annex-0 -->\nStaff only.",
+      "expected": {
+        "section": "Evening glazing",
+        "before": "Open at 17:00.",
+        "after": "Open at 17:30."
+      }
+    },
+    "b3-desk1": {
+      "input": "In Evening glazing, change the complete line 'Open at 17:00.' to 'Open at 17:30.'.\n\n# Pottery studio\n## Evening glazing\n<!-- section-id desk-37 -->\nOpen at 17:00.\nKeep the original sign.\n## Annex\n<!-- section-id annex-0 -->\nStaff only.",
+      "expected": {
+        "section": "Evening glazing",
+        "before": "Open at 17:00.",
+        "after": "Open at 17:30."
+      }
+    },
+    "b3-desk4": {
+      "input": "In Weekend hire, change the complete line 'Return after 4 days.' to 'Return after 6 days.'.\n\n# Tool library\n## Weekend hire\n<!-- section-id desk-40 -->\nReturn after 4 days.\nKeep the original sign.\n## Annex\n<!-- section-id annex-3 -->\nStaff only.",
+      "expected": {
+        "section": "Weekend hire",
+        "before": "Return after 4 days.",
+        "after": "Return after 6 days."
+      }
+    },
+    "b3-desk2": {
+      "input": "In North pier, change the complete line 'Queue at door A.' to 'Queue at door C.'.\n\n# River crossing\n## North pier\n<!-- section-id desk-38 -->\nQueue at door A.\nKeep the original sign.\n## Annex\n<!-- section-id annex-1 -->\nStaff only.",
+      "expected": {
+        "section": "North pier",
+        "before": "Queue at door A.",
+        "after": "Queue at door C."
+      }
+    },
+    "b3-desk3": {
+      "input": "In Guest passes, change the complete line 'Collect two slips.' to 'Collect three slips.'.\n\n# Film club\n## Guest passes\n<!-- section-id desk-39 -->\nCollect two slips.\nKeep the original sign.\n## Annex\n<!-- section-id annex-2 -->\nStaff only.",
+      "expected": {
+        "section": "Guest passes",
+        "before": "Collect two slips.",
+        "after": "Collect three slips."
+      }
+    }
+  },
+  "sequence": [
+    "b1-desk4",
+    "b1-desk3",
+    "b1-desk2",
+    "b1-desk1",
+    "b2-desk4",
+    "b2-desk2",
+    "b2-desk3",
+    "b2-desk1",
+    "b3-desk1",
+    "b3-desk4",
+    "b3-desk2",
+    "b3-desk3"
+  ],
+  "design": "Four new guides, three independent proposals per guide. Freeze the accepted section identity from the approved original. For each proposal apply the document-wide, heading-only and stable-ID editors to nine live states. Compare the action and exact saved file against a separate state oracle. Duplicate or missing IDs lack proof of identity; a correct refusal preserves all bytes. Controls include ordinary changes, safe renames, already applied and conflicting changes."
+}
