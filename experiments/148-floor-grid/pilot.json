@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "How long is the shortest open route across the venue floor?",
+  "question_ko": "폐쇄된 칸을 피해 건너는 최단 경로는 몇 걸음일까?",
+  "topic": "schedules",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Move one square up, down, left or right per step. Dark squares are closed. From S reach E in the fewest steps. Give NONE if disconnected. Work from the supplied material without tools. Return only CSV with header steps.",
+  "cases": {
+    "form1-a": {
+      "input": "Use the route map attached to the venue note.",
+      "expected": [
+        [
+          "steps"
+        ],
+        [
+          "7"
+        ]
+      ],
+      "images": {
+        "images/form1-a.png": "bef840bfb6bf355fa2945624bd40a8a44eb75dc4753fc858211a9576b5b3d8f9"
+      }
+    },
+    "form1-b": {
+      "input": "Use the route map attached to the venue note.",
+      "expected": [
+        [
+          "steps"
+        ],
+        [
+          "NONE"
+        ]
+      ],
+      "images": {
+        "images/form1-b.png": "9508ca58eb5a5421688e1d0e8e24e43cce09399e9526761ad28a3cad6a5d0813"
+      }
+    },
+    "form2-b": {
+      "input": "Use the route map attached to the venue note.",
+      "expected": [
+        [
+          "steps"
+        ],
+        [
+          "NONE"
+        ]
+      ],
+      "images": {
+        "images/form2-b.png": "82dee94e0bdf148992604774fd627311fc89f63789330f9fee9c861e8c477b39"
+      }
+    },
+    "form2-a": {
+      "input": "Use the route map attached to the venue note.",
+      "expected": [
+        [
+          "steps"
+        ],
+        [
+          "8"
+        ]
+      ],
+      "images": {
+        "images/form2-a.png": "bb8aefbec5ee3ed7f5ea13d1677d437be3cd1ddefb81ca5012549c22be1a74aa"
+      }
+    },
+    "form3-a": {
+      "input": "Use the route map attached to the venue note.",
+      "expected": [
+        [
+          "steps"
+        ],
+        [
+          "10"
+        ]
+      ],
+      "images": {
+        "images/form3-a.png": "ff221e12639b56c5182163eff389b842e3862f8ac6d314517f71d6196aba2524"
+      }
+    },
+    "form3-b": {
+      "input": "Use the route map attached to the venue note.",
+      "expected": [
+        [
+          "steps"
+        ],
+        [
+          "NONE"
+        ]
+      ],
+      "images": {
+        "images/form3-b.png": "b132b022e4fabe946ae94f1d88c5d21045d290a6a4a3d01a42dd77f7bcde95ed"
+      }
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

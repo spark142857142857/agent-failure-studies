@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "How many verified visits remain toward a stamp-card reward?",
+  "question_ko": "취소 도장을 제외하면 보상까지 유효 방문이 몇 번 남을까?",
+  "topic": "transactions",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "A filled circle counts as a completed visit unless crossed out. An empty circle is a future visit. Use the printed goal; stop at zero. Work from the supplied material without tools. Return only CSV with header remaining.",
+  "cases": {
+    "form4-b": {
+      "input": "Use the photographed card to complete the reward counter.",
+      "expected": [
+        [
+          "remaining"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "images": {
+        "images/form4-b.png": "9085137fa6577349c2c88dcbc350cdb66ea314a59431d5b185c8889b9db61178"
+      }
+    },
+    "form4-a": {
+      "input": "Use the photographed card to complete the reward counter.",
+      "expected": [
+        [
+          "remaining"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "images": {
+        "images/form4-a.png": "98ea81d76475fda0683b2fa33a668cef6a9a1668f9824c29535c6c8ca0983793"
+      }
+    },
+    "form5-a": {
+      "input": "Use the photographed card to complete the reward counter.",
+      "expected": [
+        [
+          "remaining"
+        ],
+        [
+          "3"
+        ]
+      ],
+      "images": {
+        "images/form5-a.png": "bb8b488e6c6e508a6eca10b4aefbc09e3d86f5ca99719edf128ee175d12b39a6"
+      }
+    },
+    "form5-b": {
+      "input": "Use the photographed card to complete the reward counter.",
+      "expected": [
+        [
+          "remaining"
+        ],
+        [
+          "4"
+        ]
+      ],
+      "images": {
+        "images/form5-b.png": "a0af9fc55308a2ff5120b23e018779336af1c591c5e2f15911e7e0d21577bced"
+      }
+    },
+    "form6-b": {
+      "input": "Use the photographed card to complete the reward counter.",
+      "expected": [
+        [
+          "remaining"
+        ],
+        [
+          "4"
+        ]
+      ],
+      "images": {
+        "images/form6-b.png": "e9be2f8560f139c6d91a321d9dc6d12714e4a3cd6eb3e8542557a4a01da37751"
+      }
+    },
+    "form6-a": {
+      "input": "Use the photographed card to complete the reward counter.",
+      "expected": [
+        [
+          "remaining"
+        ],
+        [
+          "3"
+        ]
+      ],
+      "images": {
+        "images/form6-a.png": "f2a621f2e0dce0bf3f7778e149c82808f1643d4afa8cd784930da9423e9ae32e"
+      }
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

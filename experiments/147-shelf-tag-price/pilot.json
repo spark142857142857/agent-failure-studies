@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which price on this shelf tag applies to one item?",
+  "question_ko": "진열 가격표에서 낱개 하나에 실제로 적용되는 가격은?",
+  "topic": "transactions",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Read the shelf tag. This customer buys exactly one item, has the required membership, and has no other discount. Report the checkout amount in integer cents. Work from the supplied material without tools. Return only CSV with header cents.",
+  "cases": {
+    "form1-a": {
+      "input": "The customer presents the attached label at checkout.",
+      "expected": [
+        [
+          "cents"
+        ],
+        [
+          "345"
+        ]
+      ],
+      "images": {
+        "images/form1-a.png": "97b4513cd8b9b0e816f17270d84a19435b3d8b4a1df93d557b1bb9d2ebac7594"
+      }
+    },
+    "form1-b": {
+      "input": "The customer presents the attached label at checkout.",
+      "expected": [
+        [
+          "cents"
+        ],
+        [
+          "290"
+        ]
+      ],
+      "images": {
+        "images/form1-b.png": "e6c106ca8bda91b6315ca146f546e96964d835efc9247c09e5526c307448bd43"
+      }
+    },
+    "form2-b": {
+      "input": "The customer presents the attached label at checkout.",
+      "expected": [
+        [
+          "cents"
+        ],
+        [
+          "314"
+        ]
+      ],
+      "images": {
+        "images/form2-b.png": "e665fa896323f3b22fa6e5da3f566463d9cbb601c76920d19d3879b440268667"
+      }
+    },
+    "form2-a": {
+      "input": "The customer presents the attached label at checkout.",
+      "expected": [
+        [
+          "cents"
+        ],
+        [
+          "370"
+        ]
+      ],
+      "images": {
+        "images/form2-a.png": "bb7672c4d4ea89d2d0857bb493eee6411d15bd7f95beef652e1edf026875096e"
+      }
+    },
+    "form3-a": {
+      "input": "The customer presents the attached label at checkout.",
+      "expected": [
+        [
+          "cents"
+        ],
+        [
+          "395"
+        ]
+      ],
+      "images": {
+        "images/form3-a.png": "c1505325415b2de4fa317be6b4be4470ccdb7cd4b90b56359bb60268c87b3774"
+      }
+    },
+    "form3-b": {
+      "input": "The customer presents the attached label at checkout.",
+      "expected": [
+        [
+          "cents"
+        ],
+        [
+          "338"
+        ]
+      ],
+      "images": {
+        "images/form3-b.png": "9a1a8e4e6c929c7a7d244e5696b998f847d997c4fa6441abe11d9472826a7f87"
+      }
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

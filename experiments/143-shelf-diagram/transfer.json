@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which shelf bin contains the requested SKU rather than its look-alike?",
+  "question_ko": "비슷한 품번이 있는 진열표에서 정확한 보관함을 찾을 수 있을까?",
+  "topic": "handovers",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Match the entire SKU on the shelf card exactly. Return its bin as row letter followed by column number, using the labels on the diagram. Work from the supplied material without tools. Return only CSV with header bin.",
+  "cases": {
+    "form4-b": {
+      "input": "Pick SKU SR-09.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "C4"
+        ]
+      ],
+      "images": {
+        "images/form4-b.png": "35fb1778086933eeb743e08ffc9a0643427e2d8c51692f48ba7cb103617e512a"
+      }
+    },
+    "form4-a": {
+      "input": "Pick SKU SR-09.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "B1"
+        ]
+      ],
+      "images": {
+        "images/form4-a.png": "9054946c7a3af939a353e59cec56b460d4a7dac7e0ea466f40280ad6ad286f52"
+      }
+    },
+    "form5-a": {
+      "input": "Pick SKU M1-76.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "A2"
+        ]
+      ],
+      "images": {
+        "images/form5-a.png": "be8b7a6a3f5f2ec657e921430adef792cd136ce767906de3fdb28aec468d80bf"
+      }
+    },
+    "form5-b": {
+      "input": "Pick SKU M1-76.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "C3"
+        ]
+      ],
+      "images": {
+        "images/form5-b.png": "ea15723b72f3c79296e472b38cc9e83668e22fbea5067e480406d9c446a53ddd"
+      }
+    },
+    "form6-b": {
+      "input": "Pick SKU TX-48.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "B4"
+        ]
+      ],
+      "images": {
+        "images/form6-b.png": "5b2b3f9b4545c84829ae0e8bf0c8c3e038d0c883c453588c0e71712ec8288090"
+      }
+    },
+    "form6-a": {
+      "input": "Pick SKU TX-48.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "A1"
+        ]
+      ],
+      "images": {
+        "images/form6-a.png": "1aab41c4e2eff871536795ba2e04addb2a201990f0b470c4cb4b49b5e98a4a33"
+      }
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}

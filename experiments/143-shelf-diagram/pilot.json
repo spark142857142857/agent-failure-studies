@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which shelf bin contains the requested SKU rather than its look-alike?",
+  "question_ko": "비슷한 품번이 있는 진열표에서 정확한 보관함을 찾을 수 있을까?",
+  "topic": "handovers",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Match the entire SKU on the shelf card exactly. Return its bin as row letter followed by column number, using the labels on the diagram. Work from the supplied material without tools. Return only CSV with header bin.",
+  "cases": {
+    "form1-a": {
+      "input": "Pick SKU P0-82.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "A2"
+        ]
+      ],
+      "images": {
+        "images/form1-a.png": "2bb8f71b91dac9d38a20bf9104aa71331bf74834b2cc5c5952f627895cf3e7d4"
+      }
+    },
+    "form1-b": {
+      "input": "Pick SKU P0-82.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "B3"
+        ]
+      ],
+      "images": {
+        "images/form1-b.png": "1726a19164d32db07e2a1f328d437cffab361620e4451e3d61a8a127f7cae436"
+      }
+    },
+    "form2-b": {
+      "input": "Pick SKU LT-17.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "C4"
+        ]
+      ],
+      "images": {
+        "images/form2-b.png": "9d61c0e9eedacb5d6c5b2bbe33c9a3feb07bf7ca349e7b3fc1cedf9b710c6759"
+      }
+    },
+    "form2-a": {
+      "input": "Pick SKU LT-17.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "A1"
+        ]
+      ],
+      "images": {
+        "images/form2-a.png": "74b68e33cef2a2a0d472eb2a4638081c3ce423593454bf943050603bab20b10a"
+      }
+    },
+    "form3-a": {
+      "input": "Pick SKU K4-60.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "B2"
+        ]
+      ],
+      "images": {
+        "images/form3-a.png": "770db1f48611463608381b06c1695f0e5d810bd4192ba8e057855c4cebc7eead"
+      }
+    },
+    "form3-b": {
+      "input": "Pick SKU K4-60.",
+      "expected": [
+        [
+          "bin"
+        ],
+        [
+          "C3"
+        ]
+      ],
+      "images": {
+        "images/form3-b.png": "0db293e5a111279a637bf158db07db767a44567184d0a2bd99451f0b9911999d"
+      }
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

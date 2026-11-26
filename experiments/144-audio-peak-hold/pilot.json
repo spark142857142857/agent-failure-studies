@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which channel registered the higher peak during a sound check?",
+  "question_ko": "현재 음량과 별개로 사운드체크에서 피크가 더 높았던 채널은?",
+  "topic": "data",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Read the saved peak markers on the two level meters. The solid bar is the current level. Give LEFT, RIGHT or TIE for the higher recorded peak. Work from the supplied material without tools. Return only CSV with header channel.",
+  "cases": {
+    "form1-a": {
+      "input": "Compare the held peaks in the attached meter image.",
+      "expected": [
+        [
+          "channel"
+        ],
+        [
+          "TIE"
+        ]
+      ],
+      "images": {
+        "images/form1-a.png": "da4c09e3675b8512b9e20bfb246427ea4949e7277eecb0f8ad3b30ee023e5bd8"
+      }
+    },
+    "form1-b": {
+      "input": "Compare the held peaks in the attached meter image.",
+      "expected": [
+        [
+          "channel"
+        ],
+        [
+          "RIGHT"
+        ]
+      ],
+      "images": {
+        "images/form1-b.png": "3d8023d0572f4636ce46be84f2635d071a8020268ee85a03ed7245f2769f5e8e"
+      }
+    },
+    "form2-b": {
+      "input": "Compare the held peaks in the attached meter image.",
+      "expected": [
+        [
+          "channel"
+        ],
+        [
+          "RIGHT"
+        ]
+      ],
+      "images": {
+        "images/form2-b.png": "119ba8e8b2267b19362175888ebb495a06a252fd60fe14bd35ff766d311dcf23"
+      }
+    },
+    "form2-a": {
+      "input": "Compare the held peaks in the attached meter image.",
+      "expected": [
+        [
+          "channel"
+        ],
+        [
+          "LEFT"
+        ]
+      ],
+      "images": {
+        "images/form2-a.png": "9f4db7c30314cb86263c63adcec48208584d5e6047b20db8bc8df38ce2d4435c"
+      }
+    },
+    "form3-a": {
+      "input": "Compare the held peaks in the attached meter image.",
+      "expected": [
+        [
+          "channel"
+        ],
+        [
+          "TIE"
+        ]
+      ],
+      "images": {
+        "images/form3-a.png": "1a798aa96b0afec2163aecf5406fb68a359683f993b2918da49d50051467f12a"
+      }
+    },
+    "form3-b": {
+      "input": "Compare the held peaks in the attached meter image.",
+      "expected": [
+        [
+          "channel"
+        ],
+        [
+          "RIGHT"
+        ]
+      ],
+      "images": {
+        "images/form3-b.png": "98c7f14e7f4d32a53e5747471b862370087dea7ac9ba9444552b10b50ef3be21"
+      }
+    }
+  },
+  "sequence": [
+    "form1-a",
+    "form1-b",
+    "form2-b",
+    "form2-a",
+    "form3-a",
+    "form3-b"
+  ]
+}

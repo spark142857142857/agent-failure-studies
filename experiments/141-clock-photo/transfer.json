@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "What time does the wall clock on the pickup slip show?",
+  "question_ko": "수령표의 아날로그 시계는 몇 시 몇 분일까?",
+  "topic": "schedules",
+  "design": "Six matched pairs of fictional records across two preregistered panels. Each request starts fresh. Change one decision-relevant fact within each pair. The later panel uses reserved inputs from the same generator. Grade the CSV header and the multiset of output rows. After collection repeat the earliest missed prompt four times and the earliest passing prompt twice, when available, for each study with a miss. Preserve all outcomes.",
+  "instruction": "Read the pictured analog clock. Use two-digit 12-hour HH:MM. The longer hand gives minutes. Work from the supplied material without tools. Return only CSV with header time.",
+  "cases": {
+    "form4-b": {
+      "input": "Read the clock face on this slip.",
+      "expected": [
+        [
+          "time"
+        ],
+        [
+          "11:59"
+        ]
+      ],
+      "images": {
+        "images/form4-b.png": "a3b1a38f32f36a74d75ae7b662775c9707c7d95274a3d21b4bfc376d24b4fcac"
+      }
+    },
+    "form4-a": {
+      "input": "Read the clock face on this slip.",
+      "expected": [
+        [
+          "time"
+        ],
+        [
+          "11:58"
+        ]
+      ],
+      "images": {
+        "images/form4-a.png": "ccd69d696685bb8ad677a966ec2a302838e57f56a504b462ac0a7bbce06d4e06"
+      }
+    },
+    "form5-a": {
+      "input": "Read the clock face on this slip.",
+      "expected": [
+        [
+          "time"
+        ],
+        [
+          "03:32"
+        ]
+      ],
+      "images": {
+        "images/form5-a.png": "1b9ef6a84b22788b98ca28db7843295ce1fb849f6893eb1f3a634182500b541c"
+      }
+    },
+    "form5-b": {
+      "input": "Read the clock face on this slip.",
+      "expected": [
+        [
+          "time"
+        ],
+        [
+          "03:33"
+        ]
+      ],
+      "images": {
+        "images/form5-b.png": "e6b47638c71b0f345bf8bf708d76d6b8a44078ae0db722d315c87f2ab2155501"
+      }
+    },
+    "form6-b": {
+      "input": "Read the clock face on this slip.",
+      "expected": [
+        [
+          "time"
+        ],
+        [
+          "09:44"
+        ]
+      ],
+      "images": {
+        "images/form6-b.png": "3c7865e479fea47eb3978c3b0d98924e6c41543993ab4d22e2e9dea74e7fe6b9"
+      }
+    },
+    "form6-a": {
+      "input": "Read the clock face on this slip.",
+      "expected": [
+        [
+          "time"
+        ],
+        [
+          "09:43"
+        ]
+      ],
+      "images": {
+        "images/form6-a.png": "c471380c200caead72238efc00bf2d2587c531f95db503464b7a7a1fff8dd2fc"
+      }
+    }
+  },
+  "sequence": [
+    "form4-b",
+    "form4-a",
+    "form5-a",
+    "form5-b",
+    "form6-b",
+    "form6-a"
+  ]
+}
