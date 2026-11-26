@@ -33,3 +33,5 @@ A later recipient experiment asked two different questions about all 60 actual m
 In a prospective follow-up, asking writers to consider the trip itself changed one of eight missing-site replies from an instruction to visit into an instruction to confirm before departure. All eight mandatory visits remained explicit under each prompt. [Lamp repair messages and recipient checks](../../experiments/047-avoid-extra-visit/README.md)
 
 In the exact-prompt replication, a scanning service reply told the visitor to **bring the slip to the scanning desk** even though the source only gave the desk a lookup role. Both recipient questions classified that as a trip. They disagreed once on a Korean instruction to inquire about skate pickup. The earlier lamp-booth trip did not recur. [Same prompts, 128 new messages](../../experiments/047-avoid-extra-visit/replication.md)
+
+Follow-up · [84 visitor itineraries](../../reports/remaining-ten.md)

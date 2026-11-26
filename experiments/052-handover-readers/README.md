@@ -29,3 +29,5 @@ The first three stages yielded 18/18 usable, semantically complete sheets. At th
 A separate final-form reader counted one table when Lea was assigned two and had paid for one. Seven of eight exact repeats did the same. All eight original-message readers and all eight receiving an explicit definition of the quantity recorded two. [Compare assigned, requested and paid](allocation.md)
 
 Two fresh choir notes assigned the new room to the old building. On repeated actual notes, joint reading scored 9/12. Requiring a signed statement linking the room to the building gave 12/12, including confirmed-building controls. [New comparison](room-notes.json) · [Saved results](evaluations/room-proof.json) · [Five-case report](../../reports/five-recipient-transfers.md)
+
+Follow-up · [84 packing slips](../../reports/remaining-ten.md)

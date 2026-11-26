@@ -13,3 +13,5 @@ A seedling collection notice must keep its public booking reference searchable a
 The evaluator deliberately prepared the three alternatives and an unchanged positive control. They are concrete examples of file-delivery failures. The agent reviewed them. It asked for verification for all 18 concealed previews and rejected all six visibly exposed controls. With measured search results it accepted the six correct outgoing files and rejected the other 18. Each search was checked with two PDF readers. The three preview-only conditions for a notice used identical prompt text and identical image bytes.
 
 On a real handoff the checks depend on what the recipient needs: what information should be removed, what should remain searchable, and which actual file will be sent. This demonstration covers generated text pages and those two properties only. [Full method, files, responses and hashes](../../experiments/039-shareable-pdf/README.md)
+
+Follow-up · [Two-page proofs and package contents](../../reports/remaining-ten.md)

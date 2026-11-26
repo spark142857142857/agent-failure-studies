@@ -22,3 +22,5 @@ All 30 judgments gave both the correct disposition and published value. With a m
 For the survey, 25 of 125 invitations bounced and 60 completed. The delivery-based rate was 60/100. The comparison sheet’s 48% used all invitations. In the entry-time example the volunteer briefing was a real time in the source, but did not establish the pass-holder entry time.
 
 [All 30 responses](runs/pilot) · [Paired-condition and field checks](verify_keys.py) · [Original land-area reference conflict](../../cases/land-area/README.md)
+
+Follow-up · [Six places in the Census Gazetteer](../../reports/remaining-ten.md)

@@ -17,3 +17,5 @@ The pilot and transfer panels each used three input pairs. Transfer inputs were 
 [First condition](runs/pilot/01-form1-a/response.txt) · [Matched condition](runs/pilot/02-form1-b/response.txt) · [Fixture and answer-key source](../series-101-150/service_desks.py)
 
 The original key accepted only T1 at the final interchange. T1 and T2 were both boardable at the earliest departure time. The audit preserves the original score alongside the admissible services. [Timetable audit](evaluations/transfer.json) · [Casebook entry](../../cases/unstated-scoring-rule/README.md)
+
+Follow-up · [Tie-breaks across 48 selections](../../reports/remaining-ten.md)

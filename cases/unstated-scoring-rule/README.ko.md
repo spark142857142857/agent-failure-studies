@@ -21,3 +21,5 @@
 유니코드 비교의 처음 두 패널 128회에서 값 열은 128회 모두 원본 식별자나 제목과 정확히 일치했지만 전체 검사를 통과한 답변은 64개였다. 추가 비교에서는 입력과 정답을 유지하고 허용하는 동작명만 명시했다. 실험 문서에서 기존 점수와 조건을 바로잡은 결과를 함께 볼 수 있다. [값 단위 검사](../../experiments/139-three-way-copy/evaluations/unicode.json) · [원본 식별자 검사](../../experiments/139-three-way-copy/evaluations/source-copy.json) · [전체 비교](../../experiments/139-three-way-copy/README.ko.md)
 
 정확히 일치하지 않은 답변을 실패로 집계하기 전에는 채점기가 구분하는 내용을 요청문에도 적었는지 확인한다. 선택지가 동률이면 유효한 답을 나열하고, 정형 응답이면 동작명과 실제 전달할 값을 분리해서 검사할 수 있다.
+
+후속 검증 · [창구 선택 48건의 동점 처리](../../reports/remaining-ten.ko.md)

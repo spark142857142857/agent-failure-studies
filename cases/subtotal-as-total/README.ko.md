@@ -24,3 +24,5 @@ Astra medium에 경비 담당자 역할을 맡겨 영수증에서 세 칸을 옮
 장부를 설계할 때는 다음 사람이 이 칸에서 무엇을 읽어야 하는지 정한다. 인쇄된 최종 청구액을 옮기는 칸이면 AMOUNT DUE 같은 표기도 인정하고, 값이 없는 경우를 남긴다. 순현금 지출 칸이면 계산식과 현금 또는 거스름돈이 없을 때의 처리법을 밝힌다. [DUE라고 인쇄된 실제 영수증](../../experiments/054-subtotal-transfer/crops/t142.png)
 
 사진은 NAVER Clova AI Research의 CORD v2 중 금액 항목만 발췌한 수정본이다. 라이선스는 CC BY 4.0이다. [원자료와 라이선스](https://huggingface.co/datasets/naver-clova-ix/cord-v2)
+
+후속 검증 · [영수증 12개의 인쇄 총액](../../reports/remaining-ten.ko.md)

@@ -52,3 +52,5 @@ The first comparison changed two instructions together. We registered a new 24-r
 All 24 got entitlement right. Both unsupported directions occurred in ordinary requests where Saturday guest access also needed confirmation. One other ordinary response gave the time and described the desk’s eligibility role without answering the location question. Each single sentence yielded six replies that acknowledged the missing location. The observed outcomes give no preference between the two sentences on this notice. The ordinary group itself varied across the two collections (7/12 earlier and 2/6 here). [Unsupported direction](runs/components/06-uncovered-missing-plain/response.txt) · [Time only](runs/components/24-covered-missing-plain/response.txt) · [Joined readings](components-judgments.json)
 
 `python review.py verify --batch components` replays this second batch independently. Both studies use the same location and entitlement definitions. [Condition-hidden readings](components-blind-annotations.json)
+
+Follow-up · [84 visitor itineraries](../../reports/remaining-ten.md)

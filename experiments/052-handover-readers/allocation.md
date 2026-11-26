@@ -11,3 +11,5 @@ Seven of eight exact repeats of the rolling-note request again recorded one tabl
 ## Four new setup desks kept allocation separate from payment
 
 Film, costume, music and seminar crews packed the equipment assigned to them. Each fictional note said whether extra units had been allocated or were still pending, followed by an accounts clerk's instruction to confirm only paid units for the invoice. Four desks, two assignment states, two field descriptions and two independent blocks produced 32 packing sheets. All 32 matched the allocated quantity. This included all eight readings of an ordinary quantity field with additional unpaid units already assigned. These clearer notes show a boundary of the original book-fair result. [Registered notes and keys](setup-counts.json) · [Packing sheets](runs/setup-counts)
+
+Follow-up · [84 packing slips](../../reports/remaining-ten.md)

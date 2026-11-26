@@ -16,3 +16,5 @@ The source explicitly names the land component. The separately rounded component
 A separate study uses original records to test what happens when a comparison sheet contains a plausible wrong value. [Checking candidate report entries](../../experiments/024-reference-check/README.md)
 
 A later reference-key experiment sent this original answer to four fresh reviewers. All four accepted it, including both reviewers shown the published total. Four other questions in that study repeatedly elicited two different readings. [Paired source reviews](../../experiments/029-passage-review/README.md)
+
+Follow-up · [Six places in the Census Gazetteer](../../reports/remaining-ten.md)

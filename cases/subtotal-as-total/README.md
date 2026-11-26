@@ -24,3 +24,5 @@ When 250 and 558 were each repeated three times with the original request, all s
 For a form someone else will use, specify what the cell records. If it records an amount printed under a final-charge label, accept equivalents such as AMOUNT DUE and leave a missing field empty. If it records net cash paid, define the subtraction and how to handle a missing operand. [Printed final charge under DUE](../../experiments/054-subtotal-transfer/crops/t142.png)
 
 Images are modified monetary excerpts from NAVER Clova AI Research's CORD v2, CC BY 4.0. [Source and license](https://huggingface.co/datasets/naver-clova-ix/cord-v2)
+
+Follow-up · [Printed totals on twelve slips](../../reports/remaining-ten.md)

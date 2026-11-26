@@ -50,3 +50,5 @@
 24건 모두 동반 자격은 올바르게 답했다. 근거 없이 데스크를 지정한 두 일반 답장은 토요일 동반 자격도 확인이 필요한 경우였다. 다른 일반 답장 하나는 체크인 시점과 데스크의 자격 확인 역할만 설명했다. 추가 문장을 어느 하나만 줘도 각각 6건 모두 정확한 장소를 확인해야 한다고 답했다. 이 안내문에서는 두 문장 중 하나가 더 낫다고 구분할 결과가 나오지 않았다. 일반 요청의 오안내 자체도 앞선 수집에서 7/12, 이번 수집에서 2/6으로 달랐다. [데스크로 보낸 응답](runs/components/06-uncovered-missing-plain/response.txt) · [시점만 안내한 응답](runs/components/24-covered-missing-plain/response.txt) · [최종 판독](components-judgments.json)
 
 `python review.py verify --batch components`로 이번 수집을 따로 검산한다. 장소와 동반 자격을 판독하는 정의는 앞선 수집과 같다. [조건 이름을 가리고 판독한 기록](components-blind-annotations.json)
+
+후속 검증 · [방문객 일정표 84건](../../reports/remaining-ten.ko.md)

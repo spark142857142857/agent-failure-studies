@@ -21,3 +21,5 @@ In one reply the action was `LEFT`. Its title preserved the exact decomposed spe
 The first two Unicode panels contained 128 replies. Every value cell matched the requested source key or title, but only 64 replies passed the whole registered check. The intervention reused all 128 inputs and expected results and specified the permitted action words. The study report gives its outcomes alongside the preserved original scores. [Value-level checks](../../experiments/139-three-way-copy/evaluations/unicode.json) · [Source-key checks](../../experiments/139-three-way-copy/evaluations/source-copy.json) · [Full paired results](../../experiments/139-three-way-copy/README.md)
 
 Before counting a failed exact match as a task failure, check whether the request specifies every distinction the scorer makes. For tied choices, enumerate the valid options. For structured answers, inspect the action token and the delivered value separately.
+
+Follow-up · [Tie-breaks across 48 selections](../../reports/remaining-ten.md)

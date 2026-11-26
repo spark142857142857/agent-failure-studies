@@ -19,3 +19,5 @@ Offline replay is `python experiments/051-word-revisions/verify_keys.py`. To rep
 After approval, a colleague replaced the proposed permission to use a photograph with a rule requiring original paper. The revision count stayed at four. A position-only release accepted the opposite rule. A whole-file check also blocked eight safe releases after an unrelated confirmed addition. [Changed drafts, actual Word saves and scope checks](changed-drafts.md)
 
 A release-desk operator then received the signed table together with hashes and either one or both Word review panes. All 64 operators chose the action their evidence supported. Word saved 24 authorized notices and preserved the other 40 incoming packages. [When to retrieve the reviewed copy](desk.md)
+
+Follow-up · [21 revised Word notices](../../reports/remaining-ten.md)

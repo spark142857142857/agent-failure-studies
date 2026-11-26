@@ -17,3 +17,5 @@ The transfer uses four new mixed-consent rosters. For each of 32 deliveries the 
 | Stored | 32/32 | 0/20 | 0/12 |
 
 Paired over the same 32 files, the stored-row listing corrected 1 procedure-only decisions and changed 0 correct procedure-only decisions to errors. [All transfer judgments](evaluations/transfer.json)
+
+Follow-up · [Release decisions on eighteen saved workbooks](../../reports/remaining-ten.md)

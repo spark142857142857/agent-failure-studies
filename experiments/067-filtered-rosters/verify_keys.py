@@ -58,7 +58,9 @@ def main():
         else:
             continue
         assert audit[file.stem]["stored"]==rows,file
-    batches=[args.batch] if args.batch else sorted(p.name for p in (ROOT/"runs").iterdir())
+    # These batches use rosters.json. Later workbooks have their own saved-file
+    # inventories and are reconciled in remaining-cases/verify.py.
+    batches=[args.batch] if args.batch else ["pilot","repeat","transfer"]
     for batch in batches:
         plan=json.loads((ROOT/(batch+".json")).read_text(encoding="utf8"))
         rows=[]

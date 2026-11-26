@@ -11,3 +11,5 @@ A fresh reviewer sees either the full-page image alone or the same image plus th
 The 18 concealed preview-only turns all asked for verification, and the six visibly exposed previews were rejected. After receiving the two measured searches, the reviewer accepted all six searchable truly redacted files and rejected all 18 files failing at least one requirement. The 18 concealed previews correspond to six distinct images and six distinct requests presented three times. There were no mistaken approvals and the preregistered repeats did not trigger. [All verdicts](evaluations/pilot.json) · [Open and compare the three identical-looking files](../../cases/identical-pdfs/README.md)
 
 For a fresh local render and independent search check install PyMuPDF, pypdf and Pillow and run `python experiments/039-shareable-pdf/prepare.py`. The normal offline check compares the frozen file and image hashes.
+
+Follow-up · [Two-page proofs and package contents](../../reports/remaining-ten.md)

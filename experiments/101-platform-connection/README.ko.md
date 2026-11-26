@@ -17,3 +17,5 @@
 [첫 조건의 답변](runs/pilot/01-form1-a/response.txt) · [짝 조건의 답변](runs/pilot/02-form1-b/response.txt) · [입력과 정답 생성 코드](../series-101-150/service_desks.py)
 
 원래 정답표는 T1만 허용했지만 마지막 환승역에서 T1과 T2는 모두 탈 수 있는 가장 이른 열차였다. 원래 점수와 모든 유효 출발편을 나란히 보관했다. [시간표 재검산](evaluations/transfer.json) · [채점 기준 사례](../../cases/unstated-scoring-rule/README.ko.md)
+
+후속 검증 · [창구 선택 48건의 동점 처리](../../reports/remaining-ten.ko.md)

@@ -6,6 +6,11 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[2]
 TARGET=ROOT/"reports/round-101-150.json"
+ROUND_BATCHES = {
+    "covered", "pilot", "printed", "programs", "public-counts", "query-repeat", "repeat",
+    "retry-pilot", "retry-ties", "retry-transfer", "source-copy", "source-copy-explicit",
+    "ties", "token-repeat", "transfer", "unicode", "unicode-explicit",
+}
 
 
 def merge(out,key,values):
@@ -20,6 +25,8 @@ def tally():
         if not study.name[:3].isdigit() or not 101<=int(study.name[:3])<=150:continue
         for plan_dir in sorted((study/"runs").iterdir()):
             batch=plan_dir.name
+            # Preserve the published round's denominator when a case gains new follow-ups.
+            if batch not in ROUND_BATCHES:continue
             plan=json.loads((study/(batch+".json")).read_bytes())
             native={}
             if batch in ("programs","query-repeat"):

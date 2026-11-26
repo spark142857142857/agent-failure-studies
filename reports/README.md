@@ -4,6 +4,7 @@ English · [한국어](README.ko.md) · [Project overview](../README.md)
 
 | Date | Questions explored |
 |---|---|
+| [Follow-ups on the remaining ten cases](remaining-ten.md) | Which roster reviews rejected clean files, which Word approvals changed meaning, and when did an answer key reject a valid reply? |
 | [Five failures on fresh inputs](five-recipient-transfers.md) | Which handoff, edit, Excel import, schedule and subtitle failures returned? Where did the fixes stop working? |
 | [After study 200 · Failure count](failure-count.md) | How do 17 cases relate to at least 34 studies with observed failures? Follow-ups are under the original [faded receipts](../experiments/055-empty-receipt/README.md) and [mail titles](../experiments/091-mail-subject/README.md) studies. |
 | [November 26 · 200-study checkpoint](200-studies.md) | What could recipients use in the 50 new studies? Which earlier receipt or allocation failure returned? |

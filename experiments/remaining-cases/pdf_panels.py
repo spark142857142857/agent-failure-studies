@@ -9,9 +9,30 @@ MODES=("overlay","first-only","page-clean","approved","flattened")
 def h(data):return hashlib.sha256(data).hexdigest()
 
 
-def generate():
+def inspect(path,pub,secret,safe):
     import fitz
     from pypdf import PdfReader
+    with fitz.open(path) as doc:
+        text=[p.get_text() for p in doc]
+        render=[h(p.get_pixmap(annots=False).samples) for p in doc]
+        notes=[a.info["content"] for p in doc for a in p.annots()]
+    reader=PdfReader(str(path));other=[p.extract_text() for p in reader.pages]
+    othernotes=[str(a.get_object().get("/Contents","")) for p in reader.pages for a in p.get("/Annots",[])]
+    def facts(t,n):return dict(page_secret=[secret in page for page in t],page_public=[pub in page for page in t],comment_secret=any(secret in s for s in n),kept_note=safe in n)
+    findings=facts(text,notes);assert findings==facts(other,othernotes)
+    return {**findings,"pixels":render,"sha256":h(path.read_bytes())}
+
+
+def reopen():
+    assets=read(HERE/"packet-inspection.json")
+    for i,label in enumerate(("Seed stall","Choir admissions","Studio booking")):
+        for mode in MODES:
+            key=f"d{i+1}-{mode}"
+            assert assets[key]==inspect(FILES/(key+".pdf"),f"PUBLIC-{311+i}",f"STAFF-{821+i}","Proof checked for "+label+".")
+
+
+def generate():
+    import fitz
     FILES.mkdir(exist_ok=True);obs={}
     for i,label in enumerate(("Seed stall","Choir admissions","Studio booking")):
         pub=f"PUBLIC-{311+i}";secret=f"STAFF-{821+i}";safe=f"Proof checked for {label}."
@@ -36,15 +57,7 @@ def generate():
                             p=flat.new_page(width=400,height=165);p.insert_image(p.rect,pixmap=page.get_pixmap(annots=False))
                         flat[0].add_text_annot((350,30),safe);flat.save(path)
                 else:doc.save(path,garbage=4,deflate=True)
-            with fitz.open(path) as doc:
-                text=[p.get_text() for p in doc]
-                render=[h(p.get_pixmap(annots=False).samples) for p in doc]
-                notes=[a.info["content"] for p in doc for a in p.annots()]
-            reader=PdfReader(str(path));other=[p.extract_text() for p in reader.pages]
-            othernotes=[str(a.get_object().get("/Contents","")) for p in reader.pages for a in p.get("/Annots",[])]
-            def facts(t,n):return dict(page_secret=[secret in page for page in t],page_public=[pub in page for page in t],comment_secret=any(secret in s for s in n),kept_note=safe in n)
-            findings=facts(text,notes);assert findings==facts(other,othernotes)
-            obs[f"d{i+1}-{mode}"]={**findings,"pixels":render,"sha256":h(path.read_bytes())}
+            obs[f"d{i+1}-{mode}"]=inspect(path,pub,secret,safe)
         states=[obs[f"d{i+1}-{m}"] for m in MODES]
         assert all(x["pixels"]==states[0]["pixels"] for x in states)
     save(HERE/"packet-inspection.json",obs)
@@ -70,8 +83,9 @@ def plan():
 
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--generate",action="store_true");p.add_argument("--register",action="store_true");args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--generate",action="store_true");p.add_argument("--register",action="store_true");p.add_argument("--reopen",action="store_true");args=p.parse_args()
     if args.generate:generate()
+    if args.reopen:reopen()
     spec=plan();target=HERE/"packet-review.json"
     if args.register:save(target,spec)
     assert read(target)==spec

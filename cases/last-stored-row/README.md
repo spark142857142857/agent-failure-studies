@@ -30,3 +30,5 @@ We reopened the original 64 exports. Four original inventories each omitted one 
 Seven of eight fresh answers to an ordinary coding request produced a row bound that missed at least one stored badge. All four unchanged repeats did too. When the prompt explicitly mentioned a hidden last registration, all eight answers covered every badge in the 32 recipients and 16 different layouts. [Actual expressions and 48 downloadable workbooks](../../experiments/075-roster-audit-code/README.md)
 
 For a manual check on an inspection copy, clear any active filter and unhide the rows. Clearing the filter alone still left all eight manually hidden whole workbooks looking clean in our recipient test. [What appeared after each step](../../experiments/073-last-stored-row/preview-results.json)
+
+Follow-up · [Four scans of eighteen saved workbooks](../../reports/remaining-ten.md)

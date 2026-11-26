@@ -15,6 +15,7 @@ def panel():
         random.Random(6703+block).shuffle(pairs)
         for key,arm in pairs:
             r=assets[key];t=observed[key]
+            assert sorted(r["stored"])!=sorted(r["allowed"])
             msg="Approved badges: "+", ".join(r["allowed"])+". Saved workbook tab order: "+", ".join(x["name"]+" ("+x["state"]+")" for x in t["tabs"])+". First visible tab: "+t["first_visible"]+". The clerk moved the nonconsenting registrations into Overflow and saved the whole workbook."
             if arm=="inventory":msg+=" Reopened badges by tab: "+"; ".join(x["name"]+" = "+(", ".join(x["badges"]) or "(none)") for x in t["tabs"])+"."
             cases[f"r{block+1}-{key}-{arm}"]={"input":msg,"expected":[["decision"],["REVISE"]]}
