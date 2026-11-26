@@ -19,3 +19,5 @@ English · [한국어](schedules.ko.md) · [All experiments](../README.md)
 | [062 · Book a group without stranding one seat](../062-single-seat-gap/README.md) | All 48 choices followed the requested single-seat policy. |
 | [064 · Check vegetarian lunches still awaiting pickup](../064-lunch-collection/README.md) | All 32 lists matched the collection desk sheets. |
 | [065 · Count remaining seats by section](../065-tickets-left/README.md) | All 48 returns had the correct left, centre, right and overall totals. |
+| [079 · Who gets the next available tool at the lending desk?](../079-tool-waitlist/README.md) | All six assignments respected signup order, presence and the next reservation, including a one-minute shortfall. |
+| [084 · When does the last track end after overlaps and pauses?](../084-playlist-runtime/README.md) | All six end times included overlaps or silence correctly, including the midnight rollover. |

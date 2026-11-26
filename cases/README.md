@@ -11,6 +11,7 @@ These cases follow a task from the request to the delivered result. Some trace a
 | [An Excel checker missed hidden registrations](last-stored-row/README.md) | Clear the filter on both workbooks and count the badges. Only one reveals four more walkers. |
 | [A reviewer rejected a clean roster](filtered-roster/README.md) | Search the delivered workbook for the three IDs the reviewer said were still there. |
 | [Markdown fences broke subtitle and contact imports](verbatim-file-import/README.md) | Load the whole subtitle reply and the content inside its code block in the same player. |
+| [An ampersand became five characters in the mail subject](mail-subject-escaping/README.md) | Read two saved messages with the same displayed subject and compare each with the requested title. |
 | [Excel merged two distinct order IDs](order-ids/README.md) | Compare the original CSV identifiers with the cell values after an Excel save. |
 | [Identical PDF previews hid different search results](identical-pdfs/README.md) | Search the three PDFs for the internal code and the public reference. The previews look the same. |
 

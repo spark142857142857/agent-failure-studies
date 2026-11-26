@@ -16,3 +16,5 @@
 아래 두 행은 파일 형식마다 새 입력 네 개를 조건별로 세 번씩 다시 요청한 결과다. 파일 전달 조건에서는 답변 전체를 그대로 저장한다고 알리고, 필요한 첫 줄을 지정하고, 마크다운과 설명을 빼 달라고 했다. Chrome 자막 트랙과 vobject 0.9.9에서 확인한 수치다. 이 예시에서는 코드 블록 안만 복사하는 사람은 바로 쓸 수 있다. 답변을 통째로 저장하는 프로그램이라면 실제 수신 프로그램에서 다시 열어보는 검사가 이 문제를 잡아낸다. [자막 결과와 브라우저 검산](../../experiments/060-player-captions/README.ko.md) · [연락처 결과와 파서 검산](../../experiments/061-contact-cards/README.ko.md)
 
 작업 폴더에 지정한 이름으로 첨부 파일을 저장해 달라는 후속 실험도 했다. 이 환경에서 직접 저장을 요청한 24회에는 해당 파일이 생기지 않았다. 모델이 반환한 파일 내용을 서비스가 저장하는 방식에서는 새 입력의 결과 12개를 포함한 36개 모두 실제로 열렸고 내용도 맞았다. [저장된 파일 비교](../../experiments/074-save-the-file/README.ko.md)
+
+다섯 수신 도구에서도 같은 전달 문제가 나타났다. 사진 파일 선택 패턴, OPML 독서 목록, PLS 재생목록, URL 인코딩 신청서, GPX 걷기 기록에서 일반 요청 15개는 모두 원문 그대로 쓰면 실패했고, 답변 전체를 쓴다고 명시한 15개는 모두 통과했다. 사진 패턴은 양끝의 인라인 코드 표시를 한 쌍 제거하자 원하는 파일들이 선택됐다. 다른 네 형식은 코드 블록 안쪽을 읽으면 요구한 데이터가 나왔다. [사진 선택 결과](../../experiments/090-photo-picker/evaluations/pilot.json) · [독서 목록](../../experiments/092-reading-outline/README.ko.md) · [재생목록](../../experiments/093-radio-playlist/README.ko.md) · [신청서](../../experiments/095-form-export/README.ko.md) · [걷기 기록](../../experiments/096-walking-tracks/README.ko.md)

@@ -6,11 +6,11 @@ Choose a task to see the studies and their findings. Each three-digit ID identif
 
 | Task | Examples | Studies |
 |---|---|---:|
-| [Files, edits and publishing](topics/files.md) | CSV imports, document revisions, subtitles | 19 |
-| [Writing, customer replies and handovers](topics/handovers.md) | Editing a notice, answering a visitor, passing work to the next shift | 14 |
-| [Schedules, directions and public notices](topics/schedules.md) | Timetables, seating plans, cancellations | 15 |
-| [Orders, expenses and reconciliation](topics/transactions.md) | Order changes, receipts, refunds | 14 |
-| [Data analysis and source verification](topics/data.md) | Answer keys, chart readings, spreadsheet checks | 14 |
+| [Files, edits and publishing](topics/files.md) | CSV imports, document revisions, subtitles | 29 |
+| [Writing, customer replies and handovers](topics/handovers.md) | Editing a notice, answering a visitor, passing work to the next shift | 16 |
+| [Schedules, directions and public notices](topics/schedules.md) | Timetables, seating plans, cancellations | 17 |
+| [Orders, expenses and reconciliation](topics/transactions.md) | Order changes, receipts, refunds | 19 |
+| [Data analysis and source verification](topics/data.md) | Answer keys, chart readings, spreadsheet checks | 19 |
 
 [Earlier pilots and execution conditions](topics/early-pilots.md) records which attempts completed, which were interrupted and how the follow-ups were run.
 

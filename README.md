@@ -8,7 +8,7 @@ A casebook of AI agents doing everyday work. What should you check before sendin
 
 ## What the atlas covers
 
-The November 25, 2026 collection contains **15 selected cases** drawn from **76 studies**. The archive records **4,778 model turns**, including repeats, follow-up questions and four interrupted turns. A single case can draw on several studies. The full catalog also includes tasks that passed every check.
+The November 26, 2026 collection contains **16 selected cases** drawn from **100 studies**. The archive records **5,110 model turns**, including repeats, follow-up questions and four interrupted turns. A single case can draw on several studies. The full catalog also includes tasks that passed every check. [Findings from the final 24 studies](reports/2026-11-26.md)
 
 | Task | Questions the studies ask |
 |---|---|

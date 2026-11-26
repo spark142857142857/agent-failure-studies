@@ -4,6 +4,7 @@ English · [한국어](README.ko.md) · [Project overview](../README.md)
 
 | Date | Questions explored |
 |---|---|
+| [November 26](2026-11-26.md) | What did the final 24 studies find? How did two readers decode the mail subject, and when could the next shift fill an unnamed count? |
 | [November 25](2026-11-25.md) | Do two identical roster previews contain the same people? Can the recipient open the subtitle or contact file? |
 | [November 24](2026-11-24.md) | Did order IDs, receipt amounts and handover instructions survive in the final file? |
 | [November 23](2026-11-23.md) | How can a reader distinguish a wrong answer, a mistaken answer key and an edit applied in the wrong place? |
