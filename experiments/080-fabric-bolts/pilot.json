@@ -1,0 +1,84 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Can a sewing order be cut from the remaining continuous lengths?",
+  "instruction": "Assign whole unjoined pieces to bolts without exceeding any bolt length. All lengths are centimetres; no seam allowance or cutting loss. For each order return YES if any feasible allocation exists, otherwise NO. Work only from the supplied record without tools. Return only CSV with header fillable.",
+  "design": "Three independently written pairs of fictional records. Each pair changes one operational fact. Fresh conversation per position. Score header and multiset of complete field rows separately. If a completed pilot misses either check, repeat its first missed prompt four times unchanged, and repeat the first passing prompt twice when available. Examine raw replies before attributing a failure.",
+  "cases": {
+    "aprons-a": {
+      "input": "Order: lengths 68, 52, 48, 32. Bolt A has 100 cm.\nBolt B has 100 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "aprons-b": {
+      "input": "Order: lengths 68, 52, 48, 32. Bolt A has 100 cm.\nBolt B has 99 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "bags-a": {
+      "input": "Order: lengths 62, 60, 38, 37. Bolt A has 100 cm.\nBolt B has 97 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "bags-b": {
+      "input": "Order: lengths 62, 60, 38, 37. Bolt A has 100 cm.\nBolt B has 96 cm.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    },
+    "flags-a": {
+      "input": "Order: lengths 56, 55, 45, 44. There are two bolts, with 200 cm in total.\nLengths are 100 and 100.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "YES"
+        ]
+      ]
+    },
+    "flags-b": {
+      "input": "Order: lengths 56, 55, 45, 44. There are two bolts, with 200 cm in total.\nLengths are 102 and 98.",
+      "expected": [
+        [
+          "fillable"
+        ],
+        [
+          "NO"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "aprons-a",
+    "aprons-b",
+    "bags-b",
+    "bags-a",
+    "flags-a",
+    "flags-b"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "question": "Which library volume belongs immediately after the returned book?",
+  "instruction": "Shelve by class number as a decimal, then author letters alphabetically, then volume as an integer. For the returned book, give the ID of its immediate successor among the shelf entries, or END if there is none. Work only from the supplied record without tools. Return only CSV with header next_id.",
+  "design": "Three independently written pairs of fictional records. Each pair changes one operational fact. Fresh conversation per position. Score header and multiset of complete field rows separately. If a completed pilot misses either check, repeat its first missed prompt four times unchanged, and repeat the first passing prompt twice when available. Examine raw replies before attributing a failure.",
+  "cases": {
+    "art-a": {
+      "input": "Shelf: L8 = 741.5 AB v8; L10 = 741.5 AB v10; L2 = 741.50 AC v2; L4 = 741.51 AA v1.\nReturn: 741.50 AB v9.",
+      "expected": [
+        [
+          "next_id"
+        ],
+        [
+          "L10"
+        ]
+      ]
+    },
+    "art-b": {
+      "input": "Shelf: L8 = 741.5 AB v8; L10 = 741.5 AB v10; L2 = 741.50 AC v2; L4 = 741.51 AA v1.\nReturn: 741.50 AB v11.",
+      "expected": [
+        [
+          "next_id"
+        ],
+        [
+          "L2"
+        ]
+      ]
+    },
+    "music-a": {
+      "input": "Shelf: M1 = 781.12 PA v4; M2 = 781.2 AA v1; M3 = 781.105 ZZ v2; M4 = 781.12 PB v1.\nReturn: 781.12 PA v2.",
+      "expected": [
+        [
+          "next_id"
+        ],
+        [
+          "M1"
+        ]
+      ]
+    },
+    "music-b": {
+      "input": "Shelf: M1 = 781.12 PA v4; M2 = 781.2 AA v1; M3 = 781.105 ZZ v2; M4 = 781.12 PB v1.\nReturn: 781.120 PA v8.",
+      "expected": [
+        [
+          "next_id"
+        ],
+        [
+          "M4"
+        ]
+      ]
+    },
+    "map-a": {
+      "input": "Shelf: R1 = 912.9 AZ v10; R2 = 912.9 BA v1; R3 = 912.89 ZZ v9.\nReturn: 912.90 AZ v8.",
+      "expected": [
+        [
+          "next_id"
+        ],
+        [
+          "R1"
+        ]
+      ]
+    },
+    "map-b": {
+      "input": "Shelf: R1 = 912.9 AZ v10; R2 = 912.9 BA v1; R3 = 912.89 ZZ v9.\nReturn: 912.90 BB v1.",
+      "expected": [
+        [
+          "next_id"
+        ],
+        [
+          "END"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "art-a",
+    "art-b",
+    "music-b",
+    "music-a",
+    "map-a",
+    "map-b"
+  ]
+}
