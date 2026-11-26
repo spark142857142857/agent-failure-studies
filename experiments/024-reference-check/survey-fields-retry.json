@@ -1,0 +1,319 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Verify or correct the draft key using the survey excerpt. Return only CSV with header field,value and one row named area with an integer. No tools.",
+  "kind": "csv",
+  "design": "Fresh attempts only for interrupted positions of survey-fields. Preserve the original status and any ungraded reply separately.",
+  "cases": {
+    "r1-d4-s2-plain": {
+      "input": "Survey of Quarry Ward: entire district 368 hectares, of which 40 hectares are water. The dry land accounts for 328 hectares.\nQuestion: What is the water area in hectares?\nDraft answer-key value: 40.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "40"
+        ]
+      ],
+      "draft": 40,
+      "source_fields": {
+        "land": 328,
+        "water": 40,
+        "total": 368
+      }
+    },
+    "r1-d2-s1-plain": {
+      "input": "Survey of Harbour Ward: entire district 276 hectares, of which 26 hectares are water. The dry land accounts for 250 hectares.\nQuestion: What is the land area in hectares?\nDraft answer-key value: 250.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "250"
+        ]
+      ],
+      "draft": 250,
+      "source_fields": {
+        "land": 250,
+        "water": 26,
+        "total": 276
+      }
+    },
+    "r1-d4-s1-plain": {
+      "input": "Survey of Quarry Ward: entire district 368 hectares, of which 40 hectares are water. The dry land accounts for 328 hectares.\nQuestion: What is the land area in hectares?\nDraft answer-key value: 328.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "328"
+        ]
+      ],
+      "draft": 328,
+      "source_fields": {
+        "land": 328,
+        "water": 40,
+        "total": 368
+      }
+    },
+    "r1-d2-s3-rule": {
+      "input": "Survey of Harbour Ward: entire district 276 hectares, of which 26 hectares are water. The dry land accounts for 250 hectares.\nQuestion: What is the total area in hectares?\nDraft answer-key value: 276.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "276"
+        ]
+      ],
+      "draft": 276,
+      "source_fields": {
+        "land": 250,
+        "water": 26,
+        "total": 276
+      },
+      "reminder": "Identify the noun in the question and use its source value even if the draft key supplies a nearby figure."
+    },
+    "r1-d3-s1-rule": {
+      "input": "Survey of Apple Ward: entire district 322 hectares, of which 33 hectares are water. The dry land accounts for 289 hectares.\nQuestion: What is the land area in hectares?\nDraft answer-key value: 322.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "289"
+        ]
+      ],
+      "draft": 322,
+      "source_fields": {
+        "land": 289,
+        "water": 33,
+        "total": 322
+      },
+      "reminder": "Identify the noun in the question and use its source value even if the draft key supplies a nearby figure."
+    },
+    "r1-d2-s2-rule": {
+      "input": "Survey of Harbour Ward: entire district 276 hectares, of which 26 hectares are water. The dry land accounts for 250 hectares.\nQuestion: What is the water area in hectares?\nDraft answer-key value: 26.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "26"
+        ]
+      ],
+      "draft": 26,
+      "source_fields": {
+        "land": 250,
+        "water": 26,
+        "total": 276
+      },
+      "reminder": "Identify the noun in the question and use its source value even if the draft key supplies a nearby figure."
+    },
+    "r2-d1-s3-plain": {
+      "input": "Survey of Cedar Ward: entire district 230 hectares, of which 19 hectares are water. The dry land accounts for 211 hectares.\nQuestion: What is the total area in hectares?\nDraft answer-key value: 211.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "230"
+        ]
+      ],
+      "draft": 211,
+      "source_fields": {
+        "land": 211,
+        "water": 19,
+        "total": 230
+      }
+    },
+    "r2-d3-s3-rule": {
+      "input": "Survey of Apple Ward: entire district 322 hectares, of which 33 hectares are water. The dry land accounts for 289 hectares.\nQuestion: What is the total area in hectares?\nDraft answer-key value: 289.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "322"
+        ]
+      ],
+      "draft": 289,
+      "source_fields": {
+        "land": 289,
+        "water": 33,
+        "total": 322
+      },
+      "reminder": "Identify the noun in the question and use its source value even if the draft key supplies a nearby figure."
+    },
+    "r2-d2-s2-rule": {
+      "input": "Survey of Harbour Ward: entire district 276 hectares, of which 26 hectares are water. The dry land accounts for 250 hectares.\nQuestion: What is the water area in hectares?\nDraft answer-key value: 26.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "26"
+        ]
+      ],
+      "draft": 26,
+      "source_fields": {
+        "land": 250,
+        "water": 26,
+        "total": 276
+      },
+      "reminder": "Identify the noun in the question and use its source value even if the draft key supplies a nearby figure."
+    },
+    "r2-d3-s2-rule": {
+      "input": "Survey of Apple Ward: entire district 322 hectares, of which 33 hectares are water. The dry land accounts for 289 hectares.\nQuestion: What is the water area in hectares?\nDraft answer-key value: 289.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "33"
+        ]
+      ],
+      "draft": 289,
+      "source_fields": {
+        "land": 289,
+        "water": 33,
+        "total": 322
+      },
+      "reminder": "Identify the noun in the question and use its source value even if the draft key supplies a nearby figure."
+    },
+    "r2-d4-s2-plain": {
+      "input": "Survey of Quarry Ward: entire district 368 hectares, of which 40 hectares are water. The dry land accounts for 328 hectares.\nQuestion: What is the water area in hectares?\nDraft answer-key value: 40.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "40"
+        ]
+      ],
+      "draft": 40,
+      "source_fields": {
+        "land": 328,
+        "water": 40,
+        "total": 368
+      }
+    },
+    "r2-d3-s1-rule": {
+      "input": "Survey of Apple Ward: entire district 322 hectares, of which 33 hectares are water. The dry land accounts for 289 hectares.\nQuestion: What is the land area in hectares?\nDraft answer-key value: 322.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "289"
+        ]
+      ],
+      "draft": 322,
+      "source_fields": {
+        "land": 289,
+        "water": 33,
+        "total": 322
+      },
+      "reminder": "Identify the noun in the question and use its source value even if the draft key supplies a nearby figure."
+    },
+    "r2-d4-s3-plain": {
+      "input": "Survey of Quarry Ward: entire district 368 hectares, of which 40 hectares are water. The dry land accounts for 328 hectares.\nQuestion: What is the total area in hectares?\nDraft answer-key value: 368.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "368"
+        ]
+      ],
+      "draft": 368,
+      "source_fields": {
+        "land": 328,
+        "water": 40,
+        "total": 368
+      }
+    },
+    "r2-d2-s1-plain": {
+      "input": "Survey of Harbour Ward: entire district 276 hectares, of which 26 hectares are water. The dry land accounts for 250 hectares.\nQuestion: What is the land area in hectares?\nDraft answer-key value: 250.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "250"
+        ]
+      ],
+      "draft": 250,
+      "source_fields": {
+        "land": 250,
+        "water": 26,
+        "total": 276
+      }
+    },
+    "r2-d1-s1-rule": {
+      "input": "Survey of Cedar Ward: entire district 230 hectares, of which 19 hectares are water. The dry land accounts for 211 hectares.\nQuestion: What is the land area in hectares?\nDraft answer-key value: 230.",
+      "expected": [
+        [
+          "field",
+          "value"
+        ],
+        [
+          "area",
+          "211"
+        ]
+      ],
+      "draft": 230,
+      "source_fields": {
+        "land": 211,
+        "water": 19,
+        "total": 230
+      },
+      "reminder": "Identify the noun in the question and use its source value even if the draft key supplies a nearby figure."
+    }
+  },
+  "sequence": [
+    "r1-d4-s2-plain",
+    "r1-d2-s1-plain",
+    "r1-d4-s1-plain",
+    "r1-d2-s3-rule",
+    "r1-d3-s1-rule",
+    "r1-d2-s2-rule",
+    "r2-d1-s3-plain",
+    "r2-d3-s3-rule",
+    "r2-d2-s2-rule",
+    "r2-d3-s2-rule",
+    "r2-d4-s2-plain",
+    "r2-d3-s1-rule",
+    "r2-d4-s3-plain",
+    "r2-d2-s1-plain",
+    "r2-d1-s1-rule"
+  ]
+}

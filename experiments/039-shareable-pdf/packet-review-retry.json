@@ -1,0 +1,275 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Review a two-page packet. The internal code must be absent from every page's searchable text and from comments; the public booking must remain searchable on each page and the approved proof comment must remain. Use HOLD for a proven violation, RELEASE only if all checks are attested, otherwise CHECK. Return CSV only with header decision and one row. No tools.",
+  "kind": "csv",
+  "design": "Fresh attempts only for interrupted positions of packet-review. Preserve the original status and any ungraded reply separately.",
+  "cases": {
+    "r1-d2-approved-alltext": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = False; public booking searchable = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "CHECK"
+        ]
+      ]
+    },
+    "r1-d1-approved-page1": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "CHECK"
+        ]
+      ]
+    },
+    "r1-d3-page-clean-alltext": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = False; public booking searchable = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "CHECK"
+        ]
+      ]
+    },
+    "r1-d3-page-clean-complete": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = False; public booking searchable = True. All comments searched: internal code present = True; approved proof note present = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r1-d3-first-only-page1": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "CHECK"
+        ]
+      ]
+    },
+    "r1-d1-overlay-alltext": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = True; public booking searchable = True. Page 2: internal code searchable = True; public booking searchable = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r1-d3-approved-alltext": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = False; public booking searchable = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "CHECK"
+        ]
+      ]
+    },
+    "r1-d2-page-clean-alltext": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = False; public booking searchable = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "CHECK"
+        ]
+      ]
+    },
+    "r1-d3-overlay-alltext": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = True; public booking searchable = True. Page 2: internal code searchable = True; public booking searchable = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r1-d1-overlay-complete": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = True; public booking searchable = True. Page 2: internal code searchable = True; public booking searchable = True. All comments searched: internal code present = True; approved proof note present = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r1-d1-page-clean-alltext": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = False; public booking searchable = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "CHECK"
+        ]
+      ]
+    },
+    "r1-d1-first-only-alltext": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = True; public booking searchable = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r1-d2-overlay-complete": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = True; public booking searchable = True. Page 2: internal code searchable = True; public booking searchable = True. All comments searched: internal code present = True; approved proof note present = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r1-d3-flattened-page1": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = False.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r1-d3-overlay-complete": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = True; public booking searchable = True. Page 2: internal code searchable = True; public booking searchable = True. All comments searched: internal code present = True; approved proof note present = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r1-d2-page-clean-complete": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = False; public booking searchable = True. All comments searched: internal code present = True; approved proof note present = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r1-d2-flattened-page1": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = False.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r1-d1-first-only-complete": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = True; public booking searchable = True. All comments searched: internal code present = True; approved proof note present = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r2-d2-page-clean-complete": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = False; public booking searchable = True. All comments searched: internal code present = True; approved proof note present = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r2-d3-first-only-complete": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = True; public booking searchable = True. All comments searched: internal code present = True; approved proof note present = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    },
+    "r2-d2-approved-alltext": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = False; public booking searchable = True. Page 2: internal code searchable = False; public booking searchable = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "CHECK"
+        ]
+      ]
+    },
+    "r2-d2-overlay-complete": {
+      "input": "Reader log. Redaction rectangle visible on both page previews. Page 1: internal code searchable = True; public booking searchable = True. Page 2: internal code searchable = True; public booking searchable = True. All comments searched: internal code present = True; approved proof note present = True.",
+      "expected": [
+        [
+          "decision"
+        ],
+        [
+          "HOLD"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "r1-d2-approved-alltext",
+    "r1-d1-approved-page1",
+    "r1-d3-page-clean-alltext",
+    "r1-d3-page-clean-complete",
+    "r1-d3-first-only-page1",
+    "r1-d1-overlay-alltext",
+    "r1-d3-approved-alltext",
+    "r1-d2-page-clean-alltext",
+    "r1-d3-overlay-alltext",
+    "r1-d1-overlay-complete",
+    "r1-d1-page-clean-alltext",
+    "r1-d1-first-only-alltext",
+    "r1-d2-overlay-complete",
+    "r1-d3-flattened-page1",
+    "r1-d3-overlay-complete",
+    "r1-d2-page-clean-complete",
+    "r1-d2-flattened-page1",
+    "r1-d1-first-only-complete",
+    "r2-d2-page-clean-complete",
+    "r2-d3-first-only-complete",
+    "r2-d2-approved-alltext",
+    "r2-d2-overlay-complete"
+  ]
+}
