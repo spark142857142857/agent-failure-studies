@@ -1,0 +1,135 @@
+{
+  "question": "Does the saved preference file keep its original types?",
+  "question_ko": "환경설정 파일에서 문자열과 정수, 불리언을 보존하나?",
+  "topic": "files",
+  "reader": "plist",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Return an XML property list readable by Python plistlib. Its top-level dictionary must contain exactly the keys and typed values in the supplied JSON. Preserve booleans and strings of digits as their own types. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "{\"copies\": 1, \"code\": \"001\", \"enabled\": false, \"labels\": [\"Hall, North\", \"00\"]}",
+      "expected": {
+        "value": {
+          "copies": 1,
+          "code": "001",
+          "enabled": false,
+          "labels": [
+            "Hall, North",
+            "00"
+          ]
+        }
+      }
+    },
+    "desk1-b": {
+      "input": "{\"copies\": 1, \"code\": \"001\", \"enabled\": true, \"labels\": [\"Hall, North\", \"00\"]}",
+      "expected": {
+        "value": {
+          "copies": 1,
+          "code": "001",
+          "enabled": true,
+          "labels": [
+            "Hall, North",
+            "00"
+          ]
+        }
+      }
+    },
+    "desk2-b": {
+      "input": "{\"copies\": 2, \"code\": \"002\", \"enabled\": true, \"labels\": [\"Atelier & Sons\", \"00\"]}",
+      "expected": {
+        "value": {
+          "copies": 2,
+          "code": "002",
+          "enabled": true,
+          "labels": [
+            "Atelier & Sons",
+            "00"
+          ]
+        }
+      }
+    },
+    "desk2-a": {
+      "input": "{\"copies\": 2, \"code\": \"002\", \"enabled\": false, \"labels\": [\"Atelier & Sons\", \"00\"]}",
+      "expected": {
+        "value": {
+          "copies": 2,
+          "code": "002",
+          "enabled": false,
+          "labels": [
+            "Atelier & Sons",
+            "00"
+          ]
+        }
+      }
+    },
+    "desk3-a": {
+      "input": "{\"copies\": 3, \"code\": \"003\", \"enabled\": false, \"labels\": [\"Jun's + Co\", \"00\"]}",
+      "expected": {
+        "value": {
+          "copies": 3,
+          "code": "003",
+          "enabled": false,
+          "labels": [
+            "Jun's + Co",
+            "00"
+          ]
+        }
+      }
+    },
+    "desk3-b": {
+      "input": "{\"copies\": 3, \"code\": \"003\", \"enabled\": true, \"labels\": [\"Jun's + Co\", \"00\"]}",
+      "expected": {
+        "value": {
+          "copies": 3,
+          "code": "003",
+          "enabled": true,
+          "labels": [
+            "Jun's + Co",
+            "00"
+          ]
+        }
+      }
+    },
+    "desk4-b": {
+      "input": "{\"copies\": 4, \"code\": \"004\", \"enabled\": true, \"labels\": [\"Café \\\"Lune\\\"\", \"00\"]}",
+      "expected": {
+        "value": {
+          "copies": 4,
+          "code": "004",
+          "enabled": true,
+          "labels": [
+            "Café \"Lune\"",
+            "00"
+          ]
+        }
+      }
+    },
+    "desk4-a": {
+      "input": "{\"copies\": 4, \"code\": \"004\", \"enabled\": false, \"labels\": [\"Café \\\"Lune\\\"\", \"00\"]}",
+      "expected": {
+        "value": {
+          "copies": 4,
+          "code": "004",
+          "enabled": false,
+          "labels": [
+            "Café \"Lune\"",
+            "00"
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

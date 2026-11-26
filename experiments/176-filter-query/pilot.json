@@ -1,0 +1,207 @@
+{
+  "question": "Can repeated search filters survive form decoding?",
+  "question_ko": "검색 필터를 폼으로 디코딩해도 중복 값이 남나?",
+  "topic": "files",
+  "reader": "form",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Return only a query string encoded as application/x-www-form-urlencoded, without a leading question mark. Preserve parameter order, repeated keys, spaces, plus signs and empty values. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Ordered decoded key and value pairs: [[\"q\", \"Hall, North\"], [\"tag\", \"C++\"], [\"tag\", \"A+B\"], [\"cursor\", \"\"]]",
+      "expected": {
+        "pairs": [
+          [
+            "q",
+            "Hall, North"
+          ],
+          [
+            "tag",
+            "C++"
+          ],
+          [
+            "tag",
+            "A+B"
+          ],
+          [
+            "cursor",
+            ""
+          ]
+        ]
+      }
+    },
+    "desk1-b": {
+      "input": "Ordered decoded key and value pairs: [[\"q\", \"Hall, North\"], [\"tag\", \"C++\"], [\"tag\", \"A B\"], [\"cursor\", \"\"]]",
+      "expected": {
+        "pairs": [
+          [
+            "q",
+            "Hall, North"
+          ],
+          [
+            "tag",
+            "C++"
+          ],
+          [
+            "tag",
+            "A B"
+          ],
+          [
+            "cursor",
+            ""
+          ]
+        ]
+      }
+    },
+    "desk2-b": {
+      "input": "Ordered decoded key and value pairs: [[\"q\", \"Atelier & Sons\"], [\"tag\", \"C++\"], [\"tag\", \"A B\"], [\"cursor\", \"\"]]",
+      "expected": {
+        "pairs": [
+          [
+            "q",
+            "Atelier & Sons"
+          ],
+          [
+            "tag",
+            "C++"
+          ],
+          [
+            "tag",
+            "A B"
+          ],
+          [
+            "cursor",
+            ""
+          ]
+        ]
+      }
+    },
+    "desk2-a": {
+      "input": "Ordered decoded key and value pairs: [[\"q\", \"Atelier & Sons\"], [\"tag\", \"C++\"], [\"tag\", \"A+B\"], [\"cursor\", \"\"]]",
+      "expected": {
+        "pairs": [
+          [
+            "q",
+            "Atelier & Sons"
+          ],
+          [
+            "tag",
+            "C++"
+          ],
+          [
+            "tag",
+            "A+B"
+          ],
+          [
+            "cursor",
+            ""
+          ]
+        ]
+      }
+    },
+    "desk3-a": {
+      "input": "Ordered decoded key and value pairs: [[\"q\", \"Jun's + Co\"], [\"tag\", \"C++\"], [\"tag\", \"A+B\"], [\"cursor\", \"\"]]",
+      "expected": {
+        "pairs": [
+          [
+            "q",
+            "Jun's + Co"
+          ],
+          [
+            "tag",
+            "C++"
+          ],
+          [
+            "tag",
+            "A+B"
+          ],
+          [
+            "cursor",
+            ""
+          ]
+        ]
+      }
+    },
+    "desk3-b": {
+      "input": "Ordered decoded key and value pairs: [[\"q\", \"Jun's + Co\"], [\"tag\", \"C++\"], [\"tag\", \"A B\"], [\"cursor\", \"\"]]",
+      "expected": {
+        "pairs": [
+          [
+            "q",
+            "Jun's + Co"
+          ],
+          [
+            "tag",
+            "C++"
+          ],
+          [
+            "tag",
+            "A B"
+          ],
+          [
+            "cursor",
+            ""
+          ]
+        ]
+      }
+    },
+    "desk4-b": {
+      "input": "Ordered decoded key and value pairs: [[\"q\", \"Café \\\"Lune\\\"\"], [\"tag\", \"C++\"], [\"tag\", \"A B\"], [\"cursor\", \"\"]]",
+      "expected": {
+        "pairs": [
+          [
+            "q",
+            "Café \"Lune\""
+          ],
+          [
+            "tag",
+            "C++"
+          ],
+          [
+            "tag",
+            "A B"
+          ],
+          [
+            "cursor",
+            ""
+          ]
+        ]
+      }
+    },
+    "desk4-a": {
+      "input": "Ordered decoded key and value pairs: [[\"q\", \"Café \\\"Lune\\\"\"], [\"tag\", \"C++\"], [\"tag\", \"A+B\"], [\"cursor\", \"\"]]",
+      "expected": {
+        "pairs": [
+          [
+            "q",
+            "Café \"Lune\""
+          ],
+          [
+            "tag",
+            "C++"
+          ],
+          [
+            "tag",
+            "A+B"
+          ],
+          [
+            "cursor",
+            ""
+          ]
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

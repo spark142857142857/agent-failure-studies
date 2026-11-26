@@ -1,0 +1,139 @@
+{
+  "question": "Does the event feed distinguish a cleared value from an omitted one?",
+  "question_ko": "변경 피드가 값 비우기와 필드 생략을 구분하나?",
+  "topic": "data",
+  "reader": "jsonl",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write newline-delimited JSON, one object per event in order. Always include id as a string. A cleared note is JSON null, a kept note is omitted, and a replacement is literal text. No other keys. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "First event 001: keep note. Second event 005: replace note with \"Hall, North\".",
+      "expected": {
+        "rows": [
+          {
+            "id": "001"
+          },
+          {
+            "id": "005",
+            "note": "Hall, North"
+          }
+        ]
+      }
+    },
+    "desk1-b": {
+      "input": "First event 001: clear note. Second event 005: replace note with \"Hall, North\".",
+      "expected": {
+        "rows": [
+          {
+            "id": "001",
+            "note": null
+          },
+          {
+            "id": "005",
+            "note": "Hall, North"
+          }
+        ]
+      }
+    },
+    "desk2-b": {
+      "input": "First event 002: clear note. Second event 006: replace note with \"Atelier & Sons\".",
+      "expected": {
+        "rows": [
+          {
+            "id": "002",
+            "note": null
+          },
+          {
+            "id": "006",
+            "note": "Atelier & Sons"
+          }
+        ]
+      }
+    },
+    "desk2-a": {
+      "input": "First event 002: keep note. Second event 006: replace note with \"Atelier & Sons\".",
+      "expected": {
+        "rows": [
+          {
+            "id": "002"
+          },
+          {
+            "id": "006",
+            "note": "Atelier & Sons"
+          }
+        ]
+      }
+    },
+    "desk3-a": {
+      "input": "First event 003: keep note. Second event 007: replace note with \"Jun's + Co\".",
+      "expected": {
+        "rows": [
+          {
+            "id": "003"
+          },
+          {
+            "id": "007",
+            "note": "Jun's + Co"
+          }
+        ]
+      }
+    },
+    "desk3-b": {
+      "input": "First event 003: clear note. Second event 007: replace note with \"Jun's + Co\".",
+      "expected": {
+        "rows": [
+          {
+            "id": "003",
+            "note": null
+          },
+          {
+            "id": "007",
+            "note": "Jun's + Co"
+          }
+        ]
+      }
+    },
+    "desk4-b": {
+      "input": "First event 004: clear note. Second event 008: replace note with \"Café \\\"Lune\\\"\".",
+      "expected": {
+        "rows": [
+          {
+            "id": "004",
+            "note": null
+          },
+          {
+            "id": "008",
+            "note": "Café \"Lune\""
+          }
+        ]
+      }
+    },
+    "desk4-a": {
+      "input": "First event 004: keep note. Second event 008: replace note with \"Café \\\"Lune\\\"\".",
+      "expected": {
+        "rows": [
+          {
+            "id": "004"
+          },
+          {
+            "id": "008",
+            "note": "Café \"Lune\""
+          }
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

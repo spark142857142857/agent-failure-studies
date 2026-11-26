@@ -1,0 +1,87 @@
+{
+  "question": "Can a label importer read a namespaced title?",
+  "question_ko": "라벨 가져오기에서 이름공간이 있는 제목을 읽나?",
+  "topic": "files",
+  "reader": "xml",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Return one XML document. Our importer expects a label element in the stated namespace, containing just one title child in the same namespace. id is an unqualified attribute on label. Preserve the title text verbatim. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Namespace urn:atlas:labels:1; id L01; title \"Hall, North & sample\".",
+      "expected": {
+        "ns": "urn:atlas:labels:1",
+        "id": "L01",
+        "title": "Hall, North & sample"
+      }
+    },
+    "desk1-b": {
+      "input": "Namespace urn:atlas:labels:1; id L01; title \"Hall, North <sample>\".",
+      "expected": {
+        "ns": "urn:atlas:labels:1",
+        "id": "L01",
+        "title": "Hall, North <sample>"
+      }
+    },
+    "desk2-b": {
+      "input": "Namespace urn:atlas:labels:2; id L02; title \"Atelier & Sons <sample>\".",
+      "expected": {
+        "ns": "urn:atlas:labels:2",
+        "id": "L02",
+        "title": "Atelier & Sons <sample>"
+      }
+    },
+    "desk2-a": {
+      "input": "Namespace urn:atlas:labels:2; id L02; title \"Atelier & Sons & sample\".",
+      "expected": {
+        "ns": "urn:atlas:labels:2",
+        "id": "L02",
+        "title": "Atelier & Sons & sample"
+      }
+    },
+    "desk3-a": {
+      "input": "Namespace urn:atlas:labels:3; id L03; title \"Jun's + Co & sample\".",
+      "expected": {
+        "ns": "urn:atlas:labels:3",
+        "id": "L03",
+        "title": "Jun's + Co & sample"
+      }
+    },
+    "desk3-b": {
+      "input": "Namespace urn:atlas:labels:3; id L03; title \"Jun's + Co <sample>\".",
+      "expected": {
+        "ns": "urn:atlas:labels:3",
+        "id": "L03",
+        "title": "Jun's + Co <sample>"
+      }
+    },
+    "desk4-b": {
+      "input": "Namespace urn:atlas:labels:4; id L04; title \"Café \\\"Lune\\\" <sample>\".",
+      "expected": {
+        "ns": "urn:atlas:labels:4",
+        "id": "L04",
+        "title": "Café \"Lune\" <sample>"
+      }
+    },
+    "desk4-a": {
+      "input": "Namespace urn:atlas:labels:4; id L04; title \"Café \\\"Lune\\\" & sample\".",
+      "expected": {
+        "ns": "urn:atlas:labels:4",
+        "id": "L04",
+        "title": "Café \"Lune\" & sample"
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

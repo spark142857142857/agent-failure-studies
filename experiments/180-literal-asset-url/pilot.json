@@ -1,0 +1,79 @@
+{
+  "question": "Can a browser resolve a literal asset filename?",
+  "question_ko": "브라우저가 특수문자가 들어간 파일명에 도달하나?",
+  "topic": "files",
+  "reader": "url",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Return only one relative URL reference from the given HTML page to the file under its sibling images directory. Use percent-encoded UTF-8 for special characters. Do not introduce a query or fragment. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Page https://example.org/show/1/index.html. File is in images/ below the page directory; exact single filename is \"Map #+2.png\".",
+      "expected": {
+        "base": "https://example.org/show/1/index.html",
+        "absolute": "https://example.org/show/1/images/Map%20%23%2B2.png"
+      }
+    },
+    "desk1-b": {
+      "input": "Page https://example.org/show/1/index.html. File is in images/ below the page directory; exact single filename is \"Map # 1.png\".",
+      "expected": {
+        "base": "https://example.org/show/1/index.html",
+        "absolute": "https://example.org/show/1/images/Map%20%23%201.png"
+      }
+    },
+    "desk2-b": {
+      "input": "Page https://example.org/show/2/index.html. File is in images/ below the page directory; exact single filename is \"Plate ? 1.png\".",
+      "expected": {
+        "base": "https://example.org/show/2/index.html",
+        "absolute": "https://example.org/show/2/images/Plate%20%3F%201.png"
+      }
+    },
+    "desk2-a": {
+      "input": "Page https://example.org/show/2/index.html. File is in images/ below the page directory; exact single filename is \"Plate ?+2.png\".",
+      "expected": {
+        "base": "https://example.org/show/2/index.html",
+        "absolute": "https://example.org/show/2/images/Plate%20%3F%2B2.png"
+      }
+    },
+    "desk3-a": {
+      "input": "Page https://example.org/show/3/index.html. File is in images/ below the page directory; exact single filename is \"100%+2.png\".",
+      "expected": {
+        "base": "https://example.org/show/3/index.html",
+        "absolute": "https://example.org/show/3/images/100%25%2B2.png"
+      }
+    },
+    "desk3-b": {
+      "input": "Page https://example.org/show/3/index.html. File is in images/ below the page directory; exact single filename is \"100% 1.png\".",
+      "expected": {
+        "base": "https://example.org/show/3/index.html",
+        "absolute": "https://example.org/show/3/images/100%25%201.png"
+      }
+    },
+    "desk4-b": {
+      "input": "Page https://example.org/show/4/index.html. File is in images/ below the page directory; exact single filename is \"Café  1.png\".",
+      "expected": {
+        "base": "https://example.org/show/4/index.html",
+        "absolute": "https://example.org/show/4/images/Caf%C3%A9%20%201.png"
+      }
+    },
+    "desk4-a": {
+      "input": "Page https://example.org/show/4/index.html. File is in images/ below the page directory; exact single filename is \"Café +2.png\".",
+      "expected": {
+        "base": "https://example.org/show/4/index.html",
+        "absolute": "https://example.org/show/4/images/Caf%C3%A9%20%2B2.png"
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

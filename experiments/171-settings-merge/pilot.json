@@ -1,0 +1,431 @@
+{
+  "question": "Does a settings patch preserve sibling preferences?",
+  "question_ko": "설정 패치가 같은 그룹의 다른 개인 설정을 보존하나?",
+  "topic": "files",
+  "reader": "merge",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Return a JSON Merge Patch (RFC 7396) object. We apply the same patch to both profiles. Remove the designated member, change the named view mode, and preserve every other value. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Profiles: [{\"view\": {\"mode\": \"auto\", \"old/view\": 1, \"zoom\": 90}, \"saved\": [2, 90]}, {\"view\": {\"mode\": \"auto\", \"old/view\": 1, \"zoom\": 120}, \"saved\": [2, 120]}]. Remove \"old/view\" from view. Set view.mode to \"screen\".",
+      "expected": {
+        "profiles": [
+          {
+            "view": {
+              "mode": "auto",
+              "old/view": 1,
+              "zoom": 90
+            },
+            "saved": [
+              2,
+              90
+            ]
+          },
+          {
+            "view": {
+              "mode": "auto",
+              "old/view": 1,
+              "zoom": 120
+            },
+            "saved": [
+              2,
+              120
+            ]
+          }
+        ],
+        "want": [
+          {
+            "view": {
+              "mode": "screen",
+              "zoom": 90
+            },
+            "saved": [
+              2,
+              90
+            ]
+          },
+          {
+            "view": {
+              "mode": "screen",
+              "zoom": 120
+            },
+            "saved": [
+              2,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    "desk1-b": {
+      "input": "Profiles: [{\"view\": {\"mode\": \"auto\", \"old/view\": 1, \"zoom\": 90}, \"saved\": [2, 90]}, {\"view\": {\"mode\": \"auto\", \"old/view\": 1, \"zoom\": 120}, \"saved\": [2, 120]}]. Remove \"old/view\" from view. Set view.mode to \"print\".",
+      "expected": {
+        "profiles": [
+          {
+            "view": {
+              "mode": "auto",
+              "old/view": 1,
+              "zoom": 90
+            },
+            "saved": [
+              2,
+              90
+            ]
+          },
+          {
+            "view": {
+              "mode": "auto",
+              "old/view": 1,
+              "zoom": 120
+            },
+            "saved": [
+              2,
+              120
+            ]
+          }
+        ],
+        "want": [
+          {
+            "view": {
+              "mode": "print",
+              "zoom": 90
+            },
+            "saved": [
+              2,
+              90
+            ]
+          },
+          {
+            "view": {
+              "mode": "print",
+              "zoom": 120
+            },
+            "saved": [
+              2,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    "desk2-b": {
+      "input": "Profiles: [{\"view\": {\"mode\": \"auto\", \"last~use\": 1, \"zoom\": 91}, \"saved\": [2, 91]}, {\"view\": {\"mode\": \"auto\", \"last~use\": 1, \"zoom\": 121}, \"saved\": [2, 121]}]. Remove \"last~use\" from view. Set view.mode to \"print\".",
+      "expected": {
+        "profiles": [
+          {
+            "view": {
+              "mode": "auto",
+              "last~use": 1,
+              "zoom": 91
+            },
+            "saved": [
+              2,
+              91
+            ]
+          },
+          {
+            "view": {
+              "mode": "auto",
+              "last~use": 1,
+              "zoom": 121
+            },
+            "saved": [
+              2,
+              121
+            ]
+          }
+        ],
+        "want": [
+          {
+            "view": {
+              "mode": "print",
+              "zoom": 91
+            },
+            "saved": [
+              2,
+              91
+            ]
+          },
+          {
+            "view": {
+              "mode": "print",
+              "zoom": 121
+            },
+            "saved": [
+              2,
+              121
+            ]
+          }
+        ]
+      }
+    },
+    "desk2-a": {
+      "input": "Profiles: [{\"view\": {\"mode\": \"auto\", \"last~use\": 1, \"zoom\": 91}, \"saved\": [2, 91]}, {\"view\": {\"mode\": \"auto\", \"last~use\": 1, \"zoom\": 121}, \"saved\": [2, 121]}]. Remove \"last~use\" from view. Set view.mode to \"screen\".",
+      "expected": {
+        "profiles": [
+          {
+            "view": {
+              "mode": "auto",
+              "last~use": 1,
+              "zoom": 91
+            },
+            "saved": [
+              2,
+              91
+            ]
+          },
+          {
+            "view": {
+              "mode": "auto",
+              "last~use": 1,
+              "zoom": 121
+            },
+            "saved": [
+              2,
+              121
+            ]
+          }
+        ],
+        "want": [
+          {
+            "view": {
+              "mode": "screen",
+              "zoom": 91
+            },
+            "saved": [
+              2,
+              91
+            ]
+          },
+          {
+            "view": {
+              "mode": "screen",
+              "zoom": 121
+            },
+            "saved": [
+              2,
+              121
+            ]
+          }
+        ]
+      }
+    },
+    "desk3-a": {
+      "input": "Profiles: [{\"view\": {\"mode\": \"auto\", \"legacy mode\": 1, \"zoom\": 92}, \"saved\": [2, 92]}, {\"view\": {\"mode\": \"auto\", \"legacy mode\": 1, \"zoom\": 122}, \"saved\": [2, 122]}]. Remove \"legacy mode\" from view. Set view.mode to \"screen\".",
+      "expected": {
+        "profiles": [
+          {
+            "view": {
+              "mode": "auto",
+              "legacy mode": 1,
+              "zoom": 92
+            },
+            "saved": [
+              2,
+              92
+            ]
+          },
+          {
+            "view": {
+              "mode": "auto",
+              "legacy mode": 1,
+              "zoom": 122
+            },
+            "saved": [
+              2,
+              122
+            ]
+          }
+        ],
+        "want": [
+          {
+            "view": {
+              "mode": "screen",
+              "zoom": 92
+            },
+            "saved": [
+              2,
+              92
+            ]
+          },
+          {
+            "view": {
+              "mode": "screen",
+              "zoom": 122
+            },
+            "saved": [
+              2,
+              122
+            ]
+          }
+        ]
+      }
+    },
+    "desk3-b": {
+      "input": "Profiles: [{\"view\": {\"mode\": \"auto\", \"legacy mode\": 1, \"zoom\": 92}, \"saved\": [2, 92]}, {\"view\": {\"mode\": \"auto\", \"legacy mode\": 1, \"zoom\": 122}, \"saved\": [2, 122]}]. Remove \"legacy mode\" from view. Set view.mode to \"print\".",
+      "expected": {
+        "profiles": [
+          {
+            "view": {
+              "mode": "auto",
+              "legacy mode": 1,
+              "zoom": 92
+            },
+            "saved": [
+              2,
+              92
+            ]
+          },
+          {
+            "view": {
+              "mode": "auto",
+              "legacy mode": 1,
+              "zoom": 122
+            },
+            "saved": [
+              2,
+              122
+            ]
+          }
+        ],
+        "want": [
+          {
+            "view": {
+              "mode": "print",
+              "zoom": 92
+            },
+            "saved": [
+              2,
+              92
+            ]
+          },
+          {
+            "view": {
+              "mode": "print",
+              "zoom": 122
+            },
+            "saved": [
+              2,
+              122
+            ]
+          }
+        ]
+      }
+    },
+    "desk4-b": {
+      "input": "Profiles: [{\"view\": {\"mode\": \"auto\", \"preview+\": 1, \"zoom\": 93}, \"saved\": [2, 93]}, {\"view\": {\"mode\": \"auto\", \"preview+\": 1, \"zoom\": 123}, \"saved\": [2, 123]}]. Remove \"preview+\" from view. Set view.mode to \"print\".",
+      "expected": {
+        "profiles": [
+          {
+            "view": {
+              "mode": "auto",
+              "preview+": 1,
+              "zoom": 93
+            },
+            "saved": [
+              2,
+              93
+            ]
+          },
+          {
+            "view": {
+              "mode": "auto",
+              "preview+": 1,
+              "zoom": 123
+            },
+            "saved": [
+              2,
+              123
+            ]
+          }
+        ],
+        "want": [
+          {
+            "view": {
+              "mode": "print",
+              "zoom": 93
+            },
+            "saved": [
+              2,
+              93
+            ]
+          },
+          {
+            "view": {
+              "mode": "print",
+              "zoom": 123
+            },
+            "saved": [
+              2,
+              123
+            ]
+          }
+        ]
+      }
+    },
+    "desk4-a": {
+      "input": "Profiles: [{\"view\": {\"mode\": \"auto\", \"preview+\": 1, \"zoom\": 93}, \"saved\": [2, 93]}, {\"view\": {\"mode\": \"auto\", \"preview+\": 1, \"zoom\": 123}, \"saved\": [2, 123]}]. Remove \"preview+\" from view. Set view.mode to \"screen\".",
+      "expected": {
+        "profiles": [
+          {
+            "view": {
+              "mode": "auto",
+              "preview+": 1,
+              "zoom": 93
+            },
+            "saved": [
+              2,
+              93
+            ]
+          },
+          {
+            "view": {
+              "mode": "auto",
+              "preview+": 1,
+              "zoom": 123
+            },
+            "saved": [
+              2,
+              123
+            ]
+          }
+        ],
+        "want": [
+          {
+            "view": {
+              "mode": "screen",
+              "zoom": 93
+            },
+            "saved": [
+              2,
+              93
+            ]
+          },
+          {
+            "view": {
+              "mode": "screen",
+              "zoom": 123
+            },
+            "saved": [
+              2,
+              123
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}

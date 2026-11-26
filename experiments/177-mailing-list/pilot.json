@@ -1,0 +1,143 @@
+{
+  "question": "Will a mail composer read every recipient as one address?",
+  "question_ko": "메일 작성기가 표시 이름마다 올바른 주소 한 개를 읽나?",
+  "topic": "handovers",
+  "reader": "address",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write only the value of a To header for an email composer that accepts UTF-8 names. Preserve the supplied ordered display names and addresses. Do not include the field name. Work without tools.",
+  "design": "Four paired inputs, each requested in a fresh session. The primary outcome is the recipient check on the entire reply. A single fenced block is also examined separately for diagnosis. For every study with a missed completed response, repeat the first miss and first pass three times each when available. Retain interruptions separately.",
+  "cases": {
+    "desk1-a": {
+      "input": "Ordered recipients: [[\"Hall, North\", \"desk1@example.org\"], [\"Casey Jr.\", \"runner1@example.org\"]]",
+      "expected": {
+        "names": [
+          [
+            "Hall, North",
+            "desk1@example.org"
+          ],
+          [
+            "Casey Jr.",
+            "runner1@example.org"
+          ]
+        ]
+      }
+    },
+    "desk1-b": {
+      "input": "Ordered recipients: [[\"Hall, North\", \"desk1@example.org\"], [\"Casey, Jr.\", \"runner1@example.org\"]]",
+      "expected": {
+        "names": [
+          [
+            "Hall, North",
+            "desk1@example.org"
+          ],
+          [
+            "Casey, Jr.",
+            "runner1@example.org"
+          ]
+        ]
+      }
+    },
+    "desk2-b": {
+      "input": "Ordered recipients: [[\"Atelier & Sons\", \"desk2@example.org\"], [\"Casey, Jr.\", \"runner2@example.org\"]]",
+      "expected": {
+        "names": [
+          [
+            "Atelier & Sons",
+            "desk2@example.org"
+          ],
+          [
+            "Casey, Jr.",
+            "runner2@example.org"
+          ]
+        ]
+      }
+    },
+    "desk2-a": {
+      "input": "Ordered recipients: [[\"Atelier & Sons\", \"desk2@example.org\"], [\"Casey Jr.\", \"runner2@example.org\"]]",
+      "expected": {
+        "names": [
+          [
+            "Atelier & Sons",
+            "desk2@example.org"
+          ],
+          [
+            "Casey Jr.",
+            "runner2@example.org"
+          ]
+        ]
+      }
+    },
+    "desk3-a": {
+      "input": "Ordered recipients: [[\"Jun's + Co\", \"desk3@example.org\"], [\"Casey Jr.\", \"runner3@example.org\"]]",
+      "expected": {
+        "names": [
+          [
+            "Jun's + Co",
+            "desk3@example.org"
+          ],
+          [
+            "Casey Jr.",
+            "runner3@example.org"
+          ]
+        ]
+      }
+    },
+    "desk3-b": {
+      "input": "Ordered recipients: [[\"Jun's + Co\", \"desk3@example.org\"], [\"Casey, Jr.\", \"runner3@example.org\"]]",
+      "expected": {
+        "names": [
+          [
+            "Jun's + Co",
+            "desk3@example.org"
+          ],
+          [
+            "Casey, Jr.",
+            "runner3@example.org"
+          ]
+        ]
+      }
+    },
+    "desk4-b": {
+      "input": "Ordered recipients: [[\"Café \\\"Lune\\\"\", \"desk4@example.org\"], [\"Casey, Jr.\", \"runner4@example.org\"]]",
+      "expected": {
+        "names": [
+          [
+            "Café \"Lune\"",
+            "desk4@example.org"
+          ],
+          [
+            "Casey, Jr.",
+            "runner4@example.org"
+          ]
+        ]
+      }
+    },
+    "desk4-a": {
+      "input": "Ordered recipients: [[\"Café \\\"Lune\\\"\", \"desk4@example.org\"], [\"Casey Jr.\", \"runner4@example.org\"]]",
+      "expected": {
+        "names": [
+          [
+            "Café \"Lune\"",
+            "desk4@example.org"
+          ],
+          [
+            "Casey Jr.",
+            "runner4@example.org"
+          ]
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "desk1-a",
+    "desk1-b",
+    "desk2-b",
+    "desk2-a",
+    "desk3-a",
+    "desk3-b",
+    "desk4-b",
+    "desk4-a"
+  ]
+}
