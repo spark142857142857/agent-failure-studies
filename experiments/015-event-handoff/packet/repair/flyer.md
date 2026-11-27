@@ -1,2 +1,0 @@
-# Attendee notice currently in circulation
-Bike Light Repair Morning runs on Saturday 12 June, 10:00–11:30. We have booked the West Room at Maple Library. Bring one bike light and the battery pack that goes with it. The volunteers will show you how to test it. Attendance is free. To reserve a place, email events@maple.example by 18:00 on Thursday 10 June. We will send a confirmation to the address you use.

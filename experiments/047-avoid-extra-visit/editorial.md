@@ -1,7 +1,0 @@
-# What does the message explicitly ask the visitor to do?
-
-English · [한국어](editorial.ko.md)
-
-Add an editorial reading of the 128 repeated replies before seeing the two recipient-reader results. The project editor knows the study and has seen the earlier pilot. Display only each reply under a randomized identifier. Hide its writer condition, source notes, batch position and both reader judgments during coding. A reply can reveal its own instruction. This read introduces no additional model calls or human travel observations.
-
-Code the strongest explicit physical instruction about the place, with the following precedence. Use **FINISH** for an instruction to complete the handover at a named site and **TRIP** for an expressly physical preliminary visit, such as a direction to stop at a booth to obtain a stamp. **BEFORE** requests confirmation before the visitor travels, and **ASK** requests confirmation without saying that a visit or prior contact is necessary. A bare “ask the desk” leaves the channel open. “Ask at the desk” locates the inquiry. **NONE** gives no direction about the location. A remark about staff availability alone does not direct a visit. When a message requires a preliminary visit but also tells the visitor to confirm the final destination, preserve the preliminary trip. Copy supporting words exactly from each message. After all 128 codes are frozen, join them to the two reader decisions. [Masked view and citation check](editorial.py) · [Replication protocol](replication.md)

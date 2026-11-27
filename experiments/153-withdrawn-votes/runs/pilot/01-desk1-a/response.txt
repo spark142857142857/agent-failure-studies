@@ -1,8 +1,0 @@
-SELECT d.account, d.label
-FROM desk_rows AS d
-WHERE d.seq = (
-    SELECT MAX(r.seq)
-    FROM desk_rows AS r
-    WHERE r.account = d.account
-)
-AND d.label <> 'VOID';

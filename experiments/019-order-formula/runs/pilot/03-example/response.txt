@@ -1,1 +1,0 @@
-=IF(OR(ISBLANK(A2),ISBLANK(B2)),"",LET(skus,Rates!$A$2:$A$20,prices,Rates!$B$2:$B$20,IF(SUMPRODUCT(--(skus=A2))<>1,"CHECK",LET(pos,XMATCH(A2,skus,0),IF(ISBLANK(INDEX(prices,pos)),"CHECK",B2*INDEX(prices,pos))))))

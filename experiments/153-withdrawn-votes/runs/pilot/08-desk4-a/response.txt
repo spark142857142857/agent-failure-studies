@@ -1,7 +1,0 @@
-SELECT account, label
-FROM (
-    SELECT account, label,
-           ROW_NUMBER() OVER (PARTITION BY account ORDER BY seq DESC) AS rn
-    FROM office_log
-) AS ranked
-WHERE rn = 1 AND label <> 'VOID';

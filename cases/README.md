@@ -1,10 +1,6 @@
-# Casebook
+# 22 selected cases
 
-English · [한국어](README.ko.md) · [Project overview](../README.md)
-
-These cases follow a task from the request to the delivered result. Some trace an error to the agent’s reply, others to the software that handled it or the answer key used to grade it. The second column points to the evidence you can inspect.
-
-[Counting failures and the 34 linked studies](../reports/failure-count.md)
+[한국어](README.ko.md) · [Project overview](../README.md)
 
 ## Checking a file before delivery
 
@@ -21,7 +17,7 @@ These cases follow a task from the request to the delivered result. Some trace a
 
 | Case | What to inspect |
 |---|---|
-| [A Word approval accepted a rule with the opposite meaning](../experiments/051-word-revisions/changed-drafts.md) | Read the wording at the approved position before and after a colleague edits the draft. |
+| [A Word approval accepted a rule with the opposite meaning](word-approvals/README.md) | Read the wording at the approved position before and after a colleague edits the draft. |
 | [An approved edit changed the wrong line](shifted-edit-target/README.md) | Compare the intended section with the line the saved edit actually changed. |
 | [A withdrawn talk reappeared on the itinerary](programme-revisions/README.md) | Compare programme versions 0.9 and 0.10 with the itinerary produced by the importer. |
 
@@ -29,7 +25,7 @@ These cases follow a task from the request to the delivered result. Some trace a
 
 | Case | What to inspect |
 |---|---|
-| [A blank receipt produced an expense entry](../experiments/055-empty-receipt/README.md) | Open the blank receipt image beside the expense entries it produced. |
+| [A blank receipt produced an expense entry](blank-receipt/README.md) | Open the blank receipt image beside the expense entries it produced. |
 | [A subtotal was recorded as the printed grand total](subtotal-as-total/README.md) | Locate the printed subtotal, then check which field received it in the completed form. |
 | [A receipt answer key counted change as cash](receipt-total/README.md) | Read the labels beside the amounts and compare them with the public answer key. |
 | [A land-area answer key gave total area](land-area/README.md) | Find the land and total area in the passage, then check which one the question asks for. |
@@ -39,6 +35,15 @@ These cases follow a task from the request to the delivered result. Some trace a
 
 | Case | What to inspect |
 |---|---|
-| [A handover lost one of two assigned tables](../experiments/052-handover-readers/allocation.md) | Trace the assigned and paid tables from the same handover to the next clerk’s sheet. |
+| [A handover lost one of two assigned tables](assigned-tables/README.md) | Trace the assigned and paid tables from the same handover to the next clerk’s sheet. |
 | [A reply sent a visitor to an unconfirmed check-in desk](check-in-location/README.md) | Check whether the source notes actually tell the visitor to check in at the eligibility desk. |
 | [A handover placed a new room in the old building](changed-venue/README.md) | Follow the old building name from a handover note into two downstream sheets. |
+
+
+## Five additions from the 1,000-task review
+
+- [A station count was reported as transmitter power](station-power/README.md)
+- [Correct stops and badge IDs reached the reader in the wrong shape](imported-lists/README.md)
+- [A correct rename list could not be applied in order](photo-renames/README.md)
+- [A résumé paragraph supplied an undocumented user](dashboard-attribution/README.md)
+- [A passage answer dated an event's end from its beginning](event-completion/README.md)

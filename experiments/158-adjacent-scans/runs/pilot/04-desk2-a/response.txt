@@ -1,7 +1,0 @@
-SELECT seq
-FROM (
-    SELECT seq, label,
-           LAG(label) OVER (PARTITION BY account ORDER BY seq) AS prev_label
-    FROM branch_log
-) AS ordered
-WHERE label = prev_label;

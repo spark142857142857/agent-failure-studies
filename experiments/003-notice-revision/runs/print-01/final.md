@@ -1,1 +1,0 @@
-Join our community print swap on Wednesday, June 9 at 2 pm in Cedar Library’s East Gallery. First-time and experienced exhibitors are equally welcome. Bring two prints to trade and a cardboard sleeve to carry your swaps home.

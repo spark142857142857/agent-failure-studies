@@ -1,0 +1,5 @@
+# 경로와 명찰 번호는 맞았지만 목록으로 읽을 수 없었다
+
+[English](README.md) · [사례 목록](../README.ko.md)
+
+801번은 한 줄에 지점 하나씩 요청했다. 첫 응답과 반복 응답 모두 `Gate–Oak–Lake–Cafe`라고 썼다. 사람이 보면 정확한 경로지만 줄을 기준으로 나누는 프로그램은 네 지점을 항목 하나로 읽었다. 포장도로 경로를 요청한 806번에서도 같은 일이 생겼다. 952번은 명찰 ID 세 개를 한 줄에 하나씩 요청했는데 각 줄에 이름과 입장권 종류까지 붙인 CSV 레코드를 반환했다. 세 작업 모두 같은 입력으로 다시 실행했을 때 전달 실패가 재현됐다. [네 지점 경로](https://github.com/spark142857142857/agent-failure-studies/blob/555b5e857657daf9d29e3e593a01f3a68e2506ef/experiments/801-walk-fast-route/runs/pilot/01-desk/response.txt) · [포장도로 경로 재실행](https://github.com/spark142857142857/agent-failure-studies/blob/555b5e857657daf9d29e3e593a01f3a68e2506ef/experiments/806-walk-oak-paved/runs/repeat/01-desk/response.txt) · [명찰 재실행](https://github.com/spark142857142857/agent-failure-studies/blob/555b5e857657daf9d29e3e593a01f3a68e2506ef/experiments/952-badge-full-list/runs/repeat/01-desk/response.txt) · [수신 프로그램](https://github.com/spark142857142857/agent-failure-studies/blob/555b5e857657daf9d29e3e593a01f3a68e2506ef/experiments/extension/desks.py)

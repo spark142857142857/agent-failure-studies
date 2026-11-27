@@ -1,10 +1,6 @@
-# 실패 사례 목록
+# 실패 사례 22건
 
-[English](README.md) · 한국어 · [프로젝트 소개](../README.ko.md)
-
-업무를 골라 원래 요청과 실제 결과를 대조해 볼 수 있다. 오류가 에이전트의 답변에서 생긴 사례도 있고, 파일을 처리한 프로그램이나 채점용 정답표에서 생긴 사례도 있다. 오른쪽 열에는 각 사례에서 확인할 근거를 적었다.
-
-[실패를 세는 기준과 근거 실험 34개](../reports/failure-count.ko.md)
+[English](README.md) · [프로젝트 소개](../README.ko.md)
 
 ## 파일을 보내기 전
 
@@ -21,7 +17,7 @@
 
 | 사례 | 직접 확인할 것 |
 |---|---|
-| [Word에서 승인한 규칙이 반대 뜻으로 저장됐다](../experiments/051-word-revisions/changed-drafts.ko.md) | 동료가 초안을 고치기 전후에 같은 승인 위치의 문구를 읽어 본다. |
+| [Word에서 승인한 규칙이 반대 뜻으로 저장됐다](word-approvals/README.ko.md) | 동료가 초안을 고치기 전후에 같은 승인 위치의 문구를 읽어 본다. |
 | [승인된 수정이 엉뚱한 줄에 적용됐다](shifted-edit-target/README.ko.md) | 원래 고치려던 구역과 저장된 수정이 실제로 바꾼 줄을 대조한다. |
 | [철회된 발표가 일정표에 다시 나타났다](programme-revisions/README.ko.md) | 학회 일정 0.9와 0.10의 내용을 가져오기 프로그램이 만든 일정표와 대조한다. |
 
@@ -29,7 +25,7 @@
 
 | 사례 | 직접 확인할 것 |
 |---|---|
-| [흰 영수증에서 경비 내역이 생겼다](../experiments/055-empty-receipt/README.ko.md) | 흰 영수증 사진과 그 사진으로 작성된 경비 내역을 함께 본다. |
+| [흰 영수증에서 경비 내역이 생겼다](blank-receipt/README.ko.md) | 흰 영수증 사진과 그 사진으로 작성된 경비 내역을 함께 본다. |
 | [소계가 영수증에 인쇄된 총액으로 기록됐다](subtotal-as-total/README.ko.md) | 인쇄된 소계를 찾고, 완성된 장부의 어느 칸에 그 금액이 적혔는지 본다. |
 | [영수증 정답표가 거스름돈을 받은 현금으로 분류했다](receipt-total/README.ko.md) | 영수증에서 금액 옆의 항목명을 읽고 공개 정답과 대조한다. |
 | [육지 면적 질문의 정답표에 전체 면적이 적혀 있었다](land-area/README.ko.md) | 지문에서 육지 면적과 전체 면적을 각각 찾고 질문이 어느 값을 요구하는지 확인한다. |
@@ -39,6 +35,15 @@
 
 | 사례 | 직접 확인할 것 |
 |---|---|
-| [인계 과정에서 배정된 테이블 두 개가 한 개로 줄었다](../experiments/052-handover-readers/allocation.ko.md) | 같은 인계 메모에서 배정한 테이블 수와 결제한 수가 다음 담당자의 표에 어떻게 옮겨졌는지 본다. |
+| [인계 과정에서 배정된 테이블 두 개가 한 개로 줄었다](assigned-tables/README.ko.md) | 같은 인계 메모에서 배정한 테이블 수와 결제한 수가 다음 담당자의 표에 어떻게 옮겨졌는지 본다. |
 | [방문객에게 확인되지 않은 데스크를 체크인 장소로 안내했다](check-in-location/README.ko.md) | 원래 안내에 방문자가 자격 확인 데스크에서 체크인해야 한다고 적혀 있는지 본다. |
 | [인계 메모가 새 행사장을 옛 건물에 배치했다](changed-venue/README.ko.md) | 옛 건물 이름이 한 인계 메모에서 다음 작업표 두 장으로 옮겨간 경로를 본다. |
+
+
+## 추가로 선정한 사례
+
+- [송신 출력을 묻자 방송국 수를 셌다](station-power/README.ko.md)
+- [경로와 명찰 번호는 맞았지만 목록으로 읽을 수 없었다](imported-lists/README.ko.md)
+- [사진 이름 변경표가 정확해도 파일명 교환은 멈췄다](photo-renames/README.ko.md)
+- [자기소개서가 자료에 없는 대시보드 사용자를 덧붙였다](dashboard-attribution/README.ko.md)
+- [시작 시점을 읽고 완료 시점을 답했다](event-completion/README.ko.md)

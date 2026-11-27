@@ -1,7 +1,0 @@
-SELECT seq
-FROM (
-    SELECT seq, label,
-           LAG(label) OVER (PARTITION BY account ORDER BY seq) AS previous_label
-    FROM office_log
-) AS history
-WHERE label = previous_label;
