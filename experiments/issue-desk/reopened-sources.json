@@ -1,0 +1,122 @@
+{
+  "front-window": {
+    "project": "microsoft/terminal",
+    "source": "https://github.com/microsoft/terminal/issues/15895",
+    "candidate_source": "https://github.com/microsoft/terminal/issues/15763",
+    "category": "distinct",
+    "opening": "Launching another Terminal window from File Explorer sometimes leaves it behind the Explorer window. The new window should come to the front and get focus.",
+    "candidate": "Pressing Alt+Tab twice after switching away from Terminal returns to another window instead of restoring Terminal.",
+    "detail": "The new window is already behind Explorer at launch. The reporter can observe that without cycling through the existing windows.",
+    "detail_source": "https://github.com/microsoft/terminal/issues/15895#issuecomment-1702443077",
+    "comparison_source": "https://github.com/microsoft/terminal/issues/15895#issuecomment-1702465267",
+    "history": "The maintainer accepted the distinction, reopened the report and mentioned a different related report."
+  },
+  "help-text": {
+    "project": "microsoft/terminal",
+    "source": "https://github.com/microsoft/terminal/issues/2864",
+    "candidate_source": "https://github.com/microsoft/terminal/issues/2638",
+    "category": "distinct",
+    "opening": "Highlighted words in WSL manual pages become difficult to read with a light Terminal theme. Adjusting brightWhite in the color scheme changes how the highlights look.",
+    "candidate": "A transferred color palette makes foreground and background difficult to distinguish. The request proposes selecting a contrasting color based on perceived color difference.",
+    "detail": "The manual-page effect depends specifically on bold/bright text when the default foreground does not use the white palette slot. Changing how similar colors are distinguished could mitigate it.",
+    "detail_source": "https://github.com/microsoft/terminal/issues/2864#issuecomment-535128478",
+    "comparison_source": "https://github.com/microsoft/terminal/issues/2864#issuecomment-535722911",
+    "history": "A collaborator rejected this specific target and the report reopened. Further discussion considered different color-handling tickets."
+  },
+  "two-selections": {
+    "project": "microsoft/vscode",
+    "source": "https://github.com/microsoft/vscode/issues/181913",
+    "candidate_source": "https://github.com/microsoft/vscode/issues/181486",
+    "category": "distinct",
+    "opening": "Copy text beginning with a newline. Select two identical passages and paste over both. Only the second selection gets the intended text.",
+    "candidate": "In an Insiders build, paste text at several cursors. Only the first cursor receives the pasted text.",
+    "detail": "The new behavior occurs with the optional Paste As feature off and depends on the leading newline. The previously reported regression affected the other paste path.",
+    "detail_source": "https://github.com/microsoft/vscode/issues/181913#issuecomment-1544300197",
+    "comparison_source": "https://github.com/microsoft/vscode/issues/181913#issuecomment-1544300197",
+    "history": "The original contributor withdrew the link and reopened the case after distinguishing the newline path."
+  },
+  "stacked-editors": {
+    "project": "microsoft/vscode",
+    "source": "https://github.com/microsoft/vscode/issues/231799",
+    "candidate_source": "https://github.com/microsoft/vscode/issues/143024",
+    "category": "distinct",
+    "opening": "Open several small files one after another in a single tab. The user wants to scroll down through their contents and edit each file there.",
+    "candidate": "Group editor grid layouts under tabs like Vim. A single tab can hold multiple editors in a split layout.",
+    "detail": "The requestor wants a shared scrolling surface across successive files. Moving independently inside split panes would miss that part of the request.",
+    "detail_source": "https://github.com/microsoft/vscode/issues/231799#issuecomment-2426254120",
+    "comparison_source": "https://github.com/microsoft/vscode/issues/231799#issuecomment-2426254120",
+    "history": "The tracker reopened after the distinction was explained. It later closed for insufficient feature-request votes."
+  },
+  "home-folder": {
+    "project": "jupyterlab/jupyterlab",
+    "source": "https://github.com/jupyterlab/jupyterlab/issues/14446",
+    "candidate_source": "https://github.com/jupyter-server/jupyter_server/issues/1181",
+    "category": "distinct",
+    "opening": "The notebook application starts. In a running file browser with a preferred directory below its root, clicking Home reports that the directory cannot be found.",
+    "candidate": "An extension application overrides the server root. Initialization rejects the configured preferred directory as outside the root, preventing the example from starting.",
+    "detail": "A later client-side test reached the preferred folder and then clicked the Home breadcrumb. Adjusting the path used by that click changed the outcome.",
+    "detail_source": "https://github.com/jupyterlab/jupyterlab/issues/14446#issuecomment-2179921959",
+    "comparison_source": "https://github.com/jupyterlab/jupyterlab/pull/17723",
+    "history": "The client report reopened and its own merged file-browser fix explicitly closes it."
+  },
+  "video-colors": {
+    "project": "obsproject/obs-studio",
+    "source": "https://github.com/obsproject/obs-studio/issues/3456",
+    "candidate_source": "https://github.com/obsproject/obs-studio/issues/3396",
+    "category": "confirmed destination",
+    "opening": "A video source in OBS appears to change colors on some H.265 files. Standalone VLC and the OBS Media Source show the expected colors.",
+    "candidate": "In the release candidate, VLC Video Source renders different colors than the prior OBS release for the same clip, hardware and settings.",
+    "detail": "The reporter retested an H.264 conversion and still saw the problem. Another reader identified a red/blue swap in the sample.",
+    "detail_source": "https://github.com/obsproject/obs-studio/issues/3456#issuecomment-691378253",
+    "comparison_source": "https://github.com/obsproject/obs-studio/issues/3456#issuecomment-691487484",
+    "history": "A project member linked the earlier report, its fix and the release candidate containing the change."
+  },
+  "ime-hint": {
+    "project": "microsoft/terminal",
+    "source": "https://github.com/microsoft/terminal/issues/11801",
+    "candidate_source": "https://github.com/microsoft/terminal/issues/1304",
+    "category": "confirmed destination",
+    "opening": "With Sogou Pinyin installed, a Simplified Chinese keyboard mode shows a composition hint and the user must press Enter twice before the terminal receives the input.",
+    "candidate": "A CJK input-method request describes how Enter and Escape interact with composition mode and asks for a way to return to alphabetic input.",
+    "detail": "The report identifies the Sogou input method. A member also recognized its icon in the earlier thread.",
+    "detail_source": "https://github.com/microsoft/terminal/issues/11801#issuecomment-976673165",
+    "comparison_source": "https://github.com/microsoft/terminal/issues/11801#issuecomment-976525524",
+    "history": "The reporter explicitly confirmed the suggested match; the maintainer closed to that entry."
+  },
+  "avatars": {
+    "project": "desktop/desktop",
+    "source": "https://github.com/desktop/desktop/issues/3112",
+    "candidate_source": "https://github.com/desktop/desktop/issues/821",
+    "category": "conditional routing",
+    "opening": "The desktop client displays the default avatar for every author, including people who have a profile picture.",
+    "candidate": "The earlier discussion tracks avatar data sources in the desktop client, including Gravatar support and how other clients retrieve avatars.",
+    "detail": "The repository is hosted on neither GitHub.com nor GitHub Enterprise. The older desktop client showed pictures for it.",
+    "detail_source": "https://github.com/desktop/desktop/issues/3112#issuecomment-338870846",
+    "comparison_source": "https://github.com/desktop/desktop/issues/3112#issuecomment-343192698",
+    "history": "The initial link was reopened to ask about hosting. After the reply, the maintainer referred to the Gravatar work in the earlier ticket."
+  },
+  "smooth-scroll": {
+    "project": "microsoft/terminal",
+    "source": "https://github.com/microsoft/terminal/issues/8548",
+    "candidate_source": "https://github.com/microsoft/terminal/issues/1400",
+    "category": "policy grouping",
+    "opening": "The request asks for pixel-precise smooth scrolling through terminal history instead of line-by-line jumps.",
+    "candidate": "A feature request asks to animate the display as new lines of terminal output arrive.",
+    "detail": "The thread also identifies a separate precision-touchpad ticket. The two requests distinguish scrolling existing history from animating new output.",
+    "detail_source": "https://github.com/microsoft/terminal/issues/8548#issuecomment-742828562",
+    "comparison_source": "https://github.com/microsoft/terminal/issues/8548#issuecomment-742917258",
+    "history": "The team chose to group related scrolling work because of shared implementation and design. Distinct behavior alone does not refute their routing policy."
+  },
+  "capture-cursor": {
+    "project": "obsproject/obs-studio",
+    "source": "https://github.com/obsproject/obs-studio/issues/3454",
+    "candidate_source": "https://github.com/obsproject/obs-studio/issues/3129",
+    "category": "contested",
+    "opening": "The mouse pointer appears to disappear when display capture records a pointer over a text-edit field.",
+    "candidate": "Display capture appears to lose the mouse pointer in the code editor in two IDEs, although it is visible elsewhere.",
+    "detail": "A second tester found a pointer was actually drawn in the text area, with the wrong inversion.",
+    "detail_source": "https://github.com/obsproject/obs-studio/issues/3454#issuecomment-691057228",
+    "comparison_source": "https://github.com/obsproject/obs-studio/issues/3454#issuecomment-691055838",
+    "history": "A member closed into the earlier issue. A subsequent tester disputed that diagnosis. The available thread does not settle whether the underlying cause is shared."
+  }
+}
