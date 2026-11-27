@@ -143,6 +143,9 @@ def main():
     run(ROOT/"experiments/series-101-150/verify.py")
     run(ROOT/"experiments/series-151-200/verify.py")
     run(ROOT/"experiments/remaining-cases/verify.py")
+    run(ROOT/"experiments/extension/catalog.py")
+    for start in (601,701,801,901):
+        run(ROOT/"experiments/extension/desks.py",start)
     for examples in sorted((ROOT/"cases").glob("*/verify_examples.py")):
         run(examples)
     run("verify_reviews.py")
