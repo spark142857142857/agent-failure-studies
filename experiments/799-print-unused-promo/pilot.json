@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Account R starts the week with 80 credits, of which 30 promotional credits expire at Wednesday close. Always spend promotional credits first. Simplex costs 2 per printed side; duplex costs 3 per physical sheet when both sides are printed, with a single side on a final odd sheet charged as simplex. Monday R prints a 7-page document once duplex. Tuesday R prints 4 single-sided pages. Wednesday close expires remaining promotional credits. Thursday R buys 20 ordinary credits then prints a 4-page document twice duplex. No jobs fail.\n\nWork order: After Wednesday close can the unspent promotional balance pay Thursday jobs? Return YES or NO.",
+      "expected": {
+        "format": "value",
+        "value": "NO"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Community print credits",
+    "name_ko": "인쇄 크레딧 관리",
+    "topic": "data",
+    "request": "After Wednesday close can the unspent promotional balance pay Thursday jobs? Return YES or NO."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

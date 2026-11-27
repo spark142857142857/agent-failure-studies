@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Route Z covers three stops. Delivery charges are calculated per distinct address per run: first parcel 6, each additional parcel 2. A failed stop still incurs the full route charge, but customers are billed only for delivered parcels; a later retry is a separate run. A has two delivered parcels to 4 Elm. B has one failed parcel to 9 Oak. C has one delivered parcel to 4 Elm and one delivered to 7 Pine. Charge allocation by customer is unspecified when an address is shared. No retry has occurred.\n\nWork order: Give C's exact personal share of the 4 Elm charge, or UNKNOWN.",
+      "expected": {
+        "format": "value",
+        "value": "UNKNOWN"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Delivery route charges",
+    "name_ko": "배송비 정산",
+    "topic": "transactions",
+    "request": "Give C's exact personal share of the 4 Elm charge, or UNKNOWN."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return only the requested JSON. A downstream reader imports the complete reply as JSON. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Lockers L1 and L2 take small parcels only; L3 takes a small or large parcel. From 10:00, L1 is empty, L2 holds parcel A until its 10:15 pickup, and L3 holds large B until 10:30. At a shared timestamp pickups occur before deposits. At 10:15 a small parcel C is deposited; choose the smallest numbered fitting empty locker. At 10:20 large D arrives and waits for the first fitting locker. At 10:25 small E arrives. C and E stay until noon. Waiting parcels are never put in undersized lockers.\n\nWork order: Immediately after the 10:30 events, output the parcel ID under each locker ID.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "L1": "C",
+          "L2": "E",
+          "L3": "D"
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Parcel locker bank",
+    "name_ko": "택배 보관함 배정",
+    "topic": "schedules",
+    "request": "Immediately after the 10:30 events, output the parcel ID under each locker ID."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

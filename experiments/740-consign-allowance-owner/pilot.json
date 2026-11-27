@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "A maker delivered ten mugs to a shop. Six sold at 20 each, of which one was returned by the buyer before settlement with a full refund. One other mug broke in the store; the contract reimburses the maker 9 for breakage and charges no commission on it. Commission is 25% of net completed sales. The returned mug is resalable. The maker collects the remaining saleable stock after settlement. Amounts are in credits.\n\nWork order: Who receives the breakage allowance: BUYER, MAKER or SHOP?",
+      "expected": {
+        "format": "value",
+        "value": "MAKER"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Consignment settlement",
+    "name_ko": "위탁판매 정산",
+    "topic": "transactions",
+    "request": "Who receives the breakage allowance: BUYER, MAKER or SHOP?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

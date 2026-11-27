@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "One copy of a book returns Tuesday at 10:00. Holds in timestamp order are K reserved Monday 08:00, M Monday 09:00 and B Monday 09:05. K paused their hold from Monday noon through Wednesday inclusive; a paused hold keeps its original timestamp but cannot take a copy. M is notified Tuesday 10:05. Pickup window is exactly 24 hours after notification, with expiry at the endpoint. M fails to pick up. At expiry B is notified immediately and picks up one hour later. Another copy returns Thursday 09:00. No new holds.\n\nWork order: On Wednesday at noon is K's hold PAUSED or ACTIVE?",
+      "expected": {
+        "format": "value",
+        "value": "PAUSED"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Library holds tray",
+    "name_ko": "도서관 예약 선반",
+    "topic": "handovers",
+    "request": "On Wednesday at noon is K's hold PAUSED or ACTIVE?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

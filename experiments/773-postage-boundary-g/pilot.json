@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "A school mailroom weighs each sealed envelope including a 5 g envelope tare. Postage by gross weight: up through 20 g costs 1.10; above 20 up through 50 costs 1.60; above 50 up through 100 costs 2.40. More than 100 must go to the parcel desk. Optional tracking is 0.90 per eligible envelope. Four sealed envelopes: G 20 g tracked, H 21 g plain, J 100 g tracked, K 101 g plain. One stamp sheet contains ten 1.10 stamps; stamps are face value only and cannot be split. Exact desk payment is allowed.\n\nWork order: How much base postage does G require?",
+      "expected": {
+        "format": "number",
+        "value": "1.10"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Envelope postage",
+    "name_ko": "우편물 요금표",
+    "topic": "transactions",
+    "request": "How much base postage does G require?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

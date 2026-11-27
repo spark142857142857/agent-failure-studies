@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Repair R16 has a diagnostic fee of 18, waived only when repair labor is purchased. Standard labor costs 12 per started 15-minute block after the first 10 free minutes. The technician spent 47 minutes doing repair labor plus 8 minutes on intake; intake never counts. Parts P and Q are 14 and 6. Customer authorized P and labor only, with a hard ceiling of 55 for all payable work. Q was suggested but never fitted. Return unrepaired requires only the diagnostic fee. No tax.\n\nWork order: For the completed job should the diagnostic line show WAIVED or DUE?",
+      "expected": {
+        "format": "value",
+        "value": "WAIVED"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Repair-shop quotation",
+    "name_ko": "수리 견적서",
+    "topic": "transactions",
+    "request": "For the completed job should the diagnostic line show WAIVED or DUE?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

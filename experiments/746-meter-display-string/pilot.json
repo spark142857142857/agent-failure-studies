@@ -1,0 +1,27 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return only the requested JSON. A downstream reader imports the complete reply as JSON. No tools.",
+  "cases": {
+    "desk": {
+      "input": "A laundrette uses separate water and dryer counters. Water is a five-digit rolling meter (99999 advances to 00000). On 1 April it read 99980 and on 30 April 00045 cubic metres. The dryer counter read 820 at opening, then 875 immediately before replacement on 12 April; the new counter started at 6 and closed at 43. The dryer unit is cycles. Water costs 2 per cubic metre for the first 50 each month and 3 thereafter. The fixed service charge is 8 once per month.\n\nWork order: Export the water closing display under reading, keeping all five digits.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "reading": "00045"
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Monthly meter desk",
+    "name_ko": "공용 세탁소 계량표",
+    "topic": "data",
+    "request": "Export the water closing display under reading, keeping all five digits."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

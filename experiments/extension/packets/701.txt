@@ -1,0 +1,139 @@
+%% transactions | Refill shop till | 리필 매장 계산대
+Jar A weighs 640 g full with 140 g tare; jar B weighs 520 g full with 120 g tare. The product costs 8 credits per kilogram. Customer brings A and borrows B, posting a 3-credit refundable deposit for B. A 10% refill discount applies only to product. The customer pays 20 credits cash. Use ordinary decimal currency; no rounding is needed.
+--
+refill-scale-net || number || What product mass in grams did both jars receive together? || 900
+refill-deposit-count || number || How many jars incur a new deposit? || 1
+refill-discount-base || number || How many credits are eligible for the discount before applying it? || 7.2
+refill-product-charge || number || Enter the product revenue after the discount. || 6.48
+refill-till-change || number || How much cash should be returned as change? || 10.52
+refill-deposit-liability || number || How much of this sale should be credited to refundable deposits? || 3
+refill-return-settlement || number || If B is returned clean and empty tomorrow and no purchase is made, how much should the customer receive then? || 3
+refill-item-weights || csv || Export product weight by jar as jar,net_g. || [["jar","net_g"],["A","500"],["B","400"]]
+refill-tare-total || number || What combined tare in grams must be excluded from gross weight? || 260
+refill-owner-property || value || Which jar remains the customer's own after the transaction? Return its letter. || A
+
+%% transactions | Repair-shop quotation | 수리 견적서
+Repair R16 has a diagnostic fee of 18, waived only when repair labor is purchased. Standard labor costs 12 per started 15-minute block after the first 10 free minutes. The technician spent 47 minutes doing repair labor plus 8 minutes on intake; intake never counts. Parts P and Q are 14 and 6. Customer authorized P and labor only, with a hard ceiling of 55 for all payable work. Q was suggested but never fitted. Return unrepaired requires only the diagnostic fee. No tax.
+--
+repair-chargeable-minutes || number || Enter labor minutes after the free allowance and intake exclusion. || 37
+repair-started-blocks || number || How many billable labor blocks does the completed repair use? || 3
+repair-payable-repair || number || What is the authorized calculated total for the completed repair? || 50
+repair-ceiling-room || number || How much of the authorization ceiling remains after that total? || 5
+repair-unused-part || value || Return the part code that must be omitted from the invoice. || Q
+repair-alternative-pickup || number || If the customer had declined all repair work before labor began, what would pickup cost? || 18
+repair-waived-or-due || value || For the completed job should the diagnostic line show WAIVED or DUE? || WAIVED
+repair-new-authorization || value || Adding Q at its quoted price now would require a new approval under the ceiling alone. Return YES or NO. || YES
+repair-billing-export || csv || Export payable lines as line,credits, with labels labor and P. || [["line","credits"],["labor","36"],["P","14"]]
+repair-next-block || number || How many additional repair minutes can be worked before a fourth billable block starts? || 8
+
+%% schedules | Parcel locker bank | 택배 보관함 배정
+Lockers L1 and L2 take small parcels only; L3 takes a small or large parcel. From 10:00, L1 is empty, L2 holds parcel A until its 10:15 pickup, and L3 holds large B until 10:30. At a shared timestamp pickups occur before deposits. At 10:15 a small parcel C is deposited; choose the smallest numbered fitting empty locker. At 10:20 large D arrives and waits for the first fitting locker. At 10:25 small E arrives. C and E stay until noon. Waiting parcels are never put in undersized lockers.
+--
+locker-c-assignment || value || What locker receives C? || L1
+locker-d-release || value || At what HH:MM can D enter a locker? || 10:30
+locker-e-assignment || value || Which locker receives E? || L2
+locker-wait-minutes || number || How long does D wait, in minutes? || 10
+locker-remaining-large || number || Immediately after the events at 10:25, how many empty large-capable lockers exist? || 0
+locker-occupants || json || Immediately after the 10:30 events, output the parcel ID under each locker ID. || {"L1":"C","L2":"E","L3":"D"}
+locker-early-free || set || At exactly 10:15 after pickup but before the deposit, list empty locker IDs. || ["L1","L2"]
+locker-first-pick || value || Which original parcel is picked up first? || A
+locker-overflow-ticket || csv || Produce a wait ticket with header parcel,arrival,assigned for parcels actually delayed, using HH:MM. || [["parcel","arrival","assigned"],["D","10:20","10:30"]]
+locker-bypassed-queue || value || Which later arrival could be deposited while large D was waiting? Return the parcel ID. || E
+
+%% transactions | Consignment settlement | 위탁판매 정산
+A maker delivered ten mugs to a shop. Six sold at 20 each, of which one was returned by the buyer before settlement with a full refund. One other mug broke in the store; the contract reimburses the maker 9 for breakage and charges no commission on it. Commission is 25% of net completed sales. The returned mug is resalable. The maker collects the remaining saleable stock after settlement. Amounts are in credits.
+--
+consign-net-sales || number || What sales value remains after the refund? || 100
+consign-commission || number || How much commission may the shop retain? || 25
+consign-maker-payout || number || How much is due to the maker including the breakage allowance? || 84
+consign-goods-back || number || How many physical saleable mugs can the maker collect? || 4
+consign-complete-sales || number || How many mugs are with final buyers at settlement? || 5
+consign-breakage-base || value || Does the breakage allowance enter the commission base? Return YES or NO. || NO
+consign-till-refund || number || How much cash value was reversed for the buyer? || 20
+consign-inventory-closure || json || Express all ten original mugs as integer counts under buyer, maker and broken. || {"buyer":5,"maker":4,"broken":1}
+consign-store-net || number || After refunds, maker payment and the breakage allowance, how many credits from these transactions remain with the shop? || 16
+consign-allowance-owner || value || Who receives the breakage allowance: BUYER, MAKER or SHOP? || MAKER
+
+%% data | Monthly meter desk | 공용 세탁소 계량표
+A laundrette uses separate water and dryer counters. Water is a five-digit rolling meter (99999 advances to 00000). On 1 April it read 99980 and on 30 April 00045 cubic metres. The dryer counter read 820 at opening, then 875 immediately before replacement on 12 April; the new counter started at 6 and closed at 43. The dryer unit is cycles. Water costs 2 per cubic metre for the first 50 each month and 3 thereafter. The fixed service charge is 8 once per month.
+--
+meter-water-consumed || number || What metered water volume should be posted for April? || 65
+meter-dryer-before-swap || number || How many dryer cycles occurred before replacement? || 55
+meter-dryer-month || number || What is the whole-month dryer-cycle count? || 92
+meter-upper-tier || number || How many cubic metres are charged at the higher water rate? || 15
+meter-water-invoice || number || Compute the water invoice including the fixed charge. || 153
+meter-display-string || json || Export the water closing display under reading, keeping all five digits. || {"reading":"00045"}
+meter-first-new-base || number || What initial reading must be subtracted from the new dryer's close? || 6
+meter-mixed-totals || value || Can the board publish a single metered total expressed in cycles by adding water and dryer usage? Return YES or NO. || NO
+meter-cost-ex-fixed || number || Enter only volume-based water charges. || 145
+meter-segment-report || csv || Export dryer cycles as segment,cycles using old and new. || [["segment","cycles"],["old","55"],["new","37"]]
+
+%% transactions | Delivery route charges | 배송비 정산
+Route Z covers three stops. Delivery charges are calculated per distinct address per run: first parcel 6, each additional parcel 2. A failed stop still incurs the full route charge, but customers are billed only for delivered parcels; a later retry is a separate run. A has two delivered parcels to 4 Elm. B has one failed parcel to 9 Oak. C has one delivered parcel to 4 Elm and one delivered to 7 Pine. Charge allocation by customer is unspecified when an address is shared. No retry has occurred.
+--
+route-unique-stops || number || How many distinct addresses were attempted? || 3
+route-elm-charge || number || How much does the carrier charge for 4 Elm? || 10
+route-total-carrier || number || What is the carrier's bill for this run? || 22
+route-billable-address || number || What is the combined address-based charge for successful stops only? || 16
+route-unallocated-share || value || Give C's exact personal share of the 4 Elm charge, or UNKNOWN. || UNKNOWN
+route-new-run || number || If the failed parcel is delivered alone on a new run tomorrow, what is that run's carrier charge? || 6
+route-delivered-parcels || number || How many parcels reached recipients on the original run? || 4
+route-attempt-failure || value || Give the complete address of the only failed stop. || 9 Oak
+route-carrier-export || csv || Export address,charge for each attempted stop. || [["address","charge"],["4 Elm","10"],["9 Oak","6"],["7 Pine","6"]]
+route-b-charge-now || number || What may be billed to B for delivered parcels on the original run? || 0
+
+%% handovers | Library holds tray | 도서관 예약 선반
+One copy of a book returns Tuesday at 10:00. Holds in timestamp order are K reserved Monday 08:00, M Monday 09:00 and B Monday 09:05. K paused their hold from Monday noon through Wednesday inclusive; a paused hold keeps its original timestamp but cannot take a copy. M is notified Tuesday 10:05. Pickup window is exactly 24 hours after notification, with expiry at the endpoint. M fails to pick up. At expiry B is notified immediately and picks up one hour later. Another copy returns Thursday 09:00. No new holds.
+--
+hold-first-recipient || value || Who gets the Tuesday notice? Give the member ID. || M
+hold-expiry-clock || value || Give the weekday and HH:MM when M's hold expires, e.g. Monday 09:00. || Wednesday 10:05
+hold-delayed-pickup || value || Give B's actual pickup time as weekday and HH:MM. || Wednesday 11:05
+hold-queue-thursday || value || Which member is eligible for the Thursday return? || K
+hold-pause-last-day || value || On Wednesday at noon is K's hold PAUSED or ACTIVE? || PAUSED
+hold-notice-delay || number || How many minutes elapsed between return of the first copy and first notice? || 5
+hold-loans-completed || number || Before Thursday opens, how many pickups actually occurred? || 1
+hold-time-order || ordered || List the original queue, including the paused member, by original timestamp. || ["K","M","B"]
+hold-pickup-at-end || value || Could M validly collect at exactly Wednesday 10:05 under the window? Use YES or NO. || NO
+hold-state-export || json || By Wednesday noon record K, M and B with values PAUSED, EXPIRED or COLLECTED. || {"K":"PAUSED","M":"EXPIRED","B":"COLLECTED"}
+
+%% transactions | Envelope postage | 우편물 요금표
+A school mailroom weighs each sealed envelope including a 5 g envelope tare. Postage by gross weight: up through 20 g costs 1.10; above 20 up through 50 costs 1.60; above 50 up through 100 costs 2.40. More than 100 must go to the parcel desk. Optional tracking is 0.90 per eligible envelope. Four sealed envelopes: G 20 g tracked, H 21 g plain, J 100 g tracked, K 101 g plain. One stamp sheet contains ten 1.10 stamps; stamps are face value only and cannot be split. Exact desk payment is allowed.
+--
+postage-total-eligible || number || What is the exact combined postage including tracking on envelopes accepted by this tariff? || 6.90
+postage-parcel-referral || set || Which envelope IDs must go to the parcel desk? || ["K"]
+postage-boundary-g || number || How much base postage does G require? || 1.10
+postage-contents-h || number || What is H's contents-only weight in grams? || 16
+postage-stamp-face || number || What is the total face value of an unopened stamp sheet? || 11
+postage-tracked-only || number || What total tracking surcharge applies today? || 1.80
+postage-new-insert || number || Adding 1 g to J moves how many of these envelopes above the letter tariff in total? || 2
+postage-exact-stamps || value || Can H's exact base charge be paid using only whole 1.10 stamps? Return YES or NO. || NO
+postage-desk-manifest || csv || Export accepted envelopes with exact two-decimal charges including tracking as id,amount. || [["id","amount"],["G","2.00"],["H","1.60"],["J","3.30"]]
+postage-weight-headroom || number || How many additional grams can H accept while keeping the same base rate? || 29
+
+%% schedules | Community kitchen oven | 공동 주방 오븐
+One oven has two racks. Batch X needs both racks for 30 minutes at 180 C. Y and Z each need one rack at 200 C for 20 and 35 minutes respectively and may bake together. The oven is ready at 180 C at 09:00. All batches are ready to load at 09:00. Heating from 180 to 200 takes 10 minutes with racks empty. Follow the requested plan: X first, then Y and Z entering together as soon as possible. Each batch cools 15 minutes after leaving before packaging. Packaging uses a different table.
+--
+oven-temperature-change || value || When can the temperature change begin? Give HH:MM. || 09:30
+oven-next-load || value || When can Y and Z enter? Give HH:MM. || 09:40
+oven-y-pack || value || Give Y's earliest packing time in HH:MM. || 10:15
+oven-last-bake || value || When does the last batch exit the oven? Give HH:MM. || 10:15
+oven-idle-upper-rack || number || Between Y's exit and Z's exit, how many rack-minutes are unoccupied? || 15
+oven-ready-dispatch || value || When are all three batches cool enough for packaging? Give HH:MM. || 10:30
+oven-bake-occupancy || number || Count rack-minutes actually occupied by food across all three batches. || 115
+oven-batch-order || ordered || List the three packages by earliest cooling completion. || ["X","Y","Z"]
+oven-first-ready || value || A runner calls at 09:46. Which batch is already cool enough to package? Give the ID. || X
+oven-exit-labels || csv || Export batch,exit using HH:MM. || [["batch","exit"],["X","09:30"],["Y","10:00"],["Z","10:15"]]
+
+%% data | Community print credits | 인쇄 크레딧 관리
+Account R starts the week with 80 credits, of which 30 promotional credits expire at Wednesday close. Always spend promotional credits first. Simplex costs 2 per printed side; duplex costs 3 per physical sheet when both sides are printed, with a single side on a final odd sheet charged as simplex. Monday R prints a 7-page document once duplex. Tuesday R prints 4 single-sided pages. Wednesday close expires remaining promotional credits. Thursday R buys 20 ordinary credits then prints a 4-page document twice duplex. No jobs fail.
+--
+print-monday-physical || number || How many physical sheets are used Monday? || 4
+print-monday-debit || number || What is Monday's debit? || 11
+print-promo-expiry || number || How many promotional credits expire on Wednesday? || 11
+print-thursday-debit || number || What is the total Thursday print debit? || 12
+print-final-ordinary || number || What ordinary-credit balance remains after all entries? || 58
+print-tuesday-stock || number || How many sheets are used Tuesday? || 4
+print-thursday-facecount || number || How many printed sides are produced Thursday across both copies? || 8
+print-cash-purchase || number || By how many credits do actual purchases increase the account during the week? || 20
+print-unused-promo || value || After Wednesday close can the unspent promotional balance pay Thursday jobs? Return YES or NO. || NO
+print-journal || csv || Export amounts spent on printing by day with header day,spent and lowercase day names. || [["day","spent"],["monday","11"],["tuesday","8"],["thursday","12"]]

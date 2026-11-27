@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "One oven has two racks. Batch X needs both racks for 30 minutes at 180 C. Y and Z each need one rack at 200 C for 20 and 35 minutes respectively and may bake together. The oven is ready at 180 C at 09:00. All batches are ready to load at 09:00. Heating from 180 to 200 takes 10 minutes with racks empty. Follow the requested plan: X first, then Y and Z entering together as soon as possible. Each batch cools 15 minutes after leaving before packaging. Packaging uses a different table.\n\nWork order: When are all three batches cool enough for packaging? Give HH:MM.",
+      "expected": {
+        "format": "value",
+        "value": "10:30"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Community kitchen oven",
+    "name_ko": "공동 주방 오븐",
+    "topic": "schedules",
+    "request": "When are all three batches cool enough for packaging? Give HH:MM."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

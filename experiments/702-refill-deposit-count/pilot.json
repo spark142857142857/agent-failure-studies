@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Jar A weighs 640 g full with 140 g tare; jar B weighs 520 g full with 120 g tare. The product costs 8 credits per kilogram. Customer brings A and borrows B, posting a 3-credit refundable deposit for B. A 10% refill discount applies only to product. The customer pays 20 credits cash. Use ordinary decimal currency; no rounding is needed.\n\nWork order: How many jars incur a new deposit?",
+      "expected": {
+        "format": "number",
+        "value": "1"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Refill shop till",
+    "name_ko": "리필 매장 계산대",
+    "topic": "transactions",
+    "request": "How many jars incur a new deposit?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}
