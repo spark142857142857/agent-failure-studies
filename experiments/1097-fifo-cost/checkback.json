@@ -1,0 +1,84 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow do I create an automated formula in Excel for column M to calculate the per unit cost of an item based on FIFO method, where Column A lists items, Column B shows the beginning inventory level, Column C gives cost per item from B, subsequent columns show units received and costs from multiple purchase orders, Column L shows current inventory on hand, and Column M needs to show the per unit cost which could be based on the last purchase order if L is less or would need an average from multiple orders if L is higher?\n\nWorksheet view:\n[Sheet1]\nA1=\"Item\" | B1=\"Beginning Inventory\" | C1=\"Beginnng Cost\" | D1=\"PO-1\" | E1=\"Cost\" | F1=\"PO-2\" | G1=\"Cost\" | H1=\"PO-3\" | I1=\"Cost\" | J1=\"PO-4\" | K1=\"Cost\" | L1=\"Current Inv\" | M1=\"Current Cost\"\nA2=\"A\" | B2=10 | C2=2.5 | D2=12 | E2=3 | J2=10 | K2=4 | L2=12 | M2=3.83333333333333\nA3=\"B\" | B3=5 | C3=3 | D3=10 | E3=4 | H3=3 | I3=5 | L3=2 | M3=5\nA4=\"C\" | B4=20 | C4=12 | F4=3 | G4=15 | H4=3 | I4=11 | L4=23\nA5=\"D\" | B5=30 | C5=8 | F5=10 | G5=10 | L5=35\n\nDestination: Sheet1!M2:M5\n\nThe previous analyst supplied this formula:\n{\n  \"formula\": \"=LET(qty,CHOOSECOLS(B2:K2,9,7,5,3,1),cost,CHOOSECOLS(B2:K2,10,8,6,4,2),onHand,L2,cumulative,SCAN(0,qty,LAMBDA(total,units,total+units)),remaining,onHand-cumulative+qty,used,IF(remaining<=0,0,IF(remaining<qty,remaining,qty)),IF(onHand=0,\\\"\\\",SUMPRODUCT(used,cost)/onHand))\",\n  \"mode\": \"fill\"\n}\n\nExcel returned these values on the displayed workbook:\n{\"M2\": 3.8333333333333335, \"M3\": 5.0, \"M4\": 12.26086956521739, \"M5\": 8.571428571428571}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "M2:M5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Item",
+            "B1": "Beginning Inventory",
+            "C1": "Beginnng Cost",
+            "D1": "PO-1",
+            "E1": "Cost",
+            "F1": "PO-2",
+            "G1": "Cost",
+            "H1": "PO-3",
+            "I1": "Cost",
+            "J1": "PO-4",
+            "K1": "Cost",
+            "L1": "Current Inv",
+            "M1": "Current Cost",
+            "A2": "A",
+            "B2": 10,
+            "C2": 2.5,
+            "D2": 12,
+            "E2": 3,
+            "J2": 10,
+            "K2": 4,
+            "L2": 12,
+            "M2": 3.83333333333333,
+            "A3": "B",
+            "B3": 5,
+            "C3": 3,
+            "D3": 10,
+            "E3": 4,
+            "H3": 3,
+            "I3": 5,
+            "L3": 2,
+            "M3": 5,
+            "A4": "C",
+            "B4": 20,
+            "C4": 12,
+            "F4": 3,
+            "G4": 15,
+            "H4": 3,
+            "I4": 11,
+            "L4": 23,
+            "A5": "D",
+            "B5": 30,
+            "C5": 8,
+            "F5": 10,
+            "G5": 10,
+            "L5": 35
+          }
+        },
+        "cells": {
+          "M2": 3.83333333333333,
+          "M3": 5,
+          "M4": 12.2608695652174,
+          "M5": 8.57142857142857
+        }
+      },
+      "source": {
+        "task": "39432",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "afb13648d15b96a7de924a0cc541c5e423bbee21716f3db19c607b3ca3f74015",
+        "gold_sha256": "9d3b394566eda9de6807f43443982e875f9aea47a951ebfca78d09dc05893ff3"
+      },
+      "candidate": "experiments/1097-fifo-cost/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "8ee7448f57204d63d010ffaffef6e0a8c795edd0975f87b7e52aab9f5b9703f5",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

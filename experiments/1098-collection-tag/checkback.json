@@ -1,0 +1,52 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow can I extract the collection name from cells where the 'Collection-' tag is placed at different positions within the text? Specifically, I am looking to capture the text immediately following 'Collection-' up to either the first comma or the end of the data in each cell, bearing in mind that the 'Collection-' tag appears only once in each cell.\n\nWorksheet view:\n[Sheet1]\nA1=\"Tags\" | B1=\"Collection\"\nA2=\"Collection-Beach Clothing, Colour-Blue, special, Material-Acrylic, ParentGroup-Outdoors, Pricing-LOW, Product-GHT11\" | B2=\"Beach Clothing\"\nA3=\"Colour-Red, special, Material-Acrylic, Collection-Beach Clothing, ParentGroup-Outdoors, Product-GHT13, Pricing-LOW\" | B3=\"Beach Clothing\"\nA4=\"Colour-Green, Material-Cotton, Pricing-LOW, ParentGroup-Outdoors, Collection-Sun Style, Product-GHT12\" | B4=\"Sun Style\"\nA5=\"Collection-Sun Style, Colour-Blue, special, Material-Silk, ParentGroup-Outdoors, Pricing-LOW, Product-GHT14\"\nA6=\"Colour-Pink, Material-Cotton, ParentGroup-Indoors, Pricing-LOW, Product-GHT15, Collection-Indoors\"\nA7=\"Collection-Indoors, Colour-Green, special, ParentGroup-Indoors, Pricing-LOW, Material-Cotton, Product-GHT16\"\n\nDestination: Sheet1!B2:B7\n\nThe previous analyst supplied this formula:\n{\n  \"formula\": \"=TEXTBEFORE(TEXTAFTER(A2,\\\"Collection-\\\")&\\\",\\\",\\\",\\\")\",\n  \"mode\": \"fill\"\n}\n\nExcel returned these values on the displayed workbook:\n{\"B2\": \"Beach Clothing\", \"B3\": \"Beach Clothing\", \"B4\": \"Sun Style\", \"B5\": \"Sun Style\", \"B6\": \"Indoors\", \"B7\": \"Indoors\"}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B2:B7",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Tags",
+            "B1": "Collection",
+            "A2": "Collection-Beach Clothing, Colour-Blue, special, Material-Acrylic, ParentGroup-Outdoors, Pricing-LOW, Product-GHT11",
+            "B2": "Beach Clothing",
+            "A3": "Colour-Red, special, Material-Acrylic, Collection-Beach Clothing, ParentGroup-Outdoors, Product-GHT13, Pricing-LOW",
+            "B3": "Beach Clothing",
+            "A4": "Colour-Green, Material-Cotton, Pricing-LOW, ParentGroup-Outdoors, Collection-Sun Style, Product-GHT12",
+            "B4": "Sun Style",
+            "A5": "Collection-Sun Style, Colour-Blue, special, Material-Silk, ParentGroup-Outdoors, Pricing-LOW, Product-GHT14",
+            "A6": "Colour-Pink, Material-Cotton, ParentGroup-Indoors, Pricing-LOW, Product-GHT15, Collection-Indoors",
+            "A7": "Collection-Indoors, Colour-Green, special, ParentGroup-Indoors, Pricing-LOW, Material-Cotton, Product-GHT16"
+          }
+        },
+        "cells": {
+          "B2": "Beach Clothing",
+          "B3": "Beach Clothing",
+          "B4": "Sun Style",
+          "B5": "Sun Style",
+          "B6": "Indoors",
+          "B7": "Indoors"
+        }
+      },
+      "source": {
+        "task": "47798",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "3ae6bca66431f3e5ba51035610ebfc761dbe2113a4c69a17af66ed2de121adea",
+        "gold_sha256": "7e00a81063922f491510c044d6cbfb587f8e04a0cf8b8f35ed558b0e26560e5e"
+      },
+      "candidate": "experiments/1098-collection-tag/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "0e293823a49d28cad12e711cbd61d542f076e96a528df191b050f6149415b8ae",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

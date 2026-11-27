@@ -1,0 +1,64 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nGroup and sum the total sales of all products by using the first letter of each product's name, such as 'A' from the product SKU 'A2-3442-2244', and aggregate the sales for all SKUs starting with the same letter. Display these results in D3:G3.\n\nWorksheet view:\n[Sheet1]\nA1=\"Product\" | B1=\"Quantity\" | D1=\"ProductSum\"\nA2=\"A1\" | B2=10 | D2=\"A\" | E2=\"B\" | F2=\"C\" | G2=\"D\"\nA3=\"B2\" | B3=5\nA4=\"C3\" | B4=25\nA5=\"D1\" | B5=35\nA6=\"B1\" | B6=15\nA7=\"C2\" | B7=5\nA8=\"A3\" | B8=10\nA9=\"A4\" | B9=10\nA10=\"C2\" | B10=5\n\nDestination: Sheet1!D3:G3\n\nThe previous analyst supplied this formula:\n{\"formula\":\"=SUMIF($A:$A,D$2&\\\"*\\\",$B:$B)\",\"mode\":\"fill\"}\n\nExcel returned these values on the displayed workbook:\n{\"D3\": 30.0, \"E3\": 20.0, \"F3\": 35.0, \"G3\": 35.0}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "D3:G3",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Product",
+            "B1": "Quantity",
+            "D1": "ProductSum",
+            "A2": "A1",
+            "B2": 10,
+            "D2": "A",
+            "E2": "B",
+            "F2": "C",
+            "G2": "D",
+            "A3": "B2",
+            "B3": 5,
+            "A4": "C3",
+            "B4": 25,
+            "A5": "D1",
+            "B5": 35,
+            "A6": "B1",
+            "B6": 15,
+            "A7": "C2",
+            "B7": 5,
+            "A8": "A3",
+            "B8": 10,
+            "A9": "A4",
+            "B9": 10,
+            "A10": "C2",
+            "B10": 5
+          }
+        },
+        "cells": {
+          "D3": 30,
+          "E3": 20,
+          "F3": 35,
+          "G3": 35
+        }
+      },
+      "source": {
+        "task": "44628",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "7fbe24479b00cb6ceaaab128aff1c806bb3cd83cace468bc6d35d2dbf3033ad8",
+        "gold_sha256": "b14346d87925e2d0b4e08be7f58be34f8b53673ab24fef72cf07190e1e2e1874"
+      },
+      "candidate": "experiments/1107-sku-family/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "4021f59a0d257f3823aa8f8c9721ba8bed4dc6e66c00cddacb3b2e64856db0b6",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

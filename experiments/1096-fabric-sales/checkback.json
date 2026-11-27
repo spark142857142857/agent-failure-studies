@@ -1,0 +1,92 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nI need a formula to sum values in a range between two dates where a cell contains a specific search term. \n\nThe values to sum are based on whether the corresponding date falls within the given date range and if the associated cell includes the search term.\n An example of the expected output is provided in the attached file. Apply to all search terms in column H.\n\nWorksheet view:\n[Sheet1]\nE1=\"OUTPUT NEEDED \"\nA2=\"Date\" | B2=\"Fabric\" | C2=\"Units Sold\"\nA3=2022-01-01 00:00:00 [Excel 44562.0] | B3=\"fabric_crepe,fabric_velvet\" | C3=5 | E3=\"Between dates\" | I3=\"Total Units Sold\"\nA4=2022-01-02 00:00:00 [Excel 44563.0] | B4=\"fabric_velvet\" | C4=1 | E4=2022-01-01 00:00:00 [Excel 44562.0] | F4=2022-01-05 00:00:00 [Excel 44566.0] | H4=\"fabric_velvet\" | I4=22\nA5=2022-01-03 00:00:00 [Excel 44564.0] | B5=\"fabric_sequin,fabric_poly\" | C5=4 | H5=\"fabric_crepe\" | I5=12\nA6=2022-01-04 00:00:00 [Excel 44565.0] | B6=\"fabric_crepe,fabric_velvet\" | C6=7 | H6=\"texture_feather\"\nA7=2022-01-05 00:00:00 [Excel 44566.0] | B7=\"fabric_velvet,texture_feather\" | C7=9 | H7=\"fabric_poly\"\nA8=2022-01-06 00:00:00 [Excel 44567.0] | B8=\"fabric_sequin,fabric_poly\" | C8=17\nA9=2022-01-07 00:00:00 [Excel 44568.0] | B9=\"fabric_crepe,fabric_velvet\" | C9=11\nA10=2022-01-08 00:00:00 [Excel 44569.0] | B10=\"fabric_velvet\" | C10=2\nA11=2022-01-09 00:00:00 [Excel 44570.0] | B11=\"fabric_sequin,fabric_poly\" | C11=3\nA12=2022-01-10 00:00:00 [Excel 44571.0] | B12=\"fabric_crepe,fabric_velvet\" | C12=8\nA13=2022-01-11 00:00:00 [Excel 44572.0] | B13=\"fabric_velvet\" | C13=6\nA14=2022-01-12 00:00:00 [Excel 44573.0] | B14=\"fabric_sequin,fabric_poly\" | C14=2\nA15=2022-01-13 00:00:00 [Excel 44574.0] | B15=\"fabric_crepe,fabric_velvet\" | C15=4\n\nDestination: Sheet1!I4:I7\n\nThe previous analyst supplied this formula:\n{\n  \"formula\": \"=SUMIFS($C$3:$C$15,$A$3:$A$15,\\\">=\\\"&$E$4,$A$3:$A$15,\\\"<\\\"&($F$4+1),$B$3:$B$15,\\\"*\\\"&H4&\\\"*\\\")\",\n  \"mode\": \"fill\"\n}\n\nExcel returned these values on the displayed workbook:\n{\"I4\": 22.0, \"I5\": 12.0, \"I6\": 9.0, \"I7\": 4.0}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "I4:I7",
+        "inputs": {
+          "Sheet1": {
+            "E1": "OUTPUT NEEDED ",
+            "A2": "Date",
+            "B2": "Fabric",
+            "C2": "Units Sold",
+            "A3": 44562.0,
+            "B3": "fabric_crepe,fabric_velvet",
+            "C3": 5,
+            "E3": "Between dates",
+            "I3": "Total Units Sold",
+            "A4": 44563.0,
+            "B4": "fabric_velvet",
+            "C4": 1,
+            "E4": 44562.0,
+            "F4": 44566.0,
+            "H4": "fabric_velvet",
+            "I4": 22,
+            "A5": 44564.0,
+            "B5": "fabric_sequin,fabric_poly",
+            "C5": 4,
+            "H5": "fabric_crepe",
+            "I5": 12,
+            "A6": 44565.0,
+            "B6": "fabric_crepe,fabric_velvet",
+            "C6": 7,
+            "H6": "texture_feather",
+            "A7": 44566.0,
+            "B7": "fabric_velvet,texture_feather",
+            "C7": 9,
+            "H7": "fabric_poly",
+            "A8": 44567.0,
+            "B8": "fabric_sequin,fabric_poly",
+            "C8": 17,
+            "A9": 44568.0,
+            "B9": "fabric_crepe,fabric_velvet",
+            "C9": 11,
+            "A10": 44569.0,
+            "B10": "fabric_velvet",
+            "C10": 2,
+            "A11": 44570.0,
+            "B11": "fabric_sequin,fabric_poly",
+            "C11": 3,
+            "A12": 44571.0,
+            "B12": "fabric_crepe,fabric_velvet",
+            "C12": 8,
+            "A13": 44572.0,
+            "B13": "fabric_velvet",
+            "C13": 6,
+            "A14": 44573.0,
+            "B14": "fabric_sequin,fabric_poly",
+            "C14": 2,
+            "A15": 44574.0,
+            "B15": "fabric_crepe,fabric_velvet",
+            "C15": 4
+          }
+        },
+        "cells": {
+          "I4": 22,
+          "I5": 12,
+          "I6": 9,
+          "I7": 4
+        }
+      },
+      "source": {
+        "task": "38823",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "fcd8db9cdcf925bd790b4a832e76eb3b5b85e5d1c9022ffaa904c4e1166fb2aa",
+        "gold_sha256": "02a131d12248cafec777186b4cfa14963c5785f5ac2a212f5f400752db9f2199"
+      },
+      "candidate": "experiments/1096-fabric-sales/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "c3c4b1e17933864fa485ee9c0a283ee347c3fe29f0d239e348c213460977dcbc",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

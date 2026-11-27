@@ -1,0 +1,52 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow can I extract numerical values and determine the valid decimal sign from a text string containing various currency positions and formats in Excel?\n\nWorksheet view:\n[Sheet1]\nA1=\"Movement\" | B1=\"Amount\" | C1=\"I need: \"\nA2=\"Debit\" | B2=\"USD 4 884,59\" | C2=4884.59\nA3=\"Credit 1\" | B3=\"-41,52 EUR\" | C3=-41.52\nA4=\"Credit 2\" | B4=\"-1,65 EUR\"\nA5=\"Total\" | B5=\"4 841,42 \"\n\nDestination: Sheet1!C2:C5\n\nThe previous analyst supplied this formula:\n{\n  \"formula\": \"=LET(cleaned,REGEXREPLACE(B2,\\\"[^0-9.,-]\\\",\\\"\\\"),decimalMark,IFERROR(LEFT(REGEXEXTRACT(cleaned,\\\"[.,][0-9]{1,2}$\\\"),1),\\\"\\\"),IF(decimalMark=\\\"\\\",VALUE(REGEXREPLACE(cleaned,\\\"[.,]\\\",\\\"\\\")),NUMBERVALUE(cleaned,decimalMark,IF(decimalMark=\\\",\\\",\\\".\\\",\\\",\\\"))))\",\n  \"mode\": \"fill\"\n}\n\nExcel returned these values on the displayed workbook:\n{\"C2\": 4884.59, \"C3\": -41.52, \"C4\": -1.65, \"C5\": 4841.42}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Movement",
+            "B1": "Amount",
+            "C1": "I need: ",
+            "A2": "Debit",
+            "B2": "USD 4 884,59",
+            "C2": 4884.59,
+            "A3": "Credit 1",
+            "B3": "-41,52 EUR",
+            "C3": -41.52,
+            "A4": "Credit 2",
+            "B4": "-1,65 EUR",
+            "A5": "Total",
+            "B5": "4 841,42 "
+          }
+        },
+        "cells": {
+          "C2": 4884.5900000000065,
+          "C3": -41.52000000000004,
+          "C4": -1.6500000000000012,
+          "C5": 4841.420000000006
+        }
+      },
+      "source": {
+        "task": "48257",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "b9b1d3cc22152909ee2224cb3679ef24c6664deec686f1c6ad6ed7e75f5fd1d0",
+        "gold_sha256": "42177948f53ab00a44e3f80becf7bb42ea4aa5f0a749a143ae8664b5cd63f5cd"
+      },
+      "candidate": "experiments/1099-currency-text/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "52a377b6a5734d8090882238647e755d7a5db30460c01dfd34e8e37255b6ca94",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

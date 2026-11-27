@@ -1,0 +1,39 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nCalculate the number of days using Excel where I have a range of dates in a cell formatted as text, such as '2 to 5' to represent 'June 2 to June 5', which should count as 4 days. Is there a way to process these text-based date ranges to get the number of days between them?\n\nWorksheet view:\n[Sheet1]\nA1=\"Count\" | B1=\"No. of days\"\nA2=\"2 to 5\"\n\nDestination: Sheet1!B2\n\nThe previous analyst supplied this formula:\n{\n  \"formula\": \"=TRIM(TEXTAFTER(A2,\\\"to\\\"))-TRIM(TEXTBEFORE(A2,\\\"to\\\"))+1\",\n  \"mode\": \"fill\"\n}\n\nExcel returned these values on the displayed workbook:\n{\"B2\": 4.0}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B2",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Count",
+            "B1": "No. of days",
+            "A2": "2 to 5"
+          }
+        },
+        "cells": {
+          "B2": 4
+        }
+      },
+      "source": {
+        "task": "43589",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "26645cfa2aae3e10d7c1782de6a1062503075df0efab96d4f2dc950849930932",
+        "gold_sha256": "f599f12976be9583afd5414b7e53a6ae9f5e95e8740eac1243bc2aa9eb2d273d"
+      },
+      "candidate": "experiments/1108-inclusive-days/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "520772e525ec2c8caabb132114bfb6518307437081b32e07f8a294152bad64fa",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

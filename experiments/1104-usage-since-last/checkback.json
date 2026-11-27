@@ -1,0 +1,98 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nI am having difficulty calculating the amount of product used since its last usage. In my attached sample sheet, columns A-E present the issue I need to resolve, specifically column E where I am seeking a formula. Some of the expected results are given in column E, but I cannot design the formula for column E.\n\nWorksheet view:\n[Sheet1]\nB3=\"Serial Number\" | C3=\"Date\" | D3=\"Weight\" | E3=\"Amount Used\"\nB4=\"A\" | C4=2021-06-01 13:00:00 [Excel 44348.541666667] | D4=120 | E4=0\nB5=\"B\" | C5=2021-06-01 13:10:00 [Excel 44348.548611111] | D5=120 | E5=0\nB6=\"A\" | C6=2021-06-01 14:00:00 [Excel 44348.583333333] | D6=110 | E6=10\nB7=\"A\" | C7=2021-06-01 14:10:00 [Excel 44348.590277778] | D7=105 | E7=5\nB8=\"A\" | C8=2021-06-01 14:30:00 [Excel 44348.604166667] | D8=100 | E8=5\nB9=\"B\" | C9=2021-06-02 12:00:00 [Excel 44349.5] | D9=110 | E9=10\nB10=\"C\" | C10=2021-06-02 13:00:00 [Excel 44349.541666667] | D10=120 | E10=0\nB11=\"C\" | C11=2021-06-02 13:30:00 [Excel 44349.5625] | D11=115\nB12=\"B\" | C12=2021-06-02 14:00:00 [Excel 44349.583333333] | D12=102\nB13=\"B\" | C13=2021-06-02 14:30:00 [Excel 44349.604166667] | D13=101\nB14=\"A\" | C14=2021-06-03 15:00:00 [Excel 44350.625] | D14=95\nB15=\"D\" | C15=2021-06-04 13:00:00 [Excel 44351.541666667] | D15=120\nB16=\"D\" | C16=2021-06-04 17:00:00 [Excel 44351.708333333] | D16=100\n\nDestination: Sheet1!E4:E16\n\nThe previous analyst supplied this formula:\n{\n  \"formula\": \"=XLOOKUP(B4,B$3:B3,D$3:D3,D4,0,-1)-D4\",\n  \"mode\": \"fill\"\n}\n\nExcel returned these values on the displayed workbook:\n{\"E4\": 0.0, \"E5\": 0.0, \"E6\": 10.0, \"E7\": 5.0, \"E8\": 5.0, \"E9\": 10.0, \"E10\": 0.0, \"E11\": 5.0, \"E12\": 8.0, \"E13\": 1.0, \"E14\": 5.0, \"E15\": 0.0, \"E16\": 20.0}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "E4:E16",
+        "inputs": {
+          "Sheet1": {
+            "B3": "Serial Number",
+            "C3": "Date",
+            "D3": "Weight",
+            "E3": "Amount Used",
+            "B4": "A",
+            "C4": 44348.541666666664,
+            "D4": 120,
+            "E4": 0,
+            "B5": "B",
+            "C5": 44348.54861111111,
+            "D5": 120,
+            "E5": 0,
+            "B6": "A",
+            "C6": 44348.583333333336,
+            "D6": 110,
+            "E6": 10,
+            "B7": "A",
+            "C7": 44348.59027777778,
+            "D7": 105,
+            "E7": 5,
+            "B8": "A",
+            "C8": 44348.604166666664,
+            "D8": 100,
+            "E8": 5,
+            "B9": "B",
+            "C9": 44349.5,
+            "D9": 110,
+            "E9": 10,
+            "B10": "C",
+            "C10": 44349.541666666664,
+            "D10": 120,
+            "E10": 0,
+            "B11": "C",
+            "C11": 44349.5625,
+            "D11": 115,
+            "B12": "B",
+            "C12": 44349.583333333336,
+            "D12": 102,
+            "B13": "B",
+            "C13": 44349.604166666664,
+            "D13": 101,
+            "B14": "A",
+            "C14": 44350.625,
+            "D14": 95,
+            "B15": "D",
+            "C15": 44351.541666666664,
+            "D15": 120,
+            "B16": "D",
+            "C16": 44351.708333333336,
+            "D16": 100
+          }
+        },
+        "cells": {
+          "E4": 0,
+          "E5": 0,
+          "E6": 10,
+          "E7": 5,
+          "E8": 5,
+          "E9": 10,
+          "E10": 0,
+          "E11": 5,
+          "E12": 8,
+          "E13": 1,
+          "E14": 5,
+          "E15": 0,
+          "E16": 20
+        }
+      },
+      "source": {
+        "task": "53167",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "ea1cfd9036cde4944ca47a7d047fe93e5e65a990ddecac56015f4f4385ad5b1b",
+        "gold_sha256": "4be143e99346ebdc039e0441a340d45d2318a062e0023e0c58304352997bbd6a"
+      },
+      "candidate": "experiments/1104-usage-since-last/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "af81cf361b00d7f31339909c7385bf278e303b62ed1877aec1c6f3c5d7d53cab",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}
