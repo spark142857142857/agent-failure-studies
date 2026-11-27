@@ -22,7 +22,8 @@ def tally():
     combined=Counter()
     batches={};studies={}
     for study in sorted((ROOT/"experiments").iterdir()):
-        if not study.name[:3].isdigit() or not 101<=int(study.name[:3])<=150:continue
+        number = study.name.split("-", 1)[0]
+        if not number.isdigit() or not 101<=int(number)<=150:continue
         for plan_dir in sorted((study/"runs").iterdir()):
             batch=plan_dir.name
             # Preserve the published round's denominator when a case gains new follow-ups.

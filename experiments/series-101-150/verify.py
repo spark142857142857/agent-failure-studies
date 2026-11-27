@@ -14,7 +14,8 @@ def run(script,*args):
 
 def check_retries():
     for folder in ROOT.iterdir():
-        if not folder.name[:3].isdigit() or not 101<=int(folder.name[:3])<=150:
+        number = folder.name.split("-", 1)[0]
+        if not number.isdigit() or not 101<=int(number)<=150:
             continue
         for path in folder.glob("retry-*.json"):
             recovery=json.loads(path.read_bytes())
