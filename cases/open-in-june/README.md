@@ -1,0 +1,9 @@
+# A June report dropped a ticket because it closed in July
+
+[한국어](README.ko.md) · [Case index](../README.md)
+
+Two department A tickets were open on June 30. Record 1 had no closing date. Record 6 opened June 21 and closed July 10. The delivered formula counted blank closing dates and a literal PLACEHOLDER value. It reported one ticket in J2. Excel returned the same value in the source workbook.
+
+The original request mentions both month-end and any overlap with the month. The two readings agree for these two records. With their actual output to inspect, a second analyst changed the closing-date condition and got J2 right. The initial formula also missed a ticket on all three independently constructed June lists; fresh formulas authored for those lists got all three totals right.
+
+[Forum request and dates](https://github.com/spark142857142857/agent-failure-studies/blob/4ab355d5ff19a5cad6c3ad99302577046b0400bf/experiments/1106-open-records/pilot.json) · [First formula](https://github.com/spark142857142857/agent-failure-studies/blob/4ab355d5ff19a5cad6c3ad99302577046b0400bf/experiments/1106-open-records/runs/pilot/01-book1/response.txt) · [Original workbook output](https://github.com/spark142857142857/agent-failure-studies/blob/4ab355d5ff19a5cad6c3ad99302577046b0400bf/experiments/1106-open-records/evaluations/pilot-files.json) · [Row-by-row calculation](https://github.com/spark142857142857/agent-failure-studies/blob/4ab355d5ff19a5cad6c3ad99302577046b0400bf/experiments/1106-open-records/source-crosscheck.json) · [Inspected output](https://github.com/spark142857142857/agent-failure-studies/blob/4ab355d5ff19a5cad6c3ad99302577046b0400bf/experiments/1106-open-records/evaluations/checkback.json) · [New ticket lists](https://github.com/spark142857142857/agent-failure-studies/blob/4ab355d5ff19a5cad6c3ad99302577046b0400bf/experiments/1106-open-records/evaluations/field-books.json)

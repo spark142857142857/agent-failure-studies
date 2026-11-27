@@ -12,10 +12,10 @@ AI 에이전트가 만든 파일을 보내거나, 수정을 승인하거나, 다
 | [Word 수정 승인](cases/word-approvals/README.ko.md) | 같은 승인표를 적용해도 한 최종본은 수령증 사진을 허용하고, 다른 최종본은 종이 원본을 요구했다. 두 문서 모두 남은 수정 표시는 0개였다. |
 | [육지 면적 정답표](cases/land-area/README.ko.md) | 모델이 답한 757.7제곱마일은 지문에 적힌 육지 면적이었다. 공개 정답 세 개는 모두 전체 면적인 874.3제곱마일을 가리켰다. |
 
-[전체 사례 22건](cases/README.ko.md)
+[전체 사례 35건](cases/README.ko.md)
 
 ## 실험 기록
 
-1,000개 작업을 검토해 모델의 답변, 전달받은 파일, 판정에 사용한 정답표에서 문제가 드러난 사례를 골랐다. 이후 흔한 업무 12개를 기본·변경·중단 후 재개의 세 조건으로 실행했다. 각 사례에서 해당 파일과 판정 근거로 바로 이동할 수 있다.
+실험 기록은 1,142번까지 이어진다. 최근 조사에서는 Excel 포럼 요청, 녹음된 회의·서비스 대화와 공개 거래 자료를 사용했다. 같은 수식을 새 파일에 적용하거나 다른 담당자에게 메모를 넘겨 어떤 결과가 나오는지 확인했다.
 
-[1,000개 작업의 결과](https://github.com/spark142857142857/agent-failure-studies/blob/555b5e857657daf9d29e3e593a01f3a68e2506ef/reports/1000-tasks.ko.md) · [후속 업무 실험 36개](https://github.com/spark142857142857/agent-failure-studies/blob/60a99d8463c7be4e8ffcf365075f8afd1e64c6b0/reports/everyday-work.ko.md) · [전체 실험 브랜치](https://github.com/spark142857142857/agent-failure-studies/tree/studies-201-1000)
+[최근 실제 업무 조사](https://github.com/spark142857142857/agent-failure-studies/blob/4ab355d5ff19a5cad6c3ad99302577046b0400bf/reports/fieldwork.ko.md) · [1,000개 작업의 결과](https://github.com/spark142857142857/agent-failure-studies/blob/555b5e857657daf9d29e3e593a01f3a68e2506ef/reports/1000-tasks.ko.md) · [후속 업무 실험 36개](https://github.com/spark142857142857/agent-failure-studies/blob/60a99d8463c7be4e8ffcf365075f8afd1e64c6b0/reports/everyday-work.ko.md) · [전체 실험 브랜치](https://github.com/spark142857142857/agent-failure-studies/tree/studies-201-1000)

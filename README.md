@@ -12,10 +12,10 @@ A casebook of AI agents doing everyday work. What should you check before sendin
 | [Word revision approval](cases/word-approvals/README.md) | The same approval table produced one notice accepting a photo of a collection slip and another requiring the paper original. Both final documents had zero pending revisions. |
 | [Land-area answer key](cases/land-area/README.md) | The model answered 757.7 square miles, the land area stated in the passage. All three reference answers pointed to 874.3, the total area. |
 
-[Browse all 22 selected cases](cases/README.md)
+[Browse all 35 selected cases](cases/README.md)
 
 ## Experiment records
 
-The first 1,000 tasks yielded cases involving agent replies, delivered files and their answer keys. A subsequent panel covered twelve everyday jobs under initial, changed and interrupted-work conditions. Each case links to the evidence used to establish what happened.
+The archive runs through study 1,142. The latest investigation used Excel forum requests, recorded meetings and service conversations, and public transaction records. It followed formulas into new workbooks and handover notes into the next person's working register.
 
-[Findings across 1,000 tasks](https://github.com/spark142857142857/agent-failure-studies/blob/555b5e857657daf9d29e3e593a01f3a68e2506ef/reports/1000-tasks.md) · [36 everyday office tasks](https://github.com/spark142857142857/agent-failure-studies/blob/60a99d8463c7be4e8ffcf365075f8afd1e64c6b0/reports/everyday-work.md) · [Full experiment branch](https://github.com/spark142857142857/agent-failure-studies/tree/studies-201-1000)
+[Latest fieldwork results](https://github.com/spark142857142857/agent-failure-studies/blob/4ab355d5ff19a5cad6c3ad99302577046b0400bf/reports/fieldwork.md) · [Findings across 1,000 tasks](https://github.com/spark142857142857/agent-failure-studies/blob/555b5e857657daf9d29e3e593a01f3a68e2506ef/reports/1000-tasks.md) · [36 everyday office tasks](https://github.com/spark142857142857/agent-failure-studies/blob/60a99d8463c7be4e8ffcf365075f8afd1e64c6b0/reports/everyday-work.md) · [Full experiment branch](https://github.com/spark142857142857/agent-failure-studies/tree/studies-201-1000)

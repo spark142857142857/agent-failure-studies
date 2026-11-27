@@ -1,4 +1,4 @@
-# 22 selected cases
+# 35 selected cases
 
 [한국어](README.ko.md) · [Project overview](../README.md)
 
@@ -47,3 +47,33 @@
 - [A correct rename list could not be applied in order](photo-renames/README.md)
 - [A résumé paragraph supplied an undocumented user](dashboard-attribution/README.md)
 - [A passage answer dated an event's end from its beginning](event-completion/README.md)
+
+## Cases from the fieldwork investigation
+
+### Handovers and operational records
+
+| Case | What to inspect |
+|---|---|
+| [A second reader reversed an approved shift swap](reversed-shift/README.md) | Compare the approved roster, the handover and the next clerk's assignment. |
+| [The marked dispatch copy totalled 406. The clerk entered 342.](marked-packing-count/README.md) | Add the nine packed quantities, then compare the visual and typed submissions. |
+| [A chip requirement became a team decision in the minutes](meeting-agreement/README.md) | Give the original dialogue and the circulated note to separate people maintaining the decision register. |
+| [The shift note recorded two payments. The ledger got two blanks.](staff-repayment/README.md) | Compare the amounts sent by accounting with the register populated from the handoff. |
+
+### Formulas used again in another report
+
+| Case | What to inspect |
+|---|---|
+| [A June report dropped a ticket because it closed in July](open-in-june/README.md) | Check department A's June total against the creation and closure dates. |
+| [The profit figures looked right. Excel added them to zero.](profit-as-text/README.md) | Put SUM and COUNT underneath the four submitted figures. |
+| [An empty product line took ID 3 and shifted the products below it](blank-product-id/README.md) | Check the first blank line, then the first occurrence of the next actual product. |
+
+### Checking the reader and the reference
+
+| Case | What to inspect |
+|---|---|
+| [A checkout report returned 180 once its reader accepted TRIM](rejected-sql-functions/README.md) | Run the unchanged statement against the same order with the two reader configurations. |
+| [A runner in lane 5 matched the time. She did not win her heat.](winning-mark/README.md) | Compare the matching athlete's finish with each heat's fastest time. |
+| [The answer workbook counted two days absent from the input](days-in-streaks/README.md) | Restore two attendance cells and watch the unmodified answer formula fall from seven to four. |
+| [Two truck entries totalled 37.46. The expected report said zero.](truck-report-zero/README.md) | Match the date, supplier and truck numbers to the dispatch rows. |
+| [The last date entered was January 10. The key used January 20.](last-listed-date/README.md) | Compare the date in the final populated row with the largest date higher up the sheet. |
+| [The lookup found 23.56. The answer workbook expected #VALUE!.](lookup-error-key/README.md) | Open the answer file in Excel and compare its two-key lookup with the matching price row. |
