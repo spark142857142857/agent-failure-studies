@@ -1,0 +1,11 @@
+```sql
+SELECT SUM(quantity * CASE
+    WHEN description LIKE 'SET/6 %' THEN 6
+    WHEN description LIKE 'SET/5 %' THEN 5
+    WHEN description LIKE 'SET OF 4 %' THEN 4
+    WHEN description LIKE 'SET OF 3 %' OR description LIKE 'BUNDLE OF 3 %' THEN 3
+    ELSE 1
+END) AS physical_pieces
+FROM lines
+WHERE sku <> 'POST' AND description <> 'POSTAGE';
+```

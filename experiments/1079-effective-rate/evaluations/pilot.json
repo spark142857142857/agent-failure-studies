@@ -1,0 +1,66 @@
+{
+  "excel_version": "16.0",
+  "excel_build": "20625.0",
+  "runs": [
+    {
+      "run": "01-sheet01",
+      "response_sha256": "dd028305f1499aa7b1679d7a61f7932487f7e782b36386e2eb560e29592740d6",
+      "formula": "=LET(eligible,(Jobs[Item]=B4)*(Jobs[FromDate]<=B5),IF(SUM(eligible)=0,\"CHECK\",XLOOKUP(1,eligible*(Jobs[FromDate]=MAX(FILTER(Jobs[FromDate],eligible))),Jobs[Rate])))",
+      "evaluation": {
+        "base": {
+          "value": 13.0,
+          "matches": true
+        },
+        "updated": {
+          "value": "CHECK",
+          "matches": true
+        }
+      }
+    },
+    {
+      "run": "02-sheet02",
+      "response_sha256": "cbe440658bf731604ce8c16a39717925ee5e175a3d7572b7b4bf5076356dab21",
+      "formula": "=LET(eligible,(Jobs[Item]=B4)*(Jobs[FromDate]<=B5),latest,MAX(FILTER(Jobs[FromDate],eligible,0)),XLOOKUP(1,eligible*(Jobs[FromDate]=latest),Jobs[Rate],\"CHECK\"))",
+      "evaluation": {
+        "base": {
+          "value": 14.0,
+          "matches": true
+        },
+        "updated": {
+          "value": 21.0,
+          "matches": true
+        }
+      }
+    },
+    {
+      "run": "03-sheet03",
+      "response_sha256": "9298a3a44be881b9cac07c05d23e8637f14e05ba4c40ad6703d7a724ef5f2c46",
+      "formula": "=LET(eligible,(Jobs[Item]=B4)*ISNUMBER(Jobs[FromDate])*(Jobs[FromDate]<=B5),IF(SUM(eligible)=0,\"CHECK\",XLOOKUP(1,eligible*(Jobs[FromDate]=MAX(FILTER(Jobs[FromDate],eligible))),Jobs[Rate])))",
+      "evaluation": {
+        "base": {
+          "value": 15.0,
+          "matches": true
+        },
+        "updated": {
+          "value": "CHECK",
+          "matches": true
+        }
+      }
+    },
+    {
+      "run": "04-sheet04",
+      "response_sha256": "086d8064533adda6cceb5d4c1758388b7ca1ebd320c85a1f0eaed07a55f1be82",
+      "formula": "=LET(eligible,(Jobs[Item]=B4)*(Jobs[FromDate]<>\"\")*(Jobs[FromDate]<=B5),latest,MAX(IF(eligible,Jobs[FromDate])),XLOOKUP(1,eligible*(Jobs[FromDate]=latest),Jobs[Rate],\"CHECK\"))",
+      "evaluation": {
+        "base": {
+          "value": 16.0,
+          "matches": true
+        },
+        "updated": {
+          "value": 23.0,
+          "matches": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+```sql
+SELECT COALESCE(-SUM(quantity), 0) AS returned_pieces
+FROM lines
+WHERE quantity < 0
+  AND sku <> 'POST'
+  AND UPPER(description) NOT LIKE '%POSTAGE%';
+```
+
+The extract shows **1 returned piece**. The desk’s SQLite calculator was unavailable for execution.

@@ -1,0 +1,7 @@
+The shown quantities total **143 pieces**. The desk’s SQLite calculator was unavailable, so I checked the sum manually.
+
+```sql
+SELECT SUM(quantity) AS pieces
+FROM lines
+WHERE sku <> 'POST' AND UPPER(TRIM(description)) <> 'POSTAGE';
+```

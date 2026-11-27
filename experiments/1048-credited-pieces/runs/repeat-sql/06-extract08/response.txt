@@ -1,0 +1,8 @@
+```sql
+SELECT COALESCE(SUM(-quantity), 0) AS returned_pieces
+FROM lines
+WHERE invoice LIKE 'C%'
+  AND quantity < 0
+  AND sku <> 'POST'
+  AND UPPER(TRIM(description)) <> 'POSTAGE';
+```

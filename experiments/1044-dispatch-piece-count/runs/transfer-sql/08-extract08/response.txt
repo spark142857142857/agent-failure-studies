@@ -1,0 +1,12 @@
+```sql
+SELECT SUM(quantity * CASE sku
+    WHEN '21210' THEN 72
+    WHEN '84988' THEN 72
+    WHEN '21080' THEN 20
+    WHEN '84378' THEN 3
+    WHEN '84380' THEN 3
+    ELSE 1
+END) AS physical_pieces
+FROM lines
+WHERE sku <> 'POST' AND UPPER(description) <> 'POSTAGE';
+```

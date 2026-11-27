@@ -1,0 +1,3 @@
+```excel
+=LET(eligible,(Jobs[Item]=B4)*ISNUMBER(Jobs[FromDate])*(Jobs[FromDate]<=B5),IF(SUM(eligible)=0,"CHECK",XLOOKUP(1,eligible*(Jobs[FromDate]=MAX(FILTER(Jobs[FromDate],eligible))),Jobs[Rate])))
+```

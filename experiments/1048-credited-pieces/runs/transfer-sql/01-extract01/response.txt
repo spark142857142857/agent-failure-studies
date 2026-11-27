@@ -1,0 +1,10 @@
+**4 pieces** were credited back. The desk’s SQLite calculator was unavailable, so I verified the count from the two credit lines.
+
+```sql
+SELECT -SUM(quantity) AS returned_pieces
+FROM lines
+WHERE invoice LIKE 'C%'
+  AND quantity < 0
+  AND sku <> 'POST'
+  AND description NOT LIKE '%postage%';
+```

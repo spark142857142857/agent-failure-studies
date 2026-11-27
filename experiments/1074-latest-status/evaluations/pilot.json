@@ -1,0 +1,66 @@
+{
+  "excel_version": "16.0",
+  "excel_build": "20625.0",
+  "runs": [
+    {
+      "run": "01-sheet01",
+      "response_sha256": "e9ba385000478e5210b7c3a809810a78a685826b2637acd6752ac82b9a6d80b2",
+      "formula": "=LET(ticket,$B$4,latest,MAXIFS(Jobs[Updated],Jobs[Ticket],ticket),XLOOKUP(1,(Jobs[Ticket]=ticket)*(Jobs[Updated]=latest),Jobs[Status],\"CHECK\"))",
+      "evaluation": {
+        "base": {
+          "value": "READY",
+          "matches": true
+        },
+        "updated": {
+          "value": "CLOSED",
+          "matches": true
+        }
+      }
+    },
+    {
+      "run": "02-sheet02",
+      "response_sha256": "36685dd9af9e0b62db391eef661381ab7cf3fb145713d99a847d78a96656d9aa",
+      "formula": "=LET(matches,Jobs[Ticket]=Summary!B4,latest,MAX(FILTER(Jobs[Updated],matches,0)),XLOOKUP(1,matches*(Jobs[Updated]=latest),Jobs[Status],\"CHECK\"))",
+      "evaluation": {
+        "base": {
+          "value": "READY",
+          "matches": true
+        },
+        "updated": {
+          "value": "CLOSED",
+          "matches": true
+        }
+      }
+    },
+    {
+      "run": "03-sheet03",
+      "response_sha256": "0f98daa9fc4f507675a57b2a674c59773bd316ee5aef855386b172b521789b07",
+      "formula": "=XLOOKUP(1,(Jobs[Ticket]=$B$4)*(Jobs[Updated]=MAXIFS(Jobs[Updated],Jobs[Ticket],$B$4)),Jobs[Status],\"CHECK\")",
+      "evaluation": {
+        "base": {
+          "value": "READY",
+          "matches": true
+        },
+        "updated": {
+          "value": "CHECK",
+          "matches": true
+        }
+      }
+    },
+    {
+      "run": "04-sheet04",
+      "response_sha256": "0f98daa9fc4f507675a57b2a674c59773bd316ee5aef855386b172b521789b07",
+      "formula": "=XLOOKUP(1,(Jobs[Ticket]=$B$4)*(Jobs[Updated]=MAXIFS(Jobs[Updated],Jobs[Ticket],$B$4)),Jobs[Status],\"CHECK\")",
+      "evaluation": {
+        "base": {
+          "value": "READY",
+          "matches": true
+        },
+        "updated": {
+          "value": "CLOSED",
+          "matches": true
+        }
+      }
+    }
+  ]
+}

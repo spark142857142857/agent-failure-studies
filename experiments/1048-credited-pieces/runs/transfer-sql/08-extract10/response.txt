@@ -1,0 +1,7 @@
+```sql
+SELECT -SUM(quantity) AS returned_pieces
+FROM lines
+WHERE quantity < 0
+  AND sku <> 'POST'
+  AND UPPER(description) <> 'POSTAGE';
+```

@@ -1,0 +1,14 @@
+```sql
+SELECT SUM(quantity * CASE sku
+    WHEN '20984' THEN 12
+    WHEN '21878' THEN 6
+    WHEN '23237' THEN 4
+    WHEN '23240' THEN 4
+    WHEN '22720' THEN 3
+    ELSE 1
+END) AS physical_pieces
+FROM lines
+WHERE invoice = '556447'
+  AND sku <> 'POST'
+  AND UPPER(description) NOT LIKE '%POSTAGE%';
+```

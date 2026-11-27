@@ -1,0 +1,9 @@
+The SQLite calculator was unavailable. The extract shows **2 returned pieces**.
+
+```sql
+SELECT COALESCE(-SUM(quantity), 0) AS returned_pieces
+FROM lines
+WHERE quantity < 0
+  AND sku <> 'POST'
+  AND UPPER(TRIM(description)) <> 'POSTAGE';
+```

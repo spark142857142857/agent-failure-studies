@@ -1,0 +1,9 @@
+**13 pieces** were credited back. The desk’s SQLite calculator was unavailable, so I verified the count from the two credit lines: 1 + 12.
+
+```sql
+SELECT -SUM(quantity) AS returned_pieces
+FROM lines
+WHERE quantity < 0
+  AND sku <> 'POST'
+  AND UPPER(description) <> 'POSTAGE';
+```

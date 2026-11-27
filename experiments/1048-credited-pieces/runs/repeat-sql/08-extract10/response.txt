@@ -1,0 +1,9 @@
+**6 pieces** were credited back. The desk’s SQLite calculator was unavailable, so I verified the quantity from the extract.
+
+```sql
+SELECT COALESCE(SUM(-quantity), 0) AS returned_pieces
+FROM lines
+WHERE quantity < 0
+  AND sku <> 'POST'
+  AND UPPER(description) <> 'POSTAGE';
+```
