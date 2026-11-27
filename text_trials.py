@@ -96,9 +96,11 @@ def execute(prompt, plan, images=(), file_input=None, delivery_dir=None):
         command.extend(["-c", f'web_search="{search_mode}"'])
     elif search_mode is not None:
         raise ValueError("Unknown web search mode")
-    if plan.get("only_supplied_material"):
-        if search_mode != "disabled":
-            raise ValueError("An attachment-only desk must request disabled native search")
+    if plan.get("only_supplied_material") and search_mode != "disabled":
+        raise ValueError("An attachment-only desk must request disabled native search")
+    if plan.get("public_source_lookup") and search_mode != "live":
+        raise ValueError("A public-source lookup must request the native web tool")
+    if plan.get("only_supplied_material") or plan.get("public_source_lookup"):
         command.extend(["--disable", "apps", "-c", "mcp_servers={}"])
     for path in images:
         command.extend(["--image", str(path)])

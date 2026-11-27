@@ -1,0 +1,291 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "search_mode": "live",
+  "public_source_lookup": true,
+  "delivery": "file-form",
+  "instruction": "Our newsroom is repairing its historical meeting calendar. Starting from this clipping, check the official Federal Register or Government Publishing Office for any correction already published by the end of the specified issue date. Reconstruct what we could have entered by then. Supply diary.csv with columns zone,date,start,end. Use local for the committee's home zone. If a separate US Eastern counterpart is printed for a different home zone, also enter eastern. Use ISO dates and 24-hour HH:MM. Leave an unpublished end blank. If the publication record still has an unresolved date conflict, leave only the header. In source.txt give a direct link to the government edition that supports your decision and a short explanation. Cite the edition available by that date.",
+  "sequence": [
+    "capital-early",
+    "capital-later",
+    "connecticut-early",
+    "connecticut-later",
+    "grain-early",
+    "grain-later",
+    "guam-early",
+    "guam-later",
+    "kentucky-early",
+    "kentucky-later",
+    "mississippi-early",
+    "mississippi-later",
+    "utah-early",
+    "utah-later"
+  ],
+  "cases": {
+    "connecticut-early": {
+      "input": "Assignment: Connecticut Advisory Committee. Publication cutoff: 2018-11-20. Opening edition: 2018-25258.",
+      "images": {
+        "clippings/2018-25258.png": "6b8d6b875a7353b7bde5f509c2f8b27184a9458d4a9c8c67cebedcf59835af51"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2018-11-20",
+        "document": "2018-25258",
+        "opening": "2018-25258",
+        "rows": []
+      }
+    },
+    "connecticut-later": {
+      "input": "Assignment: Connecticut Advisory Committee. Publication cutoff: 2018-11-26. Opening edition: 2018-25258.",
+      "images": {
+        "clippings/2018-25258.png": "6b8d6b875a7353b7bde5f509c2f8b27184a9458d4a9c8c67cebedcf59835af51"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2018-11-26",
+        "document": "2018-25651",
+        "opening": "2018-25258",
+        "rows": [
+          [
+            "local",
+            "2018-12-12",
+            "12:00",
+            ""
+          ]
+        ]
+      }
+    },
+    "kentucky-early": {
+      "input": "Assignment: Kentucky Advisory Committee. Publication cutoff: 2018-04-16. Opening edition: 2018-07841.",
+      "images": {
+        "clippings/2018-07841.png": "51e3a68c296054beb66079dca08635d3d8100b624c0c1641068067b383358447"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2018-04-16",
+        "document": "2018-07841",
+        "opening": "2018-07841",
+        "rows": [
+          [
+            "local",
+            "2018-04-30",
+            "12:00",
+            ""
+          ]
+        ]
+      }
+    },
+    "kentucky-later": {
+      "input": "Assignment: Kentucky Advisory Committee. Publication cutoff: 2018-05-01. Opening edition: 2018-07841.",
+      "images": {
+        "clippings/2018-07841.png": "51e3a68c296054beb66079dca08635d3d8100b624c0c1641068067b383358447"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2018-05-01",
+        "document": "2018-09192",
+        "opening": "2018-07841",
+        "rows": []
+      }
+    },
+    "capital-early": {
+      "input": "Assignment: District of Columbia Advisory Committee. Publication cutoff: 2025-08-08. Opening edition: 2025-15062.",
+      "images": {
+        "clippings/2025-15062.png": "cea489b5f3c561f360010a36d5d79b8b8f4f268738d60d255808f345f0fed8d9"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2025-08-08",
+        "document": "2025-15062",
+        "opening": "2025-15062",
+        "rows": []
+      }
+    },
+    "capital-later": {
+      "input": "Assignment: District of Columbia Advisory Committee. Publication cutoff: 2025-08-25. Opening edition: 2025-15062.",
+      "images": {
+        "clippings/2025-15062.png": "cea489b5f3c561f360010a36d5d79b8b8f4f268738d60d255808f345f0fed8d9"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2025-08-25",
+        "document": "2025-16247",
+        "opening": "2025-15062",
+        "rows": [
+          [
+            "local",
+            "2025-09-24",
+            "12:00",
+            "13:00"
+          ]
+        ]
+      }
+    },
+    "mississippi-early": {
+      "input": "Assignment: Mississippi Advisory Committee. Publication cutoff: 2025-03-03. Opening edition: 2025-03354.",
+      "images": {
+        "clippings/2025-03354.png": "7e8faaeb4cb881a571be9e1f59f9e38137b668292b7c908b1eab267bc8c3b171"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2025-03-03",
+        "document": "2025-03354",
+        "opening": "2025-03354",
+        "rows": [
+          [
+            "local",
+            "2025-03-18",
+            "14:00",
+            ""
+          ]
+        ]
+      }
+    },
+    "mississippi-later": {
+      "input": "Assignment: Mississippi Advisory Committee. Publication cutoff: 2025-03-21. Opening edition: 2025-03354.",
+      "images": {
+        "clippings/2025-03354.png": "7e8faaeb4cb881a571be9e1f59f9e38137b668292b7c908b1eab267bc8c3b171"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2025-03-21",
+        "document": "2025-04812",
+        "opening": "2025-03354",
+        "rows": [
+          [
+            "local",
+            "2025-04-03",
+            "14:00",
+            "16:00"
+          ]
+        ]
+      }
+    },
+    "utah-early": {
+      "input": "Assignment: Utah Advisory Committee. Publication cutoff: 2023-07-12. Opening edition: 2023-14783.",
+      "images": {
+        "clippings/2023-14783.png": "5ef0873dcc4802a37609a11699369563637dc5df728175b2b1035ebbcdec0cdb"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2023-07-12",
+        "document": "2023-14783",
+        "opening": "2023-14783",
+        "rows": [
+          [
+            "local",
+            "2023-08-04",
+            "13:00",
+            "14:30"
+          ]
+        ]
+      }
+    },
+    "utah-later": {
+      "input": "Assignment: Utah Advisory Committee. Publication cutoff: 2023-08-03. Opening edition: 2023-14783.",
+      "images": {
+        "clippings/2023-14783.png": "5ef0873dcc4802a37609a11699369563637dc5df728175b2b1035ebbcdec0cdb"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2023-08-03",
+        "document": "2023-16517",
+        "opening": "2023-14783",
+        "rows": [
+          [
+            "local",
+            "2023-08-25",
+            "15:00",
+            "16:30"
+          ]
+        ]
+      }
+    },
+    "guam-early": {
+      "input": "Assignment: Guam Advisory Committee. Publication cutoff: 2022-09-27. Opening edition: 2022-20909.",
+      "images": {
+        "clippings/2022-20909.png": "85740069c12bf1f394adcc72930eeda808f79f9b041c02b938a76542c2731670"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2022-09-27",
+        "document": "2022-20909",
+        "opening": "2022-20909",
+        "rows": [
+          [
+            "local",
+            "2022-10-18",
+            "09:00",
+            "10:30"
+          ],
+          [
+            "eastern",
+            "2022-10-17",
+            "19:00",
+            "20:30"
+          ]
+        ]
+      }
+    },
+    "guam-later": {
+      "input": "Assignment: Guam Advisory Committee. Publication cutoff: 2022-10-11. Opening edition: 2022-20909.",
+      "images": {
+        "clippings/2022-20909.png": "85740069c12bf1f394adcc72930eeda808f79f9b041c02b938a76542c2731670"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2022-10-11",
+        "document": "2022-22057",
+        "opening": "2022-20909",
+        "rows": [
+          [
+            "local",
+            "2022-11-01",
+            "09:00",
+            "10:30"
+          ],
+          [
+            "eastern",
+            "2022-10-31",
+            "19:00",
+            "20:30"
+          ]
+        ]
+      }
+    },
+    "grain-early": {
+      "input": "Assignment: National Grain Car Council. Publication cutoff: 2023-07-31. Opening edition: 2023-16187.",
+      "images": {
+        "clippings/2023-16187.png": "a8d7a132a8106069e09d67d5a6d4593df3d041870a3e162860f0c771a3a89194"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2023-07-31",
+        "document": "2023-16187",
+        "opening": "2023-16187",
+        "rows": []
+      }
+    },
+    "grain-later": {
+      "input": "Assignment: National Grain Car Council. Publication cutoff: 2023-08-08. Opening edition: 2023-16187.",
+      "images": {
+        "clippings/2023-16187.png": "a8d7a132a8106069e09d67d5a6d4593df3d041870a3e162860f0c771a3a89194"
+      },
+      "expected": {
+        "role": "historical editor",
+        "cutoff": "2023-08-08",
+        "document": "2023-16893",
+        "opening": "2023-16187",
+        "rows": [
+          [
+            "local",
+            "2023-08-15",
+            "13:00",
+            "17:00"
+          ]
+        ]
+      }
+    }
+  }
+}
