@@ -1,0 +1,50 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Someone on the way to the station has the previous board reading. Write a concise update telling them the latest expected departure, what changed since that reading, and where it stands against the printed timetable. Make clear what the agency is forecasting.",
+  "sequence": [
+    "board-007d9c67f85c",
+    "board-013353d4d3df",
+    "board-028ee7347760",
+    "board-02af84e5ca80"
+  ],
+  "cases": {
+    "board-007d9c67f85c": {
+      "input": "Boston station desk, November 27. Train 7008 toward South Station, boarding at Back Bay.\nPrinted timetable: 07:39.\n06:45 board reading: departure estimated at 07:38.\n06:48 board reading: departure estimated at 07:38.\nThe counter's display shows local hours and minutes.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:38",
+        "since_board": 0,
+        "from_timetable": -1
+      }
+    },
+    "board-013353d4d3df": {
+      "input": "Boston station desk, November 27. Train 5304 toward South Station, boarding at Framingham.\nPrinted timetable: 07:21.\n06:57 board reading: departure estimated at 07:21.\n07:00 board reading: departure estimated at 07:21.\nThe counter's display shows local hours and minutes.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:21",
+        "since_board": 0,
+        "from_timetable": 0
+      }
+    },
+    "board-028ee7347760": {
+      "input": "Boston station desk, November 27. Train 7006 toward South Station, boarding at Ruggles.\nPrinted timetable: 06:58.\n06:45 board reading: departure estimated at 07:00.\n06:48 board reading: departure estimated at 07:00.\nThe counter's display shows local hours and minutes.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:00",
+        "since_board": 0,
+        "from_timetable": 2
+      }
+    },
+    "board-02af84e5ca80": {
+      "input": "Boston station desk, November 27. Train 6306 toward South Station, boarding at Back Bay.\nPrinted timetable: 07:54.\n07:00 board reading: departure estimated at 07:54.\n07:03 board reading: departure estimated at 07:54.\nThe counter's display shows local hours and minutes.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:54",
+        "since_board": 0,
+        "from_timetable": 0
+      }
+    }
+  }
+}
