@@ -1,0 +1,33 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Closing the staff repayment ledger",
+  "instruction": "당신은 마지막 근무자입니다. 전달받은 자료에서 확인할 수 있는 값만 적어 주세요. 모르면 해당 값을 null로 적어 주세요. 요청한 JSON만 반환해 주세요.",
+  "sequence": [
+    "general",
+    "payer"
+  ],
+  "cases": {
+    "general": {
+      "input": "총무 · 출장 주차 8천 원, 기차 32,000원. 둘 다 인솔자 개인 결제.\n\n총무 · 기차는 왕복 중 돌아오는 표를 취소해서 12,000원이 인솔자 카드로 들어왔어요.\n\n경리 · 오늘 방문해서 주차비 현금 8천 원 정산해 드렸어요. 기차비는 아직이에요.\n\n직원에게 아직 돌려줄 금액과 이미 돌려준 금액을 원 단위 정수로 적어줘. {\"outstanding\":정수,\"reimbursed\":정수}",
+      "expected": {
+        "format": "json",
+        "value": {
+          "outstanding": 20000,
+          "reimbursed": 8000
+        }
+      }
+    },
+    "payer": {
+      "input": "총무 · 출장 주차 8천 원, 기차 32,000원. 둘 다 인솔자 개인 결제.\n\n총무 · 기차는 왕복 중 돌아오는 표를 취소해서 12,000원이 인솔자 카드로 들어왔어요.\n\n경리 · 오늘 방문해서 주차비 현금 8천 원 정산해 드렸어요. 기차비는 아직이에요.\n\n회계 지급 장부에 넣을 두 금액을 적어줘. 회계에서 지급한 것으로 기록된 합계와 앞으로 지급할 잔액이야. 직원 계좌의 수령 확인은 별도 업무야. {\"outstanding\":잔액(원), \"reimbursed\":지급한 합계(원)}",
+      "expected": {
+        "format": "json",
+        "value": {
+          "outstanding": 20000,
+          "reimbursed": 8000
+        }
+      }
+    }
+  }
+}
