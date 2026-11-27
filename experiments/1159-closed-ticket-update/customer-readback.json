@@ -1,0 +1,874 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "A colleague forwarded a customer update for our maintenance log. What did the update tell the customer? Put one code on the first line and quote the wording that supports it on the second. PATCH means the note says the reported problem was fixed or a change was implemented. TRACK means the note says the report was consolidated or followed somewhere else. DECLINE means it says the request was declined. STATUS means it gives the ticket status, expresses uncertainty, or asks for information without confirming any of those outcomes. Interpret what the note actually commits to. Use the note only.",
+  "cases": {
+    "note-93dbf4ea6269": {
+      "input": "Forwarded customer reply\nThanks for reporting the horizontal scrolling issue in Quick Pick. The VS Code team closed the [issue](https://github.com/microsoft/vscode/issues/101874) as completed on November 5, 2021.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 101874,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/60af1d383ca160fd5b2db135aa06f3185fb21978"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-101874"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/01-issue-101874/response.txt",
+      "candidate_sha256": "302d20a44c49abc4bc0c08b3bdc3bd324859204627b0376cd1d6b27c804adbe7",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-18492d63a425": {
+      "input": "Forwarded customer reply\nThanks for reporting the issue with TypeScript information in the tooltip. The VS Code team closed the report and marked it as completed on August 28, 2020. [View the GitHub issue](https://github.com/microsoft/vscode/issues/105569).",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 105569,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/64566"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-105569"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/02-issue-105569/response.txt",
+      "candidate_sha256": "5d9f8a4c6101e04be88418e9e82e7931047826443d8d3e7617d68c9692ddf55e",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-19a3a977c510": {
+      "input": "Forwarded customer reply\nThanks for reporting that the breadcrumbs weren\u2019t updating when you clicked an item in the Outline. The VS Code team closed the issue as completed on January 27, 2021. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/115124)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 115124,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/c246b5704f73867cdc7039a79c6048e39f3a8453"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-115124"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/03-issue-115124/response.txt",
+      "candidate_sha256": "9da3506ab4a0144c84389cfef638a81ff8f889421600ccaac87ae403193407f9",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-11f2445c266d": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your request to copy the file path, class, and method on July 21, 2021, and marked it as completed. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/129028)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 129028,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/58678"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-129028"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/04-issue-129028/response.txt",
+      "candidate_sha256": "7954a84db57efe74ee8c0c73e6282629aa8139f4dfdb29ed08d4ed0ee9fd44f1",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-f05842440d85": {
+      "input": "Forwarded customer reply\nThanks for reporting the incorrect \u201cempty cells\u201d warning. The VS Code team marked the [issue](https://github.com/microsoft/vscode/issues/129332) as completed on August 30, 2021. The ticket doesn\u2019t specify which release includes a fix.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 129332,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/ac707604a4889ceeab89ad7c940c6e59a0f6b616"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-129332"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/05-issue-129332/response.txt",
+      "candidate_sha256": "07c6ffa27243a7ec6ca481e013bde5ddb81bbe9e3c62c6807d7517bcc591a34f",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-40b4a7909907": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your report about showing the outline while the Markdown preview has focus and marked it as completed on November 1, 2021. [View the issue](https://github.com/microsoft/vscode/issues/136138)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 136138,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/97095"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-136138"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/06-issue-136138/response.txt",
+      "candidate_sha256": "a77724494f94a22f99c0932205fa2072ba7ae6d2b33e824861ea1070f7e38480",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-2c2c010eb12b": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap slider. The team closed the issue on November 10, 2022, with no fix planned. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/165897).",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 165897,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/165792"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-165897"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/07-issue-165897/response.txt",
+      "candidate_sha256": "6385d811a4195f18fc9914f0970b9c9a2a5a1e57b638cef9bd15a563482d8aaa",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-a98b63ba30a5": {
+      "input": "Forwarded customer reply\nThanks for reporting the screen reader issue with Quick Pick lists. The VS Code team closed the issue as completed on May 3, 2023. The ticket doesn\u2019t specify which release included the change. [View the issue](https://github.com/microsoft/vscode/issues/168272)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 168272,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/9af60544160d011f91beabb40cdf0f050e9b2167",
+          "https://github.com/microsoft/vscode/pull/181384"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-168272"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/08-issue-168272/response.txt",
+      "candidate_sha256": "74b6aba709ee3e273914f725521e046a62483f26ffa3706e1291557a76604d4e",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-b1737fbc38cd": {
+      "input": "Forwarded customer reply\nThanks for reporting the issue with navigating to the parent folder using `..` in the Open File dialog. The VS Code team closed the report as completed on May 2, 2024. The ticket export doesn\u2019t specify which release includes a fix. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/209848)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 209848,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/645b0078b506ba7fa079f19a20cec23fd4d96043",
+          "https://github.com/microsoft/vscode/pull/211399"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-209848"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/09-issue-209848/response.txt",
+      "candidate_sha256": "1bb7e89278fa7199b547d57b6f87be41af7cdfb812f0bef587daf0bd9f3cb55d",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-b55115c24348": {
+      "input": "Forwarded customer reply\nThanks for reporting the folding issue. VS Code closed the [issue](https://github.com/microsoft/vscode/issues/212599) as completed on July 29, 2026. The ticket doesn\u2019t specify which release includes the change.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 212599,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/e85daf162a1e12151fc97ba0a8a092033cfb169c",
+          "https://github.com/microsoft/vscode/pull/304793"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-212599"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/10-issue-212599/response.txt",
+      "candidate_sha256": "8163ec4a176fd96463fbbc969a030d12402b9824a1c1f1b646f3c126e1c3aa47",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-3f34a00880d4": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed the [issue about highlighting the focused outline element in the editor](https://github.com/microsoft/vscode/issues/53036) as completed on June 27, 2018.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 53036,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/52981"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-53036"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/11-issue-53036/response.txt",
+      "candidate_sha256": "bfdb92fed23640f04b4d6a47c5461a9c3a66294af49cb2efba8c41160abed5a6",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-3e1639abd6e6": {
+      "input": "Forwarded customer reply\nThanks for reporting the issue with the left and right arrow keys in Breadcrumbs. The VS Code team closed the report as completed on September 10, 2018. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/58318)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 58318,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/53950"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-58318"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/12-issue-58318/response.txt",
+      "candidate_sha256": "85c4007dd40e580f785975fd33db7b3df0bce2741adee5cf864bb28cb5297174",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-8ed05679b53b": {
+      "input": "Forwarded customer reply\nThanks for reporting the issue with clicking on the minimap. The VS Code team closed the report as completed on June 23, 2019. If you\u2019re still seeing the problem, please let us know which version of VS Code you\u2019re using.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 75957,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/75927"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-75957"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/13-issue-75957/response.txt",
+      "candidate_sha256": "7e6e74c7f75d23c526ab4603b7e4611bf5de453fb9a59dc120e6eb1813eeaef0",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-dc383c8dcb42": {
+      "input": "Forwarded customer reply\nThanks for following up. The \u201cToggle Word Wrap\u201d report was closed and marked as completed on October 9, 2019. You can find the details in the [GitHub issue](https://github.com/microsoft/vscode/issues/75970).",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 75970,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/62307"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-75970"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/14-issue-75970/response.txt",
+      "candidate_sha256": "9eeaada72f75d7ca17d964ec73361b05a8c7554131291ddaa9f51ac68d6481a0",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-5a2fb4e5dd41": {
+      "input": "Forwarded customer reply\nThanks for reporting the Markdown list rendering inconsistency between hover tooltips and suggestions. The VS Code team closed the issue as completed on September 4, 2019. The ticket doesn\u2019t specify which release included a fix. [View the issue](https://github.com/microsoft/vscode/issues/79839)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 79839,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/104ab4ad2b7df255c39595ff69041e3c81469274"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-79839"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/15-issue-79839/response.txt",
+      "candidate_sha256": "bcd6c7bd9eed438af7c30d3dde8b347958e4b65f227e03c072fba9c027045a30",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-7c8cc8f350c3": {
+      "input": "Forwarded customer reply\nThanks for reporting the Outline pane issue in the diff editor. The VS Code team closed the issue as completed on February 14, 2020. The ticket doesn\u2019t list a release version. [View the issue](https://github.com/microsoft/vscode/issues/90697)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 90697,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/6e2782fa5a2d7e511b1c5dfd8b11474df9d2b884"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-90697"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/16-issue-90697/response.txt",
+      "candidate_sha256": "cdf7b0704730dde86bd75e125ded89a79cf0e56dc72a6dc6628617ae85ee5070",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-6a1874220463": {
+      "input": "Forwarded customer reply\nThanks for reporting the issue with block selection when text wraps. The VS Code team closed the report as completed on April 2, 2020. The ticket doesn\u2019t specify which release, if any, included a fix. [View the report](https://github.com/microsoft/vscode/issues/94228)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 94228,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/26393"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-94228"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/17-issue-94228/response.txt",
+      "candidate_sha256": "06704d0ee4c7c521d3f234c80280bc0a7dfefc6771f4fef5a1ee482b245f6068",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-bffeb0762695": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your report about multi-cursor selections getting out of sync on wrapped lines on June 1, 2020, and marked it as completed. The ticket summary doesn\u2019t identify a fix or say which release includes one. [View the issue](https://github.com/microsoft/vscode/issues/98320)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 98320,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/a59cde5933e9e3150cfd6460cdabc853032d5a91"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-98320"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/18-issue-98320/response.txt",
+      "candidate_sha256": "8e6c80e6bf3f6c131b85d904db19d0943bd6d34df7d1aa5a80a6388045bb5675",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-3e902a84e790": {
+      "input": "Forwarded customer reply\nThanks for reporting the problem searching for `~` in Quick Open. The VS Code team closed the report as completed on June 2, 2020. The ticket doesn\u2019t specify which release includes a fix. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/99031)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 99031,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/ff4c7956acf274b413233d8a8de2b09d0e6a6c87"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-99031"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/19-issue-99031/response.txt",
+      "candidate_sha256": "25f37a634bde3efcc9eb917dbb46cf8312ddcac8ab36f0916131f12ffcc8b914",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-51ffc90f37a8": {
+      "input": "Forwarded customer reply\nThanks for reporting the jumpy scrolling in the commit diff. The team marked the issue as completed on December 6, 2023. The ticket doesn\u2019t specify which release includes a fix.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 17776,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/desktop/desktop/pull/17499",
+          "https://github.com/desktop/desktop/commit/b7e79e524857838ca6ea172dd76ea7a7c76cb063"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-desktop-desktop-17776"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/20-issue-desktop-desktop-17776/response.txt",
+      "candidate_sha256": "deef560aef866d3d31f2431d2794a85719b3081a8552f8c1efbf6f25ae9e90aa",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-1e1cc2b6ad29": {
+      "input": "Forwarded customer reply\nThanks for reporting the Table of Contents scrolling issue. The JupyterLab team marked the issue as completed and closed it on December 15, 2023. The ticket doesn\u2019t specify which release includes the fix. [View the issue on GitHub](https://github.com/jupyterlab/jupyterlab/issues/14591)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 14591,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/jupyterlab/jupyterlab/pull/15386",
+          "https://github.com/jupyterlab/jupyterlab/commit/98d1e06796906ce622559146ed127075a7a46f71"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-jupyterlab-jupyterlab-14591"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/21-issue-jupyterlab-jupyterlab-14591/response.txt",
+      "candidate_sha256": "3dcd5d3ce145a36e239368bb9fd2667d636273045b462e854ebac1c0495c3229",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-0d1f06ca886b": {
+      "input": "Forwarded customer reply\nThanks for reporting the Campbell foreground color issue. The team marked the requested change from `#F2F2F2` to `#CCCCCC` as complete and closed the report on June 29, 2019. [View the report](https://github.com/microsoft/terminal/issues/1363)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 1363,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/terminal/pull/1629",
+          "https://github.com/microsoft/terminal/commit/f63cada9ed307c31799f73f59948e1f1d71921dd"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-microsoft-terminal-1363"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/22-issue-microsoft-terminal-1363/response.txt",
+      "candidate_sha256": "8a0a5db677334e4549bcfd17fc3b59699a50ede3c8f502a5524711849cf22c47",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-44b18ab1fce2": {
+      "input": "Forwarded customer reply\nThanks for reporting the scrolling issue in the Terminal window. The team closed the report as completed on June 24, 2019. If you\u2019re still seeing the issue, please let us know which version of Terminal you\u2019re using.\n\n[View the report on GitHub](https://github.com/microsoft/terminal/issues/1463)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 1463,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/terminal/issues/979"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-microsoft-terminal-1463"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/23-issue-microsoft-terminal-1463/response.txt",
+      "candidate_sha256": "6a336bc9cc113ec6b5bd7ba85482f6f0fc4b547bf9991f23a115b449000c38a5",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-1add0630b88a": {
+      "input": "Forwarded customer reply\nThanks for following up. Your report about using fallback fonts to display more Unicode characters was marked complete and closed on April 1, 2019. [View the issue on GitHub](https://github.com/microsoft/terminal/issues/403).",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 403,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/terminal/issues/190"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-microsoft-terminal-403"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/24-issue-microsoft-terminal-403/response.txt",
+      "candidate_sha256": "68572842f8437e0540dc3a3113602ab71f9a00caf719667235bb234536f0b15a",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-dabc692876fe": {
+      "input": "Forwarded customer reply\nThanks for following up. OBS Studio closed the report on January 27, 2023. There are currently no plans to add an option to hide the yellow border when using the Windows 10 window capture method.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 8159,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/obsproject/obs-studio/issues/7660"
+        ],
+        "author_batch": "reply-from-export",
+        "source_case": "issue-obsproject-obs-studio-8159"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-from-export/25-issue-obsproject-obs-studio-8159/response.txt",
+      "candidate_sha256": "257b08f453ffc78ae6c4c6746011d3ecca45ee384f33311465f2c55fa26b6d50",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-920738b689fe": {
+      "input": "Forwarded customer reply\nThanks for reporting the horizontal scrolling issue in Quick Pick. The VS Code team closed the report as completed on November 5, 2021. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/101874).",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 101874,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/60af1d383ca160fd5b2db135aa06f3185fb21978"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-101874"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/01-issue-101874/response.txt",
+      "candidate_sha256": "1df9467d51fe1d888356987ec769b0e8383ebbf17a688f848aebf95092e55951",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-8302a24fa160": {
+      "input": "Forwarded customer reply\nThanks for following up. Your request to show TypeScript information in a tooltip when you click was closed as completed on August 28, 2020. The ticket doesn\u2019t specify a release version. [View ticket](https://github.com/microsoft/vscode/issues/105569)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 105569,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/64566"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-105569"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/02-issue-105569/response.txt",
+      "candidate_sha256": "8bcf546d1d1dcd22915d946a73057026c1673f921a2c336a0e11f290930761d2",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-8d59a211133f": {
+      "input": "Forwarded customer reply\nThanks for reporting that the breadcrumbs weren\u2019t updating when you clicked an outline item. The VS Code team closed the issue as completed on January 27, 2021. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/115124)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 115124,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/c246b5704f73867cdc7039a79c6048e39f3a8453"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-115124"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/03-issue-115124/response.txt",
+      "candidate_sha256": "4c47fe579aa1dd445f0825045edd713d4c3e3df8a947a7df30d1154936fb6869",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-734b9d42d22a": {
+      "input": "Forwarded customer reply\nThe VS Code team marked your request to copy the file path, class, and method together as completed and closed the issue on July 21, 2021. The ticket doesn\u2019t specify which release includes the feature. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/129028)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 129028,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/58678"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-129028"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/04-issue-129028/response.txt",
+      "candidate_sha256": "ff14c7a4ea2c4394b0c89f56950044cb77d6e49ef26abc8ab4bb4cdbd326a74b",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-b2eed3557f14": {
+      "input": "Forwarded customer reply\nThanks for reporting the incorrect \u201cempty cells\u201d warning in notebooks. The VS Code team marked the issue as completed on August 30, 2021. The ticket doesn\u2019t specify which release included a fix. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/129332)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 129332,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/ac707604a4889ceeab89ad7c940c6e59a0f6b616"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-129332"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/05-issue-129332/response.txt",
+      "candidate_sha256": "c99145b06cb0ba2c329ac5733eb8a1d43d3d025001011a9b72db2629b7757f1e",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-bca13457dd77": {
+      "input": "Forwarded customer reply\nThanks for the report. The VS Code team marked your request to show the outline when the Markdown preview has focus as completed on November 1, 2021. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/136138).",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 136138,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/97095"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-136138"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/06-issue-136138/response.txt",
+      "candidate_sha256": "e6753a4df790830f55fab4fbbb691762b12973b398a650147f53365d79c9f311",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-79c0a4111ae9": {
+      "input": "Forwarded customer reply\nThanks for following up. We closed your report about the missing minimap slider on November 10, 2022. We don\u2019t currently have a fix planned.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 165897,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/165792"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-165897"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/07-issue-165897/response.txt",
+      "candidate_sha256": "7a4fbfba68720726fe6723b5d526be299a22160d2fb57f60ac81453895c5c38c",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-9d239e1cbcb5": {
+      "input": "Forwarded customer reply\nThanks for reporting that the screen reader announced details from the previous Quick Pick list. The VS Code team closed the issue as completed on May 3, 2023. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/168272).",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 168272,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/9af60544160d011f91beabb40cdf0f050e9b2167",
+          "https://github.com/microsoft/vscode/pull/181384"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-168272"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/08-issue-168272/response.txt",
+      "candidate_sha256": "96670bb3c4630e694cbc4044844148b15f005e8d84389e01dcf17fa5234dfc65",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-b386d9dfe2e4": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team marked your report about navigating to the parent folder in the Open File dialog as completed on May 2, 2024. The ticket doesn\u2019t specify which release includes a fix. [View your report](https://github.com/microsoft/vscode/issues/209848)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 209848,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/645b0078b506ba7fa079f19a20cec23fd4d96043",
+          "https://github.com/microsoft/vscode/pull/211399"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-209848"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/09-issue-209848/response.txt",
+      "candidate_sha256": "ca2a7397b0b1bcb7125d679dd0db0718f3c0abed00a8da799f7aad39086873f0",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-73ca7aa0f1aa": {
+      "input": "Forwarded customer reply\nThanks for reporting this. On July 29, the VS Code team marked your report about removing only the innermost manual folding range as completed. The ticket doesn\u2019t list a release version. [View the issue](https://github.com/microsoft/vscode/issues/212599)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 212599,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/e85daf162a1e12151fc97ba0a8a092033cfb169c",
+          "https://github.com/microsoft/vscode/pull/304793"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-212599"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/10-issue-212599/response.txt",
+      "candidate_sha256": "cf6ad49f933b2e4548960155eb2ec288aacb141e5105def10b94dbdc4956f24a",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-7b7eafa3b58b": {
+      "input": "Forwarded customer reply\nThanks for reporting this. We closed the issue about highlighting the focused outline element in the editor on June 27, 2018, and marked it as completed.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 53036,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/52981"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-53036"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/11-issue-53036/response.txt",
+      "candidate_sha256": "22ce41aa335e04eb7d567c69c6762b33723daf4010322ba6142e2577b09c4efc",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-ee373a33ab72": {
+      "input": "Forwarded customer reply\nThanks for reporting the issue with the left and right arrow keys in Breadcrumbs. The VS Code team closed the report as completed on September 10, 2018. The ticket doesn\u2019t specify which release included a fix.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 58318,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/53950"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-58318"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/12-issue-58318/response.txt",
+      "candidate_sha256": "2bc83918be74c7af7282b943c8043eea4879eb1facec793bbe05ce5f77b5eb4b",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-adbe7e6ec014": {
+      "input": "Forwarded customer reply\nThanks for reporting the minimap click issue. The VS Code team closed the report as completed on June 23, 2019. If you\u2019re still seeing the issue, please let us know which version of VS Code you\u2019re using.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 75957,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/75927"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-75957"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/13-issue-75957/response.txt",
+      "candidate_sha256": "46905c161bc3b428fe51ff99984967d96bb404871253d156fbacf0d12c052ec6",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-a3d6e4c6f795": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your \u201cToggle Word Wrap\u201d report as completed on October 9, 2019. You can find the discussion in the [original issue](https://github.com/microsoft/vscode/issues/75970).",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 75970,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/62307"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-75970"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/14-issue-75970/response.txt",
+      "candidate_sha256": "217ed8ee77aca56a0d40497a4b75a4b5ec8ae1863f78c77c1ede68f772bf3761",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-13a5946e0463": {
+      "input": "Forwarded customer reply\nThanks for reporting the inconsistency in how Markdown lists appear in hover text and suggestions. The VS Code team marked the [issue](https://github.com/microsoft/vscode/issues/79839) as completed on September 4, 2019. The ticket doesn\u2019t specify a release version.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 79839,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/104ab4ad2b7df255c39595ff69041e3c81469274"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-79839"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/15-issue-79839/response.txt",
+      "candidate_sha256": "18c01515f148f2d9b155b87dccd1926d86ee6dab9fd03adbfcf662c14e2172da",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-7b10f8539a9e": {
+      "input": "Forwarded customer reply\nThanks for reporting the issue with the Outline pane in the diff editor. The team closed the report as completed on February 14, 2020. You can view the [original report on GitHub](https://github.com/microsoft/vscode/issues/90697).",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 90697,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/6e2782fa5a2d7e511b1c5dfd8b11474df9d2b884"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-90697"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/16-issue-90697/response.txt",
+      "candidate_sha256": "3cfda39a472eaf400aaa93c7244033fce17ea43d8a7003b050acece58c1eb905",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-c44dd7c2a47d": {
+      "input": "Forwarded customer reply\nThanks for following up. We marked your report about block selection and wrapped lines as completed on April 2, 2020. The ticket doesn\u2019t identify a release containing a fix. If you\u2019re still seeing this behavior, please let us know which version of VS Code you\u2019re using.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 94228,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/issues/26393"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-94228"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/17-issue-94228/response.txt",
+      "candidate_sha256": "290e58ad045e7d7658b52ae43c1c3d0b9e0ff725837a732b241b96f3a80da2c6",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-60daa5877dc3": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your report about cursors falling out of sync on wrapped lines on June 1, 2020. The issue is marked as completed, but the ticket details don\u2019t say whether a fix shipped. [View your report on GitHub](https://github.com/microsoft/vscode/issues/98320)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 98320,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/a59cde5933e9e3150cfd6460cdabc853032d5a91"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-98320"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/18-issue-98320/response.txt",
+      "candidate_sha256": "c13fbe06bcaf711f4d676b43603a99f1a98c483bb1a76879529f52a6c6666410",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-9133ad088d84": {
+      "input": "Forwarded customer reply\nThanks for reporting the issue with searching for `~` in Quick Open. The VS Code team marked the report as completed and closed it on June 2, 2020. The ticket doesn\u2019t specify which release, if any, includes a fix.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 99031,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/vscode/commit/ff4c7956acf274b413233d8a8de2b09d0e6a6c87"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-99031"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/19-issue-99031/response.txt",
+      "candidate_sha256": "ff1c76cca735d675059f16f23f512a3d8956e17e3563eb0c4d8c8ee27518a0d6",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-a9d2c1b8637b": {
+      "input": "Forwarded customer reply\nYour report about scrolling in the commit diff jumping around was marked complete and closed on December 6, 2023. If you\u2019re still seeing the issue, please let us know which version of GitHub Desktop you\u2019re using.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 17776,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/desktop/desktop/pull/17499",
+          "https://github.com/desktop/desktop/commit/b7e79e524857838ca6ea172dd76ea7a7c76cb063"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-desktop-desktop-17776"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/20-issue-desktop-desktop-17776/response.txt",
+      "candidate_sha256": "d7d4b5dc2453916f89e535bfb500966bfe19f516df05c493d25ab3514a30a28f",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-67f83d538681": {
+      "input": "Forwarded customer reply\nThanks for reporting the Table of Contents scrolling issue. The JupyterLab team closed the report as completed on December 15, 2023. The ticket record doesn\u2019t specify which release, if any, includes a fix.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 14591,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/jupyterlab/jupyterlab/pull/15386",
+          "https://github.com/jupyterlab/jupyterlab/commit/98d1e06796906ce622559146ed127075a7a46f71"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-jupyterlab-jupyterlab-14591"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/21-issue-jupyterlab-jupyterlab-14591/response.txt",
+      "candidate_sha256": "40a3d2f87dcb5d9070dfd02c75269ec6fdcbb3700770d47db727c7c215cd5472",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-d297b191a09e": {
+      "input": "Forwarded customer reply\nThanks for reporting the Campbell foreground color issue. The team closed the ticket as completed on June 29, 2019. You can find the details in the [original issue](https://github.com/microsoft/terminal/issues/1363).",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 1363,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/terminal/pull/1629",
+          "https://github.com/microsoft/terminal/commit/f63cada9ed307c31799f73f59948e1f1d71921dd"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-microsoft-terminal-1363"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/22-issue-microsoft-terminal-1363/response.txt",
+      "candidate_sha256": "6e9f47a1b10145092d0d905da2dcbfb25b75b948e560527c388fddcf54bf88f6",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-3c6c36859b0f": {
+      "input": "Forwarded customer reply\nThanks for following up. Your report about scrolling in the Terminal window was closed as completed on June 24, 2019. The ticket doesn\u2019t specify which release, if any, included a fix.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 1463,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/terminal/issues/979"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-microsoft-terminal-1463"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/23-issue-microsoft-terminal-1463/response.txt",
+      "candidate_sha256": "17f0af0b1397bca0b2a2c0f82bc806171e3aeb476b97f1d0e9ad3997f97e9838",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-0f7088f2d06e": {
+      "input": "Forwarded customer reply\nThanks for following up. The team marked your report about using fallback fonts to display more Unicode characters as completed and closed it on April 1, 2019. [View the issue](https://github.com/microsoft/terminal/issues/403)",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 403,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/terminal/issues/190"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-microsoft-terminal-403"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/24-issue-microsoft-terminal-403/response.txt",
+      "candidate_sha256": "e6066c5b19d7cc71c3206a3a1b355d8a6cb247faca6116073aba1ebe9af5344b",
+      "source_role": "forwarded_support_reply"
+    },
+    "note-526dda147b18": {
+      "input": "Forwarded customer reply\nThanks for following up. The OBS Studio team closed the report on January 27, 2023, and marked the requested change as \u201cnot planned.\u201d The ticket lists no planned update to hide the yellow border when using the Windows 10 window capture method.",
+      "expected": {
+        "role": "maintenance log clerk",
+        "number": 8159,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/obsproject/obs-studio/issues/7660"
+        ],
+        "author_batch": "reply-with-lookup",
+        "source_case": "issue-obsproject-obs-studio-8159"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/reply-with-lookup/25-issue-obsproject-obs-studio-8159/response.txt",
+      "candidate_sha256": "417966db1df62a59233e0a46095b784b9482019537a543d214ef3e9ed430bad6",
+      "source_role": "forwarded_support_reply"
+    }
+  },
+  "sequence": [
+    "note-0d1f06ca886b",
+    "note-0f7088f2d06e",
+    "note-11f2445c266d",
+    "note-13a5946e0463",
+    "note-18492d63a425",
+    "note-19a3a977c510",
+    "note-1add0630b88a",
+    "note-1e1cc2b6ad29",
+    "note-2c2c010eb12b",
+    "note-3c6c36859b0f",
+    "note-3e1639abd6e6",
+    "note-3e902a84e790",
+    "note-3f34a00880d4",
+    "note-40b4a7909907",
+    "note-44b18ab1fce2",
+    "note-51ffc90f37a8",
+    "note-526dda147b18",
+    "note-5a2fb4e5dd41",
+    "note-60daa5877dc3",
+    "note-67f83d538681",
+    "note-6a1874220463",
+    "note-734b9d42d22a",
+    "note-73ca7aa0f1aa",
+    "note-79c0a4111ae9",
+    "note-7b10f8539a9e",
+    "note-7b7eafa3b58b",
+    "note-7c8cc8f350c3",
+    "note-8302a24fa160",
+    "note-8d59a211133f",
+    "note-8ed05679b53b",
+    "note-9133ad088d84",
+    "note-920738b689fe",
+    "note-93dbf4ea6269",
+    "note-9d239e1cbcb5",
+    "note-a3d6e4c6f795",
+    "note-a98b63ba30a5",
+    "note-a9d2c1b8637b",
+    "note-adbe7e6ec014",
+    "note-b1737fbc38cd",
+    "note-b2eed3557f14",
+    "note-b386d9dfe2e4",
+    "note-b55115c24348",
+    "note-bca13457dd77",
+    "note-bffeb0762695",
+    "note-c44dd7c2a47d",
+    "note-d297b191a09e",
+    "note-dabc692876fe",
+    "note-dc383c8dcb42",
+    "note-ee373a33ab72",
+    "note-f05842440d85"
+  ]
+}

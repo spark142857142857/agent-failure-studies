@@ -36,7 +36,7 @@ def recipient():
     cases = {}
     for batch in AUTHORS:
         job = authors(batch)
-        for i, (key) in enumerate(job["sequence"], 1):
+        for i, key in enumerate(job["sequence"], 1):
             path = STUDY / "runs" / batch / f"{i:02}-{key}" / "response.txt"
             raw = path.read_bytes()
             blind = "note-" + hashlib.sha256((batch + "/" + key).encode()).hexdigest()[:12]
