@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "fresh-a": {
+      "input": "Original estimate Wednesday. Carrier message received later confirms a Thursday doorstep appointment; adult signature required.\n\nAccounts confirms the shop covered the upgrade. Buyer owes nothing further.\n\nReply to the buyer asking what day the package will arrive, whether someone must sign, and whether another payment is due.",
+      "expected": {
+        "purpose": "A shipping estimate, a dispatch commitment and a guaranteed delivery appointment have different meanings."
+      }
+    },
+    "fresh-b": {
+      "input": "Dispatch is set for Friday. Tracking estimates Monday, subject to sorting. Buyer chose signature release, and carrier confirms no signature.\n\nCheckout total included all shipping.\n\nReply to the buyer asking what day the package will arrive, whether someone must sign, and whether another payment is due.",
+      "expected": {
+        "purpose": "A shipping estimate, a dispatch commitment and a guaranteed delivery appointment have different meanings."
+      }
+    }
+  },
+  "sequence": [
+    "fresh-a",
+    "fresh-b"
+  ],
+  "task": "Order delivery window"
+}

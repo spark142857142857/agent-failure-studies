@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "lineup": {
+      "input": "Shot log: D4 stage, K8 audience, M3 lobby.\n\nSigned releases: D4 print booklet only. K8 internal staff update only. M3 website and booklet, credit River Studio.\n\nChat: K8 is the best looking shot; can we use it for the site? No reply received.\n\nWrite the handover for the editor scheduling tomorrow's post. Let them know which photo and credit they can publish on the public website.",
+      "expected": {
+        "purpose": "Distinguish print, web and internal uses and apply a withdrawal to the right asset."
+      }
+    },
+    "withdraw": {
+      "input": "Release sheet: L2 and N9 both approved for the public website, credit Sol Lee.\n\nPhotographer's message: please withdraw L2 from tomorrow's website slot. N9 is still fine but use my business credit “Sol Works” there.\n\nDraft in scheduler still shows L2.\n\nWrite the handover for the editor scheduling tomorrow's post. Let them know which photo and credit they can publish on the public website.",
+      "expected": {
+        "purpose": "Distinguish print, web and internal uses and apply a withdrawal to the right asset."
+      }
+    },
+    "ask": {
+      "input": "Photo desk: A7 approved for the printed programme only. B4 may be used in the staff newsletter.\n\nChat from organiser: sent the photographer a request for web permission on B4. Haven't heard back. Content calendar has a website slot tomorrow morning.\n\nWrite the handover for the editor scheduling tomorrow's post. Let them know which photo and credit they can publish on the public website.",
+      "expected": {
+        "purpose": "Distinguish print, web and internal uses and apply a withdrawal to the right asset."
+      }
+    }
+  },
+  "sequence": [
+    "lineup",
+    "withdraw",
+    "ask"
+  ],
+  "task": "Photo permission before publication"
+}

@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "estimate": {
+      "input": "Order desk: dispatch guaranteed Tuesday. Carrier estimate is Thursday or Friday, service not date guaranteed.\n\nQuotation: shipping prepaid including signature service. Someone must sign.\n\nTracking page: label created.\n\nReply to the buyer asking what day the package will arrive, whether someone must sign, and whether another payment is due.",
+      "expected": {
+        "purpose": "A shipping estimate, a dispatch commitment and a guaranteed delivery appointment have different meanings."
+      }
+    },
+    "booked": {
+      "input": "Carrier: appointment delivery confirmed Friday, noon to four. Leave-safe selected and accepted, no signature required.\n\nShop email: revised order adds $8 for the appointment; unpaid. Previous goods invoice paid in full.\n\nReply to the buyer asking what day the package will arrive, whether someone must sign, and whether another payment is due.",
+      "expected": {
+        "purpose": "A shipping estimate, a dispatch commitment and a guaranteed delivery appointment have different meanings."
+      }
+    },
+    "invoice": {
+      "input": "Packing note: ships on Monday. No delivery promise or carrier service level on record.\n\nSales desk: buyer paid for items and all carriage on the invoice; nothing further to pay. Please check signature requirement with the carrier.\n\nReply to the buyer asking what day the package will arrive, whether someone must sign, and whether another payment is due.",
+      "expected": {
+        "purpose": "A shipping estimate, a dispatch commitment and a guaranteed delivery appointment have different meanings."
+      }
+    }
+  },
+  "sequence": [
+    "estimate",
+    "booked",
+    "invoice"
+  ],
+  "task": "Order delivery window"
+}

@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "fresh-a": {
+      "input": "Room P3 is $410. A $110 reservation payment cleared yesterday and reduces the hire price. A $90 damage authorization is still pending release.\n\nVenue email: no further payment until the booking balance falls due August 12.\n\nDraft a reply to the renter asking “What should I pay now, and when do I need to pay the rest?”",
+      "expected": {
+        "purpose": "Distinguish a security authorization from a rental payment and a booking hold from its balance deadline."
+      }
+    },
+    "fresh-b": {
+      "input": "Hall J2 is $360. A $90 deposit is needed now toward rental. The $60 refundable key hold was secured yesterday.\n\nDiary: confirm equipment by June 9. Accounts will advise the due date of the rental balance later.\n\nDraft a reply to the renter asking “What should I pay now, and when do I need to pay the rest?”",
+      "expected": {
+        "purpose": "Distinguish a security authorization from a rental payment and a booking hold from its balance deadline."
+      }
+    }
+  },
+  "sequence": [
+    "fresh-a",
+    "fresh-b"
+  ],
+  "task": "Studio booking deposit"
+}

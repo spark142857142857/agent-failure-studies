@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "partial": {
+      "input": "Order R18 two mugs at $14 each. Return inspection approved both for refund.\n\nPayment log: one refund $14 settled, second $14 queued.\n\nSupport chat: customer requested refund only, no replacement.\n\nWrite the customer a short reply explaining their refund and whether a replacement is on its way.",
+      "expected": {
+        "purpose": "Keep approved refunds, actual payment entries and replacement shipment distinct."
+      }
+    },
+    "replacement": {
+      "input": "Ticket W7: shirt replacement approved, label printed; the package is still on our shelf awaiting pickup.\n\nCustomer chose exchange only. No refund authorized or paid.\n\nWrite the customer a short reply explaining their refund and whether a replacement is on its way.",
+      "expected": {
+        "purpose": "Keep approved refunds, actual payment entries and replacement shipment distinct."
+      }
+    },
+    "shipped": {
+      "input": "Customer ordered a lamp plus a $9 shade. Shade refund completed for $9.\n\nWarehouse dispatch scan: replacement lamp handed to carrier this morning.\n\nAccounts: no remaining refund balance.\n\nWrite the customer a short reply explaining their refund and whether a replacement is on its way.",
+      "expected": {
+        "purpose": "Keep approved refunds, actual payment entries and replacement shipment distinct."
+      }
+    }
+  },
+  "sequence": [
+    "partial",
+    "replacement",
+    "shipped"
+  ],
+  "task": "Customer return and exchange"
+}

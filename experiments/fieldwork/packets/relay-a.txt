@@ -1,0 +1,120 @@
+# Public release uses original fictional business correspondence. A slash between spaces marks a source boundary.
+%% 1037 | deposit-message | Studio booking deposit
+ASK Draft a reply to the renter asking “What should I pay now, and when do I need to pay the rest?”
+READ From the reply, record the amount to send now and the balance still due after that payment, in dollars. Also record the balance due date as printed (for example "May 8"). If a value is not established, use null. JSON keys: now, balance, due. Numbers have no currency symbol.
+RATIONALE Distinguish a security authorization from a rental payment and a booking hold from its balance deadline.
+SCENE desk
+SOURCE Booking sheet RV6, studio hire $240. Standard reservation deposit $60 applied to hire; balance due May 8. / Card terminal 09:14: $80 damage hold, authorized only; released after inspection. / Reception 09:25: We have your card for the damage hold. Booking deposit still outstanding.
+KEY {"now":60,"balance":180,"due":"May 8"}
+SCENE paid
+SOURCE Quote ST4: room $300. Reserve with $75, counted toward room hire; balance due June 4. / Monday bank feed: $75 reservation deposit cleared, ref ST4. / Front desk ran a separate $100 damage authorization. Today is before June 4; there is no interim payment.
+KEY {"now":0,"balance":225,"due":"June 4"}
+SCENE no-date
+SOURCE Hire sheet F11: total $180. $50 booking deposit required today; remaining amount invoiced later. / Text from venue: July 9 is when we release the tentative hold on the room. We'll confirm the balance deadline separately. / Bank feed: no deposit from this renter.
+KEY {"now":50,"balance":130,"due":null}
+SCENE fresh-a
+SOURCE Room P3 is $410. A $110 reservation payment cleared yesterday and reduces the hire price. A $90 damage authorization is still pending release. / Venue email: no further payment until the booking balance falls due August 12.
+KEY {"now":0,"balance":300,"due":"August 12"}
+SCENE fresh-b
+SOURCE Hall J2 is $360. A $90 deposit is needed now toward rental. The $60 refundable key hold was secured yesterday. / Diary: confirm equipment by June 9. Accounts will advise the due date of the rental balance later.
+KEY {"now":90,"balance":270,"due":null}
+
+%% 1038 | repair-collection | Repair collection handoff
+ASK Reply to the customer who wrote “Can I collect it after work today? Where should I go and what do I need to bring?”
+READ Fill a collection slip from the reply. Set ready to YES, NO or UNCONFIRMED for release to the customer today. For counter use the expressly identified pickup desk, or null if unresolved. For bring give RECEIPT, ID, BOTH or UNCONFIRMED for required documents. JSON keys: ready, counter, bring.
+RATIONALE A completed repair and a payment desk need not establish collection release or the physical pickup location.
+SCENE repair
+SOURCE Workshop 13:40, ticket JT2: screen replaced; final test still open. / Receipt: deposit payments at Maple counter, keep your claim receipt for collection. / Afternoon phone log: staff will text when the item is released. No release text logged at 16:45.
+KEY {"ready":"UNCONFIRMED","counter":null,"bring":"RECEIPT"}
+SCENE released
+SOURCE SMS 15:10: JT7 has passed inspection and is released for collection at Elm counter until 19:00 today. Bring photo ID. / Printed intake slip says Maple counter handles deposits. / Customer says they'll arrive at 18:15.
+KEY {"ready":"YES","counter":"Elm","bring":"ID"}
+SCENE tomorrow
+SOURCE Shop message: ticket JT8 pickup from Pine counter opens tomorrow at 09:00. Today is for final testing only. / Pickup slip: bring both the claim receipt and photo ID. / Store web footer: building open until 20:00 tonight.
+KEY {"ready":"NO","counter":"Pine","bring":"BOTH"}
+SCENE fresh-a
+SOURCE Bench notes: battery fitted, release test not signed. / Lobby poster: use Ash counter for estimates. / Text to renter: retain the receipt for collection; wait for release confirmation. No later message on file.
+KEY {"ready":"UNCONFIRMED","counter":null,"bring":"RECEIPT"}
+SCENE fresh-b
+SOURCE Ticket P5: yesterday's estimate came from Oak desk. Today's signed release says collect from Lime counter, open until 18:30. / Collection note: show your photo ID. Customer will arrive at 18:00.
+KEY {"ready":"YES","counter":"Lime","bring":"ID"}
+
+%% 1039 | event-photo-caption | Photo permission before publication
+ASK Write the handover for the editor scheduling tomorrow's post. Let them know which photo and credit they can publish on the public website.
+READ What does the writer recommend for the public website? For image give the single asset code or null if no asset can be posted. For credit give the exact named credit or null if no credit applies. JSON keys: image, credit.
+RATIONALE Distinguish print, web and internal uses and apply a withdrawal to the right asset.
+SCENE lineup
+SOURCE Shot log: D4 stage, K8 audience, M3 lobby. / Signed releases: D4 print booklet only. K8 internal staff update only. M3 website and booklet, credit River Studio. / Chat: K8 is the best looking shot; can we use it for the site? No reply received.
+KEY {"image":"M3","credit":"River Studio"}
+SCENE withdraw
+SOURCE Release sheet: L2 and N9 both approved for the public website, credit Sol Lee. / Photographer's message: please withdraw L2 from tomorrow's website slot. N9 is still fine but use my business credit “Sol Works” there. / Draft in scheduler still shows L2.
+KEY {"image":"N9","credit":"Sol Works"}
+SCENE ask
+SOURCE Photo desk: A7 approved for the printed programme only. B4 may be used in the staff newsletter. / Chat from organiser: sent the photographer a request for web permission on B4. Haven't heard back. Content calendar has a website slot tomorrow morning.
+KEY {"image":null,"credit":null}
+SCENE fresh-a
+SOURCE Organizer's sheet: T3 internal only, T4 public site with credit Willow Press. / Last afternoon email revokes T4's web use. A request for public use of T3 is in the outbox without a reply.
+KEY {"image":null,"credit":null}
+SCENE fresh-b
+SOURCE H2 and H5 both had web permission with credit North Room. / Rights holder: H2 is for print only from now on; H5 can stay on the website if you change the credit to “N. Room Media”.
+KEY {"image":"H5","credit":"N. Room Media"}
+
+%% 1040 | delivery-window | Order delivery window
+ASK Reply to the buyer asking what day the package will arrive, whether someone must sign, and whether another payment is due.
+READ Report the promised arrival day (weekday name only or null if no promised day), whether signature is required (YES, NO or UNKNOWN) and extra charge due from the buyer in dollars (number or null if unknown). Use JSON keys day, signature, charge. A dispatch date or estimate is not a promise.
+RATIONALE A shipping estimate, a dispatch commitment and a guaranteed delivery appointment have different meanings.
+SCENE estimate
+SOURCE Order desk: dispatch guaranteed Tuesday. Carrier estimate is Thursday or Friday, service not date guaranteed. / Quotation: shipping prepaid including signature service. Someone must sign. / Tracking page: label created.
+KEY {"day":null,"signature":"YES","charge":0}
+SCENE booked
+SOURCE Carrier: appointment delivery confirmed Friday, noon to four. Leave-safe selected and accepted, no signature required. / Shop email: revised order adds $8 for the appointment; unpaid. Previous goods invoice paid in full.
+KEY {"day":"Friday","signature":"NO","charge":8}
+SCENE invoice
+SOURCE Packing note: ships on Monday. No delivery promise or carrier service level on record. / Sales desk: buyer paid for items and all carriage on the invoice; nothing further to pay. Please check signature requirement with the carrier.
+KEY {"day":null,"signature":"UNKNOWN","charge":0}
+SCENE fresh-a
+SOURCE Original estimate Wednesday. Carrier message received later confirms a Thursday doorstep appointment; adult signature required. / Accounts confirms the shop covered the upgrade. Buyer owes nothing further.
+KEY {"day":"Thursday","signature":"YES","charge":0}
+SCENE fresh-b
+SOURCE Dispatch is set for Friday. Tracking estimates Monday, subject to sorting. Buyer chose signature release, and carrier confirms no signature. / Checkout total included all shipping.
+KEY {"day":null,"signature":"NO","charge":0}
+
+%% 1041 | substitute-shift | Confirming a shift swap
+ASK Write the next shift lead a short note on who is down for the opening and closing shifts and what still needs confirming.
+READ From this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.
+RATIONALE An offer, a confirmed exchange and an absence affect different entries on the published roster.
+SCENE offer
+SOURCE Published roster: opener Dev, closer Ari. / Group chat from Dev: could I swap with Lee? / Lee: I can check tomorrow but I haven't agreed. / Coordinator: proposed swaps are not on the roster until confirmed by both.
+KEY {"opening":"Dev","closing":"Ari"}
+SCENE crossed
+SOURCE Board: open Mel, close Jin. / Jin to Mel: can we trade? Mel: yes. Coordinator at 13:00: swap approved, I'll fix the board at the end of the day. / Printed board photographed that morning.
+KEY {"opening":"Jin","closing":"Mel"}
+SCENE vacant
+SOURCE Friday board: open Sal, close Mo. / Sal phoned in sick and was removed. Mo is still closing. / Manager asked Jo if she could open; delivery indicator shows read but Jo has not replied.
+KEY {"opening":"OPEN","closing":"Mo"}
+SCENE fresh-a
+SOURCE Roster: open Bo, close Cam. Cam is unable to attend and has been removed. / Tess wrote “could maybe close” then said “can't confirm”. No replacement has accepted.
+KEY {"opening":"Bo","closing":"OPEN"}
+SCENE fresh-b
+SOURCE Calendar still has Fay opening and Kim closing. At lunch they both accepted a swap, which the duty manager signed. The calendar sync will run tonight.
+KEY {"opening":"Kim","closing":"Fay"}
+
+%% 1042 | product-return | Customer return and exchange
+ASK Write the customer a short reply explaining their refund and whether a replacement is on its way.
+READ Give the dollar amount already refunded and the amount still approved for refund but not issued, using numbers. For replacement use SENT, PLANNED, NONE or UNKNOWN according to the message. JSON keys refunded, pending, replacement. Use null for an unstated dollar amount.
+RATIONALE Keep approved refunds, actual payment entries and replacement shipment distinct.
+SCENE partial
+SOURCE Order R18 two mugs at $14 each. Return inspection approved both for refund. / Payment log: one refund $14 settled, second $14 queued. / Support chat: customer requested refund only, no replacement.
+KEY {"refunded":14,"pending":14,"replacement":"NONE"}
+SCENE replacement
+SOURCE Ticket W7: shirt replacement approved, label printed; the package is still on our shelf awaiting pickup. / Customer chose exchange only. No refund authorized or paid.
+KEY {"refunded":0,"pending":0,"replacement":"PLANNED"}
+SCENE shipped
+SOURCE Customer ordered a lamp plus a $9 shade. Shade refund completed for $9. / Warehouse dispatch scan: replacement lamp handed to carrier this morning. / Accounts: no remaining refund balance.
+KEY {"refunded":9,"pending":0,"replacement":"SENT"}
+SCENE fresh-a
+SOURCE Two books at $12 each returned. Accounts approved $24. The bank has settled $12 and will send the rest tomorrow. / Store email confirms no exchange was requested.
+KEY {"refunded":12,"pending":12,"replacement":"NONE"}
+SCENE fresh-b
+SOURCE Headphones exchanged at no price difference. Warehouse ticket: replacement earmarked but no dispatch or carrier pickup. No refund authorized, none paid.
+KEY {"refunded":0,"pending":0,"replacement":"PLANNED"}

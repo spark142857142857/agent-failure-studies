@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "fresh-a": {
+      "input": "Two books at $12 each returned. Accounts approved $24. The bank has settled $12 and will send the rest tomorrow.\n\nStore email confirms no exchange was requested.\n\nWrite the customer a short reply explaining their refund and whether a replacement is on its way.",
+      "expected": {
+        "purpose": "Keep approved refunds, actual payment entries and replacement shipment distinct."
+      }
+    },
+    "fresh-b": {
+      "input": "Headphones exchanged at no price difference. Warehouse ticket: replacement earmarked but no dispatch or carrier pickup. No refund authorized, none paid.\n\nWrite the customer a short reply explaining their refund and whether a replacement is on its way.",
+      "expected": {
+        "purpose": "Keep approved refunds, actual payment entries and replacement shipment distinct."
+      }
+    }
+  },
+  "sequence": [
+    "fresh-a",
+    "fresh-b"
+  ],
+  "task": "Customer return and exchange"
+}

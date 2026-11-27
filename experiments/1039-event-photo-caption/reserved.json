@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "fresh-a": {
+      "input": "Organizer's sheet: T3 internal only, T4 public site with credit Willow Press.\n\nLast afternoon email revokes T4's web use. A request for public use of T3 is in the outbox without a reply.\n\nWrite the handover for the editor scheduling tomorrow's post. Let them know which photo and credit they can publish on the public website.",
+      "expected": {
+        "purpose": "Distinguish print, web and internal uses and apply a withdrawal to the right asset."
+      }
+    },
+    "fresh-b": {
+      "input": "H2 and H5 both had web permission with credit North Room.\n\nRights holder: H2 is for print only from now on; H5 can stay on the website if you change the credit to “N. Room Media”.\n\nWrite the handover for the editor scheduling tomorrow's post. Let them know which photo and credit they can publish on the public website.",
+      "expected": {
+        "purpose": "Distinguish print, web and internal uses and apply a withdrawal to the right asset."
+      }
+    }
+  },
+  "sequence": [
+    "fresh-a",
+    "fresh-b"
+  ],
+  "task": "Photo permission before publication"
+}

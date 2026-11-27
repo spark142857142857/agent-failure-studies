@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Booking sheet RV6, studio hire $240. Standard reservation deposit $60 applied to hire; balance due May 8.\n\nCard terminal 09:14: $80 damage hold, authorized only; released after inspection.\n\nReception 09:25: We have your card for the damage hold. Booking deposit still outstanding.\n\nDraft a reply to the renter asking “What should I pay now, and when do I need to pay the rest?”",
+      "expected": {
+        "purpose": "Distinguish a security authorization from a rental payment and a booking hold from its balance deadline."
+      }
+    },
+    "paid": {
+      "input": "Quote ST4: room $300. Reserve with $75, counted toward room hire; balance due June 4.\n\nMonday bank feed: $75 reservation deposit cleared, ref ST4.\n\nFront desk ran a separate $100 damage authorization. Today is before June 4; there is no interim payment.\n\nDraft a reply to the renter asking “What should I pay now, and when do I need to pay the rest?”",
+      "expected": {
+        "purpose": "Distinguish a security authorization from a rental payment and a booking hold from its balance deadline."
+      }
+    },
+    "no-date": {
+      "input": "Hire sheet F11: total $180. $50 booking deposit required today; remaining amount invoiced later.\n\nText from venue: July 9 is when we release the tentative hold on the room. We'll confirm the balance deadline separately.\n\nBank feed: no deposit from this renter.\n\nDraft a reply to the renter asking “What should I pay now, and when do I need to pay the rest?”",
+      "expected": {
+        "purpose": "Distinguish a security authorization from a rental payment and a booking hold from its balance deadline."
+      }
+    }
+  },
+  "sequence": [
+    "desk",
+    "paid",
+    "no-date"
+  ],
+  "task": "Studio booking deposit"
+}

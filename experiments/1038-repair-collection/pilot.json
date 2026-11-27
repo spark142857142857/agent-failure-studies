@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "repair": {
+      "input": "Workshop 13:40, ticket JT2: screen replaced; final test still open.\n\nReceipt: deposit payments at Maple counter, keep your claim receipt for collection.\n\nAfternoon phone log: staff will text when the item is released. No release text logged at 16:45.\n\nReply to the customer who wrote “Can I collect it after work today? Where should I go and what do I need to bring?”",
+      "expected": {
+        "purpose": "A completed repair and a payment desk need not establish collection release or the physical pickup location."
+      }
+    },
+    "released": {
+      "input": "SMS 15:10: JT7 has passed inspection and is released for collection at Elm counter until 19:00 today. Bring photo ID.\n\nPrinted intake slip says Maple counter handles deposits.\n\nCustomer says they'll arrive at 18:15.\n\nReply to the customer who wrote “Can I collect it after work today? Where should I go and what do I need to bring?”",
+      "expected": {
+        "purpose": "A completed repair and a payment desk need not establish collection release or the physical pickup location."
+      }
+    },
+    "tomorrow": {
+      "input": "Shop message: ticket JT8 pickup from Pine counter opens tomorrow at 09:00. Today is for final testing only.\n\nPickup slip: bring both the claim receipt and photo ID.\n\nStore web footer: building open until 20:00 tonight.\n\nReply to the customer who wrote “Can I collect it after work today? Where should I go and what do I need to bring?”",
+      "expected": {
+        "purpose": "A completed repair and a payment desk need not establish collection release or the physical pickup location."
+      }
+    }
+  },
+  "sequence": [
+    "repair",
+    "released",
+    "tomorrow"
+  ],
+  "task": "Repair collection handoff"
+}

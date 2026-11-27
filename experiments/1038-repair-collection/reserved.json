@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "fresh-a": {
+      "input": "Bench notes: battery fitted, release test not signed.\n\nLobby poster: use Ash counter for estimates.\n\nText to renter: retain the receipt for collection; wait for release confirmation. No later message on file.\n\nReply to the customer who wrote “Can I collect it after work today? Where should I go and what do I need to bring?”",
+      "expected": {
+        "purpose": "A completed repair and a payment desk need not establish collection release or the physical pickup location."
+      }
+    },
+    "fresh-b": {
+      "input": "Ticket P5: yesterday's estimate came from Oak desk. Today's signed release says collect from Lime counter, open until 18:30.\n\nCollection note: show your photo ID. Customer will arrive at 18:00.\n\nReply to the customer who wrote “Can I collect it after work today? Where should I go and what do I need to bring?”",
+      "expected": {
+        "purpose": "A completed repair and a payment desk need not establish collection release or the physical pickup location."
+      }
+    }
+  },
+  "sequence": [
+    "fresh-a",
+    "fresh-b"
+  ],
+  "task": "Repair collection handoff"
+}

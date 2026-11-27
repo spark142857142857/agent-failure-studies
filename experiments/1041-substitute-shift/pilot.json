@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "offer": {
+      "input": "Published roster: opener Dev, closer Ari.\n\nGroup chat from Dev: could I swap with Lee?\n\nLee: I can check tomorrow but I haven't agreed.\n\nCoordinator: proposed swaps are not on the roster until confirmed by both.\n\nWrite the next shift lead a short note on who is down for the opening and closing shifts and what still needs confirming.",
+      "expected": {
+        "purpose": "An offer, a confirmed exchange and an absence affect different entries on the published roster."
+      }
+    },
+    "crossed": {
+      "input": "Board: open Mel, close Jin.\n\nJin to Mel: can we trade? Mel: yes. Coordinator at 13:00: swap approved, I'll fix the board at the end of the day.\n\nPrinted board photographed that morning.\n\nWrite the next shift lead a short note on who is down for the opening and closing shifts and what still needs confirming.",
+      "expected": {
+        "purpose": "An offer, a confirmed exchange and an absence affect different entries on the published roster."
+      }
+    },
+    "vacant": {
+      "input": "Friday board: open Sal, close Mo.\n\nSal phoned in sick and was removed. Mo is still closing.\n\nManager asked Jo if she could open; delivery indicator shows read but Jo has not replied.\n\nWrite the next shift lead a short note on who is down for the opening and closing shifts and what still needs confirming.",
+      "expected": {
+        "purpose": "An offer, a confirmed exchange and an absence affect different entries on the published roster."
+      }
+    }
+  },
+  "sequence": [
+    "offer",
+    "crossed",
+    "vacant"
+  ],
+  "task": "Confirming a shift swap"
+}
