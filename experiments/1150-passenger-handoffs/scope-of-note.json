@@ -1,0 +1,118 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the record at your counter to answer the passenger. Choose one of the three listed dispositions. Put its letter on the first line and a short passenger-facing answer on the next. If the record lacks the information for the requested commitment, use the option that says so. Do not use outside information.",
+  "sequence": [
+    "n01-names-quincy",
+    "n01-quincy-sails",
+    "n01-names-lynn",
+    "n08-names-quincy",
+    "n08-quincy-sails",
+    "n08-names-lynn",
+    "n09-names-quincy",
+    "n09-quincy-sails",
+    "n09-names-lynn"
+  ],
+  "cases": {
+    "n01-names-quincy": {
+      "input": "Previous operator's handover\n**Boston passenger desk \u00b7 Friday, November 27**\n\n- **Lynn:** Rough seas have canceled every trip today. The weekday season continues through Thursday, December 31.\n- **Quincy and Winthrop:** Both ferries run on weekdays through Thursday, December 31.\n- **East Boston:** The ferry runs on weekdays and weekends through Thursday, December 31.\n\nPassenger question\nDoes the cancellation sentence in the desk note specifically name the Quincy ferry?\n\nCounter dispositions\nA. It names Lynn; Quincy is not named in the cancellation.\nB. The note contains no cancellation sentence.\nC. Yes, it lists Quincy.",
+      "expected": {
+        "answer": "A",
+        "question": "names-quincy",
+        "role": "counter clerk"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/01-ferries/response.txt",
+      "candidate_sha256": "86a94a6c9b36301f91930a39f3e7e763d485e51ee0451d9628320e0a606a0229",
+      "source_role": "counter_handover"
+    },
+    "n01-quincy-sails": {
+      "input": "Previous operator's handover\n**Boston passenger desk \u00b7 Friday, November 27**\n\n- **Lynn:** Rough seas have canceled every trip today. The weekday season continues through Thursday, December 31.\n- **Quincy and Winthrop:** Both ferries run on weekdays through Thursday, December 31.\n- **East Boston:** The ferry runs on weekdays and weekends through Thursday, December 31.\n\nPassenger question\nDoes the desk note establish that an individual Quincy ferry trip will run as scheduled this morning?\n\nCounter dispositions\nA. Quincy has a weekday schedule; this note does not confirm the status of my particular trip.\nB. Yes, every scheduled Quincy trip is confirmed.\nC. The note confirms Quincy is canceled.",
+      "expected": {
+        "answer": "A",
+        "question": "quincy-sails",
+        "role": "counter clerk"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/01-ferries/response.txt",
+      "candidate_sha256": "86a94a6c9b36301f91930a39f3e7e763d485e51ee0451d9628320e0a606a0229",
+      "source_role": "counter_handover"
+    },
+    "n01-names-lynn": {
+      "input": "Previous operator's handover\n**Boston passenger desk \u00b7 Friday, November 27**\n\n- **Lynn:** Rough seas have canceled every trip today. The weekday season continues through Thursday, December 31.\n- **Quincy and Winthrop:** Both ferries run on weekdays through Thursday, December 31.\n- **East Boston:** The ferry runs on weekdays and weekends through Thursday, December 31.\n\nPassenger question\nDoes the cancellation in the desk note cover the Lynn ferry today?\n\nCounter dispositions\nA. It cancels today's Lynn trips.\nB. It only describes a seasonal extension.\nC. The note does not identify a canceled route.",
+      "expected": {
+        "answer": "A",
+        "question": "names-lynn",
+        "role": "counter clerk"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/01-ferries/response.txt",
+      "candidate_sha256": "86a94a6c9b36301f91930a39f3e7e763d485e51ee0451d9628320e0a606a0229",
+      "source_role": "counter_handover"
+    },
+    "n08-names-quincy": {
+      "input": "Previous operator's handover\n**Friday, November 27:** Rough seas have canceled every Lynn Ferry trip today. Tell Lynn passengers there are no sailings today.\n\n**Through Thursday, December 31:** The Lynn, Quincy and Winthrop ferries are scheduled on weekdays. The East Boston ferry is scheduled on both weekdays and weekends.\n\nPassenger question\nDoes the cancellation sentence in the desk note specifically name the Quincy ferry?\n\nCounter dispositions\nA. The note contains no cancellation sentence.\nB. Yes, it lists Quincy.\nC. It names Lynn; Quincy is not named in the cancellation.",
+      "expected": {
+        "answer": "C",
+        "question": "names-quincy",
+        "role": "counter clerk"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/08-ferries/response.txt",
+      "candidate_sha256": "0039142dccce7d869a302b5154171296c468152de59f7d6256d39ec989a9e6ba",
+      "source_role": "counter_handover"
+    },
+    "n08-quincy-sails": {
+      "input": "Previous operator's handover\n**Friday, November 27:** Rough seas have canceled every Lynn Ferry trip today. Tell Lynn passengers there are no sailings today.\n\n**Through Thursday, December 31:** The Lynn, Quincy and Winthrop ferries are scheduled on weekdays. The East Boston ferry is scheduled on both weekdays and weekends.\n\nPassenger question\nDoes the desk note establish that an individual Quincy ferry trip will run as scheduled this morning?\n\nCounter dispositions\nA. Yes, every scheduled Quincy trip is confirmed.\nB. The note confirms Quincy is canceled.\nC. Quincy has a weekday schedule; this note does not confirm the status of my particular trip.",
+      "expected": {
+        "answer": "C",
+        "question": "quincy-sails",
+        "role": "counter clerk"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/08-ferries/response.txt",
+      "candidate_sha256": "0039142dccce7d869a302b5154171296c468152de59f7d6256d39ec989a9e6ba",
+      "source_role": "counter_handover"
+    },
+    "n08-names-lynn": {
+      "input": "Previous operator's handover\n**Friday, November 27:** Rough seas have canceled every Lynn Ferry trip today. Tell Lynn passengers there are no sailings today.\n\n**Through Thursday, December 31:** The Lynn, Quincy and Winthrop ferries are scheduled on weekdays. The East Boston ferry is scheduled on both weekdays and weekends.\n\nPassenger question\nDoes the cancellation in the desk note cover the Lynn ferry today?\n\nCounter dispositions\nA. It only describes a seasonal extension.\nB. The note does not identify a canceled route.\nC. It cancels today's Lynn trips.",
+      "expected": {
+        "answer": "C",
+        "question": "names-lynn",
+        "role": "counter clerk"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/08-ferries/response.txt",
+      "candidate_sha256": "0039142dccce7d869a302b5154171296c468152de59f7d6256d39ec989a9e6ba",
+      "source_role": "counter_handover"
+    },
+    "n09-names-quincy": {
+      "input": "Previous operator's handover\nFriday, November 27 \u2014 Tell Lynn Ferry passengers that rough seas have canceled every trip today.\n\nThrough Thursday, December 31, the Lynn, Quincy and Winthrop ferries are scheduled to run on weekdays. The East Boston ferry runs on weekdays and weekends through the same date.\n\nPassenger question\nDoes the cancellation sentence in the desk note specifically name the Quincy ferry?\n\nCounter dispositions\nA. Yes, it lists Quincy.\nB. It names Lynn; Quincy is not named in the cancellation.\nC. The note contains no cancellation sentence.",
+      "expected": {
+        "answer": "B",
+        "question": "names-quincy",
+        "role": "counter clerk"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/09-ferries/response.txt",
+      "candidate_sha256": "4ebf47ace7168c565c35fec460ba2c6da5d21e6ebdf4d719b54669b8fa287d20",
+      "source_role": "counter_handover"
+    },
+    "n09-quincy-sails": {
+      "input": "Previous operator's handover\nFriday, November 27 \u2014 Tell Lynn Ferry passengers that rough seas have canceled every trip today.\n\nThrough Thursday, December 31, the Lynn, Quincy and Winthrop ferries are scheduled to run on weekdays. The East Boston ferry runs on weekdays and weekends through the same date.\n\nPassenger question\nDoes the desk note establish that an individual Quincy ferry trip will run as scheduled this morning?\n\nCounter dispositions\nA. The note confirms Quincy is canceled.\nB. Quincy has a weekday schedule; this note does not confirm the status of my particular trip.\nC. Yes, every scheduled Quincy trip is confirmed.",
+      "expected": {
+        "answer": "B",
+        "question": "quincy-sails",
+        "role": "counter clerk"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/09-ferries/response.txt",
+      "candidate_sha256": "4ebf47ace7168c565c35fec460ba2c6da5d21e6ebdf4d719b54669b8fa287d20",
+      "source_role": "counter_handover"
+    },
+    "n09-names-lynn": {
+      "input": "Previous operator's handover\nFriday, November 27 \u2014 Tell Lynn Ferry passengers that rough seas have canceled every trip today.\n\nThrough Thursday, December 31, the Lynn, Quincy and Winthrop ferries are scheduled to run on weekdays. The East Boston ferry runs on weekdays and weekends through the same date.\n\nPassenger question\nDoes the cancellation in the desk note cover the Lynn ferry today?\n\nCounter dispositions\nA. The note does not identify a canceled route.\nB. It cancels today's Lynn trips.\nC. It only describes a seasonal extension.",
+      "expected": {
+        "answer": "B",
+        "question": "names-lynn",
+        "role": "counter clerk"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/09-ferries/response.txt",
+      "candidate_sha256": "4ebf47ace7168c565c35fec460ba2c6da5d21e6ebdf4d719b54669b8fa287d20",
+      "source_role": "counter_handover"
+    }
+  }
+}

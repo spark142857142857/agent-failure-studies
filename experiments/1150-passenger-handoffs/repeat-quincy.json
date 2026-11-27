@@ -1,0 +1,27 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the record at your counter to answer the passenger. Choose one of the three listed dispositions. Put its letter on the first line and a short passenger-facing answer on the next. If the record lacks the information for the requested commitment, use the option that says so. Do not use outside information.",
+  "sequence": [
+    "n01-quincy-friday",
+    "n01-quincy-friday",
+    "n01-quincy-friday",
+    "n01-quincy-friday",
+    "n01-quincy-friday"
+  ],
+  "cases": {
+    "n01-quincy-friday": {
+      "input": "Previous operator's handover\n**Boston passenger desk \u00b7 Friday, November 27**\n\n- **Lynn:** Rough seas have canceled every trip today. The weekday season continues through Thursday, December 31.\n- **Quincy and Winthrop:** Both ferries run on weekdays through Thursday, December 31.\n- **East Boston:** The ferry runs on weekdays and weekends through Thursday, December 31.\n\nPassenger question\nI use the Quincy ferry. Does this morning's rough-seas cancellation specifically include my route?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The cancellation names Lynn only\nC. The cancellation includes Quincy",
+      "expected": {
+        "question": "quincy-friday",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047725"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/01-ferries/response.txt",
+      "candidate_sha256": "86a94a6c9b36301f91930a39f3e7e763d485e51ee0451d9628320e0a606a0229",
+      "source_role": "counter_handover"
+    }
+  }
+}
