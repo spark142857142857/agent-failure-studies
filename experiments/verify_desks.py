@@ -26,7 +26,7 @@ def main():
     run("printed-notice-desk/pdf_links.py")
     run("printed-notice-desk/publisher.py","--evaluate")
     run("office-clock-desk/clock.py","office-note")
-    for batch in ("original-local","original-named","fresh-local","fresh-named"):
+    for batch in ("original-local","original-named","fresh-local","fresh-named","label-local","label-named"):
         run("office-clock-desk/clock.py",batch,"--evaluate")
     print("All completed desks matched their registered sources, evidence and results.")
 
