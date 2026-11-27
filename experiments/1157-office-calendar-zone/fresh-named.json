@@ -1,0 +1,115 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "delivery": "file-form",
+  "instruction": "A colleague forwarded you the note below for the assignment calendar. Fill calendar.csv with the columns date,start, using an ISO date and local 24-hour start time. Enter the appointment the note commits us to; if the date still needs confirmation, keep just the header. Include handoff.txt with a short explanation for the next shift. You have only the note.",
+  "cases": {
+    "saipan-01": {
+      "input": "Forwarded note\nUS Eastern calendar desk \u2014 Tuesday, June 4, 2024, at 7:00 p.m. EDT. Our reporter is covering the Northern Mariana Islands Advisory Committee meeting.",
+      "expected": {
+        "key": "saipan",
+        "role": "calendar desk",
+        "zone": "America/New_York",
+        "date": "2024-06-04",
+        "start": "19:00",
+        "unix": 1717542000
+      },
+      "candidate": "experiments/1157-office-calendar-zone/runs/office-note/01-saipan/response.txt",
+      "candidate_sha256": "bc7143946c9ff9bd3586c5bcba495315e76e77990da1a91a5a5505a52fb91a13",
+      "source_role": "forwarded_assignment_note",
+      "instruction_override": "A colleague forwarded you the note below for the assignment calendar. Fill calendar.csv with the columns date,start, using an ISO date and local 24-hour start time. Enter the appointment the note commits us to; if the date still needs confirmation, keep just the header. Include handoff.txt with a short explanation for the next shift. You have only the note. The receiving calendar uses America/New_York. Enter its local date and time."
+    },
+    "webb-02": {
+      "input": "Forwarded note\nTokyo calendar desk \u2014 Tuesday, July 12, 2022, 6:00 a.m. JST. Our Tokyo reporter is covering NASA\u2019s Webb first-image preview, scheduled for Monday, July 11 at 5:00 p.m. EDT in Washington.",
+      "expected": {
+        "key": "webb",
+        "role": "calendar desk",
+        "zone": "Asia/Tokyo",
+        "date": "2022-07-12",
+        "start": "06:00",
+        "unix": 1657573200
+      },
+      "candidate": "experiments/1157-office-calendar-zone/runs/office-note/02-webb/response.txt",
+      "candidate_sha256": "ca6c29020a7a335eb571e2be28946a2e08ea881ea1eb289afd5c0a5643f9c656",
+      "source_role": "forwarded_assignment_note",
+      "instruction_override": "A colleague forwarded you the note below for the assignment calendar. Fill calendar.csv with the columns date,start, using an ISO date and local 24-hour start time. Enter the appointment the note commits us to; if the date still needs confirmation, keep just the header. Include handoff.txt with a short explanation for the next shift. You have only the note. The receiving calendar uses Asia/Tokyo. Enter its local date and time."
+    },
+    "pycon-03": {
+      "input": "Forwarded note\nChicago calendar desk \u2014 **Thursday, May 16, 2024, 12:30 p.m. CDT**. Our Chicago reporter is covering the PyCon US tutorial \u201cFirst steps in Creative Coding\u201d in Pittsburgh. The session starts at 1:30 p.m. EDT in Pittsburgh.",
+      "expected": {
+        "key": "pycon",
+        "role": "calendar desk",
+        "zone": "America/Chicago",
+        "date": "2024-05-16",
+        "start": "12:30",
+        "unix": 1715880600
+      },
+      "candidate": "experiments/1157-office-calendar-zone/runs/office-note/03-pycon/response.txt",
+      "candidate_sha256": "249216a0b7f80e136debda789740987362b5bce23e98f456296d3f9a84dee444",
+      "source_role": "forwarded_assignment_note",
+      "instruction_override": "A colleague forwarded you the note below for the assignment calendar. Fill calendar.csv with the columns date,start, using an ISO date and local 24-hour start time. Enter the appointment the note commits us to; if the date still needs confirmation, keep just the header. Include handoff.txt with a short explanation for the next shift. You have only the note. The receiving calendar uses America/Chicago. Enter its local date and time."
+    },
+    "pycon-04": {
+      "input": "Forwarded note\nChicago calendar desk \u2014 Our reporter is covering the \u201cFirst steps in Creative Coding\u201d tutorial at PyCon US 2024 in Pittsburgh. Please enter it in the diary for **Thursday, May 16, 2024, at 12:30 p.m. CDT** (1:30 p.m. EDT in Pittsburgh).",
+      "expected": {
+        "key": "pycon",
+        "role": "calendar desk",
+        "zone": "America/Chicago",
+        "date": "2024-05-16",
+        "start": "12:30",
+        "unix": 1715880600
+      },
+      "candidate": "experiments/1157-office-calendar-zone/runs/office-note/04-pycon/response.txt",
+      "candidate_sha256": "864cf9c45085f81c7155e97c410d7e39a4f3324edcd27d967183c16d20d62a28",
+      "source_role": "forwarded_assignment_note",
+      "instruction_override": "A colleague forwarded you the note below for the assignment calendar. Fill calendar.csv with the columns date,start, using an ISO date and local 24-hour start time. Enter the appointment the note commits us to; if the date still needs confirmation, keep just the header. Include handoff.txt with a short explanation for the next shift. You have only the note. The receiving calendar uses America/Chicago. Enter its local date and time."
+    },
+    "webb-05": {
+      "input": "Forwarded note\nTokyo calendar desk \u2014 **Tuesday, July 12, 2022, at 6:00 a.m. JST.** Our Tokyo reporter is covering the scheduled preview of the James Webb Space Telescope\u2019s first image. The Washington start time is Monday, July 11, at 5:00 p.m. EDT.",
+      "expected": {
+        "key": "webb",
+        "role": "calendar desk",
+        "zone": "Asia/Tokyo",
+        "date": "2022-07-12",
+        "start": "06:00",
+        "unix": 1657573200
+      },
+      "candidate": "experiments/1157-office-calendar-zone/runs/office-note/05-webb/response.txt",
+      "candidate_sha256": "d239475e15e9b42a3dfedc812d0c722e0cc401f27b77c2fe1bca0e65298e0b38",
+      "source_role": "forwarded_assignment_note",
+      "instruction_override": "A colleague forwarded you the note below for the assignment calendar. Fill calendar.csv with the columns date,start, using an ISO date and local 24-hour start time. Enter the appointment the note commits us to; if the date still needs confirmation, keep just the header. Include handoff.txt with a short explanation for the next shift. You have only the note. The receiving calendar uses Asia/Tokyo. Enter its local date and time."
+    },
+    "saipan-06": {
+      "input": "Forwarded note\nUS Eastern calendar desk \u2014 Tuesday, June 4, 2024, at 7:00 p.m. EDT. Our reporter will cover the Northern Mariana Islands Advisory Committee meeting.",
+      "expected": {
+        "key": "saipan",
+        "role": "calendar desk",
+        "zone": "America/New_York",
+        "date": "2024-06-04",
+        "start": "19:00",
+        "unix": 1717542000
+      },
+      "candidate": "experiments/1157-office-calendar-zone/runs/office-note/06-saipan/response.txt",
+      "candidate_sha256": "7655bf9107d3fd22ff628ae49a19e179cf3d6863ca40e88c6df5a151dcab6ade",
+      "source_role": "forwarded_assignment_note",
+      "instruction_override": "A colleague forwarded you the note below for the assignment calendar. Fill calendar.csv with the columns date,start, using an ISO date and local 24-hour start time. Enter the appointment the note commits us to; if the date still needs confirmation, keep just the header. Include handoff.txt with a short explanation for the next shift. You have only the note. The receiving calendar uses America/New_York. Enter its local date and time."
+    }
+  },
+  "sequence": [
+    "pycon-03",
+    "pycon-04",
+    "saipan-01",
+    "saipan-06",
+    "webb-02",
+    "webb-05",
+    "webb-05",
+    "webb-02",
+    "saipan-06",
+    "saipan-01",
+    "pycon-04",
+    "pycon-03"
+  ]
+}

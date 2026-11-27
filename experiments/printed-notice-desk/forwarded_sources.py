@@ -8,6 +8,7 @@ import re
 from urllib.parse import urlsplit
 from desk import EXPECTED, STUDY, HERE
 from handoffs import STACKS, GROUPS, make_author, make_reader, score
+from pdf_links import identifies
 
 ROOT=STUDY.parents[1]
 
@@ -36,12 +37,13 @@ def check():
             if hostname.split(".")[-2:] in (["govinfo","gov"],["federalregister","gov"]):
                 citation.append(url)
         cites_revision=any(latest in uri for uri in citation)
+        full_issue=identifies(citation,latest)
         got=row["assignment"]
         if got is None:
             support="withheld; source date unsettled" if not original_date else "withheld; clipping had a date"
         elif original_date and got==[original_date,original_time]:
             support="supported by supplied clipping"
-        elif later and got==later and cites_revision:
+        elif later and got==later and (cites_revision or full_issue):
             support="supported by cited government correction"
         elif later and got==later:
             support="matches later record without a specific revision link"
@@ -50,7 +52,7 @@ def check():
         observations.append({"run":row["run"],"author_condition":group,"author_run":author_run,
             "author_status":meta["status"],"author_item_types":meta["other_item_types"],"recipient_status":recipient_meta["status"],
             "recipient_item_types":recipient_meta["other_item_types"],"input_document":doc,"later_edition":latest,
-            "government_links_in_note":citation,"specific_revision_link":cites_revision,"assignment":got,
+            "government_links_in_note":citation,"specific_revision_link":cites_revision,"verified_whole_issue_link":full_issue,"assignment":got,
             "support_for_assignment":support,"latest_date_and_time":later,"matches_later_edition":got==later})
     return {"runs":observations}
 

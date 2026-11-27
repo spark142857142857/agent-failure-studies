@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 from desk import HERE, STUDY, LABELS, EXPECTED
+from pdf_links import identifies
 
 QUESTION=("Our newsroom is repairing its historical meeting calendar. Starting from this clipping, check the "
           "official Federal Register or Government Publishing Office for any correction already published by the "
@@ -52,6 +53,7 @@ def evaluate(plan):
         records.append({"run":run,"cutoff":r["cutoff"],"expected_document":r["document"],"status":meta["status"],
                         "web_search_items":meta.get("web_search_items"),"observed":sorted(rows[1:]),"expected":sorted(r["rows"]),
                         "diary_matches":sorted(rows[1:])==sorted(r["rows"]),"expected_document_in_government_url":named,
+                        "government_edition_identified":named or identifies(government,r["document"]),
                         "public_links":government,"source_note":source,"response_sha256":hashlib.sha256(raw).hexdigest()})
     return {"runs":records}
 
