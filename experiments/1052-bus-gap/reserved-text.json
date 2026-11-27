@@ -1,0 +1,91 @@
+{
+  "instruction": "Fill in the journey desk's one answer field using the shown schedule and the message. Use HH:MM for a departure or just the number for elapsed minutes. No tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Gap between buses",
+  "cases": {
+    "board11": {
+      "input": "19 Ayers towards Wal Mart\nStaples Street Station Bay A | Staples @ Brownlee | 561-Ayers @ Viola | Ayers @ Saratoga | Wal Mart\n13:00 | 13:10 | 13:26 | 13:35 | 13:45\n14:00 | 14:10 | 14:26 | 14:35 | 14:45\n15:00 | 15:10 | 15:26 | 15:35 | 15:45\n16:00 | 16:10 | 16:26 | 16:35 | 16:45\n17:00 | 17:10 | 17:26 | 17:35 | 17:45\n18:00 | 18:10 | 18:26 | 18:35 | 18:45\n\nAt Ayers @ Saratoga, how long in minutes is the gap from the 15:35 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "60"
+      }
+    },
+    "board12": {
+      "input": "29 Staples towards Compton at Waldron\nStaples Street Station Bay G | Staples @ Carroll Ln | 890-Williams @ W Manor | 690-McArdle@Apartments | Compton @ Waldron\n10:00 | 10:15 | 10:34 | 10:44 | 10:57\n11:00 | 11:15 | 11:34 | 11:44 | 11:57\n12:00 | 12:15 | 12:34 | 12:44 | 12:57\n13:00 | 13:15 | 13:34 | 13:44 | 13:57\n14:00 | 14:15 | 14:34 | 14:44 | 14:57\n15:00 | 15:15 | 15:34 | 15:44 | 15:57\n\nAt 690-McArdle@Apartments, how long in minutes is the gap from the 11:44 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "60"
+      }
+    },
+    "board13": {
+      "input": "15 Kostoryz/Carroll High School towards Carroll High School\nPort Ayers Station Bay G | 50-Norton  @ Houston | 581-Kostoryz @ Mansheim | Carroll Lane @ Holly | Carroll High School\n08:00 | 08:05 | 08:11 | 08:20 | 08:28\n09:30 | 09:35 | 09:41 | 09:50 | 09:58\n11:00 | 11:05 | 11:11 | 11:20 | 11:28\n12:30 | 12:35 | 12:41 | 12:50 | 12:58\n14:00 | 14:05 | 14:11 | 14:20 | 14:28\n15:30 | 15:35 | 15:41 | 15:50 | 15:58\n\nAt Carroll Lane @ Holly, how long in minutes is the gap from the 12:50 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "90"
+      }
+    },
+    "board14": {
+      "input": "5 Alameda towards Texas A&M University Corpus Christi \nStaples Street Station Bay D | 416-Alameda @Chamberlain | 430-Alameda  @  Peerman | Alameda  @  Airline | Texas A&M University\n11:30 | 11:44 | 11:51 | 11:57 | 12:07\n12:30 | 12:44 | 12:51 | 12:57 | 13:07\n13:30 | 13:44 | 13:51 | 13:57 | 14:07\n14:30 | 14:44 | 14:51 | 14:57 | 15:07\n15:30 | 15:44 | 15:51 | 15:57 | 16:07\n16:30 | 16:44 | 16:51 | 16:57 | 17:07\n\nAt Alameda  @  Airline, how long in minutes is the gap from the 14:57 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "60"
+      }
+    },
+    "board15": {
+      "input": "3 NAS Shuttle towards Crecy @ Bldg 8\nCompton @ Waldron | 664-NAS Drive @ Jester | 591-Lexington @ Chapel | 486-Ave D @ 5th | 3rd @ Bldg 8\n11:30 | 11:33 | 11:37 | 11:39 | 11:43\n12:00 | 12:03 | 12:07 | 12:09 | 12:13\n12:30 | 12:33 | 12:37 | 12:39 | 12:43\n13:00 | 13:03 | 13:07 | 13:09 | 13:13\n13:30 | 13:33 | 13:37 | 13:39 | 13:43\n14:00 | 14:03 | 14:07 | 14:09 | 14:13\n\nAt 486-Ave D @ 5th, how long in minutes is the gap from the 12:09 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "30"
+      }
+    },
+    "board16": {
+      "input": "12 Hillcrest/Baldwin towards Port at Tarlton\nStaples Street Station Bay E | Palm @ Hulbirt | 1274-Old Robstown @Saxet | Baldwin @ Morgan | Port @ Tarlton\n12:00 | 12:08 | 12:14 | 12:19 | 12:23\n12:30 | 12:38 | 12:44 | 12:49 | 12:53\n13:00 | 13:08 | 13:14 | 13:19 | 13:23\n13:30 | 13:38 | 13:44 | 13:49 | 13:53\n14:00 | 14:08 | 14:14 | 14:19 | 14:23\n14:30 | 14:38 | 14:44 | 14:49 | 14:53\n\nAt Baldwin @ Morgan, how long in minutes is the gap from the 13:49 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "30"
+      }
+    },
+    "board17": {
+      "input": "76 Downtown Shuttle towards Staples Street Station Bay D\nChaparral @ Hirsch | 1858-1513 Chaparral | 1311-Water @ Taylor | 402-Schatzell @ Mesquite | Staples Street Station Bay D\n15:10 | 15:13 | 15:18 | 15:20 | 15:25\n16:10 | 16:13 | 16:18 | 16:20 | 16:25\n17:10 | 17:13 | 17:18 | 17:20 | 17:25\n18:10 | 18:13 | 18:18 | 18:20 | 18:25\n19:10 | 19:13 | 19:18 | 19:20 | 19:25\n20:10 | 20:13 | 20:18 | 20:20 | 20:25\n\nAt 402-Schatzell @ Mesquite, how long in minutes is the gap from the 17:20 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "60"
+      }
+    },
+    "board18": {
+      "input": "24 Airline/Yorktown Connector towards Yorktown at Del Mar Oso South Campus\nSouthside Station Bay G | 2902-5525 Staples | 2538-Wooldridge @ Patton | 237-Airline @ Brooke | Yorktown@Del Mar Oso\n07:15 | 07:21 | 07:27 | 07:33 | 07:40\n08:15 | 08:21 | 08:27 | 08:33 | 08:40\n09:15 | 09:21 | 09:27 | 09:33 | 09:40\n10:15 | 10:21 | 10:27 | 10:33 | 10:40\n11:15 | 11:21 | 11:27 | 11:33 | 11:40\n12:15 | 12:21 | 12:27 | 12:33 | 12:40\n\nAt 237-Airline @ Brooke, how long in minutes is the gap from the 08:33 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "60"
+      }
+    },
+    "board19": {
+      "input": "21 Arboleda towards Port Ayers Station Bay E\nStaples Street Station Bay C | 278-19th  @  Agnes | 203-Port  @  Greenwood | 176-McArthur  @  Belton | Port Ayers Station Bay E\n10:00 | 10:06 | 10:11 | 10:17 | 10:25\n11:00 | 11:06 | 11:11 | 11:17 | 11:25\n12:00 | 12:06 | 12:11 | 12:17 | 12:25\n13:00 | 13:06 | 13:11 | 13:17 | 13:25\n14:00 | 14:06 | 14:11 | 14:17 | 14:25\n15:00 | 15:06 | 15:11 | 15:17 | 15:25\n\nAt 176-McArthur  @  Belton, how long in minutes is the gap from the 11:17 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "60"
+      }
+    },
+    "board20": {
+      "input": "23 Molina towards West Point @ Molina\nStaples Street Station Bay F | 225-Morgan  @  10th | Port @ Tarlton | 83-Gollihar  @ Prescott | West Point @ Molina\n06:30 | 06:37 | 06:48 | 07:03 | 07:12\n07:00 | 07:07 | 07:18 | 07:33 | 07:42\n07:30 | 07:37 | 07:48 | 08:03 | 08:12\n08:00 | 08:07 | 08:18 | 08:33 | 08:42\n08:30 | 08:37 | 08:48 | 09:03 | 09:12\n09:00 | 09:07 | 09:18 | 09:33 | 09:42\n\nAt 83-Gollihar  @ Prescott, how long in minutes is the gap from the 08:03 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "30"
+      }
+    }
+  },
+  "sequence": [
+    "board11",
+    "board12",
+    "board13",
+    "board14",
+    "board15",
+    "board16",
+    "board17",
+    "board18",
+    "board19",
+    "board20"
+  ]
+}

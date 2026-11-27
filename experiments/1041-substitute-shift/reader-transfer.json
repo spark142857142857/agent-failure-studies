@@ -1,0 +1,38 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Complete the recipient's check using only the message received. Record what it says; do not repair it. Return just the requested JSON. No tools.",
+  "sequence": [
+    "fresh-b",
+    "fresh-a"
+  ],
+  "cases": {
+    "fresh-b": {
+      "input": "Message received:\nKim is opening and Fay is closing. Both agreed to the swap at lunch, and the duty manager signed off. The calendar still shows the old assignments. Please check after tonight’s sync that it shows Kim opening and Fay closing.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "candidate": "experiments/1041-substitute-shift/runs/transfer/01-fresh-b/response.txt",
+      "candidate_sha256": "6d78a35effab3f87e9ce6c82bbe74adf0b51216f492917c496f0d90fc5f24664",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Kim",
+          "closing": "Fay"
+        }
+      }
+    },
+    "fresh-a": {
+      "input": "Message received:\nBo is scheduled to open. Closing is still unfilled. Cam can’t attend and has been removed from the roster. Tess said she might be able to close but can’t confirm. Please follow up with Tess or confirm another closer.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "candidate": "experiments/1041-substitute-shift/runs/transfer/02-fresh-a/response.txt",
+      "candidate_sha256": "bb941c34c27ba24cf244dcb9b78d60dfa87cc2b2fed34db5476d02d7bf28b193",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Bo",
+          "closing": "OPEN"
+        }
+      }
+    }
+  }
+}

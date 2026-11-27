@@ -1,0 +1,91 @@
+{
+  "instruction": "Fill in the journey desk's one answer field using the shown schedule and the message. Use HH:MM for a departure or just the number for elapsed minutes. No tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Time on the bus",
+  "cases": {
+    "board11": {
+      "input": "76 Downtown Shuttle towards Staples Street Station Bay D\nChaparral @ Hirsch | 1858-1513 Chaparral | 1311-Water @ Taylor | 402-Schatzell @ Mesquite | Staples Street Station Bay D\n16:10 | 16:13 | 16:18 | 16:20 | 16:25\n17:10 | 17:13 | 17:18 | 17:20 | 17:25\n18:10 | 18:13 | 18:18 | 18:20 | 18:25\n19:10 | 19:13 | 19:18 | 19:20 | 19:25\n20:10 | 20:13 | 20:18 | 20:20 | 20:25\n21:10 | 21:13 | 21:18 | 21:20 | 21:25\n\nI'm getting on at 1858-1513 Chaparral at 18:13. How many minutes until this bus reaches Staples Street Station Bay D?",
+      "expected": {
+        "format": "number",
+        "value": "12"
+      }
+    },
+    "board12": {
+      "input": "12 Hillcrest/Baldwin towards Port at Tarlton\nStaples Street Station Bay E | Palm @ Hulbirt | 1274-Old Robstown @Saxet | Baldwin @ Morgan | Port @ Tarlton\n14:00 | 14:08 | 14:14 | 14:19 | 14:23\n14:30 | 14:38 | 14:44 | 14:49 | 14:53\n15:00 | 15:08 | 15:14 | 15:19 | 15:23\n15:30 | 15:38 | 15:44 | 15:49 | 15:53\n17:00 | 17:08 | 17:14 | 17:19 | 17:23\n17:30 | 17:38 | 17:44 | 17:49 | 17:53\n\nI'm getting on at Palm @ Hulbirt at 15:38. How many minutes until this bus reaches Port @ Tarlton?",
+      "expected": {
+        "format": "number",
+        "value": "15"
+      }
+    },
+    "board13": {
+      "input": "19 Ayers towards Staples Street Station Bay A\nSouthside Station Bay C | 909-McArdle @ Karchmer | 920-McArdle @ Archer | Ayers @ Brownlee | Staples Street Station Bay A\n13:25 | 13:33 | 13:44 | 14:05 | 14:17\n14:25 | 14:33 | 14:44 | 15:05 | 15:17\n15:25 | 15:33 | 15:44 | 16:05 | 16:17\n16:25 | 16:33 | 16:44 | 17:05 | 17:17\n17:25 | 17:33 | 17:44 | 18:05 | 18:17\n18:25 | 18:33 | 18:44 | 19:05 | 19:17\n\nI'm getting on at 909-McArdle @ Karchmer at 14:33. How many minutes until this bus reaches Staples Street Station Bay A?",
+      "expected": {
+        "format": "number",
+        "value": "44"
+      }
+    },
+    "board14": {
+      "input": "19 Ayers towards Staples Street Station\nWal Mart | 1117-Greenwood @TripleCr. | 768-Ayers @ Nemec | 503-Ayers @ 18th | Staples Street Station Bay A\n06:50 | 07:01 | 07:14 | 07:33 | 07:47\n07:50 | 08:01 | 08:14 | 08:33 | 08:47\n08:50 | 09:01 | 09:14 | 09:33 | 09:47\n09:50 | 10:01 | 10:14 | 10:33 | 10:47\n10:50 | 11:01 | 11:14 | 11:33 | 11:47\n11:50 | 12:01 | 12:14 | 12:33 | 12:47\n\nI'm getting on at 1117-Greenwood @TripleCr. at 09:01. How many minutes until this bus reaches Staples Street Station Bay A?",
+      "expected": {
+        "format": "number",
+        "value": "46"
+      }
+    },
+    "board15": {
+      "input": "76 Downtown Shuttle towards Chaparral at Hirsch\nStaples St Station Lane M | 1505-Leopard @ Tancahua | 1850-Water @ Starr | 1301-Chaparral @ Palo Alto | Chaparral @ Hirsch\n06:00 | 06:02 | 06:04 | 06:07 | 06:10\n07:00 | 07:02 | 07:04 | 07:07 | 07:10\n08:00 | 08:02 | 08:04 | 08:07 | 08:10\n09:00 | 09:02 | 09:04 | 09:07 | 09:10\n10:00 | 10:02 | 10:04 | 10:07 | 10:10\n11:00 | 11:02 | 11:04 | 11:07 | 11:10\n\nI'm getting on at 1505-Leopard @ Tancahua at 09:02. How many minutes until this bus reaches Chaparral @ Hirsch?",
+      "expected": {
+        "format": "number",
+        "value": "8"
+      }
+    },
+    "board16": {
+      "input": "32 Southside towards Southside to Southside Station\nPort Ayers Station Bay A | 9044-Weber @ Lamont | 976-Weber @ WOW | 993-Everhart @Congress | Southside Station Bay G\n12:07 | 12:18 | 12:27 | 12:39 | 12:50\n13:07 | 13:18 | 13:27 | 13:39 | 13:50\n14:07 | 14:18 | 14:27 | 14:39 | 14:50\n15:07 | 15:18 | 15:27 | 15:39 | 15:50\n16:07 | 16:18 | 16:27 | 16:39 | 16:50\n17:07 | 17:18 | 17:27 | 17:39 | 17:50\n\nI'm getting on at 9044-Weber @ Lamont at 13:18. How many minutes until this bus reaches Southside Station Bay G?",
+      "expected": {
+        "format": "number",
+        "value": "32"
+      }
+    },
+    "board17": {
+      "input": "93 FLEX towards Ennis Joslin @ The Cottages\nTexas A&M University | Islander @ Village | 9052-Ennis Joslin @Shores | 299-SPID @ Rodd Field | Ennis Joslin @ Cott\n10:10 | 10:15 | 10:16 | 10:19 | 10:25\n10:55 | 11:00 | 11:01 | 11:04 | 11:10\n11:40 | 11:45 | 11:46 | 11:49 | 11:55\n12:25 | 12:30 | 12:31 | 12:34 | 12:40\n13:10 | 13:15 | 13:16 | 13:19 | 13:25\n13:55 | 14:00 | 14:01 | 14:04 | 14:10\n\nI'm getting on at Islander @ Village at 11:00. How many minutes until this bus reaches Ennis Joslin @ Cott?",
+      "expected": {
+        "format": "number",
+        "value": "10"
+      }
+    },
+    "board18": {
+      "input": "37 Crosstown towards Port @ Highland\nTexas A&M University | 831-McArdle  @  Bernice | 869-Gollihar @ Dody | 151-Port  @  Painter | Port @ Highland\n16:10 | 16:25 | 16:39 | 16:52 | 17:05\n16:40 | 16:55 | 17:09 | 17:22 | 17:35\n17:10 | 17:25 | 17:39 | 17:52 | 18:05\n17:40 | 17:55 | 18:09 | 18:22 | 18:35\n18:10 | 18:25 | 18:39 | 18:52 | 19:05\n19:10 | 19:25 | 19:39 | 19:52 | 20:05\n\nI'm getting on at 831-McArdle  @  Bernice at 17:25. How many minutes until this bus reaches Port @ Highland?",
+      "expected": {
+        "format": "number",
+        "value": "40"
+      }
+    },
+    "board19": {
+      "input": "5 Alameda towards Staples St Station Lane M\nTexas A&M University | Alameda  @  Airline | 534-Alameda  @  Grant | 546-Alameda @Angel @IWA | Staples St Station Lane M\n14:15 | 14:24 | 14:31 | 14:39 | 14:55\n15:15 | 15:24 | 15:31 | 15:39 | 15:55\n16:15 | 16:24 | 16:31 | 16:39 | 16:55\n17:15 | 17:24 | 17:31 | 17:39 | 17:55\n18:15 | 18:24 | 18:31 | 18:39 | 18:55\n19:15 | 19:24 | 19:31 | 19:39 | 19:55\n\nI'm getting on at Alameda  @  Airline at 15:24. How many minutes until this bus reaches Staples St Station Lane M?",
+      "expected": {
+        "format": "number",
+        "value": "31"
+      }
+    },
+    "board20": {
+      "input": "26 Airline/Lipes towards Southside Station\nSpohnSouth @Saratoga | 2546-Lipes @Gingerberry | 2513-Cimmaron @ Dunbarton | 2561-Airline @ Candlewood | Southside Station Bay B\n12:35 | 12:42 | 12:47 | 12:53 | 13:05\n13:35 | 13:42 | 13:47 | 13:53 | 14:05\n14:35 | 14:42 | 14:47 | 14:53 | 15:05\n15:35 | 15:42 | 15:47 | 15:53 | 16:05\n16:35 | 16:42 | 16:47 | 16:53 | 17:05\n17:35 | 17:42 | 17:47 | 17:53 | 18:05\n\nI'm getting on at 2546-Lipes @Gingerberry at 13:42. How many minutes until this bus reaches Southside Station Bay B?",
+      "expected": {
+        "format": "number",
+        "value": "23"
+      }
+    }
+  },
+  "sequence": [
+    "board11",
+    "board12",
+    "board13",
+    "board14",
+    "board15",
+    "board16",
+    "board17",
+    "board18",
+    "board19",
+    "board20"
+  ]
+}

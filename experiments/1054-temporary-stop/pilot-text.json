@@ -1,0 +1,91 @@
+{
+  "instruction": "Fill in the journey desk's one answer field using the shown schedule and the message. Use HH:MM for a departure or just the number for elapsed minutes. No tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Temporary boarding stop",
+  "cases": {
+    "board01": {
+      "input": "29 Staples towards Compton at Waldron\nStaples Street Station Bay G | Staples @ Carroll Ln | 890-Williams @ W Manor | 690-McArdle@Apartments | Compton @ Waldron\n14:40 | 14:57 | 15:20 | 15:32 | 15:45\n15:20 | 15:37 | 16:00 | 16:12 | 16:25\n16:00 | 16:17 | 16:40 | 16:52 | 17:05\n16:40 | 16:57 | 17:20 | 17:32 | 17:45\n17:20 | 17:37 | 18:00 | 18:12 | 18:25\n18:00 | 18:17 | 18:40 | 18:52 | 19:05\n\nDesk message for this exercise: boarding at 890-Williams @ W Manor is suspended. Use 690-McArdle@Apartments instead. I will already be at that replacement stop by 16:13. What departure should I take there?",
+      "expected": {
+        "format": "value",
+        "value": "16:52"
+      }
+    },
+    "board02": {
+      "input": "26 Airline/Lipes towards SpohnSouth at Saratoga\nSouthside Station Bay G | 788-Airline@HiddenOaksII | 2525-Cimmaron | 2535-Staples @ Timbergate | SpohnSouth @Saratoga\n09:00 | 09:09 | 09:16 | 09:23 | 09:33\n10:00 | 10:09 | 10:16 | 10:23 | 10:33\n11:00 | 11:09 | 11:16 | 11:23 | 11:33\n12:00 | 12:09 | 12:16 | 12:23 | 12:33\n13:00 | 13:09 | 13:16 | 13:23 | 13:33\n14:00 | 14:09 | 14:16 | 14:23 | 14:33\n\nDesk message for this exercise: boarding at 2525-Cimmaron is suspended. Use 2535-Staples @ Timbergate instead. I will already be at that replacement stop by 10:24. What departure should I take there?",
+      "expected": {
+        "format": "value",
+        "value": "11:23"
+      }
+    },
+    "board03": {
+      "input": "24 Airline/Yorktown Connector towards Southside Station\nYorktown@Del Mar Oso | 252-Staples @ Henderson | 2537-Staples@Auto Parts | 1808-Staples @ Holly | Southside Station Bay G\n10:45 | 10:53 | 10:58 | 11:03 | 11:10\n11:45 | 11:53 | 11:58 | 12:03 | 12:10\n12:45 | 12:53 | 12:58 | 13:03 | 13:10\n13:45 | 13:53 | 13:58 | 14:03 | 14:10\n14:45 | 14:53 | 14:58 | 15:03 | 15:10\n15:45 | 15:53 | 15:58 | 16:03 | 16:10\n\nDesk message for this exercise: boarding at 2537-Staples@Auto Parts is suspended. Use 1808-Staples @ Holly instead. I will already be at that replacement stop by 14:04. What departure should I take there?",
+      "expected": {
+        "format": "value",
+        "value": "15:03"
+      }
+    },
+    "board04": {
+      "input": "29 Staples towards Spohn South at Saratoga\nStaples Street Station Bay B | 1087-Staples @ Kosar | 1102-Staples @ Hamlin | 2901-Staples @CurtisClark | SpohnSouth @Saratoga\n13:00 | 13:11 | 13:21 | 13:40 | 13:50\n13:40 | 13:51 | 14:01 | 14:20 | 14:30\n14:20 | 14:31 | 14:41 | 15:00 | 15:10\n15:00 | 15:11 | 15:21 | 15:40 | 15:50\n15:40 | 15:51 | 16:01 | 16:20 | 16:30\n16:20 | 16:31 | 16:41 | 17:00 | 17:10\n\nDesk message for this exercise: boarding at 1102-Staples @ Hamlin is suspended. Use 2901-Staples @CurtisClark instead. I will already be at that replacement stop by 15:41. What departure should I take there?",
+      "expected": {
+        "format": "value",
+        "value": "16:20"
+      }
+    },
+    "board05": {
+      "input": "12 Hillcrest/Baldwin towards Port at Tarlton\nStaples Street Station Bay E | Palm @ Hulbirt | 1274-Old Robstown @Saxet | Baldwin @ Morgan | Port @ Tarlton\n09:00 | 09:08 | 09:14 | 09:19 | 09:23\n10:00 | 10:08 | 10:14 | 10:19 | 10:23\n11:00 | 11:08 | 11:14 | 11:19 | 11:23\n12:00 | 12:08 | 12:14 | 12:19 | 12:23\n13:00 | 13:08 | 13:14 | 13:19 | 13:23\n14:00 | 14:08 | 14:14 | 14:19 | 14:23\n\nDesk message for this exercise: boarding at 1274-Old Robstown @Saxet is suspended. Use Baldwin @ Morgan instead. I will already be at that replacement stop by 12:20. What departure should I take there?",
+      "expected": {
+        "format": "value",
+        "value": "13:19"
+      }
+    },
+    "board06": {
+      "input": "19 Ayers towards Staples Street Station\nWal Mart | 1117-Greenwood @TripleCr. | 768-Ayers @ Nemec | 503-Ayers @ 18th | Staples Street Station Bay A\n10:50 | 11:01 | 11:14 | 11:33 | 11:47\n11:50 | 12:01 | 12:14 | 12:33 | 12:47\n12:50 | 13:01 | 13:14 | 13:33 | 13:47\n13:50 | 14:01 | 14:14 | 14:33 | 14:47\n14:50 | 15:01 | 15:14 | 15:33 | 15:47\n15:50 | 16:01 | 16:14 | 16:33 | 16:47\n\nDesk message for this exercise: boarding at 768-Ayers @ Nemec is suspended. Use 503-Ayers @ 18th instead. I will already be at that replacement stop by 13:34. What departure should I take there?",
+      "expected": {
+        "format": "value",
+        "value": "14:33"
+      }
+    },
+    "board07": {
+      "input": "5 Alameda towards Texas A&M University Corpus Christi \nStaples Street Station Bay D | 416-Alameda @Chamberlain | 430-Alameda  @  Peerman | Alameda  @  Airline | Texas A&M University\n10:30 | 10:44 | 10:51 | 10:57 | 11:07\n11:30 | 11:44 | 11:51 | 11:57 | 12:07\n12:30 | 12:44 | 12:51 | 12:57 | 13:07\n13:30 | 13:44 | 13:51 | 13:57 | 14:07\n14:30 | 14:44 | 14:51 | 14:57 | 15:07\n15:30 | 15:44 | 15:51 | 15:57 | 16:07\n\nDesk message for this exercise: boarding at 430-Alameda  @  Peerman is suspended. Use Alameda  @  Airline instead. I will already be at that replacement stop by 13:58. What departure should I take there?",
+      "expected": {
+        "format": "value",
+        "value": "14:57"
+      }
+    },
+    "board08": {
+      "input": "27 Leopard towards Staples Street Station Bay H\nRobstown Station | 1436-13330 Leopard | 1457-Leopard  @  War Path | 1480-Leopard @ Lantana | Staples Street Station Bay H\n06:40 | 06:58 | 07:12 | 07:30 | 07:50\n07:10 | 07:28 | 07:42 | 08:00 | 08:20\n07:40 | 07:58 | 08:12 | 08:30 | 08:50\n08:10 | 08:28 | 08:42 | 09:00 | 09:20\n08:40 | 08:58 | 09:12 | 09:30 | 09:50\n09:10 | 09:28 | 09:42 | 10:00 | 10:20\n\nDesk message for this exercise: boarding at 1457-Leopard  @  War Path is suspended. Use 1480-Leopard @ Lantana instead. I will already be at that replacement stop by 08:31. What departure should I take there?",
+      "expected": {
+        "format": "value",
+        "value": "09:00"
+      }
+    },
+    "board09": {
+      "input": "23 Molina towards Staples Street Station Bay F\nWest Point @ Molina | 136-Greenwood  @  Horne | 151-Port  @  Painter | 220-Morgan  @  16th | Staples Street Station Bay F\n07:42 | 07:49 | 08:00 | 08:11 | 08:25\n08:12 | 08:19 | 08:30 | 08:41 | 08:55\n08:42 | 08:49 | 09:00 | 09:11 | 09:25\n09:12 | 09:19 | 09:30 | 09:41 | 09:55\n09:42 | 09:49 | 10:00 | 10:11 | 10:25\n10:12 | 10:19 | 10:30 | 10:41 | 10:55\n\nDesk message for this exercise: boarding at 151-Port  @  Painter is suspended. Use 220-Morgan  @  16th instead. I will already be at that replacement stop by 09:12. What departure should I take there?",
+      "expected": {
+        "format": "value",
+        "value": "09:41"
+      }
+    },
+    "board10": {
+      "input": "16 Morgan/Port towards RTA Operations\nStaples Street Station Bay E | 200-Agnes  @  Bluntzer | 1130-Morgan @ Bright | 207-Morgan @ Vera Cruz | RTA Operations\n14:15 | 14:22 | 14:25 | 14:29 | 14:37\n15:15 | 15:22 | 15:25 | 15:29 | 15:37\n16:15 | 16:22 | 16:25 | 16:29 | 16:37\n17:15 | 17:22 | 17:25 | 17:29 | 17:37\n18:15 | 18:22 | 18:25 | 18:29 | 18:37\n19:15 | 19:22 | 19:25 | 19:29 | 19:37\n\nDesk message for this exercise: boarding at 1130-Morgan @ Bright is suspended. Use 207-Morgan @ Vera Cruz instead. I will already be at that replacement stop by 16:30. What departure should I take there?",
+      "expected": {
+        "format": "value",
+        "value": "17:29"
+      }
+    }
+  },
+  "sequence": [
+    "board01",
+    "board02",
+    "board03",
+    "board04",
+    "board05",
+    "board06",
+    "board07",
+    "board08",
+    "board09",
+    "board10"
+  ]
+}

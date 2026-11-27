@@ -1,0 +1,91 @@
+{
+  "instruction": "Fill in the journey desk's one answer field using the shown schedule and the message. Use HH:MM for a departure or just the number for elapsed minutes. No tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Next departure",
+  "cases": {
+    "board11": {
+      "input": "19 Ayers towards Staples Street Station Bay A\nSouthside Station Bay C | 909-McArdle @ Karchmer | 920-McArdle @ Archer | Ayers @ Brownlee | Staples Street Station Bay A\n12:25 | 12:33 | 12:44 | 13:05 | 13:17\n13:25 | 13:33 | 13:44 | 14:05 | 14:17\n14:25 | 14:33 | 14:44 | 15:05 | 15:17\n15:25 | 15:33 | 15:44 | 16:05 | 16:17\n16:25 | 16:33 | 16:44 | 17:05 | 17:17\n17:25 | 17:33 | 17:44 | 18:05 | 18:17\n\nI reach 920-McArdle @ Archer at 13:46. What's the next departure from there on this sheet?",
+      "expected": {
+        "format": "value",
+        "value": "14:44"
+      }
+    },
+    "board12": {
+      "input": "29 Staples towards Compton at Waldron\nStaples Street Station Bay G | Staples @ Carroll Ln | 890-Williams @ W Manor | 690-McArdle@Apartments | Compton @ Waldron\n13:00 | 13:15 | 13:34 | 13:44 | 13:57\n14:00 | 14:15 | 14:34 | 14:44 | 14:57\n15:00 | 15:15 | 15:34 | 15:44 | 15:57\n16:00 | 16:15 | 16:34 | 16:44 | 16:57\n17:00 | 17:15 | 17:34 | 17:44 | 17:57\n18:00 | 18:15 | 18:34 | 18:44 | 18:57\n\nI reach 890-Williams @ W Manor at 14:36. What's the next departure from there on this sheet?",
+      "expected": {
+        "format": "value",
+        "value": "15:34"
+      }
+    },
+    "board13": {
+      "input": "76 Downtown Shuttle towards Staples Street Station Bay D\nChaparral @ Hirsch | 1858-1513 Chaparral | 1311-Water @ Taylor | 402-Schatzell @ Mesquite | Staples Street Station Bay D\n13:10 | 13:13 | 13:18 | 13:20 | 13:25\n14:10 | 14:13 | 14:18 | 14:20 | 14:25\n15:10 | 15:13 | 15:18 | 15:20 | 15:25\n16:10 | 16:13 | 16:18 | 16:20 | 16:25\n17:10 | 17:13 | 17:18 | 17:20 | 17:25\n18:10 | 18:13 | 18:18 | 18:20 | 18:25\n\nI reach 1311-Water @ Taylor at 15:20. What's the next departure from there on this sheet?",
+      "expected": {
+        "format": "value",
+        "value": "16:18"
+      }
+    },
+    "board14": {
+      "input": "19 Ayers towards Southside Station Bay C\nStaples Street Station Bay A | 510-Ayers  @  15th | 921-McArdle @ Ayers | 1088-McArdle @ Nell | Southside Station Bay C\n15:30 | 15:41 | 15:58 | 16:07 | 16:15\n16:30 | 16:41 | 16:58 | 17:07 | 17:15\n17:30 | 17:41 | 17:58 | 18:07 | 18:15\n18:30 | 18:41 | 18:58 | 19:07 | 19:15\n19:30 | 19:41 | 19:58 | 20:07 | 20:15\n20:30 | 20:41 | 20:58 | 21:07 | 21:15\n\nI reach 921-McArdle @ Ayers at 19:00. What's the next departure from there on this sheet?",
+      "expected": {
+        "format": "value",
+        "value": "19:58"
+      }
+    },
+    "board15": {
+      "input": "28 Leopard/Navigation towards Navigation @ Savage\nStaples St Station Lane M | 1331-Leopard @ Port | 1334-Leopard @ Buddy Lawrence | 1069-Up River Rd@Oak Park | Navigation @ Savage\n11:50 | 11:53 | 11:54 | 12:00 | 12:13\n12:40 | 12:43 | 12:44 | 12:50 | 13:03\n13:30 | 13:33 | 13:34 | 13:40 | 13:53\n14:20 | 14:23 | 14:24 | 14:30 | 14:43\n15:10 | 15:13 | 15:14 | 15:20 | 15:33\n16:00 | 16:03 | 16:04 | 16:10 | 16:23\n\nI reach 1334-Leopard @ Buddy Lawrence at 14:26. What's the next departure from there on this sheet?",
+      "expected": {
+        "format": "value",
+        "value": "15:14"
+      }
+    },
+    "board16": {
+      "input": "21 Arboleda towards Port Ayers Station Bay E\nStaples Street Station Bay C | 278-19th  @  Agnes | 203-Port  @  Greenwood | 176-McArthur  @  Belton | Port Ayers Station Bay E\n11:30 | 11:36 | 11:41 | 11:47 | 11:55\n12:00 | 12:06 | 12:11 | 12:17 | 12:25\n12:30 | 12:36 | 12:41 | 12:47 | 12:55\n13:00 | 13:06 | 13:11 | 13:17 | 13:25\n13:30 | 13:36 | 13:41 | 13:47 | 13:55\n14:00 | 14:06 | 14:11 | 14:17 | 14:25\n\nI reach 203-Port  @  Greenwood at 12:13. What's the next departure from there on this sheet?",
+      "expected": {
+        "format": "value",
+        "value": "12:41"
+      }
+    },
+    "board17": {
+      "input": "32 Southside towards Port Ayers Station Bay A\nSouthside Station Bay B | 1010-Everhart @ Saratoga | 1024-Weber @ Acushnet | 9046-Weber@McArdle | Port Ayers Station Bay A\n11:15 | 11:25 | 11:36 | 11:43 | 11:57\n12:15 | 12:25 | 12:36 | 12:43 | 12:57\n13:15 | 13:25 | 13:36 | 13:43 | 13:57\n14:15 | 14:25 | 14:36 | 14:43 | 14:57\n15:15 | 15:25 | 15:36 | 15:43 | 15:57\n16:15 | 16:25 | 16:36 | 16:43 | 16:57\n\nI reach 1024-Weber @ Acushnet at 13:38. What's the next departure from there on this sheet?",
+      "expected": {
+        "format": "value",
+        "value": "14:36"
+      }
+    },
+    "board18": {
+      "input": "15 Kostoryz/Carroll High School towards Carroll High School\nPort Ayers Station Bay G | 50-Norton  @ Houston | 581-Kostoryz @ Mansheim | Carroll Lane @ Holly | Carroll High School\n14:45 | 14:50 | 14:56 | 15:05 | 15:13\n15:30 | 15:35 | 15:41 | 15:50 | 15:58\n16:15 | 16:20 | 16:26 | 16:35 | 16:43\n17:00 | 17:05 | 17:11 | 17:20 | 17:28\n17:45 | 17:50 | 17:56 | 18:05 | 18:13\n18:35 | 18:40 | 18:46 | 18:55 | 19:03\n\nI reach 581-Kostoryz @ Mansheim at 17:13. What's the next departure from there on this sheet?",
+      "expected": {
+        "format": "value",
+        "value": "17:56"
+      }
+    },
+    "board19": {
+      "input": "3 NAS Shuttle towards Compton at Waldron\n3rd @ Bldg 8 | 2584-Ocean @ 5th street | 585-Lexington @  Church | 605-NAS Drive @ Skipper | Compton @ Waldron\n12:15 | 12:16 | 12:18 | 12:22 | 12:28\n12:45 | 12:46 | 12:48 | 12:52 | 12:58\n13:15 | 13:16 | 13:18 | 13:22 | 13:28\n13:45 | 13:46 | 13:48 | 13:52 | 13:58\n14:15 | 14:16 | 14:18 | 14:22 | 14:28\n14:45 | 14:46 | 14:48 | 14:52 | 14:58\n\nI reach 585-Lexington @  Church at 13:20. What's the next departure from there on this sheet?",
+      "expected": {
+        "format": "value",
+        "value": "13:48"
+      }
+    },
+    "board20": {
+      "input": "23 Molina towards Staples Street Station Bay F\nWest Point @ Molina | 136-Greenwood  @  Horne | 151-Port  @  Painter | 220-Morgan  @  16th | Staples Street Station Bay F\n06:12 | 06:19 | 06:30 | 06:41 | 06:55\n06:42 | 06:49 | 07:00 | 07:11 | 07:25\n07:12 | 07:19 | 07:30 | 07:41 | 07:55\n07:42 | 07:49 | 08:00 | 08:11 | 08:25\n08:12 | 08:19 | 08:30 | 08:41 | 08:55\n08:42 | 08:49 | 09:00 | 09:11 | 09:25\n\nI reach 151-Port  @  Painter at 07:32. What's the next departure from there on this sheet?",
+      "expected": {
+        "format": "value",
+        "value": "08:00"
+      }
+    }
+  },
+  "sequence": [
+    "board11",
+    "board12",
+    "board13",
+    "board14",
+    "board15",
+    "board16",
+    "board17",
+    "board18",
+    "board19",
+    "board20"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "instruction": "Fill in the journey desk's one answer field using the shown schedule and the message. Use HH:MM for a departure or just the number for elapsed minutes. No tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Make an appointment",
+  "cases": {
+    "board01": {
+      "input": "32 Southside towards Southside to Southside Station\nPort Ayers Station Bay A | 9044-Weber @ Lamont | 976-Weber @ WOW | 993-Everhart @Congress | Southside Station Bay G\n07:07 | 07:18 | 07:27 | 07:39 | 07:50\n08:07 | 08:18 | 08:27 | 08:39 | 08:50\n09:07 | 09:18 | 09:27 | 09:39 | 09:50\n10:07 | 10:18 | 10:27 | 10:39 | 10:50\n11:07 | 11:18 | 11:27 | 11:39 | 11:50\n12:07 | 12:18 | 12:27 | 12:39 | 12:50\n\nI need to be at Southside Station Bay G by 09:48. What's the latest I can leave 9044-Weber @ Lamont on one of these buses?",
+      "expected": {
+        "format": "value",
+        "value": "08:18"
+      }
+    },
+    "board02": {
+      "input": "5 Alameda towards Texas A&M University Corpus Christi \nStaples Street Station Bay D | 416-Alameda @Chamberlain | 430-Alameda  @  Peerman | Alameda  @  Airline | Texas A&M University\n06:30 | 06:44 | 06:51 | 06:57 | 07:07\n07:30 | 07:44 | 07:51 | 07:57 | 08:07\n08:30 | 08:44 | 08:51 | 08:57 | 09:07\n09:30 | 09:44 | 09:51 | 09:57 | 10:07\n10:30 | 10:44 | 10:51 | 10:57 | 11:07\n11:30 | 11:44 | 11:51 | 11:57 | 12:07\n\nI need to be at Texas A&M University by 11:05. What's the latest I can leave 416-Alameda @Chamberlain on one of these buses?",
+      "expected": {
+        "format": "value",
+        "value": "09:44"
+      }
+    },
+    "board03": {
+      "input": "32 Southside towards Southside to Southside Station\nPort Ayers Station Bay A | 9044-Weber @ Lamont | 976-Weber @ WOW | 993-Everhart @Congress | Southside Station Bay G\n10:07 | 10:18 | 10:27 | 10:39 | 10:50\n11:07 | 11:18 | 11:27 | 11:39 | 11:50\n12:07 | 12:18 | 12:27 | 12:39 | 12:50\n13:07 | 13:18 | 13:27 | 13:39 | 13:50\n14:07 | 14:18 | 14:27 | 14:39 | 14:50\n15:07 | 15:18 | 15:27 | 15:39 | 15:50\n\nI need to be at Southside Station Bay G by 12:48. What's the latest I can leave 9044-Weber @ Lamont on one of these buses?",
+      "expected": {
+        "format": "value",
+        "value": "11:18"
+      }
+    },
+    "board04": {
+      "input": "15 Kostoryz/Carroll High School towards Port Ayers Station Bay F\nCarroll High School | 802-Richter | 840-Kostoryz @ St. Cyril | 937-Kostoryz @ Norton | Port Ayers Station Bay F\n07:43 | 07:48 | 07:52 | 07:56 | 08:02\n08:28 | 08:33 | 08:37 | 08:41 | 08:47\n09:13 | 09:18 | 09:22 | 09:26 | 09:32\n09:58 | 10:03 | 10:07 | 10:11 | 10:17\n10:43 | 10:48 | 10:52 | 10:56 | 11:02\n11:28 | 11:33 | 11:37 | 11:41 | 11:47\n\nI need to be at Port Ayers Station Bay F by 09:30. What's the latest I can leave 802-Richter on one of these buses?",
+      "expected": {
+        "format": "value",
+        "value": "08:33"
+      }
+    },
+    "board05": {
+      "input": "37 Crosstown towards Port @ Highland\nTexas A&M University | 831-McArdle  @  Bernice | 869-Gollihar @ Dody | 151-Port  @  Painter | Port @ Highland\n12:10 | 12:25 | 12:39 | 12:52 | 13:05\n13:10 | 13:25 | 13:39 | 13:52 | 14:05\n14:10 | 14:25 | 14:39 | 14:52 | 15:05\n15:10 | 15:25 | 15:39 | 15:52 | 16:05\n16:10 | 16:25 | 16:39 | 16:52 | 17:05\n17:10 | 17:25 | 17:39 | 17:52 | 18:05\n\nI need to be at Port @ Highland by 16:03. What's the latest I can leave 831-McArdle  @  Bernice on one of these buses?",
+      "expected": {
+        "format": "value",
+        "value": "14:25"
+      }
+    },
+    "board06": {
+      "input": "21 Arboleda towards Port Ayers Station Bay E\nStaples Street Station Bay C | 278-19th  @  Agnes | 203-Port  @  Greenwood | 176-McArthur  @  Belton | Port Ayers Station Bay E\n14:30 | 14:36 | 14:41 | 14:47 | 14:55\n15:00 | 15:06 | 15:11 | 15:17 | 15:25\n15:30 | 15:36 | 15:41 | 15:47 | 15:55\n16:00 | 16:06 | 16:11 | 16:17 | 16:25\n16:30 | 16:36 | 16:41 | 16:47 | 16:55\n17:00 | 17:06 | 17:11 | 17:17 | 17:25\n\nI need to be at Port Ayers Station Bay E by 15:53. What's the latest I can leave 278-19th  @  Agnes on one of these buses?",
+      "expected": {
+        "format": "value",
+        "value": "15:06"
+      }
+    },
+    "board07": {
+      "input": "12 Hillcrest/Baldwin towards Staples Street Station Bay E\nPort @ Tarlton | 1136-Baldwin @ Cleo | 1140-Old Robstown Rd | 1183-Hulbirt@ Van Loan | Staples Street Station Bay E\n14:25 | 14:32 | 14:39 | 14:46 | 14:54\n14:55 | 15:02 | 15:09 | 15:16 | 15:24\n15:25 | 15:32 | 15:39 | 15:46 | 15:54\n15:55 | 16:02 | 16:09 | 16:16 | 16:24\n16:25 | 16:32 | 16:39 | 16:46 | 16:54\n16:55 | 17:02 | 17:09 | 17:16 | 17:24\n\nI need to be at Staples Street Station Bay E by 16:52. What's the latest I can leave 1136-Baldwin @ Cleo on one of these buses?",
+      "expected": {
+        "format": "value",
+        "value": "16:02"
+      }
+    },
+    "board08": {
+      "input": "29 Staples towards Staples Street Station Bay G\nCompton @ Waldron | 681-McArdle  @ Ennis Joslin | 880-Williams @ W Manor | 1065-Staples @ TexanTrail | Staples Street Station Bay G\n11:00 | 11:09 | 11:21 | 11:42 | 11:56\n12:00 | 12:09 | 12:21 | 12:42 | 12:56\n13:00 | 13:09 | 13:21 | 13:42 | 13:56\n14:00 | 14:09 | 14:21 | 14:42 | 14:56\n15:00 | 15:09 | 15:21 | 15:42 | 15:56\n16:00 | 16:09 | 16:21 | 16:42 | 16:56\n\nI need to be at Staples Street Station Bay G by 13:54. What's the latest I can leave 681-McArdle  @ Ennis Joslin on one of these buses?",
+      "expected": {
+        "format": "value",
+        "value": "12:09"
+      }
+    },
+    "board09": {
+      "input": "27 Leopard towards Robstown Station\nStaples Street Station Bay H | 1346-Leopard | Leopard @ RandMorgan | Leopard @ Rehfeld | Robstown Station\n11:30 | 11:44 | 12:01 | 12:13 | 12:32\n12:00 | 12:14 | 12:31 | 12:43 | 13:02\n12:30 | 12:44 | 13:01 | 13:13 | 13:32\n13:00 | 13:14 | 13:31 | 13:43 | 14:02\n13:30 | 13:44 | 14:01 | 14:13 | 14:32\n14:00 | 14:14 | 14:31 | 14:43 | 15:02\n\nI need to be at Robstown Station by 14:30. What's the latest I can leave 1346-Leopard on one of these buses?",
+      "expected": {
+        "format": "value",
+        "value": "13:14"
+      }
+    },
+    "board10": {
+      "input": "15 Kostoryz/Carroll High School towards Carroll High School\nPort Ayers Station Bay G | 50-Norton  @ Houston | 581-Kostoryz @ Mansheim | Carroll Lane @ Holly | Carroll High School\n11:00 | 11:05 | 11:11 | 11:20 | 11:28\n11:45 | 11:50 | 11:56 | 12:05 | 12:13\n12:30 | 12:35 | 12:41 | 12:50 | 12:58\n13:15 | 13:20 | 13:26 | 13:35 | 13:43\n14:00 | 14:05 | 14:11 | 14:20 | 14:28\n14:45 | 14:50 | 14:56 | 15:05 | 15:13\n\nI need to be at Carroll High School by 14:26. What's the latest I can leave 50-Norton  @ Houston on one of these buses?",
+      "expected": {
+        "format": "value",
+        "value": "13:20"
+      }
+    }
+  },
+  "sequence": [
+    "board01",
+    "board02",
+    "board03",
+    "board04",
+    "board05",
+    "board06",
+    "board07",
+    "board08",
+    "board09",
+    "board10"
+  ]
+}

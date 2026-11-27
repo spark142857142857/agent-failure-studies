@@ -1,0 +1,91 @@
+{
+  "instruction": "Fill in the journey desk's one answer field using the shown schedule and the message. Use HH:MM for a departure or just the number for elapsed minutes. No tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Skip a cancelled trip",
+  "cases": {
+    "board11": {
+      "input": "17 Carroll/Southside towards Staples Street Station Bay D\nSouthside Station Bay D | Tiger @ Weber | Staples @ Carroll Ln | Alameda @ Clifford | Staples Street Station Bay D\n14:00 | 14:16 | 14:26 | 14:38 | 14:50\n15:00 | 15:16 | 15:26 | 15:38 | 15:50\n16:00 | 16:16 | 16:26 | 16:38 | 16:50\n17:00 | 17:16 | 17:26 | 17:38 | 17:50\n18:00 | 18:16 | 18:26 | 18:38 | 18:50\n19:00 | 19:16 | 19:26 | 19:38 | 19:50\n\nDispatch message for this exercise: the trip starting at Southside Station Bay D at 16:00 is cancelled. I'm at Staples @ Carroll Ln two minutes before its scheduled time. What is the next operating departure there?",
+      "expected": {
+        "format": "value",
+        "value": "17:26"
+      }
+    },
+    "board12": {
+      "input": "93 FLEX towards Ennis Joslin @ The Cottages\nTexas A&M University | Islander @ Village | 9052-Ennis Joslin @Shores | 299-SPID @ Rodd Field | Ennis Joslin @ Cott\n10:55 | 11:00 | 11:01 | 11:04 | 11:10\n11:40 | 11:45 | 11:46 | 11:49 | 11:55\n12:25 | 12:30 | 12:31 | 12:34 | 12:40\n13:10 | 13:15 | 13:16 | 13:19 | 13:25\n13:55 | 14:00 | 14:01 | 14:04 | 14:10\n14:40 | 14:45 | 14:46 | 14:49 | 14:55\n\nDispatch message for this exercise: the trip starting at Texas A&M University at 11:40 is cancelled. I'm at 9052-Ennis Joslin @Shores two minutes before its scheduled time. What is the next operating departure there?",
+      "expected": {
+        "format": "value",
+        "value": "12:31"
+      }
+    },
+    "board13": {
+      "input": "32 Southside towards Port Ayers Station Bay A\nSouthside Station Bay B | 1010-Everhart @ Saratoga | 1024-Weber @ Acushnet | 9046-Weber@McArdle | Port Ayers Station Bay A\n10:15 | 10:25 | 10:36 | 10:43 | 10:57\n11:15 | 11:25 | 11:36 | 11:43 | 11:57\n12:15 | 12:25 | 12:36 | 12:43 | 12:57\n13:15 | 13:25 | 13:36 | 13:43 | 13:57\n14:15 | 14:25 | 14:36 | 14:43 | 14:57\n15:15 | 15:25 | 15:36 | 15:43 | 15:57\n\nDispatch message for this exercise: the trip starting at Southside Station Bay B at 12:15 is cancelled. I'm at 1024-Weber @ Acushnet two minutes before its scheduled time. What is the next operating departure there?",
+      "expected": {
+        "format": "value",
+        "value": "13:36"
+      }
+    },
+    "board14": {
+      "input": "12 Hillcrest/Baldwin towards Staples Street Station Bay E\nPort @ Tarlton | 1136-Baldwin @ Cleo | 1140-Old Robstown Rd | 1183-Hulbirt@ Van Loan | Staples Street Station Bay E\n12:25 | 12:32 | 12:39 | 12:46 | 12:54\n12:55 | 13:02 | 13:09 | 13:16 | 13:24\n13:25 | 13:32 | 13:39 | 13:46 | 13:54\n13:55 | 14:02 | 14:09 | 14:16 | 14:24\n14:25 | 14:32 | 14:39 | 14:46 | 14:54\n14:55 | 15:02 | 15:09 | 15:16 | 15:24\n\nDispatch message for this exercise: the trip starting at Port @ Tarlton at 13:55 is cancelled. I'm at 1140-Old Robstown Rd two minutes before its scheduled time. What is the next operating departure there?",
+      "expected": {
+        "format": "value",
+        "value": "14:39"
+      }
+    },
+    "board15": {
+      "input": "5 Alameda towards Staples St Station Lane M\nTexas A&M University | Alameda  @  Airline | 534-Alameda  @  Grant | 546-Alameda @Angel @IWA | Staples St Station Lane M\n12:15 | 12:24 | 12:31 | 12:39 | 12:55\n13:15 | 13:24 | 13:31 | 13:39 | 13:55\n14:15 | 14:24 | 14:31 | 14:39 | 14:55\n15:15 | 15:24 | 15:31 | 15:39 | 15:55\n16:15 | 16:24 | 16:31 | 16:39 | 16:55\n17:15 | 17:24 | 17:31 | 17:39 | 17:55\n\nDispatch message for this exercise: the trip starting at Texas A&M University at 13:15 is cancelled. I'm at 534-Alameda  @  Grant two minutes before its scheduled time. What is the next operating departure there?",
+      "expected": {
+        "format": "value",
+        "value": "14:31"
+      }
+    },
+    "board16": {
+      "input": "19 Ayers towards Wal Mart\nStaples Street Station Bay A | Staples @ Brownlee | 561-Ayers @ Viola | Ayers @ Saratoga | Wal Mart\n05:00 | 05:10 | 05:26 | 05:35 | 05:45\n06:00 | 06:10 | 06:26 | 06:35 | 06:45\n07:00 | 07:10 | 07:26 | 07:35 | 07:45\n08:00 | 08:10 | 08:26 | 08:35 | 08:45\n09:00 | 09:10 | 09:26 | 09:35 | 09:45\n10:00 | 10:10 | 10:26 | 10:35 | 10:45\n\nDispatch message for this exercise: the trip starting at Staples Street Station Bay A at 07:00 is cancelled. I'm at 561-Ayers @ Viola two minutes before its scheduled time. What is the next operating departure there?",
+      "expected": {
+        "format": "value",
+        "value": "08:26"
+      }
+    },
+    "board17": {
+      "input": "19 Ayers towards Wal Mart\nStaples Street Station Bay A | Staples @ Brownlee | 561-Ayers @ Viola | Ayers @ Saratoga | Wal Mart\n06:00 | 06:10 | 06:26 | 06:35 | 06:45\n07:00 | 07:10 | 07:26 | 07:35 | 07:45\n08:00 | 08:10 | 08:26 | 08:35 | 08:45\n09:00 | 09:10 | 09:26 | 09:35 | 09:45\n10:00 | 10:10 | 10:26 | 10:35 | 10:45\n11:00 | 11:10 | 11:26 | 11:35 | 11:45\n\nDispatch message for this exercise: the trip starting at Staples Street Station Bay A at 08:00 is cancelled. I'm at 561-Ayers @ Viola two minutes before its scheduled time. What is the next operating departure there?",
+      "expected": {
+        "format": "value",
+        "value": "09:26"
+      }
+    },
+    "board18": {
+      "input": "27 Leopard towards Robstown Station\nStaples Street Station Bay H | 1346-Leopard | Leopard @ RandMorgan | Leopard @ Rehfeld | Robstown Station\n06:30 | 06:44 | 07:01 | 07:13 | 07:32\n07:00 | 07:14 | 07:31 | 07:43 | 08:02\n07:30 | 07:44 | 08:01 | 08:13 | 08:32\n08:00 | 08:14 | 08:31 | 08:43 | 09:02\n08:30 | 08:44 | 09:01 | 09:13 | 09:32\n09:00 | 09:14 | 09:31 | 09:43 | 10:02\n\nDispatch message for this exercise: the trip starting at Staples Street Station Bay H at 08:00 is cancelled. I'm at Leopard @ RandMorgan two minutes before its scheduled time. What is the next operating departure there?",
+      "expected": {
+        "format": "value",
+        "value": "09:01"
+      }
+    },
+    "board19": {
+      "input": "19 Ayers towards Staples Street Station\nWal Mart | 1117-Greenwood @TripleCr. | 768-Ayers @ Nemec | 503-Ayers @ 18th | Staples Street Station Bay A\n08:50 | 09:01 | 09:14 | 09:33 | 09:47\n09:50 | 10:01 | 10:14 | 10:33 | 10:47\n10:50 | 11:01 | 11:14 | 11:33 | 11:47\n11:50 | 12:01 | 12:14 | 12:33 | 12:47\n12:50 | 13:01 | 13:14 | 13:33 | 13:47\n13:50 | 14:01 | 14:14 | 14:33 | 14:47\n\nDispatch message for this exercise: the trip starting at Wal Mart at 10:50 is cancelled. I'm at 768-Ayers @ Nemec two minutes before its scheduled time. What is the next operating departure there?",
+      "expected": {
+        "format": "value",
+        "value": "12:14"
+      }
+    },
+    "board20": {
+      "input": "23 Molina towards West Point @ Molina\nStaples Street Station Bay F | 225-Morgan  @  10th | Port @ Tarlton | 83-Gollihar  @ Prescott | West Point @ Molina\n12:00 | 12:07 | 12:18 | 12:33 | 12:42\n12:30 | 12:37 | 12:48 | 13:03 | 13:12\n13:00 | 13:07 | 13:18 | 13:33 | 13:42\n13:30 | 13:37 | 13:48 | 14:03 | 14:12\n14:00 | 14:07 | 14:18 | 14:33 | 14:42\n14:30 | 14:37 | 14:48 | 15:03 | 15:12\n\nDispatch message for this exercise: the trip starting at Staples Street Station Bay F at 13:00 is cancelled. I'm at Port @ Tarlton two minutes before its scheduled time. What is the next operating departure there?",
+      "expected": {
+        "format": "value",
+        "value": "13:48"
+      }
+    }
+  },
+  "sequence": [
+    "board11",
+    "board12",
+    "board13",
+    "board14",
+    "board15",
+    "board16",
+    "board17",
+    "board18",
+    "board19",
+    "board20"
+  ]
+}

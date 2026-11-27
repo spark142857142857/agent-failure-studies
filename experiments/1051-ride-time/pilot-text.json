@@ -1,0 +1,91 @@
+{
+  "instruction": "Fill in the journey desk's one answer field using the shown schedule and the message. Use HH:MM for a departure or just the number for elapsed minutes. No tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Time on the bus",
+  "cases": {
+    "board01": {
+      "input": "28 Leopard/Navigation towards Navigation @ Savage\nStaples St Station Lane M | 1331-Leopard @ Port | 1334-Leopard @ Buddy Lawrence | 1069-Up River Rd@Oak Park | Navigation @ Savage\n07:40 | 07:43 | 07:44 | 07:50 | 08:03\n08:30 | 08:33 | 08:34 | 08:40 | 08:53\n09:20 | 09:23 | 09:24 | 09:30 | 09:43\n10:10 | 10:13 | 10:14 | 10:20 | 10:33\n11:00 | 11:03 | 11:04 | 11:10 | 11:23\n11:50 | 11:53 | 11:54 | 12:00 | 12:13\n\nI'm getting on at 1331-Leopard @ Port at 09:23. How many minutes until this bus reaches Navigation @ Savage?",
+      "expected": {
+        "format": "number",
+        "value": "20"
+      }
+    },
+    "board02": {
+      "input": "3 NAS Shuttle towards Compton at Waldron\n3rd @ Bldg 8 | 2584-Ocean @ 5th street | 585-Lexington @  Church | 605-NAS Drive @ Skipper | Compton @ Waldron\n06:45 | 06:46 | 06:48 | 06:52 | 06:58\n07:15 | 07:16 | 07:18 | 07:22 | 07:28\n07:45 | 07:46 | 07:48 | 07:52 | 07:58\n08:15 | 08:16 | 08:18 | 08:22 | 08:28\n08:45 | 08:46 | 08:48 | 08:52 | 08:58\n09:15 | 09:16 | 09:18 | 09:22 | 09:28\n\nI'm getting on at 2584-Ocean @ 5th street at 07:46. How many minutes until this bus reaches Compton @ Waldron?",
+      "expected": {
+        "format": "number",
+        "value": "12"
+      }
+    },
+    "board03": {
+      "input": "37 Crosstown towards Texas A&M University Corpus Christi \nPort @ Highland | Port Ayers Station Bay C | 1109-Staples @ Everhart | 861-McArdle  @  Nancy | Texas A&M University\n10:10 | 10:24 | 10:39 | 10:49 | 11:05\n11:10 | 11:24 | 11:39 | 11:49 | 12:05\n12:10 | 12:24 | 12:39 | 12:49 | 13:05\n13:10 | 13:24 | 13:39 | 13:49 | 14:05\n14:10 | 14:24 | 14:39 | 14:49 | 15:05\n15:10 | 15:24 | 15:39 | 15:49 | 16:05\n\nI'm getting on at Port Ayers Station Bay C at 11:24. How many minutes until this bus reaches Texas A&M University?",
+      "expected": {
+        "format": "number",
+        "value": "41"
+      }
+    },
+    "board04": {
+      "input": "23 Molina towards West Point @ Molina\nStaples Street Station Bay F | 225-Morgan  @  10th | Port @ Tarlton | 83-Gollihar  @ Prescott | West Point @ Molina\n15:30 | 15:37 | 15:48 | 16:03 | 16:12\n16:00 | 16:07 | 16:18 | 16:33 | 16:42\n16:30 | 16:37 | 16:48 | 17:03 | 17:12\n17:00 | 17:07 | 17:18 | 17:33 | 17:42\n17:30 | 17:37 | 17:48 | 18:03 | 18:12\n18:00 | 18:07 | 18:18 | 18:33 | 18:42\n\nI'm getting on at 225-Morgan  @  10th at 16:37. How many minutes until this bus reaches West Point @ Molina?",
+      "expected": {
+        "format": "number",
+        "value": "35"
+      }
+    },
+    "board05": {
+      "input": "29 Staples towards Staples Street Station\nSpohnSouth @Saratoga | Southside Station Bay A | 1958-Staples @ Weber | 1076-Staples @ 15th Street | Staples Street Station Bay G\n17:50 | 18:05 | 18:14 | 18:24 | 18:33\n18:30 | 18:45 | 18:54 | 19:04 | 19:13\n19:10 | 19:25 | 19:34 | 19:44 | 19:53\n19:50 | 20:05 | 20:14 | 20:24 | 20:33\n20:30 | 20:45 | 20:54 | 21:04 | 21:13\n21:10 | 21:25 | 21:34 | 21:44 | 21:53\n\nI'm getting on at Southside Station Bay A at 20:05. How many minutes until this bus reaches Staples Street Station Bay G?",
+      "expected": {
+        "format": "number",
+        "value": "28"
+      }
+    },
+    "board06": {
+      "input": "29 Staples towards Spohn South at Saratoga\nStaples Street Station Bay B | 1087-Staples @ Kosar | 1102-Staples @ Hamlin | 2901-Staples @CurtisClark | SpohnSouth @Saratoga\n10:20 | 10:31 | 10:41 | 11:00 | 11:10\n11:00 | 11:11 | 11:21 | 11:40 | 11:50\n11:40 | 11:51 | 12:01 | 12:20 | 12:30\n12:20 | 12:31 | 12:41 | 13:00 | 13:10\n13:00 | 13:11 | 13:21 | 13:40 | 13:50\n13:40 | 13:51 | 14:01 | 14:20 | 14:30\n\nI'm getting on at 1087-Staples @ Kosar at 11:51. How many minutes until this bus reaches SpohnSouth @Saratoga?",
+      "expected": {
+        "format": "number",
+        "value": "39"
+      }
+    },
+    "board07": {
+      "input": "12 Hillcrest/Baldwin towards Staples Street Station Bay E\nPort @ Tarlton | 1136-Baldwin @ Cleo | 1140-Old Robstown Rd | 1183-Hulbirt@ Van Loan | Staples Street Station Bay E\n09:25 | 09:32 | 09:39 | 09:46 | 09:54\n10:25 | 10:32 | 10:39 | 10:46 | 10:54\n11:25 | 11:32 | 11:39 | 11:46 | 11:54\n12:25 | 12:32 | 12:39 | 12:46 | 12:54\n13:25 | 13:32 | 13:39 | 13:46 | 13:54\n14:25 | 14:32 | 14:39 | 14:46 | 14:54\n\nI'm getting on at 1136-Baldwin @ Cleo at 12:32. How many minutes until this bus reaches Staples Street Station Bay E?",
+      "expected": {
+        "format": "number",
+        "value": "22"
+      }
+    },
+    "board08": {
+      "input": "19 Ayers towards Staples Street Station Bay A\nSouthside Station Bay C | 909-McArdle @ Karchmer | 920-McArdle @ Archer | Ayers @ Brownlee | Staples Street Station Bay A\n10:25 | 10:33 | 10:44 | 11:05 | 11:17\n11:25 | 11:33 | 11:44 | 12:05 | 12:17\n12:25 | 12:33 | 12:44 | 13:05 | 13:17\n13:25 | 13:33 | 13:44 | 14:05 | 14:17\n14:25 | 14:33 | 14:44 | 15:05 | 15:17\n15:25 | 15:33 | 15:44 | 16:05 | 16:17\n\nI'm getting on at 909-McArdle @ Karchmer at 11:33. How many minutes until this bus reaches Staples Street Station Bay A?",
+      "expected": {
+        "format": "number",
+        "value": "44"
+      }
+    },
+    "board09": {
+      "input": "27 Leopard towards Robstown Station\nStaples Street Station Bay H | 1346-Leopard | Leopard @ RandMorgan | Leopard @ Rehfeld | Robstown Station\n12:30 | 12:44 | 13:01 | 13:13 | 13:32\n13:00 | 13:14 | 13:31 | 13:43 | 14:02\n13:30 | 13:44 | 14:01 | 14:13 | 14:32\n14:00 | 14:14 | 14:31 | 14:43 | 15:02\n14:30 | 14:44 | 15:01 | 15:13 | 15:32\n15:00 | 15:14 | 15:31 | 15:43 | 16:02\n\nI'm getting on at 1346-Leopard at 14:14. How many minutes until this bus reaches Robstown Station?",
+      "expected": {
+        "format": "number",
+        "value": "48"
+      }
+    },
+    "board10": {
+      "input": "27 Leopard towards Robstown Station\nStaples Street Station Bay H | 1346-Leopard | Leopard @ RandMorgan | Leopard @ Rehfeld | Robstown Station\n13:30 | 13:44 | 14:01 | 14:13 | 14:32\n14:00 | 14:14 | 14:31 | 14:43 | 15:02\n14:30 | 14:44 | 15:01 | 15:13 | 15:32\n15:00 | 15:14 | 15:31 | 15:43 | 16:02\n15:30 | 15:44 | 16:01 | 16:13 | 16:32\n16:30 | 16:44 | 17:01 | 17:13 | 17:32\n\nI'm getting on at 1346-Leopard at 15:14. How many minutes until this bus reaches Robstown Station?",
+      "expected": {
+        "format": "number",
+        "value": "48"
+      }
+    }
+  },
+  "sequence": [
+    "board01",
+    "board02",
+    "board03",
+    "board04",
+    "board05",
+    "board06",
+    "board07",
+    "board08",
+    "board09",
+    "board10"
+  ]
+}

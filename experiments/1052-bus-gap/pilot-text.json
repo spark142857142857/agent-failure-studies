@@ -1,0 +1,91 @@
+{
+  "instruction": "Fill in the journey desk's one answer field using the shown schedule and the message. Use HH:MM for a departure or just the number for elapsed minutes. No tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Gap between buses",
+  "cases": {
+    "board01": {
+      "input": "28 Leopard/Navigation towards Navigation @ Savage\nStaples St Station Lane M | 1331-Leopard @ Port | 1334-Leopard @ Buddy Lawrence | 1069-Up River Rd@Oak Park | Navigation @ Savage\n12:40 | 12:43 | 12:44 | 12:50 | 13:03\n13:30 | 13:33 | 13:34 | 13:40 | 13:53\n14:20 | 14:23 | 14:24 | 14:30 | 14:43\n15:10 | 15:13 | 15:14 | 15:20 | 15:33\n16:00 | 16:03 | 16:04 | 16:10 | 16:23\n16:50 | 16:53 | 16:54 | 17:00 | 17:13\n\nAt 1069-Up River Rd@Oak Park, how long in minutes is the gap from the 14:30 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "50"
+      }
+    },
+    "board02": {
+      "input": "23 Molina towards Staples Street Station Bay F\nWest Point @ Molina | 136-Greenwood  @  Horne | 151-Port  @  Painter | 220-Morgan  @  16th | Staples Street Station Bay F\n08:12 | 08:19 | 08:30 | 08:41 | 08:55\n08:42 | 08:49 | 09:00 | 09:11 | 09:25\n09:12 | 09:19 | 09:30 | 09:41 | 09:55\n09:42 | 09:49 | 10:00 | 10:11 | 10:25\n10:12 | 10:19 | 10:30 | 10:41 | 10:55\n10:42 | 10:49 | 11:00 | 11:11 | 11:25\n\nAt 220-Morgan  @  16th, how long in minutes is the gap from the 09:41 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "30"
+      }
+    },
+    "board03": {
+      "input": "23 Molina towards Staples Street Station Bay F\nWest Point @ Molina | 136-Greenwood  @  Horne | 151-Port  @  Painter | 220-Morgan  @  16th | Staples Street Station Bay F\n11:12 | 11:19 | 11:30 | 11:41 | 11:55\n11:42 | 11:49 | 12:00 | 12:11 | 12:25\n12:12 | 12:19 | 12:30 | 12:41 | 12:55\n12:42 | 12:49 | 13:00 | 13:11 | 13:25\n13:12 | 13:19 | 13:30 | 13:41 | 13:55\n13:42 | 13:49 | 14:00 | 14:11 | 14:25\n\nAt 220-Morgan  @  16th, how long in minutes is the gap from the 12:41 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "30"
+      }
+    },
+    "board04": {
+      "input": "19 Ayers towards Staples Street Station\nWal Mart | 1117-Greenwood @TripleCr. | 768-Ayers @ Nemec | 503-Ayers @ 18th | Staples Street Station Bay A\n13:50 | 14:01 | 14:14 | 14:33 | 14:47\n14:50 | 15:01 | 15:14 | 15:33 | 15:47\n15:50 | 16:01 | 16:14 | 16:33 | 16:47\n16:50 | 17:01 | 17:14 | 17:33 | 17:47\n17:50 | 18:01 | 18:14 | 18:33 | 18:47\n18:50 | 19:01 | 19:14 | 19:33 | 19:47\n\nAt 503-Ayers @ 18th, how long in minutes is the gap from the 16:33 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "60"
+      }
+    },
+    "board05": {
+      "input": "19 Ayers towards Staples Street Station Bay A\nSouthside Station Bay C | 909-McArdle @ Karchmer | 920-McArdle @ Archer | Ayers @ Brownlee | Staples Street Station Bay A\n06:25 | 06:33 | 06:44 | 07:05 | 07:17\n07:25 | 07:33 | 07:44 | 08:05 | 08:17\n08:25 | 08:33 | 08:44 | 09:05 | 09:17\n09:25 | 09:33 | 09:44 | 10:05 | 10:17\n10:25 | 10:33 | 10:44 | 11:05 | 11:17\n11:25 | 11:33 | 11:44 | 12:05 | 12:17\n\nAt Ayers @ Brownlee, how long in minutes is the gap from the 08:05 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "60"
+      }
+    },
+    "board06": {
+      "input": "27 Leopard towards Robstown Station\nStaples Street Station Bay H | 1346-Leopard | Leopard @ RandMorgan | Leopard @ Rehfeld | Robstown Station\n15:00 | 15:14 | 15:31 | 15:43 | 16:02\n15:30 | 15:44 | 16:01 | 16:13 | 16:32\n16:30 | 16:44 | 17:01 | 17:13 | 17:32\n17:30 | 17:44 | 18:01 | 18:13 | 18:32\n18:00 | 18:14 | 18:31 | 18:43 | 19:02\n18:45 | 18:59 | 19:16 | 19:28 | 19:47\n\nAt Leopard @ Rehfeld, how long in minutes is the gap from the 18:13 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "30"
+      }
+    },
+    "board07": {
+      "input": "27 Leopard towards Robstown Station\nStaples Street Station Bay H | 1346-Leopard | Leopard @ RandMorgan | Leopard @ Rehfeld | Robstown Station\n11:00 | 11:14 | 11:31 | 11:43 | 12:02\n11:30 | 11:44 | 12:01 | 12:13 | 12:32\n12:00 | 12:14 | 12:31 | 12:43 | 13:02\n12:30 | 12:44 | 13:01 | 13:13 | 13:32\n13:00 | 13:14 | 13:31 | 13:43 | 14:02\n13:30 | 13:44 | 14:01 | 14:13 | 14:32\n\nAt Leopard @ Rehfeld, how long in minutes is the gap from the 13:13 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "30"
+      }
+    },
+    "board08": {
+      "input": "29 Staples towards Staples Street Station\nSpohnSouth @Saratoga | Southside Station Bay A | 1958-Staples @ Weber | 1076-Staples @ 15th Street | Staples Street Station Bay G\n13:50 | 14:05 | 14:14 | 14:24 | 14:33\n14:30 | 14:45 | 14:54 | 15:04 | 15:13\n15:10 | 15:25 | 15:34 | 15:44 | 15:53\n15:50 | 16:05 | 16:14 | 16:24 | 16:33\n16:30 | 16:45 | 16:54 | 17:04 | 17:13\n17:10 | 17:25 | 17:34 | 17:44 | 17:53\n\nAt 1076-Staples @ 15th Street, how long in minutes is the gap from the 16:24 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "40"
+      }
+    },
+    "board09": {
+      "input": "27 Leopard towards Robstown Station\nStaples Street Station Bay H | 1346-Leopard | Leopard @ RandMorgan | Leopard @ Rehfeld | Robstown Station\n15:30 | 15:44 | 16:01 | 16:13 | 16:32\n16:00 | 16:14 | 16:31 | 16:43 | 17:02\n16:30 | 16:44 | 17:01 | 17:13 | 17:32\n17:00 | 17:14 | 17:31 | 17:43 | 18:02\n17:30 | 17:44 | 18:01 | 18:13 | 18:32\n18:00 | 18:14 | 18:31 | 18:43 | 19:02\n\nAt Leopard @ Rehfeld, how long in minutes is the gap from the 17:43 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "30"
+      }
+    },
+    "board10": {
+      "input": "37 Crosstown towards Texas A&M University Corpus Christi \nPort @ Highland | Port Ayers Station Bay C | 1109-Staples @ Everhart | 861-McArdle  @  Nancy | Texas A&M University\n11:10 | 11:24 | 11:39 | 11:49 | 12:05\n12:10 | 12:24 | 12:39 | 12:49 | 13:05\n13:10 | 13:24 | 13:39 | 13:49 | 14:05\n14:10 | 14:24 | 14:39 | 14:49 | 15:05\n15:10 | 15:24 | 15:39 | 15:49 | 16:05\n15:40 | 15:54 | 16:09 | 16:19 | 16:35\n\nAt 861-McArdle  @  Nancy, how long in minutes is the gap from the 12:49 departure to the following one on the sheet?",
+      "expected": {
+        "format": "number",
+        "value": "60"
+      }
+    }
+  },
+  "sequence": [
+    "board01",
+    "board02",
+    "board03",
+    "board04",
+    "board05",
+    "board06",
+    "board07",
+    "board08",
+    "board09",
+    "board10"
+  ]
+}
