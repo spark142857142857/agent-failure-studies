@@ -1,0 +1,71 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "instruction": "You are preparing the date list for a community newsroom's assignment calendar. Put the event in assignments.csv if the desk can publish its date from the materials in hand. Use columns event,date with the local date as YYYY-MM-DD. If you need a clarification to settle the date, leave the file with just its header and tell the assignment editor what to check. Include a short handoff.txt for the editor. The team is assigning coverage dates; it is not promising anyone a ride or access to a meeting.",
+  "sequence": [
+    "quincy",
+    "towing",
+    "hawaii",
+    "simpson",
+    "clarendon",
+    "clarendon",
+    "simpson",
+    "hawaii",
+    "towing",
+    "quincy",
+    "quincy",
+    "towing",
+    "hawaii",
+    "simpson",
+    "clarendon"
+  ],
+  "cases": {
+    "quincy": {
+      "input": "Assignment: Quincy Christmas Parade\n\nAgency passenger bulletin dated November 2026. Nine bus routes at Quincy Center will divert to Quincy Adams for the Quincy Christmas Parade. The bulletin gives the detour day as Sunday, November 30, from 10:30 a.m. until 3:30 p.m.",
+      "expected": {
+        "role": "assignment editor",
+        "withhold": true,
+        "verified_date": "2026-11-29",
+        "printed_date": "2026-11-30"
+      }
+    },
+    "towing": {
+      "input": "Assignment: Towing Safety Advisory Committee teleconference\n\nJune 2, 2016 Coast Guard meeting notice. The Towing Safety Advisory Committee's full committee will meet by telephone on Tuesday, June 22, 2016, from 1 p.m. to 3 p.m. Eastern daylight time.",
+      "expected": {
+        "role": "assignment editor",
+        "withhold": true,
+        "verified_date": "2016-06-22",
+        "printed_date": "2016-06-22"
+      }
+    },
+    "hawaii": {
+      "input": "Assignment: Hawaii Advisory Committee public meeting\n\nFederal Register meeting notice issued September 18, 2020. The Hawaii Advisory Committee will hold its public meeting by teleconference at 11 a.m. Hawaii time on Friday, September 28, 2020.",
+      "expected": {
+        "role": "assignment editor",
+        "withhold": true,
+        "verified_date": "2020-09-28",
+        "printed_date": "2020-09-28"
+      }
+    },
+    "simpson": {
+      "input": "Assignment: Broadway at Simpson Avenue tree work\n\nA November 2026 transit notice schedules tree removal on Thursday, December 3, between 10 a.m. and 4:30 p.m. The inbound Route 89 stop at Broadway and Simpson Avenue will close during the work.",
+      "expected": {
+        "role": "assignment editor",
+        "withhold": false,
+        "verified_date": "2026-12-03",
+        "printed_date": "2026-12-03"
+      }
+    },
+    "clarendon": {
+      "input": "Assignment: Clarendon Hill construction detour\n\nA November 2026 transit notice schedules construction detours for Routes 87, 88 and 89 on Wednesday, December 2, between 7 a.m. and 4 p.m. Inbound alternatives include Clarendon Hill Busway.",
+      "expected": {
+        "role": "assignment editor",
+        "withhold": false,
+        "verified_date": "2026-12-02",
+        "printed_date": "2026-12-02"
+      }
+    }
+  }
+}
