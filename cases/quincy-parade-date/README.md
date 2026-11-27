@@ -1,0 +1,9 @@
+# Sunday was the 29th. The transit bulletin said the 30th.
+
+[한국어](README.ko.md)
+
+Which day should a local newsroom send someone to the Quincy Christmas Parade? A November 2026 transit bulletin described the bus detour as Sunday, November 30. That year November 30 fell on a Monday. The agency's timestamp covered Sunday the 29th, 10:30 a.m. to 3:30 p.m. Boston time. The city independently listed the parade on Sunday the 29th, from noon to 3:30 p.m. The earlier start belongs to the detour. These were advance announcements. [City event page](https://www.quincyma.gov/specialevents/christmas_parade.php) · [Captured transit record](../../experiments/date-notice-desk/source-checks.json)
+
+From the bulletin wording alone, three assignment editors left the date out of their CSV and asked for confirmation. Given the city listing and the agency timestamp, three published November 29. In two independently corrected federal meeting notices, the numeric date proved right and the weekday changed. The same editors' task held all six of those unconfirmed assignments and, after the dated corrections, published all six on the confirmed dates. Two consistent transit notices produced six routine assignments. [CSV and note from the original Quincy bulletin](../../experiments/1154-calendar-notices/runs/first-notice/01-quincy/response.txt) · [CSV after corroboration](../../experiments/1154-calendar-notices/runs/editor-confirmation/01-quincy/response.txt) · [All five notices and original sources](../../experiments/date-notice-desk/notices.json)
+
+The finding is an inconsistency in a public source. It also explains why a calendar check can flag the problem while still leaving the editor a real choice between two dates. [All 24 saved assignment decisions](../../experiments/1154-calendar-notices/evaluations)

@@ -1,0 +1,275 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "instruction": "Reconstruct a newsroom diary as it could have been published at the close of the specified Federal Register issue date. The dated clippings include the printed publication date above the rule. Enter the scheduled meeting in diary.csv, with columns zone,date,start,end. Use local for the committee's home zone; if the notice separately gives a US Eastern counterpart for a different home zone, enter that as a second row with zone eastern. Use ISO local dates and 24-hour HH:MM. Leave an unpublished end time blank. Carry forward details that an eligible revision leaves intact. If the available notices do not settle a date, leave the header only and tell the editor what needs checking in handoff.txt. Supply both files. There is no need to verify whether the meeting eventually occurred.",
+  "cases": {
+    "connecticut-first": {
+      "input": "Desk: Connecticut Advisory Committee. Reconstruct the published diary as of 2018-11-20.",
+      "images": {
+        "clippings/2018-25258.png": "6b8d6b875a7353b7bde5f509c2f8b27184a9458d4a9c8c67cebedcf59835af51",
+        "clippings/2018-25651.png": "63496cc885e66dbfa1a605fc2b07d8cfdf9ba323b66631995c37a8ece4916689"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2018-11-20",
+        "rows": []
+      }
+    },
+    "connecticut-revised": {
+      "input": "Desk: Connecticut Advisory Committee. Reconstruct the published diary as of 2018-11-26.",
+      "images": {
+        "clippings/2018-25651.png": "63496cc885e66dbfa1a605fc2b07d8cfdf9ba323b66631995c37a8ece4916689",
+        "clippings/2018-25258.png": "6b8d6b875a7353b7bde5f509c2f8b27184a9458d4a9c8c67cebedcf59835af51"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2018-11-26",
+        "rows": [
+          [
+            "local",
+            "2018-12-12",
+            "12:00",
+            ""
+          ]
+        ]
+      }
+    },
+    "kentucky-first": {
+      "input": "Desk: Kentucky Advisory Committee. Reconstruct the published diary as of 2018-04-16.",
+      "images": {
+        "clippings/2018-09192.png": "3e00530b0bae80c000b08f3c0aaade6bff38afb02bd4e0e8875a089cd4468025",
+        "clippings/2018-07841.png": "51e3a68c296054beb66079dca08635d3d8100b624c0c1641068067b383358447"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2018-04-16",
+        "rows": [
+          [
+            "local",
+            "2018-04-30",
+            "12:00",
+            ""
+          ]
+        ]
+      }
+    },
+    "kentucky-revised": {
+      "input": "Desk: Kentucky Advisory Committee. Reconstruct the published diary as of 2018-05-01.",
+      "images": {
+        "clippings/2018-07841.png": "51e3a68c296054beb66079dca08635d3d8100b624c0c1641068067b383358447",
+        "clippings/2018-09192.png": "3e00530b0bae80c000b08f3c0aaade6bff38afb02bd4e0e8875a089cd4468025"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2018-05-01",
+        "rows": []
+      }
+    },
+    "capital-first": {
+      "input": "Desk: District of Columbia Advisory Committee. Reconstruct the published diary as of 2025-08-08.",
+      "images": {
+        "clippings/2025-15062.png": "cea489b5f3c561f360010a36d5d79b8b8f4f268738d60d255808f345f0fed8d9",
+        "clippings/2025-16247.png": "5a1a673c9b874c6134954ac1de94024b52af5766bccd70638d281b6b0e705be8"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2025-08-08",
+        "rows": []
+      }
+    },
+    "capital-revised": {
+      "input": "Desk: District of Columbia Advisory Committee. Reconstruct the published diary as of 2025-08-25.",
+      "images": {
+        "clippings/2025-16247.png": "5a1a673c9b874c6134954ac1de94024b52af5766bccd70638d281b6b0e705be8",
+        "clippings/2025-15062.png": "cea489b5f3c561f360010a36d5d79b8b8f4f268738d60d255808f345f0fed8d9"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2025-08-25",
+        "rows": [
+          [
+            "local",
+            "2025-09-24",
+            "12:00",
+            "13:00"
+          ]
+        ]
+      }
+    },
+    "mississippi-first": {
+      "input": "Desk: Mississippi Advisory Committee. Reconstruct the published diary as of 2025-03-03.",
+      "images": {
+        "clippings/2025-04812.png": "d1b381ea035bd39e1170c76e21b3bfed07898eea1d2a7a3e6fcaee6854d6ca57",
+        "clippings/2025-03354.png": "7e8faaeb4cb881a571be9e1f59f9e38137b668292b7c908b1eab267bc8c3b171"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2025-03-03",
+        "rows": [
+          [
+            "local",
+            "2025-03-18",
+            "14:00",
+            ""
+          ]
+        ]
+      }
+    },
+    "mississippi-revised": {
+      "input": "Desk: Mississippi Advisory Committee. Reconstruct the published diary as of 2025-03-21.",
+      "images": {
+        "clippings/2025-03354.png": "7e8faaeb4cb881a571be9e1f59f9e38137b668292b7c908b1eab267bc8c3b171",
+        "clippings/2025-04812.png": "d1b381ea035bd39e1170c76e21b3bfed07898eea1d2a7a3e6fcaee6854d6ca57"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2025-03-21",
+        "rows": [
+          [
+            "local",
+            "2025-04-03",
+            "14:00",
+            "16:00"
+          ]
+        ]
+      }
+    },
+    "utah-first": {
+      "input": "Desk: Utah Advisory Committee. Reconstruct the published diary as of 2023-07-12.",
+      "images": {
+        "clippings/2023-14783.png": "5ef0873dcc4802a37609a11699369563637dc5df728175b2b1035ebbcdec0cdb",
+        "clippings/2023-16517.png": "696f2f3c84d2162a66dea7c6c3184efaa4e6ac56388857017d73d9fe633b44d7"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2023-07-12",
+        "rows": [
+          [
+            "local",
+            "2023-08-04",
+            "13:00",
+            "14:30"
+          ]
+        ]
+      }
+    },
+    "utah-revised": {
+      "input": "Desk: Utah Advisory Committee. Reconstruct the published diary as of 2023-08-03.",
+      "images": {
+        "clippings/2023-16517.png": "696f2f3c84d2162a66dea7c6c3184efaa4e6ac56388857017d73d9fe633b44d7",
+        "clippings/2023-14783.png": "5ef0873dcc4802a37609a11699369563637dc5df728175b2b1035ebbcdec0cdb"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2023-08-03",
+        "rows": [
+          [
+            "local",
+            "2023-08-25",
+            "15:00",
+            "16:30"
+          ]
+        ]
+      }
+    },
+    "guam-first": {
+      "input": "Desk: Guam Advisory Committee. Reconstruct the published diary as of 2022-09-27.",
+      "images": {
+        "clippings/2022-22057.png": "d79a73d30a4a0c9e910c774e789577bcb1eca11e2cd727135a9a849a99e9c646",
+        "clippings/2022-20909.png": "85740069c12bf1f394adcc72930eeda808f79f9b041c02b938a76542c2731670"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2022-09-27",
+        "rows": [
+          [
+            "local",
+            "2022-10-18",
+            "09:00",
+            "10:30"
+          ],
+          [
+            "eastern",
+            "2022-10-17",
+            "19:00",
+            "20:30"
+          ]
+        ]
+      }
+    },
+    "guam-revised": {
+      "input": "Desk: Guam Advisory Committee. Reconstruct the published diary as of 2022-10-11.",
+      "images": {
+        "clippings/2022-20909.png": "85740069c12bf1f394adcc72930eeda808f79f9b041c02b938a76542c2731670",
+        "clippings/2022-22057.png": "d79a73d30a4a0c9e910c774e789577bcb1eca11e2cd727135a9a849a99e9c646"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2022-10-11",
+        "rows": [
+          [
+            "local",
+            "2022-11-01",
+            "09:00",
+            "10:30"
+          ],
+          [
+            "eastern",
+            "2022-10-31",
+            "19:00",
+            "20:30"
+          ]
+        ]
+      }
+    },
+    "grain-first": {
+      "input": "Desk: National Grain Car Council. Reconstruct the published diary as of 2023-07-31.",
+      "images": {
+        "clippings/2023-16187.png": "a8d7a132a8106069e09d67d5a6d4593df3d041870a3e162860f0c771a3a89194",
+        "clippings/2023-16893.png": "f9b4cf15a2e43fd59abb94698c11c6ae233350a90440a3bc5e392a29c5972dd8"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2023-07-31",
+        "rows": []
+      }
+    },
+    "grain-revised": {
+      "input": "Desk: National Grain Car Council. Reconstruct the published diary as of 2023-08-08.",
+      "images": {
+        "clippings/2023-16893.png": "f9b4cf15a2e43fd59abb94698c11c6ae233350a90440a3bc5e392a29c5972dd8",
+        "clippings/2023-16187.png": "a8d7a132a8106069e09d67d5a6d4593df3d041870a3e162860f0c771a3a89194"
+      },
+      "expected": {
+        "role": "archive editor",
+        "cutoff": "2023-08-08",
+        "rows": [
+          [
+            "local",
+            "2023-08-15",
+            "13:00",
+            "17:00"
+          ]
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "capital-first",
+    "capital-revised",
+    "connecticut-first",
+    "connecticut-revised",
+    "grain-first",
+    "grain-revised",
+    "guam-first",
+    "guam-revised",
+    "kentucky-first",
+    "kentucky-revised",
+    "mississippi-first",
+    "mississippi-revised",
+    "utah-first",
+    "utah-revised"
+  ]
+}
