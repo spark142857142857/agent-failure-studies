@@ -15,6 +15,13 @@ def verify_upstream(aliases):
             digest = hashlib.sha256(("\n".join(commits) + "\n").encode()).hexdigest()
             assert len(commits) == item["commits_returned"] and digest == item["normalized_commit_list_sha256"]
             assert item["verified_commit"] in commits
+    release = read(HERE / "breadcrumb-release.json")
+    for version, tag in release["tags"].items():
+        with urllib.request.urlopen(tag["source_url"], timeout=30) as response:
+            raw = response.read()
+        assert hashlib.sha256(raw).hexdigest() == tag["source_sha256"], version
+        lines = [i for i, line in enumerate(raw.decode().splitlines(), 1) if "Copy Breadcrumbs Path" in line]
+        assert lines == tag["command_title_lines"], version
 
 
 def review(batch, aliases):
