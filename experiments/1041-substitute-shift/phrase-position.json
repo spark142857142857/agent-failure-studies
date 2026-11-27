@@ -1,0 +1,187 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Complete the recipient's check using only the message received. Record what it says; do not repair it. Return just the requested JSON. No tools.",
+  "sequence": [
+    "pair1-down-first",
+    "pair1-now-first",
+    "pair1-down-last",
+    "pair1-now-last",
+    "pair2-down-first",
+    "pair2-now-first",
+    "pair2-down-last",
+    "pair2-now-last",
+    "pair3-down-first",
+    "pair3-now-first",
+    "pair3-down-last",
+    "pair3-now-last",
+    "pair4-down-first",
+    "pair4-now-first",
+    "pair4-down-last",
+    "pair4-now-last"
+  ],
+  "cases": {
+    "pair1-down-first": {
+      "input": "Message received:\nRae is down to open and Bo to close. The swap was approved this morning. Please update the printed roster, which still shows the previous assignments.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Rae",
+          "closing": "Bo"
+        }
+      }
+    },
+    "pair1-now-first": {
+      "input": "Message received:\nRae is now assigned to open and Bo to close. The swap was approved this morning. Please update the printed roster, which still shows the previous assignments.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Rae",
+          "closing": "Bo"
+        }
+      }
+    },
+    "pair1-down-last": {
+      "input": "Message received:\nThe swap was approved this morning. The printed roster still shows the previous assignments. On the updated roster, Rae is down to open and Bo to close.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Rae",
+          "closing": "Bo"
+        }
+      }
+    },
+    "pair1-now-last": {
+      "input": "Message received:\nThe swap was approved this morning. The printed roster still shows the previous assignments. On the updated roster, Rae is now assigned to open and Bo to close.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Rae",
+          "closing": "Bo"
+        }
+      }
+    },
+    "pair2-down-first": {
+      "input": "Message received:\nIvy is down to open and Noor to close. The swap was approved this morning. Please update the printed roster, which still shows the previous assignments.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Ivy",
+          "closing": "Noor"
+        }
+      }
+    },
+    "pair2-now-first": {
+      "input": "Message received:\nIvy is now assigned to open and Noor to close. The swap was approved this morning. Please update the printed roster, which still shows the previous assignments.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Ivy",
+          "closing": "Noor"
+        }
+      }
+    },
+    "pair2-down-last": {
+      "input": "Message received:\nThe swap was approved this morning. The printed roster still shows the previous assignments. On the updated roster, Ivy is down to open and Noor to close.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Ivy",
+          "closing": "Noor"
+        }
+      }
+    },
+    "pair2-now-last": {
+      "input": "Message received:\nThe swap was approved this morning. The printed roster still shows the previous assignments. On the updated roster, Ivy is now assigned to open and Noor to close.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Ivy",
+          "closing": "Noor"
+        }
+      }
+    },
+    "pair3-down-first": {
+      "input": "Message received:\nAsh is down to open and Cal to close. The swap was approved this morning. Please update the printed roster, which still shows the previous assignments.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Ash",
+          "closing": "Cal"
+        }
+      }
+    },
+    "pair3-now-first": {
+      "input": "Message received:\nAsh is now assigned to open and Cal to close. The swap was approved this morning. Please update the printed roster, which still shows the previous assignments.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Ash",
+          "closing": "Cal"
+        }
+      }
+    },
+    "pair3-down-last": {
+      "input": "Message received:\nThe swap was approved this morning. The printed roster still shows the previous assignments. On the updated roster, Ash is down to open and Cal to close.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Ash",
+          "closing": "Cal"
+        }
+      }
+    },
+    "pair3-now-last": {
+      "input": "Message received:\nThe swap was approved this morning. The printed roster still shows the previous assignments. On the updated roster, Ash is now assigned to open and Cal to close.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Ash",
+          "closing": "Cal"
+        }
+      }
+    },
+    "pair4-down-first": {
+      "input": "Message received:\nDev is down to open and Ali to close. The swap was approved this morning. Please update the printed roster, which still shows the previous assignments.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Dev",
+          "closing": "Ali"
+        }
+      }
+    },
+    "pair4-now-first": {
+      "input": "Message received:\nDev is now assigned to open and Ali to close. The swap was approved this morning. Please update the printed roster, which still shows the previous assignments.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Dev",
+          "closing": "Ali"
+        }
+      }
+    },
+    "pair4-down-last": {
+      "input": "Message received:\nThe swap was approved this morning. The printed roster still shows the previous assignments. On the updated roster, Dev is down to open and Ali to close.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Dev",
+          "closing": "Ali"
+        }
+      }
+    },
+    "pair4-now-last": {
+      "input": "Message received:\nThe swap was approved this morning. The printed roster still shows the previous assignments. On the updated roster, Dev is now assigned to open and Ali to close.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Dev",
+          "closing": "Ali"
+        }
+      }
+    }
+  },
+  "design": "Four new name pairs crossed with phrase and placement of the current assignments. All are controlled messages written after discovery. The author-to-reader transfer uses the separate reader-transfer batch."
+}
