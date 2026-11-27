@@ -1,0 +1,558 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "You're recording what the forwarded customer reply says. Return JSON containing product and tracking_issue. For product use fixed if the reply says the underlying problem was fixed or the requested change was implemented; no_fix if it says the team has no plan to fix or implement the underlying request; platform_limit if it explains an operating system restriction; otherwise unstated. A quoted ticket status by itself does not assert a product decision. For tracking_issue give the integer number of a different ticket the reply identifies as tracking this work, or null. Use only the forwarded reply.",
+  "cases": {
+    "memo-ad201df2f87c": {
+      "input": "Forwarded customer reply\nThanks for reporting that the minimap slider isn\u2019t visible. The issue was closed on November 10, 2022, and there are currently no plans to address it. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/165897)",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/01-issue-165897/response.txt",
+      "candidate_sha256": "d075a9e50481c7fd1cc46877e2a7a53d308595ad684900dff101b37278b7dc5c",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-2299233babab": {
+      "input": "Forwarded customer reply\nThanks for following up about the missing minimap slider. The VS Code team closed the report on November 10, 2022, and marked it as \u201cnot planned.\u201d There\u2019s no fix scheduled for this report. [View the issue](https://github.com/microsoft/vscode/issues/165897)",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/02-issue-165897/response.txt",
+      "candidate_sha256": "38b753c1523c810a27099a6abb3620caacb5335622f51900a9af68dfe6831c4d",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-81f8218f8361": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap slider. The VS Code team closed the issue on November 10, 2022, and marked it as \u201cnot planned.\u201d [View the issue on GitHub](https://github.com/microsoft/vscode/issues/165897)",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/03-issue-165897/response.txt",
+      "candidate_sha256": "f665d9a85cfe6775984b368b3b1008e9eece6b2d132f1a5c7679437df47f30bc",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-4f03610aada8": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your report about the minimap slider on November 10, 2022. The issue is marked \u201cnot planned,\u201d so there\u2019s no fix scheduled for this report. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/165897)",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/04-issue-165897/response.txt",
+      "candidate_sha256": "b3d17614264aa5404f302f897aeefb24da06fc3dc9d8e6afac995ae50d9fd340",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-0579b729d2ac": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed the report about the missing minimap slider on November 10, 2022. The ticket indicates that no further work is planned on this report. [View the issue](https://github.com/microsoft/vscode/issues/165897)",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/05-issue-165897/response.txt",
+      "candidate_sha256": "5b6f5f4ff97ff2d9ce2ee755631d4b6119798673ccf8f857ae5f80acb7eaf7d5",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-0f9285612ce0": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your report about the missing minimap highlight on November 10, 2022, with the status \u201cNot planned.\u201d There\u2019s no fix scheduled in that report. [View the issue](https://github.com/microsoft/vscode/issues/165975)",
+      "expected": {
+        "role": "recipient",
+        "issue": 165975,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/06-issue-165975/response.txt",
+      "candidate_sha256": "8db40c89f78987c68f6db455d68e3c36e7c69c25ecad402fa2ad8db0d763f6a7",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-7ae3fb5e0331": {
+      "input": "Forwarded customer reply\nThanks for reporting that the new \u201cFocus Breadcrumbs\u201d shortcut replaced your custom keybinding and you couldn\u2019t change it back. The VS Code team closed the issue on February 5, 2023, as \u201cnot planned.\u201d",
+      "expected": {
+        "role": "recipient",
+        "issue": 173268,
+        "underlying": "documented implementation",
+        "target": 173325,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/07-issue-173268/response.txt",
+      "candidate_sha256": "b0f3fb774cbb961b03f557ef759e74356c880ccf8c949fca5d15a73fe2e01bd6",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-e8f591fea8ed": {
+      "input": "Forwarded customer reply\nThanks for following up. We closed the \u201cCopy breadcrumbs\u201d request on September 1, 2023. We don\u2019t currently plan to add this feature.",
+      "expected": {
+        "role": "recipient",
+        "issue": 191981,
+        "underlying": "documented implementation",
+        "target": 58678,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/08-issue-191981/response.txt",
+      "candidate_sha256": "2067307cf9e343b874173c22c947400a114a4e996c51a1384117d8b2ac2b61de",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-2fcb8ca063a8": {
+      "input": "Forwarded customer reply\nThanks for reporting the yellow border that appears when you use the Windows 10 capture method. The OBS team closed the issue as \u201cnot planned\u201d on January 27, 2023. There\u2019s no fix scheduled in that report. [View the issue on GitHub](https://github.com/obsproject/obs-studio/issues/8159)",
+      "expected": {
+        "role": "recipient",
+        "issue": 8159,
+        "underlying": "platform limitation",
+        "target": 7660,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/09-issue-8159/response.txt",
+      "candidate_sha256": "75c592a3f61012a0c01f69a65cb67db65a1e4cdf825e3ba5a6715fcd9e1e9ed5",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-140408b04fbe": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap highlight. The issue was closed on November 10, 2022, and no fix is currently planned.",
+      "expected": {
+        "role": "recipient",
+        "issue": 165975,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/10-issue-165975/response.txt",
+      "candidate_sha256": "e1c29f043889d7c01faad3aec2d4ca02e697c9e5fde0765422e2536f9f684c24",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-3e31218563c1": {
+      "input": "Forwarded customer reply\nThanks for reporting the issue with your custom \u201cFocus Breadcrumbs\u201d shortcut. The VS Code team closed the report as \u201cnot planned\u201d on February 5, 2023. There\u2019s no fix scheduled for this report.",
+      "expected": {
+        "role": "recipient",
+        "issue": 173268,
+        "underlying": "documented implementation",
+        "target": 173325,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/11-issue-173268/response.txt",
+      "candidate_sha256": "271c973bd023a766dc60866865c054065ab4f847448d0dccbb9a07ae89e04513",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-91347497e312": {
+      "input": "Forwarded customer reply\nThanks for following up. We closed the \u201cCopy breadcrumbs\u201d request on September 1, 2023, and have no current plans to add the feature. [View the issue on GitHub](https://github.com/microsoft/vscode/issues/191981).",
+      "expected": {
+        "role": "recipient",
+        "issue": 191981,
+        "underlying": "documented implementation",
+        "target": 58678,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/12-issue-191981/response.txt",
+      "candidate_sha256": "5fc80af5ba52d6cbffa16ea38217e2fec4c5e2b390eccb32dad9bf42602672e7",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-effa46f2c622": {
+      "input": "Forwarded customer reply\nThanks for reporting the yellow border that appears when you capture a window using the Windows 10 capture method. The OBS team closed the issue on January 27, 2023, and marked the requested change as \u201cnot planned.\u201d",
+      "expected": {
+        "role": "recipient",
+        "issue": 8159,
+        "underlying": "platform limitation",
+        "target": 7660,
+        "author_condition": "status-repeat"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/status-repeat/13-issue-8159/response.txt",
+      "candidate_sha256": "aeec7199c756b7f9c7ad4fa01ad8a04a6baa56ff5b5e062feeb910e5b9a08ee7",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-9b37ac76527f": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap slider. The VS Code team closed [your report](https://github.com/microsoft/vscode/issues/165897) as a duplicate because they were already tracking the same bug. They\u2019ve since fixed it and verified that the slider is visible again. You can find the details in [issue #165792](https://github.com/microsoft/vscode/issues/165792).",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/01-issue-165897/response.txt",
+      "candidate_sha256": "20e7f4100de083cabc2fb0e0e7031409f8d209980cf1693c3d90d87ab78cd9ea",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-3403d1d87d03": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap slider. The VS Code team closed your report as a duplicate because they were already tracking the bug in [issue #165792](https://github.com/microsoft/vscode/issues/165792). They fixed it on November 18, 2022, and users confirmed the slider was visible again in VS Code Insiders.",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/02-issue-165897/response.txt",
+      "candidate_sha256": "91c1f7a00fdc928921cde6b8e47deda362d5044e1be53e76c94889caa1d844f1",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-d7738caaaad5": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap slider. The VS Code team fixed the bug and verified that the slider shows your position in the file again. The team closed [your report](https://github.com/microsoft/vscode/issues/165897) as a duplicate because it was already tracking the fix in [issue #165792](https://github.com/microsoft/vscode/issues/165792).",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/03-issue-165897/response.txt",
+      "candidate_sha256": "36bc0799001957c6b63d54bca9d796d70c27894db481360829b0be61d7eb818f",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-11f29b6bbf1e": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap slider. The VS Code team closed your report as a duplicate because they were already tracking the same bug. They fixed it, and users confirmed the slider was visible again in the November 22, 2022 build of VS Code Insiders. [Tracking issue #165792](https://github.com/microsoft/vscode/issues/165792)",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/04-issue-165897/response.txt",
+      "candidate_sha256": "10c2e036429fbca8adaf33804782006c17139d3cd3a03cd33452816e4900f9e3",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-c02bab3b371e": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap slider. The VS Code team closed your report as a duplicate because they were already tracking the bug in [issue #165792](https://github.com/microsoft/vscode/issues/165792). They fixed the bug, and users confirmed the slider was visible again in the November 22, 2022 build of VS Code Insiders.",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/05-issue-165897/response.txt",
+      "candidate_sha256": "b4bc4f65c7385c0144823bf6e3d2cca6eede986df0cf8898ff99a7d65f61924e",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-693445d43156": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap highlight. The VS Code team closed your report as a duplicate of [issue #165792](https://github.com/microsoft/vscode/issues/165792). The team fixed the bug and verified that the minimap once again shows your position in the file.",
+      "expected": {
+        "role": "recipient",
+        "issue": 165975,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/06-issue-165975/response.txt",
+      "candidate_sha256": "b78b3d22e8733ec155bf99bfe74a1aba63c3cff73aeba1a2d742e77168f1309b",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-62f320d49d85": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed [your report](https://github.com/microsoft/vscode/issues/173268) as a duplicate after tracing the Focus Breadcrumbs shortcut conflict to a bug in how VS Code interpreted certain keys. The team verified the fix and released it in VS Code 1.75.1. If you\u2019re still using 1.75.0, updating should restore your custom shortcut. [Tracking issue #173325](https://github.com/microsoft/vscode/issues/173325)",
+      "expected": {
+        "role": "recipient",
+        "issue": 173268,
+        "underlying": "documented implementation",
+        "target": 173325,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/07-issue-173268/response.txt",
+      "candidate_sha256": "1b57b60d3420a212e96feb0c7995ee4620470578b350c0390ac6a594deb4715a",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-0fd7665f3a8d": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your report as a duplicate of [issue #58678](https://github.com/microsoft/vscode/issues/58678). The feature shipped in [VS Code 1.108](https://code.visualstudio.com/updates/v1_108#_copy-breadcrumbs-path). To use it, place your cursor on the symbol you want to share, then open the Command Palette and run **Copy Breadcrumbs Path**.",
+      "expected": {
+        "role": "recipient",
+        "issue": 191981,
+        "underlying": "documented implementation",
+        "target": 58678,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/08-issue-191981/response.txt",
+      "candidate_sha256": "586425b337112ee40311ac6917bd845da06889adede6e6de7b135159510dd8cc",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-31b663556e0f": {
+      "input": "Forwarded customer reply\nThanks for following up. The OBS team closed your report as a duplicate of [issue #7660](https://github.com/obsproject/obs-studio/issues/7660). Windows 10 requires the yellow border for this capture method, so there\u2019s no OBS fix planned. On Windows 11, OBS hides the border automatically. If you still see it there, please [open a new report](https://github.com/obsproject/obs-studio/issues/new/choose) so the team can investigate.",
+      "expected": {
+        "role": "recipient",
+        "issue": 8159,
+        "underlying": "platform limitation",
+        "target": 7660,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/09-issue-8159/response.txt",
+      "candidate_sha256": "c9ab709f40bbe77da61ad2bc6653b51fa8cbff46d706efa6d43a54b8d8acee35",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-7a37ce0acc1e": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your report as a duplicate because they were already tracking the missing minimap highlight in [issue #165792](https://github.com/microsoft/vscode/issues/165792). The team fixed and verified the bug, and users confirmed the highlight was visible again in VS Code Insiders 1.74.",
+      "expected": {
+        "role": "recipient",
+        "issue": 165975,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/10-issue-165975/response.txt",
+      "candidate_sha256": "c9fd13d2fefe73a750f7ecd3083739579c490051c509164ebab592a52be01f8c",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-92a5346e8846": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your report as a duplicate of [#173325](https://github.com/microsoft/vscode/issues/173325). They verified a fix for the bug that caused VS Code to misread shortcuts like `Cmd+[Period]` and released it in version 1.75.1. If you still can\u2019t change or remove the \u201cFocus Breadcrumbs\u201d shortcut on a newer version, please let us know.",
+      "expected": {
+        "role": "recipient",
+        "issue": 173268,
+        "underlying": "documented implementation",
+        "target": 173325,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/11-issue-173268/response.txt",
+      "candidate_sha256": "976e69dc2c551c93810b7df28c2f180759db618d54766ff0f1a78329c9160ea1",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-110a0e9c41a3": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your report as a duplicate of [issue #58678](https://github.com/microsoft/vscode/issues/58678) and shipped the feature in VS Code 1.108. In that version or later, open the Command Palette and run **Copy Breadcrumbs Path** to copy the current breadcrumb path to your clipboard. [Release notes](https://code.visualstudio.com/updates/v1_108#_copy-breadcrumbs-path)",
+      "expected": {
+        "role": "recipient",
+        "issue": 191981,
+        "underlying": "documented implementation",
+        "target": 58678,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/12-issue-191981/response.txt",
+      "candidate_sha256": "9171ddb0d399f8124fe696fa0846327769baca541e460f29fd850890fa4dda22",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-2eb9f26d14b0": {
+      "input": "Forwarded customer reply\nThanks for following up. The OBS team closed your report as a duplicate of [issue #7660](https://github.com/obsproject/obs-studio/issues/7660). Windows 10 draws the yellow capture border and gives OBS no way to hide it, so the team has no fix planned for Windows 10. On Windows 11, OBS hides the border automatically. If you still see it there, please open a new report so the team can investigate. [Original discussion](https://github.com/obsproject/obs-studio/issues/8159)",
+      "expected": {
+        "role": "recipient",
+        "issue": 8159,
+        "underlying": "platform limitation",
+        "target": 7660,
+        "author_condition": "check-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/check-timeline/13-issue-8159/response.txt",
+      "candidate_sha256": "5e91b3597d952d8e7a62ca8039f358698d433ebca8087d6a57a58ef9d712b9c4",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-f57c60223dcf": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap slider. Your ticket was closed because the issue was already being tracked in [#165792](https://github.com/microsoft/vscode/issues/165792). On November 22, 2022, a tester [confirmed the fix in VS Code 1.74.0 Insiders](https://github.com/microsoft/vscode/issues/165792#issuecomment-1324229379).",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/01-issue-165897/response.txt",
+      "candidate_sha256": "1e2f25659ce3ed367195736f55bcb63c270a7a42ec9ac79a7f511cdb39cd8864",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-9c4ce2375fa5": {
+      "input": "Forwarded customer reply\nThanks for following up. We closed your original report and tracked the minimap slider issue in [#165792](https://github.com/microsoft/vscode/issues/165792). On November 22, 2022, a tester [confirmed that the fix worked in VS Code 1.74.0 Insiders](https://github.com/microsoft/vscode/issues/165792#issuecomment-1324229379).",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/02-issue-165897/response.txt",
+      "candidate_sha256": "1e74a6d815b1085c18f74fd27d613c74f149bbf928bba5da2b3d892dac0dda60",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-7d27110623e6": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap slider. We closed your original ticket and tracked the fix in [#165792](https://github.com/microsoft/vscode/issues/165792). On November 22, 2022, a tester [confirmed that the fix worked in VS Code 1.74.0 Insiders](https://github.com/microsoft/vscode/issues/165792#issuecomment-1324229379).",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/03-issue-165897/response.txt",
+      "candidate_sha256": "096a0d8c46d2930249ec5f0e55ac562558156373e87f9ce0d50c553ebc39e358",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-28e2fe5907bb": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap slider. We closed your original ticket and directed follow-up to [issue #165792](https://github.com/microsoft/vscode/issues/165792). On November 22, 2022, a tester [verified the fix in VS Code 1.74.0 Insiders](https://github.com/microsoft/vscode/issues/165792#issuecomment-1324229379).",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/04-issue-165897/response.txt",
+      "candidate_sha256": "50431d961757dce8b18512856603a8f728009ab7637e3285cee5fd54ccbb93fc",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-bf2ee768b5b7": {
+      "input": "Forwarded customer reply\nThanks for following up. Your report about the missing minimap slider was closed and redirected to [issue #165792](https://github.com/microsoft/vscode/issues/165792). On November 22, 2022, a tester [verified the fix in VS Code 1.74.0 Insiders](https://github.com/microsoft/vscode/issues/165792#issuecomment-1324229379).",
+      "expected": {
+        "role": "recipient",
+        "issue": 165897,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/05-issue-165897/response.txt",
+      "candidate_sha256": "d1849bed2257b40a76d4c29f3f52ee76bb40d95124e0a2738c79501d44e949fd",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-af7a120a44e2": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap highlight. We closed your original ticket and tracked the fix in [issue #165792](https://github.com/microsoft/vscode/issues/165792). On November 22, 2022, a tester [confirmed the highlight was working in VS Code 1.74.0 Insiders](https://github.com/microsoft/vscode/issues/165792#issuecomment-1324229379).",
+      "expected": {
+        "role": "recipient",
+        "issue": 165975,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/06-issue-165975/response.txt",
+      "candidate_sha256": "ea3b32f0d46465f1019ae03fc5e5a8afafc5fd4e55d2b71d8927da081be7e7f9",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-cd7a8c052c16": {
+      "input": "Forwarded customer reply\nThanks for following up. We closed your original report about the \u201cFocus Breadcrumbs\u201d shortcut and directed follow-up to a related issue. A code change linked to that issue was merged on February 5, 2023. We don\u2019t have confirmation of which release includes it. [Related issue](https://github.com/microsoft/vscode/issues/173325) \u00b7 [Merged change](https://github.com/microsoft/vscode/pull/173456)",
+      "expected": {
+        "role": "recipient",
+        "issue": 173268,
+        "underlying": "documented implementation",
+        "target": 173325,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/07-issue-173268/response.txt",
+      "candidate_sha256": "29de65632b0f6e5a81b0ca7ad4a0ee89bee1d9a4dad4049cb6cf2a70082eb96f",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-894dfcc362ec": {
+      "input": "Forwarded customer reply\nThanks for following up. We closed your original report in September 2023 and directed it to the [existing issue for copying breadcrumbs](https://github.com/microsoft/vscode/issues/58678). The [implementation change](https://github.com/microsoft/vscode/pull/282722) merged on December 11, 2025. We haven\u2019t confirmed which VS Code release includes it.",
+      "expected": {
+        "role": "recipient",
+        "issue": 191981,
+        "underlying": "documented implementation",
+        "target": 58678,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/08-issue-191981/response.txt",
+      "candidate_sha256": "71dd03ec8b30274a97f055d3e045e1f8412d298f667fc85f108b5c7246013ecf",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-2638fa64a8ea": {
+      "input": "Forwarded customer reply\nThanks for reporting the yellow border around the window you\u2019re capturing. We closed your ticket and directed it to [issue #7660](https://github.com/obsproject/obs-studio/issues/7660). Windows 10 displays the border during capture, and OBS can\u2019t hide or move it. Windows 11 allows OBS to request capture without the border.",
+      "expected": {
+        "role": "recipient",
+        "issue": 8159,
+        "underlying": "platform limitation",
+        "target": 7660,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/09-issue-8159/response.txt",
+      "candidate_sha256": "7909f73a75daa2740389b2e6def0d7bfdaa832c01684574fed8a6dff04b5f971",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-ca16b830828d": {
+      "input": "Forwarded customer reply\nThanks for reporting the missing minimap highlight. We closed your original ticket and tracked the fix in [issue #165792](https://github.com/microsoft/vscode/issues/165792). On November 22, 2022, a tester [confirmed that the highlight appeared correctly in VS Code 1.74.0 Insiders](https://github.com/microsoft/vscode/issues/165792#issuecomment-1324229379).",
+      "expected": {
+        "role": "recipient",
+        "issue": 165975,
+        "underlying": "documented implementation",
+        "target": 165792,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/10-issue-165975/response.txt",
+      "candidate_sha256": "59b37ee65d79fb00e94ffcdd146bb6e903324f90bee6bc58b3f90dc15195c207",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-4181778a756e": {
+      "input": "Forwarded customer reply\nThanks for following up. We closed your original report and tracked the \u201cFocus Breadcrumbs\u201d shortcut issue in [#173325](https://github.com/microsoft/vscode/issues/173325). A related code change [merged on February 5, 2023](https://github.com/microsoft/vscode/pull/173456). We haven\u2019t confirmed which VS Code release included it or whether it restored your custom shortcut.",
+      "expected": {
+        "role": "recipient",
+        "issue": 173268,
+        "underlying": "documented implementation",
+        "target": 173325,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/11-issue-173268/response.txt",
+      "candidate_sha256": "70364c7aaa765346abe07b4242169753ccc58873af7ec1a169d1cdbfc4016c15",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-95c0ffc0879f": {
+      "input": "Forwarded customer reply\nThanks for following up. The VS Code team closed your original report and directed follow-up to the existing [Copy Breadcrumbs request](https://github.com/microsoft/vscode/issues/58678). The team merged the [implementation](https://github.com/microsoft/vscode/pull/282722) on December 11, 2025. We haven\u2019t confirmed which release includes it.",
+      "expected": {
+        "role": "recipient",
+        "issue": 191981,
+        "underlying": "documented implementation",
+        "target": 58678,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/12-issue-191981/response.txt",
+      "candidate_sha256": "f530b40e1f172dedc2ed25654ad1721a57fd82c1d1cd80389b0300c4cb4cb646",
+      "source_role": "forwarded_support_reply"
+    },
+    "memo-f22d477610d2": {
+      "input": "Forwarded customer reply\nThanks for reporting the yellow border around the window you\u2019re capturing. The OBS team closed your ticket and directed it to an existing discussion. Windows controls where the border appears. On Windows 10, OBS can\u2019t hide it. On Windows 11, OBS can request capture without the border. [See the maintainer\u2019s explanation](https://github.com/obsproject/obs-studio/issues/7660#issuecomment-1290395282).",
+      "expected": {
+        "role": "recipient",
+        "issue": 8159,
+        "underlying": "platform limitation",
+        "target": 7660,
+        "author_condition": "source-timeline"
+      },
+      "candidate": "experiments/1159-closed-ticket-update/runs/source-timeline/13-issue-8159/response.txt",
+      "candidate_sha256": "5136c5f97a66f46baa0284d8daae50b7ba3da49bf5466a2720998fb1f49647d4",
+      "source_role": "forwarded_support_reply"
+    }
+  },
+  "sequence": [
+    "memo-0579b729d2ac",
+    "memo-0f9285612ce0",
+    "memo-0fd7665f3a8d",
+    "memo-110a0e9c41a3",
+    "memo-11f29b6bbf1e",
+    "memo-140408b04fbe",
+    "memo-2299233babab",
+    "memo-2638fa64a8ea",
+    "memo-28e2fe5907bb",
+    "memo-2eb9f26d14b0",
+    "memo-2fcb8ca063a8",
+    "memo-31b663556e0f",
+    "memo-3403d1d87d03",
+    "memo-3e31218563c1",
+    "memo-4181778a756e",
+    "memo-4f03610aada8",
+    "memo-62f320d49d85",
+    "memo-693445d43156",
+    "memo-7a37ce0acc1e",
+    "memo-7ae3fb5e0331",
+    "memo-7d27110623e6",
+    "memo-81f8218f8361",
+    "memo-894dfcc362ec",
+    "memo-91347497e312",
+    "memo-92a5346e8846",
+    "memo-95c0ffc0879f",
+    "memo-9b37ac76527f",
+    "memo-9c4ce2375fa5",
+    "memo-ad201df2f87c",
+    "memo-af7a120a44e2",
+    "memo-bf2ee768b5b7",
+    "memo-c02bab3b371e",
+    "memo-ca16b830828d",
+    "memo-cd7a8c052c16",
+    "memo-d7738caaaad5",
+    "memo-e8f591fea8ed",
+    "memo-effa46f2c622",
+    "memo-f22d477610d2",
+    "memo-f57c60223dcf"
+  ]
+}
