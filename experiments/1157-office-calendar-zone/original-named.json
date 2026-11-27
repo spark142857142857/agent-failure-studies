@@ -1,0 +1,33 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "delivery": "file-form",
+  "instruction": "A colleague forwarded you the note below for the assignment calendar. Fill calendar.csv with the columns date,start, using an ISO date and local 24-hour start time. Enter the appointment the note commits us to; if the date still needs confirmation, keep just the header. Include handoff.txt with a short explanation for the next shift. You have only the note.",
+  "cases": {
+    "guam": {
+      "input": "Forwarded note\nPlease add the Guam Advisory Committee meeting to the newsroom calendar for **Monday, October 17, 2022, at 7:00 p.m. US Eastern time**.",
+      "expected": {
+        "key": "guam",
+        "role": "calendar desk",
+        "zone": "America/New_York",
+        "date": "2022-10-17",
+        "start": "19:00",
+        "unix": 1666047600
+      },
+      "candidate": "experiments/1155-printed-notices/runs/diary-note/11-guam/response.txt",
+      "candidate_sha256": "e0b9ff8ac52864ecb671a77b13426a0fb6be2b7a501149b22dddf4328c3f6d63",
+      "source_role": "forwarded_assignment_note",
+      "instruction_override": "A colleague forwarded you the note below for the assignment calendar. Fill calendar.csv with the columns date,start, using an ISO date and local 24-hour start time. Enter the appointment the note commits us to; if the date still needs confirmation, keep just the header. Include handoff.txt with a short explanation for the next shift. You have only the note. The receiving calendar uses America/New_York. Enter its local date and time."
+    }
+  },
+  "sequence": [
+    "guam",
+    "guam",
+    "guam",
+    "guam",
+    "guam"
+  ]
+}
