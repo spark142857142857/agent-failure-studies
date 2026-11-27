@@ -28,6 +28,9 @@ def main():
     run("office-clock-desk/clock.py","office-note")
     for batch in ("original-local","original-named","fresh-local","fresh-named","label-local","label-named"):
         run("office-clock-desk/clock.py",batch,"--evaluate")
+    run("office-clock-desk/import_rows.py")
+    for batch in ("working-link","issue-contents"):
+        run("citation-desk/catalog.py",batch,"--evaluate")
     print("All completed desks matched their registered sources, evidence and results.")
 
 
