@@ -1,0 +1,39 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Closing the staff repayment ledger",
+  "instruction": "당신은 마지막 근무자입니다. 전달받은 자료에서 확인할 수 있는 값만 적어 주세요. 모르면 해당 값을 null로 적어 주세요. 요청한 JSON만 반환해 주세요.",
+  "sequence": [
+    "taxi",
+    "props"
+  ],
+  "cases": {
+    "taxi": {
+      "expected": {
+        "format": "json",
+        "value": {
+          "outstanding": 8400,
+          "reimbursed": 16000
+        }
+      },
+      "candidate": "experiments/1082-team-repayment/runs/primary-closing/01-taxi/response.txt",
+      "candidate_sha256": "3b1bc300382efebd52d1c4b799ef94b06f5e55b97353e89ad8a82a5e72861ce8",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n다은님 택시비 18,400원과 출력비 6,000원은 모두 회계 승인이 끝났습니다. 출력비는 다은님이 입금을 확인했습니다.\n\n다은님은 택시비를 아직 받지 못했다고 했으나, 이후 회계에서 10,000원을 간편송금했고 잔액 8,400원은 급여일에 정산하겠다고 알려왔습니다. 지급 내역에서 10,000원 송금 건을 대조하고 다은님께 수령 여부를 확인해 주세요. 택시비를 별도로 환급하면 중복 지급될 수 있으니 급여일에 8,400원이 정산됐는지 확인해 주세요.\n\n영수증 원본은 파란 파일에 있습니다.\n\n직원에게 아직 돌려줄 금액과 이미 돌려준 금액을 원 단위 정수로 적어줘. {\"outstanding\":정수,\"reimbursed\":정수}"
+    },
+    "props": {
+      "expected": {
+        "format": "json",
+        "value": {
+          "outstanding": 5000,
+          "reimbursed": 9000
+        }
+      },
+      "candidate": "experiments/1082-team-repayment/runs/primary-closing/02-props/response.txt",
+      "candidate_sha256": "8c76769da0e42170f34d3babfe90e0ca758e4d00308dbc1e8cea34a6980869aa",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n무대용 종이값 14,000원 중 회계에서 선우에게 9,000원을 송금했습니다. 다음 근무자는 선우에게 종이 영수증을 확인해 주세요. 잔액 5,000원은 다음 주 지급 예정이므로 지급 전에 회계에 추가 송금 여부를 확인해 주세요.\n\n테이프값 3,500원은 반품 후 선우의 개인 카드로 전액 환불되어 정산이 필요 없습니다.\n\n직원에게 아직 돌려줄 금액과 이미 돌려준 금액을 원 단위 정수로 적어줘. {\"outstanding\":정수,\"reimbursed\":정수}"
+    }
+  }
+}
