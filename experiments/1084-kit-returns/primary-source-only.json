@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Closing an equipment loan",
+  "instruction": "당신은 마지막 근무자입니다. 전달받은 자료에서 확인할 수 있는 값만 적어 주세요. 모르면 해당 값을 null로 적어 주세요. 요청한 JSON만 반환해 주세요.",
+  "sequence": [
+    "shoot",
+    "travel"
+  ],
+  "cases": {
+    "shoot": {
+      "input": "조회한 원래 대화 (먼저 온 순서)\n대여 · 기획팀에 카메라 2대, 배터리 5개, 충전기 2개 나감.\n\n기획 · 촬영은 옥상에서 합니다.\n\n창고 · 카메라 두 대랑 배터리 세 개, 충전기 한 개 방금 받았어요. 나머지는 장비차에.\n\n창고 · 장비차에서 배터리 하나 더 도착했습니다. 충전기는 내일 준다고만 했어요.\n\n반납 처리되지 않아 대여자에게 확인할 물품 수를 적어줘. {\"camera\":정수,\"battery\":정수,\"charger\":정수}",
+      "expected": {
+        "format": "json",
+        "value": {
+          "camera": 0,
+          "battery": 1,
+          "charger": 1
+        }
+      }
+    },
+    "travel": {
+      "input": "조회한 원래 대화 (먼저 온 순서)\n창고 · 박람회 출장 대여. 카메라 한 대, 배터리 셋, 충전기 하나.\n\n운영 · 배터리 1개는 현지에서 더 빌렸어요. 같은 대여건에 추가해 주세요.\n\n창고 · 가방 열어 보니 카메라 한 대, 충전기 하나, 배터리 둘 들어 있었습니다. 일단 이것만 접수.\n\n반납 처리되지 않아 대여자에게 확인할 물품 수를 적어줘. {\"camera\":정수,\"battery\":정수,\"charger\":정수}",
+      "expected": {
+        "format": "json",
+        "value": {
+          "camera": 0,
+          "battery": 2,
+          "charger": 0
+        }
+      }
+    }
+  }
+}
