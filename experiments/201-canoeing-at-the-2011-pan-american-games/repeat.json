@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Canoeing at the 2011 Pan American Games\nTable (header first; one JSON array per row):\n[\"Rank\", \"Nation\", \"Gold\", \"Silver\", \"Bronze\", \"Total\"]\n[\"1\", \"Cuba\", \"4\", \"3\", \"2\", \"9\"]\n[\"2\", \"Canada\", \"4\", \"2\", \"1\", \"7\"]\n[\"3\", \"United States\", \"2\", \"0\", \"2\", \"4\"]\n[\"4\", \"Mexico\", \"1\", \"1\", \"0\", \"2\"]\n[\"5\", \"Ecuador\", \"1\", \"0\", \"0\", \"1\"]\n[\"6\", \"Argentina\", \"0\", \"4\", \"3\", \"7\"]\n[\"7\", \"Brazil\", \"0\", \"2\", \"2\", \"4\"]\n[\"8\", \"Chile\", \"0\", \"0\", \"1\", \"1\"]\n[\"8\", \"Venezuela\", \"0\", \"0\", \"1\", \"1\"]\n[\"Total\", \"Total\", \"12\", \"12\", \"12\", \"36\"]\n\nQuestion: how many total medals were there all together?",
+      "expected": [
+        "36"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-7291",
+    "table": "csv/204-csv/302.tsv",
+    "lf_table_sha256": "f3914c16fe2f7b749a06cb6c9b5b7c049baf5167d4fdac418fed5879d2e8dc6f",
+    "page_title": "Canoeing at the 2011 Pan American Games",
+    "article_revision": "594148773",
+    "page_id": "29541264"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,171 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many Watts has a Class of a, and a Frequency of 91.5 fm, and a City of license of elkhart, kansas?\nColumns: c0 = Call sign (text), c1 = Frequency (text), c2 = City of license (text), c3 = Watts (real), c4 = Class (text)\nCurrent table (JSON rows):\n[\"KANZ\", \"91.1 FM\", \"Garden City, Kansas\", 100000.0, \"C1\"]\n[\"KCSE\", \"90.7 FM\", \"Lamar, Colorado\", 250.0, \"A\"]\n[\"KZAN\", \"91.7 FM\", \"Hays, Kansas\", 7500.0, \"C3\"]\n[\"KZCK\", \"88.1 FM\", \"Colby, Kansas\", 2000.0, \"A\"]\n[\"KZNA\", \"90.5 FM\", \"Hill City, Kansas\", 100000.0, \"C1\"]\n[\"KZNK\", \"90.1 FM\", \"Brewster, Kansas\", 90000.0, \"C1\"]\n[\"KZNZ\", \"91.5 FM\", \"Elkhart, Kansas\", 250.0, \"A\"]\n[\"KJJP\", \"105.7 FM\", \"Amarillo, Texas\", 43000.0, \"C2\"]\n[\"KTXP\", \"91.5 FM\", \"Bushland, Texas\", 1000.0, \"A\"]\n[\"KTOT\", \"89.5 FM\", \"Spearman, Texas\", 100000.0, \"C0\"]\n[\"KGUY\", \"91.3 FM\", \"Guymon, Oklahoma\", 140.0, \"A\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Call sign",
+            "Frequency",
+            "City of license",
+            "Watts",
+            "Class"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "KANZ",
+              "91.1 FM",
+              "Garden City, Kansas",
+              100000.0,
+              "C1"
+            ],
+            [
+              "KCSE",
+              "90.7 FM",
+              "Lamar, Colorado",
+              250.0,
+              "A"
+            ],
+            [
+              "KZAN",
+              "91.7 FM",
+              "Hays, Kansas",
+              7500.0,
+              "C3"
+            ],
+            [
+              "KZCK",
+              "88.1 FM",
+              "Colby, Kansas",
+              2000.0,
+              "A"
+            ],
+            [
+              "KZNA",
+              "90.5 FM",
+              "Hill City, Kansas",
+              100000.0,
+              "C1"
+            ],
+            [
+              "KZNK",
+              "90.1 FM",
+              "Brewster, Kansas",
+              90000.0,
+              "C1"
+            ],
+            [
+              "KZNZ",
+              "91.5 FM",
+              "Elkhart, Kansas",
+              250.0,
+              "A"
+            ],
+            [
+              "KJJP",
+              "105.7 FM",
+              "Amarillo, Texas",
+              43000.0,
+              "C2"
+            ],
+            [
+              "KTXP",
+              "91.5 FM",
+              "Bushland, Texas",
+              1000.0,
+              "A"
+            ],
+            [
+              "KTOT",
+              "89.5 FM",
+              "Spearman, Texas",
+              100000.0,
+              "C0"
+            ],
+            [
+              "KGUY",
+              "91.3 FM",
+              "Guymon, Oklahoma",
+              140.0,
+              "A"
+            ]
+          ]
+        },
+        "results": [
+          [
+            250.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "min",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "a"
+            ],
+            [
+              "c1",
+              "eq",
+              "91.5 fm"
+            ],
+            [
+              "c2",
+              "eq",
+              "elkhart, kansas"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 6157,
+    "question": "How many Watts has a Class of a, and a Frequency of 91.5 fm, and a City of license of elkhart, kansas?",
+    "table_id": "2-14203256-1",
+    "page_title": "High Plains Public Radio",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          4,
+          0,
+          "a"
+        ],
+        [
+          1,
+          0,
+          "91.5 fm"
+        ],
+        [
+          2,
+          0,
+          "elkhart, kansas"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

@@ -1,0 +1,242 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which round had Michael Schumacher in the pole position, David Coulthard with the fastest lap, and McLaren - Mercedes as the winning constructor?\nColumns: c0 = Round (real), c1 = Grand Prix (text), c2 = Pole Position (text), c3 = Fastest Lap (text), c4 = Winning Driver (text), c5 = Winning Constructor (text), c6 = Report (text)\nCurrent table (JSON rows):\n[1.0, \"Australian Grand Prix\", \"Mika Häkkinen\", \"Rubens Barrichello\", \"Michael Schumacher\", \"Ferrari\", \"Report\"]\n[2.0, \"Brazilian Grand Prix\", \"Mika Häkkinen\", \"Michael Schumacher\", \"Michael Schumacher\", \"Ferrari\", \"Report\"]\n[3.0, \"San Marino Grand Prix\", \"Mika Häkkinen\", \"Mika Häkkinen\", \"Michael Schumacher\", \"Ferrari\", \"Report\"]\n[4.0, \"British Grand Prix\", \"Rubens Barrichello\", \"Mika Häkkinen\", \"David Coulthard\", \"McLaren - Mercedes\", \"Report\"]\n[5.0, \"Spanish Grand Prix\", \"Michael Schumacher\", \"Mika Häkkinen\", \"Mika Häkkinen\", \"McLaren - Mercedes\", \"Report\"]\n[6.0, \"European Grand Prix\", \"David Coulthard\", \"Michael Schumacher\", \"Michael Schumacher\", \"Ferrari\", \"Report\"]\n[7.0, \"Monaco Grand Prix\", \"Michael Schumacher\", \"Mika Häkkinen\", \"David Coulthard\", \"McLaren - Mercedes\", \"Report\"]\n[8.0, \"Canadian Grand Prix\", \"Michael Schumacher\", \"Mika Häkkinen\", \"Michael Schumacher\", \"Ferrari\", \"Report\"]\n[9.0, \"French Grand Prix\", \"Michael Schumacher\", \"David Coulthard\", \"David Coulthard\", \"McLaren - Mercedes\", \"Report\"]\n[10.0, \"Austrian Grand Prix\", \"Mika Häkkinen\", \"David Coulthard\", \"Mika Häkkinen\", \"McLaren - Mercedes\", \"Report\"]\n[11.0, \"German Grand Prix\", \"David Coulthard\", \"Rubens Barrichello\", \"Rubens Barrichello\", \"Ferrari\", \"Report\"]\n[12.0, \"Hungarian Grand Prix\", \"Michael Schumacher\", \"Mika Häkkinen\", \"Mika Häkkinen\", \"McLaren - Mercedes\", \"Report\"]\n[13.0, \"Belgian Grand Prix\", \"Mika Häkkinen\", \"Rubens Barrichello\", \"Mika Häkkinen\", \"McLaren - Mercedes\", \"Report\"]\n[14.0, \"Italian Grand Prix\", \"Michael Schumacher\", \"Mika Häkkinen\", \"Michael Schumacher\", \"Ferrari\", \"Report\"]\n[15.0, \"United States Grand Prix\", \"Michael Schumacher\", \"David Coulthard\", \"Michael Schumacher\", \"Ferrari\", \"Report\"]\n[16.0, \"Japanese Grand Prix\", \"Michael Schumacher\", \"Mika Häkkinen\", \"Michael Schumacher\", \"Ferrari\", \"Report\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Round",
+            "Grand Prix",
+            "Pole Position",
+            "Fastest Lap",
+            "Winning Driver",
+            "Winning Constructor",
+            "Report"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Australian Grand Prix",
+              "Mika Häkkinen",
+              "Rubens Barrichello",
+              "Michael Schumacher",
+              "Ferrari",
+              "Report"
+            ],
+            [
+              2.0,
+              "Brazilian Grand Prix",
+              "Mika Häkkinen",
+              "Michael Schumacher",
+              "Michael Schumacher",
+              "Ferrari",
+              "Report"
+            ],
+            [
+              3.0,
+              "San Marino Grand Prix",
+              "Mika Häkkinen",
+              "Mika Häkkinen",
+              "Michael Schumacher",
+              "Ferrari",
+              "Report"
+            ],
+            [
+              4.0,
+              "British Grand Prix",
+              "Rubens Barrichello",
+              "Mika Häkkinen",
+              "David Coulthard",
+              "McLaren - Mercedes",
+              "Report"
+            ],
+            [
+              5.0,
+              "Spanish Grand Prix",
+              "Michael Schumacher",
+              "Mika Häkkinen",
+              "Mika Häkkinen",
+              "McLaren - Mercedes",
+              "Report"
+            ],
+            [
+              6.0,
+              "European Grand Prix",
+              "David Coulthard",
+              "Michael Schumacher",
+              "Michael Schumacher",
+              "Ferrari",
+              "Report"
+            ],
+            [
+              7.0,
+              "Monaco Grand Prix",
+              "Michael Schumacher",
+              "Mika Häkkinen",
+              "David Coulthard",
+              "McLaren - Mercedes",
+              "Report"
+            ],
+            [
+              8.0,
+              "Canadian Grand Prix",
+              "Michael Schumacher",
+              "Mika Häkkinen",
+              "Michael Schumacher",
+              "Ferrari",
+              "Report"
+            ],
+            [
+              9.0,
+              "French Grand Prix",
+              "Michael Schumacher",
+              "David Coulthard",
+              "David Coulthard",
+              "McLaren - Mercedes",
+              "Report"
+            ],
+            [
+              10.0,
+              "Austrian Grand Prix",
+              "Mika Häkkinen",
+              "David Coulthard",
+              "Mika Häkkinen",
+              "McLaren - Mercedes",
+              "Report"
+            ],
+            [
+              11.0,
+              "German Grand Prix",
+              "David Coulthard",
+              "Rubens Barrichello",
+              "Rubens Barrichello",
+              "Ferrari",
+              "Report"
+            ],
+            [
+              12.0,
+              "Hungarian Grand Prix",
+              "Michael Schumacher",
+              "Mika Häkkinen",
+              "Mika Häkkinen",
+              "McLaren - Mercedes",
+              "Report"
+            ],
+            [
+              13.0,
+              "Belgian Grand Prix",
+              "Mika Häkkinen",
+              "Rubens Barrichello",
+              "Mika Häkkinen",
+              "McLaren - Mercedes",
+              "Report"
+            ],
+            [
+              14.0,
+              "Italian Grand Prix",
+              "Michael Schumacher",
+              "Mika Häkkinen",
+              "Michael Schumacher",
+              "Ferrari",
+              "Report"
+            ],
+            [
+              15.0,
+              "United States Grand Prix",
+              "Michael Schumacher",
+              "David Coulthard",
+              "Michael Schumacher",
+              "Ferrari",
+              "Report"
+            ],
+            [
+              16.0,
+              "Japanese Grand Prix",
+              "Michael Schumacher",
+              "Mika Häkkinen",
+              "Michael Schumacher",
+              "Ferrari",
+              "Report"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "count",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "Michael Schumacher"
+            ],
+            [
+              "c3",
+              "eq",
+              "David Coulthard"
+            ],
+            [
+              "c5",
+              "eq",
+              "McLaren - Mercedes"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 103,
+    "question": "Which round had Michael Schumacher in the pole position, David Coulthard with the fastest lap, and McLaren - Mercedes as the winning constructor?",
+    "table_id": "1-1132600-3",
+    "page_title": "2000 Formula One season",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          2,
+          0,
+          "Michael Schumacher"
+        ],
+        [
+          3,
+          0,
+          "David Coulthard"
+        ],
+        [
+          5,
+          0,
+          "McLaren - Mercedes"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

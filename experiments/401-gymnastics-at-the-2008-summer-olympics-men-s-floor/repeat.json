@@ -1,0 +1,130 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: what is the average b score when the gymnast is kōhei uchimura ( jpn )?\nColumns: c0 = Position (text), c1 = Gymnast (text), c2 = A Score (real), c3 = B Score (real), c4 = Total (real)\nCurrent table (JSON rows):\n[\"1st\", \"Diego Hypólito ( BRA )\", 6.6, 9.35, 15.95]\n[\"2nd\", \"Marian Drăgulescu ( ROU )\", 6.9, 9.025, 15.925]\n[\"3rd\", \"Gervasio Deferr ( ESP )\", 6.5, 9.325, 15.825]\n[\"4th\", \"Fabian Hambuechen ( GER )\", 6.5, 9.3, 15.8]\n[\"5th\", \"Kōhei Uchimura ( JPN )\", 6.5, 9.225, 15.725]\n[\"6th\", \"Zou Kai ( CHN )\", 6.7, 9.1, 15.7]\n[\"7th\", \"Anton Golotsutskov ( RUS )\", 6.5, 9.1, 15.6]\n[\"8th\", \"Alexandr Shatilov ( ISR )\", 6.6, 9.0, 15.6]",
+      "expected": {
+        "table": {
+          "header": [
+            "Position",
+            "Gymnast",
+            "A Score",
+            "B Score",
+            "Total"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "1st",
+              "Diego Hypólito ( BRA )",
+              6.6,
+              9.35,
+              15.95
+            ],
+            [
+              "2nd",
+              "Marian Drăgulescu ( ROU )",
+              6.9,
+              9.025,
+              15.925
+            ],
+            [
+              "3rd",
+              "Gervasio Deferr ( ESP )",
+              6.5,
+              9.325,
+              15.825
+            ],
+            [
+              "4th",
+              "Fabian Hambuechen ( GER )",
+              6.5,
+              9.3,
+              15.8
+            ],
+            [
+              "5th",
+              "Kōhei Uchimura ( JPN )",
+              6.5,
+              9.225,
+              15.725
+            ],
+            [
+              "6th",
+              "Zou Kai ( CHN )",
+              6.7,
+              9.1,
+              15.7
+            ],
+            [
+              "7th",
+              "Anton Golotsutskov ( RUS )",
+              6.5,
+              9.1,
+              15.6
+            ],
+            [
+              "8th",
+              "Alexandr Shatilov ( ISR )",
+              6.6,
+              9.0,
+              15.6
+            ]
+          ]
+        },
+        "results": [
+          [
+            9.225
+          ],
+          [
+            9.1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "kōhei uchimura ( jpn )"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 13481,
+    "question": "what is the average b score when the gymnast is kōhei uchimura ( jpn )?",
+    "table_id": "2-18662017-2",
+    "page_title": "Gymnastics at the 2008 Summer Olympics – Men's floor",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          1,
+          0,
+          "kōhei uchimura ( jpn )"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}
