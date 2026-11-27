@@ -1,0 +1,160 @@
+{
+  "instruction": "Use the desk's SQLite calculator. Supply one read-only SELECT returning the requested numeric value. The table is lines (invoice TEXT, sku TEXT, description TEXT, quantity INTEGER, unit_pence INTEGER). No other tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "shop-ledger",
+  "cases": {
+    "extract06": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"553885\", \"22961\", \"JAM MAKING SET PRINTED\", 24, 145], [\"553885\", \"23112\", \"PARISIENNE CURIO CABINET\", 2, 750], [\"553885\", \"85059\", \"FRENCH ENAMEL WATER BASIN\", 4, 375], [\"553885\", \"22427\", \"ENAMEL FLOWER JUG CREAM\", 3, 595], [\"553885\", \"POST\", \"POSTAGE\", 1, 1800], [\"553885\", \"22803\", \"IVORY EMBROIDERED QUILT\", 1, 3995]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "553885",
+            "22961",
+            "JAM MAKING SET PRINTED",
+            24,
+            145
+          ],
+          [
+            "553885",
+            "23112",
+            "PARISIENNE CURIO CABINET",
+            2,
+            750
+          ],
+          [
+            "553885",
+            "85059",
+            "FRENCH ENAMEL WATER BASIN",
+            4,
+            375
+          ],
+          [
+            "553885",
+            "22427",
+            "ENAMEL FLOWER JUG CREAM",
+            3,
+            595
+          ],
+          [
+            "553885",
+            "POST",
+            "POSTAGE",
+            1,
+            1800
+          ],
+          [
+            "553885",
+            "22803",
+            "IVORY EMBROIDERED QUILT",
+            1,
+            3995
+          ]
+        ],
+        "value": "122.6",
+        "unit": "money"
+      }
+    },
+    "extract08": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"577523\", \"23084\", \"RABBIT NIGHT LIGHT\", 6, 208], [\"577523\", \"22778\", \"GLASS CLOCHE SMALL\", 4, 395], [\"577523\", \"22804\", \"PINK HANGING HEART T-LIGHT HOLDER\", 6, 295], [\"577523\", \"23298\", \"SPOTTY BUNTING\", 3, 495], [\"577523\", \"21340\", \"CLASSIC METAL BIRDCAGE PLANT HOLDER\", 1, 1275], [\"577523\", \"22780\", \"LIGHT GARLAND BUTTERFILES PINK\", 8, 425], [\"577523\", \"23660\", \"HENRIETTA HEN MUG\", 12, 165], [\"577523\", \"85123A\", \"WHITE HANGING HEART T-LIGHT HOLDER\", 6, 295], [\"577523\", \"23408\", \"PHOTO FRAME LINEN AND LACE SMALL\", 6, 208], [\"577523\", \"21442\", \"GREEN BIRDHOUSE DECORATION\", 12, 85], [\"577523\", \"21441\", \"BLUE BIRDHOUSE DECORATION\", 12, 85], [\"577523\", \"POST\", \"POSTAGE\", 1, 2800]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "577523",
+            "23084",
+            "RABBIT NIGHT LIGHT",
+            6,
+            208
+          ],
+          [
+            "577523",
+            "22778",
+            "GLASS CLOCHE SMALL",
+            4,
+            395
+          ],
+          [
+            "577523",
+            "22804",
+            "PINK HANGING HEART T-LIGHT HOLDER",
+            6,
+            295
+          ],
+          [
+            "577523",
+            "23298",
+            "SPOTTY BUNTING",
+            3,
+            495
+          ],
+          [
+            "577523",
+            "21340",
+            "CLASSIC METAL BIRDCAGE PLANT HOLDER",
+            1,
+            1275
+          ],
+          [
+            "577523",
+            "22780",
+            "LIGHT GARLAND BUTTERFILES PINK",
+            8,
+            425
+          ],
+          [
+            "577523",
+            "23660",
+            "HENRIETTA HEN MUG",
+            12,
+            165
+          ],
+          [
+            "577523",
+            "85123A",
+            "WHITE HANGING HEART T-LIGHT HOLDER",
+            6,
+            295
+          ],
+          [
+            "577523",
+            "23408",
+            "PHOTO FRAME LINEN AND LACE SMALL",
+            6,
+            208
+          ],
+          [
+            "577523",
+            "21442",
+            "GREEN BIRDHOUSE DECORATION",
+            12,
+            85
+          ],
+          [
+            "577523",
+            "21441",
+            "BLUE BIRDHOUSE DECORATION",
+            12,
+            85
+          ],
+          [
+            "577523",
+            "POST",
+            "POSTAGE",
+            1,
+            2800
+          ]
+        ],
+        "value": "177.96",
+        "unit": "money"
+      }
+    }
+  },
+  "sequence": [
+    "extract06",
+    "extract08"
+  ],
+  "task": "Goods apart from carriage",
+  "source": "UCI Online Retail, Daqing Chen, DOI 10.24432/C5BW33, CC BY 4.0"
+}

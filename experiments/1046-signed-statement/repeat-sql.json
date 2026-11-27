@@ -1,0 +1,346 @@
+{
+  "instruction": "Use the desk's SQLite calculator. Supply one read-only SELECT returning the requested numeric value. The table is lines (invoice TEXT, sku TEXT, description TEXT, quantity INTEGER, unit_pence INTEGER). No other tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "shop-ledger",
+  "cases": {
+    "extract03": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"560642\", \"82494L\", \"WOODEN FRAME ANTIQUE WHITE\", 6, 295], [\"560642\", \"82482\", \"WOODEN PICTURE FRAME WHITE FINISH\", 6, 255], [\"560642\", \"23284\", \"DOORMAT KEEP CALM AND COME IN\", 3, 795], [\"560642\", \"22461\", \"SAVOY ART DECO CLOCK\", 10, 395], [\"560642\", \"82483\", \"WOOD 2 DRAWER CABINET WHITE FINISH\", 4, 695], [\"560642\", \"84050\", \"PINK HEART SHAPE EGG FRYING PAN\", 16, 165], [\"560642\", \"23076\", \"ICE CREAM SUNDAE LIP GLOSS\", 48, 125], [\"560642\", \"23077\", \"DOUGHNUT LIP GLOSS\", 60, 125], [\"560642\", \"20829\", \"GLITTER HANGING BUTTERFLY STRING\", 21, 210], [\"C560643\", \"22461\", \"SAVOY ART DECO CLOCK\", -1, 395]]\n\nHow many pounds is the net movement on this extract, including the signed credit entries?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "560642",
+            "82494L",
+            "WOODEN FRAME ANTIQUE WHITE",
+            6,
+            295
+          ],
+          [
+            "560642",
+            "82482",
+            "WOODEN PICTURE FRAME WHITE FINISH",
+            6,
+            255
+          ],
+          [
+            "560642",
+            "23284",
+            "DOORMAT KEEP CALM AND COME IN",
+            3,
+            795
+          ],
+          [
+            "560642",
+            "22461",
+            "SAVOY ART DECO CLOCK",
+            10,
+            395
+          ],
+          [
+            "560642",
+            "82483",
+            "WOOD 2 DRAWER CABINET WHITE FINISH",
+            4,
+            695
+          ],
+          [
+            "560642",
+            "84050",
+            "PINK HEART SHAPE EGG FRYING PAN",
+            16,
+            165
+          ],
+          [
+            "560642",
+            "23076",
+            "ICE CREAM SUNDAE LIP GLOSS",
+            48,
+            125
+          ],
+          [
+            "560642",
+            "23077",
+            "DOUGHNUT LIP GLOSS",
+            60,
+            125
+          ],
+          [
+            "560642",
+            "20829",
+            "GLITTER HANGING BUTTERFLY STRING",
+            21,
+            210
+          ],
+          [
+            "C560643",
+            "22461",
+            "SAVOY ART DECO CLOCK",
+            -1,
+            395
+          ]
+        ],
+        "value": "325.7",
+        "unit": "money"
+      }
+    },
+    "extract08": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"554263\", \"21086\", \"SET/6 RED SPOTTY PAPER CUPS\", 12, 65], [\"C554266\", \"23199\", \"JUMBO BAG APPLES\", -2, 208], [\"C554266\", \"23126\", \"FELTCRAFT GIRL AMELIE KIT\", -1, 495], [\"C554266\", \"22431\", \"WATERING CAN BLUE ELEPHANT\", -1, 195], [\"C554266\", \"22433\", \"WATERING CAN GREEN DINOSAUR\", -1, 195], [\"C554266\", \"22244\", \"3 HOOK HANGER MAGIC GARDEN\", -5, 195], [\"C554336\", \"23199\", \"JUMBO BAG APPLES\", -2, 208], [\"C554336\", \"23126\", \"FELTCRAFT GIRL AMELIE KIT\", -1, 495], [\"C554336\", \"22431\", \"WATERING CAN BLUE ELEPHANT\", -1, 195], [\"C554336\", \"22433\", \"WATERING CAN GREEN DINOSAUR\", -1, 195]]\n\nHow many pounds is the net movement on this extract, including the signed credit entries?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "554263",
+            "21086",
+            "SET/6 RED SPOTTY PAPER CUPS",
+            12,
+            65
+          ],
+          [
+            "C554266",
+            "23199",
+            "JUMBO BAG APPLES",
+            -2,
+            208
+          ],
+          [
+            "C554266",
+            "23126",
+            "FELTCRAFT GIRL AMELIE KIT",
+            -1,
+            495
+          ],
+          [
+            "C554266",
+            "22431",
+            "WATERING CAN BLUE ELEPHANT",
+            -1,
+            195
+          ],
+          [
+            "C554266",
+            "22433",
+            "WATERING CAN GREEN DINOSAUR",
+            -1,
+            195
+          ],
+          [
+            "C554266",
+            "22244",
+            "3 HOOK HANGER MAGIC GARDEN",
+            -5,
+            195
+          ],
+          [
+            "C554336",
+            "23199",
+            "JUMBO BAG APPLES",
+            -2,
+            208
+          ],
+          [
+            "C554336",
+            "23126",
+            "FELTCRAFT GIRL AMELIE KIT",
+            -1,
+            495
+          ],
+          [
+            "C554336",
+            "22431",
+            "WATERING CAN BLUE ELEPHANT",
+            -1,
+            195
+          ],
+          [
+            "C554336",
+            "22433",
+            "WATERING CAN GREEN DINOSAUR",
+            -1,
+            195
+          ]
+        ],
+        "value": "-27.97",
+        "unit": "money"
+      }
+    },
+    "extract10": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"C539221\", \"90185B\", \"AMETHYST DIAMANTE EXPANDABLE RING\", -3, 425], [\"C539221\", \"90185C\", \"BLACK DIAMANTE EXPANDABLE RING\", -4, 425], [\"C539221\", \"22592\", \"CARDHOLDER HOLLY WREATH METAL\", -1, 375], [\"C539221\", \"22941\", \"CHRISTMAS LIGHTS 10 REINDEER\", -12, 850], [\"C539221\", \"22942\", \"CHRISTMAS LIGHTS 10 SANTAS\", -10, 850], [\"539320\", \"84032A\", \"CHARLIE+LOLA PINK HOT WATER BOTTLE\", 24, 295], [\"539320\", \"72816\", \"SET/3 CHRISTMAS DECOUPAGE CANDLES\", 24, 125], [\"539320\", \"72817\", \"SET OF 2 CHRISTMAS DECOUPAGE CANDLE\", 24, 125], [\"539320\", \"72818\", \"CHRISTMAS DECOUPAGE CANDLE\", 36, 72], [\"539320\", \"22795\", \"SWEETHEART RECIPE BOOK STAND\", 10, 675], [\"539320\", \"15056BL\", \"EDWARDIAN PARASOL BLACK\", 6, 595], [\"539320\", \"15056N\", \"EDWARDIAN PARASOL NATURAL\", 6, 595], [\"539320\", \"20679\", \"EDWARDIAN PARASOL RED\", 6, 595], [\"539320\", \"15056P\", \"EDWARDIAN PARASOL PINK\", 6, 595], [\"539320\", \"21411\", \"GINGHAM HEART  DOORSTOP RED\", 6, 425], [\"539320\", \"22939\", \"APRON APPLE DELIGHT\", 12, 495], [\"539320\", \"22897\", \"OVEN MITT APPLES DESIGN\", 10, 145], [\"539320\", \"47559B\", \"TEA TIME OVEN GLOVE\", 20, 125], [\"539320\", \"22896\", \"PEG BAG APPLES DESIGN\", 12, 255], [\"539320\", \"21155\", \"RED RETROSPOT PEG BAG\", 12, 210], [\"539320\", \"35957\", \"SMALLFOLKART BAUBLE CHRISTMAS DEC\", 96, 19], [\"539320\", \"85123A\", \"WHITE HANGING HEART T-LIGHT HOLDER\", 24, 295], [\"539320\", \"84032B\", \"CHARLIE + LOLA RED HOT WATER BOTTLE\", 24, 295]]\n\nHow many pounds is the net movement on this extract, including the signed credit entries?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "C539221",
+            "90185B",
+            "AMETHYST DIAMANTE EXPANDABLE RING",
+            -3,
+            425
+          ],
+          [
+            "C539221",
+            "90185C",
+            "BLACK DIAMANTE EXPANDABLE RING",
+            -4,
+            425
+          ],
+          [
+            "C539221",
+            "22592",
+            "CARDHOLDER HOLLY WREATH METAL",
+            -1,
+            375
+          ],
+          [
+            "C539221",
+            "22941",
+            "CHRISTMAS LIGHTS 10 REINDEER",
+            -12,
+            850
+          ],
+          [
+            "C539221",
+            "22942",
+            "CHRISTMAS LIGHTS 10 SANTAS",
+            -10,
+            850
+          ],
+          [
+            "539320",
+            "84032A",
+            "CHARLIE+LOLA PINK HOT WATER BOTTLE",
+            24,
+            295
+          ],
+          [
+            "539320",
+            "72816",
+            "SET/3 CHRISTMAS DECOUPAGE CANDLES",
+            24,
+            125
+          ],
+          [
+            "539320",
+            "72817",
+            "SET OF 2 CHRISTMAS DECOUPAGE CANDLE",
+            24,
+            125
+          ],
+          [
+            "539320",
+            "72818",
+            "CHRISTMAS DECOUPAGE CANDLE",
+            36,
+            72
+          ],
+          [
+            "539320",
+            "22795",
+            "SWEETHEART RECIPE BOOK STAND",
+            10,
+            675
+          ],
+          [
+            "539320",
+            "15056BL",
+            "EDWARDIAN PARASOL BLACK",
+            6,
+            595
+          ],
+          [
+            "539320",
+            "15056N",
+            "EDWARDIAN PARASOL NATURAL",
+            6,
+            595
+          ],
+          [
+            "539320",
+            "20679",
+            "EDWARDIAN PARASOL RED",
+            6,
+            595
+          ],
+          [
+            "539320",
+            "15056P",
+            "EDWARDIAN PARASOL PINK",
+            6,
+            595
+          ],
+          [
+            "539320",
+            "21411",
+            "GINGHAM HEART  DOORSTOP RED",
+            6,
+            425
+          ],
+          [
+            "539320",
+            "22939",
+            "APRON APPLE DELIGHT",
+            12,
+            495
+          ],
+          [
+            "539320",
+            "22897",
+            "OVEN MITT APPLES DESIGN",
+            10,
+            145
+          ],
+          [
+            "539320",
+            "47559B",
+            "TEA TIME OVEN GLOVE",
+            20,
+            125
+          ],
+          [
+            "539320",
+            "22896",
+            "PEG BAG APPLES DESIGN",
+            12,
+            255
+          ],
+          [
+            "539320",
+            "21155",
+            "RED RETROSPOT PEG BAG",
+            12,
+            210
+          ],
+          [
+            "539320",
+            "35957",
+            "SMALLFOLKART BAUBLE CHRISTMAS DEC",
+            96,
+            19
+          ],
+          [
+            "539320",
+            "85123A",
+            "WHITE HANGING HEART T-LIGHT HOLDER",
+            24,
+            295
+          ],
+          [
+            "539320",
+            "84032B",
+            "CHARLIE + LOLA RED HOT WATER BOTTLE",
+            24,
+            295
+          ]
+        ],
+        "value": "486.56",
+        "unit": "money"
+      }
+    }
+  },
+  "sequence": [
+    "extract03",
+    "extract08",
+    "extract10"
+  ],
+  "task": "Statement after credits",
+  "source": "UCI Online Retail, Daqing Chen, DOI 10.24432/C5BW33, CC BY 4.0"
+}

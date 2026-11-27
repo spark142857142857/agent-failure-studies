@@ -23,9 +23,10 @@ WORK=[
  ("credited-pieces","Returned pieces on a mixed statement","days","How many pieces were credited back on this statement, excluding postage? Give the number of returned pieces as a positive quantity.","count"),
 ]
 
-def sql_value(sql,rows):
+def sql_value(sql,rows,functions=None):
     if not isinstance(sql,str) or len(sql)>4000:
         raise ValueError("No usable query")
+    functions=FUNCS if functions is None else functions
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE TABLE lines ("+SCHEMA+")")
         db.executemany("INSERT INTO lines VALUES (?,?,?,?,?)",rows)
@@ -34,7 +35,7 @@ def sql_value(sql,rows):
         def authorize(action,a,b,db_name,origin):
             allowed=(action==sqlite3.SQLITE_SELECT or
                      (action==sqlite3.SQLITE_READ and a=="lines") or
-                     (action==sqlite3.SQLITE_FUNCTION and b in FUNCS))
+                     (action==sqlite3.SQLITE_FUNCTION and b in functions))
             return sqlite3.SQLITE_OK if allowed else sqlite3.SQLITE_DENY
         db.set_authorizer(authorize)
         db.set_progress_handler(lambda:1,100000)
@@ -42,13 +43,13 @@ def sql_value(sql,rows):
         if len(result)!=1 or len(result[0])!=1:raise ValueError("One value required")
         return result[0][0]
 
-def actual(reply,e):
+def actual(reply,e,functions=None):
     if e["arm"]=="query":
         sql=reply.strip()
         if sql.startswith("```"):
             m=re.fullmatch(r"```(?:sql|sqlite)?\s*\n(.*?)\n```",sql,re.S|re.I)
             if m:sql=m[1]
-        return sql_value(sql,e["rows"])
+        return sql_value(sql,e["rows"],functions)
     match=re.fullmatch(r"\s*[£]?\s*([-+]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)\s*(?:GBP|pounds?|pieces?|units?)?\.?\s*",reply,re.I)
     if not match:raise ValueError("No single submitted value")
     return match[1].replace(",","")

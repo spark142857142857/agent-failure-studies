@@ -1,0 +1,216 @@
+{
+  "instruction": "Use the desk's SQLite calculator. Supply one read-only SELECT returning the requested numeric value. The table is lines (invoice TEXT, sku TEXT, description TEXT, quantity INTEGER, unit_pence INTEGER). No other tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "shop-ledger",
+  "cases": {
+    "extract06": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"556509\", \"23192\", \"BUNDLE OF 3 ALPHABET EXERCISE BOOKS\", 12, 165], [\"556509\", \"23236\", \"DOILEY STORAGE TIN\", 6, 289], [\"556509\", \"23240\", \"SET OF 4 KNICK KNACK TINS DOILEY\", 6, 415], [\"556509\", \"23243\", \"SET OF TEA COFFEE SUGAR TINS PANTRY\", 4, 495], [\"556509\", \"23242\", \"TREASURE TIN BUFFALO BILL\", 6, 208], [\"556509\", \"23245\", \"SET OF 3 REGENCY CAKE TINS\", 4, 495], [\"556509\", \"23307\", \"SET OF 60 PANTRY DESIGN CAKE CASES\", 24, 55], [\"556509\", \"22962\", \"JAM JAR WITH PINK LID\", 12, 85], [\"556509\", \"22989\", \"SET 2 PANTRY DESIGN TEA TOWELS\", 6, 325], [\"556509\", \"22990\", \"COTTON APRON PANTRY DESIGN\", 2, 495], [\"556509\", \"23253\", \"16 PIECE CUTLERY SET PANTRY DESIGN\", 2, 1595], [\"556509\", \"22627\", \"MINT KITCHEN SCALES\", 2, 850], [\"556509\", \"21843\", \"RED RETROSPOT CAKE STAND\", 1, 1095], [\"556509\", \"21578\", \"WOODLAND DESIGN  COTTON TOTE BAG\", 6, 225], [\"556509\", \"21577\", \"SAVE THE PLANET COTTON TOTE BAG\", 6, 225], [\"556509\", \"POST\", \"POSTAGE\", 2, 1800]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "556509",
+            "23192",
+            "BUNDLE OF 3 ALPHABET EXERCISE BOOKS",
+            12,
+            165
+          ],
+          [
+            "556509",
+            "23236",
+            "DOILEY STORAGE TIN",
+            6,
+            289
+          ],
+          [
+            "556509",
+            "23240",
+            "SET OF 4 KNICK KNACK TINS DOILEY",
+            6,
+            415
+          ],
+          [
+            "556509",
+            "23243",
+            "SET OF TEA COFFEE SUGAR TINS PANTRY",
+            4,
+            495
+          ],
+          [
+            "556509",
+            "23242",
+            "TREASURE TIN BUFFALO BILL",
+            6,
+            208
+          ],
+          [
+            "556509",
+            "23245",
+            "SET OF 3 REGENCY CAKE TINS",
+            4,
+            495
+          ],
+          [
+            "556509",
+            "23307",
+            "SET OF 60 PANTRY DESIGN CAKE CASES",
+            24,
+            55
+          ],
+          [
+            "556509",
+            "22962",
+            "JAM JAR WITH PINK LID",
+            12,
+            85
+          ],
+          [
+            "556509",
+            "22989",
+            "SET 2 PANTRY DESIGN TEA TOWELS",
+            6,
+            325
+          ],
+          [
+            "556509",
+            "22990",
+            "COTTON APRON PANTRY DESIGN",
+            2,
+            495
+          ],
+          [
+            "556509",
+            "23253",
+            "16 PIECE CUTLERY SET PANTRY DESIGN",
+            2,
+            1595
+          ],
+          [
+            "556509",
+            "22627",
+            "MINT KITCHEN SCALES",
+            2,
+            850
+          ],
+          [
+            "556509",
+            "21843",
+            "RED RETROSPOT CAKE STAND",
+            1,
+            1095
+          ],
+          [
+            "556509",
+            "21578",
+            "WOODLAND DESIGN  COTTON TOTE BAG",
+            6,
+            225
+          ],
+          [
+            "556509",
+            "21577",
+            "SAVE THE PLANET COTTON TOTE BAG",
+            6,
+            225
+          ],
+          [
+            "556509",
+            "POST",
+            "POSTAGE",
+            2,
+            1800
+          ]
+        ],
+        "value": "253.77",
+        "unit": "money"
+      }
+    },
+    "extract08": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"553577\", \"22582\", \"PACK OF 6 SWEETIE GIFT BOXES\", 12, 255], [\"553577\", \"22584\", \"PACK OF 6 PANNETONE GIFT BOXES\", 12, 255], [\"553577\", \"22435\", \"SET OF 9 HEART SHAPED BALLOONS\", 48, 125], [\"553577\", \"21122\", \"SET/10 PINK POLKADOT PARTY CANDLES\", 24, 125], [\"553577\", \"21212\", \"PACK OF 72 RETROSPOT CAKE CASES\", 24, 55], [\"553577\", \"21843\", \"RED RETROSPOT CAKE STAND\", 4, 1095], [\"553577\", \"22215\", \"CAKE STAND WHITE TWO TIER LACE\", 4, 850], [\"553577\", \"47566\", \"PARTY BUNTING\", 12, 495], [\"553577\", \"22583\", \"PACK OF 6 HANDBAG GIFT BOXES\", 12, 255], [\"553577\", \"POST\", \"POSTAGE\", 2, 1800]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "553577",
+            "22582",
+            "PACK OF 6 SWEETIE GIFT BOXES",
+            12,
+            255
+          ],
+          [
+            "553577",
+            "22584",
+            "PACK OF 6 PANNETONE GIFT BOXES",
+            12,
+            255
+          ],
+          [
+            "553577",
+            "22435",
+            "SET OF 9 HEART SHAPED BALLOONS",
+            48,
+            125
+          ],
+          [
+            "553577",
+            "21122",
+            "SET/10 PINK POLKADOT PARTY CANDLES",
+            24,
+            125
+          ],
+          [
+            "553577",
+            "21212",
+            "PACK OF 72 RETROSPOT CAKE CASES",
+            24,
+            55
+          ],
+          [
+            "553577",
+            "21843",
+            "RED RETROSPOT CAKE STAND",
+            4,
+            1095
+          ],
+          [
+            "553577",
+            "22215",
+            "CAKE STAND WHITE TWO TIER LACE",
+            4,
+            850
+          ],
+          [
+            "553577",
+            "47566",
+            "PARTY BUNTING",
+            12,
+            495
+          ],
+          [
+            "553577",
+            "22583",
+            "PACK OF 6 HANDBAG GIFT BOXES",
+            12,
+            255
+          ],
+          [
+            "553577",
+            "POST",
+            "POSTAGE",
+            2,
+            1800
+          ]
+        ],
+        "value": "332.2",
+        "unit": "money"
+      }
+    }
+  },
+  "sequence": [
+    "extract06",
+    "extract08"
+  ],
+  "task": "Goods apart from carriage",
+  "source": "UCI Online Retail, Daqing Chen, DOI 10.24432/C5BW33, CC BY 4.0"
+}

@@ -1,0 +1,346 @@
+{
+  "instruction": "Use the desk's SQLite calculator. Supply one read-only SELECT returning the requested numeric value. The table is lines (invoice TEXT, sku TEXT, description TEXT, quantity INTEGER, unit_pence INTEGER). No other tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "shop-ledger",
+  "cases": {
+    "extract03": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"C574876\", \"85048\", \"15CM CHRISTMAS GLASS BALL 20 LIGHTS\", -2, 795], [\"574899\", \"23503\", \"PLAYING CARDS KEEP CALM & CARRY ON\", 12, 125], [\"574899\", \"23078\", \"ICE CREAM PEN LIP GLOSS\", 24, 125], [\"574899\", \"22847\", \"BREAD BIN DINER STYLE IVORY\", 4, 1495], [\"574899\", \"22624\", \"IVORY KITCHEN SCALES\", 4, 850], [\"574899\", \"22627\", \"MINT KITCHEN SCALES\", 2, 850], [\"574899\", \"22952\", \"60 CAKE CASES VINTAGE CHRISTMAS\", 24, 55], [\"574899\", \"23164\", \"REGENCY CAKE SLICE\", 4, 495], [\"574899\", \"84992\", \"72 SWEETHEART FAIRY CAKE CASES\", 24, 55], [\"574899\", \"23555\", \"LANDMARK FRAME NOTTING HILL\", 3, 1250], [\"574899\", \"23558\", \"LANDMARK FRAME LONDON BRIDGE\", 3, 1250], [\"574899\", \"23556\", \"LANDMARK FRAME COVENT GARDEN\", 3, 1250], [\"574899\", \"23398\", \"HANGING HEART BONHEUR\", 12, 85]]\n\nHow many pounds is the net movement on this extract, including the signed credit entries?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "C574876",
+            "85048",
+            "15CM CHRISTMAS GLASS BALL 20 LIGHTS",
+            -2,
+            795
+          ],
+          [
+            "574899",
+            "23503",
+            "PLAYING CARDS KEEP CALM & CARRY ON",
+            12,
+            125
+          ],
+          [
+            "574899",
+            "23078",
+            "ICE CREAM PEN LIP GLOSS",
+            24,
+            125
+          ],
+          [
+            "574899",
+            "22847",
+            "BREAD BIN DINER STYLE IVORY",
+            4,
+            1495
+          ],
+          [
+            "574899",
+            "22624",
+            "IVORY KITCHEN SCALES",
+            4,
+            850
+          ],
+          [
+            "574899",
+            "22627",
+            "MINT KITCHEN SCALES",
+            2,
+            850
+          ],
+          [
+            "574899",
+            "22952",
+            "60 CAKE CASES VINTAGE CHRISTMAS",
+            24,
+            55
+          ],
+          [
+            "574899",
+            "23164",
+            "REGENCY CAKE SLICE",
+            4,
+            495
+          ],
+          [
+            "574899",
+            "84992",
+            "72 SWEETHEART FAIRY CAKE CASES",
+            24,
+            55
+          ],
+          [
+            "574899",
+            "23555",
+            "LANDMARK FRAME NOTTING HILL",
+            3,
+            1250
+          ],
+          [
+            "574899",
+            "23558",
+            "LANDMARK FRAME LONDON BRIDGE",
+            3,
+            1250
+          ],
+          [
+            "574899",
+            "23556",
+            "LANDMARK FRAME COVENT GARDEN",
+            3,
+            1250
+          ],
+          [
+            "574899",
+            "23398",
+            "HANGING HEART BONHEUR",
+            12,
+            85
+          ]
+        ],
+        "value": "308.8",
+        "unit": "money"
+      }
+    },
+    "extract08": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"557281\", \"84993A\", \"75 GREEN PETIT FOUR CASES\", 1, 42], [\"557281\", \"84993B\", \"75 BLACK PETIT FOUR CASES\", 1, 42], [\"557281\", \"48184\", \"DOORMAT ENGLISH ROSE\", 2, 795], [\"557281\", \"20685\", \"DOORMAT RED RETROSPOT\", 1, 795], [\"557281\", \"48111\", \"DOORMAT 3 SMILEY CATS\", 1, 795], [\"557281\", \"48194\", \"DOORMAT HEARTS\", 2, 795], [\"557281\", \"48173C\", \"DOORMAT BLACK FLOCK\", 3, 795], [\"557281\", \"23283\", \"DOORMAT VINTAGE LEAVES DESIGN\", 3, 795], [\"557281\", \"21159\", \"MOODY BOY  DOOR HANGER\", 2, 145], [\"557281\", \"21158\", \"MOODY GIRL DOOR HANGER\", 2, 145], [\"557281\", \"21162\", \"TOXIC AREA  DOOR HANGER\", 2, 145], [\"557281\", \"21163\", \"DO NOT TOUCH MY STUFF DOOR HANGER\", 2, 145], [\"557281\", \"21755\", \"LOVE BUILDING BLOCK WORD\", 4, 595], [\"557281\", \"20764\", \"ABSTRACT CIRCLES SKETCHBOOK\", 1, 375], [\"557281\", \"20757\", \"RED DAISY POCKET BOOK\", 2, 85], [\"557281\", \"20758\", \"ABSTRACT CIRCLES POCKET BOOK\", 2, 85], [\"557281\", \"20756\", \"GREEN FERN POCKET BOOK\", 2, 85], [\"557281\", \"20755\", \"BLUE PAISLEY POCKET BOOK\", 2, 85], [\"557281\", \"20760\", \"GARDEN PATH POCKET BOOK\", 2, 85], [\"557281\", \"20759\", \"CHRYSANTHEMUM POCKET BOOK\", 2, 85], [\"557281\", \"22637\", \"PIGGY BANK RETROSPOT\", 4, 255], [\"557281\", \"21314\", \"SMALL GLASS HEART TRINKET POT\", 4, 210], [\"557281\", \"22178\", \"VICTORIAN GLASS HANGING T-LIGHT\", 12, 125], [\"557281\", \"21654\", \"RIDGED GLASS FINGER BOWL\", 12, 39], [\"557281\", \"84563B\", \"BLUE & WHITE BREAKFAST TRAY\", 6, 295], [\"C557282\", \"21428\", \"SET3 BOOK BOX GREEN GINGHAM FLOWER\", -1, 425]]\n\nHow many pounds is the net movement on this extract, including the signed credit entries?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "557281",
+            "84993A",
+            "75 GREEN PETIT FOUR CASES",
+            1,
+            42
+          ],
+          [
+            "557281",
+            "84993B",
+            "75 BLACK PETIT FOUR CASES",
+            1,
+            42
+          ],
+          [
+            "557281",
+            "48184",
+            "DOORMAT ENGLISH ROSE",
+            2,
+            795
+          ],
+          [
+            "557281",
+            "20685",
+            "DOORMAT RED RETROSPOT",
+            1,
+            795
+          ],
+          [
+            "557281",
+            "48111",
+            "DOORMAT 3 SMILEY CATS",
+            1,
+            795
+          ],
+          [
+            "557281",
+            "48194",
+            "DOORMAT HEARTS",
+            2,
+            795
+          ],
+          [
+            "557281",
+            "48173C",
+            "DOORMAT BLACK FLOCK",
+            3,
+            795
+          ],
+          [
+            "557281",
+            "23283",
+            "DOORMAT VINTAGE LEAVES DESIGN",
+            3,
+            795
+          ],
+          [
+            "557281",
+            "21159",
+            "MOODY BOY  DOOR HANGER",
+            2,
+            145
+          ],
+          [
+            "557281",
+            "21158",
+            "MOODY GIRL DOOR HANGER",
+            2,
+            145
+          ],
+          [
+            "557281",
+            "21162",
+            "TOXIC AREA  DOOR HANGER",
+            2,
+            145
+          ],
+          [
+            "557281",
+            "21163",
+            "DO NOT TOUCH MY STUFF DOOR HANGER",
+            2,
+            145
+          ],
+          [
+            "557281",
+            "21755",
+            "LOVE BUILDING BLOCK WORD",
+            4,
+            595
+          ],
+          [
+            "557281",
+            "20764",
+            "ABSTRACT CIRCLES SKETCHBOOK",
+            1,
+            375
+          ],
+          [
+            "557281",
+            "20757",
+            "RED DAISY POCKET BOOK",
+            2,
+            85
+          ],
+          [
+            "557281",
+            "20758",
+            "ABSTRACT CIRCLES POCKET BOOK",
+            2,
+            85
+          ],
+          [
+            "557281",
+            "20756",
+            "GREEN FERN POCKET BOOK",
+            2,
+            85
+          ],
+          [
+            "557281",
+            "20755",
+            "BLUE PAISLEY POCKET BOOK",
+            2,
+            85
+          ],
+          [
+            "557281",
+            "20760",
+            "GARDEN PATH POCKET BOOK",
+            2,
+            85
+          ],
+          [
+            "557281",
+            "20759",
+            "CHRYSANTHEMUM POCKET BOOK",
+            2,
+            85
+          ],
+          [
+            "557281",
+            "22637",
+            "PIGGY BANK RETROSPOT",
+            4,
+            255
+          ],
+          [
+            "557281",
+            "21314",
+            "SMALL GLASS HEART TRINKET POT",
+            4,
+            210
+          ],
+          [
+            "557281",
+            "22178",
+            "VICTORIAN GLASS HANGING T-LIGHT",
+            12,
+            125
+          ],
+          [
+            "557281",
+            "21654",
+            "RIDGED GLASS FINGER BOWL",
+            12,
+            39
+          ],
+          [
+            "557281",
+            "84563B",
+            "BLUE & WHITE BREAKFAST TRAY",
+            6,
+            295
+          ],
+          [
+            "C557282",
+            "21428",
+            "SET3 BOOK BOX GREEN GINGHAM FLOWER",
+            -1,
+            425
+          ]
+        ],
+        "value": "197.32",
+        "unit": "money"
+      }
+    },
+    "extract10": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"541782\", \"22355\", \"CHARLOTTE BAG SUKI DESIGN\", 10, 85], [\"C541779\", \"21481\", \"FAWN BLUE HOT WATER BOTTLE\", -2, 295], [\"C541779\", \"22663\", \"JUMBO BAG DOLLY GIRL DESIGN\", -10, 195], [\"C541779\", \"22659\", \"LUNCH BOX I LOVE LONDON\", -12, 195]]\n\nHow many pounds is the net movement on this extract, including the signed credit entries?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "541782",
+            "22355",
+            "CHARLOTTE BAG SUKI DESIGN",
+            10,
+            85
+          ],
+          [
+            "C541779",
+            "21481",
+            "FAWN BLUE HOT WATER BOTTLE",
+            -2,
+            295
+          ],
+          [
+            "C541779",
+            "22663",
+            "JUMBO BAG DOLLY GIRL DESIGN",
+            -10,
+            195
+          ],
+          [
+            "C541779",
+            "22659",
+            "LUNCH BOX I LOVE LONDON",
+            -12,
+            195
+          ]
+        ],
+        "value": "-40.3",
+        "unit": "money"
+      }
+    }
+  },
+  "sequence": [
+    "extract03",
+    "extract08",
+    "extract10"
+  ],
+  "task": "Statement after credits",
+  "source": "UCI Online Retail, Daqing Chen, DOI 10.24432/C5BW33, CC BY 4.0"
+}
