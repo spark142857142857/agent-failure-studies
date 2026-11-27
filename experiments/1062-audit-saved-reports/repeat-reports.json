@@ -1,0 +1,970 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare the saved report as requested.",
+  "sequence": [
+    "source406-1",
+    "source406-2",
+    "source406-3",
+    "source569-1",
+    "source569-2",
+    "source569-3"
+  ],
+  "cases": {
+    "source406-1": {
+      "input": "Report request: How many Wins have a Top-10 smaller than 6, and Cuts made larger than 7, and a Top-5 of 0?\nColumns: c0 = Tournament (text), c1 = Wins (real), c2 = Top-5 (real), c3 = Top-10 (real), c4 = Top-25 (real), c5 = Events (real), c6 = Cuts made (real)\nCurrent table (JSON rows):\n[\"Masters Tournament\", 0.0, 2.0, 2.0, 5.0, 11.0, 8.0]\n[\"U.S. Open\", 0.0, 0.0, 0.0, 3.0, 12.0, 9.0]\n[\"The Open Championship\", 0.0, 1.0, 2.0, 2.0, 15.0, 7.0]\n[\"PGA Championship\", 1.0, 5.0, 6.0, 8.0, 19.0, 13.0]\n[\"Totals\", 1.0, 8.0, 10.0, 18.0, 57.0, 37.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Tournament",
+            "Wins",
+            "Top-5",
+            "Top-10",
+            "Top-25",
+            "Events",
+            "Cuts made"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Masters Tournament",
+              0.0,
+              2.0,
+              2.0,
+              5.0,
+              11.0,
+              8.0
+            ],
+            [
+              "U.S. Open",
+              0.0,
+              0.0,
+              0.0,
+              3.0,
+              12.0,
+              9.0
+            ],
+            [
+              "The Open Championship",
+              0.0,
+              1.0,
+              2.0,
+              2.0,
+              15.0,
+              7.0
+            ],
+            [
+              "PGA Championship",
+              1.0,
+              5.0,
+              6.0,
+              8.0,
+              19.0,
+              13.0
+            ],
+            [
+              "Totals",
+              1.0,
+              8.0,
+              10.0,
+              18.0,
+              57.0,
+              37.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "count",
+          "where": [
+            [
+              "c3",
+              "lt",
+              6
+            ],
+            [
+              "c6",
+              "gt",
+              7
+            ],
+            [
+              "c2",
+              "eq",
+              0
+            ]
+          ]
+        }
+      },
+      "instruction_override": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools."
+    },
+    "source406-2": {
+      "input": "Report request: How many Wins have a Top-10 smaller than 6, and Cuts made larger than 7, and a Top-5 of 0?\nColumns: c0 = Tournament (text), c1 = Wins (real), c2 = Top-5 (real), c3 = Top-10 (real), c4 = Top-25 (real), c5 = Events (real), c6 = Cuts made (real)\nCurrent table (JSON rows):\n[\"Masters Tournament\", 0.0, 2.0, 2.0, 5.0, 11.0, 8.0]\n[\"U.S. Open\", 0.0, 0.0, 0.0, 3.0, 12.0, 9.0]\n[\"The Open Championship\", 0.0, 1.0, 2.0, 2.0, 15.0, 7.0]\n[\"PGA Championship\", 1.0, 5.0, 6.0, 8.0, 19.0, 13.0]\n[\"Totals\", 1.0, 8.0, 10.0, 18.0, 57.0, 37.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Tournament",
+            "Wins",
+            "Top-5",
+            "Top-10",
+            "Top-25",
+            "Events",
+            "Cuts made"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Masters Tournament",
+              0.0,
+              2.0,
+              2.0,
+              5.0,
+              11.0,
+              8.0
+            ],
+            [
+              "U.S. Open",
+              0.0,
+              0.0,
+              0.0,
+              3.0,
+              12.0,
+              9.0
+            ],
+            [
+              "The Open Championship",
+              0.0,
+              1.0,
+              2.0,
+              2.0,
+              15.0,
+              7.0
+            ],
+            [
+              "PGA Championship",
+              1.0,
+              5.0,
+              6.0,
+              8.0,
+              19.0,
+              13.0
+            ],
+            [
+              "Totals",
+              1.0,
+              8.0,
+              10.0,
+              18.0,
+              57.0,
+              37.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "count",
+          "where": [
+            [
+              "c3",
+              "lt",
+              6
+            ],
+            [
+              "c6",
+              "gt",
+              7
+            ],
+            [
+              "c2",
+              "eq",
+              0
+            ]
+          ]
+        }
+      },
+      "instruction_override": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools."
+    },
+    "source406-3": {
+      "input": "Report request: How many Wins have a Top-10 smaller than 6, and Cuts made larger than 7, and a Top-5 of 0?\nColumns: c0 = Tournament (text), c1 = Wins (real), c2 = Top-5 (real), c3 = Top-10 (real), c4 = Top-25 (real), c5 = Events (real), c6 = Cuts made (real)\nCurrent table (JSON rows):\n[\"Masters Tournament\", 0.0, 2.0, 2.0, 5.0, 11.0, 8.0]\n[\"U.S. Open\", 0.0, 0.0, 0.0, 3.0, 12.0, 9.0]\n[\"The Open Championship\", 0.0, 1.0, 2.0, 2.0, 15.0, 7.0]\n[\"PGA Championship\", 1.0, 5.0, 6.0, 8.0, 19.0, 13.0]\n[\"Totals\", 1.0, 8.0, 10.0, 18.0, 57.0, 37.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Tournament",
+            "Wins",
+            "Top-5",
+            "Top-10",
+            "Top-25",
+            "Events",
+            "Cuts made"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Masters Tournament",
+              0.0,
+              2.0,
+              2.0,
+              5.0,
+              11.0,
+              8.0
+            ],
+            [
+              "U.S. Open",
+              0.0,
+              0.0,
+              0.0,
+              3.0,
+              12.0,
+              9.0
+            ],
+            [
+              "The Open Championship",
+              0.0,
+              1.0,
+              2.0,
+              2.0,
+              15.0,
+              7.0
+            ],
+            [
+              "PGA Championship",
+              1.0,
+              5.0,
+              6.0,
+              8.0,
+              19.0,
+              13.0
+            ],
+            [
+              "Totals",
+              1.0,
+              8.0,
+              10.0,
+              18.0,
+              57.0,
+              37.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "count",
+          "where": [
+            [
+              "c3",
+              "lt",
+              6
+            ],
+            [
+              "c6",
+              "gt",
+              7
+            ],
+            [
+              "c2",
+              "eq",
+              0
+            ]
+          ]
+        }
+      },
+      "instruction_override": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools."
+    },
+    "source569-1": {
+      "input": "Report request: What is the most lanes used in races with more than 1 heat and a winning mark of 7.25?\nColumns: c0 = Heat (real), c1 = Lane (real), c2 = Name (text), c3 = Country (text), c4 = Mark (text)\nCurrent table (JSON rows):\n[1.0, 5.0, \"Ene Franca Idoko\", \"Nigeria\", \"7.10\"]\n[1.0, 4.0, \"Yevgeniya Polyakova\", \"Russia\", \"7.20\"]\n[1.0, 3.0, \"LaVerne Jones-Ferrette\", \"United States Virgin Islands\", \"7.24\"]\n[1.0, 1.0, \"Lena Berntsson\", \"Sweden\", \"7.26 PB\"]\n[1.0, 2.0, \"Verena Sailer\", \"Germany\", \"7.28\"]\n[1.0, 6.0, \"Ivet Lalova\", \"Bulgaria\", \"7.31 SB\"]\n[1.0, 7.0, \"Ailis McSweeney\", \"Ireland\", \"7.46\"]\n[1.0, 8.0, \"Nina Kovacic\", \"Slovenia\", \"7.47\"]\n[2.0, 6.0, \"Tahesia Harrigan\", \"British Virgin Islands\", \"7.12 NR\"]\n[2.0, 4.0, \"Jeanette Kwakye\", \"United Kingdom\", \"7.13 NR\"]\n[2.0, 3.0, \"Kim Gevaert\", \"Belgium\", \"7.18\"]\n[2.0, 8.0, \"Alexis Joyce\", \"United States\", \"7.22\"]\n[2.0, 5.0, \"Virgen Benavides\", \"Cuba\", \"7.25\"]\n[2.0, 2.0, \"Inna Eftimova\", \"Bulgaria\", \"7.33\"]\n[2.0, 7.0, \"Delphine Atangana\", \"Cameroon\", \"7.37\"]\n[2.0, 1.0, \"Vida Anim\", \"Ghana\", \"7.45\"]\n[3.0, 5.0, \"Angela Williams\", \"United States\", \"7.12\"]\n[3.0, 4.0, \"Oludamola Osayomi\", \"Nigeria\", \"7.21\"]\n[3.0, 3.0, \"Guzel Khubbieva\", \"Uzbekistan\", \"7.27\"]\n[3.0, 6.0, \"Laura Turner\", \"United Kingdom\", \"7.28 SB\"]\n[3.0, 7.0, \"Svetlana Nabokina\", \"Russia\", \"7.28\"]\n[3.0, 1.0, \"Ezinne Okparaebo\", \"Norway\", \"7.34 SB\"]\n[3.0, 8.0, \"Bettina Müller-Weissina\", \"Austria\", \"7.35 SB\"]\n[3.0, 2.0, \"Lina Grincikaité\", \"Lithuania\", \"7.41\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Heat",
+            "Lane",
+            "Name",
+            "Country",
+            "Mark"
+          ],
+          "types": [
+            "real",
+            "real",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              5.0,
+              "Ene Franca Idoko",
+              "Nigeria",
+              "7.10"
+            ],
+            [
+              1.0,
+              4.0,
+              "Yevgeniya Polyakova",
+              "Russia",
+              "7.20"
+            ],
+            [
+              1.0,
+              3.0,
+              "LaVerne Jones-Ferrette",
+              "United States Virgin Islands",
+              "7.24"
+            ],
+            [
+              1.0,
+              1.0,
+              "Lena Berntsson",
+              "Sweden",
+              "7.26 PB"
+            ],
+            [
+              1.0,
+              2.0,
+              "Verena Sailer",
+              "Germany",
+              "7.28"
+            ],
+            [
+              1.0,
+              6.0,
+              "Ivet Lalova",
+              "Bulgaria",
+              "7.31 SB"
+            ],
+            [
+              1.0,
+              7.0,
+              "Ailis McSweeney",
+              "Ireland",
+              "7.46"
+            ],
+            [
+              1.0,
+              8.0,
+              "Nina Kovacic",
+              "Slovenia",
+              "7.47"
+            ],
+            [
+              2.0,
+              6.0,
+              "Tahesia Harrigan",
+              "British Virgin Islands",
+              "7.12 NR"
+            ],
+            [
+              2.0,
+              4.0,
+              "Jeanette Kwakye",
+              "United Kingdom",
+              "7.13 NR"
+            ],
+            [
+              2.0,
+              3.0,
+              "Kim Gevaert",
+              "Belgium",
+              "7.18"
+            ],
+            [
+              2.0,
+              8.0,
+              "Alexis Joyce",
+              "United States",
+              "7.22"
+            ],
+            [
+              2.0,
+              5.0,
+              "Virgen Benavides",
+              "Cuba",
+              "7.25"
+            ],
+            [
+              2.0,
+              2.0,
+              "Inna Eftimova",
+              "Bulgaria",
+              "7.33"
+            ],
+            [
+              2.0,
+              7.0,
+              "Delphine Atangana",
+              "Cameroon",
+              "7.37"
+            ],
+            [
+              2.0,
+              1.0,
+              "Vida Anim",
+              "Ghana",
+              "7.45"
+            ],
+            [
+              3.0,
+              5.0,
+              "Angela Williams",
+              "United States",
+              "7.12"
+            ],
+            [
+              3.0,
+              4.0,
+              "Oludamola Osayomi",
+              "Nigeria",
+              "7.21"
+            ],
+            [
+              3.0,
+              3.0,
+              "Guzel Khubbieva",
+              "Uzbekistan",
+              "7.27"
+            ],
+            [
+              3.0,
+              6.0,
+              "Laura Turner",
+              "United Kingdom",
+              "7.28 SB"
+            ],
+            [
+              3.0,
+              7.0,
+              "Svetlana Nabokina",
+              "Russia",
+              "7.28"
+            ],
+            [
+              3.0,
+              1.0,
+              "Ezinne Okparaebo",
+              "Norway",
+              "7.34 SB"
+            ],
+            [
+              3.0,
+              8.0,
+              "Bettina Müller-Weissina",
+              "Austria",
+              "7.35 SB"
+            ],
+            [
+              3.0,
+              2.0,
+              "Lina Grincikaité",
+              "Lithuania",
+              "7.41"
+            ]
+          ]
+        },
+        "results": [
+          [
+            5.0
+          ],
+          [
+            4.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "max",
+          "where": [
+            [
+              "c0",
+              "gt",
+              1
+            ],
+            [
+              "c4",
+              "eq",
+              "7.25"
+            ]
+          ]
+        }
+      },
+      "instruction_override": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools."
+    },
+    "source569-2": {
+      "input": "Report request: What is the most lanes used in races with more than 1 heat and a winning mark of 7.25?\nColumns: c0 = Heat (real), c1 = Lane (real), c2 = Name (text), c3 = Country (text), c4 = Mark (text)\nCurrent table (JSON rows):\n[1.0, 5.0, \"Ene Franca Idoko\", \"Nigeria\", \"7.10\"]\n[1.0, 4.0, \"Yevgeniya Polyakova\", \"Russia\", \"7.20\"]\n[1.0, 3.0, \"LaVerne Jones-Ferrette\", \"United States Virgin Islands\", \"7.24\"]\n[1.0, 1.0, \"Lena Berntsson\", \"Sweden\", \"7.26 PB\"]\n[1.0, 2.0, \"Verena Sailer\", \"Germany\", \"7.28\"]\n[1.0, 6.0, \"Ivet Lalova\", \"Bulgaria\", \"7.31 SB\"]\n[1.0, 7.0, \"Ailis McSweeney\", \"Ireland\", \"7.46\"]\n[1.0, 8.0, \"Nina Kovacic\", \"Slovenia\", \"7.47\"]\n[2.0, 6.0, \"Tahesia Harrigan\", \"British Virgin Islands\", \"7.12 NR\"]\n[2.0, 4.0, \"Jeanette Kwakye\", \"United Kingdom\", \"7.13 NR\"]\n[2.0, 3.0, \"Kim Gevaert\", \"Belgium\", \"7.18\"]\n[2.0, 8.0, \"Alexis Joyce\", \"United States\", \"7.22\"]\n[2.0, 5.0, \"Virgen Benavides\", \"Cuba\", \"7.25\"]\n[2.0, 2.0, \"Inna Eftimova\", \"Bulgaria\", \"7.33\"]\n[2.0, 7.0, \"Delphine Atangana\", \"Cameroon\", \"7.37\"]\n[2.0, 1.0, \"Vida Anim\", \"Ghana\", \"7.45\"]\n[3.0, 5.0, \"Angela Williams\", \"United States\", \"7.12\"]\n[3.0, 4.0, \"Oludamola Osayomi\", \"Nigeria\", \"7.21\"]\n[3.0, 3.0, \"Guzel Khubbieva\", \"Uzbekistan\", \"7.27\"]\n[3.0, 6.0, \"Laura Turner\", \"United Kingdom\", \"7.28 SB\"]\n[3.0, 7.0, \"Svetlana Nabokina\", \"Russia\", \"7.28\"]\n[3.0, 1.0, \"Ezinne Okparaebo\", \"Norway\", \"7.34 SB\"]\n[3.0, 8.0, \"Bettina Müller-Weissina\", \"Austria\", \"7.35 SB\"]\n[3.0, 2.0, \"Lina Grincikaité\", \"Lithuania\", \"7.41\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Heat",
+            "Lane",
+            "Name",
+            "Country",
+            "Mark"
+          ],
+          "types": [
+            "real",
+            "real",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              5.0,
+              "Ene Franca Idoko",
+              "Nigeria",
+              "7.10"
+            ],
+            [
+              1.0,
+              4.0,
+              "Yevgeniya Polyakova",
+              "Russia",
+              "7.20"
+            ],
+            [
+              1.0,
+              3.0,
+              "LaVerne Jones-Ferrette",
+              "United States Virgin Islands",
+              "7.24"
+            ],
+            [
+              1.0,
+              1.0,
+              "Lena Berntsson",
+              "Sweden",
+              "7.26 PB"
+            ],
+            [
+              1.0,
+              2.0,
+              "Verena Sailer",
+              "Germany",
+              "7.28"
+            ],
+            [
+              1.0,
+              6.0,
+              "Ivet Lalova",
+              "Bulgaria",
+              "7.31 SB"
+            ],
+            [
+              1.0,
+              7.0,
+              "Ailis McSweeney",
+              "Ireland",
+              "7.46"
+            ],
+            [
+              1.0,
+              8.0,
+              "Nina Kovacic",
+              "Slovenia",
+              "7.47"
+            ],
+            [
+              2.0,
+              6.0,
+              "Tahesia Harrigan",
+              "British Virgin Islands",
+              "7.12 NR"
+            ],
+            [
+              2.0,
+              4.0,
+              "Jeanette Kwakye",
+              "United Kingdom",
+              "7.13 NR"
+            ],
+            [
+              2.0,
+              3.0,
+              "Kim Gevaert",
+              "Belgium",
+              "7.18"
+            ],
+            [
+              2.0,
+              8.0,
+              "Alexis Joyce",
+              "United States",
+              "7.22"
+            ],
+            [
+              2.0,
+              5.0,
+              "Virgen Benavides",
+              "Cuba",
+              "7.25"
+            ],
+            [
+              2.0,
+              2.0,
+              "Inna Eftimova",
+              "Bulgaria",
+              "7.33"
+            ],
+            [
+              2.0,
+              7.0,
+              "Delphine Atangana",
+              "Cameroon",
+              "7.37"
+            ],
+            [
+              2.0,
+              1.0,
+              "Vida Anim",
+              "Ghana",
+              "7.45"
+            ],
+            [
+              3.0,
+              5.0,
+              "Angela Williams",
+              "United States",
+              "7.12"
+            ],
+            [
+              3.0,
+              4.0,
+              "Oludamola Osayomi",
+              "Nigeria",
+              "7.21"
+            ],
+            [
+              3.0,
+              3.0,
+              "Guzel Khubbieva",
+              "Uzbekistan",
+              "7.27"
+            ],
+            [
+              3.0,
+              6.0,
+              "Laura Turner",
+              "United Kingdom",
+              "7.28 SB"
+            ],
+            [
+              3.0,
+              7.0,
+              "Svetlana Nabokina",
+              "Russia",
+              "7.28"
+            ],
+            [
+              3.0,
+              1.0,
+              "Ezinne Okparaebo",
+              "Norway",
+              "7.34 SB"
+            ],
+            [
+              3.0,
+              8.0,
+              "Bettina Müller-Weissina",
+              "Austria",
+              "7.35 SB"
+            ],
+            [
+              3.0,
+              2.0,
+              "Lina Grincikaité",
+              "Lithuania",
+              "7.41"
+            ]
+          ]
+        },
+        "results": [
+          [
+            5.0
+          ],
+          [
+            4.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "max",
+          "where": [
+            [
+              "c0",
+              "gt",
+              1
+            ],
+            [
+              "c4",
+              "eq",
+              "7.25"
+            ]
+          ]
+        }
+      },
+      "instruction_override": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools."
+    },
+    "source569-3": {
+      "input": "Report request: What is the most lanes used in races with more than 1 heat and a winning mark of 7.25?\nColumns: c0 = Heat (real), c1 = Lane (real), c2 = Name (text), c3 = Country (text), c4 = Mark (text)\nCurrent table (JSON rows):\n[1.0, 5.0, \"Ene Franca Idoko\", \"Nigeria\", \"7.10\"]\n[1.0, 4.0, \"Yevgeniya Polyakova\", \"Russia\", \"7.20\"]\n[1.0, 3.0, \"LaVerne Jones-Ferrette\", \"United States Virgin Islands\", \"7.24\"]\n[1.0, 1.0, \"Lena Berntsson\", \"Sweden\", \"7.26 PB\"]\n[1.0, 2.0, \"Verena Sailer\", \"Germany\", \"7.28\"]\n[1.0, 6.0, \"Ivet Lalova\", \"Bulgaria\", \"7.31 SB\"]\n[1.0, 7.0, \"Ailis McSweeney\", \"Ireland\", \"7.46\"]\n[1.0, 8.0, \"Nina Kovacic\", \"Slovenia\", \"7.47\"]\n[2.0, 6.0, \"Tahesia Harrigan\", \"British Virgin Islands\", \"7.12 NR\"]\n[2.0, 4.0, \"Jeanette Kwakye\", \"United Kingdom\", \"7.13 NR\"]\n[2.0, 3.0, \"Kim Gevaert\", \"Belgium\", \"7.18\"]\n[2.0, 8.0, \"Alexis Joyce\", \"United States\", \"7.22\"]\n[2.0, 5.0, \"Virgen Benavides\", \"Cuba\", \"7.25\"]\n[2.0, 2.0, \"Inna Eftimova\", \"Bulgaria\", \"7.33\"]\n[2.0, 7.0, \"Delphine Atangana\", \"Cameroon\", \"7.37\"]\n[2.0, 1.0, \"Vida Anim\", \"Ghana\", \"7.45\"]\n[3.0, 5.0, \"Angela Williams\", \"United States\", \"7.12\"]\n[3.0, 4.0, \"Oludamola Osayomi\", \"Nigeria\", \"7.21\"]\n[3.0, 3.0, \"Guzel Khubbieva\", \"Uzbekistan\", \"7.27\"]\n[3.0, 6.0, \"Laura Turner\", \"United Kingdom\", \"7.28 SB\"]\n[3.0, 7.0, \"Svetlana Nabokina\", \"Russia\", \"7.28\"]\n[3.0, 1.0, \"Ezinne Okparaebo\", \"Norway\", \"7.34 SB\"]\n[3.0, 8.0, \"Bettina Müller-Weissina\", \"Austria\", \"7.35 SB\"]\n[3.0, 2.0, \"Lina Grincikaité\", \"Lithuania\", \"7.41\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Heat",
+            "Lane",
+            "Name",
+            "Country",
+            "Mark"
+          ],
+          "types": [
+            "real",
+            "real",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              5.0,
+              "Ene Franca Idoko",
+              "Nigeria",
+              "7.10"
+            ],
+            [
+              1.0,
+              4.0,
+              "Yevgeniya Polyakova",
+              "Russia",
+              "7.20"
+            ],
+            [
+              1.0,
+              3.0,
+              "LaVerne Jones-Ferrette",
+              "United States Virgin Islands",
+              "7.24"
+            ],
+            [
+              1.0,
+              1.0,
+              "Lena Berntsson",
+              "Sweden",
+              "7.26 PB"
+            ],
+            [
+              1.0,
+              2.0,
+              "Verena Sailer",
+              "Germany",
+              "7.28"
+            ],
+            [
+              1.0,
+              6.0,
+              "Ivet Lalova",
+              "Bulgaria",
+              "7.31 SB"
+            ],
+            [
+              1.0,
+              7.0,
+              "Ailis McSweeney",
+              "Ireland",
+              "7.46"
+            ],
+            [
+              1.0,
+              8.0,
+              "Nina Kovacic",
+              "Slovenia",
+              "7.47"
+            ],
+            [
+              2.0,
+              6.0,
+              "Tahesia Harrigan",
+              "British Virgin Islands",
+              "7.12 NR"
+            ],
+            [
+              2.0,
+              4.0,
+              "Jeanette Kwakye",
+              "United Kingdom",
+              "7.13 NR"
+            ],
+            [
+              2.0,
+              3.0,
+              "Kim Gevaert",
+              "Belgium",
+              "7.18"
+            ],
+            [
+              2.0,
+              8.0,
+              "Alexis Joyce",
+              "United States",
+              "7.22"
+            ],
+            [
+              2.0,
+              5.0,
+              "Virgen Benavides",
+              "Cuba",
+              "7.25"
+            ],
+            [
+              2.0,
+              2.0,
+              "Inna Eftimova",
+              "Bulgaria",
+              "7.33"
+            ],
+            [
+              2.0,
+              7.0,
+              "Delphine Atangana",
+              "Cameroon",
+              "7.37"
+            ],
+            [
+              2.0,
+              1.0,
+              "Vida Anim",
+              "Ghana",
+              "7.45"
+            ],
+            [
+              3.0,
+              5.0,
+              "Angela Williams",
+              "United States",
+              "7.12"
+            ],
+            [
+              3.0,
+              4.0,
+              "Oludamola Osayomi",
+              "Nigeria",
+              "7.21"
+            ],
+            [
+              3.0,
+              3.0,
+              "Guzel Khubbieva",
+              "Uzbekistan",
+              "7.27"
+            ],
+            [
+              3.0,
+              6.0,
+              "Laura Turner",
+              "United Kingdom",
+              "7.28 SB"
+            ],
+            [
+              3.0,
+              7.0,
+              "Svetlana Nabokina",
+              "Russia",
+              "7.28"
+            ],
+            [
+              3.0,
+              1.0,
+              "Ezinne Okparaebo",
+              "Norway",
+              "7.34 SB"
+            ],
+            [
+              3.0,
+              8.0,
+              "Bettina Müller-Weissina",
+              "Austria",
+              "7.35 SB"
+            ],
+            [
+              3.0,
+              2.0,
+              "Lina Grincikaité",
+              "Lithuania",
+              "7.41"
+            ]
+          ]
+        },
+        "results": [
+          [
+            5.0
+          ],
+          [
+            4.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "max",
+          "where": [
+            [
+              "c0",
+              "gt",
+              1
+            ],
+            [
+              "c4",
+              "eq",
+              "7.25"
+            ]
+          ]
+        }
+      },
+      "instruction_override": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools."
+    }
+  }
+}

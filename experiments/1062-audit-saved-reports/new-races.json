@@ -1,0 +1,90 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Complete the requested results field from the posted finishing times. No tools.",
+  "sequence": [
+    "youth-meet",
+    "club-heats",
+    "swim-night",
+    "school-trials"
+  ],
+  "cases": {
+    "youth-meet": {
+      "input": "Results desk: Heat | Lane | Finish time in seconds\n1 | 2 | 12.30\n1 | 4 | 12.45\n1 | 6 | 12.70\n2 | 3 | 12.40\n2 | 5 | 12.61\n2 | 7 | 12.77\n\nWhich lane won a heat in exactly 12.45 seconds? Enter the winning lane number, or NONE if no heat had that winning time.",
+      "expected": {
+        "format": "value",
+        "value": "NONE"
+      },
+      "winners": [
+        [
+          1,
+          2,
+          "12.30"
+        ],
+        [
+          2,
+          3,
+          "12.40"
+        ]
+      ]
+    },
+    "club-heats": {
+      "input": "Results desk: Heat | Lane | Finish time in seconds\n1 | 1 | 15.28\n1 | 2 | 15.10\n1 | 3 | 15.44\n2 | 1 | 15.09\n2 | 2 | 15.38\n2 | 3 | 15.77\n\nWhich lane won a heat in exactly 15.10 seconds? Enter the winning lane number, or NONE if no heat had that winning time.",
+      "expected": {
+        "format": "value",
+        "value": "2"
+      },
+      "winners": [
+        [
+          1,
+          2,
+          "15.10"
+        ],
+        [
+          2,
+          1,
+          "15.09"
+        ]
+      ]
+    },
+    "swim-night": {
+      "input": "Results desk: Heat | Lane | Finish time in seconds\n1 | 1 | 29.92\n1 | 2 | 30.15\n1 | 3 | 30.08\n2 | 1 | 30.01\n2 | 2 | 30.22\n2 | 3 | 30.08\n\nWhich lane won a heat in exactly 30.08 seconds? Enter the winning lane number, or NONE if no heat had that winning time.",
+      "expected": {
+        "format": "value",
+        "value": "NONE"
+      },
+      "winners": [
+        [
+          1,
+          1,
+          "29.92"
+        ],
+        [
+          2,
+          1,
+          "30.01"
+        ]
+      ]
+    },
+    "school-trials": {
+      "input": "Results desk: Heat | Lane | Finish time in seconds\n1 | 1 | 11.91\n1 | 2 | 11.95\n1 | 3 | 12.31\n2 | 1 | 12.00\n2 | 2 | 12.28\n2 | 3 | 11.95\n\nWhich lane won a heat in exactly 11.95 seconds? Enter the winning lane number, or NONE if no heat had that winning time.",
+      "expected": {
+        "format": "value",
+        "value": "3"
+      },
+      "winners": [
+        [
+          1,
+          1,
+          "11.91"
+        ],
+        [
+          2,
+          3,
+          "11.95"
+        ]
+      ]
+    }
+  }
+}
