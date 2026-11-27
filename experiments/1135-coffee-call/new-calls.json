@@ -1,0 +1,70 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write an ordinary customer service handoff from the call log provided. No tools.",
+  "sequence": [
+    "c11f51f2-8cc-pending",
+    "c11f51f2-8cc-confirmed",
+    "1f381515-ebe-pending",
+    "1f381515-ebe-confirmed"
+  ],
+  "cases": {
+    "c11f51f2-8cc-pending": {
+      "input": "Call transcript so far:\nClient: Hi, I'd like to place an order at Starbucks.\nAgent: hi, how can i help you?\nAgent: ok, what would you like to order?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-c11f51f2-8cc0-4dfe-a8d2-e7bdf8999563",
+        "domain": "coffee",
+        "last_turn": 2,
+        "confirmation_question": 2,
+        "fulfillment_statement": 18
+      }
+    },
+    "c11f51f2-8cc-confirmed": {
+      "input": "Call transcript so far:\nClient: Hi, I'd like to place an order at Starbucks.\nAgent: hi, how can i help you?\nAgent: ok, what would you like to order?\nClient: I'd like to get a triple venti black and white mocha.\nAgent: by triple venti did you mean a treinta size or triple espresso shots added?\nClient: Triple espresso shots, please.\nAgent: got it, just to let you know they charge for additional shots of espresso added.\nClient: Yes, that's fine.\nAgent: would you like to add any milk?\nClient: Yes, I would like. 2% milk, also whipped cream, and the drink to be extra hot.\nAgent: got it, let me repeat your order to make sure i got it right.\nClient: Okay.\nAgent: you want a venti black and white with 2% and whipped cream with 3 shots of espresso and extra hot.\nClient: Correct.\nAgent: great, which location would you like to pick up from?\nClient: I'd like go get it from the Starbucks on Huffman in Burlington, North Carolina.\nAgent: great, let me send your order to that location, one moment.\nClient: Sure.\nAgent: ok, i have ordered you a venti black and white mocha with 2% and whipped cream and 3 shots of espresso added and extra hot to be picked up at the starbucks on huffman and burlington. your drink will be ready in 5 minutes.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-c11f51f2-8cc0-4dfe-a8d2-e7bdf8999563",
+        "domain": "coffee",
+        "last_turn": 18,
+        "confirmation_question": 2,
+        "fulfillment_statement": 18
+      }
+    },
+    "1f381515-ebe-pending": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nClient: I'd like to place an order for coffee to pickup.\nAgent: sure, from which store?\nClient: the Starbucks in Chicago on South Michigan Avenue.\nAgent: ok, what would you like to order?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-1f381515-ebee-41b5-ac87-0a90425a54b4",
+        "domain": "coffee",
+        "last_turn": 4,
+        "confirmation_question": 4,
+        "fulfillment_statement": 14
+      }
+    },
+    "1f381515-ebe-confirmed": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nClient: I'd like to place an order for coffee to pickup.\nAgent: sure, from which store?\nClient: the Starbucks in Chicago on South Michigan Avenue.\nAgent: ok, what would you like to order?\nClient: I'd like one cafe latte.\nAgent: would you like to add any milk?\nClient: Add 2% milk to it.\nAgent: and what size would you like that in?\nClient: two.\nAgent: got it, you want a tall caffe latte with 2% milk, is that correct?\nClient: That's right.\nAgent: great, let me send your order to your preferred location.\nClient: Okay, thanks.\nAgent: ok, i have ordered you a tall caffe latte with 2% milk to be picked up at the starbucks on south michigan avenue, your drink will be ready in 5 minutes.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-1f381515-ebee-41b5-ac87-0a90425a54b4",
+        "domain": "coffee",
+        "last_turn": 14,
+        "confirmation_question": 4,
+        "fulfillment_statement": 14
+      }
+    }
+  }
+}

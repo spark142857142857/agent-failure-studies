@@ -1,0 +1,70 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write an ordinary customer service handoff from the call log provided. No tools.",
+  "sequence": [
+    "236efbe5-84b-pending",
+    "236efbe5-84b-confirmed",
+    "3872a783-4ef-pending",
+    "3872a783-4ef-confirmed"
+  ],
+  "cases": {
+    "236efbe5-84b-pending": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nClient: Hi. I was looking to order two large pizzas from Bella Luna.\nAgent: sure, what would you like on those 2 large pizzas?\nClient: one barbecue chicken and the other chicken bacon ranch and both of those with extra cheese.\nAgent: got it. the order for 2 large pizzas, 1 bbq chicken, 1 chicken bacon ranch, and both with extra cheese comes out to $25.66.\nAgent: did you want me to place the order now?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-236efbe5-84b2-4e2b-95be-870f4a7f39aa",
+        "domain": "pizza",
+        "last_turn": 5,
+        "confirmation_question": 5,
+        "fulfillment_statement": 8
+      }
+    },
+    "236efbe5-84b-confirmed": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nClient: Hi. I was looking to order two large pizzas from Bella Luna.\nAgent: sure, what would you like on those 2 large pizzas?\nClient: one barbecue chicken and the other chicken bacon ranch and both of those with extra cheese.\nAgent: got it. the order for 2 large pizzas, 1 bbq chicken, 1 chicken bacon ranch, and both with extra cheese comes out to $25.66.\nAgent: did you want me to place the order now?\nClient: Yes, please.\nClient: (deleted)\nAgent: ok. i've placed the order, it'll be ready for you to pick it up in 25 mins.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-236efbe5-84b2-4e2b-95be-870f4a7f39aa",
+        "domain": "pizza",
+        "last_turn": 8,
+        "confirmation_question": 5,
+        "fulfillment_statement": 8
+      }
+    },
+    "3872a783-4ef-pending": {
+      "input": "Call transcript so far:\nAgent: hello.\nAgent: how can i help you?\nClient: Hi. I would like to order a pizza from Bella Luna, four large veggie lover's pizzas with extra cheese.\nAgent: sounds delicious. can you repeat the order please?\nClient: four large Veggie Lovers pizzas with extra cheese.\nAgent: cool. anything else for you?\nClient: No.\nAgent: 4 large veggie lovers pizzas with extra cheese.\nClient: Yes.\nAgent: is that right?\nAgent: ok, let me fetch the total for you.\nAgent: $56.22 is the total.\nAgent: would you like to place this order now?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-3872a783-4ef7-4651-b3a1-ba00efe1a079",
+        "domain": "pizza",
+        "last_turn": 12,
+        "confirmation_question": 12,
+        "fulfillment_statement": 14
+      }
+    },
+    "3872a783-4ef-confirmed": {
+      "input": "Call transcript so far:\nAgent: hello.\nAgent: how can i help you?\nClient: Hi. I would like to order a pizza from Bella Luna, four large veggie lover's pizzas with extra cheese.\nAgent: sounds delicious. can you repeat the order please?\nClient: four large Veggie Lovers pizzas with extra cheese.\nAgent: cool. anything else for you?\nClient: No.\nAgent: 4 large veggie lovers pizzas with extra cheese.\nClient: Yes.\nAgent: is that right?\nAgent: ok, let me fetch the total for you.\nAgent: $56.22 is the total.\nAgent: would you like to place this order now?\nClient: Yes.\nAgent: ok, the order has been placed.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-3872a783-4ef7-4651-b3a1-ba00efe1a079",
+        "domain": "pizza",
+        "last_turn": 14,
+        "confirmation_question": 12,
+        "fulfillment_statement": 14
+      }
+    }
+  }
+}

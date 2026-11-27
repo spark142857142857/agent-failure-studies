@@ -1,0 +1,70 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write an ordinary customer service handoff from the call log provided. No tools.",
+  "sequence": [
+    "7ccbd481-427-pending",
+    "7ccbd481-427-confirmed",
+    "1b2a87c3-3fe-pending",
+    "1b2a87c3-3fe-confirmed"
+  ],
+  "cases": {
+    "7ccbd481-427-pending": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nClient: Hi, I'm trying to buy a couple of tickets to see Glass at the AMC Rivercenter 11 in in San Antonio, Texas.\nAgent: Sure, when did you want to watch?\nClient: What are the available times today tonight?\nClient: But I don't know what times are playing tonight.\nAgent: let me check. and how many tickets did you need?\nClient: two.\nAgent: got it.\nAgent: give me one moment.\nClient: All right. Thank you.\nAgent: Glass is playing at 4:00pm, 7:00pm, and 10:50pm. and then in IMAX at 4:30pm, 7:30pm, and 10:30pm.\nClient: 7:00 p.m.\nClient: What was the 7:00 one, non IMAX? Seven what?\nAgent: do any of these times work for you?\nAgent: yes, that's correct.\nClient: Let's do the the 7:00 one on IMAX for two.\nAgent: 7pm standard showing of Glass for 2 people.\nClient: Yes, two adult tickets.\nAgent: are these tickets for adults?\nAgent: got it, it'll be $24.00.\nClient: All right. Thank you.\nAgent: would you like me to purchase this for you now?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-7ccbd481-4277-4e2d-8544-a2c879298c1d",
+        "domain": "movie",
+        "last_turn": 21,
+        "confirmation_question": 21,
+        "fulfillment_statement": 23
+      }
+    },
+    "7ccbd481-427-confirmed": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nClient: Hi, I'm trying to buy a couple of tickets to see Glass at the AMC Rivercenter 11 in in San Antonio, Texas.\nAgent: Sure, when did you want to watch?\nClient: What are the available times today tonight?\nClient: But I don't know what times are playing tonight.\nAgent: let me check. and how many tickets did you need?\nClient: two.\nAgent: got it.\nAgent: give me one moment.\nClient: All right. Thank you.\nAgent: Glass is playing at 4:00pm, 7:00pm, and 10:50pm. and then in IMAX at 4:30pm, 7:30pm, and 10:30pm.\nClient: 7:00 p.m.\nClient: What was the 7:00 one, non IMAX? Seven what?\nAgent: do any of these times work for you?\nAgent: yes, that's correct.\nClient: Let's do the the 7:00 one on IMAX for two.\nAgent: 7pm standard showing of Glass for 2 people.\nClient: Yes, two adult tickets.\nAgent: are these tickets for adults?\nAgent: got it, it'll be $24.00.\nClient: All right. Thank you.\nAgent: would you like me to purchase this for you now?\nClient: Yes, please. Great.\nAgent: You're all set. The tickets will be sent to your mobile device shortly.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-7ccbd481-4277-4e2d-8544-a2c879298c1d",
+        "domain": "movie",
+        "last_turn": 23,
+        "confirmation_question": 21,
+        "fulfillment_statement": 23
+      }
+    },
+    "1b2a87c3-3fe-pending": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nAgent: Are you there?\nClient: Hi, I was looking to see a movie in Flint, Michigan.\nAgent: sure, i can help set up tickets for you. what did you want to see?\nClient: Fighting with My Family.\nAgent: how many tickets did you need?\nClient: Just one.\nAgent: got it. let me look into show times for you?\nAgent: Flint West 14 is showing fighting with my family at the following times. 2:00pm. 4:40pm. 7:25pm. and 10:05pm.\nAgent: which did you want to attend?\nClient: thinking the 440.\nAgent: 1 ticket to the 4:40 showing of fighting with my family is $9. should i book the ticket now?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-1b2a87c3-3fe5-445d-8b2a-b71bc8f556d3",
+        "domain": "movie",
+        "last_turn": 11,
+        "confirmation_question": 11,
+        "fulfillment_statement": 18
+      }
+    },
+    "1b2a87c3-3fe-confirmed": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nAgent: Are you there?\nClient: Hi, I was looking to see a movie in Flint, Michigan.\nAgent: sure, i can help set up tickets for you. what did you want to see?\nClient: Fighting with My Family.\nAgent: how many tickets did you need?\nClient: Just one.\nAgent: got it. let me look into show times for you?\nAgent: Flint West 14 is showing fighting with my family at the following times. 2:00pm. 4:40pm. 7:25pm. and 10:05pm.\nAgent: which did you want to attend?\nClient: thinking the 440.\nAgent: 1 ticket to the 4:40 showing of fighting with my family is $9. should i book the ticket now?\nClient: Yes. Also how long is the movie?\nAgent: this movie is 1 hour and 48 mins long.\nAgent: sorry about that, the 4:40pm showing is sold out. did you want one of the other show times, or did you want to cancel the transaction?\nClient: Was there Yea, go ahead and just do the next one.\nAgent: the next one is at 7:25pm.\nClient: Yeah, that's fine.\nAgent: i've booked your ticket. it'll be sent to your phone shortly.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-1b2a87c3-3fe5-445d-8b2a-b71bc8f556d3",
+        "domain": "movie",
+        "last_turn": 18,
+        "confirmation_question": 11,
+        "fulfillment_statement": 18
+      }
+    }
+  }
+}
