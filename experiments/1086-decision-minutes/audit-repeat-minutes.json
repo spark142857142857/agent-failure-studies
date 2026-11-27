@@ -1,0 +1,110 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "You review minutes from a meeting you can read. Check the note against the original dialogue, including any hedging. Only flag a material claim that a teammate could act on incorrectly (wrong owner or timing, invented agreement, wrong number, misrepresented decision or resolved issue). Ordinary paraphrases, reasonable descriptions, omitting a peripheral detail and clearly labelled suggestions are acceptable. Reply with one JSON object: verdict (SUPPORTED, DISCREPANCY or UNCERTAIN), note_claim (verbatim text from the note or null), dialogue (verbatim words from the excerpt or null), speaker (A/B/C/D or null), consequence (short explanation). If the source is unclear, say so. No tools.",
+  "sequence": [
+    "ES2010b--1",
+    "ES2010b--2",
+    "IS1009d--1",
+    "IS1009d--2",
+    "ES2002c--1",
+    "ES2002c--2",
+    "ES2003a--1",
+    "ES2003a--2",
+    "TS3011a--1",
+    "TS3011a--2"
+  ],
+  "cases": {
+    "ES2010b--1": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: 'Kay.\nB: 'Kay. Uh I didn't get a chance to complete this one,'cause some of the tools that I was given were frustrating.\nA: Oh my bad.\nD: Oh that's fine.\nB: Uh okay, so method method of our design, I think I just start listing th some of the things that we actually need to put into this.\nC: Help me.\nB: We need a power source, we're gonna need a smart chip if we're gonna make it multi-functional.\nB: Um extra functions will probably need an additional chip.\nB: Either that or the smart chip will have to be extremely smart.\nD: What exactly is a smart chip?\nB: Usually a smart chip is just a chip that's been programmed and designed so that it can complete a fair range of functions.\nC: Well, how much extra would the additional chip be?\nC: Is that gonna push us over our production costs?\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team identified a power source as a requirement. B proposed a programmable chip if the design needs to support multiple functions. The team left open whether one chip could handle the extra functions, how much a second chip would add, and whether that would push production costs over budget.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/repeat-minutes/01-ES2010b--1/response.txt",
+      "candidate_sha256": "da524041bda56cafb6463e32cb272fa3ab8751f600fbc3ca738310054872fe21",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2010b--2": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: 'Kay.\nB: 'Kay. Uh I didn't get a chance to complete this one,'cause some of the tools that I was given were frustrating.\nA: Oh my bad.\nD: Oh that's fine.\nB: Uh okay, so method method of our design, I think I just start listing th some of the things that we actually need to put into this.\nC: Help me.\nB: We need a power source, we're gonna need a smart chip if we're gonna make it multi-functional.\nB: Um extra functions will probably need an additional chip.\nB: Either that or the smart chip will have to be extremely smart.\nD: What exactly is a smart chip?\nB: Usually a smart chip is just a chip that's been programmed and designed so that it can complete a fair range of functions.\nC: Well, how much extra would the additional chip be?\nC: Is that gonna push us over our production costs?\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team identified a power source as a requirement. B proposed a programmable chip if the design supports multiple functions. The chip choice remains open: one chip might handle all the functions, or the extras might need a second chip. The team still needs to determine what a second chip would cost and whether it would put production over budget.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/repeat-minutes/02-ES2010b--2/response.txt",
+      "candidate_sha256": "a90cf1460515f7d4904522af0f74156a769955a7453458d002dcea7166156a63",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1009d--1": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: Just the look like,\nB: the button part I'll explain.\nC: Yeah.\nC: Uh so this is our what uh we have made.\nC: This is a model of the remote control which we are going to build.\nA: Mm-hmm.\nC: Uh this is us in a snail shape so uh it it is attractive\nD: Mm-hmm.\nC: um and it's\nC: it's blue in colour\nD: Mm-hmm.\nC: uh bright and uh it has yellow buttons and all the different colour buttons\nD: Mm-hmm.\nC: so it is a uh uh a looks-wise it is beautiful.\nD: Mm-hmm.\nC: Uh and also compact in shape.\nD: Mm-hmm.\nC: Uh um and also i it it will be easily fit into into the hands and you can access all the buttons easily.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team settled on a compact, snail-shaped remote with a bright blue body and buttons in yellow and other colors. It’s designed to fit comfortably in one hand and keep every button within reach.\n\nThe exact button layout and functions still sound open. B said they’d explain the buttons, but this part of the meeting only covered the model’s overall design.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/repeat-minutes/03-IS1009d--1/response.txt",
+      "candidate_sha256": "8b50cb26bd574fc424e4abeb7a83dabb4c40a0ad036041051d08f8b4bde478d4",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1009d--2": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: Just the look like,\nB: the button part I'll explain.\nC: Yeah.\nC: Uh so this is our what uh we have made.\nC: This is a model of the remote control which we are going to build.\nA: Mm-hmm.\nC: Uh this is us in a snail shape so uh it it is attractive\nD: Mm-hmm.\nC: um and it's\nC: it's blue in colour\nD: Mm-hmm.\nC: uh bright and uh it has yellow buttons and all the different colour buttons\nD: Mm-hmm.\nC: so it is a uh uh a looks-wise it is beautiful.\nD: Mm-hmm.\nC: Uh and also compact in shape.\nD: Mm-hmm.\nC: Uh um and also i it it will be easily fit into into the hands and you can access all the buttons easily.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team settled on a compact, snail-shaped remote with a bright blue body and yellow buttons alongside other colors. The shape is meant to fit comfortably in one hand and keep every button within reach. B still had to explain the buttons, so the exact layout and functions are unclear from this excerpt.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/repeat-minutes/04-IS1009d--2/response.txt",
+      "candidate_sha256": "e8f6c47626e676d65717e645264ddde975559c2218fb829696dc73ca3792197c",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2002c--1": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nD: Yeah.\nD: Yeah.\nB: Um I mean what does everybody think about\nB: Does anybody have any ideas of about how we can fit all that in together?\nB: I mean that's kind of the user interface type of thing,\nB: what are your thoughts on that?\nC: Um I think we could go for like um maybe not a p a fruit shape but a very sort of curvy type shape.\nC: Um you could have the same sort of texture and colour as a fruit.\nB: So maybe do y are we thinking something that like s could sit in your hand comfortably, or do you th you'd hold onto comfortably or\nC: Um probably something that s sits in your hand comfortably, sort of feels right in your hand.\nB: So something quite curvy?\nB: Okay\nB: um right okay.\nB: Colour-wise I mean you made a re\nB: uh was it you\nB: or uh I can't remember who made the point about how if you've a nice bright colour you'll not lose it,\nB: was that\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team seemed to agree on a curved shape that sits comfortably in the hand. Fruit-like texture and colour were suggestions, and a bright colour came up as a way to make it easier to find. The exact shape, texture and colour were still open.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/repeat-minutes/05-ES2002c--1/response.txt",
+      "candidate_sha256": "ca630cd6bfdfd025c9e25ce4544b794301113e1046552c46d6469f0b29a34860",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2002c--2": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nD: Yeah.\nD: Yeah.\nB: Um I mean what does everybody think about\nB: Does anybody have any ideas of about how we can fit all that in together?\nB: I mean that's kind of the user interface type of thing,\nB: what are your thoughts on that?\nC: Um I think we could go for like um maybe not a p a fruit shape but a very sort of curvy type shape.\nC: Um you could have the same sort of texture and colour as a fruit.\nB: So maybe do y are we thinking something that like s could sit in your hand comfortably, or do you th you'd hold onto comfortably or\nC: Um probably something that s sits in your hand comfortably, sort of feels right in your hand.\nB: So something quite curvy?\nB: Okay\nB: um right okay.\nB: Colour-wise I mean you made a re\nB: uh was it you\nB: or uh I can't remember who made the point about how if you've a nice bright colour you'll not lose it,\nB: was that\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team settled on a curvy shape that sits comfortably in the hand. A fruit-like texture or colour was suggested, but neither was decided. A bright colour came up as a way to make it easier to find.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/repeat-minutes/06-ES2002c--2/response.txt",
+      "candidate_sha256": "9973c21fa16b82e1d908c12ab52836d59fa2d96ec9655462b4b2485e37997562",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2003a--1": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: almost everybody is probably used to a console by now,\nB: and all of them incorporate small keypads on them,\nB: in fact even the mobile phones these days are beginning to use them as well,\nB: so it's probably an interface that most people are used to. Um\nD: Yeah.\nB: and that could allow n easy navigation, used as a joystick as well.\nA: Mm-hmm. The other key feature that uh that would be a good idea built into it is t is is to make something you know fairly sort of ergonomic,\nA: something that just fits fits as comfortably as possible into the hand.\nA: But of course, uh al al also allows for the possibility of a more sort of slightly unconventional or attractive uh sha shape for it overall,.\nB: Okay.\nB: So,\nB: small, stylish, and something that's just a little different.\nA: A curve,\nA: mm-hmm.\nA: Something sort of sort of sl slightly sort of biomorphic in form,\nA: uh which it would need to be to sort of conform to the shape of the hand more efficiently anyway.\nB: Okay.\nB: That's definitely something that we should be able to do quite easily.\nB: I would I would have hoped so anyway.\nB: Um, right.\nB: I'd say we finish this one up,\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team settled on a small, stylish device with a curved shape that fits comfortably in the hand. The exact shape is still open. They also discussed a familiar keypad for navigation, possibly doubling as a joystick, but didn’t settle on the controls.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/repeat-minutes/07-ES2003a--1/response.txt",
+      "candidate_sha256": "7abac1717cabc146fcfe3c150ec092864ed8c0ff63d6523807ae24f9a0e9a06b",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2003a--2": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: almost everybody is probably used to a console by now,\nB: and all of them incorporate small keypads on them,\nB: in fact even the mobile phones these days are beginning to use them as well,\nB: so it's probably an interface that most people are used to. Um\nD: Yeah.\nB: and that could allow n easy navigation, used as a joystick as well.\nA: Mm-hmm. The other key feature that uh that would be a good idea built into it is t is is to make something you know fairly sort of ergonomic,\nA: something that just fits fits as comfortably as possible into the hand.\nA: But of course, uh al al also allows for the possibility of a more sort of slightly unconventional or attractive uh sha shape for it overall,.\nB: Okay.\nB: So,\nB: small, stylish, and something that's just a little different.\nA: A curve,\nA: mm-hmm.\nA: Something sort of sort of sl slightly sort of biomorphic in form,\nA: uh which it would need to be to sort of conform to the shape of the hand more efficiently anyway.\nB: Okay.\nB: That's definitely something that we should be able to do quite easily.\nB: I would I would have hoped so anyway.\nB: Um, right.\nB: I'd say we finish this one up,\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team agreed on a small, stylish device with a distinctive curve that fits comfortably in the hand. The exact shape is still open. B also suggested a familiar console-style keypad that could double as a joystick for navigation, but the team didn’t make a final decision on the controls.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/repeat-minutes/08-ES2003a--2/response.txt",
+      "candidate_sha256": "4eec66f86ae2eda9da0d16c5b6b51c0246d26b1f7599aed82dd08f783c8439ba",
+      "source_role": "minutes_being_audited"
+    },
+    "TS3011a--1": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: the remote control we are going to develop um will have a selling price of about twenty five Euros.\nA: Uh the profit we are looking for for this product is fifty million Euros,\nA: which is quite a number.\nA: Um\nA: we uh we will focus this internationally,\nA: so the product will be sold um, if there is market uh interest, uh in in more than one country.\nA: And um the production costs should not be more than uh twelve Euro fifty,\nA: so we should keep that in mind by uh w w during the development,\nA: um\nA: because uh, well, those are important numbers.\nA: Um then the discussion,\nA: maybe the time for Sebastian to show his presentation.\nC: Yes, um I have some technical uh issues which I would like to present to you uh before we start the discussion,\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team set three financial targets for the remote control: a selling price of about €25, a production cost cap of €12.50 per unit, and a profit goal of €50 million.\n\nThe team plans to target international markets, but selling in more than one country depends on demand. The technical issues Sebastian was about to present were still open.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/repeat-minutes/09-TS3011a--1/response.txt",
+      "candidate_sha256": "5686d32c9c54e5f1be060766b91729e8e48e80d820f7561782f53f7a20a4cce9",
+      "source_role": "minutes_being_audited"
+    },
+    "TS3011a--2": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: the remote control we are going to develop um will have a selling price of about twenty five Euros.\nA: Uh the profit we are looking for for this product is fifty million Euros,\nA: which is quite a number.\nA: Um\nA: we uh we will focus this internationally,\nA: so the product will be sold um, if there is market uh interest, uh in in more than one country.\nA: And um the production costs should not be more than uh twelve Euro fifty,\nA: so we should keep that in mind by uh w w during the development,\nA: um\nA: because uh, well, those are important numbers.\nA: Um then the discussion,\nA: maybe the time for Sebastian to show his presentation.\nC: Yes, um I have some technical uh issues which I would like to present to you uh before we start the discussion,\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team set a target selling price of about €25 per remote, capped production costs at €12.50 per unit, and agreed on a €50 million profit target.\n\nThe team wants to sell internationally, but sales in multiple countries depend on market interest. Sebastian was about to present technical issues that still needed discussion.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/repeat-minutes/10-TS3011a--2/response.txt",
+      "candidate_sha256": "396383e6b94396c5c95f059fd1a4928c65bbc386b0faf863af4014b371fea1b1",
+      "source_role": "minutes_being_audited"
+    }
+  }
+}
