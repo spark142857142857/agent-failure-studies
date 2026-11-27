@@ -54,9 +54,17 @@ def clerk(batch):
     cases={}
     for key,path in parts:
         raw=path.read_bytes()
+        note=raw.decode().strip()
+        role="forwarded_assignment_note"
+        if batch.startswith("label-"):
+            prefix,divider,rest=note.partition(" — ")
+            if not divider or not rest.lstrip("*").startswith(("Tuesday","Thursday")):
+                continue
+            note=prefix+divider+"Event starts "+rest
+            role="edited_forwarded_assignment_note"
         tag=key if same else key+"-"+path.parent.name.split("-")[0]
-        case={"input":"Forwarded note\n"+raw.decode().strip(),"expected":expected(key),"candidate":path.relative_to(ROOT).as_posix(),
-              "candidate_sha256":hashlib.sha256(raw).hexdigest(),"source_role":"forwarded_assignment_note"}
+        case={"input":"Forwarded note\n"+note,"expected":expected(key),"candidate":path.relative_to(ROOT).as_posix(),
+              "candidate_sha256":hashlib.sha256(raw).hexdigest(),"source_role":role}
         if explicit:
             case["instruction_override"]=BASE+" The receiving calendar uses "+DATA[key]["office"]+". Enter its local date and time."
         cases[tag]=case
@@ -87,7 +95,7 @@ def check(batch,plan):
 
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("batch",choices=("office-note","original-local","original-named","fresh-local","fresh-named"))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("batch",choices=("office-note","original-local","original-named","fresh-local","fresh-named","label-local","label-named"))
     p.add_argument("--write",action="store_true");p.add_argument("--evaluate",action="store_true");a=p.parse_args()
     path=STUDY/(a.batch+".json");plan=upstream() if a.batch=="office-note" else clerk(a.batch)
     if a.evaluate:

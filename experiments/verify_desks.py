@@ -19,6 +19,15 @@ def main():
         run(script)
     for script in ("live-departure-desk/ferry_scope.py","live-departure-desk/stop_scope.py","printed-notice-desk/desk.py"):
         run(script,"--evaluate")
+    run("issue-desk/reopen.py","--evaluate")
+    for stage in ("authors","reader","evaluate"):
+        run("printed-notice-desk/handoffs.py",stage)
+    run("printed-notice-desk/forwarded_sources.py")
+    run("printed-notice-desk/pdf_links.py")
+    run("printed-notice-desk/publisher.py","--evaluate")
+    run("office-clock-desk/clock.py","office-note")
+    for batch in ("original-local","original-named","fresh-local","fresh-named"):
+        run("office-clock-desk/clock.py",batch,"--evaluate")
     print("All completed desks matched their registered sources, evidence and results.")
 
 
