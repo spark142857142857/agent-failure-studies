@@ -2,6 +2,8 @@
 
 English · [한국어](README.ko.md) · [Project overview](../README.md)
 
+This page indexes the original studies 1–200 by area. The extension catalog links each new task to its request, reply and verdict. [Browse tasks 201–1000](../reports/1000-tasks.md)
+
 Choose a task to see the studies and their findings. Each three-digit ID identifies the study report, collection conditions and run records.
 
 | Task | Examples | Studies |

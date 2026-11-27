@@ -4,7 +4,7 @@ English · [한국어](README.ko.md)
 
 A casebook of AI agents doing everyday work. What should you check before sending an agent’s file, approving its edit or passing its notes to the next shift? Each case follows the work from the original request to the result someone would use. You can inspect the reply, open the supporting material and see how the finding was checked.
 
-## Three cases from 200 studies
+## Three cases to start with
 
 | Case | What the evidence shows |
 |---|---|
@@ -12,11 +12,11 @@ A casebook of AI agents doing everyday work. What should you check before sendin
 | [Word revision approval](experiments/051-word-revisions/changed-drafts.md) | The same approval table produced one notice accepting a photo of a collection slip and another requiring the paper original. Both final documents had zero pending revisions. |
 | [Land-area answer key](cases/land-area/README.md) | The model answered 757.7 square miles, the land area stated in the passage. All three reference answers pointed to 874.3, the total area. |
 
-[Read the three investigations together](portfolio/README.md) · [17 selected cases](cases/README.md) · [All 200 studies](experiments/README.md) · [Research reports](reports/README.md)
+[Read the three investigations together](portfolio/README.md) · [22 selected cases](cases/README.md) · [Browse 1,000 tasks and their outcomes](reports/1000-tasks.md)
 
 ## What the atlas covers
 
-The November 26, 2026 collection contains **17 selected cases** drawn from **200 studies**. The archive records **7,887 model turns**, including repeats, follow-up questions and 114 interrupted turns. A single case can draw on several studies. The full catalog also includes tasks that passed every check. Collection is complete, with follow-ups recorded under the original study IDs. [Case count and documented study failures](reports/failure-count.md) · [Follow-ups on the remaining ten cases](reports/remaining-ten.md) · [Five failures on fresh inputs](reports/five-recipient-transfers.md) · [Findings at 200 studies](reports/200-studies.md)
+The 200 original studies are joined by 200 table-reading questions, 200 executable report requests and 400 work orders from fictional desks. Across these **1,000 numbered tasks**, at least **38 task IDs** have a documented reply or delivery failure. The archive contains **8,709 model turns**, including repeats and interruptions. Reviewing all 93 flagged primary replies in the extension identified four task failures. The table below indexes the original studies by area. [New findings and all 800 extension tasks](reports/1000-tasks.md) · [Original failure inventory](reports/failure-count.md)
 
 | Task | Questions the studies ask |
 |---|---|

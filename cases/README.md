@@ -2,6 +2,8 @@
 
 English · [한국어](README.ko.md) · [Project overview](../README.md)
 
+**22 selected cases.** The five additions cover station power, line-delimited handoffs, photo rename order, résumé attribution and dating an event's completion. The original 17 cases are grouped below. [Read the five additions](../reports/1000-tasks.md)
+
 These cases follow a task from the request to the delivered result. Some trace an error to the agent’s reply, others to the software that handled it or the answer key used to grade it. The second column points to the evidence you can inspect.
 
 [Counting failures and the 34 linked studies](../reports/failure-count.md)

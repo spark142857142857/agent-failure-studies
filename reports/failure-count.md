@@ -2,6 +2,8 @@
 
 English · [한국어](failure-count.ko.md)
 
+This inventory covers **the original 200 studies**. [Cumulative counts across 1,000 tasks](1000-tasks.md)
+
 **17 selected cases, at least 34 studies with a documented failure, and 200 numbered studies.** A case can join several replications; a single study can expose more than one issue. The casebook has six file deliveries, three edits or approvals, five document or numerical readings and three handoffs. [Read the 17 cases](../cases/README.md)
 
 The table lists each study ID once where a completed reply, an applied operation or a recipient check exhibited a concrete discrepancy. The 34 are an evidence-linked lower bound. A common retrospective adjudication of all 200 studies would be needed for an exhaustive count under a single definition. Interruptions, permitted abstentions and discrepancies with a defective answer key alone do not qualify here.

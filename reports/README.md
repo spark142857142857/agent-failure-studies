@@ -2,6 +2,8 @@
 
 English · [한국어](README.ko.md) · [Project overview](../README.md)
 
+**Current collection.** Read the cumulative inventory and five new case write-ups. [Findings across 1,000 tasks](1000-tasks.md)
+
 ## Casebook findings and follow-ups
 
 | Report | Question |

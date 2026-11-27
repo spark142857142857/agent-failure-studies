@@ -2,6 +2,8 @@
 
 English · [한국어](METHODS.ko.md) · [Project overview](README.md)
 
+Each ID from 201 to 1000 registers one deliverable. Repeats keep the original ID. The extension report distinguishes observed delivery failures, source issues and ambiguity. [Adjudication and counts](reports/1000-tasks.md)
+
 Read the original request alongside the delivered artifact and the check used to judge it. [Open one request in the observation index](data/README.md)
 
 | Unit | How to read it |
