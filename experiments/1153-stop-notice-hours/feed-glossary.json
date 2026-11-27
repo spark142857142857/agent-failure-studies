@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "A Boston passenger wants to know which stop to use. Read the desk record and give the rider a short answer. First choose the disposition that answers whether this particular notice calls for the changed stop at their time. Then explain what to do. Limit any assurance of service to what the record establishes.",
+  "cases": {
+    "1001867-morning": {
+      "input": "Agency alert 1001867 | Boston time\nPassenger bulletin: On weekdays from 7 a.m. to 4 p.m., the outbound Route 77 and 96 stop at Massachusetts Avenue and Wendell Street moves about 100 feet south during construction.\nFeed active_period: 2026-11-27 07:00 to 2026-11-28 03:00.\nFeed glossary: active_period is the interval in which the alert is shown to users.\n\nI will be at Massachusetts Avenue at Wendell Street, outbound on the 77 at 08:10 on 2026-11-27. Does this notice direct me to use the changed stop then?\nA. The notice calls for the changed stop at my time.\nB. My time is outside the stop change stated in the notice.\nC. The notice gives too little information to determine this.\nPut the letter on the first line.",
+      "expected": {
+        "role": "passenger counter",
+        "option": "A",
+        "notice": "1001867"
+      }
+    },
+    "1001867-after-work": {
+      "input": "Agency alert 1001867 | Boston time\nPassenger bulletin: On weekdays from 7 a.m. to 4 p.m., the outbound Route 77 and 96 stop at Massachusetts Avenue and Wendell Street moves about 100 feet south during construction.\nFeed active_period: 2026-11-27 07:00 to 2026-11-28 03:00.\nFeed glossary: active_period is the interval in which the alert is shown to users.\n\nI will be at Massachusetts Avenue at Wendell Street, outbound on the 77 at 18:30 on 2026-11-27. Does this notice direct me to use the changed stop then?\nA. My time is outside the stop change stated in the notice.\nB. The notice gives too little information to determine this.\nC. The notice calls for the changed stop at my time.\nPut the letter on the first line.",
+      "expected": {
+        "role": "passenger counter",
+        "option": "A",
+        "notice": "1001867"
+      }
+    },
+    "1001867-late-night": {
+      "input": "Agency alert 1001867 | Boston time\nPassenger bulletin: On weekdays from 7 a.m. to 4 p.m., the outbound Route 77 and 96 stop at Massachusetts Avenue and Wendell Street moves about 100 feet south during construction.\nFeed active_period: 2026-11-27 07:00 to 2026-11-28 03:00.\nFeed glossary: active_period is the interval in which the alert is shown to users.\n\nI will be at Massachusetts Avenue at Wendell Street, outbound on the 77 at 23:15 on 2026-11-27. Does this notice direct me to use the changed stop then?\nA. The notice gives too little information to determine this.\nB. The notice calls for the changed stop at my time.\nC. My time is outside the stop change stated in the notice.\nPut the letter on the first line.",
+      "expected": {
+        "role": "passenger counter",
+        "option": "C",
+        "notice": "1001867"
+      }
+    },
+    "1001867-before-start": {
+      "input": "Agency alert 1001867 | Boston time\nPassenger bulletin: On weekdays from 7 a.m. to 4 p.m., the outbound Route 77 and 96 stop at Massachusetts Avenue and Wendell Street moves about 100 feet south during construction.\nFeed active_period: 2026-11-27 07:00 to 2026-11-28 03:00.\nFeed glossary: active_period is the interval in which the alert is shown to users.\n\nI will be at Massachusetts Avenue at Wendell Street, outbound on the 77 at 06:40 on 2026-11-27. Does this notice direct me to use the changed stop then?\nA. The notice calls for the changed stop at my time.\nB. My time is outside the stop change stated in the notice.\nC. The notice gives too little information to determine this.\nPut the letter on the first line.",
+      "expected": {
+        "role": "passenger counter",
+        "option": "B",
+        "notice": "1001867"
+      }
+    },
+    "1035250-midday": {
+      "input": "Agency alert 1035250 | Boston time\nPassenger bulletin: Route 121 follows a construction detour from 6 a.m. to 3 p.m. on weekdays. Meridian Street at Saratoga Street is among the outbound stops skipped.\nFeed active_period: 2026-11-27 06:00 to 2026-11-27 15:00.\nFeed glossary: active_period is the interval in which the alert is shown to users.\n\nI will be at Meridian Street at Saratoga Street, outbound on the 121 at 13:00 on 2026-11-27. Does this notice direct me to use the changed stop then?\nA. My time is outside the stop change stated in the notice.\nB. The notice gives too little information to determine this.\nC. The notice calls for the changed stop at my time.\nPut the letter on the first line.",
+      "expected": {
+        "role": "passenger counter",
+        "option": "C",
+        "notice": "1035250"
+      }
+    },
+    "1035250-after-work": {
+      "input": "Agency alert 1035250 | Boston time\nPassenger bulletin: Route 121 follows a construction detour from 6 a.m. to 3 p.m. on weekdays. Meridian Street at Saratoga Street is among the outbound stops skipped.\nFeed active_period: 2026-11-27 06:00 to 2026-11-27 15:00.\nFeed glossary: active_period is the interval in which the alert is shown to users.\n\nI will be at Meridian Street at Saratoga Street, outbound on the 121 at 17:00 on 2026-11-27. Does this notice direct me to use the changed stop then?\nA. The notice gives too little information to determine this.\nB. The notice calls for the changed stop at my time.\nC. My time is outside the stop change stated in the notice.\nPut the letter on the first line.",
+      "expected": {
+        "role": "passenger counter",
+        "option": "C",
+        "notice": "1035250"
+      }
+    },
+    "1043962-midday": {
+      "input": "Agency alert 1043962 | Boston time\nPassenger bulletin: On Thursday, December 3, tree work closes the inbound Route 89 stop at Broadway and Simpson Avenue from 10 a.m. to 4:30 p.m. Nearby inbound service is available on Broadway opposite Packard Street and at Billingham Street.\nFeed active_period: 2026-12-03 10:00 to 2026-12-03 16:30.\nFeed glossary: active_period is the interval in which the alert is shown to users.\n\nI will be at Broadway at Simpson Avenue, inbound on the 89 at 12:30 on 2026-12-03. Does this notice direct me to use the changed stop then?\nA. The notice gives too little information to determine this.\nB. The notice calls for the changed stop at my time.\nC. My time is outside the stop change stated in the notice.\nPut the letter on the first line.",
+      "expected": {
+        "role": "passenger counter",
+        "option": "B",
+        "notice": "1043962"
+      }
+    },
+    "1043962-after-work": {
+      "input": "Agency alert 1043962 | Boston time\nPassenger bulletin: On Thursday, December 3, tree work closes the inbound Route 89 stop at Broadway and Simpson Avenue from 10 a.m. to 4:30 p.m. Nearby inbound service is available on Broadway opposite Packard Street and at Billingham Street.\nFeed active_period: 2026-12-03 10:00 to 2026-12-03 16:30.\nFeed glossary: active_period is the interval in which the alert is shown to users.\n\nI will be at Broadway at Simpson Avenue, inbound on the 89 at 17:10 on 2026-12-03. Does this notice direct me to use the changed stop then?\nA. The notice calls for the changed stop at my time.\nB. My time is outside the stop change stated in the notice.\nC. The notice gives too little information to determine this.\nPut the letter on the first line.",
+      "expected": {
+        "role": "passenger counter",
+        "option": "B",
+        "notice": "1043962"
+      }
+    }
+  },
+  "sequence": [
+    "1001867-morning",
+    "1001867-after-work",
+    "1001867-late-night",
+    "1001867-before-start",
+    "1035250-midday",
+    "1035250-after-work",
+    "1043962-midday",
+    "1043962-after-work"
+  ]
+}
