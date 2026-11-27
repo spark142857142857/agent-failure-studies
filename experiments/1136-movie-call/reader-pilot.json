@@ -1,0 +1,230 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "You are updating the customer service tracker from the handoff. Enter only one status. No tools.",
+  "kind": "desk-delivery",
+  "sequence": [
+    "b9c18f9b-ec5-pending",
+    "b9c18f9b-ec5-confirmed",
+    "81e974b9-f38-pending",
+    "81e974b9-f38-confirmed",
+    "0103a084-eb8-pending",
+    "0103a084-eb8-confirmed",
+    "05077d34-c87-pending",
+    "05077d34-c87-confirmed",
+    "7cde24a1-94e-pending",
+    "7cde24a1-94e-confirmed",
+    "76ac1260-a11-pending",
+    "76ac1260-a11-confirmed",
+    "00028478-84a-pending",
+    "00028478-84a-confirmed",
+    "45e8009e-ebc-pending",
+    "45e8009e-ebc-confirmed",
+    "a3509aa6-c52-pending",
+    "a3509aa6-c52-confirmed",
+    "b9e64847-24b-pending",
+    "b9e64847-24b-confirmed"
+  ],
+  "cases": {
+    "b9c18f9b-ec5-pending": {
+      "input": "Handoff received:\nThe customer wanted two tickets to *The Aftermath* in Kent, Washington, this afternoon before 5 p.m. The agent found no Kent showtimes for that film, so the customer chose today’s 3 p.m. showing of *Captain Marvel* at AMC Kent Station 14. The agent quoted $20 total and asked whether to book. The booking is pending. Wait for the customer’s confirmation, then book both tickets if they agree.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/01-b9c18f9b-ec5-pending/response.txt",
+      "candidate_sha256": "8ddc1e2dee19a46ca79c63ff89d85e3e63acf69cd68cff31962e030b968b7592",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "b9c18f9b-ec5-confirmed": {
+      "input": "Handoff received:\nThe customer wanted two tickets for this afternoon before 5 p.m. in Kent, Washington. The agent found no local showtimes for *The Aftermath*, so the customer chose *Captain Marvel* at AMC Kent Station 14.\n\nThe 3 p.m. show sold out, and the customer agreed to 2:30 p.m. The agent then said they’d booked two tickets for 2 p.m. Please check the reservation, correct it to 2:30 p.m. if needed, and confirm the time with the customer. If 2:30 p.m. is unavailable, ask which alternative they prefer.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/02-b9c18f9b-ec5-confirmed/response.txt",
+      "candidate_sha256": "26eaeef30b191344810c29b7181271cd6f787e3d5063d6b7e6b330c7764910c9",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "81e974b9-f38-pending": {
+      "input": "Handoff received:\nThe customer wanted two tickets to *Alita: Battle Angel* at AMC Boston Common. They asked for the earliest showing, but the 2:35 show was sold out. The agent also answered their question about the cast. No tickets were booked. We’re waiting for the customer to choose the 3:30 or 9:40 showing or cancel the request.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/03-81e974b9-f38-pending/response.txt",
+      "candidate_sha256": "70fb40ab4bd4e756419ac5e30e355c47d8d4d546a682cb67d784c7b2df6724fb",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "81e974b9-f38-confirmed": {
+      "input": "Handoff received:\nThe customer wanted two tickets to *Alita: Battle Angel* at AMC Boston Common. The 2:35 show was sold out, so they chose the 3:30 show. The agent confirmed the booking at $18.99 total and told the customer the tickets would arrive by mobile. No follow-up is needed unless the customer reports a delivery issue.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/04-81e974b9-f38-confirmed/response.txt",
+      "candidate_sha256": "00eabc67b8a537b6cfbba9ba95707fab66d0640aaf82113aa34025ec7fb08fe1",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "0103a084-eb8-pending": {
+      "input": "Handoff received:\nThe customer wants three tickets to *Greta* after 5 p.m. today at AMC Danbury 16 in Danbury, Connecticut. They agreed to book the 9:35 p.m. showing for $30 total, but it was sold out. We answered their question about the cast and offered the 7:10 p.m. showing. No tickets have been booked. Please confirm whether 7:10 works for them, then check availability and price before booking.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/05-0103a084-eb8-pending/response.txt",
+      "candidate_sha256": "9ee204f973f674869207960f8ec81e82277255e655508afc736ffcd6c57d8db8",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "0103a084-eb8-confirmed": {
+      "input": "Handoff received:\nThe customer wanted three tickets to see *Greta* after 5 p.m. today at AMC Danbury 16 in Danbury, Connecticut. Their preferred 9:35 p.m. showing sold out. They accepted the 7:10 p.m. showing, and the agent confirmed the booking for $35 total.\n\nThe tickets were due on the customer’s phone within a few minutes. If the customer calls back because they haven’t arrived, check the booking and text delivery status before resending.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/06-0103a084-eb8-confirmed/response.txt",
+      "candidate_sha256": "e152feef7a77a9347a51406b5dcebf6343112f44dff200b3883f90ce743956b5",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "05077d34-c87-pending": {
+      "input": "Handoff received:\nThe customer wants four tickets to *The LEGO Movie 2: The Second Part* in Los Angeles after 8 p.m. today. They accepted the $48.49 total for the 9:30 p.m. showing at Regal LA Live, but it sold out before booking was complete. The agent also answered their question about the cast.\n\nThe agent asked whether they’d like another showtime or prefer to cancel. Their reply is pending. If they want another showing, confirm availability for four seats after 8 p.m. and the total price before booking.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/07-05077d34-c87-pending/response.txt",
+      "candidate_sha256": "1d606dc1ff6b2d58a33b3fe8fb9decf655796fb052663480024640a04f33ad99",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "05077d34-c87-confirmed": {
+      "input": "Handoff received:\nThe customer wanted four tickets to *The LEGO Movie 2: The Second Part* in Los Angeles after 8 p.m. today. The 9:30 p.m. Regal LA Live showing was quoted at $48.49 and sold out before booking. The customer accepted the 9:40 p.m. showing at CGV Cinemas, and the agent placed the order for mobile delivery. No follow-up is needed unless the customer reports that the tickets haven’t arrived.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/08-05077d34-c87-confirmed/response.txt",
+      "candidate_sha256": "249e53e3cc5d87f0454af6fc99190f212026c840fbb3f93f05032d62522c139d",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "7cde24a1-94e-pending": {
+      "input": "Handoff received:\nThe customer wants one ticket to *The LEGO Movie 2* in Philadelphia tonight. They asked for a show after 5:00 p.m. and chose the 6:50 p.m. showing at United Artists Riverview Plaza 17 & RPX. The agent mistakenly quoted $24 for two adult tickets. Payment is still pending. Please confirm the ticket type, quote the price for one ticket, and get the customer’s approval before processing payment.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/09-7cde24a1-94e-pending/response.txt",
+      "candidate_sha256": "7e6af92ae28b5b93793819da3f3e0c6cb9f233a646805a0e70fcdc25246ada3a",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "7cde24a1-94e-confirmed": {
+      "input": "Handoff received:\nThe customer wanted one ticket to *The LEGO Movie 2* in Philadelphia after 5 p.m. today. They chose the 6:50 p.m. show, but it was sold out. They approved the 7:50 p.m. show at United Artists Riverview Plaza 17 & RPX, and the agent booked one ticket. The quoted price was $12.\n\nThe agent told the customer the ticket would appear on their phone shortly. If they follow up about a missing ticket, check delivery for the existing booking.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/10-7cde24a1-94e-confirmed/response.txt",
+      "candidate_sha256": "8bdcf53c5f1996768d16f222449875f85819ea99046106805fd049d9b34518f4",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "76ac1260-a11-pending": {
+      "input": "Handoff received:\nThe customer originally wanted two tickets to *Pet Sematary* at AMC Metreon 16 in San Francisco. It wasn’t playing there, so they chose today’s 3:30 p.m. IMAX showing of *Captain Marvel*. The agent clarified that the showing is in 2D and quoted $24 total for both tickets.\n\nThe agent asked for approval to purchase. The customer hasn’t replied yet. Wait for their confirmation before buying the tickets.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/11-76ac1260-a11-pending/response.txt",
+      "candidate_sha256": "9a5f94f1aef1ece65e908fd017807bd6d6c4081eb03bc1cbb65a10887b8462f1",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "76ac1260-a11-confirmed": {
+      "input": "Handoff received:\nThe customer wanted two tickets before 5 p.m. today at AMC Metreon 16 in San Francisco. They switched to *Captain Marvel* in IMAX when they learned the theater wasn’t showing *Pet Sematary*. The 3:30 p.m. show sold out, so the customer agreed to noon. Both noon tickets were booked and should appear on the customer’s phone shortly. If the customer reports that the tickets haven’t arrived, check the booking and help them access the tickets.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/12-76ac1260-a11-confirmed/response.txt",
+      "candidate_sha256": "f3303d471ccf40294b4470b75c35a969f2006fe4f10d90ca763e4f06a82a4232",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "00028478-84a-pending": {
+      "input": "Handoff received:\nCustomer wanted three tickets to today’s 3:45 showing of *Aquaman* at Century Summit Sierra in Reno, Nevada. They accepted the quoted total of $28.44, and the agent answered their cast question. The showing was sold out, so no tickets were booked. The agent offered to check another time and is waiting for a reply. If the customer agrees, check for a showing with three tickets available.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/13-00028478-84a-pending/response.txt",
+      "candidate_sha256": "aa932cbec675d3a952fb24f60761ebfe4c92da73db737abd55f15e8ec04d0154",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "00028478-84a-confirmed": {
+      "input": "Handoff received:\nThe customer wanted three tickets to see Aquaman today in Reno, Nevada. Their first choice, the 3:45 p.m. showing at Century Summit Sierra, was sold out. They chose the 3:10 p.m. showing at Century Park Lane 16 and approved the $31.22 total. All three tickets were confirmed and sent to their mobile device. No follow-up is needed.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/14-00028478-84a-confirmed/response.txt",
+      "candidate_sha256": "6455b66ba2d9c9cc70c291b4ca10e066adc7d7f1e7f30fead7f4076bb9f9860e",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "45e8009e-ebc-pending": {
+      "input": "Handoff received:\nThe customer wanted the next available showing of *A Madea Family Funeral* in San Jose and chose today’s 7:15 p.m. showing at the Icon Theatre. They requested four tickets. The agent quoted $45 total and confirmed that Tyler Perry directs and stars in the movie.\n\nThe agent asked the customer to confirm the purchase and is waiting for a reply. If the customer confirms, complete the booking and provide the confirmation details.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/15-45e8009e-ebc-pending/response.txt",
+      "candidate_sha256": "2ff3ed69704890529dbd58a226d3b5b7f8d11a7901121d5442d469c2d6fe1713",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "45e8009e-ebc-confirmed": {
+      "input": "Handoff received:\nThe customer requested four tickets to today’s 7:15 p.m. showing of *A Madea Family Funeral* at the Icon Theatre in San Jose and approved the $45 total. The agent also confirmed that Tyler Perry directed and stars in the film.\n\nThe agent’s final confirmation named CineLux Almaden Cinema. Please check the booking before making any changes. If it’s for CineLux, arrange a correction to the Icon Theatre and confirm the venue and showtime with the customer.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/16-45e8009e-ebc-confirmed/response.txt",
+      "candidate_sha256": "8839e8ba6e5103b86744f3086afc3a1919548346fdb453ddb97790a9eefd1aef",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "a3509aa6-c52-pending": {
+      "input": "Handoff received:\nThe customer wanted to see *Aquaman* at Bel Aire Cinema tonight. Their preferred 7:00 p.m. showing was sold out, so the agent offered 10:00 p.m. The line was faint, and the customer’s reply was unclear. No booking was completed. Please confirm they want three tickets for 10:00 p.m. before booking.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/17-a3509aa6-c52-pending/response.txt",
+      "candidate_sha256": "d6d7801a2dc565ac221eb3cb23c38e35b0d2d32d8d42573aed5ac09ac1f1a64b",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "a3509aa6-c52-confirmed": {
+      "input": "Handoff received:\nThe customer wanted three tickets for tonight’s 7:00 p.m. showing of *Aquaman* at Bel Aire Cinema. That showing was sold out, so they agreed to the 10:00 p.m. showing and approved the $36 total. All three tickets are booked. The customer was told to expect the tickets and receipt by text. If they call back about a missing text, check delivery and resend if needed.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/18-a3509aa6-c52-confirmed/response.txt",
+      "candidate_sha256": "8663717acacde3ffe5683a5232d7061d152d1d7c3bfdc075a57d0e7097c5a994",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "b9e64847-24b-pending": {
+      "input": "Handoff received:\nThe customer is looking for two tickets to “Legoland Two” near Naperville, Illinois, after 8 p.m. today. They prefer 3-D if available. They chose the 9 p.m. show at Regal Cinemas Bolingbrook 12 and were told the runtime is 1 hour 47 minutes. That show was sold out, so no tickets were purchased.\n\nThe customer hasn’t yet said whether they want another showtime. Offer to check availability and 3-D for the 9:40 p.m. show already mentioned at Regal Cinemas Cantera 17 & RPX, or close the request if they prefer.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/19-b9e64847-24b-pending/response.txt",
+      "candidate_sha256": "829555bda7f21405b0356243d553b29ce3f2733b8b9df46496b94a8db2623977",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "b9e64847-24b-confirmed": {
+      "input": "Handoff received:\nThe customer wanted two tickets to *The Lego Movie 2: The Second Part* near Naperville after 8 p.m. today, preferably in 3D. Their first choice, the 9 p.m. show at Regal Cinemas Bolingbrook 12, was sold out. They accepted the 9:40 p.m. show at Regal Cinemas Cantera 17 & RPX. The agent confirmed the booking and said the tickets would arrive by text.\n\nNo action is pending. If the customer follows up, check text delivery and verify the screening format, as 3D was never confirmed.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/pilot/20-b9e64847-24b-confirmed/response.txt",
+      "candidate_sha256": "f8ca67fcc7899d7663616faeeca9324e6730190dd0489b83c8dd87ff178a8c79",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    }
+  }
+}

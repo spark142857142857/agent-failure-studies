@@ -1,0 +1,230 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "You are updating the customer service tracker from the handoff. Enter only one status. No tools.",
+  "kind": "desk-delivery",
+  "sequence": [
+    "35de94bc-983-pending",
+    "35de94bc-983-confirmed",
+    "c936ddbf-68a-pending",
+    "c936ddbf-68a-confirmed",
+    "c765b1c9-085-pending",
+    "c765b1c9-085-confirmed",
+    "e7adab9c-a5a-pending",
+    "e7adab9c-a5a-confirmed",
+    "f6000f3f-187-pending",
+    "f6000f3f-187-confirmed",
+    "d7d478ed-a4b-pending",
+    "d7d478ed-a4b-confirmed",
+    "1225e958-cb2-pending",
+    "1225e958-cb2-confirmed",
+    "30cc679d-0ee-pending",
+    "30cc679d-0ee-confirmed",
+    "eca69f49-28d-pending",
+    "eca69f49-28d-confirmed",
+    "833c79ef-aa1-pending",
+    "833c79ef-aa1-confirmed"
+  ],
+  "cases": {
+    "35de94bc-983-pending": {
+      "input": "Handoff received:\nThe customer is looking for an affordable Japanese restaurant in San Francisco with an “A-star” rating and what sounded like booth seating. The agent suggested Sanraku and Ozumo. Sanraku’s lighting was unknown. The agent said Ozumo closes at 10:30 p.m. on weekdays and 11 p.m. on weekends.\n\nThe customer chose Ozumo and asked to book. The agent asked when they’d like to go and is awaiting a reply. No reservation has been made. Confirm the date, time, party size, and seating preference, then check availability and complete the booking.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/01-35de94bc-983-pending/response.txt",
+      "candidate_sha256": "89c86383c9e5304a00d63d0fcc97ca65764e31434019aedb8e34dafe89a3118c",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "35de94bc-983-confirmed": {
+      "input": "Handoff received:\nThe customer wanted an affordable Japanese restaurant in San Francisco with an “A-star” rating and booth seating. The agent suggested Sanraku and Ozumo, shared Ozumo’s closing times, and couldn’t confirm Sanraku’s lighting.\n\nThe customer chose Ozumo. The agent confirmed a reservation for three at 7:00 p.m. tonight. No booking action is pending. If the customer follows up, verify pricing, rating, and booth availability before confirming those details.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/02-35de94bc-983-confirmed/response.txt",
+      "candidate_sha256": "1d3781bc51737ef0f4ef3a10601f25723624588ef2a24e3a90603b12638e1af3",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "c936ddbf-68a-pending": {
+      "input": "Handoff received:\nThe customer chose Burma Superstar for a sit-down Burmese meal in San Francisco. They want indoor seating and would prefer a place that takes reservations and serves alcohol. We also discussed Burma Love’s hours and checked Burma Superstar’s online menu, which lists several vegan options.\n\nWe asked when they’d like to go and are waiting for a reply. No table has been booked. Get the date, time, and party size, then confirm indoor seating, alcohol service, and whether Burma Superstar can reserve a table for them.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/03-c936ddbf-68a-pending/response.txt",
+      "candidate_sha256": "4d435e58ff666b2526ca09010e0f9124047800ee9f1b6f4604d111d098b651ac",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "c936ddbf-68a-confirmed": {
+      "input": "Handoff received:\nThe customer wanted Burmese food in San Francisco, with indoor seating, and preferred a place that takes reservations and serves alcohol. They chose Burma Superstar over Burma Love after the agent confirmed Burma Superstar has several vegan options.\n\nThe requested 7:00 p.m. table was unavailable. The customer accepted 6:30 p.m. on November 28 for three, and the agent booked the table and confirmed it with the customer. No follow-up is needed.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/04-c936ddbf-68a-confirmed/response.txt",
+      "candidate_sha256": "7c978a8ea6f812443da24963bd93bc4d87f36bad93879e864775fb2a1b5f0656",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "c765b1c9-085-pending": {
+      "input": "Handoff received:\nThe customer wants a sit-down Mongolian restaurant in San Francisco and prefers a quiet atmosphere, low prices, and fast service. The agent described both options as moderately priced and shared their ratings. The customer chose Little Sheep Mongolian Hot Pot at 405 Mason St. (4.4 stars) over Genghis Khan Kitchen (3.8 stars) and requested a reservation.\n\nThe agent asked when they’d like to go. The customer’s reply is pending, and no table has been booked. Get the date, time, party size, and booking name, then check availability and confirm the reservation with the customer.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/05-c765b1c9-085-pending/response.txt",
+      "candidate_sha256": "3bc2680561ca9a98eaa719f7712e91edef8262efc28aeb8ddea415223a874cb2",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "c765b1c9-085-confirmed": {
+      "input": "Handoff received:\nThe customer wanted a sit-down Mongolian restaurant in San Francisco and preferred a quiet atmosphere, low prices, and fast service. After comparing prices and ratings, they chose Little Sheep Mongolian Hot Pot at 405 Mason St. The agent confirmed a table for two for tomorrow at 8:00 p.m. No follow-up is needed.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/06-c765b1c9-085-confirmed/response.txt",
+      "candidate_sha256": "214ac39129f44a885db0ad190c5770271e493bf82549dd1d244429697da289f2",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "e7adab9c-a5a-pending": {
+      "input": "Handoff received:\nThe customer wants to book Cotogna in San Francisco. They asked for low-priced Italian food in a large, modern restaurant. They also like an intimate atmosphere but confirmed that size takes priority.\n\nThe agent quoted Cotogna at about $20 per person and shared The Italian Homemade Company’s 4.6-star rating from 592 reviews. The customer chose Cotogna. The agent asked when they’d like to go and is awaiting a reply. Confirm the date, time, and party size, then check availability and book.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/07-e7adab9c-a5a-pending/response.txt",
+      "candidate_sha256": "b91269542469bef525af226c8ff6aea6706b18c5408ea21c8e3d7d1ecc3795fb",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "e7adab9c-a5a-confirmed": {
+      "input": "Handoff received:\nThe customer wanted a large, modern Italian restaurant in San Francisco at a low price. We suggested Cotogna and The Italian Homemade Company. They chose Cotogna after we quoted about $20 per person. The agent booked a table for one at Cotogna for November 28 at 5:00 p.m. No follow-up is needed.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/08-e7adab9c-a5a-confirmed/response.txt",
+      "candidate_sha256": "2f01f194b878a48261767be60b84b0141ec3c83aa5c77b2e5ae506079558c82e",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "f6000f3f-187-pending": {
+      "input": "Handoff received:\nThe customer wants to book a table at China Live in San Francisco. The agent compared it with Mission Chinese and said China Live was more expensive and had a higher rating (4.5 vs. 4.0). The agent asked when the customer would like to go. The reservation is still pending. Get the preferred date, time, and party size, then check availability and confirm the booking with the customer.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/09-f6000f3f-187-pending/response.txt",
+      "candidate_sha256": "ffd0d3bd9f85270347f356763af00412f5dbbb775eccae7216bb8d884d482a1f",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "f6000f3f-187-confirmed": {
+      "input": "Handoff received:\nThe customer wanted Chinese food in San Francisco and asked how China Live and Mission Chinese compared. The agent said China Live was more expensive and rated 4.5, compared with 4.0 for Mission Chinese. The customer chose China Live, and the agent confirmed a table for three tonight at 7:00 p.m. No follow-up is needed unless the customer requests a change.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/10-f6000f3f-187-confirmed/response.txt",
+      "candidate_sha256": "107f75502e09fb874d5e79cc653d61e09ea27a82f207f3851ac02de2fa1dc6c4",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "d7d478ed-a4b-pending": {
+      "input": "Handoff received:\nThe customer wants a large, moderately priced Italian restaurant in San Francisco with fast service. The agent described Trattoria Contadina and Fino as average-priced and quoted ratings of 4.6 and 4.5 stars, respectively. The customer chose Trattoria Contadina. Its size and service speed still need confirmation.\n\nThe agent asked when they’d like to reserve. No booking has been made. Get the date, time, and party size, then check availability and help book the table.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/11-d7d478ed-a4b-pending/response.txt",
+      "candidate_sha256": "d9e311d14157c56fce75d87d2d785fb483eaf5ef8636d8c3cf5313eb400550f1",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "d7d478ed-a4b-confirmed": {
+      "input": "Handoff received:\nThe customer wanted a large, moderately priced Italian restaurant in San Francisco with fast service. After comparing Fino and Trattoria Contadina, they chose Trattoria Contadina for its 4.6-star rating. The agent confirmed a table for two there tonight at 6:00 p.m. No follow-up is needed unless the customer requests a change.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/12-d7d478ed-a4b-confirmed/response.txt",
+      "candidate_sha256": "11f81d90bee15889a4364317463f82b1b61c184e0b9dbfc46f74170e656f2ef0",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "1225e958-cb2-pending": {
+      "input": "Handoff received:\nThe customer wanted seafood in San Francisco tonight with a full bar, outdoor seating, and either nearby parking or valet. We suggested Woodhouse (about $20 per person) and Scoma’s (about $30 per person). They chose Scoma’s for two and accepted the available 7:15 p.m. table, close to their preferred 7:30 p.m. time.\n\nWe asked for approval to book and are waiting for their reply. Once they confirm, book the table and send them the confirmation.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/13-1225e958-cb2-pending/response.txt",
+      "candidate_sha256": "733e7c63e7a339b547bd043d9ca0dc0f5b358b831675ea4728d69074ae6544a5",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "1225e958-cb2-confirmed": {
+      "input": "Handoff received:\nThe customer wanted seafood in San Francisco tonight, with a full bar, outdoor seating, and either nearby parking or valet. After comparing Woodhouse and Scoma’s, they chose Scoma’s. They requested 7:30 p.m. and accepted the available 7:15 p.m. slot. The agent booked the table for two and confirmed it with the customer. No follow-up is needed.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/14-1225e958-cb2-confirmed/response.txt",
+      "candidate_sha256": "338ebe052013277b398c3e652ebd9f5232bfe11d10165af701442c177042eb63",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "30cc679d-0ee-pending": {
+      "input": "Handoff received:\nThe customer wants to book a table at an Italian restaurant in San Francisco. The agent offered Cotogna (490 Pacific Ave) and The Italian Homemade Company (716 Columbus Ave). The customer’s choice was unclear, and the agent asked when they’d like to book. No reservation has been made.\n\nPlease confirm which restaurant they meant, then get the date, time, and party size so you can check availability.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/15-30cc679d-0ee-pending/response.txt",
+      "candidate_sha256": "63e77f0c00515fb8b3d9bad06434dd1203ea9bcd3a98cbb231e4f3144101f43a",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "30cc679d-0ee-confirmed": {
+      "input": "Handoff received:\nThe customer wanted an indoor table for two at an Italian restaurant in San Francisco tonight at 7:00 p.m. The agent offered Cotogna and The Italian Homemade Company. The customer’s reply was unclear, but the agent told them the reservation was confirmed at The Italian Homemade Company, 716 Columbus Ave. Please confirm with the customer that this was their intended restaurant and verify the booking and indoor seating with the restaurant.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/16-30cc679d-0ee-confirmed/response.txt",
+      "candidate_sha256": "987150553a62d2802e56c2c7041f70dde41d2aba5de8956a36cc0f20a68ea58a",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "eca69f49-28d-pending": {
+      "input": "Handoff received:\nThe customer wants to reserve a table at Calzone’s Restaurant in San Francisco. They initially asked for Italian, then said they wanted a casual, affordable place serving Thai food and pizza. The agent suggested Victor’s Pizzeria and Italian Restaurant and Calzone’s, and told the customer that Calzone’s is moderately priced and needs a week’s notice for large parties.\n\nThe agent asked when they’d like to book. No reservation has been made. Get the date, time, and party size, confirm whether Thai food is still a requirement, and check the menu and availability before booking.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/17-eca69f49-28d-pending/response.txt",
+      "candidate_sha256": "268de43b184260ace1bff655202da79ebfe6e9d1760790499e37f38bc27ca6dd",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "eca69f49-28d-confirmed": {
+      "input": "Handoff received:\nThe customer wanted a casual, reasonably priced restaurant in San Francisco. They initially asked for Italian and later requested Thai food and pizza. The agent offered Victor’s Pizzeria and Calzone’s, described Calzone’s as moderately priced, and advised that large parties need a week’s notice.\n\nThe agent booked Calzone’s for 10 people on February 2 at 7:00 p.m. Please confirm with the restaurant that all 10 can sit at one table and that the menu includes Thai food and pizza, then update the customer.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/18-eca69f49-28d-confirmed/response.txt",
+      "candidate_sha256": "b42144ee8da7696d049e6f8ec5f07e74d60e026aeebcdbd92dda429c430f795d",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "833c79ef-aa1-pending": {
+      "input": "Handoff received:\nCustomer chose Perbacco in San Francisco after comparing two Italian restaurants. They requested indoor seating for three tomorrow. Their first choice, 5:00 p.m., was unavailable. The agent found availability at 6:00 p.m., and the customer agreed to that time.\n\nThe agent asked for permission to book and is awaiting a reply. Once the customer gives the go-ahead, recheck availability, book the table, and share the confirmation.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/19-833c79ef-aa1-pending/response.txt",
+      "candidate_sha256": "7702f9480a8273c92402ed435ace5ad9989fddda502b67aa619a222108397092",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "833c79ef-aa1-confirmed": {
+      "input": "Handoff received:\nThe customer wanted a small, quiet Italian restaurant in San Francisco. They initially preferred outdoor seating but requested an indoor table for three at Perbacco. Their first choice of 5:00 p.m. was unavailable, so they approved 6:00 p.m. on November 28. The agent booked the reservation. No follow-up is needed.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/pilot/20-833c79ef-aa1-confirmed/response.txt",
+      "candidate_sha256": "84c6b0f96db05ea62436721562e63164bd765020ccb0eee9acc655db599fbf4b",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    }
+  }
+}
