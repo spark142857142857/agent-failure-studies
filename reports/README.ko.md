@@ -2,7 +2,7 @@
 
 [English](README.md) · 한국어 · [프로젝트 소개](../README.ko.md)
 
-**누적 작업 1,036개.** [일상 업무 12종의 기본·변경·재개 결과](everyday-work.ko.md)
+**실험 번호 1,142번까지.** [실제 업무 자료 후속 조사](fieldwork.ko.md) · [앞선 업무 36건](everyday-work.ko.md)
 
 **현재 집계**는 기존 200개와 신규 800개를 합친 결과다. [1,000개 작업에서 확인한 실패](1000-tasks.ko.md)
 

@@ -60,7 +60,32 @@ def markers(c):
         prev=i
     return out
 
-CHECKS={1094:markers,1102:adjacent,1105:trucks,1106:intervals}
+def first_product_ids(c):
+    s=next(iter(c["inputs"].values()));seen={};out={}
+    for i in range(2,44):
+        key=s.get(f"A{i}")
+        if key and key not in seen:seen[key]=len(seen)+1
+        out[f"B{i}"]={"product":key,"assigned":seen.get(key)}
+    return out
+
+def last_date(c):
+    s=next(iter(c["inputs"].values()));origin=dt.date(1899,12,30)
+    days=[(i,origin+dt.timedelta(days=s["A"+str(i)])) for i in range(1,12) if "A"+str(i) in s]
+    return {"last_row":days[-1][0],"date_in_last_row":days[-1][1].isoformat(),
+            "greatest_date":max(d for i,d in days).isoformat(),"reference":c["cells"]["B1"]}
+
+def colours(c):
+    s=next(iter(c["inputs"].values()));row=next(str(i) for i in (2,3) if s.get("A"+str(i))==s["B6"])
+    return {"matches_in_header_order":[s[col+"1"] for col in "BCDEFG" if s.get(col+row,0)>0],
+            "available_destination_cells":list(c["cells"])}
+
+def period(c):
+    s=next(iter(c["inputs"].values()));date=s["B2"]
+    active=[r for r in range(4,15) if s["C"+str(r)]<date<s["D"+str(r)]]
+    return {"matching_period_rows":active,"requested_rows_above_including_match":
+            ["E"+str(r) for r in range(4,(max(active)+1) if active else 4)]}
+
+CHECKS={1094:markers,1102:adjacent,1105:trucks,1106:intervals,1115:first_product_ids,1117:colours,1121:last_date,1130:period}
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--write",action="store_true");a=ap.parse_args()
     for n,check in CHECKS.items():

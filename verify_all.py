@@ -45,7 +45,12 @@ def verify_text_study(study):
         # Partially collected runs are reported visibly; final reports only cover finished batches.
         positions={p.parent.name for p in batch.glob("*/result.json")}
         expected={f"{i:02}-{key}" for i,key in enumerate(plan["sequence"],1)}
-        if positions!=expected:
+        fieldwork = study.name.split("-")[0].isdigit() and 1037 <= int(study.name.split("-")[0]) <= 1142
+        unstarted = set()
+        if fieldwork:
+            from experiments.fieldwork.collection_window import unstarted_positions
+            unstarted = unstarted_positions(study, batch.name)
+        if positions != expected - unstarted or not unstarted <= expected:
             raise ValueError(f"Incomplete or unregistered run folders in {batch}")
         for record in batch.glob("*/result.json"):
             r=json.loads(record.read_text(encoding="utf-8"))
@@ -147,6 +152,12 @@ def main():
     run(ROOT/"experiments/everyday-work/prepare.py")
     for action in ("controls","verify"):
         run(ROOT/"experiments/everyday-work/panel.py",action)
+    for script,args in (("field_counts.py",()),("recipient_review.py",("verify",)),
+                        ("shop_audit.py",("verify",)),("call_fields.py",("verify",)),
+                        ("forum_crosscheck.py",()),("desk_comparison.py",()),
+                        ("pickup_check.py",()),("repayment_form.py",()),("repayment_transfer.py",()),
+                        ("collection_window.py",())):
+        run(ROOT/"experiments/fieldwork"/script,*args)
     for start in (601,701,801,901):
         run(ROOT/"experiments/extension/desks.py",start)
     for examples in sorted((ROOT/"cases").glob("*/verify_examples.py")):

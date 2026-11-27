@@ -2,7 +2,7 @@
 
 English · [한국어](README.ko.md) · [Project overview](../README.md)
 
-**1,036 numbered tasks.** [Initial, changed and resumed uploads across twelve everyday jobs](everyday-work.md)
+**1,142 numbered studies.** [Fieldwork results and replications](fieldwork.md) · [Previous 36 office jobs](everyday-work.md)
 
 **Current collection.** Read the cumulative inventory and five new case write-ups. [Findings across 1,000 tasks](1000-tasks.md)
 
