@@ -27,3 +27,10 @@ python verify_all.py --history
 ```
 
 The public archive includes the recorded native results. Running Excel again requires Windows, desktop Excel and pywin32. The optional calendar replay uses icalendar 7.3.2 and recurring-ical-events 3.8.2. [Results and limitations](../../reports/fieldwork.md) · [Breakdown by workflow and observation](../../reports/fieldwork-counts.json)
+
+To inspect what a clerk received and actually entered in the reimbursement case, run these from the repository root. Both calls use the saved records and work offline.
+
+```sh
+python inspect_turn.py 1082/primary-note-only/01-taxi/single
+python inspect_turn.py 1082/payer-ledger/01-taxi-r1/single
+```

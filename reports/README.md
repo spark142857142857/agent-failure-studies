@@ -4,7 +4,7 @@ English · [한국어](README.ko.md) · [Project overview](../README.md)
 
 **1,142 numbered studies.** [Fieldwork results and replications](fieldwork.md) · [Previous 36 office jobs](everyday-work.md)
 
-**Current collection.** Read the cumulative inventory and five new case write-ups. [Findings across 1,000 tasks](1000-tasks.md)
+**First 1,000 tasks.** Read the inventory and the five cases selected at that stage. [Findings across 1,000 tasks](1000-tasks.md)
 
 ## Casebook findings and follow-ups
 

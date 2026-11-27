@@ -40,12 +40,15 @@ def observed_gaps():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--close-at", metavar="UTC_TIMESTAMP")
+    parser.add_argument("--admission-ended", metavar="UTC_TIMESTAMP")
     args = parser.parse_args()
     gaps = observed_gaps()
     if args.close_at:
         from datetime import datetime
-        assert datetime.fromisoformat(args.close_at).utcoffset().total_seconds() == 0
-        write(MANIFEST, {"closed_utc": args.close_at,
+        closed = datetime.fromisoformat(args.close_at)
+        admission = datetime.fromisoformat(args.admission_ended)
+        assert admission <= closed and admission.utcoffset().total_seconds() == closed.utcoffset().total_seconds() == 0
+        write(MANIFEST, {"admission_ended_utc": args.admission_ended, "closed_utc": args.close_at,
                          "meaning": "Registered positions in opened panels for which no request was launched before the session cutoff. These positions have no result and are excluded from attempts, passes and failures.",
                          "opened_batches": gaps})
     else:

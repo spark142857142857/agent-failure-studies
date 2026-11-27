@@ -56,7 +56,11 @@ def verify_text_study(study):
             r=json.loads(record.read_text(encoding="utf-8"))
             if r["status"] not in ("completed","interrupted"):
                 raise ValueError(f"Pending run: {record}")
-        run("text_trials.py","replay",study.name,"--batch",batch.name)
+        if unstarted:
+            for position in sorted(int(name.split("-",1)[0]) for name in positions):
+                run("text_trials.py","replay",study.name,"--batch",batch.name,"--position",position)
+        else:
+            run("text_trials.py","replay",study.name,"--batch",batch.name)
 
 
 def verify_links():
@@ -152,12 +156,12 @@ def main():
     run(ROOT/"experiments/everyday-work/prepare.py")
     for action in ("controls","verify"):
         run(ROOT/"experiments/everyday-work/panel.py",action)
-    for script,args in (("field_counts.py",()),("recipient_review.py",("verify",)),
+    for script,script_args in (("field_counts.py",()),("recipient_review.py",("verify",)),
                         ("shop_audit.py",("verify",)),("call_fields.py",("verify",)),
                         ("forum_crosscheck.py",()),("desk_comparison.py",()),
                         ("pickup_check.py",()),("repayment_form.py",()),("repayment_transfer.py",()),
-                        ("collection_window.py",())):
-        run(ROOT/"experiments/fieldwork"/script,*args)
+                        ("collection_window.py",()),("check_source_pairs.py",())):
+        run(ROOT/"experiments/fieldwork"/script,*script_args)
     for start in (601,701,801,901):
         run(ROOT/"experiments/extension/desks.py",start)
     for examples in sorted((ROOT/"cases").glob("*/verify_examples.py")):
