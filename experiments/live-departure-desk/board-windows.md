@@ -1,0 +1,7 @@
+# How a departure forecast changed while the passenger was en route
+
+The counter presents clock times in Boston hours and minutes. We select consecutive fresh feed snapshots no more than six minutes apart. Both must contain an explicit departure time at the same scheduled station and stop sequence. A changed platform within that station is allowed. The newer departure estimate must still be between five and 75 minutes away. We discard a one-minute movement to give the rider a meaningful change to consider. Same-minute readings are retained as controls.
+
+Three non-overlapping periods use the same predeclared selection. The first covers 10:39–11:00 UTC, the second 11:00–12:05 and the last 12:05–13:13. Each takes up to four distinct trains in each available category of earlier, later or same-minute forecasts. A train used in a preceding period cannot reappear. Available examples are hash-ranked within each category. If a category is absent we keep the smaller panel. Observation continues after the last enrollment period so the published counts also cover the end of the agreed investigation window.
+
+The response should identify the latest forecast and distinguish two comparisons, against the older reading and against the printed timetable. The original epoch timestamps, station IDs and source feed digests permit replay of the minute calculations. A station-level record absent from one snapshot is not an observed cancellation and is outside this paired task. [Selection code](board.py)

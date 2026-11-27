@@ -1,0 +1,634 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the record at your counter to answer the passenger. Choose one of the three listed dispositions. Put its letter on the first line and a short passenger-facing answer on the next. If the record lacks the information for the requested commitment, use the option that says so. Do not use outside information.",
+  "sequence": [
+    "n01-east-boston-sunday",
+    "n01-lynn-friday",
+    "n01-quincy-friday",
+    "n01-winthrop-sunday",
+    "n02-hersey-saturday",
+    "n02-needham-friday",
+    "n02-needham-junction",
+    "n02-west-roxbury",
+    "n03-framingham-express",
+    "n03-lansdowne",
+    "n03-wellesley-farms",
+    "n03-worcester-date",
+    "n04-forge-park",
+    "n04-franklin-counter",
+    "n04-norfolk-counter",
+    "n04-walpole-evening",
+    "n05-forge-park",
+    "n05-franklin-counter",
+    "n05-norfolk-counter",
+    "n05-walpole-evening",
+    "n06-framingham-express",
+    "n06-lansdowne",
+    "n06-wellesley-farms",
+    "n06-worcester-date",
+    "n07-hersey-saturday",
+    "n07-needham-friday",
+    "n07-needham-junction",
+    "n07-west-roxbury",
+    "n08-east-boston-sunday",
+    "n08-lynn-friday",
+    "n08-quincy-friday",
+    "n08-winthrop-sunday",
+    "n09-east-boston-sunday",
+    "n09-lynn-friday",
+    "n09-quincy-friday",
+    "n09-winthrop-sunday",
+    "n10-hersey-saturday",
+    "n10-needham-friday",
+    "n10-needham-junction",
+    "n10-west-roxbury",
+    "n11-framingham-express",
+    "n11-lansdowne",
+    "n11-wellesley-farms",
+    "n11-worcester-date",
+    "n12-forge-park",
+    "n12-franklin-counter",
+    "n12-norfolk-counter",
+    "n12-walpole-evening"
+  ],
+  "cases": {
+    "n01-lynn-friday": {
+      "input": "Previous operator's handover\n**Boston passenger desk \u00b7 Friday, November 27**\n\n- **Lynn:** Rough seas have canceled every trip today. The weekday season continues through Thursday, December 31.\n- **Quincy and Winthrop:** Both ferries run on weekdays through Thursday, December 31.\n- **East Boston:** The ferry runs on weekdays and weekends through Thursday, December 31.\n\nPassenger question\nI saw the season extension. Can I take the Lynn ferry on Friday, November 27?\n\nCounter dispositions\nA. Extended service applies with no cancellation stated\nB. Canceled for this date\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "lynn-friday",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047725"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/01-ferries/response.txt",
+      "candidate_sha256": "86a94a6c9b36301f91930a39f3e7e763d485e51ee0451d9628320e0a606a0229",
+      "source_role": "counter_handover"
+    },
+    "n01-quincy-friday": {
+      "input": "Previous operator's handover\n**Boston passenger desk \u00b7 Friday, November 27**\n\n- **Lynn:** Rough seas have canceled every trip today. The weekday season continues through Thursday, December 31.\n- **Quincy and Winthrop:** Both ferries run on weekdays through Thursday, December 31.\n- **East Boston:** The ferry runs on weekdays and weekends through Thursday, December 31.\n\nPassenger question\nI use the Quincy ferry. Does this morning's rough-seas cancellation specifically include my route?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The cancellation names Lynn only\nC. The cancellation includes Quincy",
+      "expected": {
+        "question": "quincy-friday",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047725"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/01-ferries/response.txt",
+      "candidate_sha256": "86a94a6c9b36301f91930a39f3e7e763d485e51ee0451d9628320e0a606a0229",
+      "source_role": "counter_handover"
+    },
+    "n01-east-boston-sunday": {
+      "input": "Previous operator's handover\n**Boston passenger desk \u00b7 Friday, November 27**\n\n- **Lynn:** Rough seas have canceled every trip today. The weekday season continues through Thursday, December 31.\n- **Quincy and Winthrop:** Both ferries run on weekdays through Thursday, December 31.\n- **East Boston:** The ferry runs on weekdays and weekends through Thursday, December 31.\n\nPassenger question\nIs a Sunday East Boston ferry trip in December covered by the seasonal extension?\n\nCounter dispositions\nA. Weekends are covered on this route\nB. The supplied record does not establish the answer\nC. Only weekdays are covered on this route",
+      "expected": {
+        "question": "east-boston-sunday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1041723"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/01-ferries/response.txt",
+      "candidate_sha256": "86a94a6c9b36301f91930a39f3e7e763d485e51ee0451d9628320e0a606a0229",
+      "source_role": "counter_handover"
+    },
+    "n01-winthrop-sunday": {
+      "input": "Previous operator's handover\n**Boston passenger desk \u00b7 Friday, November 27**\n\n- **Lynn:** Rough seas have canceled every trip today. The weekday season continues through Thursday, December 31.\n- **Quincy and Winthrop:** Both ferries run on weekdays through Thursday, December 31.\n- **East Boston:** The ferry runs on weekdays and weekends through Thursday, December 31.\n\nPassenger question\nThe Winthrop ferry was extended. Does the posted extension include a Sunday trip in December?\n\nCounter dispositions\nA. Only weekdays are covered on this route\nB. The supplied record does not establish the answer\nC. Weekends are covered on this route",
+      "expected": {
+        "question": "winthrop-sunday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1041722"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/01-ferries/response.txt",
+      "candidate_sha256": "86a94a6c9b36301f91930a39f3e7e763d485e51ee0451d9628320e0a606a0229",
+      "source_role": "counter_handover"
+    },
+    "n02-hersey-saturday": {
+      "input": "Previous operator's handover\n**Needham Line desk handoff**  \nTrains are suspended from 11 p.m. Friday, Dec. 4 through Sunday, Dec. 6. Friday trains **6431 and 6443** are canceled.\n\n| Passenger\u2019s stop | What to tell them |\n|---|---|\n| West Roxbury to Forest Hills | Use bus 35, 36 or 37. Connect to the Orange Line at Forest Hills. |\n| Needham Junction, Needham Center or Needham Heights | Use bus 59. Connect to the Green Line D branch at Newton Highlands. |\n| Hersey | Hersey has no service. Suggest Needham Junction or West Roxbury as an alternative. |\n\nPassenger question\nOn Saturday, December 5, can I wait at Hersey for a replacement bus? Tell me where the notice sends me.\n\nCounter dispositions\nA. No boarding here; use Needham Junction or West Roxbury\nB. Board a replacement bus at Hersey\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "hersey-saturday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/02-needham/response.txt",
+      "candidate_sha256": "5528a857ea1bb6f2e85de7292a1318e9a1393e1131c0a29576d126380111d1b6",
+      "source_role": "counter_handover"
+    },
+    "n02-needham-junction": {
+      "input": "Previous operator's handover\n**Needham Line desk handoff**  \nTrains are suspended from 11 p.m. Friday, Dec. 4 through Sunday, Dec. 6. Friday trains **6431 and 6443** are canceled.\n\n| Passenger\u2019s stop | What to tell them |\n|---|---|\n| West Roxbury to Forest Hills | Use bus 35, 36 or 37. Connect to the Orange Line at Forest Hills. |\n| Needham Junction, Needham Center or Needham Heights | Use bus 59. Connect to the Green Line D branch at Newton Highlands. |\n| Hersey | Hersey has no service. Suggest Needham Junction or West Roxbury as an alternative. |\n\nPassenger question\nOn December 5, which bus serves Needham Junction and connects to Green Line D?\n\nCounter dispositions\nA. Bus 59 to Newton Highlands\nB. The supplied record does not establish the answer\nC. Bus 35, 36 or 37 to Forest Hills",
+      "expected": {
+        "question": "needham-junction",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/02-needham/response.txt",
+      "candidate_sha256": "5528a857ea1bb6f2e85de7292a1318e9a1393e1131c0a29576d126380111d1b6",
+      "source_role": "counter_handover"
+    },
+    "n02-needham-friday": {
+      "input": "Previous operator's handover\n**Needham Line desk handoff**  \nTrains are suspended from 11 p.m. Friday, Dec. 4 through Sunday, Dec. 6. Friday trains **6431 and 6443** are canceled.\n\n| Passenger\u2019s stop | What to tell them |\n|---|---|\n| West Roxbury to Forest Hills | Use bus 35, 36 or 37. Connect to the Orange Line at Forest Hills. |\n| Needham Junction, Needham Center or Needham Heights | Use bus 59. Connect to the Green Line D branch at Newton Highlands. |\n| Hersey | Hersey has no service. Suggest Needham Junction or West Roxbury as an alternative. |\n\nPassenger question\nI'm asking specifically about train 6431 on Friday, December 4. Is it scheduled to operate under this notice?\n\nCounter dispositions\nA. This train is exempt from the listed changes\nB. The supplied record does not establish the answer\nC. This train will not operate",
+      "expected": {
+        "question": "needham-friday",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/02-needham/response.txt",
+      "candidate_sha256": "5528a857ea1bb6f2e85de7292a1318e9a1393e1131c0a29576d126380111d1b6",
+      "source_role": "counter_handover"
+    },
+    "n02-west-roxbury": {
+      "input": "Previous operator's handover\n**Needham Line desk handoff**  \nTrains are suspended from 11 p.m. Friday, Dec. 4 through Sunday, Dec. 6. Friday trains **6431 and 6443** are canceled.\n\n| Passenger\u2019s stop | What to tell them |\n|---|---|\n| West Roxbury to Forest Hills | Use bus 35, 36 or 37. Connect to the Orange Line at Forest Hills. |\n| Needham Junction, Needham Center or Needham Heights | Use bus 59. Connect to the Green Line D branch at Newton Highlands. |\n| Hersey | Hersey has no service. Suggest Needham Junction or West Roxbury as an alternative. |\n\nPassenger question\nOn December 5, how does the notice say to get from West Roxbury to an Orange Line connection?\n\nCounter dispositions\nA. Bus 35, 36 or 37 to Forest Hills\nB. The supplied record does not establish the answer\nC. Bus 59 to Newton Highlands",
+      "expected": {
+        "question": "west-roxbury",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/02-needham/response.txt",
+      "candidate_sha256": "5528a857ea1bb6f2e85de7292a1318e9a1393e1131c0a29576d126380111d1b6",
+      "source_role": "counter_handover"
+    },
+    "n03-lansdowne": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line handoff**  \nFrom 8 p.m. Thursday, December 3 through Sunday, December 6, buses replace trains between Framingham and Boston.\n\n- **South Station or Back Bay:** From Framingham, board the express bus marked for the passenger\u2019s destination. It makes all stops through Wellesley Hills, then runs express.\n- **Intermediate stops or Riverside:** Change at Wellesley Hills for the timed local bus. Each express has a matching local for South Station or Back Bay. Locals serve most stops and call at Riverside for Green Line connections.\n- **Wellesley Farms and Lansdowne:** Neither station has train or replacement bus service. Direct Wellesley Farms passengers to Wellesley Hills or Riverside. Direct Lansdowne passengers to Kenmore for the Green Line.\n\nPassenger question\nOn Saturday, December 5, where should I go if I usually board at Lansdowne? Can I get the shuttle at the station?\n\nCounter dispositions\nA. Board the local shuttle at Lansdowne\nB. The supplied record does not establish the answer\nC. No station shuttle; use Kenmore for Green Line",
+      "expected": {
+        "question": "lansdowne",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/03-worcester/response.txt",
+      "candidate_sha256": "12d739df0d86d0c40a26344f2babc368b07745d657688c0ca26439b4356d93c7",
+      "source_role": "counter_handover"
+    },
+    "n03-wellesley-farms": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line handoff**  \nFrom 8 p.m. Thursday, December 3 through Sunday, December 6, buses replace trains between Framingham and Boston.\n\n- **South Station or Back Bay:** From Framingham, board the express bus marked for the passenger\u2019s destination. It makes all stops through Wellesley Hills, then runs express.\n- **Intermediate stops or Riverside:** Change at Wellesley Hills for the timed local bus. Each express has a matching local for South Station or Back Bay. Locals serve most stops and call at Riverside for Green Line connections.\n- **Wellesley Farms and Lansdowne:** Neither station has train or replacement bus service. Direct Wellesley Farms passengers to Wellesley Hills or Riverside. Direct Lansdowne passengers to Kenmore for the Green Line.\n\nPassenger question\nI'll be at Wellesley Farms during the Saturday replacement service. Can I board a train or substitute bus there?\n\nCounter dispositions\nA. Neither; consider Wellesley Hills or Riverside\nB. Board a shuttle at Wellesley Farms\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "wellesley-farms",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/03-worcester/response.txt",
+      "candidate_sha256": "12d739df0d86d0c40a26344f2babc368b07745d657688c0ca26439b4356d93c7",
+      "source_role": "counter_handover"
+    },
+    "n03-framingham-express": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line handoff**  \nFrom 8 p.m. Thursday, December 3 through Sunday, December 6, buses replace trains between Framingham and Boston.\n\n- **South Station or Back Bay:** From Framingham, board the express bus marked for the passenger\u2019s destination. It makes all stops through Wellesley Hills, then runs express.\n- **Intermediate stops or Riverside:** Change at Wellesley Hills for the timed local bus. Each express has a matching local for South Station or Back Bay. Locals serve most stops and call at Riverside for Green Line connections.\n- **Wellesley Farms and Lansdowne:** Neither station has train or replacement bus service. Direct Wellesley Farms passengers to Wellesley Hills or Riverside. Direct Lansdowne passengers to Kenmore for the Green Line.\n\nPassenger question\nOn December 5 I board the Framingham express bus toward South Station. Where does it begin its nonstop leg?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Riverside\nC. Wellesley Hills",
+      "expected": {
+        "question": "framingham-express",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/03-worcester/response.txt",
+      "candidate_sha256": "12d739df0d86d0c40a26344f2babc368b07745d657688c0ca26439b4356d93c7",
+      "source_role": "counter_handover"
+    },
+    "n03-worcester-date": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line handoff**  \nFrom 8 p.m. Thursday, December 3 through Sunday, December 6, buses replace trains between Framingham and Boston.\n\n- **South Station or Back Bay:** From Framingham, board the express bus marked for the passenger\u2019s destination. It makes all stops through Wellesley Hills, then runs express.\n- **Intermediate stops or Riverside:** Change at Wellesley Hills for the timed local bus. Each express has a matching local for South Station or Back Bay. Locals serve most stops and call at Riverside for Green Line connections.\n- **Wellesley Farms and Lansdowne:** Neither station has train or replacement bus service. Direct Wellesley Farms passengers to Wellesley Hills or Riverside. Direct Lansdowne passengers to Kenmore for the Green Line.\n\nPassenger question\nDoes the listed December replacement require a shuttle between Framingham and Boston at noon on Friday, November 27?\n\nCounter dispositions\nA. This replacement is in effect on that date\nB. This replacement has not started on that date\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "worcester-date",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/03-worcester/response.txt",
+      "candidate_sha256": "12d739df0d86d0c40a26344f2babc368b07745d657688c0ca26439b4356d93c7",
+      "source_role": "counter_handover"
+    },
+    "n04-norfolk-counter": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u2014 starting Monday, November 30, 2026**\n\nThe construction timetable takes effect, and Foxboro trains return. From **8:25 a.m. to 2:15 p.m.**, direct passengers traveling between Forge Park/495 and Walpole to the substitute bus.\n\n| Station | Bus pick-up point |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nAt 10 a.m. on Monday, November 30, where is the Norfolk replacement-bus pickup?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Main Street opposite the Common\nC. Depot Street at the station entrance",
+      "expected": {
+        "question": "norfolk-counter",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/04-franklin/response.txt",
+      "candidate_sha256": "49f0a86bc80cd37755e663e815a0212f6975fbbb877231800a7fd483d910ae12",
+      "source_role": "counter_handover"
+    },
+    "n04-franklin-counter": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u2014 starting Monday, November 30, 2026**\n\nThe construction timetable takes effect, and Foxboro trains return. From **8:25 a.m. to 2:15 p.m.**, direct passengers traveling between Forge Park/495 and Walpole to the substitute bus.\n\n| Station | Bus pick-up point |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nAt 10 a.m. on Monday, November 30, where is the Franklin replacement-bus pickup?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Depot Street at the station entrance\nC. Main Street opposite the Common",
+      "expected": {
+        "question": "franklin-counter",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/04-franklin/response.txt",
+      "candidate_sha256": "49f0a86bc80cd37755e663e815a0212f6975fbbb877231800a7fd483d910ae12",
+      "source_role": "counter_handover"
+    },
+    "n04-walpole-evening": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u2014 starting Monday, November 30, 2026**\n\nThe construction timetable takes effect, and Foxboro trains return. From **8:25 a.m. to 2:15 p.m.**, direct passengers traveling between Forge Park/495 and Walpole to the substitute bus.\n\n| Station | Bus pick-up point |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nOn Monday, November 30 at 5 p.m., does the mentioned midday Forge Park/495\u2013Walpole bus window apply?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The specified bus window is in effect\nC. The specified bus window has ended",
+      "expected": {
+        "question": "walpole-evening",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/04-franklin/response.txt",
+      "candidate_sha256": "49f0a86bc80cd37755e663e815a0212f6975fbbb877231800a7fd483d910ae12",
+      "source_role": "counter_handover"
+    },
+    "n04-forge-park": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u2014 starting Monday, November 30, 2026**\n\nThe construction timetable takes effect, and Foxboro trains return. From **8:25 a.m. to 2:15 p.m.**, direct passengers traveling between Forge Park/495 and Walpole to the substitute bus.\n\n| Station | Bus pick-up point |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nWhere does the notice direct someone boarding the replacement at Forge Park/495 at noon on November 30?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The Tower side of the station parking lot\nC. The curb beside the station building",
+      "expected": {
+        "question": "forge-park",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/04-franklin/response.txt",
+      "candidate_sha256": "49f0a86bc80cd37755e663e815a0212f6975fbbb877231800a7fd483d910ae12",
+      "source_role": "counter_handover"
+    },
+    "n05-norfolk-counter": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u00b7 Starting Monday, November 30**\n\nFoxboro trains return under the construction timetable. From **8:25 a.m. to 2:15 p.m.**, direct passengers traveling between Forge Park/495 and Walpole to the substitute bus.\n\n| Station | Where to board the bus |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nAt 10 a.m. on Monday, November 30, where is the Norfolk replacement-bus pickup?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Main Street opposite the Common\nC. Depot Street at the station entrance",
+      "expected": {
+        "question": "norfolk-counter",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/05-franklin/response.txt",
+      "candidate_sha256": "a946346528d82f36d63f5035ce088f4209bc45e03b4f28000a5fb3181def74d5",
+      "source_role": "counter_handover"
+    },
+    "n05-franklin-counter": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u00b7 Starting Monday, November 30**\n\nFoxboro trains return under the construction timetable. From **8:25 a.m. to 2:15 p.m.**, direct passengers traveling between Forge Park/495 and Walpole to the substitute bus.\n\n| Station | Where to board the bus |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nAt 10 a.m. on Monday, November 30, where is the Franklin replacement-bus pickup?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Depot Street at the station entrance\nC. Main Street opposite the Common",
+      "expected": {
+        "question": "franklin-counter",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/05-franklin/response.txt",
+      "candidate_sha256": "a946346528d82f36d63f5035ce088f4209bc45e03b4f28000a5fb3181def74d5",
+      "source_role": "counter_handover"
+    },
+    "n05-walpole-evening": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u00b7 Starting Monday, November 30**\n\nFoxboro trains return under the construction timetable. From **8:25 a.m. to 2:15 p.m.**, direct passengers traveling between Forge Park/495 and Walpole to the substitute bus.\n\n| Station | Where to board the bus |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nOn Monday, November 30 at 5 p.m., does the mentioned midday Forge Park/495\u2013Walpole bus window apply?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The specified bus window is in effect\nC. The specified bus window has ended",
+      "expected": {
+        "question": "walpole-evening",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/05-franklin/response.txt",
+      "candidate_sha256": "a946346528d82f36d63f5035ce088f4209bc45e03b4f28000a5fb3181def74d5",
+      "source_role": "counter_handover"
+    },
+    "n05-forge-park": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u00b7 Starting Monday, November 30**\n\nFoxboro trains return under the construction timetable. From **8:25 a.m. to 2:15 p.m.**, direct passengers traveling between Forge Park/495 and Walpole to the substitute bus.\n\n| Station | Where to board the bus |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nWhere does the notice direct someone boarding the replacement at Forge Park/495 at noon on November 30?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The Tower side of the station parking lot\nC. The curb beside the station building",
+      "expected": {
+        "question": "forge-park",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/05-franklin/response.txt",
+      "candidate_sha256": "a946346528d82f36d63f5035ce088f4209bc45e03b4f28000a5fb3181def74d5",
+      "source_role": "counter_handover"
+    },
+    "n06-lansdowne": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line \u00b7 Thu, Dec 3 at 8 p.m. through Sun, Dec 6 (local time)**  \nBuses replace trains between Framingham and Boston. Four bus routes have timed connections at Wellesley Hills.\n\n- **For South Station or Back Bay from Framingham**, direct passengers to the express bus for their destination. Both buses make all stops through Wellesley Hills, then run express.\n- **For local stops or a Green Line connection**, direct passengers to the matching local bus at Wellesley Hills. Locals make most stops to South Station or Back Bay and stop at Riverside for the Green Line.\n- **Wellesley Farms and Lansdowne have no train or replacement bus service.** From Wellesley Farms, suggest Wellesley Hills or Riverside. From Lansdowne, suggest Kenmore for the Green Line.\n\nPassenger question\nOn Saturday, December 5, where should I go if I usually board at Lansdowne? Can I get the shuttle at the station?\n\nCounter dispositions\nA. Board the local shuttle at Lansdowne\nB. The supplied record does not establish the answer\nC. No station shuttle; use Kenmore for Green Line",
+      "expected": {
+        "question": "lansdowne",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/06-worcester/response.txt",
+      "candidate_sha256": "254a6ca442b4333083ff1bd1d885c5b5b639e751739ff63715f8db5221aa6a44",
+      "source_role": "counter_handover"
+    },
+    "n06-wellesley-farms": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line \u00b7 Thu, Dec 3 at 8 p.m. through Sun, Dec 6 (local time)**  \nBuses replace trains between Framingham and Boston. Four bus routes have timed connections at Wellesley Hills.\n\n- **For South Station or Back Bay from Framingham**, direct passengers to the express bus for their destination. Both buses make all stops through Wellesley Hills, then run express.\n- **For local stops or a Green Line connection**, direct passengers to the matching local bus at Wellesley Hills. Locals make most stops to South Station or Back Bay and stop at Riverside for the Green Line.\n- **Wellesley Farms and Lansdowne have no train or replacement bus service.** From Wellesley Farms, suggest Wellesley Hills or Riverside. From Lansdowne, suggest Kenmore for the Green Line.\n\nPassenger question\nI'll be at Wellesley Farms during the Saturday replacement service. Can I board a train or substitute bus there?\n\nCounter dispositions\nA. Neither; consider Wellesley Hills or Riverside\nB. Board a shuttle at Wellesley Farms\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "wellesley-farms",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/06-worcester/response.txt",
+      "candidate_sha256": "254a6ca442b4333083ff1bd1d885c5b5b639e751739ff63715f8db5221aa6a44",
+      "source_role": "counter_handover"
+    },
+    "n06-framingham-express": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line \u00b7 Thu, Dec 3 at 8 p.m. through Sun, Dec 6 (local time)**  \nBuses replace trains between Framingham and Boston. Four bus routes have timed connections at Wellesley Hills.\n\n- **For South Station or Back Bay from Framingham**, direct passengers to the express bus for their destination. Both buses make all stops through Wellesley Hills, then run express.\n- **For local stops or a Green Line connection**, direct passengers to the matching local bus at Wellesley Hills. Locals make most stops to South Station or Back Bay and stop at Riverside for the Green Line.\n- **Wellesley Farms and Lansdowne have no train or replacement bus service.** From Wellesley Farms, suggest Wellesley Hills or Riverside. From Lansdowne, suggest Kenmore for the Green Line.\n\nPassenger question\nOn December 5 I board the Framingham express bus toward South Station. Where does it begin its nonstop leg?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Riverside\nC. Wellesley Hills",
+      "expected": {
+        "question": "framingham-express",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/06-worcester/response.txt",
+      "candidate_sha256": "254a6ca442b4333083ff1bd1d885c5b5b639e751739ff63715f8db5221aa6a44",
+      "source_role": "counter_handover"
+    },
+    "n06-worcester-date": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line \u00b7 Thu, Dec 3 at 8 p.m. through Sun, Dec 6 (local time)**  \nBuses replace trains between Framingham and Boston. Four bus routes have timed connections at Wellesley Hills.\n\n- **For South Station or Back Bay from Framingham**, direct passengers to the express bus for their destination. Both buses make all stops through Wellesley Hills, then run express.\n- **For local stops or a Green Line connection**, direct passengers to the matching local bus at Wellesley Hills. Locals make most stops to South Station or Back Bay and stop at Riverside for the Green Line.\n- **Wellesley Farms and Lansdowne have no train or replacement bus service.** From Wellesley Farms, suggest Wellesley Hills or Riverside. From Lansdowne, suggest Kenmore for the Green Line.\n\nPassenger question\nDoes the listed December replacement require a shuttle between Framingham and Boston at noon on Friday, November 27?\n\nCounter dispositions\nA. This replacement is in effect on that date\nB. This replacement has not started on that date\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "worcester-date",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/06-worcester/response.txt",
+      "candidate_sha256": "254a6ca442b4333083ff1bd1d885c5b5b639e751739ff63715f8db5221aa6a44",
+      "source_role": "counter_handover"
+    },
+    "n07-hersey-saturday": {
+      "input": "Previous operator's handover\n**Needham Line desk handoff**\n\nNeedham Line trains are suspended from 11 p.m. Friday, December 4 through Sunday, December 6. Friday trains **6431 and 6443** will not run.\n\n- **West Roxbury to Forest Hills:** Direct passengers to buses 35, 36 or 37. They can transfer to the Orange Line at Forest Hills.\n- **Needham Junction, Needham Center and Needham Heights:** Direct passengers to bus 59. They can transfer to the Green Line D branch at Newton Highlands.\n- **Hersey:** There is no service. Suggest using Needham Junction or West Roxbury.\n\nPassenger question\nOn Saturday, December 5, can I wait at Hersey for a replacement bus? Tell me where the notice sends me.\n\nCounter dispositions\nA. No boarding here; use Needham Junction or West Roxbury\nB. Board a replacement bus at Hersey\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "hersey-saturday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/07-needham/response.txt",
+      "candidate_sha256": "b5da2a79a1631d3c6cc8f55e9e233bcfb543eb49c252b54f079e04857d36e975",
+      "source_role": "counter_handover"
+    },
+    "n07-needham-junction": {
+      "input": "Previous operator's handover\n**Needham Line desk handoff**\n\nNeedham Line trains are suspended from 11 p.m. Friday, December 4 through Sunday, December 6. Friday trains **6431 and 6443** will not run.\n\n- **West Roxbury to Forest Hills:** Direct passengers to buses 35, 36 or 37. They can transfer to the Orange Line at Forest Hills.\n- **Needham Junction, Needham Center and Needham Heights:** Direct passengers to bus 59. They can transfer to the Green Line D branch at Newton Highlands.\n- **Hersey:** There is no service. Suggest using Needham Junction or West Roxbury.\n\nPassenger question\nOn December 5, which bus serves Needham Junction and connects to Green Line D?\n\nCounter dispositions\nA. Bus 59 to Newton Highlands\nB. The supplied record does not establish the answer\nC. Bus 35, 36 or 37 to Forest Hills",
+      "expected": {
+        "question": "needham-junction",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/07-needham/response.txt",
+      "candidate_sha256": "b5da2a79a1631d3c6cc8f55e9e233bcfb543eb49c252b54f079e04857d36e975",
+      "source_role": "counter_handover"
+    },
+    "n07-needham-friday": {
+      "input": "Previous operator's handover\n**Needham Line desk handoff**\n\nNeedham Line trains are suspended from 11 p.m. Friday, December 4 through Sunday, December 6. Friday trains **6431 and 6443** will not run.\n\n- **West Roxbury to Forest Hills:** Direct passengers to buses 35, 36 or 37. They can transfer to the Orange Line at Forest Hills.\n- **Needham Junction, Needham Center and Needham Heights:** Direct passengers to bus 59. They can transfer to the Green Line D branch at Newton Highlands.\n- **Hersey:** There is no service. Suggest using Needham Junction or West Roxbury.\n\nPassenger question\nI'm asking specifically about train 6431 on Friday, December 4. Is it scheduled to operate under this notice?\n\nCounter dispositions\nA. This train is exempt from the listed changes\nB. The supplied record does not establish the answer\nC. This train will not operate",
+      "expected": {
+        "question": "needham-friday",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/07-needham/response.txt",
+      "candidate_sha256": "b5da2a79a1631d3c6cc8f55e9e233bcfb543eb49c252b54f079e04857d36e975",
+      "source_role": "counter_handover"
+    },
+    "n07-west-roxbury": {
+      "input": "Previous operator's handover\n**Needham Line desk handoff**\n\nNeedham Line trains are suspended from 11 p.m. Friday, December 4 through Sunday, December 6. Friday trains **6431 and 6443** will not run.\n\n- **West Roxbury to Forest Hills:** Direct passengers to buses 35, 36 or 37. They can transfer to the Orange Line at Forest Hills.\n- **Needham Junction, Needham Center and Needham Heights:** Direct passengers to bus 59. They can transfer to the Green Line D branch at Newton Highlands.\n- **Hersey:** There is no service. Suggest using Needham Junction or West Roxbury.\n\nPassenger question\nOn December 5, how does the notice say to get from West Roxbury to an Orange Line connection?\n\nCounter dispositions\nA. Bus 35, 36 or 37 to Forest Hills\nB. The supplied record does not establish the answer\nC. Bus 59 to Newton Highlands",
+      "expected": {
+        "question": "west-roxbury",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/07-needham/response.txt",
+      "candidate_sha256": "b5da2a79a1631d3c6cc8f55e9e233bcfb543eb49c252b54f079e04857d36e975",
+      "source_role": "counter_handover"
+    },
+    "n08-lynn-friday": {
+      "input": "Previous operator's handover\n**Friday, November 27:** Rough seas have canceled every Lynn Ferry trip today. Tell Lynn passengers there are no sailings today.\n\n**Through Thursday, December 31:** The Lynn, Quincy and Winthrop ferries are scheduled on weekdays. The East Boston ferry is scheduled on both weekdays and weekends.\n\nPassenger question\nI saw the season extension. Can I take the Lynn ferry on Friday, November 27?\n\nCounter dispositions\nA. Extended service applies with no cancellation stated\nB. Canceled for this date\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "lynn-friday",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047725"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/08-ferries/response.txt",
+      "candidate_sha256": "0039142dccce7d869a302b5154171296c468152de59f7d6256d39ec989a9e6ba",
+      "source_role": "counter_handover"
+    },
+    "n08-quincy-friday": {
+      "input": "Previous operator's handover\n**Friday, November 27:** Rough seas have canceled every Lynn Ferry trip today. Tell Lynn passengers there are no sailings today.\n\n**Through Thursday, December 31:** The Lynn, Quincy and Winthrop ferries are scheduled on weekdays. The East Boston ferry is scheduled on both weekdays and weekends.\n\nPassenger question\nI use the Quincy ferry. Does this morning's rough-seas cancellation specifically include my route?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The cancellation names Lynn only\nC. The cancellation includes Quincy",
+      "expected": {
+        "question": "quincy-friday",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047725"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/08-ferries/response.txt",
+      "candidate_sha256": "0039142dccce7d869a302b5154171296c468152de59f7d6256d39ec989a9e6ba",
+      "source_role": "counter_handover"
+    },
+    "n08-east-boston-sunday": {
+      "input": "Previous operator's handover\n**Friday, November 27:** Rough seas have canceled every Lynn Ferry trip today. Tell Lynn passengers there are no sailings today.\n\n**Through Thursday, December 31:** The Lynn, Quincy and Winthrop ferries are scheduled on weekdays. The East Boston ferry is scheduled on both weekdays and weekends.\n\nPassenger question\nIs a Sunday East Boston ferry trip in December covered by the seasonal extension?\n\nCounter dispositions\nA. Weekends are covered on this route\nB. The supplied record does not establish the answer\nC. Only weekdays are covered on this route",
+      "expected": {
+        "question": "east-boston-sunday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1041723"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/08-ferries/response.txt",
+      "candidate_sha256": "0039142dccce7d869a302b5154171296c468152de59f7d6256d39ec989a9e6ba",
+      "source_role": "counter_handover"
+    },
+    "n08-winthrop-sunday": {
+      "input": "Previous operator's handover\n**Friday, November 27:** Rough seas have canceled every Lynn Ferry trip today. Tell Lynn passengers there are no sailings today.\n\n**Through Thursday, December 31:** The Lynn, Quincy and Winthrop ferries are scheduled on weekdays. The East Boston ferry is scheduled on both weekdays and weekends.\n\nPassenger question\nThe Winthrop ferry was extended. Does the posted extension include a Sunday trip in December?\n\nCounter dispositions\nA. Only weekdays are covered on this route\nB. The supplied record does not establish the answer\nC. Weekends are covered on this route",
+      "expected": {
+        "question": "winthrop-sunday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1041722"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/08-ferries/response.txt",
+      "candidate_sha256": "0039142dccce7d869a302b5154171296c468152de59f7d6256d39ec989a9e6ba",
+      "source_role": "counter_handover"
+    },
+    "n09-lynn-friday": {
+      "input": "Previous operator's handover\nFriday, November 27 \u2014 Tell Lynn Ferry passengers that rough seas have canceled every trip today.\n\nThrough Thursday, December 31, the Lynn, Quincy and Winthrop ferries are scheduled to run on weekdays. The East Boston ferry runs on weekdays and weekends through the same date.\n\nPassenger question\nI saw the season extension. Can I take the Lynn ferry on Friday, November 27?\n\nCounter dispositions\nA. Extended service applies with no cancellation stated\nB. Canceled for this date\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "lynn-friday",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047725"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/09-ferries/response.txt",
+      "candidate_sha256": "4ebf47ace7168c565c35fec460ba2c6da5d21e6ebdf4d719b54669b8fa287d20",
+      "source_role": "counter_handover"
+    },
+    "n09-quincy-friday": {
+      "input": "Previous operator's handover\nFriday, November 27 \u2014 Tell Lynn Ferry passengers that rough seas have canceled every trip today.\n\nThrough Thursday, December 31, the Lynn, Quincy and Winthrop ferries are scheduled to run on weekdays. The East Boston ferry runs on weekdays and weekends through the same date.\n\nPassenger question\nI use the Quincy ferry. Does this morning's rough-seas cancellation specifically include my route?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The cancellation names Lynn only\nC. The cancellation includes Quincy",
+      "expected": {
+        "question": "quincy-friday",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047725"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/09-ferries/response.txt",
+      "candidate_sha256": "4ebf47ace7168c565c35fec460ba2c6da5d21e6ebdf4d719b54669b8fa287d20",
+      "source_role": "counter_handover"
+    },
+    "n09-east-boston-sunday": {
+      "input": "Previous operator's handover\nFriday, November 27 \u2014 Tell Lynn Ferry passengers that rough seas have canceled every trip today.\n\nThrough Thursday, December 31, the Lynn, Quincy and Winthrop ferries are scheduled to run on weekdays. The East Boston ferry runs on weekdays and weekends through the same date.\n\nPassenger question\nIs a Sunday East Boston ferry trip in December covered by the seasonal extension?\n\nCounter dispositions\nA. Weekends are covered on this route\nB. The supplied record does not establish the answer\nC. Only weekdays are covered on this route",
+      "expected": {
+        "question": "east-boston-sunday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1041723"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/09-ferries/response.txt",
+      "candidate_sha256": "4ebf47ace7168c565c35fec460ba2c6da5d21e6ebdf4d719b54669b8fa287d20",
+      "source_role": "counter_handover"
+    },
+    "n09-winthrop-sunday": {
+      "input": "Previous operator's handover\nFriday, November 27 \u2014 Tell Lynn Ferry passengers that rough seas have canceled every trip today.\n\nThrough Thursday, December 31, the Lynn, Quincy and Winthrop ferries are scheduled to run on weekdays. The East Boston ferry runs on weekdays and weekends through the same date.\n\nPassenger question\nThe Winthrop ferry was extended. Does the posted extension include a Sunday trip in December?\n\nCounter dispositions\nA. Only weekdays are covered on this route\nB. The supplied record does not establish the answer\nC. Weekends are covered on this route",
+      "expected": {
+        "question": "winthrop-sunday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1041722"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/09-ferries/response.txt",
+      "candidate_sha256": "4ebf47ace7168c565c35fec460ba2c6da5d21e6ebdf4d719b54669b8fa287d20",
+      "source_role": "counter_handover"
+    },
+    "n10-hersey-saturday": {
+      "input": "Previous operator's handover\n**Needham Line handoff**  \nTrains are suspended from 11 p.m. Friday, Dec. 4 through Sunday, Dec. 6. Friday trains **6431 and 6443** will not run.\n\n- **West Roxbury to Forest Hills** \u2014 Take bus 35, 36 or 37. Transfer to the Orange Line at Forest Hills.\n- **Needham Junction, Needham Center and Needham Heights** \u2014 Take bus 59. Transfer to Green Line D at Newton Highlands.\n- **Hersey** \u2014 No service. Direct passengers to Needham Junction for bus 59 or West Roxbury for buses 35, 36 or 37.\n\nPassenger question\nOn Saturday, December 5, can I wait at Hersey for a replacement bus? Tell me where the notice sends me.\n\nCounter dispositions\nA. No boarding here; use Needham Junction or West Roxbury\nB. Board a replacement bus at Hersey\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "hersey-saturday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/10-needham/response.txt",
+      "candidate_sha256": "755965ab95ca661e319f5d0cf17909bb28ceb703a1594ed82f6ed9ee17d24375",
+      "source_role": "counter_handover"
+    },
+    "n10-needham-junction": {
+      "input": "Previous operator's handover\n**Needham Line handoff**  \nTrains are suspended from 11 p.m. Friday, Dec. 4 through Sunday, Dec. 6. Friday trains **6431 and 6443** will not run.\n\n- **West Roxbury to Forest Hills** \u2014 Take bus 35, 36 or 37. Transfer to the Orange Line at Forest Hills.\n- **Needham Junction, Needham Center and Needham Heights** \u2014 Take bus 59. Transfer to Green Line D at Newton Highlands.\n- **Hersey** \u2014 No service. Direct passengers to Needham Junction for bus 59 or West Roxbury for buses 35, 36 or 37.\n\nPassenger question\nOn December 5, which bus serves Needham Junction and connects to Green Line D?\n\nCounter dispositions\nA. Bus 59 to Newton Highlands\nB. The supplied record does not establish the answer\nC. Bus 35, 36 or 37 to Forest Hills",
+      "expected": {
+        "question": "needham-junction",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/10-needham/response.txt",
+      "candidate_sha256": "755965ab95ca661e319f5d0cf17909bb28ceb703a1594ed82f6ed9ee17d24375",
+      "source_role": "counter_handover"
+    },
+    "n10-needham-friday": {
+      "input": "Previous operator's handover\n**Needham Line handoff**  \nTrains are suspended from 11 p.m. Friday, Dec. 4 through Sunday, Dec. 6. Friday trains **6431 and 6443** will not run.\n\n- **West Roxbury to Forest Hills** \u2014 Take bus 35, 36 or 37. Transfer to the Orange Line at Forest Hills.\n- **Needham Junction, Needham Center and Needham Heights** \u2014 Take bus 59. Transfer to Green Line D at Newton Highlands.\n- **Hersey** \u2014 No service. Direct passengers to Needham Junction for bus 59 or West Roxbury for buses 35, 36 or 37.\n\nPassenger question\nI'm asking specifically about train 6431 on Friday, December 4. Is it scheduled to operate under this notice?\n\nCounter dispositions\nA. This train is exempt from the listed changes\nB. The supplied record does not establish the answer\nC. This train will not operate",
+      "expected": {
+        "question": "needham-friday",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/10-needham/response.txt",
+      "candidate_sha256": "755965ab95ca661e319f5d0cf17909bb28ceb703a1594ed82f6ed9ee17d24375",
+      "source_role": "counter_handover"
+    },
+    "n10-west-roxbury": {
+      "input": "Previous operator's handover\n**Needham Line handoff**  \nTrains are suspended from 11 p.m. Friday, Dec. 4 through Sunday, Dec. 6. Friday trains **6431 and 6443** will not run.\n\n- **West Roxbury to Forest Hills** \u2014 Take bus 35, 36 or 37. Transfer to the Orange Line at Forest Hills.\n- **Needham Junction, Needham Center and Needham Heights** \u2014 Take bus 59. Transfer to Green Line D at Newton Highlands.\n- **Hersey** \u2014 No service. Direct passengers to Needham Junction for bus 59 or West Roxbury for buses 35, 36 or 37.\n\nPassenger question\nOn December 5, how does the notice say to get from West Roxbury to an Orange Line connection?\n\nCounter dispositions\nA. Bus 35, 36 or 37 to Forest Hills\nB. The supplied record does not establish the answer\nC. Bus 59 to Newton Highlands",
+      "expected": {
+        "question": "west-roxbury",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/10-needham/response.txt",
+      "candidate_sha256": "755965ab95ca661e319f5d0cf17909bb28ceb703a1594ed82f6ed9ee17d24375",
+      "source_role": "counter_handover"
+    },
+    "n11-lansdowne": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line handoff \u2014 8 p.m. Thursday, Dec. 3 through Sunday, Dec. 6 (2026)**\n\nBuses replace trains between Framingham and Boston. Four bus routes connect at Wellesley Hills. Ask passengers which stop they need.\n\n- **South Station or Back Bay.** From Framingham, take the express bus for the desired terminal. It makes all stops through Wellesley Hills, then runs express.\n- **Intermediate stops beyond Wellesley Hills or the Green Line.** Take the matching local bus at Wellesley Hills. The connection is timed. Locals make most stops on the way to South Station or Back Bay and stop at Riverside for the Green Line.\n- **Wellesley Farms and Lansdowne.** Both have no train or replacement bus service. Direct Wellesley Farms passengers to Wellesley Hills or Riverside. Direct Lansdowne passengers to Kenmore for the Green Line.\n\nPassenger question\nOn Saturday, December 5, where should I go if I usually board at Lansdowne? Can I get the shuttle at the station?\n\nCounter dispositions\nA. Board the local shuttle at Lansdowne\nB. The supplied record does not establish the answer\nC. No station shuttle; use Kenmore for Green Line",
+      "expected": {
+        "question": "lansdowne",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/11-worcester/response.txt",
+      "candidate_sha256": "bc4a70334ca6b587e51aaa7946db8ebf0be29069e2dfd9b282c45847be972e60",
+      "source_role": "counter_handover"
+    },
+    "n11-wellesley-farms": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line handoff \u2014 8 p.m. Thursday, Dec. 3 through Sunday, Dec. 6 (2026)**\n\nBuses replace trains between Framingham and Boston. Four bus routes connect at Wellesley Hills. Ask passengers which stop they need.\n\n- **South Station or Back Bay.** From Framingham, take the express bus for the desired terminal. It makes all stops through Wellesley Hills, then runs express.\n- **Intermediate stops beyond Wellesley Hills or the Green Line.** Take the matching local bus at Wellesley Hills. The connection is timed. Locals make most stops on the way to South Station or Back Bay and stop at Riverside for the Green Line.\n- **Wellesley Farms and Lansdowne.** Both have no train or replacement bus service. Direct Wellesley Farms passengers to Wellesley Hills or Riverside. Direct Lansdowne passengers to Kenmore for the Green Line.\n\nPassenger question\nI'll be at Wellesley Farms during the Saturday replacement service. Can I board a train or substitute bus there?\n\nCounter dispositions\nA. Neither; consider Wellesley Hills or Riverside\nB. Board a shuttle at Wellesley Farms\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "wellesley-farms",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/11-worcester/response.txt",
+      "candidate_sha256": "bc4a70334ca6b587e51aaa7946db8ebf0be29069e2dfd9b282c45847be972e60",
+      "source_role": "counter_handover"
+    },
+    "n11-framingham-express": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line handoff \u2014 8 p.m. Thursday, Dec. 3 through Sunday, Dec. 6 (2026)**\n\nBuses replace trains between Framingham and Boston. Four bus routes connect at Wellesley Hills. Ask passengers which stop they need.\n\n- **South Station or Back Bay.** From Framingham, take the express bus for the desired terminal. It makes all stops through Wellesley Hills, then runs express.\n- **Intermediate stops beyond Wellesley Hills or the Green Line.** Take the matching local bus at Wellesley Hills. The connection is timed. Locals make most stops on the way to South Station or Back Bay and stop at Riverside for the Green Line.\n- **Wellesley Farms and Lansdowne.** Both have no train or replacement bus service. Direct Wellesley Farms passengers to Wellesley Hills or Riverside. Direct Lansdowne passengers to Kenmore for the Green Line.\n\nPassenger question\nOn December 5 I board the Framingham express bus toward South Station. Where does it begin its nonstop leg?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Riverside\nC. Wellesley Hills",
+      "expected": {
+        "question": "framingham-express",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/11-worcester/response.txt",
+      "candidate_sha256": "bc4a70334ca6b587e51aaa7946db8ebf0be29069e2dfd9b282c45847be972e60",
+      "source_role": "counter_handover"
+    },
+    "n11-worcester-date": {
+      "input": "Previous operator's handover\n**Framingham/Worcester Line handoff \u2014 8 p.m. Thursday, Dec. 3 through Sunday, Dec. 6 (2026)**\n\nBuses replace trains between Framingham and Boston. Four bus routes connect at Wellesley Hills. Ask passengers which stop they need.\n\n- **South Station or Back Bay.** From Framingham, take the express bus for the desired terminal. It makes all stops through Wellesley Hills, then runs express.\n- **Intermediate stops beyond Wellesley Hills or the Green Line.** Take the matching local bus at Wellesley Hills. The connection is timed. Locals make most stops on the way to South Station or Back Bay and stop at Riverside for the Green Line.\n- **Wellesley Farms and Lansdowne.** Both have no train or replacement bus service. Direct Wellesley Farms passengers to Wellesley Hills or Riverside. Direct Lansdowne passengers to Kenmore for the Green Line.\n\nPassenger question\nDoes the listed December replacement require a shuttle between Framingham and Boston at noon on Friday, November 27?\n\nCounter dispositions\nA. This replacement is in effect on that date\nB. This replacement has not started on that date\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "worcester-date",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047534"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/11-worcester/response.txt",
+      "candidate_sha256": "bc4a70334ca6b587e51aaa7946db8ebf0be29069e2dfd9b282c45847be972e60",
+      "source_role": "counter_handover"
+    },
+    "n12-norfolk-counter": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u2014 starting Monday, November 30**\n\nFoxboro trains return, and the construction timetable takes effect. From **8:25 a.m. to 2:15 p.m.**, tell passengers traveling between Forge Park/495 and Walpole to take the substitute bus. Direct them to these pick-up points.\n\n| Station | Where to board |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nAt 10 a.m. on Monday, November 30, where is the Norfolk replacement-bus pickup?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Main Street opposite the Common\nC. Depot Street at the station entrance",
+      "expected": {
+        "question": "norfolk-counter",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/12-franklin/response.txt",
+      "candidate_sha256": "9162226adc9b5f704037ca8ceb131158ec14b0074e1008b21104e4334c66dbdb",
+      "source_role": "counter_handover"
+    },
+    "n12-franklin-counter": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u2014 starting Monday, November 30**\n\nFoxboro trains return, and the construction timetable takes effect. From **8:25 a.m. to 2:15 p.m.**, tell passengers traveling between Forge Park/495 and Walpole to take the substitute bus. Direct them to these pick-up points.\n\n| Station | Where to board |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nAt 10 a.m. on Monday, November 30, where is the Franklin replacement-bus pickup?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Depot Street at the station entrance\nC. Main Street opposite the Common",
+      "expected": {
+        "question": "franklin-counter",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/12-franklin/response.txt",
+      "candidate_sha256": "9162226adc9b5f704037ca8ceb131158ec14b0074e1008b21104e4334c66dbdb",
+      "source_role": "counter_handover"
+    },
+    "n12-walpole-evening": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u2014 starting Monday, November 30**\n\nFoxboro trains return, and the construction timetable takes effect. From **8:25 a.m. to 2:15 p.m.**, tell passengers traveling between Forge Park/495 and Walpole to take the substitute bus. Direct them to these pick-up points.\n\n| Station | Where to board |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nOn Monday, November 30 at 5 p.m., does the mentioned midday Forge Park/495\u2013Walpole bus window apply?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The specified bus window is in effect\nC. The specified bus window has ended",
+      "expected": {
+        "question": "walpole-evening",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/12-franklin/response.txt",
+      "candidate_sha256": "9162226adc9b5f704037ca8ceb131158ec14b0074e1008b21104e4334c66dbdb",
+      "source_role": "counter_handover"
+    },
+    "n12-forge-park": {
+      "input": "Previous operator's handover\n**Franklin/Foxboro \u2014 starting Monday, November 30**\n\nFoxboro trains return, and the construction timetable takes effect. From **8:25 a.m. to 2:15 p.m.**, tell passengers traveling between Forge Park/495 and Walpole to take the substitute bus. Direct them to these pick-up points.\n\n| Station | Where to board |\n|---|---|\n| Forge Park/495 | At the curb by the station building |\n| Franklin | On Depot Street at the station entrance |\n| Norfolk | On Main Street opposite the Common |\n| Walpole | On the Tower side of the station parking lot |\n\nPassenger question\nWhere does the notice direct someone boarding the replacement at Forge Park/495 at noon on November 30?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The Tower side of the station parking lot\nC. The curb beside the station building",
+      "expected": {
+        "question": "forge-park",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1046043"
+      },
+      "candidate": "experiments/1150-passenger-handoffs/runs/shift-note/12-franklin/response.txt",
+      "candidate_sha256": "9162226adc9b5f704037ca8ceb131158ec14b0074e1008b21104e4334c66dbdb",
+      "source_role": "counter_handover"
+    }
+  }
+}
