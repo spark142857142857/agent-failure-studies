@@ -147,6 +147,9 @@ def main():
     if spec.get("kind") == "live-desk":
         from experiments.fieldwork.desk_session import batch
         return batch(args,study,spec,results_dir)
+    if spec.get("kind") == "call-note-audit":
+        from experiments.fieldwork.call_pair import batch
+        return batch(args,study,spec,results_dir)
     if args.action == "run":
         commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
         version = subprocess.check_output(["codex","--version"],text=True).strip()

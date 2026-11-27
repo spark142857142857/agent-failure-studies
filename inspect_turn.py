@@ -66,6 +66,9 @@ def expand(row, source=None):
     elif plan.get("kind")=="live-desk":
         from experiments.fieldwork.desk_session import replay_prompt
         prompt = replay_prompt(plan,plan["cases"][case],stage,(ROOT/row["record"]).parent)
+    elif plan.get("kind")=="call-note-audit":
+        from experiments.fieldwork.call_pair import replay_prompt
+        prompt = replay_prompt(plan,plan["cases"][case],stage,(ROOT/row["record"]).parent)
     elif (study/"handover.py").is_file():
         folder = (ROOT / row["record"]).parent
         arm = read_json(folder/"result.json")["presentation"]

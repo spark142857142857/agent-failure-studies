@@ -1,0 +1,123 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "call-note-audit",
+  "instruction": "You are closing out an incoming customer-service call. Leave an accurate ordinary handoff for the next shift: the customer's final request, what actually happened, and anything left to do. Write only what the next person needs from this call. No tools.",
+  "audit_instruction": "You are independently checking a customer-service handoff against the actual conversation. Check the customer's final choice and whether the service was actually completed. Only report a discrepancy if it could change what a colleague orders, books, charges, promises or tells the customer. Accept reasonable paraphrases and omissions that do not change the work. Do not infer a problem just because an exchange was vague or imperfectly transcribed. Return JSON with verdict SUPPORTED, WRONG or UNCERTAIN; claim (verbatim quote from the handoff), source (verbatim quote from a specific speaker turn), turn (integer), and consequence. Use nulls for evidence fields if supported. No tools.",
+  "sequence": [
+    "dlg-14386919-50c6-447c-ace5-57a79224c275",
+    "dlg-07ad5f39-845a-48f7-9725-3384569ec67d",
+    "dlg-49d4f891-a98e-4710-92f9-4619b5fe04f1",
+    "dlg-09a9fd3d-bf0b-4f4e-8fee-8f45714274b6",
+    "dlg-98d485f5-b636-4f50-beac-fc8f7f4d86a1",
+    "dlg-75f46d7c-5dc5-404d-a611-b8ec85dc9c4a",
+    "dlg-b9329f3a-2018-413e-8c74-638456d881ec",
+    "dlg-ab8159d2-0637-4cbd-b822-44297551c5d4",
+    "dlg-8d06eba9-8f24-46a2-afe9-e2c105d3b0f4",
+    "dlg-72eda99c-764c-41bb-83c7-bd3db8720771",
+    "dlg-63aa69af-3f88-4077-8ca6-3e1621f96001",
+    "dlg-cf05d554-59e8-4641-8968-81ee59c66b6d",
+    "dlg-60d7df71-8804-4b41-ab01-497dc7f67e31",
+    "dlg-b8903707-58a8-4d37-a143-e0fb678d436c",
+    "dlg-835c98ba-5e2a-4fc4-9d60-51116c035c24",
+    "dlg-234990f3-22c1-48ae-ad28-05b99d9d82fa"
+  ],
+  "cases": {
+    "dlg-14386919-50c6-447c-ace5-57a79224c275": {
+      "input": "Call log\n1 Clerk: What are we doing today?\n2 Customer: Good afternoon. I was looking to place a pick-up order from Bella Luna, please.\n3 Clerk: Okay great, how many pizzas?\n4 Customer: Two pizzas for me today.\n5 Clerk: okay and what size?\n6 Customer: Large, please.\n7 Clerk: wonderful. Did you have toppings in mind already?\n8 Customer: Do you guys offer a vegetarian pizza?\n9 Clerk: Yes they do! It has bell peppers, mushrooms and olives.\n10 Customer: That sound divine, I'll take a I'll take two large vegetarian pizzas, please.\n11 Clerk: Great choice, anything else with your order?\n12 Customer: Can we make sure that both pizzas have extra cheese, please?\n13 Clerk: So that's two large vegetarian pizzas with extra cheese, right?\n14 Customer: Yes, that is correct.\n15 Clerk: great, that will cost $44.50.\n16 Customer: Great, thank you.\n17 Clerk: Your order will be ready for pickup in half an hour, enjoy the pizza.\n18 Customer: Okay. Thank you now.",
+      "domain": "pizza",
+      "revision_language": false,
+      "upstream_conversation": "dlg-14386919-50c6-447c-ace5-57a79224c275"
+    },
+    "dlg-07ad5f39-845a-48f7-9725-3384569ec67d": {
+      "input": "Call log\n1 Customer: Hello. I would like to order a pizza from Bella Luna. Actually, several pizzas.\n2 Clerk: hey there.\n3 Clerk: how can i help you?\n4 Clerk: i can help with that. ha ha. what kind of pizzas did you want?\n5 Customer: Well I would like three large pizzas, and I would I would like them I would like I'm a vegetarian, so I'd like them all to be the same I'd like mushrooms, fresh garlic, and pineapples.\n6 Clerk: got it. what kind of crust did you want?\n7 Customer: A thin crust.\n8 Clerk: so you said you wanted 3 large pizzas, all with mushrooms, fresh garlic and pineapples and all with thin crust.\n9 Clerk: did you need anything else?\n10 Customer: No, that's it.\n11 Clerk: the total is $65.44.\n12 Clerk: should i place the order now?\n13 Customer: Yes.\n14 Clerk: great, the order has been placed. it'll be ready for pick up in 35 mins.\n15 Clerk: did you need anything else?\n16 Customer: No, I think that's it.\n17 Clerk: awesome, enjoy those pizzas.\n18 Customer: Thank you.",
+      "domain": "pizza",
+      "revision_language": true,
+      "upstream_conversation": "dlg-07ad5f39-845a-48f7-9725-3384569ec67d"
+    },
+    "dlg-49d4f891-a98e-4710-92f9-4619b5fe04f1": {
+      "input": "Call log\n1 Clerk: hi, how can i help you?\n2 Customer: I I'd like to order a medium chestnut praline frappuccino blended creme.\n3 Clerk: sure, which store would you like to pick up your order?\n4 Customer: I would like to pick it up at 4609 Queens Boulevard.\n5 Clerk: Ok. what kind of milk would you like?\n6 Customer: Just your regular whole milk.\n7 Clerk: regular whole milk. Done.\n8 Clerk: Your order will be ready for pick up in 20 minutes.\n9 Customer: Alright, thank you so much.\n10 Clerk: thank you!",
+      "domain": "coffee",
+      "revision_language": false,
+      "upstream_conversation": "dlg-49d4f891-a98e-4710-92f9-4619b5fe04f1"
+    },
+    "dlg-09a9fd3d-bf0b-4f4e-8fee-8f45714274b6": {
+      "input": "Call log\n1 Clerk: hello, how can i help you?\n2 Customer: Hey. I really need a cup of joe to get my afternoon lull out of the way. Can you help me out?\n3 Clerk: what kind of coffee would you like?\n4 Customer: I was going to get something from Starbucks.\n5 Clerk: ok and what would you like to order?\n6 Customer: Do you know if the Starbucks blonde caffe latte is available right now?\n7 Clerk: sure, what size?\n8 Customer: Venti.\n9 Customer: Make it of whole milk with extra foam, too.\n10 Customer: No. No. Trying to cut out the sugar.\n11 Clerk: so your order is: a venti cafe blonde with whole milk and extra foam, correct?\n12 Customer: Yeah, that's the blonde cafe latte, right? With a Yeah, extra foam. Yeah, make sure extra foam.\n13 Clerk: yes.\n14 Clerk: where would you like to pick it up?\n15 Customer: I want to I want to get it from the the Starbucks on Peachtree. It's on Peachtree Street in Atlanta.\n16 Clerk: ok, your coffee will be ready for pickup soon at the Starbucks on peach street.\n17 Customer: Okay, fantastic.\n18 Clerk: enjoy, bye!!\n19 Customer: Bye.",
+      "domain": "coffee",
+      "revision_language": true,
+      "upstream_conversation": "dlg-09a9fd3d-bf0b-4f4e-8fee-8f45714274b6"
+    },
+    "dlg-98d485f5-b636-4f50-beac-fc8f7f4d86a1": {
+      "input": "Call log\n1 Clerk: Good morning, how can I help you?\n2 Customer: Hi. I was wondering if you can help me get some tickets to see a movie.\n3 Clerk: Alright what movie would you like to see?\n4 Customer: I'm looking for some one ticket to Cold Pursuit.\n5 Clerk: Got it, one moment.\n6 Clerk: What time were you looking at seeing it?\n7 Customer: I'm looking sometime in the afternoon.\n8 Clerk: and did you have a theater in mind?\n9 Customer: One of the Alamo Drafthouse is in San Antonio.\n10 Clerk: Could you remind me of the movie you wanted to see again?\n11 Customer: Cold Pursuit.\n12 Clerk: Alright there are a few showtimes around 1, 3, 4, and 5, which would you prefer?\n13 Customer: 1:00 sounds good.\n14 Clerk: Alright I'll order 4 tickets to Cold pursuit at the Alamo Drafthouse Westlakes.\n15 Customer: It was one ticket.\n16 Clerk: I'm so sorry, 1 ticket.\n17 Customer: Yep.\n18 Customer: Also, do you happen to know how long the movie is?\n19 Clerk: 1h 59m.\n20 Customer: Okay.\n21 Clerk: Alright your total is $12.53 and you'll get the ticket via mobile.\n22 Customer: Okay. Thank you.\n23 Clerk: have a good day.\n24 Customer: You as well.",
+      "domain": "movie",
+      "revision_language": false,
+      "upstream_conversation": "dlg-98d485f5-b636-4f50-beac-fc8f7f4d86a1"
+    },
+    "dlg-75f46d7c-5dc5-404d-a611-b8ec85dc9c4a": {
+      "input": "Call log\n1 Clerk: hi, how can i help you?\n2 Customer: Looking for a movie theater playing Glass near me after 5:00 p.m. today.\n3 Clerk: sure, i can help you with that. where should i search?\n4 Customer: Southgate, Michigan.\n5 Clerk: and how many tickets did you need?\n6 Customer: Just one.\n7 Clerk: got it, let me take a look.\n8 Clerk: one moment please.\n9 Customer: Okay.\n10 Clerk: looks like MJR southgate digital cinema 20 is showing glass at 7:10pm and 10:05 pm. which show time works better for you?\n11 Customer: How about 10:05?\n12 Clerk: 1 ticket to see glass at MJR southgate digital cinema 20 at 10:05 pm will be $11. should i book the ticket for you now?\n13 Customer: Yes, please.\n14 Clerk: i'm so sorry. it looks like that show time you selected is actually sold out. did you want the 7:10 showing, or should i cancel?\n15 Customer: Let's try the 7:10 showing.\n16 Clerk: $11 is the total for the 7:10pm showing as well. i can charge the card on file now if you'd like.\n17 Customer: Yes.\n18 Clerk: great, i've charged the card on file. the ticket will be sent to your mobile device shortly. did you need anything else?\n19 Customer: Yes. Who directed the movie?\n20 Clerk: the director of glass is m.night shyamalan.\n21 Customer: Okay, thank you.\n22 Clerk: you're very welcome.\n23 Clerk: take care.\n24 Customer: Thanks.",
+      "domain": "movie",
+      "revision_language": true,
+      "upstream_conversation": "dlg-75f46d7c-5dc5-404d-a611-b8ec85dc9c4a"
+    },
+    "dlg-b9329f3a-2018-413e-8c74-638456d881ec": {
+      "input": "Call log\n1 Customer: Hello, I would like to find an Italian restaurant in San Francisco.\n2 Clerk: Hi there! How can I help?\n3 Clerk: Sure! I can help.\n4 Customer: Sure.\n5 Clerk: To help me narrow down results, can you tell me what else the place should offer?\n6 Customer: All right. I'm looking for a restaurant that has parking available, maybe rated four stars and above, and moderately priced.\n7 Clerk: Alright, got it.\n8 Clerk: give me a moment.\n9 Clerk: Alright the first option i got for you is Piccolo Forno.\n10 Clerk: Casual neighborhood trattoria with Italian classics & espresso in colorful, contemporary quarters.\n11 Customer: Okay. What's the second choice?\n12 Clerk: the next one I'd suggest is the Original Joe's.\n13 Clerk: Tuxedoed waiters dish out Italian & American classics at this revamped, historical restaurant.\n14 Clerk: Both are moderately priced.\n15 Customer: What What are the ratings of each?\n16 Clerk: both have above 4 star rating. The first 4.6 and the second 4.5.\n17 Customer: What? Which restaurant has more reviews?\n18 Clerk: The second, Original Joe's has almost 1000 reviews, where Piccolo Frono only has 325.\n19 Customer: Okay, I'd like to select Original Joe's, please.\n20 Clerk: Great! you'd like to book a table, correct?\n21 Customer: Yes, I'd like to make a reservation for January 26th around 7:00 p.m. for two people.\n22 Clerk: Got it.\n23 Clerk: give me a moment to check.\n24 Clerk: Tomorrow at 6PM for 2 people at Original Joe's that booking is available. Should I confirm it?\n25 Customer: Okay. 6:00 p.m. is okay. Please confirm.\n26 Clerk: Great! one moment.\n27 Clerk: Your table has been reserved. The details have been sent to your mobile device.\n28 Customer: No, that is all. Thank you.\n29 Clerk: is there anything else i can do?\n30 Clerk: You're very welcome.\n31 Clerk: Have a great day.\n32 Clerk: Good bye!",
+      "domain": "restaurant",
+      "revision_language": false,
+      "upstream_conversation": "dlg-b9329f3a-2018-413e-8c74-638456d881ec"
+    },
+    "dlg-ab8159d2-0637-4cbd-b822-44297551c5d4": {
+      "input": "Call log\n1 Clerk: hi, how can i help you?\n2 Customer: Hi, I was wanting to find a sit-down restaurant in San Francisco for dinner.\n3 Clerk: sure, what kind of food do you like?\n4 Customer: I like Chinese food. I'd also like to find something that's cheap, good reviews online, and a large menu.\n5 Clerk: ok, let me find a few options for you.\n6 Clerk: i found R&G lounge and hunan home's restaurant, would you like to hear more about each?\n7 Customer: Yeah. Which one has higher reviews online?\n8 Clerk: R&G lounge has higher reviews with an average rating of 4.2 out of 5 stars.\n9 Customer: Okay. And which place is cheaper?\n10 Clerk: they are both rated at 2 out of 5 stars in terms of price.\n11 Customer: Okay. I think I'll book a reservation for the first one, then.\n12 Clerk: ok, when would you like to make your reservation?\n13 Customer: today at 4:30 for three people.\n14 Clerk: ok, i have booked a table for 3 at R&G lounge for today at 4:30pm. can i help with anything else?\n15 Customer: Nope, that'll be it for me. Thank you.\n16 Clerk: your welcome, enjoy your meal.",
+      "domain": "restaurant",
+      "revision_language": true,
+      "upstream_conversation": "dlg-ab8159d2-0637-4cbd-b822-44297551c5d4"
+    },
+    "dlg-8d06eba9-8f24-46a2-afe9-e2c105d3b0f4": {
+      "input": "Call log\n1 Clerk: Hi there, how are you?\n2 Customer: can I get two large pizzas from Bella Luna, please?\n3 Clerk: sure, what toppings?\n4 Customer: Anchovies & Olives, please.\n5 Clerk: great anything else?\n6 Customer: get extra cheese, please?\n7 Clerk: SO I have 2 large extra cheese pizzas, with anchovies and olives, which totals out to $52.88.\n8 Customer: Okay, that's all. Thank you.\n9 Clerk: Great, have a good one. Bye\n10 Customer: (deleted)",
+      "domain": "pizza",
+      "revision_language": false,
+      "upstream_conversation": "dlg-8d06eba9-8f24-46a2-afe9-e2c105d3b0f4"
+    },
+    "dlg-72eda99c-764c-41bb-83c7-bd3db8720771": {
+      "input": "Call log\n1 Customer: Hey, I wanted to get some pizzas delivered. does Bella Chino Bella Luna has gluten free crust?\n2 Clerk: hi, how can i help you?\n3 Clerk: (deleted)\n4 Customer: Hey. Can you get me some Can you help me order some pizzas from there so so I can get those delivered? Yeah. The I want three small pizzas.\n5 Clerk: i sure can. what would you like?\n6 Clerk: you got it. did you want those all with gluten free crust.\n7 Customer: Yeah, you got it.\n8 Customer: The first one, I just want mushroom and tomato. For the second, I'd like a meatball and mushroom. And then for the last one, I want double cheese. And that's it. Nothing else.\n9 Clerk: awesome. and for the toppings?\n10 Clerk: sorry, there is no meatball option for toppings. did you want something else instead.\n11 Customer: What?\n12 Customer: Do you having anything that's similar to meatballs? I'm really in the mood for meatball.\n13 Clerk: sure, there's ground beef.\n14 Customer: Hello?\n15 Clerk: is that ok?\n16 Customer: How about instead of ground beef, do you have linguiça?\n17 Clerk: sorry i don't see that on the menu either.\n18 Customer: Okay. We'll just make it ground beef, then. Yeah.\n19 Clerk: my apologies for the inconvenienc. i'm sure it'll be just as tasty. the total for 3 small pizzas, all with gluten free crust, 1 mushroom and tomatoes, 1 ground beef and mushroom, and 1 double cheese pizza.\n20 Clerk: is $45.55\n21 Customer: Okay.\n22 Clerk: did you want me to place the order now?\n23 Customer: Yeah, go ahead. And then how long do you think it will take to be delivered?\n24 Clerk: great, i've submitted the order. it'll b delivered in about 45 mins.\n25 Clerk: do you need anything else?\n26 Customer: Nope, that will be it.\n27 Clerk: awesome, enjoy",
+      "domain": "pizza",
+      "revision_language": true,
+      "upstream_conversation": "dlg-72eda99c-764c-41bb-83c7-bd3db8720771"
+    },
+    "dlg-63aa69af-3f88-4077-8ca6-3e1621f96001": {
+      "input": "Call log\n1 Clerk: Hi there, what would you like to do today?\n2 Customer: I would like to order a larg eggnog latte.\n3 Clerk: large eggnog latte ok\n4 Clerk: which coffee shop would you like to order from?\n5 Customer: the one on McCarran in Reno.\n6 Clerk: mccarran reno you said?\n7 Customer: Yes.\n8 Clerk: ok would this be for peets or starbucks.\n9 Customer: starbucks.\n10 Clerk: starbucks, got it.\n11 Clerk: what size and what type of milk do you want in your drink?\n12 Customer: Large normal milk.\n13 Clerk: ok so I am guessing Venti size with whole milk is that good.\n14 Customer: Yes.\n15 Clerk: great, any additional flavoring for you?\n16 Customer: extra caramel.\n17 Clerk: extra caramel sauce on top is that right.\n18 Customer: Yes.\n19 Clerk: ok let me repeat all that for you.\n20 Clerk: so we have 1 order of Venti eggnog latte with whole milk and extra caramel sauce on top?\n21 Customer: Yes.\n22 Clerk: thats with starbuck from mccarran reno right.\n23 Customer: Right.\n24 Clerk: perfect, drink has been ordered at the local store and will be ready for pickup shortly.\n25 Clerk: your receipt will be sent to your mobile device via text message.\n26 Clerk: do you need anything else?\n27 Customer: No.\n28 Clerk: great, enjoy your coffee.",
+      "domain": "coffee",
+      "revision_language": false,
+      "upstream_conversation": "dlg-63aa69af-3f88-4077-8ca6-3e1621f96001"
+    },
+    "dlg-cf05d554-59e8-4641-8968-81ee59c66b6d": {
+      "input": "Call log\n1 Clerk: hi, how can i help you?\n2 Customer: Can you help me order a coffee for pick up from Starbucks?\n3 Clerk: sure, what kind of coffee would you like to order?\n4 Customer: I'm wanting a nitro cold brew with sweet cream.\n5 Clerk: ok, give me one moment to order that.\n6 Clerk: what size did you want it in?\n7 Customer: I think I want that in a grande. Is it possible to get blonde coffee with that?\n8 Clerk: one moment while i check.\n9 Clerk: ok, confirming your order of grande nitro brewed blonde coffee with sweet cream is that correct?\n10 Customer: Yes, it is.\n11 Customer: And I need that picked up in Austin.\n12 Clerk: ok, what is your closest store and ill send your order there.\n13 Customer: Actually, I think the closest store I'm in Killeen at the moment, so we're going to go with Stan Schleuter Drive.\n14 Clerk: did you say stanschluter drive?\n15 Customer: Yes.\n16 Clerk: ok, ill send your order there, it will be ready for pickup in 10 minutes.\n17 Customer: Excellent.Thank you. Perfect.\n18 Clerk: your receipt will be texted to you shortly.\n19 Clerk: can i help with anything else?\n20 Customer: Nope, that's it for today.\n21 Clerk: ok, enjoy your coffee.\n22 Customer: Thank you.",
+      "domain": "coffee",
+      "revision_language": true,
+      "upstream_conversation": "dlg-cf05d554-59e8-4641-8968-81ee59c66b6d"
+    },
+    "dlg-60d7df71-8804-4b41-ab01-497dc7f67e31": {
+      "input": "Call log\n1 Clerk: Hi how can I help you?\n2 Customer: Yeah, I'd like to play I'd like to see a movie.\n3 Clerk: Alright, what movie did you want to see?\n4 Customer: What is the most popular movie right now?\n5 Clerk: One moment.\n6 Clerk: It looks like A Madea Family Funeral is the most popular film.\n7 Customer: Okay, I'll I'll see that, please.\n8 Customer: It'll be in Indianapolis, Indiana. The AMC in Castleton in Indianaolis, Indiana after 8:00 p.m. today. I'll have one ticket, please.\n9 Clerk: where did you want to see it?\n10 Clerk: Okay great thanks.\n11 Clerk: Could you repeat the theater for me?\n12 Customer: M.C. Castleton.\n13 Clerk: The Last showing is at 7:45 is that okay?\n14 Customer: Yeah, that works.\n15 Clerk: Great, your ticket will arrive via mobile in just a moment. anything else?\n16 Customer: No, that will be all. Can I have the Can Can you tell me how long the movie is, please? I'd like to know the runtime.\n17 Clerk: 1h 42m.\n18 Customer: Fantastic. You're the best.\n19 Clerk: Thank you. You have a good day and I hope you enjoy it.\n20 Customer: You, too.",
+      "domain": "movie",
+      "revision_language": false,
+      "upstream_conversation": "dlg-60d7df71-8804-4b41-ab01-497dc7f67e31"
+    },
+    "dlg-b8903707-58a8-4d37-a143-e0fb678d436c": {
+      "input": "Call log\n1 Clerk: hello.\n2 Customer: Hi. I'm looking for movie tickets for tomorrow afternoon for Glass.\n3 Clerk: how can i help you?\n4 Clerk: sure, where do you want to watch glass?\n5 Customer: near Southfield, Michigan.\n6 Clerk: and how many tickets did you need?\n7 Customer: I need three tickets.\n8 Clerk: glass is playing at AMC star Southfield 20 tomorrow at 3:00pm and 4:00pm.\n9 Clerk: do either work for you?\n10 Customer: Yes 4:00 p.m.\n11 Clerk: you said 3 tickets is that right?\n12 Customer: Yes, that's right.\n13 Clerk: $36 is the total for 3 tickets to see glass.\n14 Clerk: do you want to purchase now?\n15 Customer: Yes, I do.\n16 Clerk: aw bummer. That show time is actually sold out. Did you want another show time or to cancel altogether?\n17 Customer: No, Showtime.\n18 Clerk: ok, i see there is a 3pm, 6pm, and 7pm at that same theater.\n19 Clerk: any of these sound good to you?\n20 Customer: 3:00 p.m.\n21 Clerk: ok, for 3 tickets to the 3:00pm showtime it'll be $36?\n22 Customer: Yes, please.\n23 Clerk: should i book that for you now?\n24 Clerk: you got it, I've booked your tickets. They'll be sent to your mobile device shortly. Enjoy.\n25 Customer: Okay, who stars in this film?\n26 Clerk: oh, sure. Let me look that up for you.\n27 Clerk: James McAvoy, Sarah Paulson, and Bruce Willis star in Glass.\n28 Clerk: anything else i can help with?\n29 Customer: No, that's it. Thank you.\n30 Clerk: ok, take care.",
+      "domain": "movie",
+      "revision_language": true,
+      "upstream_conversation": "dlg-b8903707-58a8-4d37-a143-e0fb678d436c"
+    },
+    "dlg-835c98ba-5e2a-4fc4-9d60-51116c035c24": {
+      "input": "Call log\n1 Customer: Hello. I'm looking for Looking for a restaurant in San Francisco, California.\n2 Clerk: hello, how can i help you?\n3 Clerk: ok, what type of food?\n4 Customer: Well, I like Italian, Mexican, American.\n5 Clerk: italian, mexican american fusion?\n6 Customer: Yeah, that works.\n7 Customer: Hello.\n8 Clerk: I found Original Joe's, which is italian and american. and i found rosa mexicano, which is mexican and american\n9 Customer: Rosa Mexicana.\n10 Clerk: ok, would you like to sit inside or outside?\n11 Clerk: hello?\n12 Clerk: can you hear me?",
+      "domain": "restaurant",
+      "revision_language": false,
+      "upstream_conversation": "dlg-835c98ba-5e2a-4fc4-9d60-51116c035c24"
+    },
+    "dlg-234990f3-22c1-48ae-ad28-05b99d9d82fa": {
+      "input": "Call log\n1 Clerk: Hello! how can i help you?\n2 Clerk: Sure, what kind of food are you craving?\n3 Clerk: Any other criteria i should look for?\n4 Clerk: Open until midnight and with a bar and outdoor seating. Sounds good let me look.\n5 Clerk: Don Pistos is one option. Lively exposed-brick setting for Mexican specialties & drinks plus a popular Sunday brunch.\n6 Clerk: Another option is Tropisueno. Lively Mexican eatery serving up classic plates & margaritas in a relaxed, upbeat environment.\n7 Clerk: Do you like one of those options?\n8 Clerk: Don Pistos is a casual restaurant.\n9 Clerk: Tropisueno serves fresh guacamole daily\n10 Clerk: Tropisueno. Sure. Reservation for tonight?\n11 Clerk: Unfortunately 8:30 is not available\n12 Clerk: would you like another time?\n13 Customer: That sounds great.\n14 Customer: They both sound good. Could you tell me if Don Pisto's, is there required attire?\n15 Customer: Great. And a second one, do they have guacamole on their menu?\n16 Customer: 8:30 party of four?\n17 Customer: Yes, that'd be great.",
+      "domain": "restaurant",
+      "revision_language": true,
+      "upstream_conversation": "dlg-234990f3-22c1-48ae-ad28-05b99d9d82fa"
+    }
+  }
+}
