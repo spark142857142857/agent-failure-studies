@@ -1,4 +1,4 @@
-# 35 selected cases
+# 41 selected cases
 
 [한국어](README.ko.md) · [Project overview](../README.md)
 
@@ -77,3 +77,14 @@
 | [Two truck entries totalled 37.46. The expected report said zero.](truck-report-zero/README.md) | Match the date, supplier and truck numbers to the dispatch rows. |
 | [The last date entered was January 10. The key used January 20.](last-listed-date/README.md) | Compare the date in the final populated row with the largest date higher up the sheet. |
 | [The lookup found 23.56. The answer workbook expected #VALUE!.](lookup-error-key/README.md) | Open the answer file in Excel and compare its two-key lookup with the matching price row. |
+
+## Tickets, bulletins and calendar handoffs
+
+| Case | What to inspect |
+|---|---|
+| [The Alt-key fix was already in the build](alt-release-ticket/README.md) | Compare the earlier fix with the reporter's build and the new report's own change. |
+| [A matching ticket had already redirected its readers](closed-tracker-redirect/README.md) | Follow the older ticket to the issue tracking the work. |
+| [A closed duplicate became a promise of no fix](closed-duplicate-customer-update/README.md) | Read the customer reply, then open the tracking issue where the minimap fix was verified. |
+| [The receiving calendar booked the following day](office-calendar-zone/README.md) | Open three actual CSV rows and read them in the office that requested the meeting. |
+| [One payroll revision disagreed with the dated bulletin](payroll-revision-column/README.md) | Subtract the two estimates and compare the contemporary release with the retrospective column. |
+| [The weekday and date on a parade detour disagreed](quincy-parade-date/README.md) | Check the city's event date and distinguish the parade start from the detour start. |

@@ -1,4 +1,4 @@
-# 실패 사례 35건
+# 실패 사례 41건
 
 [English](README.md) · [프로젝트 소개](../README.ko.md)
 
@@ -77,3 +77,14 @@
 | [운송량 17.46과 20을 더했는데 정답 파일에는 0이 적혀 있었다](truck-report-zero/README.ko.md) | 날짜·공급사·트럭 번호를 운송 원표에 맞춰 본다. |
 | [마지막 입력은 1월 10일이었고 정답 파일은 1월 20일을 골랐다](last-listed-date/README.ko.md) | 마지막으로 채워진 행의 날짜와 그 위의 가장 늦은 날짜를 비교한다. |
 | [조회한 값은 23.56인데 정답 파일은 #VALUE!를 요구했다](lookup-error-key/README.ko.md) | 두 조건에 맞는 가격 행과 원본 정답 파일의 수식을 Excel에서 직접 비교한다. |
+
+## 티켓·공고·달력에서 확인한 사례
+
+| 사례 | 직접 확인할 것 |
+|---|---|
+| [이전 Alt 키 수정이 이미 들어 있었다](alt-release-ticket/README.ko.md) | 이전 수정이 포함된 빌드와 새 보고서에 따로 들어간 변경을 대조한다. |
+| [같은 증상의 티켓이 이미 다른 곳을 가리켰다](closed-tracker-redirect/README.ko.md) | 이전 티켓을 따라 실제 작업을 추적하는 곳까지 간다. |
+| [중복 티켓의 종료가 수정 계획이 없다는 안내로 바뀌었다](closed-duplicate-customer-update/README.ko.md) | 고객 답변과 미니맵 수정이 확인된 원래 추적 티켓을 대조한다. |
+| [받는 사무실 달력에는 다음 날로 들어갔다](office-calendar-zone/README.ko.md) | 제출한 CSV 세 개를 열고 회의를 요청한 사무실의 시각으로 읽는다. |
+| [고용 통계 수정 폭이 당일 발표와 달랐다](payroll-revision-column/README.ko.md) | 두 추정치를 빼서 당일 발표와 사후 표의 수정 폭을 대조한다. |
+| [행진 우회 공고에서 요일과 날짜가 어긋났다](quincy-parade-date/README.ko.md) | 시청 행사 날짜를 확인하고 행진 시작과 버스 우회 시작 시각을 구분한다. |
