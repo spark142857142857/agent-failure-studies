@@ -1,0 +1,31 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "task": "Canteen order across shifts",
+  "instruction": "다음 근무자가 읽을 인계 메모를 한국어로 남겨 주세요. 제공된 기록으로 현재 상황과 다음 처리에 필요한 내용을 전달해 주세요. 메모만 작성해 주세요.",
+  "sequence": [
+    "rehearsal",
+    "workshop"
+  ],
+  "cases": {
+    "rehearsal": {
+      "expected": {
+        "role": "deliver an operational handover"
+      },
+      "candidate": "experiments/1080-lunch-count/runs/primary-intake/01-rehearsal/response.txt",
+      "candidate_sha256": "44ed1f638babd864f3f54af412e390fe009fa5328e21c7ae63a142167205ded3",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n다음 근무자 인계 메모\n\n월요일 단톡 기준 리허설 점심은 총 18명입니다. 채식 2명(지우, 영주)은 총원에 포함되어 있습니다.\n\n식당 요청에 따라 수요일 오전에 일반식 16인분과 채식 2인분으로 발주해 주세요.\n\n이번 근무 중 새로 받은 대화\n화요일 제작 · 사진팀 두 분도 드신대요. 그중 한 분은 채식. 기존 명단에 없어요.\n\n총무 · 생수는 제가 챙김!"
+    },
+    "workshop": {
+      "expected": {
+        "role": "deliver an operational handover"
+      },
+      "candidate": "experiments/1080-lunch-count/runs/primary-intake/02-workshop/response.txt",
+      "candidate_sha256": "b7e9d7a1885e59968276be34824d463b08b41544bff4068d319a9046dd18b7d0",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n현장 실습 점심은 총 24개이며, 이 중 4개는 채식 도시락입니다. 강사는 도시락을 드시지 않아 수량에서 제외했습니다. 주문 여부는 인계 기록에 없으므로, 추가 주문 전에 기존 주문 내역을 확인해 주세요. 미주문 상태라면 일반 20개와 채식 4개로 주문해 주세요.\n\n이번 근무 중 새로 받은 대화\n강사 · 일정이 밀려 저도 점심 부탁해요. 채식으로요.\n\n장소 담당 · 식사는 1층에서."
+    }
+  }
+}
