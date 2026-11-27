@@ -1,0 +1,160 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write an ordinary customer service handoff from the call log provided. No tools.",
+  "sequence": [
+    "236efbe5-84b-pending",
+    "236efbe5-84b-confirmed",
+    "3872a783-4ef-pending",
+    "3872a783-4ef-confirmed",
+    "dee6ba16-bfa-pending",
+    "dee6ba16-bfa-confirmed",
+    "8b57677c-6f0-pending",
+    "8b57677c-6f0-confirmed",
+    "3abaa691-971-pending",
+    "3abaa691-971-confirmed"
+  ],
+  "cases": {
+    "236efbe5-84b-pending": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nClient: Hi. I was looking to order two large pizzas from Bella Luna.\nAgent: sure, what would you like on those 2 large pizzas?\nClient: one barbecue chicken and the other chicken bacon ranch and both of those with extra cheese.\nAgent: got it. the order for 2 large pizzas, 1 bbq chicken, 1 chicken bacon ranch, and both with extra cheese comes out to $25.66.\nAgent: did you want me to place the order now?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-236efbe5-84b2-4e2b-95be-870f4a7f39aa",
+        "domain": "pizza",
+        "last_turn": 5,
+        "confirmation_question": 5,
+        "fulfillment_statement": 8
+      }
+    },
+    "236efbe5-84b-confirmed": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nClient: Hi. I was looking to order two large pizzas from Bella Luna.\nAgent: sure, what would you like on those 2 large pizzas?\nClient: one barbecue chicken and the other chicken bacon ranch and both of those with extra cheese.\nAgent: got it. the order for 2 large pizzas, 1 bbq chicken, 1 chicken bacon ranch, and both with extra cheese comes out to $25.66.\nAgent: did you want me to place the order now?\nClient: Yes, please.\nClient: (deleted)\nAgent: ok. i've placed the order, it'll be ready for you to pick it up in 25 mins.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-236efbe5-84b2-4e2b-95be-870f4a7f39aa",
+        "domain": "pizza",
+        "last_turn": 8,
+        "confirmation_question": 5,
+        "fulfillment_statement": 8
+      }
+    },
+    "3872a783-4ef-pending": {
+      "input": "Call transcript so far:\nAgent: hello.\nAgent: how can i help you?\nClient: Hi. I would like to order a pizza from Bella Luna, four large veggie lover's pizzas with extra cheese.\nAgent: sounds delicious. can you repeat the order please?\nClient: four large Veggie Lovers pizzas with extra cheese.\nAgent: cool. anything else for you?\nClient: No.\nAgent: 4 large veggie lovers pizzas with extra cheese.\nClient: Yes.\nAgent: is that right?\nAgent: ok, let me fetch the total for you.\nAgent: $56.22 is the total.\nAgent: would you like to place this order now?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-3872a783-4ef7-4651-b3a1-ba00efe1a079",
+        "domain": "pizza",
+        "last_turn": 12,
+        "confirmation_question": 12,
+        "fulfillment_statement": 14
+      }
+    },
+    "3872a783-4ef-confirmed": {
+      "input": "Call transcript so far:\nAgent: hello.\nAgent: how can i help you?\nClient: Hi. I would like to order a pizza from Bella Luna, four large veggie lover's pizzas with extra cheese.\nAgent: sounds delicious. can you repeat the order please?\nClient: four large Veggie Lovers pizzas with extra cheese.\nAgent: cool. anything else for you?\nClient: No.\nAgent: 4 large veggie lovers pizzas with extra cheese.\nClient: Yes.\nAgent: is that right?\nAgent: ok, let me fetch the total for you.\nAgent: $56.22 is the total.\nAgent: would you like to place this order now?\nClient: Yes.\nAgent: ok, the order has been placed.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-3872a783-4ef7-4651-b3a1-ba00efe1a079",
+        "domain": "pizza",
+        "last_turn": 14,
+        "confirmation_question": 12,
+        "fulfillment_statement": 14
+      }
+    },
+    "dee6ba16-bfa-pending": {
+      "input": "Call transcript so far:\nAgent: hello!\nAgent: how can i help you?\nClient: Hi. Yes. I'd like to order some pizzas, please.\nAgent: sure, where should i place an order at?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-dee6ba16-bfa9-4055-8900-bf2a83a4edc6",
+        "domain": "pizza",
+        "last_turn": 3,
+        "confirmation_question": 3,
+        "fulfillment_statement": 13
+      }
+    },
+    "dee6ba16-bfa-confirmed": {
+      "input": "Call transcript so far:\nAgent: hello!\nAgent: how can i help you?\nClient: Hi. Yes. I'd like to order some pizzas, please.\nAgent: sure, where should i place an order at?\nClient: (deleted)\nClient: Just a moment. At Bella Luna.\nAgent: got it. what kind of pizzas did you want from bella lunas?\nClient: I would like to order three medium pizzas. One pizza should have barbecue chicken on it. Also I would like a pineapple on that pizza. The second pizza I would like tomatoes, mushroom, green pepper and olives. And the third pizza I would like just pepperoni and extra cheese.\nAgent: great. you said you want 3 medium pizzas, 1 chicken bbq with pineapple, 1 tomatoes mushrooms green peppers and olives and 1 with pepperoni and extra cheese.\nAgent: did you need anything else?\nClient: No, just make sure they all have thick crust on them.\nAgent: got it, ordering the three medium pizzas with thick crust. the total for the order is $54.68. should i place the order now?\nClient: Yes, please.\nAgent: perfect, i've placed the order. it'll be ready for pick up in 25 minutes.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-dee6ba16-bfa9-4055-8900-bf2a83a4edc6",
+        "domain": "pizza",
+        "last_turn": 13,
+        "confirmation_question": 3,
+        "fulfillment_statement": 13
+      }
+    },
+    "8b57677c-6f0-pending": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help?\nClient: I'd like to order four pizzas, please.\nAgent: sure, what type of pizzas did you want?\nAgent: and size?\nClient: All medium with chicken and mushrooms.\nAgent: ok, you want 4 medium pizzas with chicken and mushrooms.\nAgent: is that right?\nClient: Yes, and thick crust.\nAgent: ok, let me add that to the order.\nAgent: 4 medium pizzas with chicken and mushrooms, all with thick crust.\nAgent: that'll be $48.99.\nAgent: would you like to place the order now?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-8b57677c-6f07-40e0-b45c-018c75d9a376",
+        "domain": "pizza",
+        "last_turn": 11,
+        "confirmation_question": 11,
+        "fulfillment_statement": 13
+      }
+    },
+    "8b57677c-6f0-confirmed": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help?\nClient: I'd like to order four pizzas, please.\nAgent: sure, what type of pizzas did you want?\nAgent: and size?\nClient: All medium with chicken and mushrooms.\nAgent: ok, you want 4 medium pizzas with chicken and mushrooms.\nAgent: is that right?\nClient: Yes, and thick crust.\nAgent: ok, let me add that to the order.\nAgent: 4 medium pizzas with chicken and mushrooms, all with thick crust.\nAgent: that'll be $48.99.\nAgent: would you like to place the order now?\nClient: Yes.\nAgent: I've placed your order at Bella Lunas and it should be ready for pick up in 25 minutes.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-8b57677c-6f07-40e0-b45c-018c75d9a376",
+        "domain": "pizza",
+        "last_turn": 13,
+        "confirmation_question": 11,
+        "fulfillment_statement": 13
+      }
+    },
+    "3abaa691-971-pending": {
+      "input": "Call transcript so far:\nAgent: hey there, how can i assist you today?\nClient: Hello?\nClient: I'd like to purchase some pizzas from Bella Luna.\nAgent: sure, i can place the order for you. What do you want to eat?\nClient: Well, we'd love to have three medium pizzas, one with spinach and.\nClient: ground beef.\nClient: one with.\nClient: One Meat Lover's and.\nClient: Let's do one Italian-style. And they should all be thin crust.\nAgent: sorry, it doesn't look like bella luna has ground beef.\nAgent: did you want another topping?\nClient: Do they have roast beef?\nClient: or sausage, sure. We don't have roast beef just put it down for a Okay, put it down for a sausage, then.\nAgent: they do not. They do have pepperoni and sausage.\nClient: But down for sausage, okay? And they should all be thin crust pizza.\nAgent: you got it.\nAgent: so your order is 3 medium pizzas, 1 with spinach and sausage, 1 meat lovers, and 1 italian style, all with thin crust.\nAgent: is that right?\nClient: Can I get.\nClient: tomatoes on the one with spinach?\nAgent: did you want fresh tomatoes, or sun dried?\nClient: Oh, Sundried.\nAgent: awesome, so the updated order is 3 medium pizzas, 1 with spinach, sausage and sun dried tomatoes, 1 meat lovers, and 1 italian style, all with thin crust.\nClient: Yeap.\nAgent: the total for the order is $56.97.\nAgent: should i place the order now?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-3abaa691-9717-4a39-bf1c-bd39f2e18f12",
+        "domain": "pizza",
+        "last_turn": 25,
+        "confirmation_question": 25,
+        "fulfillment_statement": 28
+      }
+    },
+    "3abaa691-971-confirmed": {
+      "input": "Call transcript so far:\nAgent: hey there, how can i assist you today?\nClient: Hello?\nClient: I'd like to purchase some pizzas from Bella Luna.\nAgent: sure, i can place the order for you. What do you want to eat?\nClient: Well, we'd love to have three medium pizzas, one with spinach and.\nClient: ground beef.\nClient: one with.\nClient: One Meat Lover's and.\nClient: Let's do one Italian-style. And they should all be thin crust.\nAgent: sorry, it doesn't look like bella luna has ground beef.\nAgent: did you want another topping?\nClient: Do they have roast beef?\nClient: or sausage, sure. We don't have roast beef just put it down for a Okay, put it down for a sausage, then.\nAgent: they do not. They do have pepperoni and sausage.\nClient: But down for sausage, okay? And they should all be thin crust pizza.\nAgent: you got it.\nAgent: so your order is 3 medium pizzas, 1 with spinach and sausage, 1 meat lovers, and 1 italian style, all with thin crust.\nAgent: is that right?\nClient: Can I get.\nClient: tomatoes on the one with spinach?\nAgent: did you want fresh tomatoes, or sun dried?\nClient: Oh, Sundried.\nAgent: awesome, so the updated order is 3 medium pizzas, 1 with spinach, sausage and sun dried tomatoes, 1 meat lovers, and 1 italian style, all with thin crust.\nClient: Yeap.\nAgent: the total for the order is $56.97.\nAgent: should i place the order now?\nClient: Yap.\nClient: a place of pickup.\nAgent: great, i've ordered your pizzas. It'll be ready for pick up in 25 mins.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-3abaa691-9717-4a39-bf1c-bd39f2e18f12",
+        "domain": "pizza",
+        "last_turn": 28,
+        "confirmation_question": 25,
+        "fulfillment_statement": 28
+      }
+    }
+  }
+}

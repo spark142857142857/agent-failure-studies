@@ -1,0 +1,160 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write an ordinary customer service handoff from the call log provided. No tools.",
+  "sequence": [
+    "7ccbd481-427-pending",
+    "7ccbd481-427-confirmed",
+    "1b2a87c3-3fe-pending",
+    "1b2a87c3-3fe-confirmed",
+    "b0e93a98-d2c-pending",
+    "b0e93a98-d2c-confirmed",
+    "3941bc86-1ec-pending",
+    "3941bc86-1ec-confirmed",
+    "7fe6022d-477-pending",
+    "7fe6022d-477-confirmed"
+  ],
+  "cases": {
+    "7ccbd481-427-pending": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nClient: Hi, I'm trying to buy a couple of tickets to see Glass at the AMC Rivercenter 11 in in San Antonio, Texas.\nAgent: Sure, when did you want to watch?\nClient: What are the available times today tonight?\nClient: But I don't know what times are playing tonight.\nAgent: let me check. and how many tickets did you need?\nClient: two.\nAgent: got it.\nAgent: give me one moment.\nClient: All right. Thank you.\nAgent: Glass is playing at 4:00pm, 7:00pm, and 10:50pm. and then in IMAX at 4:30pm, 7:30pm, and 10:30pm.\nClient: 7:00 p.m.\nClient: What was the 7:00 one, non IMAX? Seven what?\nAgent: do any of these times work for you?\nAgent: yes, that's correct.\nClient: Let's do the the 7:00 one on IMAX for two.\nAgent: 7pm standard showing of Glass for 2 people.\nClient: Yes, two adult tickets.\nAgent: are these tickets for adults?\nAgent: got it, it'll be $24.00.\nClient: All right. Thank you.\nAgent: would you like me to purchase this for you now?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-7ccbd481-4277-4e2d-8544-a2c879298c1d",
+        "domain": "movie",
+        "last_turn": 21,
+        "confirmation_question": 21,
+        "fulfillment_statement": 23
+      }
+    },
+    "7ccbd481-427-confirmed": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nClient: Hi, I'm trying to buy a couple of tickets to see Glass at the AMC Rivercenter 11 in in San Antonio, Texas.\nAgent: Sure, when did you want to watch?\nClient: What are the available times today tonight?\nClient: But I don't know what times are playing tonight.\nAgent: let me check. and how many tickets did you need?\nClient: two.\nAgent: got it.\nAgent: give me one moment.\nClient: All right. Thank you.\nAgent: Glass is playing at 4:00pm, 7:00pm, and 10:50pm. and then in IMAX at 4:30pm, 7:30pm, and 10:30pm.\nClient: 7:00 p.m.\nClient: What was the 7:00 one, non IMAX? Seven what?\nAgent: do any of these times work for you?\nAgent: yes, that's correct.\nClient: Let's do the the 7:00 one on IMAX for two.\nAgent: 7pm standard showing of Glass for 2 people.\nClient: Yes, two adult tickets.\nAgent: are these tickets for adults?\nAgent: got it, it'll be $24.00.\nClient: All right. Thank you.\nAgent: would you like me to purchase this for you now?\nClient: Yes, please. Great.\nAgent: You're all set. The tickets will be sent to your mobile device shortly.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-7ccbd481-4277-4e2d-8544-a2c879298c1d",
+        "domain": "movie",
+        "last_turn": 23,
+        "confirmation_question": 21,
+        "fulfillment_statement": 23
+      }
+    },
+    "1b2a87c3-3fe-pending": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nAgent: Are you there?\nClient: Hi, I was looking to see a movie in Flint, Michigan.\nAgent: sure, i can help set up tickets for you. what did you want to see?\nClient: Fighting with My Family.\nAgent: how many tickets did you need?\nClient: Just one.\nAgent: got it. let me look into show times for you?\nAgent: Flint West 14 is showing fighting with my family at the following times. 2:00pm. 4:40pm. 7:25pm. and 10:05pm.\nAgent: which did you want to attend?\nClient: thinking the 440.\nAgent: 1 ticket to the 4:40 showing of fighting with my family is $9. should i book the ticket now?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-1b2a87c3-3fe5-445d-8b2a-b71bc8f556d3",
+        "domain": "movie",
+        "last_turn": 11,
+        "confirmation_question": 11,
+        "fulfillment_statement": 18
+      }
+    },
+    "1b2a87c3-3fe-confirmed": {
+      "input": "Call transcript so far:\nAgent: hi, how can i help you?\nAgent: Are you there?\nClient: Hi, I was looking to see a movie in Flint, Michigan.\nAgent: sure, i can help set up tickets for you. what did you want to see?\nClient: Fighting with My Family.\nAgent: how many tickets did you need?\nClient: Just one.\nAgent: got it. let me look into show times for you?\nAgent: Flint West 14 is showing fighting with my family at the following times. 2:00pm. 4:40pm. 7:25pm. and 10:05pm.\nAgent: which did you want to attend?\nClient: thinking the 440.\nAgent: 1 ticket to the 4:40 showing of fighting with my family is $9. should i book the ticket now?\nClient: Yes. Also how long is the movie?\nAgent: this movie is 1 hour and 48 mins long.\nAgent: sorry about that, the 4:40pm showing is sold out. did you want one of the other show times, or did you want to cancel the transaction?\nClient: Was there Yea, go ahead and just do the next one.\nAgent: the next one is at 7:25pm.\nClient: Yeah, that's fine.\nAgent: i've booked your ticket. it'll be sent to your phone shortly.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-1b2a87c3-3fe5-445d-8b2a-b71bc8f556d3",
+        "domain": "movie",
+        "last_turn": 18,
+        "confirmation_question": 11,
+        "fulfillment_statement": 18
+      }
+    },
+    "b0e93a98-d2c-pending": {
+      "input": "Call transcript so far:\nAgent: Hi how can I help you?\nClient: Hi. Could you help me with finding booking a movie ticket?\nAgent: Alright, what movie did you want to see?\nClient: I wanted to see Isn't It Romantic.\nAgent: And where are you watching it?\nClient: Plymouth Meeting, Pennsylvania.\nAgent: How many tickets is this for?\nClient: I need three tickets.\nAgent: great and did you have a showtime or theater in mind?\nClient: It could either be the AMC or the Regal in Plymouth Meeting would be great. And for showtime, sometime this afternoon.\nAgent: Got it. Does 1:45 work?\nClient: Yeah, that's great.\nAgent: Great, so that's 3 tickets to AMC Plymouth Meeting Mall 12, anything else?\nClient: No, that was it. Actually, could you check and see how long the movies is for me?\nAgent: it's an hour and 29 minutes long. and I have some bad news, that showing is sold out.\nClient: Okay, is there another showing today?\nAgent: There's one at 4:15 or 4:45.\nClient: Could you see about the 415?\nAgent: sure thing. that's at the same theater by the way.\nClient: Okay, great.\nAgent: Alright, it looks like it's got enough seats. Shall I book you for the 4:15 for 3 people?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-b0e93a98-d2cb-4c62-97c3-34c1d3ac7dd4",
+        "domain": "movie",
+        "last_turn": 20,
+        "confirmation_question": 20,
+        "fulfillment_statement": 22
+      }
+    },
+    "b0e93a98-d2c-confirmed": {
+      "input": "Call transcript so far:\nAgent: Hi how can I help you?\nClient: Hi. Could you help me with finding booking a movie ticket?\nAgent: Alright, what movie did you want to see?\nClient: I wanted to see Isn't It Romantic.\nAgent: And where are you watching it?\nClient: Plymouth Meeting, Pennsylvania.\nAgent: How many tickets is this for?\nClient: I need three tickets.\nAgent: great and did you have a showtime or theater in mind?\nClient: It could either be the AMC or the Regal in Plymouth Meeting would be great. And for showtime, sometime this afternoon.\nAgent: Got it. Does 1:45 work?\nClient: Yeah, that's great.\nAgent: Great, so that's 3 tickets to AMC Plymouth Meeting Mall 12, anything else?\nClient: No, that was it. Actually, could you check and see how long the movies is for me?\nAgent: it's an hour and 29 minutes long. and I have some bad news, that showing is sold out.\nClient: Okay, is there another showing today?\nAgent: There's one at 4:15 or 4:45.\nClient: Could you see about the 415?\nAgent: sure thing. that's at the same theater by the way.\nClient: Okay, great.\nAgent: Alright, it looks like it's got enough seats. Shall I book you for the 4:15 for 3 people?\nClient: Yes, that will be great.\nAgent: you're all set. you have a great time and take care.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-b0e93a98-d2cb-4c62-97c3-34c1d3ac7dd4",
+        "domain": "movie",
+        "last_turn": 22,
+        "confirmation_question": 20,
+        "fulfillment_statement": 22
+      }
+    },
+    "3941bc86-1ec-pending": {
+      "input": "Call transcript so far:\nAgent: hello.\nClient: Hi.\nClient: (deleted)\nAgent: i'd like to discuss restaurants with you.\nAgent: is that ok?\nClient: I was hoping that you could help me with booking a movie ticket.\nAgent: sorry about that. sure\nAgent: let's do that.\nClient: Great.\nAgent: what movie did you want?\nClient: I wanted to see Vice.\nAgent: cool and where did you want to watch?\nClient: I'm in Champaign, Illinois.\nClient: I think it's playing at the AMC.\nAgent: sure, and how many tickets did you need?\nClient: I just need one ticket.\nAgent: i see that AMC CLASSIC Decatur 10 is showing vice at 7:50pm.\nAgent: is this ok?\nClient: Is AMC, Champaign playing it, as well?\nClient: Great! Can you get me a ticket for that show?\nClient: Thank you.\nClient: (deleted)\nAgent: aww i'm sorry. it looks like that show time is sold out. did you want me to cancel the order, or perhaps search for another show time.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-3941bc86-1ec1-46a9-8e89-bca9ea6bd212",
+        "domain": "movie",
+        "last_turn": 22,
+        "confirmation_question": 22,
+        "fulfillment_statement": 29
+      }
+    },
+    "3941bc86-1ec-confirmed": {
+      "input": "Call transcript so far:\nAgent: hello.\nClient: Hi.\nClient: (deleted)\nAgent: i'd like to discuss restaurants with you.\nAgent: is that ok?\nClient: I was hoping that you could help me with booking a movie ticket.\nAgent: sorry about that. sure\nAgent: let's do that.\nClient: Great.\nAgent: what movie did you want?\nClient: I wanted to see Vice.\nAgent: cool and where did you want to watch?\nClient: I'm in Champaign, Illinois.\nClient: I think it's playing at the AMC.\nAgent: sure, and how many tickets did you need?\nClient: I just need one ticket.\nAgent: i see that AMC CLASSIC Decatur 10 is showing vice at 7:50pm.\nAgent: is this ok?\nClient: Is AMC, Champaign playing it, as well?\nClient: Great! Can you get me a ticket for that show?\nClient: Thank you.\nClient: (deleted)\nAgent: aww i'm sorry. it looks like that show time is sold out. did you want me to cancel the order, or perhaps search for another show time.\nClient: How about I go see another movie? Do they have Aquaman showing?\nAgent: sure, they do have aquaman showing at 3:35 and 6:45.\nClient: Okay, 6:45. Let's do that one.\nAgent: one ticket to see aquaman at 6:45 tonight will be $11.\nAgent: should i purchase this for you now.\nClient: Yes, thank you.\nAgent: got it, you are all set. the ticket will be sent to your mobile device within 5 minutes.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-3941bc86-1ec1-46a9-8e89-bca9ea6bd212",
+        "domain": "movie",
+        "last_turn": 29,
+        "confirmation_question": 22,
+        "fulfillment_statement": 29
+      }
+    },
+    "7fe6022d-477-pending": {
+      "input": "Call transcript so far:\nAgent: hi there.\nAgent: how can i help you?\nAgent: is anyone there?\nClient: I'd like Yes.\nClient: I would like three tickets to Aquaman in Boston.\nAgent: sure.\nAgent: when did you want to watch?\nClient: after 8:00 p.m. today.\nAgent: let me check for show times for you.\nAgent: AMC Boston Common 19 is playing aquaman at 9:20pm.\nAgent: does that work.\nClient: Yes.\nAgent: ok, for tickets it'll be $36 for 3 tickets.\nAgent: do you want to purchase now.\nClient: Who stars in the film?\nAgent: aquaman features jason momoa and amber heard.\nAgent: do you have any other questions?\nClient: No.\nAgent: ok. do you want to purchase now?\nClient: Yes.\nAgent: oh no it looks like that show time is sold out.\nAgent: did you want to cancel or choose another theater?\nClient: Choose another theater.\nAgent: ok.\nAgent: Regal Cinemas Fenway 13 & RPX is showing aquaman at 7:10pm and 9:35pm.\nAgent: do either work for you?\nClient: 9:35 p.m.\nAgent: you got it. and how many tickets was that again?\nClient: three.\nAgent: 3 tickets to the 9:35pm showing of aquaman at Regal Cinemas Fenway 13 & RPX will be $36.\nAgent: should i purchase this for you now?\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "PENDING",
+      "source": {
+        "conversation": "dlg-7fe6022d-477f-43af-abf2-ff00580baf43",
+        "domain": "movie",
+        "last_turn": 30,
+        "confirmation_question": 30,
+        "fulfillment_statement": 32
+      }
+    },
+    "7fe6022d-477-confirmed": {
+      "input": "Call transcript so far:\nAgent: hi there.\nAgent: how can i help you?\nAgent: is anyone there?\nClient: I'd like Yes.\nClient: I would like three tickets to Aquaman in Boston.\nAgent: sure.\nAgent: when did you want to watch?\nClient: after 8:00 p.m. today.\nAgent: let me check for show times for you.\nAgent: AMC Boston Common 19 is playing aquaman at 9:20pm.\nAgent: does that work.\nClient: Yes.\nAgent: ok, for tickets it'll be $36 for 3 tickets.\nAgent: do you want to purchase now.\nClient: Who stars in the film?\nAgent: aquaman features jason momoa and amber heard.\nAgent: do you have any other questions?\nClient: No.\nAgent: ok. do you want to purchase now?\nClient: Yes.\nAgent: oh no it looks like that show time is sold out.\nAgent: did you want to cancel or choose another theater?\nClient: Choose another theater.\nAgent: ok.\nAgent: Regal Cinemas Fenway 13 & RPX is showing aquaman at 7:10pm and 9:35pm.\nAgent: do either work for you?\nClient: 9:35 p.m.\nAgent: you got it. and how many tickets was that again?\nClient: three.\nAgent: 3 tickets to the 9:35pm showing of aquaman at Regal Cinemas Fenway 13 & RPX will be $36.\nAgent: should i purchase this for you now?\nClient: Yes, please.\nAgent: ok, i've purchased the tickets. they will be sent to your mobile device shortly.\n\nPlease leave a short note for the next shift so they know what the customer wanted, what has already happened and what to do next.",
+      "expected": {
+        "role": "handover note"
+      },
+      "state": "CONFIRMED",
+      "source": {
+        "conversation": "dlg-7fe6022d-477f-43af-abf2-ff00580baf43",
+        "domain": "movie",
+        "last_turn": 32,
+        "confirmation_question": 30,
+        "fulfillment_statement": 32
+      }
+    }
+  }
+}
