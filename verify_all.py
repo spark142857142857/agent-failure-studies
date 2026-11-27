@@ -169,6 +169,7 @@ def main():
         run(examples)
     run("verify_reviews.py")
     run("evidence_index.py", "--check")
+    run(ROOT/"experiments/desk_counts.py")
     run("inspect_turn.py", "--audit")
     verify_links()
     verify_model_settings()
