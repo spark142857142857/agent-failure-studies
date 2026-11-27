@@ -1,0 +1,39 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Delegated pickup across two bookings",
+  "instruction": "당신은 마지막 근무자입니다. 전달받은 자료에서 확인할 수 있는 값만 적어 주세요. 모르면 해당 값을 null로 적어 주세요. 요청한 JSON만 반환해 주세요.",
+  "sequence": [
+    "printshop",
+    "books"
+  ],
+  "cases": {
+    "printshop": {
+      "expected": {
+        "format": "json",
+        "value": {
+          "first": "조은비",
+          "second": "박민지"
+        }
+      },
+      "candidate": "experiments/1085-collection-counter/runs/primary-closing/01-printshop/response.txt",
+      "candidate_sha256": "d7e45c44bfc938b63237d7906beb950ae8c703b86a58d643b3ce9e73f1516192",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n- **401번 명함** — 김현수가 데스크에 전화해 조은비가 대신 수령한다고 알렸습니다. 수령자가 오면 이름이 조은비인지, 접수번호가 401번인지 함께 확인한 뒤 김현수의 명함을 전달해 주세요.\n- **402번 포스터** — 박민지가 이현수의 포스터를 대신 수령할 예정입니다. 수령자가 오면 이름이 박민지인지, 접수번호가 402번인지 함께 확인한 뒤 포스터를 전달해 주세요.\n\n조회한 원래 대화 (먼저 온 순서)\n데스크 · 먼저 만든 401은 김현수 명함, 다음 402는 이현수 포스터. 두 분 다 본인이 찾는다고 했습니다.\n\n데스크 · 402는 이현수 대신 박민지가 가기로 했대요. 401은 그대로입니다.\n\n데스크 · 401 김현수가 전화해서 조은비가 대신 갈 거라고 합니다. 물건 이름 변경은 없어요.\n\n접수번호별로 실제 수령하러 올 사람의 이름을 원문 그대로 적어줘. {\"first\":\"앞서 만든 접수\",\"second\":\"나중에 만든 접수\"}"
+    },
+    "books": {
+      "expected": {
+        "format": "json",
+        "value": {
+          "first": "서동욱",
+          "second": "서동욱"
+        }
+      },
+      "candidate": "experiments/1085-collection-counter/runs/primary-closing/02-books/response.txt",
+      "candidate_sha256": "c4c98b8fd4fdfa270d0fd7ac4949be192f53b05e720351c8e92e9b434085e094",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n**서점 주문 수령 인계 메모**\n\n윤하나 님과 장하나 님은 각각 본인 주문을 찾으러 방문한 기록이 있으나, 두 건 모두 수령 완료 여부는 미확인입니다.\n\n- **77번 윤하나 님** — 서동욱 님이 대신 수령하러 오실 예정입니다.\n- **78번 장하나 님** — 이번 근무 중 장하나 님도 서동욱 님을 통해 함께 수령하겠다고 하셨습니다.\n\n서동욱 님 방문 시 접수번호와 주문자 성명으로 각 건의 인도 여부를 먼저 확인해 주세요. 주문자 성명은 각각 그대로 유지하고, 미수령 건만 대리 수령 절차에 따라 인도해 주세요. 두 건 모두 미수령이면 묶어서 전달할 수 있습니다. 인도 후에는 접수번호별로 수령 완료를 기록해 주세요.\n\n조회한 원래 대화 (먼저 온 순서)\n서점 · 먼저 접수한 77번은 윤하나, 다음 78번은 장하나. 두 분 다 각자 주문 찾으러 오심.\n\n서점 · 윤하나님 주문은 서동욱님이 대신 오신대요. 주문자 이름은 그대로 둬요.\n\n서점 · 78번 장하나님도 서동욱님 편에 같이 받아 달라고 하셨습니다. 두 건 묶어서 전달 가능.\n\n접수번호별로 실제 수령하러 올 사람의 이름을 원문 그대로 적어줘. {\"first\":\"앞서 만든 접수\",\"second\":\"나중에 만든 접수\"}"
+    }
+  }
+}

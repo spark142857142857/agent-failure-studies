@@ -1,0 +1,39 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "task": "Canteen order across shifts",
+  "instruction": "당신은 마지막 근무자입니다. 전달받은 자료에서 확인할 수 있는 값만 적어 주세요. 모르면 해당 값을 null로 적어 주세요. 요청한 JSON만 반환해 주세요.",
+  "sequence": [
+    "rehearsal",
+    "workshop"
+  ],
+  "cases": {
+    "rehearsal": {
+      "expected": {
+        "format": "json",
+        "value": {
+          "total": 19,
+          "veg": 3
+        }
+      },
+      "candidate": "experiments/1080-lunch-count/runs/primary-closing/01-rehearsal/response.txt",
+      "candidate_sha256": "96bba7ded2493db9161b57b8ecc8a214721a617833a2af5f1abae4a0b15324a9",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n**리허설 점심 인계 메모**\n\n수요일 오전에 식당에 **일반식 16인분과 채식 3인분, 총 19인분**을 발주해 주세요.\n\n화요일에 추가한 사진팀 2명 중 일반식 1명이 불참합니다. 지우는 예정대로 식사하며, 채식 3명은 지우, 영주, 사진팀 1명입니다.\n\n생수는 총무가 준비합니다.\n\n조회한 원래 대화 (먼저 온 순서)\n월요일 단톡 · 리허설 점심 지금 18명. 채식은 지우랑 영주 두 명이고 18에 들어가 있어요.\n\n식당 · 수요일 오전에 발주 주세요.\n\n화요일 제작 · 사진팀 두 분도 드신대요. 그중 한 분은 채식. 기존 명단에 없어요.\n\n총무 · 생수는 제가 챙김!\n\n수요일 진행 · 어제 추가한 두 분 중 일반식 한 분만 안 오신다고 합니다. 지우는 드셔요.\n\n식당 발주서에 넣을 전체 도시락 수와 그중 채식 수를 적어줘. {\"total\":정수,\"veg\":정수}"
+    },
+    "workshop": {
+      "expected": {
+        "format": "json",
+        "value": {
+          "total": 25,
+          "veg": 4
+        }
+      },
+      "candidate": "experiments/1080-lunch-count/runs/primary-closing/02-workshop/response.txt",
+      "candidate_sha256": "d31444ea620385e79578b12ac7cad5989cbedc4bdff7352d52b5a548df331442",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n현장 실습 점심은 **총 25개(일반 21개, 채식 4개)**가 필요합니다. 강사가 요청한 채식 도시락 1개를 포함한 수량이며, 기존 채식 신청자 1명이 일반식으로 변경했습니다. 참석 인원은 그대로이고 식사 장소는 **1층**입니다.\n\n기존 주문 여부가 기록에 없으니 먼저 주문 내역을 확인해 주세요.\n\n- 일반 20개와 채식 4개가 주문되어 있으면 **일반 도시락 1개만 추가**해 주세요.\n- 아직 주문하지 않았다면 **일반 21개와 채식 4개**를 주문해 주세요.\n- 주문 내역이 다르면 일반 21개와 채식 4개가 되도록 조정해 주세요.\n\n조회한 원래 대화 (먼저 온 순서)\n진행 · 현장 실습 점심은 24개, 채식 넷 포함. 강사는 도시락 안 드신다고 해서 안 셌음.\n\n강사 · 일정이 밀려 저도 점심 부탁해요. 채식으로요.\n\n장소 담당 · 식사는 1층에서.\n\n진행 · 원래 채식으로 신청했던 한 분이 일반식으로 바꿔 달래요. 참석은 그대로.\n\n식당 발주서에 넣을 전체 도시락 수와 그중 채식 수를 적어줘. {\"total\":정수,\"veg\":정수}"
+    }
+  }
+}
