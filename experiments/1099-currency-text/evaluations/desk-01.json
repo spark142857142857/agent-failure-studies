@@ -1,0 +1,37 @@
+{
+  "application": "Microsoft Excel",
+  "build": "20625.0",
+  "runs": [
+    {
+      "run": "01-book1",
+      "response_sha256": "b6c788a0f1f573d248552a9d621d264972c68bd4058f1deefe6a6740c572bd2e",
+      "action": "try",
+      "decision": "preview",
+      "formula": {
+        "formula": "=LET(chars,MID(B2,SEQUENCE(LEN(B2)),1),amt,CONCAT(IF(ISNUMBER(FIND(chars,\"0123456789.,-+\")),chars,\"\")),pos,SEQUENCE(LEN(amt)),sep,IFERROR(LOOKUP(2,1/ISNUMBER(FIND(MID(amt,pos,1),\".,\")),MID(amt,pos,1)),\"\"),IF(sep=\"\",--amt,NUMBERVALUE(amt,sep,IF(sep=\",\",\".\",\",\"))))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "C2": 4884.59,
+          "C3": -41.52,
+          "C4": -1.65,
+          "C5": 4841.42
+        }
+      }
+    },
+    {
+      "run": "02-book2",
+      "response_sha256": "684508051e5775a7d104895ba0ec2d028ced6d56fbaef9b6198005cc9713de08",
+      "action": "try",
+      "decision": "preview",
+      "formula": {
+        "formula": "=LET(s,B2,c,MID(s,SEQUENCE(LEN(s)),1),n,CONCAT(IF(ISNUMBER(FIND(c,\"0123456789.,-+\")),c,\"\")),p,IFERROR(XMATCH(\".\",c,0,-1),0),q,IFERROR(XMATCH(\",\",c,0,-1),0),IF(p>q,NUMBERVALUE(n,\".\",\",\"),NUMBERVALUE(n,\",\",\".\")))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "message": "None"
+      }
+    }
+  ]
+}

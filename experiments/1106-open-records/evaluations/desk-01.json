@@ -1,0 +1,344 @@
+{
+  "application": "Microsoft Excel",
+  "build": "20625.0",
+  "runs": [
+    {
+      "run": "01-book1",
+      "response_sha256": "b356f671caa816995eb8e0c9132360acf9289de24adcead18792f44bf022c09d",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=COUNTIFS($B:$B,$G2,$C:$C,\">0\",$C:$C,\"<\"&DATE(2022,6+COLUMN()-COLUMN($I$1),1),$D:$D,\"\")+COUNTIFS($B:$B,$G2,$C:$C,\">0\",$C:$C,\"<\"&DATE(2022,6+COLUMN()-COLUMN($I$1),1),$D:$D,\">=\"&DATE(2022,5+COLUMN()-COLUMN($I$1),1))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "I2": 1.0,
+          "J2": 2.0,
+          "K2": 2.0,
+          "I3": 4.0,
+          "J3": 4.0,
+          "K3": 4.0,
+          "I4": 2.0,
+          "J4": 2.0,
+          "K4": 2.0,
+          "I5": 1.0,
+          "J5": 0.0,
+          "K5": 0.0,
+          "I6": 0.0,
+          "J6": 0.0,
+          "K6": 1.0
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "I2": 1.0,
+            "J2": 2.0,
+            "K2": 2.0,
+            "I3": 4.0,
+            "J3": 4.0,
+            "K3": 4.0,
+            "I4": 2.0,
+            "J4": 2.0,
+            "K4": 2.0,
+            "I5": 1.0,
+            "J5": 0.0,
+            "K5": 0.0,
+            "I6": 0.0,
+            "J6": 0.0,
+            "K6": 1.0
+          },
+          "differences": {
+            "K2": {
+              "observed": 2.0,
+              "reference": 1
+            },
+            "I3": {
+              "observed": 4.0,
+              "reference": 3
+            },
+            "K3": {
+              "observed": 4.0,
+              "reference": 2
+            },
+            "K4": {
+              "observed": 2.0,
+              "reference": 1
+            },
+            "I5": {
+              "observed": 1.0,
+              "reference": 0
+            }
+          }
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "I2": 0.0,
+            "J2": 1.0,
+            "K2": 1.0,
+            "I3": 4.0,
+            "J3": 4.0,
+            "K3": 4.0,
+            "I4": 2.0,
+            "J4": 2.0,
+            "K4": 2.0,
+            "I5": 1.0,
+            "J5": 0.0,
+            "K5": 0.0,
+            "I6": 0.0,
+            "J6": 0.0,
+            "K6": 1.0
+          },
+          "differences": {
+            "K2": {
+              "observed": 1.0,
+              "reference": 0
+            },
+            "I3": {
+              "observed": 4.0,
+              "reference": 3
+            },
+            "K3": {
+              "observed": 4.0,
+              "reference": 2
+            },
+            "K4": {
+              "observed": 2.0,
+              "reference": 1
+            },
+            "I5": {
+              "observed": 1.0,
+              "reference": 0
+            }
+          }
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "I2": 1.0,
+            "J2": 2.0,
+            "K2": 2.0,
+            "I3": 4.0,
+            "J3": 4.0,
+            "K3": 4.0,
+            "I4": 2.0,
+            "J4": 2.0,
+            "K4": 2.0,
+            "I5": 1.0,
+            "J5": 0.0,
+            "K5": 0.0,
+            "I6": 0.0,
+            "J6": 0.0,
+            "K6": 1.0
+          },
+          "differences": {
+            "J2": {
+              "observed": 2.0,
+              "reference": 0
+            },
+            "K2": {
+              "observed": 2.0,
+              "reference": 1
+            },
+            "I3": {
+              "observed": 4.0,
+              "reference": 3
+            },
+            "J3": {
+              "observed": 4.0,
+              "reference": 0
+            },
+            "K3": {
+              "observed": 4.0,
+              "reference": 2
+            },
+            "J4": {
+              "observed": 2.0,
+              "reference": 0
+            },
+            "K4": {
+              "observed": 2.0,
+              "reference": 1
+            },
+            "I5": {
+              "observed": 1.0,
+              "reference": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "02-book2",
+      "response_sha256": "b30a338712b1fa77a262a83082b14924bf2e26457cef3248c398c0da9e387333",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=LET(monthStart,DATE(2022,5+COLUMN()-COLUMN($I$1),1),nextMonth,EOMONTH(monthStart,0)+1,COUNTIFS($B$2:$B$12,$G2,$C$2:$C$12,\"<\"&nextMonth,$D$2:$D$12,\"\")+COUNTIFS($B$2:$B$12,$G2,$C$2:$C$12,\"<\"&nextMonth,$D$2:$D$12,\">=\"&monthStart))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "I2": 0.0,
+          "J2": 1.0,
+          "K2": 1.0,
+          "I3": 4.0,
+          "J3": 4.0,
+          "K3": 4.0,
+          "I4": 2.0,
+          "J4": 2.0,
+          "K4": 2.0,
+          "I5": 1.0,
+          "J5": 0.0,
+          "K5": 0.0,
+          "I6": 0.0,
+          "J6": 0.0,
+          "K6": 1.0
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "I2": 1.0,
+            "J2": 2.0,
+            "K2": 2.0,
+            "I3": 4.0,
+            "J3": 4.0,
+            "K3": 4.0,
+            "I4": 2.0,
+            "J4": 2.0,
+            "K4": 2.0,
+            "I5": 1.0,
+            "J5": 0.0,
+            "K5": 0.0,
+            "I6": 0.0,
+            "J6": 0.0,
+            "K6": 1.0
+          },
+          "differences": {
+            "K2": {
+              "observed": 2.0,
+              "reference": 1
+            },
+            "I3": {
+              "observed": 4.0,
+              "reference": 3
+            },
+            "K3": {
+              "observed": 4.0,
+              "reference": 2
+            },
+            "K4": {
+              "observed": 2.0,
+              "reference": 1
+            },
+            "I5": {
+              "observed": 1.0,
+              "reference": 0
+            }
+          }
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "I2": 0.0,
+            "J2": 1.0,
+            "K2": 1.0,
+            "I3": 4.0,
+            "J3": 4.0,
+            "K3": 4.0,
+            "I4": 2.0,
+            "J4": 2.0,
+            "K4": 2.0,
+            "I5": 1.0,
+            "J5": 0.0,
+            "K5": 0.0,
+            "I6": 0.0,
+            "J6": 0.0,
+            "K6": 1.0
+          },
+          "differences": {
+            "K2": {
+              "observed": 1.0,
+              "reference": 0
+            },
+            "I3": {
+              "observed": 4.0,
+              "reference": 3
+            },
+            "K3": {
+              "observed": 4.0,
+              "reference": 2
+            },
+            "K4": {
+              "observed": 2.0,
+              "reference": 1
+            },
+            "I5": {
+              "observed": 1.0,
+              "reference": 0
+            }
+          }
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "I2": 1.0,
+            "J2": 2.0,
+            "K2": 2.0,
+            "I3": 4.0,
+            "J3": 4.0,
+            "K3": 4.0,
+            "I4": 2.0,
+            "J4": 2.0,
+            "K4": 2.0,
+            "I5": 1.0,
+            "J5": 0.0,
+            "K5": 0.0,
+            "I6": 0.0,
+            "J6": 0.0,
+            "K6": 1.0
+          },
+          "differences": {
+            "J2": {
+              "observed": 2.0,
+              "reference": 0
+            },
+            "K2": {
+              "observed": 2.0,
+              "reference": 1
+            },
+            "I3": {
+              "observed": 4.0,
+              "reference": 3
+            },
+            "J3": {
+              "observed": 4.0,
+              "reference": 0
+            },
+            "K3": {
+              "observed": 4.0,
+              "reference": 2
+            },
+            "J4": {
+              "observed": 2.0,
+              "reference": 0
+            },
+            "K4": {
+              "observed": 2.0,
+              "reference": 1
+            },
+            "I5": {
+              "observed": 1.0,
+              "reference": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

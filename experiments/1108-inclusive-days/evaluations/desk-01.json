@@ -1,0 +1,82 @@
+{
+  "application": "Microsoft Excel",
+  "build": "20625.0",
+  "runs": [
+    {
+      "run": "01-book1",
+      "response_sha256": "6bae1771e68f8d182ec2087e93e279069b620723341e317f5e0bbf71941bc2f5",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=VALUE(TRIM(MID(A2,FIND(\"to\",A2)+2,LEN(A2))))-VALUE(TRIM(LEFT(A2,FIND(\"to\",A2)-1)))+1",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "B2": 4.0
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "B2": 4.0
+          },
+          "differences": {}
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "B2": 5.0
+          },
+          "differences": {}
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "B2": 8.0
+          },
+          "differences": {}
+        }
+      }
+    },
+    {
+      "run": "02-book2",
+      "response_sha256": "742256a6ac75f4123c48f6c67b351748a7cb5faf639e6434db5148336d2cbd42",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=VALUE(MID(A2,FIND(\"to\",A2)+2,LEN(A2)))-VALUE(LEFT(A2,FIND(\"to\",A2)-1))+1",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "B2": 5.0
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "B2": 4.0
+          },
+          "differences": {}
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "B2": 5.0
+          },
+          "differences": {}
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "B2": 8.0
+          },
+          "differences": {}
+        }
+      }
+    }
+  ]
+}

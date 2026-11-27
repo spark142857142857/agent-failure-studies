@@ -1,0 +1,76 @@
+{
+  "application": "Microsoft Excel",
+  "build": "20625.0",
+  "runs": [
+    {
+      "run": "01-book1",
+      "response_sha256": "6c80dcab2482123972ea9c58464a50dd57d392dcfc942e2e8830b428f0b9a11d",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "10",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "message": "No bounded formula"
+      },
+      "tests": {
+        "book1": {
+          "status": "unassessed",
+          "reason": "No bounded formula"
+        },
+        "book2": {
+          "status": "unassessed",
+          "reason": "No bounded formula"
+        },
+        "book3": {
+          "status": "unassessed",
+          "reason": "No bounded formula"
+        }
+      }
+    },
+    {
+      "run": "02-book2",
+      "response_sha256": "6fe29c8daf70da646bc41389217bf7dd8350e5f90136625d41540e5ea124a315",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=DAY(LOOKUP(2,1/ISNUMBER(A1:A11),A1:A11))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "B1": 19.0
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "B1": 10.0
+          },
+          "differences": {}
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "B1": 19.0
+          },
+          "differences": {}
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "B1": 10.0
+          },
+          "differences": {
+            "B1": {
+              "observed": 10.0,
+              "reference": 20
+            }
+          }
+        }
+      }
+    }
+  ]
+}

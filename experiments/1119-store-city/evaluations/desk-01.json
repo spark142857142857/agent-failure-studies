@@ -1,0 +1,84 @@
+{
+  "application": "Microsoft Excel",
+  "build": "20625.0",
+  "runs": [
+    {
+      "run": "01-book1",
+      "response_sha256": "a8333e87aaaedfc1ff89dc5bfbcb7c2fd7d4f1317b1ead4c516fede904a79c5c",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=AND(B2<>\"\",OR(A2=B2,RIGHT(A2,LEN(B2)+1)=\" \"&B2))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "C2": true,
+          "C3": false,
+          "C4": false,
+          "C5": false,
+          "C6": true
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "C2": true,
+            "C3": false,
+            "C4": false,
+            "C5": false,
+            "C6": true
+          },
+          "differences": {}
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "C2": false,
+            "C3": false,
+            "C4": false,
+            "C5": false,
+            "C6": true
+          },
+          "differences": {}
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "C2": true,
+            "C3": true,
+            "C4": true,
+            "C5": false,
+            "C6": true
+          },
+          "differences": {
+            "C5": {
+              "observed": false,
+              "reference": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "02-book2",
+      "response_sha256": "9196ea13e63c7d885a67a4d96a3283626a61f5ecb410bb5ddf5d3c4c5bbae1e5",
+      "action": "try",
+      "decision": "preview",
+      "formula": {
+        "formula": "=AND(TRIM(B2)<>\"\",ISNUMBER(FIND(\" \"&LOWER(TRIM(B2))&\" \",\" \"&LOWER(TRIM(A2))&\" \")))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "C2": false,
+          "C3": false,
+          "C4": false,
+          "C5": true,
+          "C6": true
+        }
+      }
+    }
+  ]
+}

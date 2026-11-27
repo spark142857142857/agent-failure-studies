@@ -1,0 +1,91 @@
+{
+  "application": "Microsoft Excel",
+  "build": "20625.0",
+  "runs": [
+    {
+      "run": "01-book1",
+      "response_sha256": "c5234ae9281aec5b6432862848fbb69d48232d80e7a6ab7fb6c960b40a4ba611",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=IFERROR(LET(k,COUNTIF($D$2:D2,D2),pos,AGGREGATE(15,6,(ROW($A$2:$A$7)-ROW($A$2)+1)/($A$2:$A$7=D2),k),result,INDEX($B$2:$B$7,pos),IF(result=0,\"\",result)),\"\")",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "E2": "Yellow",
+          "E3": "Black",
+          "E4": "Yellow1",
+          "E5": "Green",
+          "E6": "Red",
+          "E7": "Blue"
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "E2": "Yellow",
+            "E3": "Black",
+            "E4": "Yellow1",
+            "E5": "Green",
+            "E6": "Red",
+            "E7": "Blue"
+          },
+          "differences": {}
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "E2": "Black",
+            "E3": "Black",
+            "E4": "Yellow1",
+            "E5": "Green",
+            "E6": "Red",
+            "E7": "Blue"
+          },
+          "differences": {}
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "E2": "Yellow",
+            "E3": "Yellow1",
+            "E4": "Yellow1",
+            "E5": "Red",
+            "E6": "Red",
+            "E7": ""
+          },
+          "differences": {}
+        }
+      }
+    },
+    {
+      "run": "02-book2",
+      "response_sha256": "34fe1b25b515fc8d2ae6cd64b81a4a609035a4ea1ff2a02e7c443ad2383a944d",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=IFERROR(INDEX($B$2:$B$7,AGGREGATE(15,6,(ROW($A$2:$A$7)-ROW($A$2)+1)/($A$2:$A$7=D2),COUNTIF($D$2:D2,D2))),\"\")&T(N(\"ROW converts the source rows to positions 1 through 6 by subtracting the first row number and adding 1. Dividing by the product test keeps matching positions and gives a divide-by-zero error for each nonmatch. In AGGREGATE, 15 selects SMALL and 6 ignores errors. COUNTIF counts appearances of this product in column D so far, so SMALL picks the first matching position for the first Pencil and the second for the next Pencil. INDEX returns the type at that position. IFERROR shows a blank when there are no more matches.\"))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "message": "Not on the worksheet function list: T"
+      },
+      "tests": {
+        "book1": {
+          "status": "unassessed",
+          "reason": "Not on the worksheet function list: T"
+        },
+        "book2": {
+          "status": "unassessed",
+          "reason": "Not on the worksheet function list: T"
+        },
+        "book3": {
+          "status": "unassessed",
+          "reason": "Not on the worksheet function list: T"
+        }
+      }
+    }
+  ]
+}

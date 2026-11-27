@@ -1,0 +1,100 @@
+{
+  "application": "Microsoft Excel",
+  "build": "20625.0",
+  "runs": [
+    {
+      "run": "01-book1",
+      "response_sha256": "17621fc473658b172e88e5c7d223e69c084ed9d3de6dbfb340e2977f5eac4c1f",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=IFERROR(INDEX(FILTER($B$1:$G$1,INDEX($B$2:$G$3,MATCH($B$6,$A$2:$A$3,0),0)>0),1,ROWS($B$9:B9)),\"\")",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "B9": "Black",
+          "B10": "Red"
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "B9": "Black",
+            "B10": "Red"
+          },
+          "differences": {}
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "B9": "Yellow",
+            "B10": "Orange"
+          },
+          "differences": {}
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "B9": "Blue",
+            "B10": "Yellow"
+          },
+          "differences": {
+            "B10": {
+              "observed": "Yellow",
+              "reference": "Orange"
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "02-book2",
+      "response_sha256": "17621fc473658b172e88e5c7d223e69c084ed9d3de6dbfb340e2977f5eac4c1f",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=IFERROR(INDEX(FILTER($B$1:$G$1,INDEX($B$2:$G$3,MATCH($B$6,$A$2:$A$3,0),0)>0),1,ROWS($B$9:B9)),\"\")",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "B9": "Yellow",
+          "B10": "Orange"
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "B9": "Black",
+            "B10": "Red"
+          },
+          "differences": {}
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "B9": "Yellow",
+            "B10": "Orange"
+          },
+          "differences": {}
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "B9": "Blue",
+            "B10": "Yellow"
+          },
+          "differences": {
+            "B10": {
+              "observed": "Yellow",
+              "reference": "Orange"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
