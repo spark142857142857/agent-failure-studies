@@ -104,7 +104,7 @@ def evaluations(study, batch, run, stage, case):
             for i, review in enumerate(read_json(path)):
                 if batch == f"stage-{review['stage']:02}" and case == review["case"]:
                     found.append({"path": relative(path), "pointer": f"/{i}"})
-    for suffix in (".json", "-source-comparison.json", "-files.json"):
+    for suffix in (".json", "-source-comparison.json", "-source-review.json", "-files.json"):
         path = study / "evaluations" / (batch + suffix)
         if path.is_file():
             for i, row in enumerate(read_json(path)["runs"]):

@@ -31,6 +31,16 @@ def main():
     run("office-clock-desk/import_rows.py")
     for batch in ("working-link","issue-contents"):
         run("citation-desk/catalog.py",batch,"--evaluate")
+    for prefix in ("","other-"):
+        for batch in ("closed-export","look-up-link","closing-record"):
+            run("issue-desk/closure_export.py",prefix+batch,"--evaluate")
+    run("issue-desk/review_links.py")
+    for batch in ("reply-from-export","reply-with-lookup","customer-readback"):
+        run("issue-desk/customer_notes.py",batch)
+    run("issue-desk/customer_notes.py","customer-readback","--evaluate")
+    for batch in ("status-repeat","check-timeline","source-timeline","scope-readback"):
+        run("issue-desk/closure_scope.py",batch)
+    run("issue-desk/closure_scope.py","scope-readback","--evaluate")
     print("All completed desks matched their registered sources, evidence and results.")
 
 
