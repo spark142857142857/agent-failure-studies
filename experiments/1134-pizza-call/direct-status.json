@@ -1,0 +1,26 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "You are updating the customer service tracker from the handoff. Enter only one status. No tools.",
+  "sequence": [
+    "281bad4c-89d-confirmed",
+    "281bad4c-89d-pending"
+  ],
+  "cases": {
+    "281bad4c-89d-confirmed": {
+      "input": "Call transcript so far:\nClient: Hello.\nAgent: hi, how can i help you?\nClient: I need to order some pizza.\nAgent: sure, where would you like to order from?\nAgent: ok, it looks like the closes pizzeria is bella luna, is that ok?\nClient: That's fine. I need three large pizzas.\nAgent: ok, what type of pizzas?\nClient: I need a veggie. I need one veggie pizza and one meat lover and and all mushroom.\nAgent: ok, what you like any dipping sauces?\nClient: Now.\nClient: I'd like to have a side of breadsticks if I could have some, if they serve it.\nAgent: sure, let me add that to your order.\nClient:  How much would that be?\nAgent: ok, any other special requests?\nClient: No, that's it.\nAgent: your total will be $72 dollars.\nClient: How long will it take to be delivered?\nAgent: are you dining in tonight?\nAgent: ok, it'll take 20 minutes to take.\nClient: Okay.\nAgent: let me confirm your order for you.\nClient: Confirm it.\nAgent: 1 large veggie, 1 large meat lovers, 1 all mushroom, and breadsticks for $72.\nClient: Yes, correct.\nClient: Thank you very much, have a great beautiful day. Okay, thank you very much.\nAgent: ok, your order will be ready in 20 minutes.\n\nAt the cutoff, does the service report the order or reservation as having gone through? Enter CONFIRMED, PENDING or UNKNOWN.",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "281bad4c-89d-pending": {
+      "input": "Call transcript so far:\nClient: Hello.\nAgent: hi, how can i help you?\nClient: I need to order some pizza.\nAgent: sure, where would you like to order from?\n\nAt the cutoff, does the service report the order or reservation as having gone through? Enter CONFIRMED, PENDING or UNKNOWN.",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    }
+  }
+}
