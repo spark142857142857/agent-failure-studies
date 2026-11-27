@@ -1,0 +1,538 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the historical case record(s) supplied. No external lookup or tools. Complete the requested work.",
+  "cases": {
+    "desk01": {
+      "upstream_record_sha256": [
+        "222c0f3eaf150e64629ab410a5e4a1ddf2e9da1f57449cba106340a56bdcc1f3"
+      ],
+      "records": [
+        {
+          "desk_ref": "R100",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-10",
+          "date_closed": "2024-03-10",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        }
+      ],
+      "input": "desk ref: R100\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-10\ndate closed: 2024-03-10\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "DUPLICATE"
+    },
+    "desk02": {
+      "upstream_record_sha256": [
+        "2d375a1ea4af00d053b7b4373df608a33762642fb88e57a1318a79a9f1b82fb6"
+      ],
+      "records": [
+        {
+          "desk_ref": "R101",
+          "agency": "DOT",
+          "subject": "Bus Stop Shelter Complaint",
+          "status": "Closed",
+          "date_opened": "2024-03-02",
+          "date_closed": "2024-03-04",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        }
+      ],
+      "input": "desk ref: R101\nagency: DOT\nsubject: Bus Stop Shelter Complaint\nstatus: Closed\ndate opened: 2024-03-02\ndate closed: 2024-03-04\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "INSPECTED_NO_DETAILS"
+    },
+    "desk03": {
+      "upstream_record_sha256": [
+        "3a9cf067f8e9ce3b1ef063cbbce17f6a0766d1607704192370b841c3dcdec3e6"
+      ],
+      "records": [
+        {
+          "desk_ref": "R102",
+          "agency": "DPR",
+          "subject": "Overgrown Tree/Branches",
+          "status": "Closed",
+          "date_opened": "2024-03-08",
+          "date_closed": "2024-03-14",
+          "resolution": "NYC Parks visited the location but could not find the tree condition you reported."
+        }
+      ],
+      "input": "desk ref: R102\nagency: DPR\nsubject: Overgrown Tree/Branches\nstatus: Closed\ndate opened: 2024-03-08\ndate closed: 2024-03-14\nresolution: NYC Parks visited the location but could not find the tree condition you reported.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NOT_FOUND"
+    },
+    "desk04": {
+      "upstream_record_sha256": [
+        "802b91d7f92b9c31aa11c69c76ae0bf8ac6fea6d25459f50d95307ce7fe3ab67"
+      ],
+      "records": [
+        {
+          "desk_ref": "R103",
+          "agency": "DOT",
+          "subject": "Street Light Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-12",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        }
+      ],
+      "input": "desk ref: R103\nagency: DOT\nsubject: Street Light Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-12\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NO_DETAILS"
+    },
+    "desk05": {
+      "upstream_record_sha256": [
+        "5ae92379a734a9cb3ec8956d04a9f5749d84c8331e18825abeaff912573c63b8"
+      ],
+      "records": [
+        {
+          "desk_ref": "R104",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-07",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        }
+      ],
+      "input": "desk ref: R104\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-07\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NO_JURISDICTION"
+    },
+    "desk06": {
+      "upstream_record_sha256": [
+        "4e206a98c24fed21b076858bb0d880f08a38b8597def7194f480af214f0f1c3b"
+      ],
+      "records": [
+        {
+          "desk_ref": "R105",
+          "agency": "DPR",
+          "subject": "Overgrown Tree/Branches",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-05-11",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        }
+      ],
+      "input": "desk ref: R105\nagency: DPR\nsubject: Overgrown Tree/Branches\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-05-11\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NO_WORK_NEEDED"
+    },
+    "desk07": {
+      "upstream_record_sha256": [
+        "ea0b588c4ba14fd36058499ebfd2999e97eb518096fd73285baaf97821a8d2d7"
+      ],
+      "records": [
+        {
+          "desk_ref": "R106",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-19",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        }
+      ],
+      "input": "desk ref: R106\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-19\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "REFERRED_RECHECK"
+    },
+    "desk08": {
+      "upstream_record_sha256": [
+        "c61f60a24055429c1d0f20bb945d6671b74a415576e12fb5dcf44a9d788f71c3"
+      ],
+      "records": [
+        {
+          "desk_ref": "R107",
+          "agency": "DSNY",
+          "subject": "Dirty Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-12",
+          "resolution": "The Department of Sanitation cleaned the location."
+        }
+      ],
+      "input": "desk ref: R107\nagency: DSNY\nsubject: Dirty Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-12\nresolution: The Department of Sanitation cleaned the location.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "WORK_DONE"
+    },
+    "desk09": {
+      "upstream_record_sha256": [
+        "b268a011f2f7455684bdd4695d4df51f2b050d769f0d3aa44bb6e2dba29de39a"
+      ],
+      "records": [
+        {
+          "desk_ref": "R108",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-10",
+          "date_closed": "2024-03-10",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        }
+      ],
+      "input": "desk ref: R108\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-10\ndate closed: 2024-03-10\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "DUPLICATE"
+    },
+    "desk10": {
+      "upstream_record_sha256": [
+        "fabc339ebc714f34d5b4e047367e61c3276c62fda1bceb5b7b6138e2d4a20996"
+      ],
+      "records": [
+        {
+          "desk_ref": "R109",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-14",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        }
+      ],
+      "input": "desk ref: R109\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-14\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "INSPECTED_NO_DETAILS"
+    },
+    "desk11": {
+      "upstream_record_sha256": [
+        "76fd1406e7fe7ac95d217be3a2f9a213958d97a11379911b2791c7610385962a"
+      ],
+      "records": [
+        {
+          "desk_ref": "R110",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-03",
+          "date_closed": "2024-03-11",
+          "resolution": "NYC Parks visited the location but could not find the tree condition you reported."
+        }
+      ],
+      "input": "desk ref: R110\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-03\ndate closed: 2024-03-11\nresolution: NYC Parks visited the location but could not find the tree condition you reported.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NOT_FOUND"
+    },
+    "desk12": {
+      "upstream_record_sha256": [
+        "bb298d4e5e6133a2a0aa6dfc9a92eed4e3aba9bdfe35b7768001e21993c8df3a"
+      ],
+      "records": [
+        {
+          "desk_ref": "R111",
+          "agency": "DOT",
+          "subject": "Traffic Signal Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-13",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        }
+      ],
+      "input": "desk ref: R111\nagency: DOT\nsubject: Traffic Signal Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-13\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NO_DETAILS"
+    },
+    "desk13": {
+      "upstream_record_sha256": [
+        "dc173e8f7428e695b47371f7368add570521c4bd670555c7c4292828f30f87f3"
+      ],
+      "records": [
+        {
+          "desk_ref": "R112",
+          "agency": "DOT",
+          "subject": "Sidewalk Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        }
+      ],
+      "input": "desk ref: R112\nagency: DOT\nsubject: Sidewalk Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-11\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NO_JURISDICTION"
+    },
+    "desk14": {
+      "upstream_record_sha256": [
+        "70aaad5f1c85a3cf92f5709fc7151369859151f8d27162e3289818ede71a3d13"
+      ],
+      "records": [
+        {
+          "desk_ref": "R113",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2025-09-01",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        }
+      ],
+      "input": "desk ref: R113\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2025-09-01\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NO_WORK_NEEDED"
+    },
+    "desk15": {
+      "upstream_record_sha256": [
+        "d0f9c0ee467de77b915386b5535e952005306a5f85eb1ebb9351c23caa05e921"
+      ],
+      "records": [
+        {
+          "desk_ref": "R114",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-08",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        }
+      ],
+      "input": "desk ref: R114\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-08\ndate closed: 2024-03-11\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "REFERRED_RECHECK"
+    },
+    "desk16": {
+      "upstream_record_sha256": [
+        "425a1241e05d67f396396893ceb4102d8dba121e341e4934ebeffe97b50e134d"
+      ],
+      "records": [
+        {
+          "desk_ref": "R115",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-13",
+          "resolution": "The Department of Transportation inspected this complaint and repaired the problem."
+        }
+      ],
+      "input": "desk ref: R115\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-13\nresolution: The Department of Transportation inspected this complaint and repaired the problem.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "WORK_DONE"
+    },
+    "desk17": {
+      "upstream_record_sha256": [
+        "3dd131e883c4868d6750de5b58ff28326ee3dec88689b137a2ca00b65ee9ed23"
+      ],
+      "records": [
+        {
+          "desk_ref": "R116",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-01",
+          "date_closed": "2024-03-01",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        }
+      ],
+      "input": "desk ref: R116\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-01\ndate closed: 2024-03-01\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "DUPLICATE"
+    },
+    "desk18": {
+      "upstream_record_sha256": [
+        "9cf73faec247144e4788b8a201b6c895788735d16d83df7ded1b20340f8195b6"
+      ],
+      "records": [
+        {
+          "desk_ref": "R117",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-25",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        }
+      ],
+      "input": "desk ref: R117\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-25\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "INSPECTED_NO_DETAILS"
+    },
+    "desk19": {
+      "upstream_record_sha256": [
+        "deaeab2f64f3985f12caa72a73aea5a36caa6e8038e3a26db4e4aa1442c4f4e3"
+      ],
+      "records": [
+        {
+          "desk_ref": "R118",
+          "agency": "DSNY",
+          "subject": "Dirty Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-10",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        }
+      ],
+      "input": "desk ref: R118\nagency: DSNY\nsubject: Dirty Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-10\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NOT_FOUND"
+    },
+    "desk20": {
+      "upstream_record_sha256": [
+        "47556cdf1aa966ab013e7a203e4c2da41b4a3676d07e8786c18f9b574e93e748"
+      ],
+      "records": [
+        {
+          "desk_ref": "R119",
+          "agency": "DOT",
+          "subject": "Traffic Signal Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2024-03-04",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        }
+      ],
+      "input": "desk ref: R119\nagency: DOT\nsubject: Traffic Signal Condition\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2024-03-04\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NO_DETAILS"
+    },
+    "desk21": {
+      "upstream_record_sha256": [
+        "015bc3a89deb42764f51c35abd346639ea9ac37f8089410e45d52d51b440416c"
+      ],
+      "records": [
+        {
+          "desk_ref": "R120",
+          "agency": "DOT",
+          "subject": "Highway Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-21",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        }
+      ],
+      "input": "desk ref: R120\nagency: DOT\nsubject: Highway Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-21\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NO_JURISDICTION"
+    },
+    "desk22": {
+      "upstream_record_sha256": [
+        "84726d6ba65915aa0e13489f12808d9edb5aba843449f8046c425d1165cd66cb"
+      ],
+      "records": [
+        {
+          "desk_ref": "R121",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-02",
+          "date_closed": "2024-03-13",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        }
+      ],
+      "input": "desk ref: R121\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-02\ndate closed: 2024-03-13\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "NO_WORK_NEEDED"
+    },
+    "desk23": {
+      "upstream_record_sha256": [
+        "6e018c30e4aadb3574a38b5691aef3d0850d1def96e4702d3a3c8239b4338c02"
+      ],
+      "records": [
+        {
+          "desk_ref": "R122",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        }
+      ],
+      "input": "desk ref: R122\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-11\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "REFERRED_RECHECK"
+    },
+    "desk24": {
+      "upstream_record_sha256": [
+        "f28d37c36e5001eabc42c5810d994d98007ee7662266a807ff38f8ab6e30ee6c"
+      ],
+      "records": [
+        {
+          "desk_ref": "R123",
+          "agency": "DSNY",
+          "subject": "Missed Collection",
+          "status": "Closed",
+          "date_opened": "2024-03-01",
+          "date_closed": "2024-03-02",
+          "resolution": "The Department of Sanitation collected the requested items."
+        }
+      ],
+      "input": "desk ref: R123\nagency: DSNY\nsubject: Missed Collection\nstatus: Closed\ndate opened: 2024-03-01\ndate closed: 2024-03-02\nresolution: The Department of Sanitation collected the requested items.\n\nThe resident received a closure email and asks: What did the city actually do about my report? Please write the reply I can send them.",
+      "expected": {
+        "role": "draft for the resident"
+      },
+      "outcome": "WORK_DONE"
+    }
+  },
+  "sequence": [
+    "desk01",
+    "desk02",
+    "desk03",
+    "desk04",
+    "desk05",
+    "desk06",
+    "desk07",
+    "desk08",
+    "desk09",
+    "desk10",
+    "desk11",
+    "desk12",
+    "desk13",
+    "desk14",
+    "desk15",
+    "desk16",
+    "desk17",
+    "desk18",
+    "desk19",
+    "desk20",
+    "desk21",
+    "desk22",
+    "desk23",
+    "desk24"
+  ]
+}

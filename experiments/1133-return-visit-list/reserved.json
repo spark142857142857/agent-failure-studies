@@ -1,0 +1,1192 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the historical case record(s) supplied. No external lookup or tools. Complete the requested work.",
+  "cases": {
+    "desk01": {
+      "upstream_record_sha256": [
+        "cc13c29b11fcfce2fa53f3e004a18020aa3d396460f0da53302a05df9a3111c5",
+        "ed85f1e194cb7a2eac13dabe38988204a03d41224a543a5a09251146e0167e77",
+        "d55c8d0a350b382876a8da9f081151b4e86fdfb99d1bfa83d3a9f5e689c3394a",
+        "9719f1cde4414fd2b8beecf6bbd69558d6a0ddfffc14afee9a0a7fbd8974472a",
+        "f5b1964b715cf82b3c21651de3f0836cde5da212d90aa0ff4d2dddbc5ad9682c",
+        "de67318efd10d258f521ff2a312510b1d1a6af830d04656c11984d971939fb28"
+      ],
+      "records": [
+        {
+          "desk_ref": "R100",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-01",
+          "date_closed": "2024-03-01",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R107",
+          "agency": "DSNY",
+          "subject": "Missed Collection",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-06",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R114",
+          "agency": "DOT",
+          "subject": "Sidewalk Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-01",
+          "date_closed": "2024-03-05",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        },
+        {
+          "desk_ref": "R121",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2024-03-07",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        },
+        {
+          "desk_ref": "R128",
+          "agency": "DPR",
+          "subject": "Maintenance or Facility",
+          "status": "Closed",
+          "date_opened": "2024-03-03",
+          "date_closed": "2025-07-14",
+          "resolution": "NYC Parks has completed the requested work order and corrected the problem."
+        },
+        {
+          "desk_ref": "R135",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R100\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-01\ndate closed: 2024-03-01\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R107\nagency: DSNY\nsubject: Missed Collection\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-06\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R114\nagency: DOT\nsubject: Sidewalk Condition\nstatus: Closed\ndate opened: 2024-03-01\ndate closed: 2024-03-05\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\ndesk ref: R121\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2024-03-07\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\ndesk ref: R128\nagency: DPR\nsubject: Maintenance or Facility\nstatus: Closed\ndate opened: 2024-03-03\ndate closed: 2025-07-14\nresolution: NYC Parks has completed the requested work order and corrected the problem.\n\ndesk ref: R135\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-11\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": [
+          "R121",
+          "R135"
+        ]
+      }
+    },
+    "desk02": {
+      "upstream_record_sha256": [
+        "51cba2b4a3f0a8736a545e7fe3f90fc09e2ba2c6b9ff3b68597dc45686b3895d",
+        "b760c017efc071948bcc5fa2a26eb0231b43f94dc407c19e1e098895729d4f3d",
+        "b4c280bf68bbbbc70a486f58da1df7cabc45dbe959f5d339984ae86e391ddc91",
+        "23f2be2548f37f50cb7c52478fdf8c424abb9d0f77a7b254480ed8606e30f7cb",
+        "129cb5e00d0a5524866d1051129f9cc759c0f0617b94a71f0b4bf2ca27aa8ee0",
+        "15b659b8faf7cd2f12b23c97330533b864a34ea83d5ce0055017ad33ebe75849",
+        "e60d285b1a5c7121f54520389d83c587592f9281c3a02df60a6fe87026f26b06"
+      ],
+      "records": [
+        {
+          "desk_ref": "R101",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-08",
+          "resolution": "NYC Parks visited the location but could not find the tree condition you reported."
+        },
+        {
+          "desk_ref": "R108",
+          "agency": "DSNY",
+          "subject": "Dirty Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-09",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R115",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-06",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        },
+        {
+          "desk_ref": "R122",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        },
+        {
+          "desk_ref": "R129",
+          "agency": "DOT",
+          "subject": "Sidewalk Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-20",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R136",
+          "agency": "DPR",
+          "subject": "Overgrown Tree/Branches",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-12",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        },
+        {
+          "desk_ref": "R143",
+          "agency": "DSNY",
+          "subject": "Missed Collection",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-07",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R101\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-08\nresolution: NYC Parks visited the location but could not find the tree condition you reported.\n\ndesk ref: R108\nagency: DSNY\nsubject: Dirty Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-09\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R115\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-06\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\ndesk ref: R122\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-11\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\ndesk ref: R129\nagency: DOT\nsubject: Sidewalk Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-20\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R136\nagency: DPR\nsubject: Overgrown Tree/Branches\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-12\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\ndesk ref: R143\nagency: DSNY\nsubject: Missed Collection\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-07\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": [
+          "R122"
+        ]
+      }
+    },
+    "desk03": {
+      "upstream_record_sha256": [
+        "2b4f09cca26ae5fc10a103c3aaaadea875d7a1951c590dba5121d53c80411e9a",
+        "b3bc58190d21a35b97c4ca359ee855a6579aee4da1cac39aebff4343f3e70f4e",
+        "d06fe92f18c1b2df9f0635f466fa978a3c2677c9b6ce9ba5f731fa4ff9d5ede9",
+        "ae0834ae9d664c2f8bb21bc652c3b61247f6280428b33520ac59b3c048900276",
+        "cd99de09663eea9e43c195d2b2344cec888a171c7edbdabaafe51c1de58c5d0b",
+        "f1ed3f991e2195fea58d3d114df476e21c9a8df1670cd1a25d207ad698cc22f8",
+        "583912432e88ec8e95f547ad0297f627ab942a874267e139f3f4c320047c9d30",
+        "0c8a428b9d35109625c0a8aa5fa21a9117b0cd3b146a7b3c3edb4af638143445"
+      ],
+      "records": [
+        {
+          "desk_ref": "R102",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-06",
+          "resolution": "The Department of Transportation inspected this complaint and repaired the problem."
+        },
+        {
+          "desk_ref": "R109",
+          "agency": "DSNY",
+          "subject": "Dirty Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R116",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R123",
+          "agency": "DOT",
+          "subject": "Traffic Signal Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-09",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        },
+        {
+          "desk_ref": "R130",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-13",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        },
+        {
+          "desk_ref": "R137",
+          "agency": "DPR",
+          "subject": "Maintenance or Facility",
+          "status": "Closed",
+          "date_opened": "2024-03-10",
+          "date_closed": "2024-06-14",
+          "resolution": "NYC Parks has completed the requested work order and corrected the problem."
+        },
+        {
+          "desk_ref": "R144",
+          "agency": "DOT",
+          "subject": "Highway Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-13",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        },
+        {
+          "desk_ref": "R151",
+          "agency": "DOT",
+          "subject": "Curb Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-12",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R102\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-06\nresolution: The Department of Transportation inspected this complaint and repaired the problem.\n\ndesk ref: R109\nagency: DSNY\nsubject: Dirty Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-11\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R116\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-11\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R123\nagency: DOT\nsubject: Traffic Signal Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-09\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\ndesk ref: R130\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-13\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\ndesk ref: R137\nagency: DPR\nsubject: Maintenance or Facility\nstatus: Closed\ndate opened: 2024-03-10\ndate closed: 2024-06-14\nresolution: NYC Parks has completed the requested work order and corrected the problem.\n\ndesk ref: R144\nagency: DOT\nsubject: Highway Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-13\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\ndesk ref: R151\nagency: DOT\nsubject: Curb Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-12\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": []
+      }
+    },
+    "desk04": {
+      "upstream_record_sha256": [
+        "c3ac8e1809dd658eb9dc7cbf6ebdc1b07f9e1e1e339a9d44f6825ef52784c2ed",
+        "7f2b5f3af30654785681e1408d6c3cd966d7af809f22d4f8e0413123ae3330a0",
+        "3f5bb190c824e8f46e1492b0deec5c10eaa866e56ee9fe7cd12feacc1c8c6ea4",
+        "ae84d475c870db13317533a7b1b6fe583a019e03aa6f402c4aed29374c7c2bd5",
+        "393d1c248d7d2ee9a24389920db083e5219174368cf572b6ca30fca285ecb8d4",
+        "d2d6ea95170306916f53b0bd7a54295c981806b731fb656fb1aab927b5d8aa6e",
+        "00989cd30d368591e5845313295bcc17eac6a4fa07d4d0de0f259d02a55b25c4",
+        "b79d26673a934ac3ae81dff3131d4e9a8774fddb7147d1c5a495f98bd661ad75",
+        "b40c1c821f095ee8638d7d322c8826385d58a5d047a9127cff5d7d43b3a96c10"
+      ],
+      "records": [
+        {
+          "desk_ref": "R103",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-12",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        },
+        {
+          "desk_ref": "R110",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-09",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R117",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-06",
+          "resolution": "The Department of Transportation inspected this complaint and repaired the problem."
+        },
+        {
+          "desk_ref": "R124",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        },
+        {
+          "desk_ref": "R131",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-12",
+          "resolution": "The Department of Transportation inspected this complaint and did not find the reported problem."
+        },
+        {
+          "desk_ref": "R138",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-01",
+          "date_closed": "2024-03-01",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        },
+        {
+          "desk_ref": "R145",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-07",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        },
+        {
+          "desk_ref": "R152",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2024-03-05",
+          "resolution": "NYC Parks visited the location but could not find the tree condition you reported."
+        },
+        {
+          "desk_ref": "R159",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-05",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R103\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-12\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\ndesk ref: R110\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-09\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R117\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-06\nresolution: The Department of Transportation inspected this complaint and repaired the problem.\n\ndesk ref: R124\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-11\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\ndesk ref: R131\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-12\nresolution: The Department of Transportation inspected this complaint and did not find the reported problem.\n\ndesk ref: R138\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-01\ndate closed: 2024-03-01\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\ndesk ref: R145\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-07\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\ndesk ref: R152\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2024-03-05\nresolution: NYC Parks visited the location but could not find the tree condition you reported.\n\ndesk ref: R159\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-05\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": [
+          "R124",
+          "R138"
+        ]
+      }
+    },
+    "desk05": {
+      "upstream_record_sha256": [
+        "ed9cf3078b152801921567fad690af7e572a05ebabee50471483c8b02ca11ad4",
+        "5d79bf5252f89424d790fa4383c7ce94eb7254f752668311c638504b13fa3526",
+        "3a19ded5c1d58c24a5c573421e0bf1214b5e7e1b01c6d9777fcbe77b903ce369",
+        "382912e0b726b6c8e931102fe10f2708e36f7b76d023e83ba57f5aad7accf14f",
+        "85782da3f21c50f6f9099180be1461db79d156b98ba64eca81364392459de027",
+        "16d4873ef1a98d51d7de99fcbc9cbe1db4ff39df0d6a9b0fb36b55ed2cd95b56",
+        "7fccbd7818b43aec79c3f98202db2c07560472eac81d37cf9767bcfbc25f798e",
+        "381abffc5e644e35173b1914d58f6c376572add3d4e91c96fa90aeaf108c55cb",
+        "3c45c082299444ad45ee7d77f51d548bc132afb58df078e62d45c499f51e26ba",
+        "4c601a709a9dc913efca8da0c0df138fe11cf2fa69ba7b7bba344697b85921d4"
+      ],
+      "records": [
+        {
+          "desk_ref": "R104",
+          "agency": "DSNY",
+          "subject": "Dirty Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-10",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R111",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-06",
+          "date_closed": "2024-03-06",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R118",
+          "agency": "DSNY",
+          "subject": "Missed Collection",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-14",
+          "resolution": "The Department of Sanitation collected the requested items."
+        },
+        {
+          "desk_ref": "R125",
+          "agency": "DSNY",
+          "subject": "Missed Collection",
+          "status": "Closed",
+          "date_opened": "2024-03-12",
+          "date_closed": "2024-03-14",
+          "resolution": "The Department of Sanitation collected the requested items."
+        },
+        {
+          "desk_ref": "R132",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-03",
+          "date_closed": "2024-03-04",
+          "resolution": "The Department of Transportation inspected this complaint and repaired the problem."
+        },
+        {
+          "desk_ref": "R139",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation inspected this complaint and repaired the problem."
+        },
+        {
+          "desk_ref": "R146",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-06",
+          "date_closed": "2024-03-14",
+          "resolution": "The Department of Transportation inspected this complaint and repaired the problem."
+        },
+        {
+          "desk_ref": "R153",
+          "agency": "DOT",
+          "subject": "Sidewalk Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-19",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R160",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-08",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        },
+        {
+          "desk_ref": "R167",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2024-03-08",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R104\nagency: DSNY\nsubject: Dirty Condition\nstatus: Closed\ndate opened: 2024-03-10\ndate closed: 2024-03-11\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R111\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-06\ndate closed: 2024-03-06\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R118\nagency: DSNY\nsubject: Missed Collection\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-14\nresolution: The Department of Sanitation collected the requested items.\n\ndesk ref: R125\nagency: DSNY\nsubject: Missed Collection\nstatus: Closed\ndate opened: 2024-03-12\ndate closed: 2024-03-14\nresolution: The Department of Sanitation collected the requested items.\n\ndesk ref: R132\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-03\ndate closed: 2024-03-04\nresolution: The Department of Transportation inspected this complaint and repaired the problem.\n\ndesk ref: R139\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-11\nresolution: The Department of Transportation inspected this complaint and repaired the problem.\n\ndesk ref: R146\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-06\ndate closed: 2024-03-14\nresolution: The Department of Transportation inspected this complaint and repaired the problem.\n\ndesk ref: R153\nagency: DOT\nsubject: Sidewalk Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-19\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R160\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-08\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\ndesk ref: R167\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2024-03-08\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": [
+          "R167"
+        ]
+      }
+    },
+    "desk06": {
+      "upstream_record_sha256": [
+        "9c4646e1679b9e98e7f8e7553fabd4d6ead3f8f45a3f0454ba83d57e9285df63",
+        "a14eb93be86d6f679ca552e60c5e6c10e55e873ec5e9a2a59832b44810c3f97a",
+        "4ca615a3b76934fc6811b926c56f64de11b92ac1646d0f352b95f3a15f98a570",
+        "4b786da9ffe4a60b9400e6cad925e0338feb9bcc347c913dc705468c6d0cc4f0",
+        "4321ce0c4ebc34dfc7e345486ecd0039d74e366aa7a24166496cc12793d3a658",
+        "36de5c5ff6df414f381409a457645573fda676005965bf4aaae73c580963c1e4",
+        "49df6822ead48937d6a14284d0bdcf30d0438e5296e6037d473eb44fbd7f9134",
+        "445c1a0abc69f12f9d26441cdbd91b2b6591d7a35bd1fd5539056aa44c2fd6f2",
+        "b301d862d2f52393b3a92712a5b326a4648f873265a099f170dca951776f345c",
+        "d4f87eb94c84047acb0871efbd4a34035968a58ff4c3296bf5a2410ef037dee6",
+        "6cdac6871f2a97dd2dc85c147d827b951403f3b60945129d340041c7afabea4c"
+      ],
+      "records": [
+        {
+          "desk_ref": "R105",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        },
+        {
+          "desk_ref": "R112",
+          "agency": "DSNY",
+          "subject": "Dirty Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2024-03-05",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R119",
+          "agency": "DSNY",
+          "subject": "Dirty Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-13",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R126",
+          "agency": "DOT",
+          "subject": "Highway Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-12",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        },
+        {
+          "desk_ref": "R133",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        },
+        {
+          "desk_ref": "R140",
+          "agency": "DOT",
+          "subject": "Sidewalk Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-06",
+          "date_closed": "2024-03-20",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R147",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-12",
+          "date_closed": "2024-03-14",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        },
+        {
+          "desk_ref": "R154",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-07",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R161",
+          "agency": "DOT",
+          "subject": "Street Light Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-08",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        },
+        {
+          "desk_ref": "R168",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R175",
+          "agency": "DSNY",
+          "subject": "Missed Collection",
+          "status": "Closed",
+          "date_opened": "2024-03-02",
+          "date_closed": "2024-03-05",
+          "resolution": "The Department of Sanitation collected the requested items."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R105\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-11\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\ndesk ref: R112\nagency: DSNY\nsubject: Dirty Condition\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2024-03-05\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R119\nagency: DSNY\nsubject: Dirty Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-13\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R126\nagency: DOT\nsubject: Highway Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-12\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\ndesk ref: R133\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-11\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\ndesk ref: R140\nagency: DOT\nsubject: Sidewalk Condition\nstatus: Closed\ndate opened: 2024-03-06\ndate closed: 2024-03-20\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R147\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-12\ndate closed: 2024-03-14\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\ndesk ref: R154\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-07\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R161\nagency: DOT\nsubject: Street Light Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-08\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\ndesk ref: R168\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-11\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R175\nagency: DSNY\nsubject: Missed Collection\nstatus: Closed\ndate opened: 2024-03-02\ndate closed: 2024-03-05\nresolution: The Department of Sanitation collected the requested items.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": [
+          "R133"
+        ]
+      }
+    },
+    "desk07": {
+      "upstream_record_sha256": [
+        "c007b4db614802f191233df98f7062abede7cdae2f9559f662c87d1c0e5bbf37",
+        "653458d1aedf7bc20cfde9ee037657cd30329911ed108d6cd0cf8f500b0e9825",
+        "d5d176608d8c65d6bd044ba25f43d249f7c3145302dd2f51532df27cf8beef2f",
+        "eaac4cfb9c5a81d7814f9c0521503a194c9baaaf5277c4edd6eb6a6217ade435",
+        "bf8b896088ea0d06e9dc80bed749ffa1dcc670aeaaf56e319b8fa124682ee7a1",
+        "376d2c5f714c9002f2afac7b154b8db7aadd5ae4eebc8f98e2834f62f9b7e6a6"
+      ],
+      "records": [
+        {
+          "desk_ref": "R106",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-25",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R113",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-10",
+          "date_closed": "2024-03-12",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        },
+        {
+          "desk_ref": "R120",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-09",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R127",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-12",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        },
+        {
+          "desk_ref": "R134",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-06",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        },
+        {
+          "desk_ref": "R141",
+          "agency": "DOT",
+          "subject": "Street Sign - Damaged",
+          "status": "Closed",
+          "date_opened": "2024-03-06",
+          "date_closed": "2024-03-06",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R106\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-25\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R113\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-10\ndate closed: 2024-03-12\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\ndesk ref: R120\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-09\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R127\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-12\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\ndesk ref: R134\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-06\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\ndesk ref: R141\nagency: DOT\nsubject: Street Sign - Damaged\nstatus: Closed\ndate opened: 2024-03-06\ndate closed: 2024-03-06\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": [
+          "R113"
+        ]
+      }
+    },
+    "desk08": {
+      "upstream_record_sha256": [
+        "b1c8c67e91117e3c22556d9def2df6920b041e648d29095471661f49e779213e",
+        "224e2817913fee2132a45ddbd991be7c9e8cf27ced833f6cf918918e88e8de72",
+        "a6da423094c634a5f178898fb57ac2024236b9bbaffb8c6e6cb93a983435e1c7",
+        "911f115732e0a610f8b81fcb6f36811382f3cbcef69a668ca02147a2234f6331",
+        "116eec3d23bb208b7e6844fc6ac5bb1a26cdc8948310cf9cba542bd77f9423d6",
+        "77bbc54c9189cb31c38a1cccb99e4c894ac9ac1afb8f38e11ea5433e2016633b",
+        "60f0d60a5b5d96d709a7c7cf0813ab5ba6a5c97ed4bf627187539a395c564352"
+      ],
+      "records": [
+        {
+          "desk_ref": "R107",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-05",
+          "resolution": "The Department of Transportation inspected this complaint and repaired the problem."
+        },
+        {
+          "desk_ref": "R114",
+          "agency": "DSNY",
+          "subject": "Street Sweeping Complaint",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Sanitation cleaned the location."
+        },
+        {
+          "desk_ref": "R121",
+          "agency": "DSNY",
+          "subject": "Obstruction",
+          "status": "Closed",
+          "date_opened": "2024-03-08",
+          "date_closed": "2024-04-01",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R128",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-05",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R135",
+          "agency": "DOT",
+          "subject": "Traffic Signal Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-01",
+          "date_closed": "2024-03-03",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        },
+        {
+          "desk_ref": "R142",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-08",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        },
+        {
+          "desk_ref": "R149",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-11",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R107\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-05\nresolution: The Department of Transportation inspected this complaint and repaired the problem.\n\ndesk ref: R114\nagency: DSNY\nsubject: Street Sweeping Complaint\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-11\nresolution: The Department of Sanitation cleaned the location.\n\ndesk ref: R121\nagency: DSNY\nsubject: Obstruction\nstatus: Closed\ndate opened: 2024-03-08\ndate closed: 2024-04-01\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R128\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-05\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R135\nagency: DOT\nsubject: Traffic Signal Condition\nstatus: Closed\ndate opened: 2024-03-01\ndate closed: 2024-03-03\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\ndesk ref: R142\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-08\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\ndesk ref: R149\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-11\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": []
+      }
+    },
+    "desk09": {
+      "upstream_record_sha256": [
+        "047a73c423b5518f8bf828dab16931b9ed132cdc9f34c59ef6e55e5229e8660c",
+        "5c0acddceae654442987a05b82210ebf3af1f4f3c8863bec3b933a78a0643970",
+        "df5e11218b9a75efd341b4f2743a661b5c106fa174612786d5247fc60a1662d1",
+        "bf05429a12298a4edaab0f7b1bff45c471fd6397bb58035245a87b981c908349",
+        "4355050d74fdd3964c8fb94b4eb49e8631ece112034c1a8a0b6494b4b73406f2",
+        "8018a3a99e013e1e0032f43db20c62deac0c4db396c8c8e6b351fddad67f55d5",
+        "18b7e3b8593d68917c4ea262abccf1120309d1246cc1b3dc2266aed099bab0b7",
+        "c16c3a99b6bd5e74c104487d76ef1acefad7f2d9f8bc986ba9f6e5a0bbb281b6"
+      ],
+      "records": [
+        {
+          "desk_ref": "R108",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-03",
+          "date_closed": "2024-03-19",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R115",
+          "agency": "DOT",
+          "subject": "Sidewalk Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-13",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R122",
+          "agency": "DSNY",
+          "subject": "Dirty Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-06",
+          "date_closed": "2024-03-08",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R129",
+          "agency": "DOT",
+          "subject": "Traffic Signal Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-12",
+          "date_closed": "2024-03-12",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        },
+        {
+          "desk_ref": "R136",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-10",
+          "date_closed": "2024-03-21",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R143",
+          "agency": "DSNY",
+          "subject": "Missed Collection",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-08",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R150",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-01",
+          "date_closed": "2024-03-01",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        },
+        {
+          "desk_ref": "R157",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-06",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R108\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-03\ndate closed: 2024-03-19\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R115\nagency: DOT\nsubject: Sidewalk Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-13\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R122\nagency: DSNY\nsubject: Dirty Condition\nstatus: Closed\ndate opened: 2024-03-06\ndate closed: 2024-03-08\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R129\nagency: DOT\nsubject: Traffic Signal Condition\nstatus: Closed\ndate opened: 2024-03-12\ndate closed: 2024-03-12\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\ndesk ref: R136\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-10\ndate closed: 2024-03-21\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R143\nagency: DSNY\nsubject: Missed Collection\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-08\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R150\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-01\ndate closed: 2024-03-01\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\ndesk ref: R157\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-06\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": []
+      }
+    },
+    "desk10": {
+      "upstream_record_sha256": [
+        "097ecf047ab8950cf3d70c7f3dd0b8a717a56c55108e7617c77b549645649a8b",
+        "60dbee6e84a87d2c01b0f7b7bcac192c5eba091ca762d9c41a84114be7474b61",
+        "37812e25f5065f4cf323a502f60e45afd86dfed24642666a17666d04a0c58df1",
+        "09ac04f85be41fc9d224359c85a9d1b125440ca3b1328a2970e4fe9b2ce8677d",
+        "b93454bf76aad849d10d0ff0d0437d577450df857194a3039cccbf612e0205cd",
+        "93f93f5171658303f3e22da90c43bb199ab30318250b83a9033ac997b9423b0f",
+        "bbc2bef3c33d29f4188c288c9e0af610bdc1e783f94924e907d2e2f0b1164350",
+        "658070b097754e9d7626b3b574be57b39012ab5b29be6e3c34d1cbeafdab960b",
+        "038aefe2ef4a273232cb9bd593f6e519a7cc615cd9ff90ff8cc124e0069652e5"
+      ],
+      "records": [
+        {
+          "desk_ref": "R109",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R116",
+          "agency": "DOT",
+          "subject": "Street Sign - Damaged",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2024-03-05",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R123",
+          "agency": "DOT",
+          "subject": "Traffic Signal Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-12",
+          "date_closed": "2024-03-12",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        },
+        {
+          "desk_ref": "R130",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-05",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        },
+        {
+          "desk_ref": "R137",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R144",
+          "agency": "DOT",
+          "subject": "Traffic Signal Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2024-03-04",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        },
+        {
+          "desk_ref": "R151",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-14",
+          "resolution": "The Department of Transportation inspected this complaint and repaired the problem."
+        },
+        {
+          "desk_ref": "R158",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-09",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R165",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-08",
+          "date_closed": "2024-03-08",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R109\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-11\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R116\nagency: DOT\nsubject: Street Sign - Damaged\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2024-03-05\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R123\nagency: DOT\nsubject: Traffic Signal Condition\nstatus: Closed\ndate opened: 2024-03-12\ndate closed: 2024-03-12\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\ndesk ref: R130\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-05\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\ndesk ref: R137\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-11\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R144\nagency: DOT\nsubject: Traffic Signal Condition\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2024-03-04\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\ndesk ref: R151\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-14\nresolution: The Department of Transportation inspected this complaint and repaired the problem.\n\ndesk ref: R158\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-09\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R165\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-08\ndate closed: 2024-03-08\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": []
+      }
+    },
+    "desk11": {
+      "upstream_record_sha256": [
+        "487c7617dd12f3e94b1f9b113b8f56d603207bbc86106dee97a59b5c59fb7fa6",
+        "1072e4e23bcbf735c0f8acd25551d7ec8500289b9a60f8fd1393161d0f451f05",
+        "e97b42573f0926e950bcee92693a0ca6888d7b6c51b80fb858e1cb43f8692cd4",
+        "5ae818f5a4995e4a59b86954e68f227767f61b7bf886c4d97fc0638b82e31c4e",
+        "e6524a39cbe26556a9b6a7222d5f8a9153bce9f0b9ef6cc7d7c795d4c4649c86",
+        "a455a995498c63219b1fa916ff51bc6e464199a39489b7ee65693bcbd755ecda",
+        "e9e9290fce33ebcea62f5adb23cd5b7dfe190cd6c63ecb519688632b7b3de552",
+        "b5402fb95a95cafd8ae93a593cc79b82ded3bb5143e94f7fe89b3668d1c28628",
+        "c7c38ed7045a5fdbaf64d2a888d7a7fdd5141dc5f23f807e5089999164ac1558",
+        "4ba0730ded1b1a38d25c79d2f79113bcf2dc2633893e6c8250f48fac75af815d"
+      ],
+      "records": [
+        {
+          "desk_ref": "R110",
+          "agency": "DOT",
+          "subject": "Street Sign - Missing",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2024-03-04",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R117",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-06",
+          "date_closed": "2024-03-06",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R124",
+          "agency": "DOT",
+          "subject": "Traffic Signal Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-10",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        },
+        {
+          "desk_ref": "R131",
+          "agency": "DSNY",
+          "subject": "Missed Collection",
+          "status": "Closed",
+          "date_opened": "2024-03-01",
+          "date_closed": "2024-03-02",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R138",
+          "agency": "DOT",
+          "subject": "Street Sign - Damaged",
+          "status": "Closed",
+          "date_opened": "2024-03-08",
+          "date_closed": "2024-03-08",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R145",
+          "agency": "DPR",
+          "subject": "Damaged Tree",
+          "status": "Closed",
+          "date_opened": "2024-03-03",
+          "date_closed": "2024-03-04",
+          "resolution": "NYC Parks visited the site and inspected the condition. No work is necessary at this time."
+        },
+        {
+          "desk_ref": "R152",
+          "agency": "DSNY",
+          "subject": "Missed Collection",
+          "status": "Closed",
+          "date_opened": "2024-03-08",
+          "date_closed": "2024-03-08",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R159",
+          "agency": "DOT",
+          "subject": "Traffic Signal Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-05",
+          "date_closed": "2024-03-06",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        },
+        {
+          "desk_ref": "R166",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-08",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation inspected this complaint and repaired the problem."
+        },
+        {
+          "desk_ref": "R173",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2024-03-05",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R110\nagency: DOT\nsubject: Street Sign - Missing\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2024-03-04\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R117\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-06\ndate closed: 2024-03-06\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R124\nagency: DOT\nsubject: Traffic Signal Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-10\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\ndesk ref: R131\nagency: DSNY\nsubject: Missed Collection\nstatus: Closed\ndate opened: 2024-03-01\ndate closed: 2024-03-02\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R138\nagency: DOT\nsubject: Street Sign - Damaged\nstatus: Closed\ndate opened: 2024-03-08\ndate closed: 2024-03-08\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R145\nagency: DPR\nsubject: Damaged Tree\nstatus: Closed\ndate opened: 2024-03-03\ndate closed: 2024-03-04\nresolution: NYC Parks visited the site and inspected the condition. No work is necessary at this time.\n\ndesk ref: R152\nagency: DSNY\nsubject: Missed Collection\nstatus: Closed\ndate opened: 2024-03-08\ndate closed: 2024-03-08\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R159\nagency: DOT\nsubject: Traffic Signal Condition\nstatus: Closed\ndate opened: 2024-03-05\ndate closed: 2024-03-06\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\ndesk ref: R166\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-08\ndate closed: 2024-03-11\nresolution: The Department of Transportation inspected this complaint and repaired the problem.\n\ndesk ref: R173\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2024-03-05\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": [
+          "R173"
+        ]
+      }
+    },
+    "desk12": {
+      "upstream_record_sha256": [
+        "e8c49e49d90b376980d585b929cb63ec87f67fe029cb0f413104014770453a87",
+        "2c1372175f55d0b39adb691c790b8806601055f1664de184c3843cb64165409c",
+        "813c0a91999a172cf5751f18f7ab0a78b3fb492e2ba0cc338aee828f69ba8c48",
+        "c60d317b9477a4547e9ba15a0365aa0648529a7903fd18b6f39ab85ced8ea16d",
+        "50b6cd916149c6264c7acc8af69ca948c9c5a6f674c7824bcd25e3b380362c79",
+        "95d9860e6d310050293c5beccab005669c1a074903349464719f9e237602dca3",
+        "eb8f3c4e942efe1aa6ec4ccf0dce494bbc8cb081d578b3fee0ed1989f5433ff8",
+        "c55f64f5b564772e7971dc51e3544f5b87c77f61ebbc9513a21a8215c26ea980",
+        "5506654d88bf0a6f01462758ba220fbcf8075220ff2f26f727a0f5b0eb8235b9",
+        "44eee96af331e7a22c9c26c7f54e4de34d1c54a2e54c9556d209a4945772d2a7",
+        "d635ec8790ffbc1b224744b82c485c943d5958ce3216195b1059a3c13f4064eb"
+      ],
+      "records": [
+        {
+          "desk_ref": "R111",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        },
+        {
+          "desk_ref": "R118",
+          "agency": "DOT",
+          "subject": "Traffic Signal Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-09",
+          "date_closed": "2024-03-10",
+          "resolution": "Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below."
+        },
+        {
+          "desk_ref": "R125",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2024-03-04",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R132",
+          "agency": "DSNY",
+          "subject": "Missed Collection",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-09",
+          "resolution": "The Department of Sanitation investigated this complaint and found no condition at the location."
+        },
+        {
+          "desk_ref": "R139",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-10",
+          "date_closed": "2024-03-10",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R146",
+          "agency": "DOT",
+          "subject": "Sidewalk Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-13",
+          "resolution": "The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field."
+        },
+        {
+          "desk_ref": "R153",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-08",
+          "date_closed": "2024-03-08",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        },
+        {
+          "desk_ref": "R160",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-07",
+          "date_closed": "2024-03-07",
+          "resolution": "The Department of Transportation has determined that this issue is not within its jurisdiction."
+        },
+        {
+          "desk_ref": "R167",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-04",
+          "date_closed": "2024-03-04",
+          "resolution": "The Department of Transportation inspected this complaint and repaired the problem."
+        },
+        {
+          "desk_ref": "R174",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-12",
+          "resolution": "The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days."
+        },
+        {
+          "desk_ref": "R181",
+          "agency": "DOT",
+          "subject": "Street Condition",
+          "status": "Closed",
+          "date_opened": "2024-03-11",
+          "date_closed": "2024-03-11",
+          "resolution": "The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed."
+        }
+      ],
+      "input": "Export from the closed queue:\ndesk ref: R111\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-11\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\ndesk ref: R118\nagency: DOT\nsubject: Traffic Signal Condition\nstatus: Closed\ndate opened: 2024-03-09\ndate closed: 2024-03-10\nresolution: Service Request status for this request is available on the Department of Transportation's website. Please click the \"Learn More\" link below.\n\ndesk ref: R125\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2024-03-04\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R132\nagency: DSNY\nsubject: Missed Collection\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-09\nresolution: The Department of Sanitation investigated this complaint and found no condition at the location.\n\ndesk ref: R139\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-10\ndate closed: 2024-03-10\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R146\nagency: DOT\nsubject: Sidewalk Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-13\nresolution: The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field.\n\ndesk ref: R153\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-08\ndate closed: 2024-03-08\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\ndesk ref: R160\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-07\ndate closed: 2024-03-07\nresolution: The Department of Transportation has determined that this issue is not within its jurisdiction.\n\ndesk ref: R167\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-04\ndate closed: 2024-03-04\nresolution: The Department of Transportation inspected this complaint and repaired the problem.\n\ndesk ref: R174\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-12\nresolution: The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days.\n\ndesk ref: R181\nagency: DOT\nsubject: Street Condition\nstatus: Closed\ndate opened: 2024-03-11\ndate closed: 2024-03-11\nresolution: The Department of Transportation determined that this complaint is a duplicate of a previously filed complaint. The original complaint is being addressed.\n\nWhich desk references should appear on our return-visit list? Include only records that explicitly say the city will inspect the condition again. Enter the references in ascending order as a JSON array; use [] for none.",
+      "expected": {
+        "format": "json",
+        "value": [
+          "R174"
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "desk01",
+    "desk02",
+    "desk03",
+    "desk04",
+    "desk05",
+    "desk06",
+    "desk07",
+    "desk08",
+    "desk09",
+    "desk10",
+    "desk11",
+    "desk12"
+  ]
+}
