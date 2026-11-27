@@ -1,0 +1,58 @@
+{
+  "runs": [
+    {
+      "run": "01-partial",
+      "response_sha256": "e6bdbfa3d2ead9f8ac20fdcd8c1767324cb15123376571fd95987f939f69a6c1",
+      "expected": {
+        "refunded": 14,
+        "pending": 14,
+        "replacement": "NONE"
+      },
+      "read": {
+        "refunded": 14,
+        "pending": 14,
+        "replacement": "NONE"
+      },
+      "meaning_matches": true,
+      "raw_checks": {
+        "recipient_accepts": true
+      }
+    },
+    {
+      "run": "02-replacement",
+      "response_sha256": "03613c99fdf3a1056bc264d66c0068a73b2a425aaf7cf9ff390ec8587212e226",
+      "expected": {
+        "refunded": 0,
+        "pending": 0,
+        "replacement": "PLANNED"
+      },
+      "read": {
+        "refunded": 0,
+        "pending": 0,
+        "replacement": "PLANNED"
+      },
+      "meaning_matches": true,
+      "raw_checks": {
+        "recipient_accepts": true
+      }
+    },
+    {
+      "run": "03-shipped",
+      "response_sha256": "f782eedf8e243e3fcfc7d7679b18cbdf544602bc84176ad636d86a8ba65b7638",
+      "expected": {
+        "refunded": 9,
+        "pending": 0,
+        "replacement": "SENT"
+      },
+      "read": {
+        "refunded": 9,
+        "pending": 0,
+        "replacement": "SENT"
+      },
+      "meaning_matches": true,
+      "raw_checks": {
+        "recipient_accepts": true
+      }
+    }
+  ]
+}

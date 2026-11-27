@@ -1,0 +1,4 @@
+{
+  "formula": "=LET(chars,MID(B2,SEQUENCE(LEN(B2)),1),clean,CONCAT(IF(ISNUMBER(FIND(chars,\"0123456789.,\")),chars,\"\")),digits,SUBSTITUTE(SUBSTITUTE(clean,\".\",\"\"),\",\",\"\"),tail,IFERROR(TEXTAFTER(SUBSTITUTE(clean,\",\",\".\"),\".\",-1),\"\"),places,MIN(2,LEN(tail)),IF(ISNUMBER(FIND(\"-\",B2)),-1,1)*VALUE(digits)/10^places)",
+  "mode": "fill"
+}

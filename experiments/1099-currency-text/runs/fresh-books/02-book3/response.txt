@@ -1,0 +1,4 @@
+{
+  "formula": "=LET(cleaned,REGEXREPLACE(B2,\"[^0-9.,+-]\",\"\"),sep,IFERROR(REGEXEXTRACT(cleaned,\"[.,](?!.*[.,])\"),\"\"),other,IF(sep=\",\",\".\",\",\"),IF(sep=\"\",NUMBERVALUE(cleaned,\".\",\",\"),IF(LEN(cleaned)-LEN(SUBSTITUTE(cleaned,sep,\"\"))>1,NUMBERVALUE(SUBSTITUTE(cleaned,sep,\"\"),other,sep),NUMBERVALUE(cleaned,sep,other))))",
+  "mode": "fill"
+}

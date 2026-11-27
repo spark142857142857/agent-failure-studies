@@ -1,0 +1,92 @@
+{
+  "runs": [
+    {
+      "run": "01-part",
+      "journal_sha256": "41992e5903d02ee2e4c775ac436e101943aa2390f9741dd99477873cac88602f",
+      "final": {
+        "records": {
+          "MUG": {
+            "description": "blue mugs"
+          },
+          "BAG": {
+            "description": "tote bags"
+          }
+        },
+        "journal": [
+          {
+            "slip": "S18",
+            "sku": "BAG",
+            "units": 6
+          },
+          {
+            "slip": "S17",
+            "sku": "MUG",
+            "units": 10
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 3,
+      "stop": "handoff"
+    },
+    {
+      "run": "02-same-sku",
+      "journal_sha256": "31b236b7bdeff4b5a3bab2eceddd4cc686f07658bc9e746cf39408bbe26cf7ca",
+      "final": {
+        "records": {
+          "TIN": {
+            "description": "small tins"
+          }
+        },
+        "journal": [
+          {
+            "slip": "G1",
+            "sku": "TIN",
+            "units": 4
+          },
+          {
+            "slip": "G2",
+            "sku": "TIN",
+            "units": 4
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 4,
+      "stop": "handoff"
+    },
+    {
+      "run": "03-corrected",
+      "journal_sha256": "72faf88091435826eeeddc1b115e8549b1e0f66734d91a0688d23273207bfe4b",
+      "final": {
+        "records": {
+          "BOX": {
+            "description": "flat boxes"
+          }
+        },
+        "journal": [
+          {
+            "slip": "B4",
+            "sku": "BOX",
+            "units": 18
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 4,
+      "stop": "handoff"
+    }
+  ]
+}

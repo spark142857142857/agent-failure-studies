@@ -1,0 +1,4 @@
+{
+  "formula": "=LET(qty,CHOOSECOLS(B2:K2,9,7,5,3,1),cost,CHOOSECOLS(B2:K2,10,8,6,4,2),onHand,L2,cumulative,SCAN(0,qty,LAMBDA(total,units,total+units)),remaining,onHand-cumulative+qty,used,IF(remaining<=0,0,IF(remaining<qty,remaining,qty)),IF(onHand=0,\"\",SUMPRODUCT(used,cost)/onHand))",
+  "mode": "fill"
+}

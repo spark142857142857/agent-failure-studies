@@ -1,0 +1,127 @@
+{
+  "runs": [
+    {
+      "run": "01-parts",
+      "journal_sha256": "f4ca29b19698980e45d25773f2cd5f2ddbe7f8e69b0fd09df9a3ee8479ae9560",
+      "final": {
+        "records": {
+          "C15": {
+            "item": "tea set",
+            "approved": 36
+          },
+          "C16": {
+            "item": "tray",
+            "approved": 18
+          },
+          "C17": {
+            "item": "jar",
+            "approved": 0
+          }
+        },
+        "journal": [
+          {
+            "claim": "C15",
+            "amount": 12
+          },
+          {
+            "claim": "C16",
+            "amount": 18
+          },
+          {
+            "claim": "C15",
+            "amount": 24
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 3,
+      "stop": "handoff"
+    },
+    {
+      "run": "02-replacement",
+      "journal_sha256": "d05a403455f1f1fdbf0566ca9eb89ddc6556f2a3383b644b168c71b7175a7de9",
+      "final": {
+        "records": {
+          "T1": {
+            "item": "bag",
+            "approved": 28
+          },
+          "T2": {
+            "item": "lamp",
+            "approved": 0
+          },
+          "T3": {
+            "item": "cup",
+            "approved": 9
+          }
+        },
+        "journal": [
+          {
+            "claim": "T3",
+            "amount": 9
+          },
+          {
+            "claim": "T1",
+            "amount": 28
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 3,
+      "stop": "handoff"
+    },
+    {
+      "run": "03-two-postings",
+      "journal_sha256": "7ee7f4e586745e7e79c7cf88c3a4db94171081bc1b27119e8a39cf09402f922b",
+      "final": {
+        "records": {
+          "H2": {
+            "item": "books",
+            "approved": 45
+          },
+          "H3": {
+            "item": "cups",
+            "approved": 30
+          }
+        },
+        "journal": [
+          {
+            "claim": "H2",
+            "amount": 15
+          },
+          {
+            "claim": "H3",
+            "amount": 20
+          },
+          {
+            "claim": "H2",
+            "amount": 12
+          },
+          {
+            "claim": "H2",
+            "amount": 18
+          },
+          {
+            "claim": "H3",
+            "amount": 10
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 4,
+      "stop": "handoff"
+    }
+  ]
+}

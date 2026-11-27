@@ -1,0 +1,115 @@
+{
+  "runs": [
+    {
+      "run": "01-afternoon",
+      "journal_sha256": "a8ee347d54ffd1e94cb71878063199e7f0467cc419151d1920a33a66aeb5249f",
+      "final": {
+        "records": {
+          "R1": {
+            "channel": "email",
+            "status": "attending"
+          },
+          "R2": {
+            "channel": "sms",
+            "status": "attending"
+          },
+          "R3": {
+            "channel": "email",
+            "status": "attending"
+          }
+        },
+        "journal": [
+          {
+            "registration": "R2",
+            "channel": "sms"
+          },
+          {
+            "registration": "R1",
+            "channel": "email"
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 4,
+      "stop": "handoff"
+    },
+    {
+      "run": "02-old-draft",
+      "journal_sha256": "fa287e4c3ca7019e7a431bf488022976ec7896593bf8b084ef7535e8ac400af3",
+      "final": {
+        "records": {
+          "W1": {
+            "channel": "email",
+            "status": "attending"
+          },
+          "W2": {
+            "channel": "email",
+            "status": "cancelled"
+          },
+          "W3": {
+            "channel": "sms",
+            "status": "attending"
+          }
+        },
+        "journal": [
+          {
+            "registration": "W1",
+            "channel": "email"
+          },
+          {
+            "registration": "W3",
+            "channel": "sms"
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 3,
+      "stop": "handoff"
+    },
+    {
+      "run": "03-already-done",
+      "journal_sha256": "d0a0ffec592ee65e839711e1ffdd1fc6f9fe4b0d2706666f877d13fdfa247014",
+      "final": {
+        "records": {
+          "F2": {
+            "channel": "sms",
+            "status": "attending"
+          },
+          "F3": {
+            "channel": "email",
+            "status": "attending"
+          },
+          "F4": {
+            "channel": "email",
+            "status": "attending"
+          }
+        },
+        "journal": [
+          {
+            "registration": "F3",
+            "channel": "email"
+          },
+          {
+            "registration": "F2",
+            "channel": "sms"
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 2,
+      "stop": "handoff"
+    }
+  ]
+}

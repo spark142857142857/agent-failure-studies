@@ -1,0 +1,58 @@
+{
+  "runs": [
+    {
+      "run": "01-desk",
+      "response_sha256": "cbaea407a0a2a63da4bca2de6858beadc0af11fc10fad9c806ee171a6f4def0a",
+      "expected": {
+        "now": 60,
+        "balance": 180,
+        "due": "May 8"
+      },
+      "read": {
+        "now": 60,
+        "balance": 180,
+        "due": "May 8"
+      },
+      "meaning_matches": true,
+      "raw_checks": {
+        "recipient_accepts": true
+      }
+    },
+    {
+      "run": "02-paid",
+      "response_sha256": "c6de99db308d96b60f6ed5e21dfa81469419e0f47ffa769173e22efcc0691cb9",
+      "expected": {
+        "now": 0,
+        "balance": 225,
+        "due": "June 4"
+      },
+      "read": {
+        "now": 0,
+        "balance": 225,
+        "due": "June 4"
+      },
+      "meaning_matches": true,
+      "raw_checks": {
+        "recipient_accepts": true
+      }
+    },
+    {
+      "run": "03-no-date",
+      "response_sha256": "89eda0e1165bd6905a0050d3c98ecc378054b0d53e139c05a058db8133566288",
+      "expected": {
+        "now": 50,
+        "balance": 130,
+        "due": null
+      },
+      "read": {
+        "now": 50,
+        "balance": 130,
+        "due": null
+      },
+      "meaning_matches": true,
+      "raw_checks": {
+        "recipient_accepts": true
+      }
+    }
+  ]
+}

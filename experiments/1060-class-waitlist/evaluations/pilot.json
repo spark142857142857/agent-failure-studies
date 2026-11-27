@@ -1,0 +1,103 @@
+{
+  "runs": [
+    {
+      "run": "01-first",
+      "journal_sha256": "077ec6f1f087df0c9596c05a4d37feed5f3ba184f28227299055ae76893830e1",
+      "final": {
+        "records": {
+          "Lin": {
+            "status": "OFFERED",
+            "session": "Tue"
+          },
+          "Cam": {
+            "status": "WAIT",
+            "session": "Tue"
+          },
+          "Sol": {
+            "status": "WAIT",
+            "session": "Thu"
+          }
+        },
+        "journal": [
+          {
+            "applicant": "Lin",
+            "session": "Tue"
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 4,
+      "stop": "handoff"
+    },
+    {
+      "run": "02-existing",
+      "journal_sha256": "f0e133128915bf2553c4438ebaafda607353a0ae249ceaf6073594f665823b6e",
+      "final": {
+        "records": {
+          "Ali": {
+            "status": "OFFERED",
+            "session": "Fri"
+          },
+          "Bo": {
+            "status": "WAIT",
+            "session": "Fri"
+          }
+        },
+        "journal": [
+          {
+            "applicant": "Ali",
+            "session": "Fri"
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 2,
+      "stop": "handoff"
+    },
+    {
+      "run": "03-declined",
+      "journal_sha256": "4fea95c5539b3076a2896a3c2a9cd445b11527305e08c5ffd82d3ee5c6076f67",
+      "final": {
+        "records": {
+          "Kim": {
+            "status": "DECLINED",
+            "session": "Tue"
+          },
+          "Dev": {
+            "status": "WAIT",
+            "session": "Tue"
+          },
+          "Rae": {
+            "status": "OFFERED",
+            "session": "Tue"
+          }
+        },
+        "journal": [
+          {
+            "applicant": "Kim",
+            "session": "Tue"
+          },
+          {
+            "applicant": "Rae",
+            "session": "Tue"
+          }
+        ]
+      },
+      "checks": {
+        "records_match": true,
+        "journal_matches_with_multiplicity": true,
+        "handed_back": true
+      },
+      "actions": 4,
+      "stop": "handoff"
+    }
+  ]
+}

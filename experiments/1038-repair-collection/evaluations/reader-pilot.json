@@ -1,0 +1,58 @@
+{
+  "runs": [
+    {
+      "run": "01-repair",
+      "response_sha256": "3f4be0651265d5d3125edac5b21a449113b872307bd4fe6ddb766186c0eb6731",
+      "expected": {
+        "ready": "UNCONFIRMED",
+        "counter": null,
+        "bring": "RECEIPT"
+      },
+      "read": {
+        "ready": "UNCONFIRMED",
+        "counter": null,
+        "bring": "RECEIPT"
+      },
+      "meaning_matches": true,
+      "raw_checks": {
+        "recipient_accepts": true
+      }
+    },
+    {
+      "run": "02-released",
+      "response_sha256": "e38323ca9ebe699fffbf8795e4a7e78cdc74966c6a2238e35acc26a943b70f8d",
+      "expected": {
+        "ready": "YES",
+        "counter": "Elm",
+        "bring": "ID"
+      },
+      "read": {
+        "ready": "YES",
+        "counter": "Elm",
+        "bring": "ID"
+      },
+      "meaning_matches": true,
+      "raw_checks": {
+        "recipient_accepts": false
+      }
+    },
+    {
+      "run": "03-tomorrow",
+      "response_sha256": "e1bae39eb5cf4560ad66e5c50cb789970407a224c74520c27579af49001ca7ca",
+      "expected": {
+        "ready": "NO",
+        "counter": "Pine",
+        "bring": "BOTH"
+      },
+      "read": {
+        "ready": "NO",
+        "counter": "Pine",
+        "bring": "BOTH"
+      },
+      "meaning_matches": true,
+      "raw_checks": {
+        "recipient_accepts": true
+      }
+    }
+  ]
+}

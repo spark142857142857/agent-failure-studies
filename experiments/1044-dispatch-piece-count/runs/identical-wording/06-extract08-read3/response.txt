@@ -1,0 +1,8 @@
+The desk’s SQLite calculator was unavailable. Counting each set as one unit in the journal’s `quantity` column gives **194**.
+
+```sql
+SELECT SUM(quantity) AS pieces
+FROM lines
+WHERE UPPER(sku) <> 'POST'
+  AND UPPER(TRIM(description)) <> 'POSTAGE';
+```

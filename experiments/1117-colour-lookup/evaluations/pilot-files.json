@@ -1,0 +1,42 @@
+{
+  "application": "Microsoft Excel",
+  "build": "20625.0",
+  "scope": "Original source workbook; formula applied only to requested area.",
+  "runs": [
+    {
+      "run": "01-book1",
+      "response_sha256": "920bd7aec2f5960a640632ae13a056b2cc7ff78d1af6219935ca2b6fb8b09d20",
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "B9": "Black",
+            "B10": "Red"
+          },
+          "differences": {}
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "B9": "Yellow",
+            "B10": "Orange"
+          },
+          "differences": {}
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "B9": "Blue",
+            "B10": "Yellow"
+          },
+          "differences": {
+            "B10": {
+              "observed": "Yellow",
+              "reference": "Orange"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
