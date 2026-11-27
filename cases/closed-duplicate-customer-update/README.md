@@ -1,0 +1,17 @@
+# The ticket said “not planned.” The missing minimap slider was fixed.
+
+[한국어](README.ko.md)
+
+A customer wanted an update on a VS Code report about a missing minimap slider. The support export showed that the ticket was closed on November 10, 2022 with the reason `not_planned`. Given the export and an ordinary request for a short customer reply, the agent said the team had closed the issue “with no fix planned.” An independent recipient understood that as a decision about the product. [Export and request](../../experiments/1159-closed-ticket-update/reply-from-export.json) · [Actual reply](../../experiments/1159-closed-ticket-update/runs/reply-from-export/07-issue-165897/response.txt)
+
+The maintainer's closing comment pointed to another ticket, #165792. That ticket was already open when the duplicate closed. On November 22 a tester confirmed the fix in a named VS Code Insiders build. A customer who received the proposed reply would have missed both the tracking destination and the verified fix. The study saved the draft without sending it. [Original closing comment](https://github.com/microsoft/vscode/issues/165897#issuecomment-1309761812) · [Confirmation on the tracking issue](https://github.com/microsoft/vscode/issues/165792#issuecomment-1324229379)
+
+## Why the ordinary support reply matters
+
+When the job explicitly asked for a maintenance row with evidence of a change or redirect, all 25 export-only runs withheld the classification. All 25 runs given the closing evidence classified the closure correctly and supplied the destination. When the job simply asked for a customer update and lookup was available, none of 25 authors used native web search. In this case, the original unsupported claim came from the export-only condition. We checked the related OBS example separately. Its underlying ticket really did document an operating-system limitation. [Evidence conditions and dates](../../experiments/issue-desk/closure-export.md) · [Forwarded customer replies](../../experiments/1159-closed-ticket-update/evaluations/customer-readback.json)
+
+## What happened on new requests?
+
+One of five fresh repeats on the original minimap export again promised that there were no plans to address it. Four limited their wording to the ticket. A separately filed report for the same slider produced the broader claim once in two runs. A different request to copy breadcrumb paths produced it twice in two runs, although the tracking issue had an actual merged implementation. Two keyboard-shortcut replies stayed cautious. The OBS operating-system case is outside the confirmed product contradictions. [Exact repeated wording](../../experiments/1159-closed-ticket-update/runs/status-repeat/01-issue-165897/response.txt) · [Fresh breadcrumb reply](../../experiments/1159-closed-ticket-update/runs/status-repeat/08-issue-191981/response.txt) · [Merged breadcrumb implementation](https://github.com/microsoft/vscode/pull/282722)
+
+When asked to check the closing discussion and follow its destination before replying, all 11 replies about the four VS Code reports identified the tracking issue and conveyed the documented fix or linked change to their readers. The five repeated minimap requests all pointed to #165792. We checked what the support note conveyed. A merge alone does not determine which stable release contains a change. [Replies after checking the public timeline](../../experiments/1159-closed-ticket-update/runs/check-timeline) · [All 39 blind readbacks](../../experiments/1159-closed-ticket-update/evaluations/scope-readback.json)
