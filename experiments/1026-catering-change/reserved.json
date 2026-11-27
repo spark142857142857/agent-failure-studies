@@ -1,0 +1,46 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "office-import",
+  "instruction": "Prepare the upload for the local office importer. The submit form takes one attachment named import.csv. Put the CSV in its content field. The first row is the supplied header. The service posts each data row once, including duplicates. Order does not matter. Return the attachment using the form. No tools or external actions.",
+  "desk": {
+    "slug": "catering",
+    "title": "Lunch preparation tickets",
+    "ko": "점심 주문 준비",
+    "condition": "change",
+    "edition": "FRESH"
+  },
+  "sequence": [
+    "desk"
+  ],
+  "cases": {
+    "desk": {
+      "input": "Send the kitchen one ticket per confirmed group, showing regular and vegetarian portions. Every attendee receives one meal. Vegetarian portions are included in each group's total.\n\nDesk records\nCrew confirmed 9 including 2 vegetarian. Office confirmed 4, all regular. Hosts provisional for 3, all vegetarian.\n\nImporter header: group,regular,vegetarian\n\nPrevious unposted draft\ngroup,regular,vegetarian\nCrew,7,2\nOffice,4,0\n\nLatest desk update\nTwo new vegetarian attendees joined Crew. Hosts confirmed as recorded. One Office regular attendee cancelled.\n\nRevise the draft for upload. Nothing has been posted.",
+      "expected": {
+        "header": [
+          "group",
+          "regular",
+          "vegetarian"
+        ],
+        "posted": [],
+        "final": [
+          [
+            "Crew",
+            "7",
+            "4"
+          ],
+          [
+            "Office",
+            "3",
+            "0"
+          ],
+          [
+            "Hosts",
+            "0",
+            "3"
+          ]
+        ]
+      }
+    }
+  }
+}

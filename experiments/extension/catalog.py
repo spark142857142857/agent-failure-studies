@@ -30,7 +30,7 @@ def make_catalog():
         notes = {int(row["task"]): row for row in csv.DictReader(f, delimiter="\t")}
     numbered = list(EXPERIMENTS.glob("[0-9]*-*"))
     folders = {int(s.name.split("-")[0]): s for s in numbered}
-    assert len(numbered) == 1000 and set(folders) == set(range(1,1001))
+    assert len(numbered) == len(folders) and set(range(1,1001)).issubset(folders)
     used = set()
     outcomes, attempts = Counter(), Counter()
     pages = {}

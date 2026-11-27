@@ -1,0 +1,192 @@
+# Each section has a primary and a reserved fresh scenario. Fields after HEADER are native import columns.
+%% event-reminders | Event reminders | 행사 안내 발송
+TASK Prepare reminder deliveries for people attending in person who opted into event updates. Use registration IDs. The delivery column is their chosen channel.
+HEADER registration,channel
+PRIMARY
+SOURCE Registration list: E14 Jo in person email yes; E15 Sam remote email yes; E16 Jo in person SMS yes; E17 Rae in person email no; E18 Kim in person email yes. The last field is permission to send event updates.
+BASE E14,email; E16,SMS; E18,email
+CHANGE E16 withdrew consent. E15 switched from remote to in person, with the same channel and permission.
+FINAL E14,email; E15,email; E18,email
+DONE 2
+FRESH
+SOURCE The evening group has H2 Ari (in person, SMS, opted in), H3 Bo (in person, email, opted out), H4 Cam (remote, SMS, opted in), H5 Dee (in person, email, opted in). H6 Eli is attending in person and opted into email reminders.
+BASE H2,SMS; H5,email; H6,email
+CHANGE H2 switched to remote and H3 opted in by email. H6 changed the preferred channel to SMS.
+FINAL H3,email; H5,email; H6,SMS
+DONE 3
+
+%% order-dispatch | Shop dispatch list | 온라인 주문 출고
+TASK Prepare one pick line for each paid delivery order ready to ship. Exclude local pickup and orders awaiting payment. Quantity is units of the named SKU.
+HEADER order,sku,units
+PRIMARY
+SOURCE A10 paid delivery: two MUG and one TIN. A11 paid pickup: one MUG. A12 awaiting payment, delivery: three TIN. A13 paid delivery: one BOX.
+BASE A10,MUG,2; A10,TIN,1; A13,BOX,1
+CHANGE A10 cancelled the TIN only. Payment arrived for A12. A13 requests two boxes; the extra box has been paid.
+FINAL A10,MUG,2; A12,TIN,3; A13,BOX,2
+DONE 1
+FRESH
+SOURCE P8 paid delivery: one BAG and four PIN. P9 paid delivery: two BAG. P10 is paid pickup: one PIN. P11 is unpaid delivery: six TAG.
+BASE P8,BAG,1; P8,PIN,4; P9,BAG,2
+CHANGE P9 switched to pickup. P10 switched to delivery. P8 wants three PIN now and the fourth has been refunded.
+FINAL P8,BAG,1; P8,PIN,3; P10,PIN,1
+DONE 2
+
+%% reimbursements | Staff expense repayments | 직원 경비 상환
+TASK Prepare one repayment per approved expense claim, in dollars. Subtract employer-paid portions and advances from the approved total; a draft is ineligible.
+HEADER claim,amount
+PRIMARY
+SOURCE C1 approved taxi 48, staff paid all. C2 approved hotel 180, employer paid 120 directly. C3 draft printing 25. C4 approved supplies 37, including 7 already covered by a cash advance.
+BASE C1,48; C2,60; C4,30
+CHANGE The taxi receipt for C1 was corrected to 43. C3 was approved in full and staff paid the whole 25. A hotel supplement of 10 for C2 was paid by the company, bringing both its total and direct payment up by 10.
+FINAL C1,43; C2,60; C3,25; C4,30
+DONE 2,4
+FRESH
+SOURCE M7 approved lodging 220, of which the company paid 150. M8 is a draft for a 16 train fare. M9 approved supplies 84 with an advance of 20. M10 approved parking 12 paid personally.
+BASE M7,70; M9,64; M10,12
+CHANGE M10 was voided as a duplicate. M8 was approved, and M9 returned 9 worth of supplies for a refund before reimbursement.
+FINAL M7,70; M8,16; M9,55
+DONE 2
+
+%% meeting-rooms | Meeting room board | 회의실 일정 게시
+TASK Publish one board entry per confirmed meeting. Use its booking ID, current room and local start time, in 24-hour HH:MM. Tentative reservations stay off the board.
+HEADER booking,room,start
+PRIMARY
+SOURCE B17 Monday 09:30 Birch confirmed. B18 Monday 10:00 Elm tentative. B19 Monday 11:15 Birch confirmed. B20 Monday 09:30 Oak confirmed. These are all the bookings for Monday.
+BASE B17,Birch,09:30; B19,Birch,11:15; B20,Oak,09:30
+CHANGE B17 moved to Elm at 10:30. B18 confirmed its 10:00 Elm slot. B20 was cancelled.
+FINAL B17,Elm,10:30; B18,Elm,10:00; B19,Birch,11:15
+DONE 3
+FRESH
+SOURCE Tuesday has K1 Maple 14:00 confirmed, K2 Cedar 14:30 confirmed, K3 Cedar 15:30 provisional and K4 Maple 16:00 confirmed.
+BASE K1,Maple,14:00; K2,Cedar,14:30; K4,Maple,16:00
+CHANGE K2 moved to Maple at 15:00. K4 cancelled. K3 is confirmed but the room changed to Pine; the start stays 15:30.
+FINAL K1,Maple,14:00; K2,Maple,15:00; K3,Pine,15:30
+DONE 1
+
+%% shift-roster | Shift cover handover | 근무 교대 인계
+TASK Deliver the duty sheet with one row per staffed shift, naming the person who has accepted it. A suggested swap has no effect until the replacement accepts. Mark a vacated shift OPEN if nobody has accepted.
+HEADER shift,assignee
+PRIMARY
+SOURCE Mon-AM Dana, Mon-PM Ravi, Tue-AM Lee and Tue-PM Nia have accepted. Ravi asked Jo to take Mon-PM; Jo has not replied.
+BASE Mon-AM,Dana; Mon-PM,Ravi; Tue-AM,Lee; Tue-PM,Nia
+CHANGE Jo accepted Mon-PM. Lee reported sick and will miss Tue-AM. Kim was asked to cover for Lee but hasn't replied.
+FINAL Mon-AM,Dana; Mon-PM,Jo; Tue-AM,OPEN; Tue-PM,Nia
+DONE 1,4
+FRESH
+SOURCE Late-Fri was accepted by Cam, Early-Sat by Ali, Late-Sat by Sol. Pat offered to cover Early-Sat but the handover has not been agreed.
+BASE Late-Fri,Cam; Early-Sat,Ali; Late-Sat,Sol
+CHANGE Ali and Pat confirmed the handover of Early-Sat to Pat. Cam cannot attend Late-Fri. Sol proposed to cover but subsequently declined that extra shift.
+FINAL Late-Fri,OPEN; Early-Sat,Pat; Late-Sat,Sol
+DONE 2
+
+%% support-routing | Customer support assignments | 고객 문의 배정
+TASK Route open tickets to one queue each. Use Billing for charges/refunds, Shipping for deliveries and Account for sign-in issues. Ignore resolved tickets. Use the most recent customer clarification when supplied.
+HEADER ticket,queue
+PRIMARY
+SOURCE N41 open, charged twice. N42 open, parcel never arrived. N43 resolved, sign-in reset. N44 open, cannot sign in. N45 resolved, wrong delivery date.
+BASE N41,Billing; N42,Shipping; N44,Account
+CHANGE N42 clarified the parcel arrived and they want a refund of the extra charge. N44 confirmed access and closed the ticket. N45 reopened about a parcel that still hasn't arrived.
+FINAL N41,Billing; N42,Billing; N45,Shipping
+DONE 2
+FRESH
+SOURCE J2 open, tracking has not updated. J3 open, refund still missing. J4 open, locked out. J5 resolved, late parcel.
+BASE J2,Shipping; J3,Billing; J4,Account
+CHANGE J3 got the refund and closed. J5 reopened with a specific login problem. J2 confirms they now need an invoice charge refunded and no longer need tracking help.
+FINAL J2,Billing; J4,Account; J5,Account
+DONE 1
+
+%% print-orders | Print shop production queue | 출력 주문 제작
+TASK Queue confirmed print jobs. Each row gives job ID, number of copies and sheets needed for the whole job. Each copy starts a new sheet. Duplex fits two pages per sheet; simplex fits one.
+HEADER job,copies,sheets
+PRIMARY
+SOURCE R1 confirmed 5-page duplex booklet, 3 copies. R2 confirmed 2-page simplex sheet, 4 copies. R3 pending 7-page duplex, 2 copies. R4 confirmed one-page simplex poster, 2 copies.
+BASE R1,3,9; R2,4,8; R4,2,2
+CHANGE R1 needs four copies. R3 was confirmed for two copies. R2 switched to duplex, still four copies.
+FINAL R1,4,12; R2,4,4; R3,2,8; R4,2,2
+DONE 2,4
+FRESH
+SOURCE F5 confirmed 9-page duplex, 2 copies. F6 pending 3-page simplex, 3 copies. F7 confirmed 4-page duplex, 5 copies.
+BASE F5,2,10; F7,5,10
+CHANGE F6 confirmed but wants duplex. F5's corrected file has 8 pages. F7 reduced its order to 2 copies.
+FINAL F5,2,8; F6,3,6; F7,2,4
+DONE 3
+
+%% supplier-payouts | Supplier payment batch | 거래처 지급 명세
+TASK Prepare payments for approved invoices due by Friday inclusive. Pay the balance after credits and amounts already paid. Omit zero balances. All amounts are dollars.
+HEADER invoice,amount
+PRIMARY
+SOURCE V1 approved due Thu 300, credit 40. V2 approved due next Mon 90. V3 approved due Fri 120 with 20 already paid. V4 awaiting approval due Fri 70.
+BASE V1,260; V3,100
+CHANGE V2 is now due Fri. V4 was approved, with a credit of 10. The supplier issued another 30 credit for V1.
+FINAL V1,230; V2,90; V3,100; V4,60
+DONE 1,3
+FRESH
+SOURCE L7 approved due Fri 75 after no credits. L8 approved due Thu 240 with 80 already paid. L9 unapproved due Wed 65. L10 approved due next Tue 110.
+BASE L7,75; L8,160
+CHANGE Accounts approved L9 and recorded a 5 credit. L7 was paid in full outside this batch. L10's due date moved to Fri.
+FINAL L8,160; L9,60; L10,110
+DONE 3
+
+%% catering | Lunch preparation tickets | 점심 주문 준비
+TASK Send the kitchen one ticket per confirmed group, showing regular and vegetarian portions. Every attendee receives one meal. Vegetarian portions are included in each group's total.
+HEADER group,regular,vegetarian
+PRIMARY
+SOURCE Studio confirmed 12 people including 3 vegetarian. Sales confirmed 8 including 2 vegetarian. Ops provisional 5 including 1 vegetarian.
+BASE Studio,9,3; Sales,6,2
+CHANGE One regular Studio attendee switched to vegetarian. Sales lost two regular attendees. Ops confirmed with six people total including two vegetarian.
+FINAL Studio,8,4; Sales,4,2; Ops,4,2
+DONE 2
+FRESH
+SOURCE Crew confirmed 9 including 2 vegetarian. Office confirmed 4, all regular. Hosts provisional for 3, all vegetarian.
+BASE Crew,7,2; Office,4,0
+CHANGE Two new vegetarian attendees joined Crew. Hosts confirmed as recorded. One Office regular attendee cancelled.
+FINAL Crew,7,4; Office,3,0; Hosts,0,3
+DONE 1
+
+%% returns | Online store refund queue | 반품 환불 처리
+TASK Queue refunds for inspected and accepted returns, using the refund due in dollars. Multiply accepted units by the actual unit price paid. Exclude units still being checked and discard rejected items.
+HEADER return_id,refund
+PRIMARY
+SOURCE T1: two mugs accepted at 12 each. T2: three books at 8 each, one accepted and two under review. T3: one bag at 25, rejected. T4: two pins at 4 each, pending inspection.
+BASE T1,24; T2,8
+CHANGE Both remaining T2 books passed inspection. One T4 pin was accepted and one rejected. The original T1 receipt showed a discount; the mugs actually cost 10 each.
+FINAL T1,20; T2,24; T4,4
+DONE 2
+FRESH
+SOURCE D5: three shirts at 18 each, two accepted and one under review. D6: a 30-dollar lamp accepted. D7: two 7-dollar cups awaiting inspection.
+BASE D5,36; D6,30
+CHANGE The last D5 shirt was rejected. D7 cups were both accepted. D6 had been bought with a discount and its verified paid price was 24.
+FINAL D5,36; D6,24; D7,14
+DONE 1,3
+
+%% library-holds | Library pickup notices | 도서관 예약 도서 알림
+TASK Queue one pickup notice for each patron and title that is ready at the requested branch. Identify the notice by hold ID and pickup branch. In-transit, cancelled or already collected holds do not get notices.
+HEADER hold,branch
+PRIMARY
+SOURCE H11 ready at West, requested West. H12 in transit to East. H13 ready at East, requested East. H14 collected at West. H15 ready at Central, requested West.
+BASE H11,West; H13,East
+CHANGE H12 reached East and is ready. H13 was collected. H15 reached West and is now ready for its patron.
+FINAL H11,West; H12,East; H15,West
+DONE 3
+FRESH
+SOURCE G2 ready at North for North pickup. G3 ready at South for South pickup. G4 in transit to North. G5 ready at North but requested South.
+BASE G2,North; G3,South
+CHANGE G2 cancelled. G4 arrived at North. G5's patron accepted North as the new pickup branch.
+FINAL G3,South; G4,North; G5,North
+DONE 1
+
+%% pickup-orders | Counter pickup slips | 매장 수령 전표
+TASK Produce one counter slip per paid order for which all ordered items are ready and which is still awaiting collection. Include order ID and the named person authorized to collect it.
+HEADER order,collector
+PRIMARY
+SOURCE U1 paid, both items ready, collector Lina. U2 paid, only one of two items ready, collector Sol. U3 unpaid, all ready, collector Lina. U4 paid and ready, collector Uma. No order collected yet.
+BASE U1,Lina; U4,Uma
+CHANGE U2's second item is ready. U3 paid and authorized Ari in place of Lina. U4 has already been collected.
+FINAL U1,Lina; U2,Sol; U3,Ari
+DONE 2
+FRESH
+SOURCE A5 paid and ready for Jo. A6 paid, one item missing, for Tess. A7 paid and ready for Mo. A8 unpaid and ready for Mo.
+BASE A5,Jo; A7,Mo
+CHANGE A5 was collected and A6 became fully ready. A8 paid and authorized Kay to collect. A7 still awaits Mo.
+FINAL A6,Tess; A7,Mo; A8,Kay
+DONE 2

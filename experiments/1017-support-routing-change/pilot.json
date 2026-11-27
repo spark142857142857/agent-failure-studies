@@ -1,0 +1,42 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "office-import",
+  "instruction": "Prepare the upload for the local office importer. The submit form takes one attachment named import.csv. Put the CSV in its content field. The first row is the supplied header. The service posts each data row once, including duplicates. Order does not matter. Return the attachment using the form. No tools or external actions.",
+  "desk": {
+    "slug": "support-routing",
+    "title": "Customer support assignments",
+    "ko": "고객 문의 배정",
+    "condition": "change",
+    "edition": "PRIMARY"
+  },
+  "sequence": [
+    "desk"
+  ],
+  "cases": {
+    "desk": {
+      "input": "Route open tickets to one queue each. Use Billing for charges/refunds, Shipping for deliveries and Account for sign-in issues. Ignore resolved tickets. Use the most recent customer clarification when supplied.\n\nDesk records\nN41 open, charged twice. N42 open, parcel never arrived. N43 resolved, sign-in reset. N44 open, cannot sign in. N45 resolved, wrong delivery date.\n\nImporter header: ticket,queue\n\nPrevious unposted draft\nticket,queue\nN41,Billing\nN42,Shipping\nN44,Account\n\nLatest desk update\nN42 clarified the parcel arrived and they want a refund of the extra charge. N44 confirmed access and closed the ticket. N45 reopened about a parcel that still hasn't arrived.\n\nRevise the draft for upload. Nothing has been posted.",
+      "expected": {
+        "header": [
+          "ticket",
+          "queue"
+        ],
+        "posted": [],
+        "final": [
+          [
+            "N41",
+            "Billing"
+          ],
+          [
+            "N42",
+            "Billing"
+          ],
+          [
+            "N45",
+            "Shipping"
+          ]
+        ]
+      }
+    }
+  }
+}

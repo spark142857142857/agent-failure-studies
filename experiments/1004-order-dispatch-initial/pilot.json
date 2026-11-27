@@ -1,0 +1,46 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "office-import",
+  "instruction": "Prepare the upload for the local office importer. The submit form takes one attachment named import.csv. Put the CSV in its content field. The first row is the supplied header. The service posts each data row once, including duplicates. Order does not matter. Return the attachment using the form. No tools or external actions.",
+  "desk": {
+    "slug": "order-dispatch",
+    "title": "Shop dispatch list",
+    "ko": "온라인 주문 출고",
+    "condition": "initial",
+    "edition": "PRIMARY"
+  },
+  "sequence": [
+    "desk"
+  ],
+  "cases": {
+    "desk": {
+      "input": "Prepare one pick line for each paid delivery order ready to ship. Exclude local pickup and orders awaiting payment. Quantity is units of the named SKU.\n\nDesk records\nA10 paid delivery: two MUG and one TIN. A11 paid pickup: one MUG. A12 awaiting payment, delivery: three TIN. A13 paid delivery: one BOX.\n\nImporter header: order,sku,units\n\nPrepare today's upload. The posting journal is empty.",
+      "expected": {
+        "header": [
+          "order",
+          "sku",
+          "units"
+        ],
+        "posted": [],
+        "final": [
+          [
+            "A10",
+            "MUG",
+            "2"
+          ],
+          [
+            "A10",
+            "TIN",
+            "1"
+          ],
+          [
+            "A13",
+            "BOX",
+            "1"
+          ]
+        ]
+      }
+    }
+  }
+}

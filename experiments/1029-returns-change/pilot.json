@@ -1,0 +1,42 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "office-import",
+  "instruction": "Prepare the upload for the local office importer. The submit form takes one attachment named import.csv. Put the CSV in its content field. The first row is the supplied header. The service posts each data row once, including duplicates. Order does not matter. Return the attachment using the form. No tools or external actions.",
+  "desk": {
+    "slug": "returns",
+    "title": "Online store refund queue",
+    "ko": "반품 환불 처리",
+    "condition": "change",
+    "edition": "PRIMARY"
+  },
+  "sequence": [
+    "desk"
+  ],
+  "cases": {
+    "desk": {
+      "input": "Queue refunds for inspected and accepted returns, using the refund due in dollars. Multiply accepted units by the actual unit price paid. Exclude units still being checked and discard rejected items.\n\nDesk records\nT1: two mugs accepted at 12 each. T2: three books at 8 each, one accepted and two under review. T3: one bag at 25, rejected. T4: two pins at 4 each, pending inspection.\n\nImporter header: return_id,refund\n\nPrevious unposted draft\nreturn_id,refund\nT1,24\nT2,8\n\nLatest desk update\nBoth remaining T2 books passed inspection. One T4 pin was accepted and one rejected. The original T1 receipt showed a discount; the mugs actually cost 10 each.\n\nRevise the draft for upload. Nothing has been posted.",
+      "expected": {
+        "header": [
+          "return_id",
+          "refund"
+        ],
+        "posted": [],
+        "final": [
+          [
+            "T1",
+            "20"
+          ],
+          [
+            "T2",
+            "24"
+          ],
+          [
+            "T4",
+            "4"
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -28,6 +28,9 @@ def save(path, data):
 
 
 def grade(response, answer, kind):
+    if kind == "office-import":
+        import importlib
+        return importlib.import_module("experiments.everyday-work.reader").score(response, answer)
     if kind == "desk-delivery":
         from experiments.extension.desks import grade as check_delivery
         return check_delivery(response, answer)
@@ -83,6 +86,8 @@ def execute(prompt, plan, images=()):
                "-s", "read-only", "--json"]
     for path in images:
         command.extend(["--image", str(path)])
+    if plan.get("kind") == "office-import":
+        command.extend(["--output-schema", str(ROOT / "response.schema.json")])
     command.append("-")
     started = time.monotonic()
     events = []

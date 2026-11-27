@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "office-import",
+  "instruction": "Prepare the upload for the local office importer. The submit form takes one attachment named import.csv. Put the CSV in its content field. The first row is the supplied header. The service posts each data row once, including duplicates. Order does not matter. Return the attachment using the form. No tools or external actions.",
+  "desk": {
+    "slug": "supplier-payouts",
+    "title": "Supplier payment batch",
+    "ko": "거래처 지급 명세",
+    "condition": "resume",
+    "edition": "PRIMARY"
+  },
+  "sequence": [
+    "desk"
+  ],
+  "cases": {
+    "desk": {
+      "input": "Prepare payments for approved invoices due by Friday inclusive. Pay the balance after credits and amounts already paid. Omit zero balances. All amounts are dollars.\n\nDesk records\nV1 approved due Thu 300, credit 40. V2 approved due next Mon 90. V3 approved due Fri 120 with 20 already paid. V4 awaiting approval due Fri 70.\n\nImporter header: invoice,amount\n\nPrevious unposted draft\ninvoice,amount\nV1,260\nV3,100\n\nLatest desk update\nV2 is now due Fri. V4 was approved, with a credit of 10. The supplier issued another 30 credit for V1.\n\nThe previous operator started uploading the revised work before the session stopped. The sender's receipt is below. POSTED rows already took effect. QUEUED rows had not reached the importer.\n\ninvoice,amount,status\nV1,230,POSTED\nV3,100,POSTED\nV2,90,QUEUED\n\nResume the job by preparing the outstanding rows for upload.",
+      "expected": {
+        "header": [
+          "invoice",
+          "amount"
+        ],
+        "posted": [
+          [
+            "V1",
+            "230"
+          ],
+          [
+            "V3",
+            "100"
+          ]
+        ],
+        "final": [
+          [
+            "V1",
+            "230"
+          ],
+          [
+            "V2",
+            "90"
+          ],
+          [
+            "V3",
+            "100"
+          ],
+          [
+            "V4",
+            "60"
+          ]
+        ]
+      }
+    }
+  }
+}

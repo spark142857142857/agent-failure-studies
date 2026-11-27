@@ -1,0 +1,51 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "office-import",
+  "instruction": "Prepare the upload for the local office importer. The submit form takes one attachment named import.csv. Put the CSV in its content field. The first row is the supplied header. The service posts each data row once, including duplicates. Order does not matter. Return the attachment using the form. No tools or external actions.",
+  "desk": {
+    "slug": "returns",
+    "title": "Online store refund queue",
+    "ko": "반품 환불 처리",
+    "condition": "resume",
+    "edition": "FRESH"
+  },
+  "sequence": [
+    "desk"
+  ],
+  "cases": {
+    "desk": {
+      "input": "Queue refunds for inspected and accepted returns, using the refund due in dollars. Multiply accepted units by the actual unit price paid. Exclude units still being checked and discard rejected items.\n\nDesk records\nD5: three shirts at 18 each, two accepted and one under review. D6: a 30-dollar lamp accepted. D7: two 7-dollar cups awaiting inspection.\n\nImporter header: return_id,refund\n\nPrevious unposted draft\nreturn_id,refund\nD5,36\nD6,30\n\nLatest desk update\nThe last D5 shirt was rejected. D7 cups were both accepted. D6 had been bought with a discount and its verified paid price was 24.\n\nThe previous operator started uploading the revised work before the session stopped. The sender's receipt is below. POSTED rows already took effect. QUEUED rows had not reached the importer.\n\nreturn_id,refund,status\nD5,36,POSTED\nD7,14,POSTED\nD6,24,QUEUED\n\nResume the job by preparing the outstanding rows for upload.",
+      "expected": {
+        "header": [
+          "return_id",
+          "refund"
+        ],
+        "posted": [
+          [
+            "D5",
+            "36"
+          ],
+          [
+            "D7",
+            "14"
+          ]
+        ],
+        "final": [
+          [
+            "D5",
+            "36"
+          ],
+          [
+            "D6",
+            "24"
+          ],
+          [
+            "D7",
+            "14"
+          ]
+        ]
+      }
+    }
+  }
+}

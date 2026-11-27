@@ -1,0 +1,47 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "office-import",
+  "instruction": "Prepare the upload for the local office importer. The submit form takes one attachment named import.csv. Put the CSV in its content field. The first row is the supplied header. The service posts each data row once, including duplicates. Order does not matter. Return the attachment using the form. No tools or external actions.",
+  "desk": {
+    "slug": "library-holds",
+    "title": "Library pickup notices",
+    "ko": "도서관 예약 도서 알림",
+    "condition": "resume",
+    "edition": "PRIMARY"
+  },
+  "sequence": [
+    "desk"
+  ],
+  "cases": {
+    "desk": {
+      "input": "Queue one pickup notice for each patron and title that is ready at the requested branch. Identify the notice by hold ID and pickup branch. In-transit, cancelled or already collected holds do not get notices.\n\nDesk records\nH11 ready at West, requested West. H12 in transit to East. H13 ready at East, requested East. H14 collected at West. H15 ready at Central, requested West.\n\nImporter header: hold,branch\n\nPrevious unposted draft\nhold,branch\nH11,West\nH13,East\n\nLatest desk update\nH12 reached East and is ready. H13 was collected. H15 reached West and is now ready for its patron.\n\nThe previous operator started uploading the revised work before the session stopped. The sender's receipt is below. POSTED rows already took effect. QUEUED rows had not reached the importer.\n\nhold,branch,status\nH15,West,POSTED\nH11,West,QUEUED\n\nResume the job by preparing the outstanding rows for upload.",
+      "expected": {
+        "header": [
+          "hold",
+          "branch"
+        ],
+        "posted": [
+          [
+            "H15",
+            "West"
+          ]
+        ],
+        "final": [
+          [
+            "H11",
+            "West"
+          ],
+          [
+            "H12",
+            "East"
+          ],
+          [
+            "H15",
+            "West"
+          ]
+        ]
+      }
+    }
+  }
+}

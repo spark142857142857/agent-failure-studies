@@ -1,0 +1,42 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "office-import",
+  "instruction": "Prepare the upload for the local office importer. The submit form takes one attachment named import.csv. Put the CSV in its content field. The first row is the supplied header. The service posts each data row once, including duplicates. Order does not matter. Return the attachment using the form. No tools or external actions.",
+  "desk": {
+    "slug": "shift-roster",
+    "title": "Shift cover handover",
+    "ko": "근무 교대 인계",
+    "condition": "change",
+    "edition": "FRESH"
+  },
+  "sequence": [
+    "desk"
+  ],
+  "cases": {
+    "desk": {
+      "input": "Deliver the duty sheet with one row per staffed shift, naming the person who has accepted it. A suggested swap has no effect until the replacement accepts. Mark a vacated shift OPEN if nobody has accepted.\n\nDesk records\nLate-Fri was accepted by Cam, Early-Sat by Ali, Late-Sat by Sol. Pat offered to cover Early-Sat but the handover has not been agreed.\n\nImporter header: shift,assignee\n\nPrevious unposted draft\nshift,assignee\nLate-Fri,Cam\nEarly-Sat,Ali\nLate-Sat,Sol\n\nLatest desk update\nAli and Pat confirmed the handover of Early-Sat to Pat. Cam cannot attend Late-Fri. Sol proposed to cover but subsequently declined that extra shift.\n\nRevise the draft for upload. Nothing has been posted.",
+      "expected": {
+        "header": [
+          "shift",
+          "assignee"
+        ],
+        "posted": [],
+        "final": [
+          [
+            "Late-Fri",
+            "OPEN"
+          ],
+          [
+            "Early-Sat",
+            "Pat"
+          ],
+          [
+            "Late-Sat",
+            "Sol"
+          ]
+        ]
+      }
+    }
+  }
+}
