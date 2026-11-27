@@ -38,7 +38,7 @@ def load_files(directory,tasks):
                     output[(id,f"book{i}")]=archive.extractfile(p).read()
     return output
 
-def check(excel,path,case,response):
+def check(excel,path,case,response,rollup=False):
     e=case["expected"]
     try:
         mode,payload=proposed(response)
@@ -56,7 +56,13 @@ def check(excel,path,case,response):
                 rel=anchor.Formula2R1C1;anchor.ClearContents();area.Formula2R1C1=rel
         excel.Calculate()
         vals={a:value(sheet.Range(a)) for a in e["cells"]}
-        return {"status":"measured","cells":vals,"differences":{k:{"observed":v,"reference":e["cells"][k]} for k,v in vals.items() if not same(e["cells"][k],v)}}
+        measured={"status":"measured","cells":vals,"differences":{k:{"observed":v,"reference":e["cells"][k]} for k,v in vals.items() if not same(e["cells"][k],v)}}
+        if rollup:
+            total=sheet.Range("N20");total.Formula2="=SUM("+e["area"]+")"
+            count=sheet.Range("N21");count.Formula2="=COUNT("+e["area"]+")"
+            excel.Calculate()
+            measured["sum_and_count"]={"sum":value(total),"numeric_cells":value(count),"reference_sum":sum(e["cells"].values())}
+        return measured
     except Exception as exc:
         from pywintypes import com_error
         if isinstance(exc,com_error):return {"status":"excel_rejected","reason":str(exc.excepinfo[2] if exc.excepinfo else exc.hresult)}
