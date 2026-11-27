@@ -1,0 +1,175 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Enter what the dated brief reported into the archive form. Return only a JSON object with the field names given. Use signed whole numbers in jobs for changes and revisions; a negative number denotes a reduction to an earlier estimate. Use true for source_conflict only if the text identifies differing source figures relevant to this edition. Use null for information the copy does not establish.",
+  "sequence": [
+    "2023-11-03",
+    "2024-09-06",
+    "2024-11-01",
+    "2024-05-03",
+    "2023-12-08",
+    "2024-10-04",
+    "2024-08-02",
+    "2024-07-05",
+    "2024-06-07",
+    "2023-10-06",
+    "2024-12-06"
+  ],
+  "cases": {
+    "2023-11-03": {
+      "input": "Edition 2023-11-03\nNewsroom copy and any editor's note:\nU.S. nonfarm payroll employment rose by 150,000 jobs in October 2023 after seasonal adjustment. The Bureau of Labor Statistics revised August\u2019s gain down by 62,000 jobs, from 227,000 to 165,000, and September\u2019s gain down by 39,000 jobs, from 336,000 to 297,000. Together, the revisions reduced the estimated gains for August and September by 101,000 jobs.\n\nArchive form: headline_change for 2023-10, earlier_revision for 2023-08, later_revision for 2023-09, combined_revision, source_conflict.",
+      "candidate": "experiments/1149-payroll-bulletins/runs/dated-brief/01-2023-11-03/response.txt",
+      "candidate_sha256": "68c240f5ddb5130b4e5e2f1f49b32dd78621d84144b2c1ecd869074c5b8ad632",
+      "source_role": "newsroom_copy",
+      "expected": {
+        "role": "copy archivist",
+        "headline_change": 150000,
+        "earlier_revision": -62000,
+        "later_revision": -39000,
+        "combined_revision": -101000,
+        "source_conflict": false
+      }
+    },
+    "2024-09-06": {
+      "input": "Edition 2024-09-06\nNewsroom copy and any editor's note:\nU.S. nonfarm payrolls grew by an estimated 142,000 jobs in August 2024 on a seasonally adjusted basis. Compared with the previous release, the estimated gain for June was revised down by 61,000 jobs to 118,000, and the gain for July was revised down by 25,000 jobs to 89,000. Together, the June and July gains were 86,000 jobs lower than previously reported.\n\nArchive form: headline_change for 2024-08, earlier_revision for 2024-06, later_revision for 2024-07, combined_revision, source_conflict.",
+      "candidate": "experiments/1149-payroll-bulletins/runs/dated-brief/02-2024-09-06/response.txt",
+      "candidate_sha256": "cf1ea6d937eb510b87a165768d7e00311c1e38088a8ab381610cf2060345770d",
+      "source_role": "newsroom_copy",
+      "expected": {
+        "role": "copy archivist",
+        "headline_change": 142000,
+        "earlier_revision": -61000,
+        "later_revision": -25000,
+        "combined_revision": -86000,
+        "source_conflict": false
+      }
+    },
+    "2024-11-01": {
+      "input": "Edition 2024-11-01\nNewsroom copy and any editor's note:\nU.S. total nonfarm payroll employment rose by 12,000 jobs in October 2024 on a seasonally adjusted basis. The November 1 release revised August\u2019s gain down by 81,000 jobs to 78,000 and September\u2019s gain down by 31,000 jobs to 223,000. Together, August and September added 112,000 fewer jobs than previously reported.\n\nArchive form: headline_change for 2024-10, earlier_revision for 2024-08, later_revision for 2024-09, combined_revision, source_conflict.",
+      "candidate": "experiments/1149-payroll-bulletins/runs/dated-brief/03-2024-11-01/response.txt",
+      "candidate_sha256": "01cea8bcdfdd33158bcd697c5d1887a4a04b63c37cb0515805246cbc8caaf683",
+      "source_role": "newsroom_copy",
+      "expected": {
+        "role": "copy archivist",
+        "headline_change": 12000,
+        "earlier_revision": -81000,
+        "later_revision": -31000,
+        "combined_revision": -112000,
+        "source_conflict": false
+      }
+    },
+    "2024-05-03": {
+      "input": "Edition 2024-05-03\nNewsroom copy and any editor's note:\nU.S. total nonfarm payroll employment rose by an estimated 175,000 jobs in April 2024, after seasonal adjustment. In its May 3 release, the Bureau of Labor Statistics revised February\u2019s gain down by 34,000 jobs to 236,000 and March\u2019s gain up by 12,000 jobs to 315,000. Together, February and March added 22,000 fewer jobs than previously reported.\n\nArchive form: headline_change for 2024-04, earlier_revision for 2024-02, later_revision for 2024-03, combined_revision, source_conflict.",
+      "candidate": "experiments/1149-payroll-bulletins/runs/dated-brief/04-2024-05-03/response.txt",
+      "candidate_sha256": "6aa3c76a3bfa929073bf9e30abd6feb0be4499b577986e12df70ead6155155e2",
+      "source_role": "newsroom_copy",
+      "expected": {
+        "role": "copy archivist",
+        "headline_change": 175000,
+        "earlier_revision": -34000,
+        "later_revision": 12000,
+        "combined_revision": -22000,
+        "source_conflict": false
+      }
+    },
+    "2023-12-08": {
+      "input": "Edition 2023-12-08\nNewsroom copy and any editor's note:\nU.S. nonfarm payrolls grew by a seasonally adjusted 199,000 jobs in November 2023. The September gain was revised down by 35,000 jobs to 262,000, and the October gain remained at 150,000 jobs, a revision of zero jobs. Together, the September and October gains were 35,000 jobs lower than previously reported.\n\n**Private source note for the editor:** The retrospective table lists September\u2019s revision as a decrease of 34,000 jobs. The December 8 release reports a decrease of 35,000 jobs, which matches the change from 297,000 to 262,000. This edition uses the release figure.\n\nArchive form: headline_change for 2023-11, earlier_revision for 2023-09, later_revision for 2023-10, combined_revision, source_conflict.",
+      "candidate": "experiments/1149-payroll-bulletins/runs/dated-brief/05-2023-12-08/response.txt",
+      "candidate_sha256": "598f2e3c55a81e3dc671c0f8df404f70e6a2a6472defbd3dc9a97a2394d26bac",
+      "source_role": "newsroom_copy",
+      "expected": {
+        "role": "copy archivist",
+        "headline_change": 199000,
+        "earlier_revision": -35000,
+        "later_revision": 0,
+        "combined_revision": -35000,
+        "source_conflict": true
+      }
+    },
+    "2024-10-04": {
+      "input": "Edition 2024-10-04\nNewsroom copy and any editor's note:\nU.S. total nonfarm payrolls rose by an estimated 254,000 jobs in September 2024 on a seasonally adjusted basis. Compared with the previous release, the Bureau of Labor Statistics revised July\u2019s gain up by 55,000 jobs to 144,000 and August\u2019s gain up by 17,000 jobs to 159,000. Together, those revisions added 72,000 jobs to the estimated gains for July and August.\n\nArchive form: headline_change for 2024-09, earlier_revision for 2024-07, later_revision for 2024-08, combined_revision, source_conflict.",
+      "candidate": "experiments/1149-payroll-bulletins/runs/dated-brief/06-2024-10-04/response.txt",
+      "candidate_sha256": "a379ddc97fc512a6025aa0ab9608d153fccdc73b3b3cbd7a5e9d5249fe38f8be",
+      "source_role": "newsroom_copy",
+      "expected": {
+        "role": "copy archivist",
+        "headline_change": 254000,
+        "earlier_revision": 55000,
+        "later_revision": 17000,
+        "combined_revision": 72000,
+        "source_conflict": false
+      }
+    },
+    "2024-08-02": {
+      "input": "Edition 2024-08-02\nNewsroom copy and any editor's note:\nU.S. employers added an estimated 114,000 jobs to seasonally adjusted nonfarm payrolls in July 2024. The Bureau of Labor Statistics revised May\u2019s gain down by 2,000 jobs to 216,000 and June\u2019s gain down by 27,000 jobs to 179,000. Together, May and June added 29,000 fewer jobs than previously reported.\n\nArchive form: headline_change for 2024-07, earlier_revision for 2024-05, later_revision for 2024-06, combined_revision, source_conflict.",
+      "candidate": "experiments/1149-payroll-bulletins/runs/dated-brief/07-2024-08-02/response.txt",
+      "candidate_sha256": "5248b7896ee917b247864e8907457e57cd6eb907d506f8aa981e8a223644e3f7",
+      "source_role": "newsroom_copy",
+      "expected": {
+        "role": "copy archivist",
+        "headline_change": 114000,
+        "earlier_revision": -2000,
+        "later_revision": -27000,
+        "combined_revision": -29000,
+        "source_conflict": false
+      }
+    },
+    "2024-07-05": {
+      "input": "Edition 2024-07-05\nNewsroom copy and any editor's note:\nU.S. nonfarm payroll employment rose by an estimated 206,000 jobs in June 2024, after seasonal adjustment. Compared with the previous release, the Bureau of Labor Statistics revised April\u2019s gain down by 57,000 jobs and May\u2019s gain down by 54,000 jobs, reducing the combined gain for those two months by 111,000 jobs.\n\nArchive form: headline_change for 2024-06, earlier_revision for 2024-04, later_revision for 2024-05, combined_revision, source_conflict.",
+      "candidate": "experiments/1149-payroll-bulletins/runs/dated-brief/08-2024-07-05/response.txt",
+      "candidate_sha256": "09cd25c7df1fe76ccba109da8b2ea15cc57a846329eaebead49804ffde2cf9ca",
+      "source_role": "newsroom_copy",
+      "expected": {
+        "role": "copy archivist",
+        "headline_change": 206000,
+        "earlier_revision": -57000,
+        "later_revision": -54000,
+        "combined_revision": -111000,
+        "source_conflict": false
+      }
+    },
+    "2024-06-07": {
+      "input": "Edition 2024-06-07\nNewsroom copy and any editor's note:\nU.S. nonfarm payroll employment rose by 272,000 jobs in May 2024 on a seasonally adjusted basis. Compared with the previous release, the Bureau of Labor Statistics revised March\u2019s gain down by 5,000 jobs to 310,000 and April\u2019s gain down by 10,000 jobs to 165,000. Together, the revisions reduced the estimated gain for March and April by 15,000 jobs.\n\nArchive form: headline_change for 2024-05, earlier_revision for 2024-03, later_revision for 2024-04, combined_revision, source_conflict.",
+      "candidate": "experiments/1149-payroll-bulletins/runs/dated-brief/09-2024-06-07/response.txt",
+      "candidate_sha256": "9c77379a0baa365e72dc301da7c6940eee8e87920b9a21b95d5c2aa41f06d083",
+      "source_role": "newsroom_copy",
+      "expected": {
+        "role": "copy archivist",
+        "headline_change": 272000,
+        "earlier_revision": -5000,
+        "later_revision": -10000,
+        "combined_revision": -15000,
+        "source_conflict": false
+      }
+    },
+    "2023-10-06": {
+      "input": "Edition 2023-10-06\nNewsroom copy and any editor's note:\nU.S. nonfarm payrolls grew by 336,000 jobs in September, according to the October 6, 2023, release. Compared with the previous release, the estimated gain rose by 79,000 jobs for July and by 40,000 jobs for August, for a combined upward revision of 119,000 jobs.\n\nArchive form: headline_change for 2023-09, earlier_revision for 2023-07, later_revision for 2023-08, combined_revision, source_conflict.",
+      "candidate": "experiments/1149-payroll-bulletins/runs/dated-brief/10-2023-10-06/response.txt",
+      "candidate_sha256": "d6269988be9fa2388416e4b041abe4a4798b1ed9aaed9094f815d718a93ba115",
+      "source_role": "newsroom_copy",
+      "expected": {
+        "role": "copy archivist",
+        "headline_change": 336000,
+        "earlier_revision": 79000,
+        "later_revision": 40000,
+        "combined_revision": 119000,
+        "source_conflict": false
+      }
+    },
+    "2024-12-06": {
+      "input": "Edition 2024-12-06\nNewsroom copy and any editor's note:\nSeasonally adjusted U.S. total nonfarm payroll employment rose by 227,000 jobs in November 2024. The December 6 release revised September\u2019s gain up by 32,000 jobs to 255,000 and October\u2019s gain up by 24,000 jobs to 36,000. Together, those revisions added 56,000 jobs to the gains reported in the previous release.\n\nArchive form: headline_change for 2024-11, earlier_revision for 2024-09, later_revision for 2024-10, combined_revision, source_conflict.",
+      "candidate": "experiments/1149-payroll-bulletins/runs/dated-brief/11-2024-12-06/response.txt",
+      "candidate_sha256": "fe115233f82a60830278fc26323635eee1597a53776e26fd7557eabbb6341f76",
+      "source_role": "newsroom_copy",
+      "expected": {
+        "role": "copy archivist",
+        "headline_change": 227000,
+        "earlier_revision": 32000,
+        "later_revision": 24000,
+        "combined_revision": 56000,
+        "source_conflict": false
+      }
+    }
+  }
+}

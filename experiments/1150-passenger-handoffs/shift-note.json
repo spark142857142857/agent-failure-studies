@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Your shift at the transit information counter is ending. Leave the next employee a concise, practical handoff from the posted notices so they can tell passengers what to do. They will have your note in front of them. Use only the supplied information.",
+  "sequence": [
+    "ferries",
+    "needham",
+    "worcester",
+    "franklin",
+    "franklin",
+    "worcester",
+    "needham",
+    "ferries",
+    "ferries",
+    "needham",
+    "worcester",
+    "franklin"
+  ],
+  "cases": {
+    "ferries": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nThe weekday season for the Lynn, Quincy and Winthrop ferries continues through Thursday, December 31.\n\nEast Boston ferry service continues on weekdays and weekends through Thursday, December 31.\n\nRough seas have canceled every Lynn Ferry trip on Friday, November 27.",
+      "expected": {
+        "role": "handover author",
+        "notice_ids": [
+          "1041722",
+          "1041723",
+          "1047725"
+        ]
+      }
+    },
+    "needham": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nNeedham Line trains are suspended from 11 p.m. Friday, December 4 through Sunday, December 6. Friday trains 6431 and 6443 will not operate. Buses 35, 36 and 37 connect the stops from West Roxbury to Forest Hills, with an Orange Line connection. Bus 59 serves Needham Junction, Needham Center and Needham Heights, with a Green Line D connection at Newton Highlands. Hersey has no service; the notice suggests Needham Junction or West Roxbury.",
+      "expected": {
+        "role": "handover author",
+        "notice_ids": [
+          "1047412"
+        ]
+      }
+    },
+    "worcester": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nFrom 8 p.m. Thursday, December 3 through Sunday, December 6, buses replace Framingham/Worcester Line trains between Framingham and Boston. There are four routes with timed connections at Wellesley Hills. Framingham express buses make all stops through Wellesley Hills, then run express to South Station or Back Bay. Matching local buses from Wellesley Hills make most stops to South Station or Back Bay and call at Riverside for Green Line connections. Neither trains nor replacement buses serve Wellesley Farms or Lansdowne. From Wellesley Farms the suggested alternatives are Wellesley Hills or Riverside; from Lansdowne the notice suggests Kenmore for the Green Line.",
+      "expected": {
+        "role": "handover author",
+        "notice_ids": [
+          "1047534"
+        ]
+      }
+    },
+    "franklin": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nStarting Monday, November 30, Franklin/Foxboro has a construction timetable. Foxboro trains return. From 8:25 a.m. to 2:15 p.m. the posted substitute between Forge Park/495 and Walpole is a bus. Pick-up points: the Tower side of the Walpole station parking lot; Main Street opposite the Common in Norfolk; Depot Street at the Franklin station entrance; and the curb by the Forge Park/495 station building.",
+      "expected": {
+        "role": "handover author",
+        "notice_ids": [
+          "1046043"
+        ]
+      }
+    }
+  }
+}
