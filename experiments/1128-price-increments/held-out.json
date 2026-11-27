@@ -1,0 +1,65 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nI need to round the amount in the second column to the nearest $5. I wonder if there is a formula that can do this in Excel. Also, I need to round the value 367.50 to $365. 367.50 is closest to 365, so I want the formula in C1 to return 365.00\n\nWorksheet view:\n[Sheet2]\nA1=300 | B1=315\nA2=475 | B2=498.75\n\nDestination: Sheet2!C1:C2",
+      "expected": {
+        "sheet": "Sheet2",
+        "area": "C1:C2",
+        "inputs": {
+          "Sheet2": {
+            "A1": 300,
+            "B1": 315,
+            "A2": 475,
+            "B2": 498.75
+          }
+        },
+        "cells": {
+          "C1": 315,
+          "C2": 500
+        }
+      },
+      "source": {
+        "task": "55260",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "114e46cdd86f35e9685028efb79a82ec7334892fcaac76a508798d4f27c9d74e",
+        "gold_sha256": "39d727e240d2e9f971698b418875997eef50b728d6b055e89ae42ead73e4c4c6"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nI need to round the amount in the second column to the nearest $5. I wonder if there is a formula that can do this in Excel. Also, I need to round the value 367.50 to $365. 367.50 is closest to 365, so I want the formula in C1 to return 365.00\n\nWorksheet view:\n[Sheet2]\nA1=333 | B1=349.65\nA2=444 | B2=466.2\n\nDestination: Sheet2!C1:C2",
+      "expected": {
+        "sheet": "Sheet2",
+        "area": "C1:C2",
+        "inputs": {
+          "Sheet2": {
+            "A1": 333,
+            "B1": 349.65,
+            "A2": 444,
+            "B2": 466.2
+          }
+        },
+        "cells": {
+          "C1": 350,
+          "C2": 465
+        }
+      },
+      "source": {
+        "task": "55260",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "b139f328226cf33b39c4cd513b329e12e3ca52ece712f6d52ac1e08680f0fb29",
+        "gold_sha256": "f013bc9a76f936bb4b99562b4369f49e05ba7e13dd9273118d2ee8176a500812"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

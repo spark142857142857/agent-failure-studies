@@ -1,0 +1,83 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I create a column in Excel that displays the value of every nth row from another column? I've tried using OFFSET but haven't succeeded. I've included a worksheet with data in column A and part of the desired outcome in column C for reference.\n\nWorksheet view:\n[Sheet1]\nA1=\"Data\" | C1=\"Desired Results\"\nC2=66\nC3=17\nC4=87\nA25=66\nA41=17\nA57=87\nA73=45\nA89=6\n\nDestination: Sheet1!C2:C6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C6",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Data",
+            "C1": "Desired Results",
+            "C2": 66,
+            "C3": 17,
+            "C4": 87,
+            "A25": 66,
+            "A41": 17,
+            "A57": 87,
+            "A73": 45,
+            "A89": 6
+          }
+        },
+        "cells": {
+          "C2": 66,
+          "C3": 17,
+          "C4": 87,
+          "C5": 45,
+          "C6": 6
+        }
+      },
+      "source": {
+        "task": "48080",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "dee677f6a43a91e7aa9a733fe980b7140be1fb1ebbd5099740dc80c3f4f226b4",
+        "gold_sha256": "6ffe46944120145aa26e30f07369c227cb1f474512338d8528a26dd4eeb8a948"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nHow can I create a column in Excel that displays the value of every nth row from another column? I've tried using OFFSET but haven't succeeded. I've included a worksheet with data in column A and part of the desired outcome in column C for reference.\n\nWorksheet view:\n[Sheet1]\nA1=\"Data\" | C1=\"Desired Results\"\nC2=14\nC3=88\nC4=99\nA25=14\nA41=88\nA57=99\nA73=11\nA89=6\n\nDestination: Sheet1!C2:C6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C6",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Data",
+            "C1": "Desired Results",
+            "C2": 14,
+            "C3": 88,
+            "C4": 99,
+            "A25": 14,
+            "A41": 88,
+            "A57": 99,
+            "A73": 11,
+            "A89": 6
+          }
+        },
+        "cells": {
+          "C2": 14,
+          "C3": 88,
+          "C4": 99,
+          "C5": 11,
+          "C6": 6
+        }
+      },
+      "source": {
+        "task": "48080",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "21fe3254da1abbb26160be95a48c0d4a971e82ec4b782c56fe5e9d7e26f4b424",
+        "gold_sha256": "fb62d669f7f5844f6dec94ce70da10735f049c78450c8ebbc40858fcc208688d"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

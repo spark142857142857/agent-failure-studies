@@ -1,0 +1,121 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nI have a list with products where some are identical but have different serial numbers. For instance, in cell A1, I have 'pencil' and in cell B1, 'yellow'. In cell A2, 'pencil' and in cell B2, 'green'. But when I try to search for a product using VLOOKUP or INDEX/MATCH, it only returns the first corresponding entry. I'm looking for a way to return all matching results, not just the first one. Could you explain the formula in detail, specifically the parts involving (15,6,ROW(?\nVLOOKUP(D2,A:B,2,0)\n\nWorksheet view:\n[Sheet1]\nA1=\"Products\" | B1=\"Type\" | D1=\"Products\" | E1=\"Type\"\nA2=\"Pencil\" | B2=\"Black\" | D2=\"Pencil\" | E2=\"Black\"\nA3=\"Stapler\" | B3=\"Black\" | D3=\"Stapler\" | E3=\"Black\"\nA4=\"Ruler\" | B4=\"Yellow1\" | D4=\"Ruler\" | E4=\"Yellow1\"\nA5=\"Paper\" | B5=\"Green\" | D5=\"Paper\" | E5=\"Green\"\nA6=\"Pencil\" | B6=\"Red\" | D6=\"Pencil\" | E6=\"Black\"\nA7=\"Paper\" | B7=\"Blue\" | D7=\"Paper\" | E7=\"Green\"\n\nDestination: Sheet1!E2:E7",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "E2:E7",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Products",
+            "B1": "Type",
+            "D1": "Products",
+            "E1": "Type",
+            "A2": "Pencil",
+            "B2": "Black",
+            "D2": "Pencil",
+            "E2": "Black",
+            "A3": "Stapler",
+            "B3": "Black",
+            "D3": "Stapler",
+            "E3": "Black",
+            "A4": "Ruler",
+            "B4": "Yellow1",
+            "D4": "Ruler",
+            "E4": "Yellow1",
+            "A5": "Paper",
+            "B5": "Green",
+            "D5": "Paper",
+            "E5": "Green",
+            "A6": "Pencil",
+            "B6": "Red",
+            "D6": "Pencil",
+            "E6": "Black",
+            "A7": "Paper",
+            "B7": "Blue",
+            "D7": "Paper",
+            "E7": "Green"
+          }
+        },
+        "cells": {
+          "E2": "Black",
+          "E3": "Black",
+          "E4": "Yellow1",
+          "E5": "Green",
+          "E6": "Red",
+          "E7": "Blue"
+        }
+      },
+      "source": {
+        "task": "48620",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "bd12e76534e8c7098b2ecc829bd1bb2daaffda8d322645c2923cbe8c6c4b434e",
+        "gold_sha256": "3d394f0b587624c06bbeb27c256525ac3871e5da0eca2faf25ddc6e22af0130a"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nI have a list with products where some are identical but have different serial numbers. For instance, in cell A1, I have 'pencil' and in cell B1, 'yellow'. In cell A2, 'pencil' and in cell B2, 'green'. But when I try to search for a product using VLOOKUP or INDEX/MATCH, it only returns the first corresponding entry. I'm looking for a way to return all matching results, not just the first one. Could you explain the formula in detail, specifically the parts involving (15,6,ROW(?\nVLOOKUP(D2,A:B,2,0)\n\nWorksheet view:\n[Sheet1]\nA1=\"Products\" | B1=\"Type\" | D1=\"Products\" | E1=\"Type\"\nA2=\"Pencil\" | B2=\"Yellow\" | D2=\"Pencil\" | E2=\"Yellow\"\nA3=\"Stapler\" | B3=\"Yellow1\" | D3=\"Stapler\" | E3=\"Yellow1\"\nA4=\"Ruler\" | B4=\"Yellow1\" | D4=\"Ruler\" | E4=\"Yellow1\"\nA5=\"Pen\" | B5=\"Green\" | D5=\"Paper\" | E5=\"Red\"\nA6=\"Pencil\" | B6=\"Red\" | D6=\"Pencil\" | E6=\"Yellow\"\nA7=\"Paper\" | B7=\"Red\" | D7=\"Paper\" | E7=\"Red\"\n\nDestination: Sheet1!E2:E7",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "E2:E7",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Products",
+            "B1": "Type",
+            "D1": "Products",
+            "E1": "Type",
+            "A2": "Pencil",
+            "B2": "Yellow",
+            "D2": "Pencil",
+            "E2": "Yellow",
+            "A3": "Stapler",
+            "B3": "Yellow1",
+            "D3": "Stapler",
+            "E3": "Yellow1",
+            "A4": "Ruler",
+            "B4": "Yellow1",
+            "D4": "Ruler",
+            "E4": "Yellow1",
+            "A5": "Pen",
+            "B5": "Green",
+            "D5": "Paper",
+            "E5": "Red",
+            "A6": "Pencil",
+            "B6": "Red",
+            "D6": "Pencil",
+            "E6": "Yellow",
+            "A7": "Paper",
+            "B7": "Red",
+            "D7": "Paper",
+            "E7": "Red"
+          }
+        },
+        "cells": {
+          "E2": "Yellow",
+          "E3": "Yellow1",
+          "E4": "Yellow1",
+          "E5": "Red",
+          "E6": "Red",
+          "E7": null
+        }
+      },
+      "source": {
+        "task": "48620",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "843712f5ec1b4fe0ee7a563c01ebf288aeb2fd7f4e26ec6c09388eccfbcf8d00",
+        "gold_sha256": "e509ca041255cda7b68262f41291179bf69d7e6f0bbe1b483ab82bd14003aa41"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

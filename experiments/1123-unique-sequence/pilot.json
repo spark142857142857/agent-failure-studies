@@ -1,0 +1,94 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nAutomate the process of identifying each unique number in Column A and counting its order of occurrences without having to manually create an ascending list, such as from 1 to 10,000 and replacing it with the current data in column B.\n\nWorksheet view:\n[Sheet2]\nA1=\"Item\" | B1=\"Count Of Item\"\nA2=86 | B2=1\nA3=503 | B3=0\nA4=142 | B4=0\nA5=216 | B5=0\nA6=125 | B6=0\nA7=173 | B7=0\nA8=35 | B8=0\nA9=434 | B9=0\nA10=627 | B10=0\nA11=377 | B11=0\nA12=508 | B12=0\nA13=374 | B13=0\nA14=374 | B14=0\nA15=374 | B15=0\nA16=321 | B16=0\nA17=321 | B17=0\nA18=321 | B18=0\nA19=9 | B19=0\nA20=141 | B20=0\nA21=109 | B21=0\n\nDestination: Sheet2!B2:B21",
+      "expected": {
+        "sheet": "Sheet2",
+        "area": "B2:B21",
+        "inputs": {
+          "Sheet2": {
+            "A1": "Item",
+            "B1": "Count Of Item",
+            "A2": 86,
+            "B2": 1,
+            "A3": 503,
+            "B3": 0,
+            "A4": 142,
+            "B4": 0,
+            "A5": 216,
+            "B5": 0,
+            "A6": 125,
+            "B6": 0,
+            "A7": 173,
+            "B7": 0,
+            "A8": 35,
+            "B8": 0,
+            "A9": 434,
+            "B9": 0,
+            "A10": 627,
+            "B10": 0,
+            "A11": 377,
+            "B11": 0,
+            "A12": 508,
+            "B12": 0,
+            "A13": 374,
+            "B13": 0,
+            "A14": 374,
+            "B14": 0,
+            "A15": 374,
+            "B15": 0,
+            "A16": 321,
+            "B16": 0,
+            "A17": 321,
+            "B17": 0,
+            "A18": 321,
+            "B18": 0,
+            "A19": 9,
+            "B19": 0,
+            "A20": 141,
+            "B20": 0,
+            "A21": 109,
+            "B21": 0
+          }
+        },
+        "cells": {
+          "B2": 1,
+          "B3": 1,
+          "B4": 1,
+          "B5": 1,
+          "B6": 1,
+          "B7": 1,
+          "B8": 1,
+          "B9": 1,
+          "B10": 1,
+          "B11": 1,
+          "B12": 1,
+          "B13": 1,
+          "B14": 2,
+          "B15": 3,
+          "B16": 1,
+          "B17": 2,
+          "B18": 3,
+          "B19": 1,
+          "B20": 1,
+          "B21": 1
+        }
+      },
+      "source": {
+        "task": "32562",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "bccc61cf48d2e3bd011e481aef483e3f234f0a06af57eb5bebffc2e9bfb539b6",
+        "gold_sha256": "4926dc5fccabc9be9cb952021bb4debc1f535bc331ca93a414031cb96c5c4064"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

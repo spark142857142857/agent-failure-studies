@@ -1,0 +1,56 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nI need a formula for a column named 'Total' where, if a value in column1 is 'A', it should add 10, but if the value is 'B', it should subtract 10. I have included a file that may help illustrate this.\n\nWorksheet view:\n[Sheet1]\nA1=\"Column1\" | B1=\"Column2\" | C1=\"Column3\" | D1=\"Total\"\nA2=\"A\" | B2=100 | C2=100 | D2=200\nA3=\"A\" | B3=200 | C3=200 | D3=400\nA4=\"B\" | B4=300 | C4=300 | D4=600\nA5=\"B\" | B5=400 | C5=400 | D5=800\n\nDestination: Sheet1!D2:D5",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "D2:D5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Column1",
+            "B1": "Column2",
+            "C1": "Column3",
+            "D1": "Total",
+            "A2": "A",
+            "B2": 100,
+            "C2": 100,
+            "D2": 200,
+            "A3": "A",
+            "B3": 200,
+            "C3": 200,
+            "D3": 400,
+            "A4": "B",
+            "B4": 300,
+            "C4": 300,
+            "D4": 600,
+            "A5": "B",
+            "B5": 400,
+            "C5": 400,
+            "D5": 800
+          }
+        },
+        "cells": {
+          "D2": 210,
+          "D3": 410,
+          "D4": 590,
+          "D5": 790
+        }
+      },
+      "source": {
+        "task": "37086",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "f570744c45663ecc5ea4e2884d5252884478c2d18402cb6fe4406c466fd92d06",
+        "gold_sha256": "dc10723eee16d9311d5c4121e0e2200b1411bfa0add72c28be3d2ea317371eb9"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

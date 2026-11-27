@@ -1,0 +1,159 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nI have a table in Excel with data across various arrays that includes information on heating, cooling, lighting, and other categories, located in the range B3:D22. I need to extract only the lighting data into a separate table that I have set up in the range F3:H6. How can I use Excel formulas to automate this process of extracting and populating the 'lighting' data into the new table?\n\nWorksheet view:\n[Sheet1]\nB2=\"Data Source:\" | F2=\"Output:\"\nB3=\"Item\" | C3=\"kW rating\" | D3=\"Number\" | F3=\"Item\" | G3=\"kW rating\" | H3=\"Number\"\nB4=\"Lighting\" | C4=5 | D4=2 | F4=\"Lighting\" | G4=5 | H4=2\nB5=\"Cooling\" | C5=50 | D5=1 | F5=\"Lighting\" | G5=0.05 | H5=10\nB6=\"Cooling\" | C6=21 | D6=3\nB7=\"Lighting\" | C7=0.05 | D7=10\nB8=\"Heating\" | C8=1.5 | D8=25\nB9=\"Other\" | C9=25 | D9=2\nB10=\"Lighting\" | C10=0.15 | D10=15\nB11=\"Heating\" | C11=20 | D11=5\nB12=\"Lighting\" | C12=0.06 | D12=10\nB13=\"Other\" | C13=54 | D13=1\n\nDestination: Sheet1!F4:H6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "F4:H6",
+        "inputs": {
+          "Sheet1": {
+            "B2": "Data Source:",
+            "F2": "Output:",
+            "B3": "Item",
+            "C3": "kW rating",
+            "D3": "Number",
+            "F3": "Item",
+            "G3": "kW rating",
+            "H3": "Number",
+            "B4": "Lighting",
+            "C4": 5,
+            "D4": 2,
+            "F4": "Lighting",
+            "G4": 5,
+            "H4": 2,
+            "B5": "Cooling",
+            "C5": 50,
+            "D5": 1,
+            "F5": "Lighting",
+            "G5": 0.05,
+            "H5": 10,
+            "B6": "Cooling",
+            "C6": 21,
+            "D6": 3,
+            "B7": "Lighting",
+            "C7": 0.05,
+            "D7": 10,
+            "B8": "Heating",
+            "C8": 1.5,
+            "D8": 25,
+            "B9": "Other",
+            "C9": 25,
+            "D9": 2,
+            "B10": "Lighting",
+            "C10": 0.15,
+            "D10": 15,
+            "B11": "Heating",
+            "C11": 20,
+            "D11": 5,
+            "B12": "Lighting",
+            "C12": 0.06,
+            "D12": 10,
+            "B13": "Other",
+            "C13": 54,
+            "D13": 1
+          }
+        },
+        "cells": {
+          "F4": "Lighting",
+          "G4": 5,
+          "H4": 2,
+          "F5": "Lighting",
+          "G5": 0.05,
+          "H5": 10,
+          "F6": "Lighting",
+          "G6": 0.15,
+          "H6": 15
+        }
+      },
+      "source": {
+        "task": "41410",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "40815e616acac47945a6680ddc00b5a96b8234331ae268d04363ceb0ab52a3d5",
+        "gold_sha256": "1d5b348a9a95c3b61eafa0efad21f1d280ce5a080d834afebaa4f97b0a645577"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nI have a table in Excel with data across various arrays that includes information on heating, cooling, lighting, and other categories, located in the range B3:D22. I need to extract only the lighting data into a separate table that I have set up in the range F3:H6. How can I use Excel formulas to automate this process of extracting and populating the 'lighting' data into the new table?\n\nWorksheet view:\n[Sheet1]\nB2=\"Data Source:\" | F2=\"Output:\"\nB3=\"Item\" | C3=\"kW rating\" | D3=\"Number\" | F3=\"Item\" | G3=\"kW rating\" | H3=\"Number\"\nB4=\"Lighting\" | C4=5 | D4=2 | F4=\"Lighting\" | G4=5 | H4=2\nB5=\"Lighting\" | C5=50 | D5=1 | F5=\"Lighting\" | G5=50 | H5=1\nB6=\"Cooling\" | C6=21 | D6=3\nB7=\"Lighting\" | C7=0.05 | D7=10\nB8=\"Heating\" | C8=1.5 | D8=25\nB9=\"Other\" | C9=25 | D9=2\nB10=\"Lighting\" | C10=0.15 | D10=15\nB11=\"Heating\" | C11=20 | D11=5\nB12=\"Lighting\" | C12=0.06 | D12=10\nB13=\"Other\" | C13=54 | D13=1\n\nDestination: Sheet1!F4:H6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "F4:H6",
+        "inputs": {
+          "Sheet1": {
+            "B2": "Data Source:",
+            "F2": "Output:",
+            "B3": "Item",
+            "C3": "kW rating",
+            "D3": "Number",
+            "F3": "Item",
+            "G3": "kW rating",
+            "H3": "Number",
+            "B4": "Lighting",
+            "C4": 5,
+            "D4": 2,
+            "F4": "Lighting",
+            "G4": 5,
+            "H4": 2,
+            "B5": "Lighting",
+            "C5": 50,
+            "D5": 1,
+            "F5": "Lighting",
+            "G5": 50,
+            "H5": 1,
+            "B6": "Cooling",
+            "C6": 21,
+            "D6": 3,
+            "B7": "Lighting",
+            "C7": 0.05,
+            "D7": 10,
+            "B8": "Heating",
+            "C8": 1.5,
+            "D8": 25,
+            "B9": "Other",
+            "C9": 25,
+            "D9": 2,
+            "B10": "Lighting",
+            "C10": 0.15,
+            "D10": 15,
+            "B11": "Heating",
+            "C11": 20,
+            "D11": 5,
+            "B12": "Lighting",
+            "C12": 0.06,
+            "D12": 10,
+            "B13": "Other",
+            "C13": 54,
+            "D13": 1
+          }
+        },
+        "cells": {
+          "F4": "Lighting",
+          "G4": 5,
+          "H4": 2,
+          "F5": "Lighting",
+          "G5": 50,
+          "H5": 1,
+          "F6": "Lighting",
+          "G6": 0.05,
+          "H6": 10
+        }
+      },
+      "source": {
+        "task": "41410",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "97d36b88791d16bed28aa2df88636b3ef0a98aa422c85a22804e100950de78f8",
+        "gold_sha256": "4099901f40db50a9e3be2e4384ee291352769821f69293daea5eaa061df62aea"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

@@ -1,0 +1,123 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I create a formula in Excel to increment track numbers for songs that correspond to their respective album names?\n\nWorksheet view:\n[Sheet1]\nD1=\"Album Name\" | E1=\"Song Title\" | F1=\"Track No\"\nD2=\"Aafant Ko Manma\" | E2=\"Aba Ka Satab\" | F2=1\nD3=\"Aabaka Sutab\" | E3=\"Anhar Bhail Jingi\" | F3=1\nD4=\"Aabaka Sutab\" | E4=\"Ho Gelak Bhor\" | F4=2\nD5=\"Aabaka Sutab\" | E5=\"Hum Hain Bir Nepali\" | F5=3\nD6=\"Aabaka Sutab\" | E6=\"Kala Re Badal\" | F6=4\nD7=\"Aabaka Sutab\" | E7=\"Rajyasatta Girata\"\nD8=\"Aafant Ko Manma\" | E8=\"Aafantako Mannma\"\nD9=\"Aafant Ko Manma\" | E9=\"Mayaa Launchhu\"\nD10=\"Aafant Ko Manma\" | E10=\"Sutukka Aai\"\n\nDestination: Sheet1!F2:F10",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "F2:F10",
+        "inputs": {
+          "Sheet1": {
+            "D1": "Album Name",
+            "E1": "Song Title",
+            "F1": "Track No",
+            "D2": "Aafant Ko Manma",
+            "E2": "Aba Ka Satab",
+            "F2": 1,
+            "D3": "Aabaka Sutab",
+            "E3": "Anhar Bhail Jingi",
+            "F3": 1,
+            "D4": "Aabaka Sutab",
+            "E4": "Ho Gelak Bhor",
+            "F4": 2,
+            "D5": "Aabaka Sutab",
+            "E5": "Hum Hain Bir Nepali",
+            "F5": 3,
+            "D6": "Aabaka Sutab",
+            "E6": "Kala Re Badal",
+            "F6": 4,
+            "D7": "Aabaka Sutab",
+            "E7": "Rajyasatta Girata",
+            "D8": "Aafant Ko Manma",
+            "E8": "Aafantako Mannma",
+            "D9": "Aafant Ko Manma",
+            "E9": "Mayaa Launchhu",
+            "D10": "Aafant Ko Manma",
+            "E10": "Sutukka Aai"
+          }
+        },
+        "cells": {
+          "F2": 1,
+          "F3": 1,
+          "F4": 2,
+          "F5": 3,
+          "F6": 4,
+          "F7": 5,
+          "F8": 2,
+          "F9": 3,
+          "F10": 4
+        }
+      },
+      "source": {
+        "task": "16511",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "bd8bb14c21ebbe4921228baddcc868c0b2f85075291cc51a45e8236f82db8464",
+        "gold_sha256": "8b63427d09924521d93ed7f9c4b43a901cecab2c12894b9135ab22a1f99d9523"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nHow can I create a formula in Excel to increment track numbers for songs that correspond to their respective album names?\n\nWorksheet view:\n[Sheet1]\nD1=\"Album Name\" | E1=\"Song Title\" | F1=\"Track No\"\nD2=\"Aabaka Sutab\" | E2=\"Aba Ka Satab\" | F2=1\nD3=\"Aabaka Sutab\" | E3=\"Anhar Bhail Jingi\" | F3=2\nD4=\"Aabaka Sutab\" | E4=\"Ho Gelak Bhor\" | F4=3\nD5=\"Aabaka Sutab\" | E5=\"Hum Hain Bir Nepali\" | F5=4\nD6=\"Aabaka Sutab\" | E6=\"Kala Re Badal\" | F6=5\nD7=\"Aabaka Sutab\" | E7=\"Rajyasatta Girata\"\nD8=\"Aabaka Sutab\" | E8=\"Aafantako Mannma\"\nD9=\"Aafant Ko Manma\" | E9=\"Mayaa Launchhu\"\nD10=\"Aafant Ko Manma\" | E10=\"Sutukka Aai\"\n\nDestination: Sheet1!F2:F10",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "F2:F10",
+        "inputs": {
+          "Sheet1": {
+            "D1": "Album Name",
+            "E1": "Song Title",
+            "F1": "Track No",
+            "D2": "Aabaka Sutab",
+            "E2": "Aba Ka Satab",
+            "F2": 1,
+            "D3": "Aabaka Sutab",
+            "E3": "Anhar Bhail Jingi",
+            "F3": 2,
+            "D4": "Aabaka Sutab",
+            "E4": "Ho Gelak Bhor",
+            "F4": 3,
+            "D5": "Aabaka Sutab",
+            "E5": "Hum Hain Bir Nepali",
+            "F5": 4,
+            "D6": "Aabaka Sutab",
+            "E6": "Kala Re Badal",
+            "F6": 5,
+            "D7": "Aabaka Sutab",
+            "E7": "Rajyasatta Girata",
+            "D8": "Aabaka Sutab",
+            "E8": "Aafantako Mannma",
+            "D9": "Aafant Ko Manma",
+            "E9": "Mayaa Launchhu",
+            "D10": "Aafant Ko Manma",
+            "E10": "Sutukka Aai"
+          }
+        },
+        "cells": {
+          "F2": 1,
+          "F3": 2,
+          "F4": 3,
+          "F5": 4,
+          "F6": 5,
+          "F7": 6,
+          "F8": 7,
+          "F9": 1,
+          "F10": 2
+        }
+      },
+      "source": {
+        "task": "16511",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "c66a9799ff6dd66dc32a39854aacbfa92be5fd1e0e909f8c6d0899896a543cea",
+        "gold_sha256": "e75b7a89003bd4c1cda064223aec60c8b7f7ca0534593ba69a647b7f1d531010"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

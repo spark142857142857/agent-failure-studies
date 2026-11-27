@@ -19,6 +19,13 @@ TASKS=[
  ("38823","fabric-sales"),("39432","fifo-cost"),("47798","collection-tag"),("48257","currency-text"),
  ("48924","missing-dates"),("50796","preorder-units"),("51359","adjacent-runs"),("52917","date-parts"),
  ("53167","usage-since-last"),("54144","truck-quantities"),("43436","open-records"),("44628","sku-family"),("43589","inclusive-days")]
+EXTENSION=[
+ ("34033","date-band"),("38074","profit-less-expenses"),("39931","two-key-lookup"),("41410","equipment-ratings"),
+ ("46167","product-quantity"),("48080","every-nth-row"),("48588","stable-product-ids"),("48620","paired-products"),
+ ("50526","colour-lookup"),("51262","selected-criteria"),("51586","store-city"),("16511","album-track-number"),
+ ("31628","last-day-number"),("32293","contract-lookup"),("32562","unique-sequence"),("35747","value-window"),
+ ("37086","adjusted-total"),("42515","rate-lookup"),("44913","monthly-turnover"),("55260","price-increments"),
+ ("58942","dated-timeline"),("59224","payout-window")]
 GUIDE=("Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. "
        "The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: "
        "return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. "
@@ -43,13 +50,13 @@ def compact(raw):
     w.close()
     return cells,display
 
-def select(source):
+def select(source,tasks=TASKS,start=1093):
     packets={}
     for sid,(filename,digest,prefix) in enumerate(SOURCES):
         p=source/filename;assert hashlib.sha256(p.read_bytes()).hexdigest()==digest
         with tarfile.open(p) as t:
             index={str(v["id"]):v for v in json.load(t.extractfile(prefix+"/dataset.json"))}
-            for n,(id,slug) in enumerate(TASKS,1093):
+            for n,(id,slug) in enumerate(tasks,start):
                 record=index[id]
                 for j in ([1] if sid==0 else [2,3]):
                     stem=f"{prefix}/spreadsheet/{id}/{j}_{id}_"
@@ -75,8 +82,8 @@ def select(source):
 def plan(items):return {"kind":"review","model":"gpt-6.2-astra","effort":"medium","instruction":GUIDE,"sequence":list(items),"cases":items,
     "license":"SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."}
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("source",type=Path);ap.add_argument("--write",action="store_true");a=ap.parse_args()
-    for (n,slug),cases in select(a.source).items():
+    ap=argparse.ArgumentParser();ap.add_argument("source",type=Path);ap.add_argument("--write",action="store_true");ap.add_argument("--extension",action="store_true");a=ap.parse_args()
+    for (n,slug),cases in select(a.source,EXTENSION if a.extension else TASKS,1109 if a.extension else 1093).items():
         folder=HERE.parent/f"{n}-{slug}"
         for label,inputs in (("pilot",{"book1":cases["book1"]}),("held-out",{k:v for k,v in cases.items() if k!="book1"})):
             s=plan(inputs);p=folder/(label+".json")

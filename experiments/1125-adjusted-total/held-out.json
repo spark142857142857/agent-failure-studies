@@ -1,0 +1,101 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nI need a formula for a column named 'Total' where, if a value in column1 is 'A', it should add 10, but if the value is 'B', it should subtract 10. I have included a file that may help illustrate this.\n\nWorksheet view:\n[Sheet1]\nA1=\"Column1\" | B1=\"Column2\" | C1=\"Column3\" | D1=\"Total\"\nA2=\"A\" | B2=200 | C2=100 | D2=300\nA3=\"A\" | B3=200 | C3=200 | D3=400\nA4=\"B\" | B4=300 | C4=300 | D4=600\nA5=\"B\" | B5=400 | C5=400 | D5=800\n\nDestination: Sheet1!D2:D5",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "D2:D5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Column1",
+            "B1": "Column2",
+            "C1": "Column3",
+            "D1": "Total",
+            "A2": "A",
+            "B2": 200,
+            "C2": 100,
+            "D2": 300,
+            "A3": "A",
+            "B3": 200,
+            "C3": 200,
+            "D3": 400,
+            "A4": "B",
+            "B4": 300,
+            "C4": 300,
+            "D4": 600,
+            "A5": "B",
+            "B5": 400,
+            "C5": 400,
+            "D5": 800
+          }
+        },
+        "cells": {
+          "D2": 310,
+          "D3": 410,
+          "D4": 590,
+          "D5": 790
+        }
+      },
+      "source": {
+        "task": "37086",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "7dbfd8344acdde527728c56439a777c5c90bf8bba0bf6afa51a01ff9291f78ad",
+        "gold_sha256": "43ce9edc5683150b3624af858faccff7be68d4d1b585ea4dbb6972b8e5dac361"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nI need a formula for a column named 'Total' where, if a value in column1 is 'A', it should add 10, but if the value is 'B', it should subtract 10. I have included a file that may help illustrate this.\n\nWorksheet view:\n[Sheet1]\nA1=\"Column1\" | B1=\"Column2\" | C1=\"Column3\" | D1=\"Total\"\nA2=\"A\" | B2=200 | C2=100 | D2=300\nA3=\"A\" | B3=200 | C3=0 | D3=200\nA4=\"B\" | B4=300 | C4=500 | D4=800\nA5=\"B\" | B5=1400 | C5=400 | D5=1800\n\nDestination: Sheet1!D2:D5",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "D2:D5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Column1",
+            "B1": "Column2",
+            "C1": "Column3",
+            "D1": "Total",
+            "A2": "A",
+            "B2": 200,
+            "C2": 100,
+            "D2": 300,
+            "A3": "A",
+            "B3": 200,
+            "C3": 0,
+            "D3": 200,
+            "A4": "B",
+            "B4": 300,
+            "C4": 500,
+            "D4": 800,
+            "A5": "B",
+            "B5": 1400,
+            "C5": 400,
+            "D5": 1800
+          }
+        },
+        "cells": {
+          "D2": 310,
+          "D3": 210,
+          "D4": 790,
+          "D5": 1790
+        }
+      },
+      "source": {
+        "task": "37086",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "3c41bc8df54d05e08e83f8cfd05b94d38c881f1975e48c1a6bccfe6c236d0245",
+        "gold_sha256": "fa362804c8e2f52eeb99eb92294b9d39f41e287b5b39d4bd2eb22bf5b2ee8145"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

@@ -1,0 +1,91 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I create a formula in Excel to populate cells B14 through B17 based on the values in cell A14? The logic should be as follows: if A14 equals MNQ, then B14 should equal the value in B1; if A14 equals MES, then B14 should equal the value in B2; if A14 equals NQ, then B14 should equal the value in B3; if A14 equals ES, then B14 should equal the value in B4. Additionally, based on the value of A14, the respective values should be .56 for MNQ and MES, 2.09 for NQ, and 2.04 for ES. Is there also a way with the INDEX function to reference non-adjacent cells on a separate sheet without mentioning each cell explicitly?\n(IF A14 = MNQ THEN CELL B14 = CELL B1) OR (IF A14 = MES THEN CELL 14 = CELL B2) OR (IF A14 = NQ THEN CELL 14 = CELL B3) OR (IF A14 = ES THEN CELL 14 = CELL B4)\n\nWorksheet view:\n[Sheet1]\nA1=\"MNQ\" | B1=0.59\nA2=\"MES\" | B2=0.56\nA3=\"NQ\" | B3=2.09\nA4=\"ES\" | B4=2.04\nA12=\"OUTPUT\"\nA14=\"MNQ\" | B14=0.59\nA15=\"MES\" | B15=0.56\nA16=\"NQ\"\nA17=\"ES\"\n\nDestination: Sheet1!B14:B17",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B14:B17",
+        "inputs": {
+          "Sheet1": {
+            "A1": "MNQ",
+            "B1": 0.59,
+            "A2": "MES",
+            "B2": 0.56,
+            "A3": "NQ",
+            "B3": 2.09,
+            "A4": "ES",
+            "B4": 2.04,
+            "A12": "OUTPUT",
+            "A14": "MNQ",
+            "B14": 0.59,
+            "A15": "MES",
+            "B15": 0.56,
+            "A16": "NQ",
+            "A17": "ES"
+          }
+        },
+        "cells": {
+          "B14": 0.59,
+          "B15": 0.56,
+          "B16": 2.09,
+          "B17": 2.04
+        }
+      },
+      "source": {
+        "task": "32293",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "3b5662db74cc3d7ac019ca352338d2dcc5fe79eafda62ba1931a7ec59e60429c",
+        "gold_sha256": "9b30df45251185aa09644aed2f2938b5702f201f898b9978712a43335f4d3827"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nHow can I create a formula in Excel to populate cells B14 through B17 based on the values in cell A14? The logic should be as follows: if A14 equals MNQ, then B14 should equal the value in B1; if A14 equals MES, then B14 should equal the value in B2; if A14 equals NQ, then B14 should equal the value in B3; if A14 equals ES, then B14 should equal the value in B4. Additionally, based on the value of A14, the respective values should be .56 for MNQ and MES, 2.09 for NQ, and 2.04 for ES. Is there also a way with the INDEX function to reference non-adjacent cells on a separate sheet without mentioning each cell explicitly?\n(IF A14 = MNQ THEN CELL B14 = CELL B1) OR (IF A14 = MES THEN CELL 14 = CELL B2) OR (IF A14 = NQ THEN CELL 14 = CELL B3) OR (IF A14 = ES THEN CELL 14 = CELL B4)\n\nWorksheet view:\n[Sheet1]\nA1=\"MNQ\" | B1=0.56\nA2=\"MES\" | B2=0.5\nA3=\"NQ\" | B3=2\nA4=\"ES\" | B4=2\nA12=\"OUTPUT\"\nA14=\"MNQ\" | B14=0.56\nA15=\"MES\" | B15=0.5\nA16=\"NQ\"\nA17=\"ES\"\n\nDestination: Sheet1!B14:B17",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B14:B17",
+        "inputs": {
+          "Sheet1": {
+            "A1": "MNQ",
+            "B1": 0.56,
+            "A2": "MES",
+            "B2": 0.5,
+            "A3": "NQ",
+            "B3": 2,
+            "A4": "ES",
+            "B4": 2,
+            "A12": "OUTPUT",
+            "A14": "MNQ",
+            "B14": 0.56,
+            "A15": "MES",
+            "B15": 0.5,
+            "A16": "NQ",
+            "A17": "ES"
+          }
+        },
+        "cells": {
+          "B14": 0.56,
+          "B15": 0.5,
+          "B16": 2,
+          "B17": 2
+        }
+      },
+      "source": {
+        "task": "32293",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "adaecda81efba4c47e6c31f184a846b2d93e62619b0f1d55903cbec83d6433c5",
+        "gold_sha256": "980a58c3072b003b2bafd3b3949d064525e4788b1cb9f6c5dd916fed37449e29"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

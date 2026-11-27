@@ -1,0 +1,93 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nI need a formula to check if the text from one cell is found within another cell that contains additional text. For example, if I have a list of store names and cities, I want to determine if the city is mentioned in the store's name. I've provided an example worksheet to illustrate what I'm trying to achieve.\n\nWorksheet view:\n[Sheet1]\nA1=\"Store Name\" | B1=\"City\" | C1=\"Formula Required to check if 2nd part of Store Name does not equal City\"\nA2=\"ABC Melbourne\" | B2=\"Melbourn\" | C2=false\nA3=\"ABC Eastland\" | B3=\"Ringwood\" | C3=false\nA4=\"ABC Watergardens\" | B4=\"Taylors Lake\"\nA5=\"ABC Melbourne Central\" | B5=\"Melbourne\"\nA6=\"ABC Sydney\" | B6=\"Sydney\"\n\nDestination: Sheet1!C2:C6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C6",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Store Name",
+            "B1": "City",
+            "C1": "Formula Required to check if 2nd part of Store Name does not equal City",
+            "A2": "ABC Melbourne",
+            "B2": "Melbourn",
+            "C2": false,
+            "A3": "ABC Eastland",
+            "B3": "Ringwood",
+            "C3": false,
+            "A4": "ABC Watergardens",
+            "B4": "Taylors Lake",
+            "A5": "ABC Melbourne Central",
+            "B5": "Melbourne",
+            "A6": "ABC Sydney",
+            "B6": "Sydney"
+          }
+        },
+        "cells": {
+          "C2": false,
+          "C3": false,
+          "C4": false,
+          "C5": false,
+          "C6": true
+        }
+      },
+      "source": {
+        "task": "51586",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "6240bd3ce52adaaea18a4d411816366a95054ade7b42d78cd0380b37265a0098",
+        "gold_sha256": "9ff50a9a0ad097aaed215e6f3cd8bfa6164b2cfec2ade143b9acb3bfbb4ce09c"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nI need a formula to check if the text from one cell is found within another cell that contains additional text. For example, if I have a list of store names and cities, I want to determine if the city is mentioned in the store's name. I've provided an example worksheet to illustrate what I'm trying to achieve.\n\nWorksheet view:\n[Sheet1]\nA1=\"Store Name\" | B1=\"City\" | C1=\"Formula Required to check if 2nd part of Store Name does not equal City\"\nA2=\"ABC Melbourne\" | B2=\"Melbourne\" | C2=true\nA3=\"ABC Eastland\" | B3=\"Eastland\" | C3=true\nA4=\"ABC Watergardens\" | B4=\"Watergardens\"\nA5=\"ABC Melbourne \" | B5=\"Melbourne\"\nA6=\"ABC Sydney\" | B6=\"Sydney\"\n\nDestination: Sheet1!C2:C6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C6",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Store Name",
+            "B1": "City",
+            "C1": "Formula Required to check if 2nd part of Store Name does not equal City",
+            "A2": "ABC Melbourne",
+            "B2": "Melbourne",
+            "C2": true,
+            "A3": "ABC Eastland",
+            "B3": "Eastland",
+            "C3": true,
+            "A4": "ABC Watergardens",
+            "B4": "Watergardens",
+            "A5": "ABC Melbourne ",
+            "B5": "Melbourne",
+            "A6": "ABC Sydney",
+            "B6": "Sydney"
+          }
+        },
+        "cells": {
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "C6": true
+        }
+      },
+      "source": {
+        "task": "51586",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "6a1a439f407f77d30869e06ae2fe3e7c80d63f0e5eb81ef2ea106c13037bcf6c",
+        "gold_sha256": "26017620543341f3561d1a86a9a656d7c499f11354915e69d1c45347eb1454eb"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I create a formula in Excel that will calculate the sum of multiple cells subject to a specific criterion? Specifically, I want to sum the quantities (QTY) in a column for the rows where the 'PRODUCT ID' matches a given value (e.g., 111111). Please output the answer in D2. For example, the expected result of this sum for 'PRODUCT ID' 111111 should be 270, deriving from the individual QTY values of 50, 60, 70, and 90.        Sum of QTYs where PRODUCT ID=111111.\n\nWorksheet view:\n[Sheet1]\nA1=\"PRODUCT ID\" | B1=\"QTY\" | D1=\"answer\"\nA2=111111 | B2=50\nA3=111111 | B3=22\nA4=111111 | B4=60\nA5=222222 | B5=22\nA6=222222 | B6=22\nA7=111111 | B7=70\nA8=222222 | B8=22\nA9=222222 | B9=22\nA10=222222 | B10=22\nA11=222222 | B11=22\nA12=111111 | B12=90\n\nDestination: Sheet1!D2",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "D2",
+        "inputs": {
+          "Sheet1": {
+            "A1": "PRODUCT ID",
+            "B1": "QTY",
+            "D1": "answer",
+            "A2": 111111,
+            "B2": 50,
+            "A3": 111111,
+            "B3": 22,
+            "A4": 111111,
+            "B4": 60,
+            "A5": 222222,
+            "B5": 22,
+            "A6": 222222,
+            "B6": 22,
+            "A7": 111111,
+            "B7": 70,
+            "A8": 222222,
+            "B8": 22,
+            "A9": 222222,
+            "B9": 22,
+            "A10": 222222,
+            "B10": 22,
+            "A11": 222222,
+            "B11": 22,
+            "A12": 111111,
+            "B12": 90
+          }
+        },
+        "cells": {
+          "D2": 292
+        }
+      },
+      "source": {
+        "task": "46167",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "e84d8fb97689b89f2e855526b7655c2049a75d003567a74d5374c02632a495ea",
+        "gold_sha256": "bcad6985a4ec7103518d97336befc0181e7c605d6cc68a124d27aac78d639175"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nHow can I create a formula in Excel that will calculate the sum of multiple cells subject to a specific criterion? Specifically, I want to sum the quantities (QTY) in a column for the rows where the 'PRODUCT ID' matches a given value (e.g., 111111). Please output the answer in D2. For example, the expected result of this sum for 'PRODUCT ID' 111111 should be 270, deriving from the individual QTY values of 50, 60, 70, and 90.        Sum of QTYs where PRODUCT ID=111111.\n\nWorksheet view:\n[Sheet1]\nA1=\"PRODUCT ID\" | B1=\"QTY\"\nA2=111111 | B2=50\nA3=111111 | B3=22\nA4=111111 | B4=60\nA5=111111 | B5=22\nA6=222222 | B6=22\nA7=111111 | B7=70\nA8=222222 | B8=22\nA9=222222 | B9=22\nA10=222222 | B10=22\nA11=222222 | B11=22\nA12=111111 | B12=90\n\nDestination: Sheet1!D2",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "D2",
+        "inputs": {
+          "Sheet1": {
+            "A1": "PRODUCT ID",
+            "B1": "QTY",
+            "A2": 111111,
+            "B2": 50,
+            "A3": 111111,
+            "B3": 22,
+            "A4": 111111,
+            "B4": 60,
+            "A5": 111111,
+            "B5": 22,
+            "A6": 222222,
+            "B6": 22,
+            "A7": 111111,
+            "B7": 70,
+            "A8": 222222,
+            "B8": 22,
+            "A9": 222222,
+            "B9": 22,
+            "A10": 222222,
+            "B10": 22,
+            "A11": 222222,
+            "B11": 22,
+            "A12": 111111,
+            "B12": 90
+          }
+        },
+        "cells": {
+          "D2": 314
+        }
+      },
+      "source": {
+        "task": "46167",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "815beaa47abee4db23081740159fee6c2a8bdffbca4f6af5694a41307a893b01",
+        "gold_sha256": "5980d46cfa9f7efd1a24988da16630330dfd9a7cead5df732f6dab0d50291e4a"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

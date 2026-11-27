@@ -1,0 +1,46 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow can I create a column in Excel that displays the value of every nth row from another column? I've tried using OFFSET but haven't succeeded. I've included a worksheet with data in column A and part of the desired outcome in column C for reference.\n\nWorksheet view:\n[Sheet1]\nA1=\"Data\" | C1=\"Desired Results\"\nC2=14\nC3=17\nA25=14\nA41=17\nA57=87\nA73=45\nA89=6\n\nDestination: Sheet1!C2:C6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C6",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Data",
+            "C1": "Desired Results",
+            "C2": 14,
+            "C3": 17,
+            "A25": 14,
+            "A41": 17,
+            "A57": 87,
+            "A73": 45,
+            "A89": 6
+          }
+        },
+        "cells": {
+          "C2": 14,
+          "C3": 17,
+          "C4": 87,
+          "C5": 45,
+          "C6": 6
+        }
+      },
+      "source": {
+        "task": "48080",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "86ca668ed1f27a9a84edc9ae45cb5eac494bf0dd5b24d792e51893ddb493f87e",
+        "gold_sha256": "54aea672f288328cfb74fc863cd5ed91125a45bde01fdab6d48967d013d1752e"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

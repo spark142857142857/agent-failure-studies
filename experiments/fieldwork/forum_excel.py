@@ -6,7 +6,7 @@ import math
 import re
 from relay import HERE,read,write
 from excel_native import SAFE_FUNCS
-from forum_books import TASKS
+from forum_books import TASKS,EXTENSION
 MORE=set("""IFERROR TOCOL TOROW VSTACK HSTACK HYPERGEOM.DIST INDEX AGGREGATE NETWORKDAYS DAYS EDATE EOMONTH DATEVALUE TIMEVALUE
 TEXTSPLIT TEXTBEFORE TEXTAFTER SUBSTITUTE REPLACE REPT CLEAN CHAR CODE UNICHAR UNICODE ISODD ISEVEN ISNA ISERR
 COUNTIFS TAKE DROP MAKEARRAY MAP SCAN BYCOL HOUR MINUTE SECOND CEILING.MATH FLOOR.MATH MROUND QUOTIENT
@@ -96,12 +96,12 @@ def constant(v):
     return "="+str(v)
 def main():
     import win32com.client
-    ap=argparse.ArgumentParser();ap.add_argument("action",choices=["controls","collect","verify"]);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("action",choices=["controls","collect","verify"]);ap.add_argument("--extension",action="store_true");args=ap.parse_args()
     excel=win32com.client.DispatchEx("Excel.Application")
     try:
         excel.Visible=False;excel.DisplayAlerts=False;excel.AskToUpdateLinks=False;excel.AutomationSecurity=3
         total=0
-        for n,(id,slug) in enumerate(TASKS,1093):
+        for n,(id,slug) in enumerate(EXTENSION if args.extension else TASKS,1109 if args.extension else 1093):
             folder=HERE.parent/f"{n}-{slug}"
             variants={**read(folder/"pilot.json")["cases"],**read(folder/"held-out.json")["cases"]}
             if args.action=="controls":
