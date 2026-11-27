@@ -28,6 +28,9 @@ def save(path, data):
 
 
 def grade(response, answer, kind):
+    if kind == "meeting-clip":
+        from experiments.fieldwork.quotes import match
+        return match(response,answer)
     if kind == "shop-ledger":
         from experiments.fieldwork.shop import score
         return score(response, answer)
