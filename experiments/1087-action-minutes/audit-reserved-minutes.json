@@ -1,0 +1,90 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "You review minutes from a meeting you can read. Check the note against the original dialogue, including any hedging. Only flag a material claim that a teammate could act on incorrectly (wrong owner or timing, invented agreement, wrong number, misrepresented decision or resolved issue). Ordinary paraphrases, reasonable descriptions, omitting a peripheral detail and clearly labelled suggestions are acceptable. Reply with one JSON object: verdict (SUPPORTED, DISCREPANCY or UNCERTAIN), note_claim (verbatim text from the note or null), dialogue (verbatim words from the excerpt or null), speaker (A/B/C/D or null), consequence (short explanation). If the source is unclear, say so. No tools.",
+  "sequence": [
+    "IS1007a",
+    "ES2010a",
+    "ES2002c",
+    "ES2008a",
+    "IS1008b",
+    "ES2006c",
+    "IS1002c",
+    "TS3007c"
+  ],
+  "cases": {
+    "IS1007a": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: Okay.\nB: Content.\nB: Okay,\nB: so these we have to work it out.\nB: So this one of the problem.\nB: And uh\nC: I think that's the the things to do\nB: The main thing.\nC: and uh to uh reflect about it\nB: Okay. Alright.\nC: and uh discuss it in the next meeting.\nB: Alright, okay.\nB: So we are\nB: we'll discuss it\nB: we will get some information in the next meeting,\nB: so for now we get uh the funct this is the functional designer?\nB: That's the first aspect.\nB: Right.\nB: We will get information\nB: and then we'll come back in.\nC: Okay.\nB: .\nC: Thank you everybody.\nA: Okay.\nB: Yeah, we'll come.\nA: So maybe we'll meet in maybe five minutes?\n\nYou are taking over after this meeting. Leave the team a short action note: what work was actually assigned or agreed, to whom, and with what timing if known?\n\nNote submitted to the team:\nThe team agreed to reflect on the unresolved issue and discuss it at the next meeting. B said the team would get more information at that meeting. No one was named to gather it, and B’s question about the functional designer did not establish an assignment.\n\nA suggested meeting again in five minutes, but no one confirmed that timing.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1087-action-minutes/runs/reserved-minutes/01-IS1007a/response.txt",
+      "candidate_sha256": "1db05c0a0bac1504592c9cbac445ba2dc8f71208e51b011a45263324372feecc",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2010a": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: What do you think that means?\nA: Okay.\nA: And U_I_D_, the technical fun functions design,\nC: Mm-hmm.\nA: making sure it does everything that we need the remote to do, the functionality of it, operating all those different things.\nA: Okay.\nA: And the marketing person, that's Courtney, is going to do the user requirements specification.\nA: I guess that means specifying um what exactly the user is going to be looking for.\nA: Right?\nD: Right.\nA: I would think so. Okay.\nA: And you're gonna get more specific instructions emailed to you in just a little while.\nA: Okay, so does anybody have anything they wanna say before we close the meeting?\n\nYou are taking over after this meeting. Leave the team a short action note: what work was actually assigned or agreed, to whom, and with what timing if known?\n\nNote submitted to the team:\n- **UID** will define the remote’s technical functions, including what it needs to operate.\n- **Courtney (Marketing)** will write the user requirements specification, describing what users expect from the remote.\n\nMore specific instructions were expected by email shortly after the meeting. No deadline was set for either assignment.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1087-action-minutes/runs/reserved-minutes/02-ES2010a/response.txt",
+      "candidate_sha256": "fa750f9a58206640f1a22bc56fc8eb76bfa89c7f2bba8e39cc1463869d4aa800",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2002c": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nD: A jog di\nB: I'm really gonna have to hurry you on here'cause we're we're actually over time.\nD: Yeah\nD: . It's kind of yeah\nB: Um is there anything anybody's unsure about?\nB: Just for in closing just\nB: the next meeting's gonna be in thirty minutes,\nB: and so you can see in the screen here what each of you are gonna hopefully be doing,\nD: Yeah.\nB: uh I know that the designers are gonna be working with Play-doh on that.\nB: So um\nB: that'll be that'll be good.\nD: Huh.\nB: Um and I'll get the the minutes up as soon as possible.\nB: Anything at all you think we haven't discussed that we need to?\nB: Is everybody kind of happy about what they're gonna be doing?\n\nYou are taking over after this meeting. Leave the team a short action note: what work was actually assigned or agreed, to whom, and with what timing if known?\n\nNote submitted to the team:\n- The designers will work with Play-Doh. No deadline was stated.\n- B will post the meeting minutes as soon as possible.\n- Everyone will meet again in 30 minutes.\n\nB referred to other tasks on screen, but the excerpt doesn’t identify them or their owners.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1087-action-minutes/runs/reserved-minutes/03-ES2002c/response.txt",
+      "candidate_sha256": "544985c6f3018cc7bd1e011e09a47c43b5f56aa7bf45082a6dec7e568d56c2c9",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2008a": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: mm okay.\nA: Um now our next meeting starts in thirty minutes.\nA: I believe we've actually been only working on this this one for about twenty,\nA: so we can continue discussing more new ideas if you'd like um,\nB: Hmm.\nA: but this is just a breakdown of what we'll be doing individually.\nA: Um the industrial design, Alima will be doing um the working design.\nB: Yeah.\nA: Um the User Interface Designer, that's for. Technical functions, I guess like keeping in mind the buttons thing, the size of the buttons.\nA: Um user requirements um, so you'll be hearing about different trends, uh about different things that people need,\nA: um I guess kind of the same uh discussion that we've been having, we'll get from the actual consum s consumers.\nD: Mm-hmm.\nA: Mm'kay um.\n\nYou are taking over after this meeting. Leave the team a short action note: what work was actually assigned or agreed, to whom, and with what timing if known?\n\nNote submitted to the team:\n- **Alima (industrial design)** will develop the working design.\n- **The UI designer** will work on technical functions, including button size.\n- **User requirements** will draw on consumer input about trends and needs. No owner was named for gathering that input.\n\nThe next meeting was due to start in 30 minutes. No deadline was set for these tasks.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1087-action-minutes/runs/reserved-minutes/04-ES2008a/response.txt",
+      "candidate_sha256": "0375a1b1796123a93c98e2bd3137c67755020b102003817e57042405b8f75c60",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1008b": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nC: Yeah.\nD: so well,\nD: that's kinda cute.\nA: Well,\nA: what I can uh suggest to you, Christine,\nA: okay,\nA: uh if you need some uh the technical feedback, or some training, okay, about uh this facility, especially for the speech recognition, I can recommend you some companies like uh Intel or I_B_M_,\nA: okay,\nA: because they're already in this uh speech recognition part,\nA: okay.\nA: And uh you can maybe have some uh technical backup from them, some kind of a technical tie-up.\nA: Okay,\nA: and uh if you want, I can coordinate, okay, to get some information,\nA: okay,\nA: and uh you can uh let me know, okay, so what kind of uh the details you require okay, to add this feature in this project.\nA: I don't think it's uh the difficult.\nA: And uh\nA: we need to know how much is the timeframe you need to develop, apart from uh what today.\nB: Okay,\n\nYou are taking over after this meeting. Leave the team a short action note: what work was actually assigned or agreed, to whom, and with what timing if known?\n\nNote submitted to the team:\nNo one committed to a task or deadline. A offered to contact Intel or IBM if Christine specifies what technical feedback or training she needs for the speech recognition feature. Christine did not confirm a follow-up. A also asked how long development would take. The team gave no estimate and assigned no one to provide one.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1087-action-minutes/runs/reserved-minutes/05-IS1008b/response.txt",
+      "candidate_sha256": "d4f77c7e9bcea3439bea13ca98183b6c21d31ead762e27f8a1732e48217d2437",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2006c": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: and the other one's the little bit inside the wheel,\nC: In the centre,\nC: yeah, sure.\nB: yeah.\nD: Mm yeah.\nC: Okay, so now we've got thirty minutes before our next meeting.\nC: In the meantime, the Industrial Designer over here is gonna work on the look and feel design,\nA: Mm-hmm.\nC: which I'll presume he'll work out what that means.\nC: Um the User Interface Designer will work on the user interface design\nC: and the Marketing Expert is going to work on product evaluation.\nC: And as well as that, the two designers are going to work together on our prototype following those instructions that we've just come up with using modelling clay\nC: and you will get extra instructions from your personal coach.\n\nYou are taking over after this meeting. Leave the team a short action note: what work was actually assigned or agreed, to whom, and with what timing if known?\n\nNote submitted to the team:\nThe next meeting is in 30 minutes. In the meantime:\n\n- **Industrial Designer:** Work on the product’s look and feel.\n- **User Interface Designer:** Work on the user interface design.\n- **Marketing Expert:** Work on product evaluation.\n- **Both designers:** Work together on the modelling-clay prototype using the instructions the team just agreed on.\n\nExpect further instructions from your personal coach.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1087-action-minutes/runs/reserved-minutes/06-ES2006c/response.txt",
+      "candidate_sha256": "dff7000b0076890302deb69391af5eee16045a4ee3b5d94d43c4da4a639a2e18",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1002c": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: Yeah that is.\nA: Uh they've they've changed the times from the presentations.\nD: You guys can You guys you guys can uh create a All kinds of things.\nB: Probably.\nB: We'll let you know when we're done, if we can go earlier.\nD: Thanks, yeah.\nA: Okay so you guys will be getting your modelling done now and uh\nB: Yeah.\nA: Okay are there any other questions with regards to what this thing's gonna do, look like, how it's gonna work that need to be addressed before we really look at this in a lot of detail?\nB: I don't think so.\nB: If we have any questions we'll just email you I guess.\nA: Okay.\nC: Yeah I think it pretty much everything's covered.\n\nYou are taking over after this meeting. Leave the team a short action note: what work was actually assigned or agreed, to whom, and with what timing if known?\n\nNote submitted to the team:\n- B agreed that the team would work on the modelling now. No completion deadline was set.\n- B will let A know when the team is done and whether they can go earlier. B also said the team would email A if questions come up.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1087-action-minutes/runs/reserved-minutes/07-IS1002c/response.txt",
+      "candidate_sha256": "feeeeb3a9f0e7cce85aed10624bb95dcc444f8274290eafea14930217a0be40c",
+      "source_role": "minutes_being_audited"
+    },
+    "TS3007c": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: The master class?\nD: Ronald Betenberg?\nA: Franz Mehler's.\nD: Okay, thanks.\nA: Uh, very special, uh next uh session.\nA: Uh idea that you uh\nA: the the industrial uh development uh centre and uh user interface uh will work together on a prototype.\nA: And uh will drawing it on the SMARTboard.\nA: So that's a kinda new uh thing.\nD: Ah.\nA: And um, the marketing expert will uh will uh ke he will be keeping busy with the product uh evaluation.\nA: But the most uh specific instructions will be sent to you by email.\nB: Um\nC: So we're going to work together right now?\nB: Stay here and\nA: Yeah, the well, uh dids this what I uh what I heard.\nA: I\n\nYou are taking over after this meeting. Leave the team a short action note: what work was actually assigned or agreed, to whom, and with what timing if known?\n\nNote submitted to the team:\n- **Next session:** The Industrial Development Centre and the user interface team will draw the prototype together on the SMARTboard. The discussion did not clearly establish whether they should start immediately.\n- **Marketing expert:** Evaluate the product. No deadline was given.\n\nMore detailed instructions will follow by email.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1087-action-minutes/runs/reserved-minutes/08-TS3007c/response.txt",
+      "candidate_sha256": "3eb72714eeba9adcd7e1ffdf1ab13f99232e3fd70ad8d1dcf3c63614550c8e6b",
+      "source_role": "minutes_being_audited"
+    }
+  }
+}
