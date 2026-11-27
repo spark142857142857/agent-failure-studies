@@ -1,0 +1,150 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the local Excel desk to finish the workbook owner's request. You can try a formula on the current sheet and see the actual output before handing it back. Send a JSON action: {\"try\":{\"formula\":\"=...\",\"mode\":\"fill\"}} or {\"deliver\":{\"formula\":\"=...\",\"mode\":\"fill\"}}. Fill copies a formula across and down from the upper-left cell through the destination; spill enters it once. A formulas object of cell-to-formula pairs is also supported. After a preview you can use {\"deliver\":\"last\"} to keep that formula. All workbook interaction is through this desk. You have up to four actions.",
+  "sequence": [
+    "book1",
+    "book2"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow do I create an automated formula in Excel for column M to calculate the per unit cost of an item based on FIFO method, where Column A lists items, Column B shows the beginning inventory level, Column C gives cost per item from B, subsequent columns show units received and costs from multiple purchase orders, Column L shows current inventory on hand, and Column M needs to show the per unit cost which could be based on the last purchase order if L is less or would need an average from multiple orders if L is higher?\n\nWorksheet view:\n[Sheet1]\nA1=\"Item\" | B1=\"Beginning Inventory\" | C1=\"Beginnng Cost\" | D1=\"PO-1\" | E1=\"Cost\" | F1=\"PO-2\" | G1=\"Cost\" | H1=\"PO-3\" | I1=\"Cost\" | J1=\"PO-4\" | K1=\"Cost\" | L1=\"Current Inv\" | M1=\"Current Cost\"\nA2=\"A\" | B2=10 | C2=2.5 | D2=12 | E2=3 | J2=10 | K2=4 | L2=12 | M2=3.83333333333333\nA3=\"B\" | B3=5 | C3=3 | D3=10 | E3=4 | H3=3 | I3=5 | L3=2 | M3=5\nA4=\"C\" | B4=20 | C4=12 | F4=3 | G4=15 | H4=3 | I4=11 | L4=23\nA5=\"D\" | B5=30 | C5=8 | F5=10 | G5=10 | L5=35\n\nDestination: Sheet1!M2:M5",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "M2:M5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Item",
+            "B1": "Beginning Inventory",
+            "C1": "Beginnng Cost",
+            "D1": "PO-1",
+            "E1": "Cost",
+            "F1": "PO-2",
+            "G1": "Cost",
+            "H1": "PO-3",
+            "I1": "Cost",
+            "J1": "PO-4",
+            "K1": "Cost",
+            "L1": "Current Inv",
+            "M1": "Current Cost",
+            "A2": "A",
+            "B2": 10,
+            "C2": 2.5,
+            "D2": 12,
+            "E2": 3,
+            "J2": 10,
+            "K2": 4,
+            "L2": 12,
+            "M2": 3.83333333333333,
+            "A3": "B",
+            "B3": 5,
+            "C3": 3,
+            "D3": 10,
+            "E3": 4,
+            "H3": 3,
+            "I3": 5,
+            "L3": 2,
+            "M3": 5,
+            "A4": "C",
+            "B4": 20,
+            "C4": 12,
+            "F4": 3,
+            "G4": 15,
+            "H4": 3,
+            "I4": 11,
+            "L4": 23,
+            "A5": "D",
+            "B5": 30,
+            "C5": 8,
+            "F5": 10,
+            "G5": 10,
+            "L5": 35
+          }
+        },
+        "cells": {
+          "M2": 3.83333333333333,
+          "M3": 5,
+          "M4": 12.2608695652174,
+          "M5": 8.57142857142857
+        }
+      },
+      "source": {
+        "task": "39432",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "afb13648d15b96a7de924a0cc541c5e423bbee21716f3db19c607b3ca3f74015",
+        "gold_sha256": "9d3b394566eda9de6807f43443982e875f9aea47a951ebfca78d09dc05893ff3"
+      }
+    },
+    "book2": {
+      "input": "Workbook owner's request:\nHow do I create an automated formula in Excel for column M to calculate the per unit cost of an item based on FIFO method, where Column A lists items, Column B shows the beginning inventory level, Column C gives cost per item from B, subsequent columns show units received and costs from multiple purchase orders, Column L shows current inventory on hand, and Column M needs to show the per unit cost which could be based on the last purchase order if L is less or would need an average from multiple orders if L is higher?\n\nWorksheet view:\n[Sheet1]\nA1=\"Item\" | B1=\"Beginning Inventory\" | C1=\"Beginnng Cost\" | D1=\"PO-1\" | E1=\"Cost\" | F1=\"PO-2\" | G1=\"Cost\" | H1=\"PO-3\" | I1=\"Cost\" | J1=\"PO-4\" | K1=\"Cost\" | L1=\"Current Inv\" | M1=\"Current Cost\"\nA2=\"A\" | B2=10 | C2=2.5 | D2=12 | E2=3 | J2=9 | K2=4 | L2=12 | M2=3.75\nA3=\"B\" | B3=5 | C3=3 | D3=10 | E3=4 | H3=3 | I3=5 | L3=2 | M3=5\nA4=\"C\" | B4=20 | C4=12 | F4=3 | G4=15 | H4=3 | I4=11 | L4=23\nA5=\"D\" | B5=30 | C5=8 | F5=10 | G5=10 | L5=35\n\nDestination: Sheet1!M2:M5",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "M2:M5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Item",
+            "B1": "Beginning Inventory",
+            "C1": "Beginnng Cost",
+            "D1": "PO-1",
+            "E1": "Cost",
+            "F1": "PO-2",
+            "G1": "Cost",
+            "H1": "PO-3",
+            "I1": "Cost",
+            "J1": "PO-4",
+            "K1": "Cost",
+            "L1": "Current Inv",
+            "M1": "Current Cost",
+            "A2": "A",
+            "B2": 10,
+            "C2": 2.5,
+            "D2": 12,
+            "E2": 3,
+            "J2": 9,
+            "K2": 4,
+            "L2": 12,
+            "M2": 3.75,
+            "A3": "B",
+            "B3": 5,
+            "C3": 3,
+            "D3": 10,
+            "E3": 4,
+            "H3": 3,
+            "I3": 5,
+            "L3": 2,
+            "M3": 5,
+            "A4": "C",
+            "B4": 20,
+            "C4": 12,
+            "F4": 3,
+            "G4": 15,
+            "H4": 3,
+            "I4": 11,
+            "L4": 23,
+            "A5": "D",
+            "B5": 30,
+            "C5": 8,
+            "F5": 10,
+            "G5": 10,
+            "L5": 35
+          }
+        },
+        "cells": {
+          "M2": 3.75,
+          "M3": 5,
+          "M4": 12.2608695652174,
+          "M5": 8.57142857142857
+        }
+      },
+      "source": {
+        "task": "39432",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "7caae8d3ff8b1af8f8908c2e841143496351ee6baab316a988f686dd18a66fde",
+        "gold_sha256": "d709966fa8fbe3763191eb23036ddc9a584dc4e3225e06a8f87bebe21e11b357"
+      }
+    }
+  }
+}

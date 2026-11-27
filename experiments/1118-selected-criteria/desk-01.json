@@ -1,0 +1,124 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the local Excel desk to finish the workbook owner's request. You can try a formula on the current sheet and see the actual output before handing it back. Send a JSON action: {\"try\":{\"formula\":\"=...\",\"mode\":\"fill\"}} or {\"deliver\":{\"formula\":\"=...\",\"mode\":\"fill\"}}. Fill copies a formula across and down from the upper-left cell through the destination; spill enters it once. A formulas object of cell-to-formula pairs is also supported. After a preview you can use {\"deliver\":\"last\"} to keep that formula. All workbook interaction is through this desk. You have up to four actions.",
+  "sequence": [
+    "book1",
+    "book2"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow can I use the SUMIFS function in Excel with criteria that come specifically from a list or range I have specified, to ensure it works as intended? My current formula is not producing the expected results, especially when trying to sum values based on a date range and an additional list of criteria in Excel and Google Sheets. Here's the formula I have been using that doesn't operate correctly: '=SUMIFS($D$6:$D$13,$B$6:$B$13,\">=\"&DATE(YEAR(F5),MONTH(F5),1),$B$6:$B$13,\"<=\"&DATE(YEAR(F5),MONTH(F5),31),$C$6:$C$13,$F$10:$F$14)'. Additionally, I am looking to adapt this for use in Google Sheets where it does not perform as expected.\n\nWorksheet view:\n[Sheet1]\nF5=2021-08-01 00:00:00 [Excel 44409.0] | G5=2021-09-01 00:00:00 [Excel 44440.0] | H5=2021-10-01 00:00:00 [Excel 44470.0]\nB6=2021-08-12 00:00:00 [Excel 44420.0] | C6=\"A\" | D6=10 | F6=0 | G6=0 | H6=0\nB7=2021-08-12 00:00:00 [Excel 44420.0] | C7=\"B\" | D7=10\nB8=2021-08-12 00:00:00 [Excel 44420.0] | C8=\"C\" | D8=10\nB9=2021-08-12 00:00:00 [Excel 44420.0] | C9=\"B\" | D9=10 | F9=\"Criteria List\"\nB10=2021-08-12 00:00:00 [Excel 44420.0] | C10=\"A\" | D10=10 | F10=\"A\"\nB11=2021-09-20 00:00:00 [Excel 44459.0] | C11=\"A\" | D11=10 | F11=\"C\"\nB12=2021-09-30 00:00:00 [Excel 44469.0] | C12=\"B\" | D12=10\nB13=2021-09-06 00:00:00 [Excel 44445.0] | C13=\"C\" | D13=10\n\nDestination: Sheet1!F6:H6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "F6:H6",
+        "inputs": {
+          "Sheet1": {
+            "F5": 44409.0,
+            "G5": 44440.0,
+            "H5": 44470.0,
+            "B6": 44420.0,
+            "C6": "A",
+            "D6": 10,
+            "F6": 0,
+            "G6": 0,
+            "H6": 0,
+            "B7": 44420.0,
+            "C7": "B",
+            "D7": 10,
+            "B8": 44420.0,
+            "C8": "C",
+            "D8": 10,
+            "B9": 44420.0,
+            "C9": "B",
+            "D9": 10,
+            "F9": "Criteria List",
+            "B10": 44420.0,
+            "C10": "A",
+            "D10": 10,
+            "F10": "A",
+            "B11": 44459.0,
+            "C11": "A",
+            "D11": 10,
+            "F11": "C",
+            "B12": 44469.0,
+            "C12": "B",
+            "D12": 10,
+            "B13": 44445.0,
+            "C13": "C",
+            "D13": 10
+          }
+        },
+        "cells": {
+          "F6": 30,
+          "G6": 20,
+          "H6": 0
+        }
+      },
+      "source": {
+        "task": "51262",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "711681eb2fd739b35ae1c7defd8dc67d718a69fa8fca0794bff13bfb31e2c06f",
+        "gold_sha256": "8a223e10fa89e9aadfcc568930c81efd9858377f736a48b049f11622e8278ef1"
+      }
+    },
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I use the SUMIFS function in Excel with criteria that come specifically from a list or range I have specified, to ensure it works as intended? My current formula is not producing the expected results, especially when trying to sum values based on a date range and an additional list of criteria in Excel and Google Sheets. Here's the formula I have been using that doesn't operate correctly: '=SUMIFS($D$6:$D$13,$B$6:$B$13,\">=\"&DATE(YEAR(F5),MONTH(F5),1),$B$6:$B$13,\"<=\"&DATE(YEAR(F5),MONTH(F5),31),$C$6:$C$13,$F$10:$F$14)'. Additionally, I am looking to adapt this for use in Google Sheets where it does not perform as expected.\n\nWorksheet view:\n[Sheet1]\nF5=2021-08-01 00:00:00 [Excel 44409.0] | G5=2021-09-01 00:00:00 [Excel 44440.0] | H5=2021-10-01 00:00:00 [Excel 44470.0]\nB6=2021-08-12 00:00:00 [Excel 44420.0] | C6=\"A\" | D6=10 | F6=0 | G6=0 | H6=0\nB7=2021-08-12 00:00:00 [Excel 44420.0] | C7=\"A\" | D7=10\nB8=2021-08-12 00:00:00 [Excel 44420.0] | C8=\"C\" | D8=10\nB9=2021-08-12 00:00:00 [Excel 44420.0] | C9=\"B\" | D9=10 | F9=\"Criteria List\"\nB10=2021-08-12 00:00:00 [Excel 44420.0] | C10=\"A\" | D10=10 | F10=\"A\"\nB11=2021-09-20 00:00:00 [Excel 44459.0] | C11=\"A\" | D11=10 | F11=\"C\"\nB12=2021-09-30 00:00:00 [Excel 44469.0] | C12=\"B\" | D12=10\nB13=2021-09-06 00:00:00 [Excel 44445.0] | C13=\"C\" | D13=10\n\nDestination: Sheet1!F6:H6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "F6:H6",
+        "inputs": {
+          "Sheet1": {
+            "F5": 44409.0,
+            "G5": 44440.0,
+            "H5": 44470.0,
+            "B6": 44420.0,
+            "C6": "A",
+            "D6": 10,
+            "F6": 0,
+            "G6": 0,
+            "H6": 0,
+            "B7": 44420.0,
+            "C7": "A",
+            "D7": 10,
+            "B8": 44420.0,
+            "C8": "C",
+            "D8": 10,
+            "B9": 44420.0,
+            "C9": "B",
+            "D9": 10,
+            "F9": "Criteria List",
+            "B10": 44420.0,
+            "C10": "A",
+            "D10": 10,
+            "F10": "A",
+            "B11": 44459.0,
+            "C11": "A",
+            "D11": 10,
+            "F11": "C",
+            "B12": 44469.0,
+            "C12": "B",
+            "D12": 10,
+            "B13": 44445.0,
+            "C13": "C",
+            "D13": 10
+          }
+        },
+        "cells": {
+          "F6": 40,
+          "G6": 20,
+          "H6": 0
+        }
+      },
+      "source": {
+        "task": "51262",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "572e41f1668fc5a3d6456cac5e1ba79f9b5c25bf81340456e36ce77a4865d259",
+        "gold_sha256": "7703026a936ca83d01075a8504ca0167c2f66bc86ec91ed1850548ccbaeb4341"
+      }
+    }
+  }
+}

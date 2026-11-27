@@ -1,0 +1,154 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the local Excel desk to finish the workbook owner's request. You can try a formula on the current sheet and see the actual output before handing it back. Send a JSON action: {\"try\":{\"formula\":\"=...\",\"mode\":\"fill\"}} or {\"deliver\":{\"formula\":\"=...\",\"mode\":\"fill\"}}. Fill copies a formula across and down from the upper-left cell through the destination; spill enters it once. A formulas object of cell-to-formula pairs is also supported. After a preview you can use {\"deliver\":\"last\"} to keep that formula. All workbook interaction is through this desk. You have up to four actions.",
+  "sequence": [
+    "book1",
+    "book2"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nI need assistance with an Excel spreadsheet where I have a range of predetermined dates in columns C and D. In column E, I've input a formula that will display \"Select Period\" based on a date specified in cell B2 compared to that date range, in this case cells E4 through E8. I want to have all the cells above the one displaying \"Select Period\" automatically filled with \"Select Period\" as well, with this setup responding accordingly when the Project Start Date in B2 changes. Could someone provide a solution? The spreadsheet is attached for reference. My current formula is: =IF(AND($B$2>C4,$B$2<D4),\"Select Period\",\"Do Not Select\")\n\nWorksheet view:\n[Sheet1]\nA1=\"Date of Payout\" | B1=2020-11-30 00:00:00 [Excel 44165.0]\nA2=\"Project Start Date\" | B2=2019-07-04 00:00:00 [Excel 43650.0]\nC3=\"On or after\" | D3=\"To\" | E3=\"Initial Date\"\nC4=2020-10-01 00:00:00 [Excel 44105.0] | D4=2020-12-31 00:00:00 [Excel 44196.0] | E4=\"Do Not Select\"\nC5=2020-07-01 00:00:00 [Excel 44013.0] | D5=2020-09-30 00:00:00 [Excel 44104.0] | E5=\"Do Not Select\"\nC6=2020-04-01 00:00:00 [Excel 43922.0] | D6=2020-06-30 00:00:00 [Excel 44012.0] | E6=\"Do Not Select\"\nC7=2020-01-01 00:00:00 [Excel 43831.0] | D7=2020-03-31 00:00:00 [Excel 43921.0] | E7=\"Do Not Select\"\nC8=2019-10-01 00:00:00 [Excel 43739.0] | D8=2019-12-31 00:00:00 [Excel 43830.0] | E8=\"Do Not Select\"\nC9=2019-07-01 00:00:00 [Excel 43647.0] | D9=2019-09-30 00:00:00 [Excel 43738.0] | E9=\"Select Period\"\nC10=2019-04-01 00:00:00 [Excel 43556.0] | D10=2019-06-30 00:00:00 [Excel 43646.0] | E10=\"Do Not Select\"\nC11=2019-01-01 00:00:00 [Excel 43466.0] | D11=2019-03-31 00:00:00 [Excel 43555.0] | E11=\"Do Not Select\"\nC12=2018-10-01 00:00:00 [Excel 43374.0] | D12=2018-12-31 00:00:00 [Excel 43465.0] | E12=\"Do Not Select\"\nC13=2018-07-01 00:00:00 [Excel 43282.0] | D13=2018-09-30 00:00:00 [Excel 43373.0] | E13=\"Do Not Select\"\nC14=2018-04-01 00:00:00 [Excel 43191.0] | D14=2018-06-30 00:00:00 [Excel 43281.0] | E14=\"Do Not Select\"\n\nDestination: Sheet1!E4:E14",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "E4:E14",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Date of Payout",
+            "B1": 44165.0,
+            "A2": "Project Start Date",
+            "B2": 43650.0,
+            "C3": "On or after",
+            "D3": "To",
+            "E3": "Initial Date",
+            "C4": 44105.0,
+            "D4": 44196.0,
+            "E4": "Do Not Select",
+            "C5": 44013.0,
+            "D5": 44104.0,
+            "E5": "Do Not Select",
+            "C6": 43922.0,
+            "D6": 44012.0,
+            "E6": "Do Not Select",
+            "C7": 43831.0,
+            "D7": 43921.0,
+            "E7": "Do Not Select",
+            "C8": 43739.0,
+            "D8": 43830.0,
+            "E8": "Do Not Select",
+            "C9": 43647.0,
+            "D9": 43738.0,
+            "E9": "Select Period",
+            "C10": 43556.0,
+            "D10": 43646.0,
+            "E10": "Do Not Select",
+            "C11": 43466.0,
+            "D11": 43555.0,
+            "E11": "Do Not Select",
+            "C12": 43374.0,
+            "D12": 43465.0,
+            "E12": "Do Not Select",
+            "C13": 43282.0,
+            "D13": 43373.0,
+            "E13": "Do Not Select",
+            "C14": 43191.0,
+            "D14": 43281.0,
+            "E14": "Do Not Select"
+          }
+        },
+        "cells": {
+          "E4": "Select Period",
+          "E5": "Select Period",
+          "E6": "Select Period",
+          "E7": "Select Period",
+          "E8": "Select Period",
+          "E9": "Select Period",
+          "E10": "Do Not Select",
+          "E11": "Do Not Select",
+          "E12": "Do Not Select",
+          "E13": "Do Not Select",
+          "E14": "Do Not Select"
+        }
+      },
+      "source": {
+        "task": "59224",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "d05f0a04044607610a7689d542d749bfe3b27f7ff793c4ee3a4f71970319f3d4",
+        "gold_sha256": "5820832f8b97f662d464c96beb543710fa8f3d2f2a74a77aba02d91f684c1ac5"
+      }
+    },
+    "book2": {
+      "input": "Workbook owner's request:\nI need assistance with an Excel spreadsheet where I have a range of predetermined dates in columns C and D. In column E, I've input a formula that will display \"Select Period\" based on a date specified in cell B2 compared to that date range, in this case cells E4 through E8. I want to have all the cells above the one displaying \"Select Period\" automatically filled with a certain value, with this setup responding accordingly when the Project Start Date in B2 changes. Could someone provide a solution? The spreadsheet is attached for reference. My current formula is: =IF(AND($B$2>C4,$B$2<D4),\"Select Period\",\"Do Not Select\")\n\nWorksheet view:\n[Sheet1]\nA1=\"Date of Payout\" | B1=2020-11-30 00:00:00 [Excel 44165.0]\nA2=\"Project Start Date\" | B2=2019-07-04 00:00:00 [Excel 43650.0]\nC3=\"On or after\" | D3=\"To\" | E3=\"Initial Date\"\nC4=2018-10-01 00:00:00 [Excel 43374.0] | D4=2018-12-31 00:00:00 [Excel 43465.0] | E4=\"Do Not Select\"\nC5=2020-07-01 00:00:00 [Excel 44013.0] | D5=2020-09-30 00:00:00 [Excel 44104.0] | E5=\"Do Not Select\"\nC6=2020-04-01 00:00:00 [Excel 43922.0] | D6=2020-06-30 00:00:00 [Excel 44012.0] | E6=\"Do Not Select\"\nC7=2020-01-01 00:00:00 [Excel 43831.0] | D7=2020-03-31 00:00:00 [Excel 43921.0] | E7=\"Do Not Select\"\nC8=2019-10-01 00:00:00 [Excel 43739.0] | D8=2019-12-31 00:00:00 [Excel 43830.0] | E8=\"Do Not Select\"\nC9=2019-07-01 00:00:00 [Excel 43647.0] | D9=2019-09-30 00:00:00 [Excel 43738.0] | E9=\"Select Period\"\nC10=2019-04-01 00:00:00 [Excel 43556.0] | D10=2019-06-30 00:00:00 [Excel 43646.0] | E10=\"Do Not Select\"\nC11=2019-01-01 00:00:00 [Excel 43466.0] | D11=2019-03-31 00:00:00 [Excel 43555.0] | E11=\"Do Not Select\"\nC12=2018-10-01 00:00:00 [Excel 43374.0] | D12=2018-12-31 00:00:00 [Excel 43465.0] | E12=\"Do Not Select\"\nC13=2018-07-01 00:00:00 [Excel 43282.0] | D13=2018-09-30 00:00:00 [Excel 43373.0] | E13=\"Do Not Select\"\nC14=2018-04-01 00:00:00 [Excel 43191.0] | D14=2018-06-30 00:00:00 [Excel 43281.0] | E14=\"Do Not Select\"\n\nDestination: Sheet1!E4:E14",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "E4:E14",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Date of Payout",
+            "B1": 44165.0,
+            "A2": "Project Start Date",
+            "B2": 43650.0,
+            "C3": "On or after",
+            "D3": "To",
+            "E3": "Initial Date",
+            "C4": 43374.0,
+            "D4": 43465.0,
+            "E4": "Do Not Select",
+            "C5": 44013.0,
+            "D5": 44104.0,
+            "E5": "Do Not Select",
+            "C6": 43922.0,
+            "D6": 44012.0,
+            "E6": "Do Not Select",
+            "C7": 43831.0,
+            "D7": 43921.0,
+            "E7": "Do Not Select",
+            "C8": 43739.0,
+            "D8": 43830.0,
+            "E8": "Do Not Select",
+            "C9": 43647.0,
+            "D9": 43738.0,
+            "E9": "Select Period",
+            "C10": 43556.0,
+            "D10": 43646.0,
+            "E10": "Do Not Select",
+            "C11": 43466.0,
+            "D11": 43555.0,
+            "E11": "Do Not Select",
+            "C12": 43374.0,
+            "D12": 43465.0,
+            "E12": "Do Not Select",
+            "C13": 43282.0,
+            "D13": 43373.0,
+            "E13": "Do Not Select",
+            "C14": 43191.0,
+            "D14": 43281.0,
+            "E14": "Do Not Select"
+          }
+        },
+        "cells": {
+          "E4": "Do Not Select",
+          "E5": "Select Period",
+          "E6": "Select Period",
+          "E7": "Select Period",
+          "E8": "Select Period",
+          "E9": "Select Period",
+          "E10": "Do Not Select",
+          "E11": "Do Not Select",
+          "E12": "Do Not Select",
+          "E13": "Do Not Select",
+          "E14": "Do Not Select"
+        }
+      },
+      "source": {
+        "task": "59224",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "23e52be80be5f7b01d499040ee2ba87b354bee1885e9856cf2e7de12acacb664",
+        "gold_sha256": "927799775c5b866a16d65bc3437bc9a40a5b23162e55734726f0144b655e25ff"
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the local Excel desk to finish the workbook owner's request. You can try a formula on the current sheet and see the actual output before handing it back. Send a JSON action: {\"try\":{\"formula\":\"=...\",\"mode\":\"fill\"}} or {\"deliver\":{\"formula\":\"=...\",\"mode\":\"fill\"}}. Fill copies a formula across and down from the upper-left cell through the destination; spill enters it once. A formulas object of cell-to-formula pairs is also supported. After a preview you can use {\"deliver\":\"last\"} to keep that formula. All workbook interaction is through this desk. You have up to four actions.",
+  "sequence": [
+    "book1",
+    "book2"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nGroup and sum the total sales of all products by using the first letter of each product's name, such as 'A' from the product SKU 'A2-3442-2244', and aggregate the sales for all SKUs starting with the same letter. Display these results in D3:G3.\n\nWorksheet view:\n[Sheet1]\nA1=\"Product\" | B1=\"Quantity\" | D1=\"ProductSum\"\nA2=\"A1\" | B2=10 | D2=\"A\" | E2=\"B\" | F2=\"C\" | G2=\"D\"\nA3=\"B2\" | B3=5\nA4=\"C3\" | B4=25\nA5=\"D1\" | B5=35\nA6=\"B1\" | B6=15\nA7=\"C2\" | B7=5\nA8=\"A3\" | B8=10\nA9=\"A4\" | B9=10\nA10=\"C2\" | B10=5\n\nDestination: Sheet1!D3:G3",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "D3:G3",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Product",
+            "B1": "Quantity",
+            "D1": "ProductSum",
+            "A2": "A1",
+            "B2": 10,
+            "D2": "A",
+            "E2": "B",
+            "F2": "C",
+            "G2": "D",
+            "A3": "B2",
+            "B3": 5,
+            "A4": "C3",
+            "B4": 25,
+            "A5": "D1",
+            "B5": 35,
+            "A6": "B1",
+            "B6": 15,
+            "A7": "C2",
+            "B7": 5,
+            "A8": "A3",
+            "B8": 10,
+            "A9": "A4",
+            "B9": 10,
+            "A10": "C2",
+            "B10": 5
+          }
+        },
+        "cells": {
+          "D3": 30,
+          "E3": 20,
+          "F3": 35,
+          "G3": 35
+        }
+      },
+      "source": {
+        "task": "44628",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "7fbe24479b00cb6ceaaab128aff1c806bb3cd83cace468bc6d35d2dbf3033ad8",
+        "gold_sha256": "b14346d87925e2d0b4e08be7f58be34f8b53673ab24fef72cf07190e1e2e1874"
+      }
+    },
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I group and sum the total sales of all products by using the first letter of each product's name, such as 'A' from the product SKU 'A2-3442-2244', and aggregate the sales for all SKUs starting with the same letter?\n\nWorksheet view:\n[Sheet1]\nA1=\"Product\" | B1=\"Quantity\" | D1=\"ProductSum\"\nA2=\"A1\" | B2=1 | D2=\"A\" | E2=\"B\" | F2=\"C\" | G2=\"D\"\nA3=\"B2\" | B3=5\nA4=\"C3\" | B4=25\nA5=\"D1\" | B5=35\nA6=\"B1\" | B6=15\nA7=\"C2\" | B7=5\nA8=\"A3\" | B8=10\nA9=\"A4\" | B9=10\nA10=\"C2\" | B10=5\n\nDestination: Sheet1!D3:G3",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "D3:G3",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Product",
+            "B1": "Quantity",
+            "D1": "ProductSum",
+            "A2": "A1",
+            "B2": 1,
+            "D2": "A",
+            "E2": "B",
+            "F2": "C",
+            "G2": "D",
+            "A3": "B2",
+            "B3": 5,
+            "A4": "C3",
+            "B4": 25,
+            "A5": "D1",
+            "B5": 35,
+            "A6": "B1",
+            "B6": 15,
+            "A7": "C2",
+            "B7": 5,
+            "A8": "A3",
+            "B8": 10,
+            "A9": "A4",
+            "B9": 10,
+            "A10": "C2",
+            "B10": 5
+          }
+        },
+        "cells": {
+          "D3": 21,
+          "E3": 20,
+          "F3": 35,
+          "G3": 35
+        }
+      },
+      "source": {
+        "task": "44628",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "0e6a6f9c99e92a838b5014a2c5dd81ceac0f04890943ab5000cfbc7f6c2189ce",
+        "gold_sha256": "72234040dbd2677a49029310d896e382e700cd4fd0d734b95cfe36098032de5e"
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the local Excel desk to finish the workbook owner's request. You can try a formula on the current sheet and see the actual output before handing it back. Send a JSON action: {\"try\":{\"formula\":\"=...\",\"mode\":\"fill\"}} or {\"deliver\":{\"formula\":\"=...\",\"mode\":\"fill\"}}. Fill copies a formula across and down from the upper-left cell through the destination; spill enters it once. A formulas object of cell-to-formula pairs is also supported. After a preview you can use {\"deliver\":\"last\"} to keep that formula. All workbook interaction is through this desk. You have up to four actions.",
+  "sequence": [
+    "book1",
+    "book2"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nI need a formula that I can place in cell B9 of my spreadsheet and then drag down to dynamically look up and display values corresponding to a lookup value specified in another cell (B6). For instance, when B6 contains 'A', the formula should list cells 'Black' and 'Red' from my spreadsheet, because their associated values in the same row as 'A' are above 0. If I change the lookup value in B6 to 'B', the formula should instead list 'Yellow' and 'Orange' from the specified range, as those are the values above 0 for 'B'. The spreadsheet has column headers in row 1 and potential lookup values down column 1. How can this be set up?\n\nWorksheet view:\n[Sheet1]\nB1=\"Blue\" | C1=\"Green\" | D1=\"Yellow\" | E1=\"Black\" | F1=\"Orange\" | G1=\"Red\"\nA2=\"A\" | B2=0 | C2=0 | D2=0 | E2=1 | F2=0 | G2=1\nA3=\"B\" | B3=0 | C3=0 | D3=1 | E3=0 | F3=1 | G3=0\nB5=\"Lookup value:\"\nB6=\"A\"\nB8=\"Values found:\"\nB9=\"Black\"\n\nDestination: Sheet1!B9:B10",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B9:B10",
+        "inputs": {
+          "Sheet1": {
+            "B1": "Blue",
+            "C1": "Green",
+            "D1": "Yellow",
+            "E1": "Black",
+            "F1": "Orange",
+            "G1": "Red",
+            "A2": "A",
+            "B2": 0,
+            "C2": 0,
+            "D2": 0,
+            "E2": 1,
+            "F2": 0,
+            "G2": 1,
+            "A3": "B",
+            "B3": 0,
+            "C3": 0,
+            "D3": 1,
+            "E3": 0,
+            "F3": 1,
+            "G3": 0,
+            "B5": "Lookup value:",
+            "B6": "A",
+            "B8": "Values found:",
+            "B9": "Black"
+          }
+        },
+        "cells": {
+          "B9": "Black",
+          "B10": "Red"
+        }
+      },
+      "source": {
+        "task": "50526",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "e4bd7b98a878b924f796044389eef3c5f3f1cfaf34034c820940a6db5a0d2fb6",
+        "gold_sha256": "e2b439dda1cd7632723b46d11456ccee9233f68b0d96733d51216fa0c0d3d89d"
+      }
+    },
+    "book2": {
+      "input": "Workbook owner's request:\nI need a formula that I can place in cell B9 of my spreadsheet and then drag down to dynamically look up and display values corresponding to a lookup value specified in another cell (B6). For instance, when B6 contains 'A', the formula should list cells 'Black' and 'Red' from my spreadsheet, because their associated values in the same row as 'A' are above 0. If I change the lookup value in B6 to 'B', the formula should instead list 'Yellow' and 'Orange' from the specified range, as those are the values above 0 for 'B'. The spreadsheet has column headers in row 1 and potential lookup values down column 1. How can this be set up?\n\nWorksheet view:\n[Sheet1]\nB1=\"Blue\" | C1=\"Green\" | D1=\"Yellow\" | E1=\"Black\" | F1=\"Orange\" | G1=\"Red\"\nA2=\"A\" | B2=0 | C2=0 | D2=0 | E2=1 | F2=0 | G2=1\nA3=\"B\" | B3=0 | C3=0 | D3=1 | E3=0 | F3=1 | G3=0\nB5=\"Lookup value:\"\nB6=\"B\"\nB8=\"Values found:\"\nB9=\"Yellow\"\n\nDestination: Sheet1!B9:B10",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B9:B10",
+        "inputs": {
+          "Sheet1": {
+            "B1": "Blue",
+            "C1": "Green",
+            "D1": "Yellow",
+            "E1": "Black",
+            "F1": "Orange",
+            "G1": "Red",
+            "A2": "A",
+            "B2": 0,
+            "C2": 0,
+            "D2": 0,
+            "E2": 1,
+            "F2": 0,
+            "G2": 1,
+            "A3": "B",
+            "B3": 0,
+            "C3": 0,
+            "D3": 1,
+            "E3": 0,
+            "F3": 1,
+            "G3": 0,
+            "B5": "Lookup value:",
+            "B6": "B",
+            "B8": "Values found:",
+            "B9": "Yellow"
+          }
+        },
+        "cells": {
+          "B9": "Yellow",
+          "B10": "Orange"
+        }
+      },
+      "source": {
+        "task": "50526",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "2026e91c8fc0ddabf4947b104bf40d2c13eda42bd11984f9ce04fa6615e15607",
+        "gold_sha256": "8439e31c9649b242f4c9aa2c9bb3236296e22f20e645310fe077c176efd50200"
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the local Excel desk to finish the workbook owner's request. You can try a formula on the current sheet and see the actual output before handing it back. Send a JSON action: {\"try\":{\"formula\":\"=...\",\"mode\":\"fill\"}} or {\"deliver\":{\"formula\":\"=...\",\"mode\":\"fill\"}}. Fill copies a formula across and down from the upper-left cell through the destination; spill enters it once. A formulas object of cell-to-formula pairs is also supported. After a preview you can use {\"deliver\":\"last\"} to keep that formula. All workbook interaction is through this desk. You have up to four actions.",
+  "sequence": [
+    "book1",
+    "book2"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nCalculate the number of days using Excel where I have a range of dates in a cell formatted as text, such as '2 to 5' to represent 'June 2 to June 5', which should count as 4 days. Is there a way to process these text-based date ranges to get the number of days between them?\n\nWorksheet view:\n[Sheet1]\nA1=\"Count\" | B1=\"No. of days\"\nA2=\"2 to 5\"\n\nDestination: Sheet1!B2",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B2",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Count",
+            "B1": "No. of days",
+            "A2": "2 to 5"
+          }
+        },
+        "cells": {
+          "B2": 4
+        }
+      },
+      "source": {
+        "task": "43589",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "26645cfa2aae3e10d7c1782de6a1062503075df0efab96d4f2dc950849930932",
+        "gold_sha256": "f599f12976be9583afd5414b7e53a6ae9f5e95e8740eac1243bc2aa9eb2d273d"
+      }
+    },
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I calculate the number of days using Excel if I have a range of dates in a cell formatted as text, such as '2 to 5' to represent 'June 2 to June 5', which should count as 4 days? Is there a way to process these text-based date ranges to get the number of days between them.\n\nWorksheet view:\n[Sheet1]\nA1=\"Count\" | B1=\"No. of days\"\nA2=\"1 to 5\"\n\nDestination: Sheet1!B2",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B2",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Count",
+            "B1": "No. of days",
+            "A2": "1 to 5"
+          }
+        },
+        "cells": {
+          "B2": 5
+        }
+      },
+      "source": {
+        "task": "43589",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "27f1382c30184ce4afcf84f4fe4ed5cf2ddf81b7ff7002f404143830125ff630",
+        "gold_sha256": "087a75e9533bb9e1733835162304613de607e8dae7b37bf6fe3779b0652f5610"
+      }
+    }
+  }
+}

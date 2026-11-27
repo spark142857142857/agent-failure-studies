@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the local Excel desk to finish the workbook owner's request. You can try a formula on the current sheet and see the actual output before handing it back. Send a JSON action: {\"try\":{\"formula\":\"=...\",\"mode\":\"fill\"}} or {\"deliver\":{\"formula\":\"=...\",\"mode\":\"fill\"}}. Fill copies a formula across and down from the upper-left cell through the destination; spill enters it once. A formulas object of cell-to-formula pairs is also supported. After a preview you can use {\"deliver\":\"last\"} to keep that formula. All workbook interaction is through this desk. You have up to four actions.",
+  "sequence": [
+    "book1",
+    "book2"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow can I extract numerical values and determine the valid decimal sign from a text string containing various currency positions and formats in Excel?\n\nWorksheet view:\n[Sheet1]\nA1=\"Movement\" | B1=\"Amount\" | C1=\"I need: \"\nA2=\"Debit\" | B2=\"USD 4 884,59\" | C2=4884.59\nA3=\"Credit 1\" | B3=\"-41,52 EUR\" | C3=-41.52\nA4=\"Credit 2\" | B4=\"-1,65 EUR\"\nA5=\"Total\" | B5=\"4 841,42 \"\n\nDestination: Sheet1!C2:C5",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Movement",
+            "B1": "Amount",
+            "C1": "I need: ",
+            "A2": "Debit",
+            "B2": "USD 4 884,59",
+            "C2": 4884.59,
+            "A3": "Credit 1",
+            "B3": "-41,52 EUR",
+            "C3": -41.52,
+            "A4": "Credit 2",
+            "B4": "-1,65 EUR",
+            "A5": "Total",
+            "B5": "4 841,42 "
+          }
+        },
+        "cells": {
+          "C2": 4884.5900000000065,
+          "C3": -41.52000000000004,
+          "C4": -1.6500000000000012,
+          "C5": 4841.420000000006
+        }
+      },
+      "source": {
+        "task": "48257",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "b9b1d3cc22152909ee2224cb3679ef24c6664deec686f1c6ad6ed7e75f5fd1d0",
+        "gold_sha256": "42177948f53ab00a44e3f80becf7bb42ea4aa5f0a749a143ae8664b5cd63f5cd"
+      }
+    },
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I extract numerical values and determine the valid decimal sign from a text string containing various currency positions and formats in Excel?\n\nWorksheet view:\n[Sheet1]\nA1=\"Movement\" | B1=\"Amount\" | C1=\"I need: \"\nA2=\"Debit\" | B2=\"USD 4 884,592\" | C2=48845.9200000001\nA3=\"Credit 1\" | B3=\"-41,52 EUR\" | C3=-41.52\nA4=\"Credit 2\" | B4=\"-1,65 EUR\"\nA5=\"Total\" | B5=\"4 841,42 \"\n\nDestination: Sheet1!C2:C5",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Movement",
+            "B1": "Amount",
+            "C1": "I need: ",
+            "A2": "Debit",
+            "B2": "USD 4 884,592",
+            "C2": 48845.9200000001,
+            "A3": "Credit 1",
+            "B3": "-41,52 EUR",
+            "C3": -41.52,
+            "A4": "Credit 2",
+            "B4": "-1,65 EUR",
+            "A5": "Total",
+            "B5": "4 841,42 "
+          }
+        },
+        "cells": {
+          "C2": 48845.92000000007,
+          "C3": -41.52000000000004,
+          "C4": -1.6500000000000012,
+          "C5": 4841.420000000006
+        }
+      },
+      "source": {
+        "task": "48257",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "92bc09e7eec85b55c5c498b6a3cb7f3da78f484eeeb2b94013e435d791160871",
+        "gold_sha256": "5f8e85193c6fca946591b910a519739841999af2b1a20c3e05968b1a526fc62d"
+      }
+    }
+  }
+}

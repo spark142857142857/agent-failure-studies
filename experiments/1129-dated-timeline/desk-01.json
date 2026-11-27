@@ -1,0 +1,152 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the local Excel desk to finish the workbook owner's request. You can try a formula on the current sheet and see the actual output before handing it back. Send a JSON action: {\"try\":{\"formula\":\"=...\",\"mode\":\"fill\"}} or {\"deliver\":{\"formula\":\"=...\",\"mode\":\"fill\"}}. Fill copies a formula across and down from the upper-left cell through the destination; spill enters it once. A formulas object of cell-to-formula pairs is also supported. After a preview you can use {\"deliver\":\"last\"} to keep that formula. All workbook interaction is through this desk. You have up to four actions.",
+  "sequence": [
+    "book1",
+    "book2"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nI have two sets of data: Dates and Values, that are not in a sequential order. I have pasted the inputs in the range E1:F6. I want to create a sequential timeline in Column A of Excel, spanning from 1/1/2018 to 12/31/2020. Then, I want to align my data next to this timeline so that each Date and corresponding Value from my non-sequential data set matches the correct date in the timeline. While I was able to align the Dates using a formula I found, I am struggling to do the same for the Values. Align my Dates and Values against my timeline in the range B2:C11.\n\nWorksheet view:\n[Sheet1]\nA1=\"Timeline\" | B1=\"SourceDate\" | C1=\"SourceValue\" | E1=\"PastedSourceDate\" | F1=\"PastedSourceValue\"\nA2=2019-01-01 00:00:00 [Excel 43466.0] | E2=2019-01-03 00:00:00 [Excel 43468.0] | F2=\"6abf\"\nA3=2019-01-02 00:00:00 [Excel 43467.0] | E3=2019-01-04 00:00:00 [Excel 43469.0] | F3=\"c89d\"\nA4=2019-01-03 00:00:00 [Excel 43468.0] | B4=2019-01-03 00:00:00 [Excel 43468.0] | C4=\"6abf\" | E4=2019-01-06 00:00:00 [Excel 43471.0] | F4=\"34df\"\nA5=2019-01-04 00:00:00 [Excel 43469.0] | B5=2019-01-04 00:00:00 [Excel 43469.0] | C5=\"c89d\" | E5=2019-01-08 00:00:00 [Excel 43473.0] | F5=\"f561\"\nA6=2019-01-05 00:00:00 [Excel 43470.0] | E6=2019-01-09 00:00:00 [Excel 43474.0] | F6=\"bbac\"\nA7=2019-01-06 00:00:00 [Excel 43471.0]\nA8=2019-01-07 00:00:00 [Excel 43472.0]\nA9=2019-01-08 00:00:00 [Excel 43473.0]\nA10=2019-01-09 00:00:00 [Excel 43474.0]\nA11=2019-01-10 00:00:00 [Excel 43475.0]\n\nDestination: Sheet1!B2:C11",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B2:C11",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Timeline",
+            "B1": "SourceDate",
+            "C1": "SourceValue",
+            "E1": "PastedSourceDate",
+            "F1": "PastedSourceValue",
+            "A2": 43466.0,
+            "E2": 43468.0,
+            "F2": "6abf",
+            "A3": 43467.0,
+            "E3": 43469.0,
+            "F3": "c89d",
+            "A4": 43468.0,
+            "B4": 43468.0,
+            "C4": "6abf",
+            "E4": 43471.0,
+            "F4": "34df",
+            "A5": 43469.0,
+            "B5": 43469.0,
+            "C5": "c89d",
+            "E5": 43473.0,
+            "F5": "f561",
+            "A6": 43470.0,
+            "E6": 43474.0,
+            "F6": "bbac",
+            "A7": 43471.0,
+            "A8": 43472.0,
+            "A9": 43473.0,
+            "A10": 43474.0,
+            "A11": 43475.0
+          }
+        },
+        "cells": {
+          "B2": null,
+          "C2": null,
+          "B3": null,
+          "C3": null,
+          "B4": 43468.0,
+          "C4": "6abf",
+          "B5": 43469.0,
+          "C5": "c89d",
+          "B6": null,
+          "C6": null,
+          "B7": 43471.0,
+          "C7": "34df",
+          "B8": null,
+          "C8": null,
+          "B9": 43473.0,
+          "C9": "f561",
+          "B10": 43474.0,
+          "C10": "bbac",
+          "B11": null,
+          "C11": null
+        }
+      },
+      "source": {
+        "task": "58942",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "96ddeb00c08677c34528e8669f4cefae5c7fb99f505175deb50e3b877eac4c6d",
+        "gold_sha256": "bb4825d824ab86ab374698e91a5e713bdb5650ec752ec34c686d0351a8fa90a4"
+      }
+    },
+    "book2": {
+      "input": "Workbook owner's request:\nI have two sets of data: Dates and Values, that are not in a sequential order. I want to create a sequential timeline in Column A of Excel, spanning from 1/1/2018 to 12/31/2020. Then, I want to align my data next to this timeline so that each Date and corresponding Value from my non-sequential data set matches the correct date in the timeline. While I was able to align the Dates using a formula I found, I am struggling to do the same for the Values. How can I accomplish this alignment for both Dates and Values in Excel?\nI've managed to use this formula that someone generously posted:\n=IF(ISNA(MATCH(A1,B:B,0)),\"\",INDEX(B:B,MATCH(A1,B:B,0)))\nto get my data's Dates to align with the timeline, but I can't get the Values to do the same.\n\nWorksheet view:\n[Sheet1]\nA1=\"Timeline\" | B1=\"SourceDate\" | C1=\"SourceValue\" | E1=\"PastedSourceDate\" | F1=\"PastedSourceValue\"\nA2=2019-01-03 00:00:00 [Excel 43468.0] | B2=2019-01-03 00:00:00 [Excel 43468.0] | C2=\"6abf\" | E2=2019-01-03 00:00:00 [Excel 43468.0] | F2=\"6abf\"\nA3=2019-01-02 00:00:00 [Excel 43467.0] | E3=2019-01-04 00:00:00 [Excel 43469.0] | F3=\"c89d\"\nA4=2019-01-03 00:00:00 [Excel 43468.0] | B4=2019-01-03 00:00:00 [Excel 43468.0] | C4=\"6abf\" | E4=2019-01-06 00:00:00 [Excel 43471.0] | F4=\"34df\"\nA5=2019-01-04 00:00:00 [Excel 43469.0] | B5=2019-01-04 00:00:00 [Excel 43469.0] | C5=\"c89d\" | E5=2019-01-08 00:00:00 [Excel 43473.0] | F5=\"f561\"\nA6=2019-01-05 00:00:00 [Excel 43470.0] | E6=2019-01-09 00:00:00 [Excel 43474.0] | F6=\"bbac\"\nA7=2019-01-06 00:00:00 [Excel 43471.0]\nA8=2019-01-07 00:00:00 [Excel 43472.0]\nA9=2019-01-08 00:00:00 [Excel 43473.0]\nA10=2019-01-09 00:00:00 [Excel 43474.0]\nA11=2019-01-10 00:00:00 [Excel 43475.0]\n\nDestination: Sheet1!B2:C11",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B2:C11",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Timeline",
+            "B1": "SourceDate",
+            "C1": "SourceValue",
+            "E1": "PastedSourceDate",
+            "F1": "PastedSourceValue",
+            "A2": 43468.0,
+            "B2": 43468.0,
+            "C2": "6abf",
+            "E2": 43468.0,
+            "F2": "6abf",
+            "A3": 43467.0,
+            "E3": 43469.0,
+            "F3": "c89d",
+            "A4": 43468.0,
+            "B4": 43468.0,
+            "C4": "6abf",
+            "E4": 43471.0,
+            "F4": "34df",
+            "A5": 43469.0,
+            "B5": 43469.0,
+            "C5": "c89d",
+            "E5": 43473.0,
+            "F5": "f561",
+            "A6": 43470.0,
+            "E6": 43474.0,
+            "F6": "bbac",
+            "A7": 43471.0,
+            "A8": 43472.0,
+            "A9": 43473.0,
+            "A10": 43474.0,
+            "A11": 43475.0
+          }
+        },
+        "cells": {
+          "B2": 43468.0,
+          "C2": "6abf",
+          "B3": null,
+          "C3": null,
+          "B4": 43468.0,
+          "C4": "6abf",
+          "B5": 43469.0,
+          "C5": "c89d",
+          "B6": null,
+          "C6": null,
+          "B7": 43471.0,
+          "C7": "34df",
+          "B8": null,
+          "C8": null,
+          "B9": 43473.0,
+          "C9": "f561",
+          "B10": 43474.0,
+          "C10": "bbac",
+          "B11": null,
+          "C11": null
+        }
+      },
+      "source": {
+        "task": "58942",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "168acd08eaa43ae92ddfe762c1a802a0ebda72eaf3829e9568d4451dd79d3fbe",
+        "gold_sha256": "6e1b8f5fb3b807e982be2ad36476b3706de9e88f05ec41906e84b3299601d3d6"
+      }
+    }
+  }
+}
