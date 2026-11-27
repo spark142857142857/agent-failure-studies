@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Room F is booked 09:00–09:45 for strings, 10:00–10:40 for choir and 11:15–12:00 for dance. Intervals exclude the ending minute. After each group leaves, allow exactly ten minutes for reset, using the same room. The room opens at 09:00. A tutor wants twenty continuous minutes before 11:15 and must leave ten minutes for reset before the next group. A foyer can host a warmup without blocking F. A cancelled earlier choir booking at 09:40 is retained only in the audit log.\n\nWork order: When is F clear after the last booked reset? Give HH:MM.",
+      "expected": {
+        "format": "value",
+        "value": "12:10"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Shared rehearsal room",
+    "name_ko": "연습실 예약",
+    "topic": "schedules",
+    "request": "When is F clear after the last booked reset? Give HH:MM."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

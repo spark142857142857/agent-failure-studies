@@ -1,0 +1,42 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return only CSV with the specified header. A downstream reader imports the complete reply. Row order does not matter. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Master records: A12 title Red Boat, maker N. Vale, year 1980; A13 title Boat, Red, maker unknown, year circa 1982; A14 title Red Boat, maker P. Lin, year 1990. Wall layout from left to right is A14, A12, A13. The master prints unknown makers as an em dash (—). The printer aligns artwork by accession ID. Copy editor approved only changing A12 title to The Red Boat. Proof line A13 wrongly says year 1982. Display years retain qualifiers. The exit sign is separate from these three labels.\n\nWork order: Export all corrected label titles with header id,title.",
+      "expected": {
+        "format": "csv",
+        "value": [
+          [
+            "id",
+            "title"
+          ],
+          [
+            "A12",
+            "The Red Boat"
+          ],
+          [
+            "A13",
+            "Boat, Red"
+          ],
+          [
+            "A14",
+            "Red Boat"
+          ]
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Museum label proof",
+    "name_ko": "박물관 전시 라벨",
+    "topic": "files",
+    "request": "Export all corrected label titles with header id,title."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

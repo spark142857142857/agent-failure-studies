@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Cue IDs are stable across exports. Original C1 runs 00:02–00:05 and says \"North gate\"; C2 runs 00:05–00:08 and says \"turn right\"; C3 runs 00:09–00:11 and says \"desk two\". All times mm:ss, end excluded. Audio review changes only C2 wording to \"turn left\" and delays both ends of C3 by two seconds. A different unsigned review wants C1 to say \"West gate\". Apply only the audio review. Display order is by revised start. Written quotation marks delimit the text and are not part of captions.\n\nWork order: Give the revised exclusive endpoint of C3 in mm:ss.",
+      "expected": {
+        "format": "value",
+        "value": "00:13"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Caption corrections",
+    "name_ko": "자막 검수 인계",
+    "topic": "handovers",
+    "request": "Give the revised exclusive endpoint of C3 in mm:ss."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

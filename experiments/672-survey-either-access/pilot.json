@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Forty distinct visitor forms were received. Two duplicate uploads of already-counted forms were also received. Of the forty visitors, 30 answered the optional access question: 12 selected captions, 10 selected large print, and 4 selected both. No other access options were offered; an explicit neither is a valid answer. The other 10 skipped it. Of the 40, 25 answered the separate price question, with a total score of 100 on a five-point scale. The two question response sets are not linked.\n\nWork order: How many distinct visitors asked for captions or large print or both?",
+      "expected": {
+        "format": "number",
+        "value": "18"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Audience survey",
+    "name_ko": "관객 설문 집계",
+    "topic": "data",
+    "request": "How many distinct visitors asked for captions or large print or both?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

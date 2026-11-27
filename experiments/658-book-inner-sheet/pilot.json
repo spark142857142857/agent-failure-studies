@@ -1,0 +1,30 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested items one per line. Their order does not matter. No tools.",
+  "cases": {
+    "desk": {
+      "input": "A 16-page folded booklet uses page IDs 1 to 16 including both covers. Each sheet carries four distinct pages. Printer's outer sheet pairs are front 16|1 and back 2|15. Inner sheets follow the same inward progression: each side pairs numbers summing to 17. Pages 6 and 7 share a spread in normal reader order (even then odd), and a two-page advert occupies pages 10 and 11. Physical page 1 has no printed folio; physical page 2 is printed as folio 1, then consecutive.\n\nWork order: Give the four physical page IDs on the innermost sheet.",
+      "expected": {
+        "format": "set",
+        "value": [
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Book signature proof",
+    "name_ko": "인쇄 제본 대조",
+    "topic": "files",
+    "request": "Give the four physical page IDs on the innermost sheet."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

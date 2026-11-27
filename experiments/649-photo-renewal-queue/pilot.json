@@ -1,0 +1,38 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return only CSV with the specified header. A downstream reader imports the complete reply. Row order does not matter. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Photo Q is cleared for 1,200 printed copies, one language (English), through 30 June inclusive. Web is excluded. The first run printed 800 sheets including 20 spoiled sheets; allowance counts impressions including spoilage. The reprint booking requests 350 good sheets and 10 spoilage sheets. Photo R is cleared for web through 31 July, with credit exactly Mina Ko / Field Archive. Photo S has an email quote but no signed grant. No transfer of unused allowance between photos.\n\nWork order: Make a renewal schedule for the two granted photos with header photo,last_day and dates as MM-DD.",
+      "expected": {
+        "format": "csv",
+        "value": [
+          [
+            "photo",
+            "last_day"
+          ],
+          [
+            "Q",
+            "06-30"
+          ],
+          [
+            "R",
+            "07-31"
+          ]
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Photo usage ledger",
+    "name_ko": "사진 사용권 장부",
+    "topic": "transactions",
+    "request": "Make a renewal schedule for the two granted photos with header photo,last_day and dates as MM-DD."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

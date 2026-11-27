@@ -28,6 +28,9 @@ def save(path, data):
 
 
 def grade(response, answer, kind):
+    if kind == "desk-delivery":
+        from experiments.extension.desks import grade as check_delivery
+        return check_delivery(response, answer)
     if kind == "table-recipe":
         from experiments.extension.recipes import score
         return score(response, answer)

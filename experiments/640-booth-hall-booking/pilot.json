@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "The hall opens at 18:00. Trailers run 8 minutes, feature A 74, a break 12, and feature B 53; play them in that order with no gaps. Doors close to new arrivals at the first frame of A. Cleanup reserves the room for 15 minutes after B. A sponsor slide must remain up during the last 2 minutes of the break, not in addition to it. The projector has 98 minutes of lamp allowance before its scheduled swap. The technician swaps at the start of the break; count trailer and feature playback before the swap, not standby.\n\nWork order: How many minutes from hall opening through the end of cleanup should the venue reserve?",
+      "expected": {
+        "format": "number",
+        "value": "162"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Projection booth",
+    "name_ko": "영화 상영실",
+    "topic": "schedules",
+    "request": "How many minutes from hall opening through the end of cleanup should the venue reserve?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

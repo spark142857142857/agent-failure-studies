@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "English revision 8 is current. French v8 was approved for web only; French v7 was approved for print and web. Spanish v8 has passed terminology review but awaits final approval. Italian uses a signed waiver permitting English v8 on the web until 17 May inclusive. On 18 May no renewal is on file. Outdated localizations cannot be newly published. A cached print proof in French already went out last week. Code FR, ES, IT, or EN. A glossary expansion MB -> member benefits applies only in customer copy, never to a product code such as MB-2.\n\nWork order: Is the actual version number of the French proof sent last week stated? Give the number or UNKNOWN.",
+      "expected": {
+        "format": "value",
+        "value": "UNKNOWN"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Translation release desk",
+    "name_ko": "번역 배포 인계",
+    "topic": "handovers",
+    "request": "Is the actual version number of the French proof sent last week stated? Give the number or UNKNOWN."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}
