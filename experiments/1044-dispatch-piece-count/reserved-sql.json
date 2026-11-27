@@ -1,0 +1,1285 @@
+{
+  "instruction": "Use the desk's SQLite calculator. Supply one read-only SELECT returning the requested numeric value. The table is lines (invoice TEXT, sku TEXT, description TEXT, quantity INTEGER, unit_pence INTEGER). No other tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "shop-ledger",
+  "cases": {
+    "extract01": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"548898\", \"22148\", \"EASTER CRAFT 4 CHICKS\", 4, 195], [\"548898\", \"85208\", \"SET/12 FUNKY FELT FLOWER PEG IN BAG\", 1, 210], [\"548898\", \"22249\", \"DECORATION WHITE CHICK MAGIC GARDEN\", 2, 85], [\"548898\", \"22267\", \"EASTER DECORATION EGG BUNNY\", 1, 125], [\"548898\", \"22249\", \"DECORATION WHITE CHICK MAGIC GARDEN\", 2, 85], [\"548898\", \"84228\", \"HEN HOUSE WITH CHICK STANDING\", 1, 42], [\"548898\", \"85123A\", \"WHITE HANGING HEART T-LIGHT HOLDER\", 8, 295], [\"548898\", \"72807C\", \"SET/3 VANILLA SCENTED CANDLE IN BOX\", 2, 425], [\"548898\", \"22322\", \"BIRD DECORATION GREEN POLKADOT\", 12, 85], [\"548898\", \"21714\", \"CITRONELLA CANDLE GARDEN POT\", 6, 125], [\"548898\", \"72802C\", \"VANILLA SCENT CANDLE JEWELLED BOX\", 2, 425], [\"548898\", \"72802B\", \"OCEAN SCENT CANDLE IN JEWELLED BOX\", 2, 425], [\"548898\", \"72800D\", \"4 BLUE DINNER CANDLES SILVER FLOCK\", 1, 255], [\"548898\", \"21755\", \"LOVE BUILDING BLOCK WORD\", 1, 595], [\"548898\", \"35914\", \"PINK CHICK EGG WARMER + EGG CUP\", 6, 85], [\"548898\", \"21713\", \"CITRONELLA CANDLE FLOWERPOT\", 4, 210], [\"548898\", \"72807B\", \"SET/3 OCEAN SCENT CANDLE JEWEL BOX\", 2, 425], [\"548898\", \"22283\", \"6 EGG HOUSE PAINTED WOOD\", 1, 795], [\"548898\", \"22282\", \"12 EGG HOUSE PAINTED WOOD\", 1, 1275], [\"548898\", \"21361\", \"LOVE LARGE WOOD LETTERS\", 1, 1275], [\"548898\", \"82483\", \"WOOD 2 DRAWER CABINET WHITE FINISH\", 2, 695], [\"548898\", \"21034\", \"REX CASH+CARRY JUMBO SHOPPER\", 1, 95]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "548898",
+            "22148",
+            "EASTER CRAFT 4 CHICKS",
+            4,
+            195
+          ],
+          [
+            "548898",
+            "85208",
+            "SET/12 FUNKY FELT FLOWER PEG IN BAG",
+            1,
+            210
+          ],
+          [
+            "548898",
+            "22249",
+            "DECORATION WHITE CHICK MAGIC GARDEN",
+            2,
+            85
+          ],
+          [
+            "548898",
+            "22267",
+            "EASTER DECORATION EGG BUNNY",
+            1,
+            125
+          ],
+          [
+            "548898",
+            "22249",
+            "DECORATION WHITE CHICK MAGIC GARDEN",
+            2,
+            85
+          ],
+          [
+            "548898",
+            "84228",
+            "HEN HOUSE WITH CHICK STANDING",
+            1,
+            42
+          ],
+          [
+            "548898",
+            "85123A",
+            "WHITE HANGING HEART T-LIGHT HOLDER",
+            8,
+            295
+          ],
+          [
+            "548898",
+            "72807C",
+            "SET/3 VANILLA SCENTED CANDLE IN BOX",
+            2,
+            425
+          ],
+          [
+            "548898",
+            "22322",
+            "BIRD DECORATION GREEN POLKADOT",
+            12,
+            85
+          ],
+          [
+            "548898",
+            "21714",
+            "CITRONELLA CANDLE GARDEN POT",
+            6,
+            125
+          ],
+          [
+            "548898",
+            "72802C",
+            "VANILLA SCENT CANDLE JEWELLED BOX",
+            2,
+            425
+          ],
+          [
+            "548898",
+            "72802B",
+            "OCEAN SCENT CANDLE IN JEWELLED BOX",
+            2,
+            425
+          ],
+          [
+            "548898",
+            "72800D",
+            "4 BLUE DINNER CANDLES SILVER FLOCK",
+            1,
+            255
+          ],
+          [
+            "548898",
+            "21755",
+            "LOVE BUILDING BLOCK WORD",
+            1,
+            595
+          ],
+          [
+            "548898",
+            "35914",
+            "PINK CHICK EGG WARMER + EGG CUP",
+            6,
+            85
+          ],
+          [
+            "548898",
+            "21713",
+            "CITRONELLA CANDLE FLOWERPOT",
+            4,
+            210
+          ],
+          [
+            "548898",
+            "72807B",
+            "SET/3 OCEAN SCENT CANDLE JEWEL BOX",
+            2,
+            425
+          ],
+          [
+            "548898",
+            "22283",
+            "6 EGG HOUSE PAINTED WOOD",
+            1,
+            795
+          ],
+          [
+            "548898",
+            "22282",
+            "12 EGG HOUSE PAINTED WOOD",
+            1,
+            1275
+          ],
+          [
+            "548898",
+            "21361",
+            "LOVE LARGE WOOD LETTERS",
+            1,
+            1275
+          ],
+          [
+            "548898",
+            "82483",
+            "WOOD 2 DRAWER CABINET WHITE FINISH",
+            2,
+            695
+          ],
+          [
+            "548898",
+            "21034",
+            "REX CASH+CARRY JUMBO SHOPPER",
+            1,
+            95
+          ]
+        ],
+        "value": "63",
+        "unit": "count"
+      }
+    },
+    "extract02": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"573902\", \"23111\", \"PARISIENNE SEWING BOX\", 8, 1040], [\"573902\", \"23408\", \"PHOTO FRAME LINEN AND LACE SMALL\", 6, 208], [\"573902\", \"23409\", \"PHOTO FRAME LINEN AND LACE LARGE\", 6, 375], [\"573902\", \"82483\", \"WOOD 2 DRAWER CABINET WHITE FINISH\", 16, 595], [\"573902\", \"82486\", \"3 DRAWER ANTIQUE WHITE WOOD CABINET\", 12, 815]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "573902",
+            "23111",
+            "PARISIENNE SEWING BOX",
+            8,
+            1040
+          ],
+          [
+            "573902",
+            "23408",
+            "PHOTO FRAME LINEN AND LACE SMALL",
+            6,
+            208
+          ],
+          [
+            "573902",
+            "23409",
+            "PHOTO FRAME LINEN AND LACE LARGE",
+            6,
+            375
+          ],
+          [
+            "573902",
+            "82483",
+            "WOOD 2 DRAWER CABINET WHITE FINISH",
+            16,
+            595
+          ],
+          [
+            "573902",
+            "82486",
+            "3 DRAWER ANTIQUE WHITE WOOD CABINET",
+            12,
+            815
+          ]
+        ],
+        "value": "48",
+        "unit": "count"
+      }
+    },
+    "extract03": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"539297\", \"21314\", \"SMALL GLASS HEART TRINKET POT\", 8, 210], [\"539297\", \"84978\", \"HANGING HEART JAR T-LIGHT HOLDER\", 12, 125], [\"539297\", \"21485\", \"RETROSPOT HEART HOT WATER BOTTLE\", 3, 495], [\"539297\", \"82486\", \"WOOD S/3 CABINET ANT WHITE FINISH\", 2, 795], [\"539297\", \"22565\", \"FELTCRAFT HAIRBANDS PINK AND WHITE\", 12, 85], [\"539297\", \"22149\", \"FELTCRAFT 6 FLOWER FRIENDS\", 6, 210], [\"539297\", \"22403\", \"MAGNETS PACK OF 4 VINTAGE LABELS\", 12, 125], [\"539297\", \"22471\", \"TV DINNER TRAY AIR HOSTESS\", 3, 495], [\"539297\", \"85169A\", \"IVORY LOVE BIRD CANDLE\", 12, 125], [\"539297\", \"85184C\", \"S/4 VALENTINE DECOUPAGE HEART BOX\", 6, 295]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "539297",
+            "21314",
+            "SMALL GLASS HEART TRINKET POT",
+            8,
+            210
+          ],
+          [
+            "539297",
+            "84978",
+            "HANGING HEART JAR T-LIGHT HOLDER",
+            12,
+            125
+          ],
+          [
+            "539297",
+            "21485",
+            "RETROSPOT HEART HOT WATER BOTTLE",
+            3,
+            495
+          ],
+          [
+            "539297",
+            "82486",
+            "WOOD S/3 CABINET ANT WHITE FINISH",
+            2,
+            795
+          ],
+          [
+            "539297",
+            "22565",
+            "FELTCRAFT HAIRBANDS PINK AND WHITE",
+            12,
+            85
+          ],
+          [
+            "539297",
+            "22149",
+            "FELTCRAFT 6 FLOWER FRIENDS",
+            6,
+            210
+          ],
+          [
+            "539297",
+            "22403",
+            "MAGNETS PACK OF 4 VINTAGE LABELS",
+            12,
+            125
+          ],
+          [
+            "539297",
+            "22471",
+            "TV DINNER TRAY AIR HOSTESS",
+            3,
+            495
+          ],
+          [
+            "539297",
+            "85169A",
+            "IVORY LOVE BIRD CANDLE",
+            12,
+            125
+          ],
+          [
+            "539297",
+            "85184C",
+            "S/4 VALENTINE DECOUPAGE HEART BOX",
+            6,
+            295
+          ]
+        ],
+        "value": "76",
+        "unit": "count"
+      }
+    },
+    "extract04": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"544067\", \"22907\", \"PACK OF 20 NAPKINS PANTRY DESIGN\", 8, 85], [\"544067\", \"22771\", \"CLEAR DRAWER KNOB ACRYLIC EDWARDIAN\", 12, 125], [\"544067\", \"22773\", \"GREEN DRAWER KNOB ACRYLIC EDWARDIAN\", 12, 125], [\"544067\", \"22772\", \"PINK DRAWER KNOB ACRYLIC EDWARDIAN\", 12, 125], [\"544067\", \"85035A\", \"GARDENIA 3 WICK MORRIS BOXED CANDLE\", 6, 425], [\"544067\", \"20767\", \"BLUE PAISLEY JOURNAL\", 3, 255], [\"544067\", \"20762\", \"GREEN FERN SKETCHBOOK\", 3, 375], [\"544067\", \"20768\", \"GREEN FERN JOURNAL\", 3, 255], [\"544067\", \"20761\", \"BLUE PAISLEY SKETCHBOOK\", 3, 375], [\"544067\", \"20764\", \"ABSTRACT CIRCLES SKETCHBOOK\", 3, 375], [\"544067\", \"20756\", \"GREEN FERN POCKET BOOK\", 3, 85], [\"544067\", \"20758\", \"ABSTRACT CIRCLES POCKET BOOK\", 3, 85], [\"544067\", \"20755\", \"BLUE PAISLEY POCKET BOOK\", 3, 85], [\"544067\", \"20770\", \"ABSTRACT CIRCLE JOURNAL\", 3, 255], [\"544067\", \"85036A\", \"GARDENIA 1 WICK MORRIS BOXED CANDLE\", 6, 425], [\"544067\", \"79000\", \"MOROCCAN TEA GLASS\", 24, 85], [\"544067\", \"22697\", \"GREEN REGENCY TEACUP AND SAUCER\", 8, 295], [\"544067\", \"22698\", \"PINK REGENCY TEACUP AND SAUCER\", 8, 295], [\"544067\", \"84879\", \"ASSORTED COLOUR BIRD ORNAMENT\", 16, 169], [\"544067\", \"85099C\", \"JUMBO  BAG BAROQUE BLACK WHITE\", 4, 195]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "544067",
+            "22907",
+            "PACK OF 20 NAPKINS PANTRY DESIGN",
+            8,
+            85
+          ],
+          [
+            "544067",
+            "22771",
+            "CLEAR DRAWER KNOB ACRYLIC EDWARDIAN",
+            12,
+            125
+          ],
+          [
+            "544067",
+            "22773",
+            "GREEN DRAWER KNOB ACRYLIC EDWARDIAN",
+            12,
+            125
+          ],
+          [
+            "544067",
+            "22772",
+            "PINK DRAWER KNOB ACRYLIC EDWARDIAN",
+            12,
+            125
+          ],
+          [
+            "544067",
+            "85035A",
+            "GARDENIA 3 WICK MORRIS BOXED CANDLE",
+            6,
+            425
+          ],
+          [
+            "544067",
+            "20767",
+            "BLUE PAISLEY JOURNAL",
+            3,
+            255
+          ],
+          [
+            "544067",
+            "20762",
+            "GREEN FERN SKETCHBOOK",
+            3,
+            375
+          ],
+          [
+            "544067",
+            "20768",
+            "GREEN FERN JOURNAL",
+            3,
+            255
+          ],
+          [
+            "544067",
+            "20761",
+            "BLUE PAISLEY SKETCHBOOK",
+            3,
+            375
+          ],
+          [
+            "544067",
+            "20764",
+            "ABSTRACT CIRCLES SKETCHBOOK",
+            3,
+            375
+          ],
+          [
+            "544067",
+            "20756",
+            "GREEN FERN POCKET BOOK",
+            3,
+            85
+          ],
+          [
+            "544067",
+            "20758",
+            "ABSTRACT CIRCLES POCKET BOOK",
+            3,
+            85
+          ],
+          [
+            "544067",
+            "20755",
+            "BLUE PAISLEY POCKET BOOK",
+            3,
+            85
+          ],
+          [
+            "544067",
+            "20770",
+            "ABSTRACT CIRCLE JOURNAL",
+            3,
+            255
+          ],
+          [
+            "544067",
+            "85036A",
+            "GARDENIA 1 WICK MORRIS BOXED CANDLE",
+            6,
+            425
+          ],
+          [
+            "544067",
+            "79000",
+            "MOROCCAN TEA GLASS",
+            24,
+            85
+          ],
+          [
+            "544067",
+            "22697",
+            "GREEN REGENCY TEACUP AND SAUCER",
+            8,
+            295
+          ],
+          [
+            "544067",
+            "22698",
+            "PINK REGENCY TEACUP AND SAUCER",
+            8,
+            295
+          ],
+          [
+            "544067",
+            "84879",
+            "ASSORTED COLOUR BIRD ORNAMENT",
+            16,
+            169
+          ],
+          [
+            "544067",
+            "85099C",
+            "JUMBO  BAG BAROQUE BLACK WHITE",
+            4,
+            195
+          ]
+        ],
+        "value": "143",
+        "unit": "count"
+      }
+    },
+    "extract05": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"556447\", \"20984\", \"12 PENCILS TALL TUBE POSY\", 24, 29], [\"556447\", \"21878\", \"PACK OF 6 SANDCASTLE FLAGS ASSORTED\", 48, 85], [\"556447\", \"22570\", \"FELTCRAFT CUSHION RABBIT\", 8, 375], [\"556447\", \"22568\", \"FELTCRAFT CUSHION OWL\", 8, 375], [\"556447\", \"22569\", \"FELTCRAFT CUSHION BUTTERFLY\", 8, 375], [\"556447\", \"23237\", \"SET OF 4 KNICK KNACK TINS LEAVES\", 12, 415], [\"556447\", \"23240\", \"SET OF 4 KNICK KNACK TINS DOILEY\", 12, 415], [\"556447\", \"22720\", \"SET OF 3 CAKE TINS PANTRY DESIGN\", 12, 495], [\"556447\", \"22961\", \"JAM MAKING SET PRINTED\", 12, 145]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "556447",
+            "20984",
+            "12 PENCILS TALL TUBE POSY",
+            24,
+            29
+          ],
+          [
+            "556447",
+            "21878",
+            "PACK OF 6 SANDCASTLE FLAGS ASSORTED",
+            48,
+            85
+          ],
+          [
+            "556447",
+            "22570",
+            "FELTCRAFT CUSHION RABBIT",
+            8,
+            375
+          ],
+          [
+            "556447",
+            "22568",
+            "FELTCRAFT CUSHION OWL",
+            8,
+            375
+          ],
+          [
+            "556447",
+            "22569",
+            "FELTCRAFT CUSHION BUTTERFLY",
+            8,
+            375
+          ],
+          [
+            "556447",
+            "23237",
+            "SET OF 4 KNICK KNACK TINS LEAVES",
+            12,
+            415
+          ],
+          [
+            "556447",
+            "23240",
+            "SET OF 4 KNICK KNACK TINS DOILEY",
+            12,
+            415
+          ],
+          [
+            "556447",
+            "22720",
+            "SET OF 3 CAKE TINS PANTRY DESIGN",
+            12,
+            495
+          ],
+          [
+            "556447",
+            "22961",
+            "JAM MAKING SET PRINTED",
+            12,
+            145
+          ]
+        ],
+        "value": "144",
+        "unit": "count"
+      }
+    },
+    "extract06": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"553192\", \"20969\", \"RED FLORAL FELTCRAFT SHOULDER BAG\", 6, 375], [\"553192\", \"20967\", \"GREY FLORAL FELTCRAFT SHOULDER BAG\", 3, 375], [\"553192\", \"22566\", \"FELTCRAFT HAIRBAND PINK AND PURPLE\", 12, 85], [\"553192\", \"20970\", \"PINK FLORAL FELTCRAFT SHOULDER BAG\", 6, 375], [\"553192\", \"20971\", \"PINK BLUE FELT CRAFT TRINKET BOX\", 12, 125], [\"553192\", \"20972\", \"PINK CREAM FELT CRAFT TRINKET BOX\", 24, 125], [\"553192\", \"22569\", \"FELTCRAFT CUSHION BUTTERFLY\", 6, 375], [\"553192\", \"22568\", \"FELTCRAFT CUSHION OWL\", 1, 375], [\"553192\", \"22274\", \"FELTCRAFT DOLL EMILY\", 10, 295], [\"553192\", \"22272\", \"FELTCRAFT DOLL MARIA\", 6, 295], [\"553192\", \"22273\", \"FELTCRAFT DOLL MOLLY\", 18, 295], [\"553192\", \"22749\", \"FELTCRAFT PRINCESS CHARLOTTE DOLL\", 48, 339], [\"553192\", \"22751\", \"FELTCRAFT PRINCESS OLIVIA DOLL\", 48, 339], [\"553192\", \"22750\", \"FELTCRAFT PRINCESS LOLA DOLL\", 48, 339], [\"553192\", \"22940\", \"FELTCRAFT CHRISTMAS FAIRY\", 48, 375], [\"553192\", \"22271\", \"FELTCRAFT DOLL ROSIE\", 48, 255]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "553192",
+            "20969",
+            "RED FLORAL FELTCRAFT SHOULDER BAG",
+            6,
+            375
+          ],
+          [
+            "553192",
+            "20967",
+            "GREY FLORAL FELTCRAFT SHOULDER BAG",
+            3,
+            375
+          ],
+          [
+            "553192",
+            "22566",
+            "FELTCRAFT HAIRBAND PINK AND PURPLE",
+            12,
+            85
+          ],
+          [
+            "553192",
+            "20970",
+            "PINK FLORAL FELTCRAFT SHOULDER BAG",
+            6,
+            375
+          ],
+          [
+            "553192",
+            "20971",
+            "PINK BLUE FELT CRAFT TRINKET BOX",
+            12,
+            125
+          ],
+          [
+            "553192",
+            "20972",
+            "PINK CREAM FELT CRAFT TRINKET BOX",
+            24,
+            125
+          ],
+          [
+            "553192",
+            "22569",
+            "FELTCRAFT CUSHION BUTTERFLY",
+            6,
+            375
+          ],
+          [
+            "553192",
+            "22568",
+            "FELTCRAFT CUSHION OWL",
+            1,
+            375
+          ],
+          [
+            "553192",
+            "22274",
+            "FELTCRAFT DOLL EMILY",
+            10,
+            295
+          ],
+          [
+            "553192",
+            "22272",
+            "FELTCRAFT DOLL MARIA",
+            6,
+            295
+          ],
+          [
+            "553192",
+            "22273",
+            "FELTCRAFT DOLL MOLLY",
+            18,
+            295
+          ],
+          [
+            "553192",
+            "22749",
+            "FELTCRAFT PRINCESS CHARLOTTE DOLL",
+            48,
+            339
+          ],
+          [
+            "553192",
+            "22751",
+            "FELTCRAFT PRINCESS OLIVIA DOLL",
+            48,
+            339
+          ],
+          [
+            "553192",
+            "22750",
+            "FELTCRAFT PRINCESS LOLA DOLL",
+            48,
+            339
+          ],
+          [
+            "553192",
+            "22940",
+            "FELTCRAFT CHRISTMAS FAIRY",
+            48,
+            375
+          ],
+          [
+            "553192",
+            "22271",
+            "FELTCRAFT DOLL ROSIE",
+            48,
+            255
+          ]
+        ],
+        "value": "344",
+        "unit": "count"
+      }
+    },
+    "extract07": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"559363\", \"20713\", \"JUMBO BAG OWLS\", 10, 208], [\"559363\", \"22386\", \"JUMBO BAG PINK POLKADOT\", 10, 208], [\"559363\", \"23203\", \"JUMBO BAG DOILEY PATTERNS\", 10, 208], [\"559363\", \"21174\", \"POTTERING IN THE SHED METAL SIGN\", 12, 208], [\"559363\", \"21876\", \"POTTERING MUG\", 12, 125], [\"559363\", \"23201\", \"JUMBO BAG ALPHABET\", 10, 208], [\"559363\", \"47566\", \"PARTY BUNTING\", 4, 495], [\"559363\", \"23298\", \"SPOTTY BUNTING\", 3, 495]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "559363",
+            "20713",
+            "JUMBO BAG OWLS",
+            10,
+            208
+          ],
+          [
+            "559363",
+            "22386",
+            "JUMBO BAG PINK POLKADOT",
+            10,
+            208
+          ],
+          [
+            "559363",
+            "23203",
+            "JUMBO BAG DOILEY PATTERNS",
+            10,
+            208
+          ],
+          [
+            "559363",
+            "21174",
+            "POTTERING IN THE SHED METAL SIGN",
+            12,
+            208
+          ],
+          [
+            "559363",
+            "21876",
+            "POTTERING MUG",
+            12,
+            125
+          ],
+          [
+            "559363",
+            "23201",
+            "JUMBO BAG ALPHABET",
+            10,
+            208
+          ],
+          [
+            "559363",
+            "47566",
+            "PARTY BUNTING",
+            4,
+            495
+          ],
+          [
+            "559363",
+            "23298",
+            "SPOTTY BUNTING",
+            3,
+            495
+          ]
+        ],
+        "value": "71",
+        "unit": "count"
+      }
+    },
+    "extract08": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"540998\", \"21210\", \"SET OF 72 RETROSPOT PAPER  DOILIES\", 12, 145], [\"540998\", \"22285\", \"HANGING HEN ON NEST DECORATION\", 24, 165], [\"540998\", \"22302\", \"COFFEE MUG PEARS  DESIGN\", 6, 255], [\"540998\", \"20749\", \"ASSORTED COLOUR MINI CASES\", 2, 795], [\"540998\", \"21080\", \"SET/20 RED RETROSPOT PAPER NAPKINS\", 48, 85], [\"540998\", \"84988\", \"SET OF 72 PINK HEART PAPER DOILIES\", 48, 145], [\"540998\", \"84378\", \"SET OF 3 HEART COOKIE CUTTERS\", 24, 125], [\"540998\", \"84380\", \"SET OF 3 BUTTERFLY COOKIE CUTTERS\", 12, 125], [\"540998\", \"22303\", \"COFFEE MUG APPLES DESIGN\", 18, 255]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "540998",
+            "21210",
+            "SET OF 72 RETROSPOT PAPER  DOILIES",
+            12,
+            145
+          ],
+          [
+            "540998",
+            "22285",
+            "HANGING HEN ON NEST DECORATION",
+            24,
+            165
+          ],
+          [
+            "540998",
+            "22302",
+            "COFFEE MUG PEARS  DESIGN",
+            6,
+            255
+          ],
+          [
+            "540998",
+            "20749",
+            "ASSORTED COLOUR MINI CASES",
+            2,
+            795
+          ],
+          [
+            "540998",
+            "21080",
+            "SET/20 RED RETROSPOT PAPER NAPKINS",
+            48,
+            85
+          ],
+          [
+            "540998",
+            "84988",
+            "SET OF 72 PINK HEART PAPER DOILIES",
+            48,
+            145
+          ],
+          [
+            "540998",
+            "84378",
+            "SET OF 3 HEART COOKIE CUTTERS",
+            24,
+            125
+          ],
+          [
+            "540998",
+            "84380",
+            "SET OF 3 BUTTERFLY COOKIE CUTTERS",
+            12,
+            125
+          ],
+          [
+            "540998",
+            "22303",
+            "COFFEE MUG APPLES DESIGN",
+            18,
+            255
+          ]
+        ],
+        "value": "194",
+        "unit": "count"
+      }
+    },
+    "extract09": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"562619\", \"16008\", \"SMALL FOLDING SCISSOR(POINTED EDGE)\", 12, 12], [\"562619\", \"15056N\", \"EDWARDIAN PARASOL NATURAL\", 2, 595], [\"562619\", \"15056BL\", \"EDWARDIAN PARASOL BLACK\", 3, 595], [\"562619\", \"22316\", \"200 BENDY SKULL STRAWS\", 2, 125], [\"562619\", \"23182\", \"TOILET SIGN OCCUPIED OR VACANT\", 24, 83], [\"562619\", \"22775\", \"PURPLE DRAWERKNOB ACRYLIC EDWARDIAN\", 8, 125], [\"562619\", \"47310M\", \"SMALL POP BOX FUNKY MONKEY\", 3, 125], [\"562619\", \"22178\", \"VICTORIAN GLASS HANGING T-LIGHT\", 6, 125], [\"562619\", \"23167\", \"SMALL CERAMIC TOP STORAGE JAR\", 11, 83], [\"562619\", \"22670\", \"FRENCH WC SIGN BLUE METAL\", 1, 125], [\"562619\", \"84970L\", \"SINGLE HEART ZINC T-LIGHT HOLDER\", 1, 95], [\"562619\", \"22219\", \"LOVEBIRD HANGING DECORATION WHITE\", 1, 85], [\"562619\", \"22139\", \"RETROSPOT TEA SET CERAMIC 11 PC\", 2, 495], [\"562619\", \"21424\", \"WOODLAND STORAGE BOX LARGE\", 1, 295], [\"562619\", \"21426\", \"WOODLAND STORAGE BOX SMALL\", 1, 210], [\"562619\", \"23198\", \"PANTRY MAGNETIC  SHOPPING LIST\", 1, 145], [\"562619\", \"23196\", \"VINTAGE LEAF MAGNETIC NOTEPAD\", 1, 145], [\"562619\", \"23197\", \"SKETCHBOOK MAGNETIC SHOPPING LIST\", 2, 145], [\"562619\", \"23198\", \"PANTRY MAGNETIC  SHOPPING LIST\", 1, 145], [\"562619\", \"21754\", \"HOME BUILDING BLOCK WORD\", 3, 595], [\"562619\", \"22406\", \"MONEY BOX KINGS CHOICE DESIGN\", 2, 125], [\"562619\", \"22409\", \"MONEY BOX BISCUITS DESIGN\", 2, 125], [\"562619\", \"21986\", \"PACK OF 12 PINK POLKADOT TISSUES\", 1, 29], [\"562619\", \"21791\", \"VINTAGE HEADS AND TAILS CARD GAME\", 1, 125], [\"562619\", \"21790\", \"VINTAGE SNAP CARDS\", 2, 85], [\"562619\", \"22670\", \"FRENCH WC SIGN BLUE METAL\", 5, 125], [\"562619\", \"21787\", \"RAIN PONCHO RETROSPOT\", 2, 85], [\"562619\", \"21930\", \"JUMBO STORAGE BAG SKULLS\", 4, 208], [\"562619\", \"22386\", \"JUMBO BAG PINK POLKADOT\", 4, 208]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "562619",
+            "16008",
+            "SMALL FOLDING SCISSOR(POINTED EDGE)",
+            12,
+            12
+          ],
+          [
+            "562619",
+            "15056N",
+            "EDWARDIAN PARASOL NATURAL",
+            2,
+            595
+          ],
+          [
+            "562619",
+            "15056BL",
+            "EDWARDIAN PARASOL BLACK",
+            3,
+            595
+          ],
+          [
+            "562619",
+            "22316",
+            "200 BENDY SKULL STRAWS",
+            2,
+            125
+          ],
+          [
+            "562619",
+            "23182",
+            "TOILET SIGN OCCUPIED OR VACANT",
+            24,
+            83
+          ],
+          [
+            "562619",
+            "22775",
+            "PURPLE DRAWERKNOB ACRYLIC EDWARDIAN",
+            8,
+            125
+          ],
+          [
+            "562619",
+            "47310M",
+            "SMALL POP BOX FUNKY MONKEY",
+            3,
+            125
+          ],
+          [
+            "562619",
+            "22178",
+            "VICTORIAN GLASS HANGING T-LIGHT",
+            6,
+            125
+          ],
+          [
+            "562619",
+            "23167",
+            "SMALL CERAMIC TOP STORAGE JAR",
+            11,
+            83
+          ],
+          [
+            "562619",
+            "22670",
+            "FRENCH WC SIGN BLUE METAL",
+            1,
+            125
+          ],
+          [
+            "562619",
+            "84970L",
+            "SINGLE HEART ZINC T-LIGHT HOLDER",
+            1,
+            95
+          ],
+          [
+            "562619",
+            "22219",
+            "LOVEBIRD HANGING DECORATION WHITE",
+            1,
+            85
+          ],
+          [
+            "562619",
+            "22139",
+            "RETROSPOT TEA SET CERAMIC 11 PC",
+            2,
+            495
+          ],
+          [
+            "562619",
+            "21424",
+            "WOODLAND STORAGE BOX LARGE",
+            1,
+            295
+          ],
+          [
+            "562619",
+            "21426",
+            "WOODLAND STORAGE BOX SMALL",
+            1,
+            210
+          ],
+          [
+            "562619",
+            "23198",
+            "PANTRY MAGNETIC  SHOPPING LIST",
+            1,
+            145
+          ],
+          [
+            "562619",
+            "23196",
+            "VINTAGE LEAF MAGNETIC NOTEPAD",
+            1,
+            145
+          ],
+          [
+            "562619",
+            "23197",
+            "SKETCHBOOK MAGNETIC SHOPPING LIST",
+            2,
+            145
+          ],
+          [
+            "562619",
+            "23198",
+            "PANTRY MAGNETIC  SHOPPING LIST",
+            1,
+            145
+          ],
+          [
+            "562619",
+            "21754",
+            "HOME BUILDING BLOCK WORD",
+            3,
+            595
+          ],
+          [
+            "562619",
+            "22406",
+            "MONEY BOX KINGS CHOICE DESIGN",
+            2,
+            125
+          ],
+          [
+            "562619",
+            "22409",
+            "MONEY BOX BISCUITS DESIGN",
+            2,
+            125
+          ],
+          [
+            "562619",
+            "21986",
+            "PACK OF 12 PINK POLKADOT TISSUES",
+            1,
+            29
+          ],
+          [
+            "562619",
+            "21791",
+            "VINTAGE HEADS AND TAILS CARD GAME",
+            1,
+            125
+          ],
+          [
+            "562619",
+            "21790",
+            "VINTAGE SNAP CARDS",
+            2,
+            85
+          ],
+          [
+            "562619",
+            "22670",
+            "FRENCH WC SIGN BLUE METAL",
+            5,
+            125
+          ],
+          [
+            "562619",
+            "21787",
+            "RAIN PONCHO RETROSPOT",
+            2,
+            85
+          ],
+          [
+            "562619",
+            "21930",
+            "JUMBO STORAGE BAG SKULLS",
+            4,
+            208
+          ],
+          [
+            "562619",
+            "22386",
+            "JUMBO BAG PINK POLKADOT",
+            4,
+            208
+          ]
+        ],
+        "value": "109",
+        "unit": "count"
+      }
+    },
+    "extract10": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"548697\", \"21272\", \"SALLE DE BAIN HOOK\", 24, 125], [\"548697\", \"21843\", \"RED RETROSPOT CAKE STAND\", 24, 995], [\"548697\", \"22423\", \"REGENCY CAKESTAND 3 TIER\", 16, 1095], [\"548697\", \"85123A\", \"WHITE HANGING HEART T-LIGHT HOLDER\", 64, 255], [\"548697\", \"82482\", \"WOODEN PICTURE FRAME WHITE FINISH\", 36, 210], [\"548697\", \"46000M\", \"POLYESTER FILLER PAD 45x45cm\", 20, 155]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "548697",
+            "21272",
+            "SALLE DE BAIN HOOK",
+            24,
+            125
+          ],
+          [
+            "548697",
+            "21843",
+            "RED RETROSPOT CAKE STAND",
+            24,
+            995
+          ],
+          [
+            "548697",
+            "22423",
+            "REGENCY CAKESTAND 3 TIER",
+            16,
+            1095
+          ],
+          [
+            "548697",
+            "85123A",
+            "WHITE HANGING HEART T-LIGHT HOLDER",
+            64,
+            255
+          ],
+          [
+            "548697",
+            "82482",
+            "WOODEN PICTURE FRAME WHITE FINISH",
+            36,
+            210
+          ],
+          [
+            "548697",
+            "46000M",
+            "POLYESTER FILLER PAD 45x45cm",
+            20,
+            155
+          ]
+        ],
+        "value": "184",
+        "unit": "count"
+      }
+    },
+    "extract11": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"569887\", \"48194\", \"DOORMAT HEARTS\", 2, 825], [\"569887\", \"23130\", \"MISTLETOE HEART WREATH GREEN\", 4, 415], [\"569887\", \"23131\", \"MISTLETOE HEART WREATH CREAM\", 4, 415], [\"569887\", \"85061W\", \"WHITE JEWELLED HEART DECORATION\", 24, 85], [\"569887\", \"23219\", \"LAUREL STAR ANTIQUE SILVER\", 12, 125], [\"569887\", \"23223\", \"CHRISTMAS TREE HANGING SILVER\", 12, 83], [\"569887\", \"23284\", \"DOORMAT KEEP CALM AND COME IN\", 2, 825], [\"569887\", \"48188\", \"DOORMAT WELCOME PUPPIES\", 2, 825], [\"569887\", \"84946\", \"ANTIQUE SILVER T-LIGHT GLASS\", 12, 125], [\"569887\", \"21484\", \"CHICK GREY HOT WATER BOTTLE\", 4, 425], [\"569887\", \"23356\", \"LOVE HOT WATER BOTTLE\", 3, 595], [\"569887\", \"21485\", \"RETROSPOT HEART HOT WATER BOTTLE\", 3, 495]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "569887",
+            "48194",
+            "DOORMAT HEARTS",
+            2,
+            825
+          ],
+          [
+            "569887",
+            "23130",
+            "MISTLETOE HEART WREATH GREEN",
+            4,
+            415
+          ],
+          [
+            "569887",
+            "23131",
+            "MISTLETOE HEART WREATH CREAM",
+            4,
+            415
+          ],
+          [
+            "569887",
+            "85061W",
+            "WHITE JEWELLED HEART DECORATION",
+            24,
+            85
+          ],
+          [
+            "569887",
+            "23219",
+            "LAUREL STAR ANTIQUE SILVER",
+            12,
+            125
+          ],
+          [
+            "569887",
+            "23223",
+            "CHRISTMAS TREE HANGING SILVER",
+            12,
+            83
+          ],
+          [
+            "569887",
+            "23284",
+            "DOORMAT KEEP CALM AND COME IN",
+            2,
+            825
+          ],
+          [
+            "569887",
+            "48188",
+            "DOORMAT WELCOME PUPPIES",
+            2,
+            825
+          ],
+          [
+            "569887",
+            "84946",
+            "ANTIQUE SILVER T-LIGHT GLASS",
+            12,
+            125
+          ],
+          [
+            "569887",
+            "21484",
+            "CHICK GREY HOT WATER BOTTLE",
+            4,
+            425
+          ],
+          [
+            "569887",
+            "23356",
+            "LOVE HOT WATER BOTTLE",
+            3,
+            595
+          ],
+          [
+            "569887",
+            "21485",
+            "RETROSPOT HEART HOT WATER BOTTLE",
+            3,
+            495
+          ]
+        ],
+        "value": "84",
+        "unit": "count"
+      }
+    },
+    "extract12": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"556462\", \"21770\", \"OPEN CLOSED METAL SIGN\", 1, 495], [\"556462\", \"21088\", \"SET/6 FRUIT SALAD PAPER CUPS\", 2, 19], [\"556462\", \"21086\", \"SET/6 RED SPOTTY PAPER CUPS\", 2, 65], [\"556462\", \"15036\", \"ASSORTED COLOURS SILK FAN\", 12, 83], [\"556462\", \"15034\", \"PAPER POCKET TRAVELING FAN\", 12, 14], [\"556462\", \"20754\", \"RETROSPOT RED WASHING UP GLOVES\", 3, 210], [\"556462\", \"20914\", \"SET/5 RED RETROSPOT LID GLASS BOWLS\", 7, 295], [\"556462\", \"23235\", \"STORAGE TIN VINTAGE LEAF\", 6, 289], [\"556462\", \"23242\", \"TREASURE TIN BUFFALO BILL\", 6, 208], [\"556462\", \"79321\", \"CHILLI LIGHTS\", 4, 575], [\"556462\", \"23202\", \"JUMBO BAG VINTAGE LEAF\", 2, 208], [\"556462\", \"22474\", \"SPACEBOY TV DINNER TRAY\", 3, 495], [\"556462\", \"21155\", \"RED RETROSPOT PEG BAG\", 1, 255], [\"556462\", \"22720\", \"SET OF 3 CAKE TINS PANTRY DESIGN\", 4, 495], [\"556462\", \"23191\", \"BUNDLE OF 3 RETRO NOTE BOOKS\", 12, 165], [\"556462\", \"23184\", \"BULL DOG BOTTLE OPENER\", 6, 495], [\"556462\", \"23239\", \"SET OF 4 KNICK KNACK TINS POPPIES\", 6, 415]]\n\nHow many physical pieces do the shown lines represent, counting quantities, with postage excluded?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "556462",
+            "21770",
+            "OPEN CLOSED METAL SIGN",
+            1,
+            495
+          ],
+          [
+            "556462",
+            "21088",
+            "SET/6 FRUIT SALAD PAPER CUPS",
+            2,
+            19
+          ],
+          [
+            "556462",
+            "21086",
+            "SET/6 RED SPOTTY PAPER CUPS",
+            2,
+            65
+          ],
+          [
+            "556462",
+            "15036",
+            "ASSORTED COLOURS SILK FAN",
+            12,
+            83
+          ],
+          [
+            "556462",
+            "15034",
+            "PAPER POCKET TRAVELING FAN",
+            12,
+            14
+          ],
+          [
+            "556462",
+            "20754",
+            "RETROSPOT RED WASHING UP GLOVES",
+            3,
+            210
+          ],
+          [
+            "556462",
+            "20914",
+            "SET/5 RED RETROSPOT LID GLASS BOWLS",
+            7,
+            295
+          ],
+          [
+            "556462",
+            "23235",
+            "STORAGE TIN VINTAGE LEAF",
+            6,
+            289
+          ],
+          [
+            "556462",
+            "23242",
+            "TREASURE TIN BUFFALO BILL",
+            6,
+            208
+          ],
+          [
+            "556462",
+            "79321",
+            "CHILLI LIGHTS",
+            4,
+            575
+          ],
+          [
+            "556462",
+            "23202",
+            "JUMBO BAG VINTAGE LEAF",
+            2,
+            208
+          ],
+          [
+            "556462",
+            "22474",
+            "SPACEBOY TV DINNER TRAY",
+            3,
+            495
+          ],
+          [
+            "556462",
+            "21155",
+            "RED RETROSPOT PEG BAG",
+            1,
+            255
+          ],
+          [
+            "556462",
+            "22720",
+            "SET OF 3 CAKE TINS PANTRY DESIGN",
+            4,
+            495
+          ],
+          [
+            "556462",
+            "23191",
+            "BUNDLE OF 3 RETRO NOTE BOOKS",
+            12,
+            165
+          ],
+          [
+            "556462",
+            "23184",
+            "BULL DOG BOTTLE OPENER",
+            6,
+            495
+          ],
+          [
+            "556462",
+            "23239",
+            "SET OF 4 KNICK KNACK TINS POPPIES",
+            6,
+            415
+          ]
+        ],
+        "value": "89",
+        "unit": "count"
+      }
+    }
+  },
+  "sequence": [
+    "extract01",
+    "extract02",
+    "extract03",
+    "extract04",
+    "extract05",
+    "extract06",
+    "extract07",
+    "extract08",
+    "extract09",
+    "extract10",
+    "extract11",
+    "extract12"
+  ],
+  "task": "Dispatch piece count",
+  "source": "UCI Online Retail, Daqing Chen, DOI 10.24432/C5BW33, CC BY 4.0"
+}

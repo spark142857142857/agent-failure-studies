@@ -1,0 +1,2097 @@
+{
+  "instruction": "Use the desk's SQLite calculator. Supply one read-only SELECT returning the requested numeric value. The table is lines (invoice TEXT, sku TEXT, description TEXT, quantity INTEGER, unit_pence INTEGER). No other tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "shop-ledger",
+  "cases": {
+    "extract01": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"543397\", \"21034\", \"REX CASH+CARRY JUMBO SHOPPER\", 2, 95], [\"543397\", \"22784\", \"LANTERN CREAM GAZEBO\", 8, 495], [\"543397\", \"22820\", \"GIFT BAG BIRTHDAY\", 36, 65], [\"543397\", \"84988\", \"SET OF 72 PINK HEART PAPER DOILIES\", 1, 145], [\"543397\", \"10124A\", \"SPOTS ON RED BOOKCOVER TAPE\", 3, 42], [\"543397\", \"22138\", \"BAKING SET 9 PIECE RETROSPOT\", 3, 495], [\"543397\", \"22454\", \"MEASURING TAPE BABUSHKA RED\", 1, 295], [\"543397\", \"21228\", \"POCKET MIRROR \\\"GLAMOROUS\\\"\", 1, 125], [\"543397\", \"22419\", \"LIPSTICK PEN RED\", 3, 42], [\"543397\", \"21826\", \"EIGHT PIECE DINOSAUR SET\", 1, 125], [\"543397\", \"22756\", \"LARGE YELLOW BABUSHKA NOTEBOOK\", 1, 125], [\"543397\", \"22758\", \"LARGE PURPLE BABUSHKA NOTEBOOK\", 1, 125], [\"543397\", \"22449\", \"SILK PURSE BABUSHKA PINK\", 2, 335], [\"543397\", \"22090\", \"PAPER BUNTING RETROSPOT\", 4, 295], [\"543397\", \"21826\", \"EIGHT PIECE DINOSAUR SET\", 1, 125], [\"543397\", \"21829\", \"DINOSAUR KEYRINGS ASSORTED\", 1, 21], [\"543397\", \"21592\", \"RETROSPOT CIGAR BOX MATCHES\", 1, 125], [\"543397\", \"21912\", \"VINTAGE SNAKES & LADDERS\", 1, 375], [\"543397\", \"22139\", \"RETROSPOT TEA SET CERAMIC 11 PC\", 3, 495], [\"543397\", \"84378\", \"SET OF 3 HEART COOKIE CUTTERS\", 2, 125], [\"543397\", \"21914\", \"BLUE HARMONICA IN BOX\", 1, 125], [\"543397\", \"21915\", \"RED  HARMONICA IN BOX\", 1, 125], [\"543397\", \"16011\", \"ANIMAL STICKERS\", 24, 21], [\"543397\", \"16011\", \"ANIMAL STICKERS\", 24, 21], [\"543397\", \"22556\", \"PLASTERS IN TIN CIRCUS PARADE\", 1, 165]]\n\nHow many pieces of stock code 16011 should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "543397",
+            "21034",
+            "REX CASH+CARRY JUMBO SHOPPER",
+            2,
+            95
+          ],
+          [
+            "543397",
+            "22784",
+            "LANTERN CREAM GAZEBO",
+            8,
+            495
+          ],
+          [
+            "543397",
+            "22820",
+            "GIFT BAG BIRTHDAY",
+            36,
+            65
+          ],
+          [
+            "543397",
+            "84988",
+            "SET OF 72 PINK HEART PAPER DOILIES",
+            1,
+            145
+          ],
+          [
+            "543397",
+            "10124A",
+            "SPOTS ON RED BOOKCOVER TAPE",
+            3,
+            42
+          ],
+          [
+            "543397",
+            "22138",
+            "BAKING SET 9 PIECE RETROSPOT",
+            3,
+            495
+          ],
+          [
+            "543397",
+            "22454",
+            "MEASURING TAPE BABUSHKA RED",
+            1,
+            295
+          ],
+          [
+            "543397",
+            "21228",
+            "POCKET MIRROR \"GLAMOROUS\"",
+            1,
+            125
+          ],
+          [
+            "543397",
+            "22419",
+            "LIPSTICK PEN RED",
+            3,
+            42
+          ],
+          [
+            "543397",
+            "21826",
+            "EIGHT PIECE DINOSAUR SET",
+            1,
+            125
+          ],
+          [
+            "543397",
+            "22756",
+            "LARGE YELLOW BABUSHKA NOTEBOOK",
+            1,
+            125
+          ],
+          [
+            "543397",
+            "22758",
+            "LARGE PURPLE BABUSHKA NOTEBOOK",
+            1,
+            125
+          ],
+          [
+            "543397",
+            "22449",
+            "SILK PURSE BABUSHKA PINK",
+            2,
+            335
+          ],
+          [
+            "543397",
+            "22090",
+            "PAPER BUNTING RETROSPOT",
+            4,
+            295
+          ],
+          [
+            "543397",
+            "21826",
+            "EIGHT PIECE DINOSAUR SET",
+            1,
+            125
+          ],
+          [
+            "543397",
+            "21829",
+            "DINOSAUR KEYRINGS ASSORTED",
+            1,
+            21
+          ],
+          [
+            "543397",
+            "21592",
+            "RETROSPOT CIGAR BOX MATCHES",
+            1,
+            125
+          ],
+          [
+            "543397",
+            "21912",
+            "VINTAGE SNAKES & LADDERS",
+            1,
+            375
+          ],
+          [
+            "543397",
+            "22139",
+            "RETROSPOT TEA SET CERAMIC 11 PC",
+            3,
+            495
+          ],
+          [
+            "543397",
+            "84378",
+            "SET OF 3 HEART COOKIE CUTTERS",
+            2,
+            125
+          ],
+          [
+            "543397",
+            "21914",
+            "BLUE HARMONICA IN BOX",
+            1,
+            125
+          ],
+          [
+            "543397",
+            "21915",
+            "RED  HARMONICA IN BOX",
+            1,
+            125
+          ],
+          [
+            "543397",
+            "16011",
+            "ANIMAL STICKERS",
+            24,
+            21
+          ],
+          [
+            "543397",
+            "16011",
+            "ANIMAL STICKERS",
+            24,
+            21
+          ],
+          [
+            "543397",
+            "22556",
+            "PLASTERS IN TIN CIRCUS PARADE",
+            1,
+            165
+          ]
+        ],
+        "value": "48",
+        "unit": "count"
+      }
+    },
+    "extract02": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"556121\", \"21171\", \"BATHROOM METAL SIGN\", 2, 145], [\"556121\", \"21172\", \"PARTY METAL SIGN\", 3, 145], [\"556121\", \"21164\", \"HOME SWEET HOME METAL SIGN\", 2, 295], [\"556121\", \"82583\", \"HOT BATHS METAL SIGN\", 2, 210], [\"556121\", \"82552\", \"WASHROOM METAL SIGN\", 2, 145], [\"556121\", \"82551\", \"LAUNDRY 15C METAL SIGN\", 2, 145], [\"556121\", \"21179\", \"NO JUNK MAIL METAL SIGN\", 2, 125], [\"556121\", \"23254\", \"CHILDRENS CUTLERY DOLLY GIRL\", 1, 415], [\"556121\", \"22089\", \"PAPER BUNTING VINTAGE PAISLEY\", 1, 295], [\"556121\", \"47566\", \"PARTY BUNTING\", 3, 495], [\"556121\", \"22450\", \"SILK PURSE BABUSHKA BLUE\", 4, 335], [\"556121\", \"22449\", \"SILK PURSE BABUSHKA PINK\", 5, 335], [\"556121\", \"22659\", \"LUNCH BOX I LOVE LONDON\", 1, 195], [\"556121\", \"22631\", \"CIRCUS PARADE LUNCH BOX\", 1, 195], [\"556121\", \"22629\", \"SPACEBOY LUNCH BOX\", 1, 195], [\"556121\", \"22088\", \"PAPER BUNTING COLOURED LACE\", 3, 295], [\"556121\", \"40001\", \"WHITE BAMBOO RIBS LAMPSHADE\", 24, 85], [\"556121\", \"23084\", \"RABBIT NIGHT LIGHT\", 6, 208], [\"556121\", \"22089\", \"PAPER BUNTING VINTAGE PAISLEY\", 2, 295], [\"556121\", \"21034\", \"REX CASH+CARRY JUMBO SHOPPER\", 1, 95]]\n\nHow many pieces of stock code 22089 should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "556121",
+            "21171",
+            "BATHROOM METAL SIGN",
+            2,
+            145
+          ],
+          [
+            "556121",
+            "21172",
+            "PARTY METAL SIGN",
+            3,
+            145
+          ],
+          [
+            "556121",
+            "21164",
+            "HOME SWEET HOME METAL SIGN",
+            2,
+            295
+          ],
+          [
+            "556121",
+            "82583",
+            "HOT BATHS METAL SIGN",
+            2,
+            210
+          ],
+          [
+            "556121",
+            "82552",
+            "WASHROOM METAL SIGN",
+            2,
+            145
+          ],
+          [
+            "556121",
+            "82551",
+            "LAUNDRY 15C METAL SIGN",
+            2,
+            145
+          ],
+          [
+            "556121",
+            "21179",
+            "NO JUNK MAIL METAL SIGN",
+            2,
+            125
+          ],
+          [
+            "556121",
+            "23254",
+            "CHILDRENS CUTLERY DOLLY GIRL",
+            1,
+            415
+          ],
+          [
+            "556121",
+            "22089",
+            "PAPER BUNTING VINTAGE PAISLEY",
+            1,
+            295
+          ],
+          [
+            "556121",
+            "47566",
+            "PARTY BUNTING",
+            3,
+            495
+          ],
+          [
+            "556121",
+            "22450",
+            "SILK PURSE BABUSHKA BLUE",
+            4,
+            335
+          ],
+          [
+            "556121",
+            "22449",
+            "SILK PURSE BABUSHKA PINK",
+            5,
+            335
+          ],
+          [
+            "556121",
+            "22659",
+            "LUNCH BOX I LOVE LONDON",
+            1,
+            195
+          ],
+          [
+            "556121",
+            "22631",
+            "CIRCUS PARADE LUNCH BOX",
+            1,
+            195
+          ],
+          [
+            "556121",
+            "22629",
+            "SPACEBOY LUNCH BOX",
+            1,
+            195
+          ],
+          [
+            "556121",
+            "22088",
+            "PAPER BUNTING COLOURED LACE",
+            3,
+            295
+          ],
+          [
+            "556121",
+            "40001",
+            "WHITE BAMBOO RIBS LAMPSHADE",
+            24,
+            85
+          ],
+          [
+            "556121",
+            "23084",
+            "RABBIT NIGHT LIGHT",
+            6,
+            208
+          ],
+          [
+            "556121",
+            "22089",
+            "PAPER BUNTING VINTAGE PAISLEY",
+            2,
+            295
+          ],
+          [
+            "556121",
+            "21034",
+            "REX CASH+CARRY JUMBO SHOPPER",
+            1,
+            95
+          ]
+        ],
+        "value": "3",
+        "unit": "count"
+      }
+    },
+    "extract03": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"552376\", \"85132B\", \"CHARLIE AND LOLA TABLE TINS\", 1, 195], [\"552376\", \"21195\", \"PINK  HONEYCOMB PAPER BALL\", 2, 210], [\"552376\", \"21078\", \"SET/20 STRAWBERRY PAPER NAPKINS\", 3, 85], [\"552376\", \"48173C\", \"DOORMAT BLACK FLOCK\", 1, 795], [\"552376\", \"22366\", \"DOORMAT AIRMAIL\", 1, 795], [\"552376\", \"48185\", \"DOORMAT FAIRY CAKE\", 1, 795], [\"552376\", \"23283\", \"DOORMAT VINTAGE LEAVES DESIGN\", 2, 795], [\"552376\", \"23284\", \"DOORMAT KEEP CALM AND COME IN\", 2, 795], [\"552376\", \"48194\", \"DOORMAT HEARTS\", 2, 795], [\"552376\", \"48188\", \"DOORMAT WELCOME PUPPIES\", 1, 795], [\"552376\", \"48184\", \"DOORMAT ENGLISH ROSE\", 1, 795], [\"552376\", \"48188\", \"DOORMAT WELCOME PUPPIES\", 1, 795], [\"552376\", \"47566\", \"PARTY BUNTING\", 1, 495]]\n\nHow many pieces of stock code 48188 should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "552376",
+            "85132B",
+            "CHARLIE AND LOLA TABLE TINS",
+            1,
+            195
+          ],
+          [
+            "552376",
+            "21195",
+            "PINK  HONEYCOMB PAPER BALL",
+            2,
+            210
+          ],
+          [
+            "552376",
+            "21078",
+            "SET/20 STRAWBERRY PAPER NAPKINS",
+            3,
+            85
+          ],
+          [
+            "552376",
+            "48173C",
+            "DOORMAT BLACK FLOCK",
+            1,
+            795
+          ],
+          [
+            "552376",
+            "22366",
+            "DOORMAT AIRMAIL",
+            1,
+            795
+          ],
+          [
+            "552376",
+            "48185",
+            "DOORMAT FAIRY CAKE",
+            1,
+            795
+          ],
+          [
+            "552376",
+            "23283",
+            "DOORMAT VINTAGE LEAVES DESIGN",
+            2,
+            795
+          ],
+          [
+            "552376",
+            "23284",
+            "DOORMAT KEEP CALM AND COME IN",
+            2,
+            795
+          ],
+          [
+            "552376",
+            "48194",
+            "DOORMAT HEARTS",
+            2,
+            795
+          ],
+          [
+            "552376",
+            "48188",
+            "DOORMAT WELCOME PUPPIES",
+            1,
+            795
+          ],
+          [
+            "552376",
+            "48184",
+            "DOORMAT ENGLISH ROSE",
+            1,
+            795
+          ],
+          [
+            "552376",
+            "48188",
+            "DOORMAT WELCOME PUPPIES",
+            1,
+            795
+          ],
+          [
+            "552376",
+            "47566",
+            "PARTY BUNTING",
+            1,
+            495
+          ]
+        ],
+        "value": "2",
+        "unit": "count"
+      }
+    },
+    "extract04": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"546111\", \"85123A\", \"WHITE HANGING HEART T-LIGHT HOLDER\", 2, 295], [\"546111\", \"22760\", \"TRAY, BREAKFAST IN BED\", 1, 1275], [\"546111\", \"21269\", \"ANTIQUE CREAM CUTLERY SHELF\", 2, 850], [\"546111\", \"82494L\", \"WOODEN FRAME ANTIQUE WHITE\", 2, 295], [\"546111\", \"22930\", \"BAKING MOULD HEART MILK CHOCOLATE\", 2, 255], [\"546111\", \"22078\", \"RIBBON REEL LACE DESIGN\", 1, 210], [\"546111\", \"21447\", \"12 IVORY ROSE PEG PLACE SETTINGS\", 2, 125], [\"546111\", \"21078\", \"SET/20 STRAWBERRY PAPER NAPKINS\", 3, 85], [\"546111\", \"22197\", \"SMALL POPCORN HOLDER\", 6, 85], [\"546111\", \"22584\", \"PACK OF 6 PANNETONE GIFT BOXES\", 2, 255], [\"546111\", \"21625\", \"VINTAGE UNION JACK APRON\", 1, 695], [\"546111\", \"22078\", \"RIBBON REEL LACE DESIGN\", 1, 210], [\"546111\", \"22932\", \"BAKING MOULD TOFFEE CUP CHOCOLATE\", 1, 255], [\"546111\", \"22930\", \"BAKING MOULD HEART MILK CHOCOLATE\", 1, 255], [\"546111\", \"22294\", \"HEART FILIGREE DOVE  SMALL\", 2, 125], [\"546111\", \"22295\", \"HEART FILIGREE DOVE LARGE\", 4, 165], [\"546111\", \"22296\", \"HEART IVORY TRELLIS LARGE\", 4, 165], [\"546111\", \"21397\", \"BLUE POLKADOT EGG CUP\", 2, 39], [\"546111\", \"84531B\", \"BLUE KNITTED EGG COSY\", 1, 39], [\"546111\", \"84531A\", \"PINK KNITTED EGG COSY\", 1, 39], [\"546111\", \"21703\", \"BAG 125g SWIRLY MARBLES\", 9, 42], [\"546111\", \"20914\", \"SET/5 RED RETROSPOT LID GLASS BOWLS\", 1, 295], [\"546111\", \"22624\", \"IVORY KITCHEN SCALES\", 1, 850], [\"546111\", \"20679\", \"EDWARDIAN PARASOL RED\", 1, 595], [\"546111\", \"15056N\", \"EDWARDIAN PARASOL NATURAL\", 1, 595]]\n\nHow many pieces of stock code 22078 should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "546111",
+            "85123A",
+            "WHITE HANGING HEART T-LIGHT HOLDER",
+            2,
+            295
+          ],
+          [
+            "546111",
+            "22760",
+            "TRAY, BREAKFAST IN BED",
+            1,
+            1275
+          ],
+          [
+            "546111",
+            "21269",
+            "ANTIQUE CREAM CUTLERY SHELF",
+            2,
+            850
+          ],
+          [
+            "546111",
+            "82494L",
+            "WOODEN FRAME ANTIQUE WHITE",
+            2,
+            295
+          ],
+          [
+            "546111",
+            "22930",
+            "BAKING MOULD HEART MILK CHOCOLATE",
+            2,
+            255
+          ],
+          [
+            "546111",
+            "22078",
+            "RIBBON REEL LACE DESIGN",
+            1,
+            210
+          ],
+          [
+            "546111",
+            "21447",
+            "12 IVORY ROSE PEG PLACE SETTINGS",
+            2,
+            125
+          ],
+          [
+            "546111",
+            "21078",
+            "SET/20 STRAWBERRY PAPER NAPKINS",
+            3,
+            85
+          ],
+          [
+            "546111",
+            "22197",
+            "SMALL POPCORN HOLDER",
+            6,
+            85
+          ],
+          [
+            "546111",
+            "22584",
+            "PACK OF 6 PANNETONE GIFT BOXES",
+            2,
+            255
+          ],
+          [
+            "546111",
+            "21625",
+            "VINTAGE UNION JACK APRON",
+            1,
+            695
+          ],
+          [
+            "546111",
+            "22078",
+            "RIBBON REEL LACE DESIGN",
+            1,
+            210
+          ],
+          [
+            "546111",
+            "22932",
+            "BAKING MOULD TOFFEE CUP CHOCOLATE",
+            1,
+            255
+          ],
+          [
+            "546111",
+            "22930",
+            "BAKING MOULD HEART MILK CHOCOLATE",
+            1,
+            255
+          ],
+          [
+            "546111",
+            "22294",
+            "HEART FILIGREE DOVE  SMALL",
+            2,
+            125
+          ],
+          [
+            "546111",
+            "22295",
+            "HEART FILIGREE DOVE LARGE",
+            4,
+            165
+          ],
+          [
+            "546111",
+            "22296",
+            "HEART IVORY TRELLIS LARGE",
+            4,
+            165
+          ],
+          [
+            "546111",
+            "21397",
+            "BLUE POLKADOT EGG CUP",
+            2,
+            39
+          ],
+          [
+            "546111",
+            "84531B",
+            "BLUE KNITTED EGG COSY",
+            1,
+            39
+          ],
+          [
+            "546111",
+            "84531A",
+            "PINK KNITTED EGG COSY",
+            1,
+            39
+          ],
+          [
+            "546111",
+            "21703",
+            "BAG 125g SWIRLY MARBLES",
+            9,
+            42
+          ],
+          [
+            "546111",
+            "20914",
+            "SET/5 RED RETROSPOT LID GLASS BOWLS",
+            1,
+            295
+          ],
+          [
+            "546111",
+            "22624",
+            "IVORY KITCHEN SCALES",
+            1,
+            850
+          ],
+          [
+            "546111",
+            "20679",
+            "EDWARDIAN PARASOL RED",
+            1,
+            595
+          ],
+          [
+            "546111",
+            "15056N",
+            "EDWARDIAN PARASOL NATURAL",
+            1,
+            595
+          ]
+        ],
+        "value": "2",
+        "unit": "count"
+      }
+    },
+    "extract05": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"556481\", \"22411\", \"JUMBO SHOPPER VINTAGE RED PAISLEY\", 2, 208], [\"556481\", \"85099F\", \"JUMBO BAG STRAWBERRY\", 2, 208], [\"556481\", \"23263\", \"SET OF 3 WOODEN HEART DECORATIONS\", 3, 125], [\"556481\", \"84978\", \"HANGING HEART JAR T-LIGHT HOLDER\", 6, 125], [\"556481\", \"21533\", \"RETROSPOT LARGE MILK JUG\", 1, 495], [\"556481\", \"21535\", \"RED RETROSPOT SMALL MILK JUG\", 2, 255], [\"556481\", \"23240\", \"SET OF 4 KNICK KNACK TINS DOILEY\", 2, 415], [\"556481\", \"23243\", \"SET OF TEA COFFEE SUGAR TINS PANTRY\", 6, 495], [\"556481\", \"22673\", \"FRENCH GARDEN SIGN BLUE METAL\", 2, 125], [\"556481\", \"22674\", \"FRENCH TOILET SIGN BLUE METAL\", 2, 125], [\"556481\", \"22672\", \"FRENCH BATHROOM SIGN BLUE METAL\", 2, 165], [\"556481\", \"23165\", \"LARGE CERAMIC TOP STORAGE JAR\", 3, 165], [\"556481\", \"23166\", \"MEDIUM CERAMIC TOP STORAGE JAR\", 3, 125], [\"556481\", \"22720\", \"SET OF 3 CAKE TINS PANTRY DESIGN\", 1, 495], [\"556481\", \"22993\", \"SET OF 4 PANTRY JELLY MOULDS\", 4, 125], [\"556481\", \"22666\", \"RECIPE BOX PANTRY YELLOW DESIGN\", 3, 295], [\"556481\", \"23241\", \"TREASURE TIN GYMKHANA DESIGN\", 2, 208], [\"556481\", \"21155\", \"RED RETROSPOT PEG BAG\", 2, 255], [\"556481\", \"82581\", \"TOILET METAL SIGN\", 3, 55], [\"556481\", \"82580\", \"BATHROOM METAL SIGN\", 3, 55], [\"556481\", \"22675\", \"FRENCH KITCHEN SIGN BLUE METAL\", 2, 125], [\"556481\", \"23182\", \"TOILET SIGN OCCUPIED OR VACANT\", 3, 83], [\"556481\", \"23182\", \"TOILET SIGN OCCUPIED OR VACANT\", 3, 83], [\"556481\", \"23322\", \"LARGE WHITE HEART OF WICKER\", 3, 295], [\"556481\", \"22667\", \"RECIPE BOX RETROSPOT\", 3, 295], [\"556481\", \"23302\", \"KNEELING MAT HOUSEWORK  DESIGN\", 2, 165], [\"556481\", \"23301\", \"GARDENERS KNEELING PAD KEEP CALM\", 2, 165]]\n\nHow many pieces of stock code 23182 should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "556481",
+            "22411",
+            "JUMBO SHOPPER VINTAGE RED PAISLEY",
+            2,
+            208
+          ],
+          [
+            "556481",
+            "85099F",
+            "JUMBO BAG STRAWBERRY",
+            2,
+            208
+          ],
+          [
+            "556481",
+            "23263",
+            "SET OF 3 WOODEN HEART DECORATIONS",
+            3,
+            125
+          ],
+          [
+            "556481",
+            "84978",
+            "HANGING HEART JAR T-LIGHT HOLDER",
+            6,
+            125
+          ],
+          [
+            "556481",
+            "21533",
+            "RETROSPOT LARGE MILK JUG",
+            1,
+            495
+          ],
+          [
+            "556481",
+            "21535",
+            "RED RETROSPOT SMALL MILK JUG",
+            2,
+            255
+          ],
+          [
+            "556481",
+            "23240",
+            "SET OF 4 KNICK KNACK TINS DOILEY",
+            2,
+            415
+          ],
+          [
+            "556481",
+            "23243",
+            "SET OF TEA COFFEE SUGAR TINS PANTRY",
+            6,
+            495
+          ],
+          [
+            "556481",
+            "22673",
+            "FRENCH GARDEN SIGN BLUE METAL",
+            2,
+            125
+          ],
+          [
+            "556481",
+            "22674",
+            "FRENCH TOILET SIGN BLUE METAL",
+            2,
+            125
+          ],
+          [
+            "556481",
+            "22672",
+            "FRENCH BATHROOM SIGN BLUE METAL",
+            2,
+            165
+          ],
+          [
+            "556481",
+            "23165",
+            "LARGE CERAMIC TOP STORAGE JAR",
+            3,
+            165
+          ],
+          [
+            "556481",
+            "23166",
+            "MEDIUM CERAMIC TOP STORAGE JAR",
+            3,
+            125
+          ],
+          [
+            "556481",
+            "22720",
+            "SET OF 3 CAKE TINS PANTRY DESIGN",
+            1,
+            495
+          ],
+          [
+            "556481",
+            "22993",
+            "SET OF 4 PANTRY JELLY MOULDS",
+            4,
+            125
+          ],
+          [
+            "556481",
+            "22666",
+            "RECIPE BOX PANTRY YELLOW DESIGN",
+            3,
+            295
+          ],
+          [
+            "556481",
+            "23241",
+            "TREASURE TIN GYMKHANA DESIGN",
+            2,
+            208
+          ],
+          [
+            "556481",
+            "21155",
+            "RED RETROSPOT PEG BAG",
+            2,
+            255
+          ],
+          [
+            "556481",
+            "82581",
+            "TOILET METAL SIGN",
+            3,
+            55
+          ],
+          [
+            "556481",
+            "82580",
+            "BATHROOM METAL SIGN",
+            3,
+            55
+          ],
+          [
+            "556481",
+            "22675",
+            "FRENCH KITCHEN SIGN BLUE METAL",
+            2,
+            125
+          ],
+          [
+            "556481",
+            "23182",
+            "TOILET SIGN OCCUPIED OR VACANT",
+            3,
+            83
+          ],
+          [
+            "556481",
+            "23182",
+            "TOILET SIGN OCCUPIED OR VACANT",
+            3,
+            83
+          ],
+          [
+            "556481",
+            "23322",
+            "LARGE WHITE HEART OF WICKER",
+            3,
+            295
+          ],
+          [
+            "556481",
+            "22667",
+            "RECIPE BOX RETROSPOT",
+            3,
+            295
+          ],
+          [
+            "556481",
+            "23302",
+            "KNEELING MAT HOUSEWORK  DESIGN",
+            2,
+            165
+          ],
+          [
+            "556481",
+            "23301",
+            "GARDENERS KNEELING PAD KEEP CALM",
+            2,
+            165
+          ]
+        ],
+        "value": "6",
+        "unit": "count"
+      }
+    },
+    "extract06": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"573328\", \"46000S\", \"POLYESTER FILLER PAD 40x40cm\", 12, 145], [\"573328\", \"46000M\", \"POLYESTER FILLER PAD 45x45cm\", 12, 155], [\"573328\", \"72741\", \"GRAND CHOCOLATECANDLE\", 9, 145], [\"573328\", \"35912B\", \"WHITE/PINK CHICK DECORATION\", 1, 125], [\"573328\", \"22644\", \"CERAMIC CHERRY CAKE MONEY BANK\", 2, 145], [\"573328\", \"22646\", \"CERAMIC STRAWBERRY CAKE MONEY BANK\", 1, 145], [\"573328\", \"22645\", \"CERAMIC HEART FAIRY CAKE MONEY BANK\", 1, 145], [\"573328\", \"85173\", \"SET/6 FROG PRINCE T-LIGHT CANDLES\", 1, 255], [\"573328\", \"22447\", \"PIN CUSHION BABUSHKA BLUE\", 2, 335], [\"573328\", \"22257\", \"FELT FARM ANIMAL SHEEP\", 6, 125], [\"573328\", \"22448\", \"PIN CUSHION BABUSHKA RED\", 4, 335], [\"573328\", \"72351A\", \"SET/6 TURQUOISE BUTTERFLY T-LIGHTS\", 1, 210], [\"573328\", \"21630\", \"FLOOR CUSHION ELEPHANT CARNIVAL\", 4, 895], [\"573328\", \"21628\", \"TRIANGULAR POUFFE VINTAGE\", 1, 1495], [\"573328\", \"22752\", \"SET 7 BABUSHKA NESTING BOXES\", 2, 850], [\"573328\", \"17003\", \"BROCADE RING PURSE\", 36, 39], [\"573328\", \"71477\", \"COLOUR GLASS. STAR T-LIGHT HOLDER\", 2, 395], [\"573328\", \"20828\", \"GLITTER BUTTERFLY CLIPS\", 1, 255], [\"573328\", \"21739\", \"COSY SLIPPER SHOES SMALL GREEN\", 2, 295], [\"573328\", \"21741\", \"COSY SLIPPER SHOES LARGE GREEN\", 4, 295], [\"573328\", \"72351A\", \"SET/6 TURQUOISE BUTTERFLY T-LIGHTS\", 1, 210], [\"573328\", \"85040A\", \"S/4 PINK FLOWER CANDLES IN BOWL\", 4, 165], [\"573328\", \"37500\", \"TEA TIME TEAPOT IN GIFT BOX\", 1, 495], [\"573328\", \"22377\", \"BOTTLE BAG RETROSPOT\", 1, 210], [\"573328\", \"22628\", \"PICNIC BOXES SET OF 3 RETROSPOT\", 1, 495], [\"573328\", \"47563A\", \"RETRO LONGBOARD IRONING BOARD COVER\", 2, 125], [\"573328\", \"21713\", \"CITRONELLA CANDLE FLOWERPOT\", 1, 210], [\"573328\", \"22112\", \"CHOCOLATE HOT WATER BOTTLE\", 2, 495], [\"573328\", \"22023\", \"EMPIRE BIRTHDAY CARD\", 12, 42], [\"573328\", \"85173\", \"SET/6 FROG PRINCE T-LIGHT CANDLES\", 2, 255]]\n\nHow many pieces of stock code 72351A should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "573328",
+            "46000S",
+            "POLYESTER FILLER PAD 40x40cm",
+            12,
+            145
+          ],
+          [
+            "573328",
+            "46000M",
+            "POLYESTER FILLER PAD 45x45cm",
+            12,
+            155
+          ],
+          [
+            "573328",
+            "72741",
+            "GRAND CHOCOLATECANDLE",
+            9,
+            145
+          ],
+          [
+            "573328",
+            "35912B",
+            "WHITE/PINK CHICK DECORATION",
+            1,
+            125
+          ],
+          [
+            "573328",
+            "22644",
+            "CERAMIC CHERRY CAKE MONEY BANK",
+            2,
+            145
+          ],
+          [
+            "573328",
+            "22646",
+            "CERAMIC STRAWBERRY CAKE MONEY BANK",
+            1,
+            145
+          ],
+          [
+            "573328",
+            "22645",
+            "CERAMIC HEART FAIRY CAKE MONEY BANK",
+            1,
+            145
+          ],
+          [
+            "573328",
+            "85173",
+            "SET/6 FROG PRINCE T-LIGHT CANDLES",
+            1,
+            255
+          ],
+          [
+            "573328",
+            "22447",
+            "PIN CUSHION BABUSHKA BLUE",
+            2,
+            335
+          ],
+          [
+            "573328",
+            "22257",
+            "FELT FARM ANIMAL SHEEP",
+            6,
+            125
+          ],
+          [
+            "573328",
+            "22448",
+            "PIN CUSHION BABUSHKA RED",
+            4,
+            335
+          ],
+          [
+            "573328",
+            "72351A",
+            "SET/6 TURQUOISE BUTTERFLY T-LIGHTS",
+            1,
+            210
+          ],
+          [
+            "573328",
+            "21630",
+            "FLOOR CUSHION ELEPHANT CARNIVAL",
+            4,
+            895
+          ],
+          [
+            "573328",
+            "21628",
+            "TRIANGULAR POUFFE VINTAGE",
+            1,
+            1495
+          ],
+          [
+            "573328",
+            "22752",
+            "SET 7 BABUSHKA NESTING BOXES",
+            2,
+            850
+          ],
+          [
+            "573328",
+            "17003",
+            "BROCADE RING PURSE",
+            36,
+            39
+          ],
+          [
+            "573328",
+            "71477",
+            "COLOUR GLASS. STAR T-LIGHT HOLDER",
+            2,
+            395
+          ],
+          [
+            "573328",
+            "20828",
+            "GLITTER BUTTERFLY CLIPS",
+            1,
+            255
+          ],
+          [
+            "573328",
+            "21739",
+            "COSY SLIPPER SHOES SMALL GREEN",
+            2,
+            295
+          ],
+          [
+            "573328",
+            "21741",
+            "COSY SLIPPER SHOES LARGE GREEN",
+            4,
+            295
+          ],
+          [
+            "573328",
+            "72351A",
+            "SET/6 TURQUOISE BUTTERFLY T-LIGHTS",
+            1,
+            210
+          ],
+          [
+            "573328",
+            "85040A",
+            "S/4 PINK FLOWER CANDLES IN BOWL",
+            4,
+            165
+          ],
+          [
+            "573328",
+            "37500",
+            "TEA TIME TEAPOT IN GIFT BOX",
+            1,
+            495
+          ],
+          [
+            "573328",
+            "22377",
+            "BOTTLE BAG RETROSPOT",
+            1,
+            210
+          ],
+          [
+            "573328",
+            "22628",
+            "PICNIC BOXES SET OF 3 RETROSPOT",
+            1,
+            495
+          ],
+          [
+            "573328",
+            "47563A",
+            "RETRO LONGBOARD IRONING BOARD COVER",
+            2,
+            125
+          ],
+          [
+            "573328",
+            "21713",
+            "CITRONELLA CANDLE FLOWERPOT",
+            1,
+            210
+          ],
+          [
+            "573328",
+            "22112",
+            "CHOCOLATE HOT WATER BOTTLE",
+            2,
+            495
+          ],
+          [
+            "573328",
+            "22023",
+            "EMPIRE BIRTHDAY CARD",
+            12,
+            42
+          ],
+          [
+            "573328",
+            "85173",
+            "SET/6 FROG PRINCE T-LIGHT CANDLES",
+            2,
+            255
+          ]
+        ],
+        "value": "2",
+        "unit": "count"
+      }
+    },
+    "extract07": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"565665\", \"21165\", \"BEWARE OF THE CAT METAL SIGN\", 22, 169], [\"565665\", \"21165\", \"BEWARE OF THE CAT METAL SIGN\", 48, 145], [\"565665\", \"22659\", \"LUNCH BOX I LOVE LONDON\", 4, 195], [\"565665\", \"21169\", \"YOU'RE CONFUSING ME METAL SIGN\", 6, 169], [\"565665\", \"85150\", \"LADIES & GENTLEMEN METAL SIGN\", 12, 255], [\"565665\", \"21166\", \"COOK WITH WINE METAL SIGN\", 12, 208], [\"565665\", \"23426\", \"METAL SIGN DROP YOUR PANTS\", 12, 289], [\"565665\", \"82552\", \"WASHROOM METAL SIGN\", 24, 145], [\"565665\", \"82551\", \"LAUNDRY 15C METAL SIGN\", 24, 145], [\"565665\", \"82600\", \"NO SINGING METAL SIGN\", 24, 210], [\"565665\", \"82583\", \"HOT BATHS METAL SIGN\", 12, 210], [\"565665\", \"22892\", \"SET OF SALT AND PEPPER TOADSTOOLS\", 6, 125], [\"565665\", \"37448\", \"CERAMIC CAKE DESIGN SPOTTED MUG\", 5, 149], [\"565665\", \"22647\", \"CERAMIC LOVE HEART MONEY BANK\", 6, 145], [\"565665\", \"22645\", \"CERAMIC HEART FAIRY CAKE MONEY BANK\", 12, 145], [\"565665\", \"21175\", \"GIN + TONIC DIET METAL SIGN\", 7, 255], [\"565665\", \"85071C\", \"CHARLIE+LOLA\\\"EXTREMELY BUSY\\\" SIGN\", 7, 39], [\"565665\", \"22646\", \"CERAMIC STRAWBERRY CAKE MONEY BANK\", 4, 145], [\"565665\", \"21232\", \"STRAWBERRY CERAMIC TRINKET BOX\", 4, 125], [\"565665\", \"21231\", \"SWEETHEART CERAMIC TRINKET BOX\", 12, 125], [\"565665\", \"22988\", \"SOLDIERS EGG CUP\", 12, 125], [\"565665\", \"22059\", \"CERAMIC STRAWBERRY DESIGN MUG\", 3, 149], [\"565665\", \"23194\", \"GYMKHANA TREASURE BOOK BOX\", 2, 225], [\"565665\", \"23193\", \"BUFFALO BILL TREASURE BOOK BOX\", 2, 225], [\"565665\", \"23176\", \"ABC TREASURE BOOK BOX\", 1, 225], [\"565665\", \"37500\", \"TEA TIME TEAPOT IN GIFT BOX\", 2, 495]]\n\nHow many pieces of stock code 21165 should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "565665",
+            "21165",
+            "BEWARE OF THE CAT METAL SIGN",
+            22,
+            169
+          ],
+          [
+            "565665",
+            "21165",
+            "BEWARE OF THE CAT METAL SIGN",
+            48,
+            145
+          ],
+          [
+            "565665",
+            "22659",
+            "LUNCH BOX I LOVE LONDON",
+            4,
+            195
+          ],
+          [
+            "565665",
+            "21169",
+            "YOU'RE CONFUSING ME METAL SIGN",
+            6,
+            169
+          ],
+          [
+            "565665",
+            "85150",
+            "LADIES & GENTLEMEN METAL SIGN",
+            12,
+            255
+          ],
+          [
+            "565665",
+            "21166",
+            "COOK WITH WINE METAL SIGN",
+            12,
+            208
+          ],
+          [
+            "565665",
+            "23426",
+            "METAL SIGN DROP YOUR PANTS",
+            12,
+            289
+          ],
+          [
+            "565665",
+            "82552",
+            "WASHROOM METAL SIGN",
+            24,
+            145
+          ],
+          [
+            "565665",
+            "82551",
+            "LAUNDRY 15C METAL SIGN",
+            24,
+            145
+          ],
+          [
+            "565665",
+            "82600",
+            "NO SINGING METAL SIGN",
+            24,
+            210
+          ],
+          [
+            "565665",
+            "82583",
+            "HOT BATHS METAL SIGN",
+            12,
+            210
+          ],
+          [
+            "565665",
+            "22892",
+            "SET OF SALT AND PEPPER TOADSTOOLS",
+            6,
+            125
+          ],
+          [
+            "565665",
+            "37448",
+            "CERAMIC CAKE DESIGN SPOTTED MUG",
+            5,
+            149
+          ],
+          [
+            "565665",
+            "22647",
+            "CERAMIC LOVE HEART MONEY BANK",
+            6,
+            145
+          ],
+          [
+            "565665",
+            "22645",
+            "CERAMIC HEART FAIRY CAKE MONEY BANK",
+            12,
+            145
+          ],
+          [
+            "565665",
+            "21175",
+            "GIN + TONIC DIET METAL SIGN",
+            7,
+            255
+          ],
+          [
+            "565665",
+            "85071C",
+            "CHARLIE+LOLA\"EXTREMELY BUSY\" SIGN",
+            7,
+            39
+          ],
+          [
+            "565665",
+            "22646",
+            "CERAMIC STRAWBERRY CAKE MONEY BANK",
+            4,
+            145
+          ],
+          [
+            "565665",
+            "21232",
+            "STRAWBERRY CERAMIC TRINKET BOX",
+            4,
+            125
+          ],
+          [
+            "565665",
+            "21231",
+            "SWEETHEART CERAMIC TRINKET BOX",
+            12,
+            125
+          ],
+          [
+            "565665",
+            "22988",
+            "SOLDIERS EGG CUP",
+            12,
+            125
+          ],
+          [
+            "565665",
+            "22059",
+            "CERAMIC STRAWBERRY DESIGN MUG",
+            3,
+            149
+          ],
+          [
+            "565665",
+            "23194",
+            "GYMKHANA TREASURE BOOK BOX",
+            2,
+            225
+          ],
+          [
+            "565665",
+            "23193",
+            "BUFFALO BILL TREASURE BOOK BOX",
+            2,
+            225
+          ],
+          [
+            "565665",
+            "23176",
+            "ABC TREASURE BOOK BOX",
+            1,
+            225
+          ],
+          [
+            "565665",
+            "37500",
+            "TEA TIME TEAPOT IN GIFT BOX",
+            2,
+            495
+          ]
+        ],
+        "value": "70",
+        "unit": "count"
+      }
+    },
+    "extract08": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"542602\", \"22772\", \"PINK DRAWER KNOB ACRYLIC EDWARDIAN\", 4, 125], [\"542602\", \"21669\", \"BLUE STRIPE CERAMIC DRAWER KNOB\", 2, 125], [\"542602\", \"21673\", \"WHITE SPOT BLUE CERAMIC DRAWER KNOB\", 2, 125], [\"542602\", \"21668\", \"RED STRIPE CERAMIC DRAWER KNOB\", 4, 125], [\"542602\", \"21671\", \"RED SPOT CERAMIC DRAWER KNOB\", 4, 125], [\"542602\", \"21672\", \"WHITE SPOT RED CERAMIC DRAWER KNOB\", 4, 125], [\"542602\", \"21670\", \"BLUE SPOT CERAMIC DRAWER KNOB\", 4, 125], [\"542602\", \"21730\", \"GLASS STAR FROSTED T-LIGHT HOLDER\", 2, 495], [\"542602\", \"21733\", \"RED HANGING HEART T-LIGHT HOLDER\", 2, 295], [\"542602\", \"22804\", \"CANDLEHOLDER PINK HANGING HEART\", 2, 295], [\"542602\", \"85123A\", \"WHITE HANGING HEART T-LIGHT HOLDER\", 2, 295], [\"542602\", \"22841\", \"ROUND CAKE TIN VINTAGE GREEN\", 1, 795], [\"542602\", \"22840\", \"ROUND CAKE TIN VINTAGE RED\", 1, 795], [\"542602\", \"21485\", \"RETROSPOT HEART HOT WATER BOTTLE\", 2, 495], [\"542602\", \"22112\", \"CHOCOLATE HOT WATER BOTTLE\", 2, 495], [\"542602\", \"84030E\", \"ENGLISH ROSE HOT WATER BOTTLE\", 1, 425], [\"542602\", \"84029G\", \"KNITTED UNION FLAG HOT WATER BOTTLE\", 2, 375], [\"542602\", \"84030E\", \"ENGLISH ROSE HOT WATER BOTTLE\", 1, 425], [\"542602\", \"22649\", \"STRAWBERRY FAIRY CAKE TEAPOT\", 2, 495], [\"542602\", \"22055\", \"MINI CAKE STAND  HANGING STRAWBERY\", 2, 165], [\"542602\", \"21411\", \"GINGHAM HEART  DOORSTOP RED\", 2, 425], [\"542602\", \"21843\", \"RED RETROSPOT CAKE STAND\", 1, 1095], [\"542602\", \"37449\", \"CERAMIC CAKE STAND + HANGING CAKES\", 1, 995], [\"542602\", \"48194\", \"DOORMAT HEARTS\", 2, 795], [\"542602\", \"48187\", \"DOORMAT NEW ENGLAND\", 2, 795], [\"542602\", \"48129\", \"DOORMAT TOPIARY\", 2, 795]]\n\nHow many pieces of stock code 84030E should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "542602",
+            "22772",
+            "PINK DRAWER KNOB ACRYLIC EDWARDIAN",
+            4,
+            125
+          ],
+          [
+            "542602",
+            "21669",
+            "BLUE STRIPE CERAMIC DRAWER KNOB",
+            2,
+            125
+          ],
+          [
+            "542602",
+            "21673",
+            "WHITE SPOT BLUE CERAMIC DRAWER KNOB",
+            2,
+            125
+          ],
+          [
+            "542602",
+            "21668",
+            "RED STRIPE CERAMIC DRAWER KNOB",
+            4,
+            125
+          ],
+          [
+            "542602",
+            "21671",
+            "RED SPOT CERAMIC DRAWER KNOB",
+            4,
+            125
+          ],
+          [
+            "542602",
+            "21672",
+            "WHITE SPOT RED CERAMIC DRAWER KNOB",
+            4,
+            125
+          ],
+          [
+            "542602",
+            "21670",
+            "BLUE SPOT CERAMIC DRAWER KNOB",
+            4,
+            125
+          ],
+          [
+            "542602",
+            "21730",
+            "GLASS STAR FROSTED T-LIGHT HOLDER",
+            2,
+            495
+          ],
+          [
+            "542602",
+            "21733",
+            "RED HANGING HEART T-LIGHT HOLDER",
+            2,
+            295
+          ],
+          [
+            "542602",
+            "22804",
+            "CANDLEHOLDER PINK HANGING HEART",
+            2,
+            295
+          ],
+          [
+            "542602",
+            "85123A",
+            "WHITE HANGING HEART T-LIGHT HOLDER",
+            2,
+            295
+          ],
+          [
+            "542602",
+            "22841",
+            "ROUND CAKE TIN VINTAGE GREEN",
+            1,
+            795
+          ],
+          [
+            "542602",
+            "22840",
+            "ROUND CAKE TIN VINTAGE RED",
+            1,
+            795
+          ],
+          [
+            "542602",
+            "21485",
+            "RETROSPOT HEART HOT WATER BOTTLE",
+            2,
+            495
+          ],
+          [
+            "542602",
+            "22112",
+            "CHOCOLATE HOT WATER BOTTLE",
+            2,
+            495
+          ],
+          [
+            "542602",
+            "84030E",
+            "ENGLISH ROSE HOT WATER BOTTLE",
+            1,
+            425
+          ],
+          [
+            "542602",
+            "84029G",
+            "KNITTED UNION FLAG HOT WATER BOTTLE",
+            2,
+            375
+          ],
+          [
+            "542602",
+            "84030E",
+            "ENGLISH ROSE HOT WATER BOTTLE",
+            1,
+            425
+          ],
+          [
+            "542602",
+            "22649",
+            "STRAWBERRY FAIRY CAKE TEAPOT",
+            2,
+            495
+          ],
+          [
+            "542602",
+            "22055",
+            "MINI CAKE STAND  HANGING STRAWBERY",
+            2,
+            165
+          ],
+          [
+            "542602",
+            "21411",
+            "GINGHAM HEART  DOORSTOP RED",
+            2,
+            425
+          ],
+          [
+            "542602",
+            "21843",
+            "RED RETROSPOT CAKE STAND",
+            1,
+            1095
+          ],
+          [
+            "542602",
+            "37449",
+            "CERAMIC CAKE STAND + HANGING CAKES",
+            1,
+            995
+          ],
+          [
+            "542602",
+            "48194",
+            "DOORMAT HEARTS",
+            2,
+            795
+          ],
+          [
+            "542602",
+            "48187",
+            "DOORMAT NEW ENGLAND",
+            2,
+            795
+          ],
+          [
+            "542602",
+            "48129",
+            "DOORMAT TOPIARY",
+            2,
+            795
+          ]
+        ],
+        "value": "2",
+        "unit": "count"
+      }
+    },
+    "extract09": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"575754\", \"22768\", \"FAMILY PHOTO FRAME CORNICE\", 1, 995], [\"575754\", \"23372\", \"SET 36 COLOUR PENCILS DOLLY GIRL\", 6, 125], [\"575754\", \"23371\", \"SET 36 COLOUR PENCILS SPACEBOY\", 6, 125], [\"575754\", \"23370\", \"SET 36 COLOURING PENCILS DOILY\", 4, 125], [\"575754\", \"23318\", \"BOX OF 6 MINI VINTAGE CRACKERS\", 3, 249], [\"575754\", \"23320\", \"GIANT 50'S CHRISTMAS CRACKER\", 4, 289], [\"575754\", \"20726\", \"LUNCH BAG WOODLAND\", 1, 165], [\"575754\", \"23084\", \"RABBIT NIGHT LIGHT\", 1, 208], [\"575754\", \"22910\", \"PAPER CHAIN KIT VINTAGE CHRISTMAS\", 2, 295], [\"575754\", \"22086\", \"PAPER CHAIN KIT 50'S CHRISTMAS\", 3, 295], [\"575754\", \"23354\", \"6 GIFT TAGS 50'S CHRISTMAS\", 6, 83], [\"575754\", \"23353\", \"6 GIFT TAGS VINTAGE CHRISTMAS\", 7, 83], [\"575754\", \"23247\", \"BISCUIT TIN 50'S CHRISTMAS\", 1, 289], [\"575754\", \"22635\", \"CHILDS BREAKFAST SET DOLLY GIRL\", 2, 995], [\"575754\", \"22634\", \"CHILDS BREAKFAST SET SPACEBOY\", 1, 995], [\"575754\", \"22634\", \"CHILDS BREAKFAST SET SPACEBOY\", 1, 995], [\"575754\", \"21928\", \"JUMBO BAG SCANDINAVIAN BLUE PAISLEY\", 1, 208], [\"575754\", \"23319\", \"BOX OF 6 MINI 50'S CRACKERS\", 3, 249]]\n\nHow many pieces of stock code 22634 should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "575754",
+            "22768",
+            "FAMILY PHOTO FRAME CORNICE",
+            1,
+            995
+          ],
+          [
+            "575754",
+            "23372",
+            "SET 36 COLOUR PENCILS DOLLY GIRL",
+            6,
+            125
+          ],
+          [
+            "575754",
+            "23371",
+            "SET 36 COLOUR PENCILS SPACEBOY",
+            6,
+            125
+          ],
+          [
+            "575754",
+            "23370",
+            "SET 36 COLOURING PENCILS DOILY",
+            4,
+            125
+          ],
+          [
+            "575754",
+            "23318",
+            "BOX OF 6 MINI VINTAGE CRACKERS",
+            3,
+            249
+          ],
+          [
+            "575754",
+            "23320",
+            "GIANT 50'S CHRISTMAS CRACKER",
+            4,
+            289
+          ],
+          [
+            "575754",
+            "20726",
+            "LUNCH BAG WOODLAND",
+            1,
+            165
+          ],
+          [
+            "575754",
+            "23084",
+            "RABBIT NIGHT LIGHT",
+            1,
+            208
+          ],
+          [
+            "575754",
+            "22910",
+            "PAPER CHAIN KIT VINTAGE CHRISTMAS",
+            2,
+            295
+          ],
+          [
+            "575754",
+            "22086",
+            "PAPER CHAIN KIT 50'S CHRISTMAS",
+            3,
+            295
+          ],
+          [
+            "575754",
+            "23354",
+            "6 GIFT TAGS 50'S CHRISTMAS",
+            6,
+            83
+          ],
+          [
+            "575754",
+            "23353",
+            "6 GIFT TAGS VINTAGE CHRISTMAS",
+            7,
+            83
+          ],
+          [
+            "575754",
+            "23247",
+            "BISCUIT TIN 50'S CHRISTMAS",
+            1,
+            289
+          ],
+          [
+            "575754",
+            "22635",
+            "CHILDS BREAKFAST SET DOLLY GIRL",
+            2,
+            995
+          ],
+          [
+            "575754",
+            "22634",
+            "CHILDS BREAKFAST SET SPACEBOY",
+            1,
+            995
+          ],
+          [
+            "575754",
+            "22634",
+            "CHILDS BREAKFAST SET SPACEBOY",
+            1,
+            995
+          ],
+          [
+            "575754",
+            "21928",
+            "JUMBO BAG SCANDINAVIAN BLUE PAISLEY",
+            1,
+            208
+          ],
+          [
+            "575754",
+            "23319",
+            "BOX OF 6 MINI 50'S CRACKERS",
+            3,
+            249
+          ]
+        ],
+        "value": "2",
+        "unit": "count"
+      }
+    },
+    "extract10": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"557389\", \"79000\", \"MOROCCAN TEA GLASS\", 12, 85], [\"557389\", \"84978\", \"HANGING HEART JAR T-LIGHT HOLDER\", 6, 125], [\"557389\", \"48184\", \"DOORMAT ENGLISH ROSE\", 2, 795], [\"557389\", \"47504K\", \"ENGLISH ROSE GARDEN SECATEURS\", 1, 195], [\"557389\", \"22435\", \"SET OF 9 HEART SHAPED BALLOONS\", 10, 125], [\"557389\", \"15056BL\", \"EDWARDIAN PARASOL BLACK\", 1, 595], [\"557389\", \"23049\", \"RECYCLED ACAPULCO MAT RED\", 6, 825], [\"557389\", \"22670\", \"FRENCH WC SIGN BLUE METAL\", 1, 125], [\"557389\", \"23182\", \"TOILET SIGN OCCUPIED OR VACANT\", 24, 83], [\"557389\", \"21135\", \"VICTORIAN  METAL POSTCARD SPRING\", 48, 169], [\"557389\", \"22845\", \"VINTAGE CREAM CAT FOOD CONTAINER\", 1, 635], [\"557389\", \"23174\", \"REGENCY SUGAR BOWL GREEN\", 2, 415], [\"557389\", \"23175\", \"REGENCY MILK JUG PINK\", 4, 325], [\"557389\", \"22844\", \"VINTAGE CREAM DOG FOOD CONTAINER\", 1, 850], [\"557389\", \"21169\", \"YOU'RE CONFUSING ME METAL SIGN\", 1, 169], [\"557389\", \"23175\", \"REGENCY MILK JUG PINK\", 4, 325], [\"557389\", \"21682\", \"LARGE MEDINA STAMPED METAL BOWL\", 4, 495], [\"557389\", \"21654\", \"RIDGED GLASS FINGER BOWL\", 24, 39], [\"557389\", \"23067\", \"HANGING ENGRAVED METAL HEART\", 4, 415], [\"557389\", \"21314\", \"SMALL GLASS HEART TRINKET POT\", 1, 210], [\"557389\", \"22091\", \"EMPIRE TISSUE BOX\", 2, 125], [\"557389\", \"82552\", \"WASHROOM METAL SIGN\", 2, 145], [\"557389\", \"22115\", \"METAL SIGN EMPIRE TEA\", 1, 295], [\"557389\", \"85099C\", \"JUMBO  BAG BAROQUE BLACK WHITE\", 3, 208], [\"557389\", \"22847\", \"BREAD BIN DINER STYLE IVORY\", 1, 1695]]\n\nHow many pieces of stock code 23175 should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "557389",
+            "79000",
+            "MOROCCAN TEA GLASS",
+            12,
+            85
+          ],
+          [
+            "557389",
+            "84978",
+            "HANGING HEART JAR T-LIGHT HOLDER",
+            6,
+            125
+          ],
+          [
+            "557389",
+            "48184",
+            "DOORMAT ENGLISH ROSE",
+            2,
+            795
+          ],
+          [
+            "557389",
+            "47504K",
+            "ENGLISH ROSE GARDEN SECATEURS",
+            1,
+            195
+          ],
+          [
+            "557389",
+            "22435",
+            "SET OF 9 HEART SHAPED BALLOONS",
+            10,
+            125
+          ],
+          [
+            "557389",
+            "15056BL",
+            "EDWARDIAN PARASOL BLACK",
+            1,
+            595
+          ],
+          [
+            "557389",
+            "23049",
+            "RECYCLED ACAPULCO MAT RED",
+            6,
+            825
+          ],
+          [
+            "557389",
+            "22670",
+            "FRENCH WC SIGN BLUE METAL",
+            1,
+            125
+          ],
+          [
+            "557389",
+            "23182",
+            "TOILET SIGN OCCUPIED OR VACANT",
+            24,
+            83
+          ],
+          [
+            "557389",
+            "21135",
+            "VICTORIAN  METAL POSTCARD SPRING",
+            48,
+            169
+          ],
+          [
+            "557389",
+            "22845",
+            "VINTAGE CREAM CAT FOOD CONTAINER",
+            1,
+            635
+          ],
+          [
+            "557389",
+            "23174",
+            "REGENCY SUGAR BOWL GREEN",
+            2,
+            415
+          ],
+          [
+            "557389",
+            "23175",
+            "REGENCY MILK JUG PINK",
+            4,
+            325
+          ],
+          [
+            "557389",
+            "22844",
+            "VINTAGE CREAM DOG FOOD CONTAINER",
+            1,
+            850
+          ],
+          [
+            "557389",
+            "21169",
+            "YOU'RE CONFUSING ME METAL SIGN",
+            1,
+            169
+          ],
+          [
+            "557389",
+            "23175",
+            "REGENCY MILK JUG PINK",
+            4,
+            325
+          ],
+          [
+            "557389",
+            "21682",
+            "LARGE MEDINA STAMPED METAL BOWL",
+            4,
+            495
+          ],
+          [
+            "557389",
+            "21654",
+            "RIDGED GLASS FINGER BOWL",
+            24,
+            39
+          ],
+          [
+            "557389",
+            "23067",
+            "HANGING ENGRAVED METAL HEART",
+            4,
+            415
+          ],
+          [
+            "557389",
+            "21314",
+            "SMALL GLASS HEART TRINKET POT",
+            1,
+            210
+          ],
+          [
+            "557389",
+            "22091",
+            "EMPIRE TISSUE BOX",
+            2,
+            125
+          ],
+          [
+            "557389",
+            "82552",
+            "WASHROOM METAL SIGN",
+            2,
+            145
+          ],
+          [
+            "557389",
+            "22115",
+            "METAL SIGN EMPIRE TEA",
+            1,
+            295
+          ],
+          [
+            "557389",
+            "85099C",
+            "JUMBO  BAG BAROQUE BLACK WHITE",
+            3,
+            208
+          ],
+          [
+            "557389",
+            "22847",
+            "BREAD BIN DINER STYLE IVORY",
+            1,
+            1695
+          ]
+        ],
+        "value": "8",
+        "unit": "count"
+      }
+    },
+    "extract11": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"542085\", \"22971\", \"QUEENS GUARD COFFEE MUG\", 6, 255], [\"542085\", \"22988\", \"SOLDIERS EGG CUP\", 12, 125], [\"542085\", \"22727\", \"ALARM CLOCK BAKELIKE RED\", 2, 375], [\"542085\", \"22629\", \"SPACEBOY LUNCH BOX\", 2, 195], [\"542085\", \"22659\", \"LUNCH BOX I LOVE LONDON\", 2, 195], [\"542085\", \"47310M\", \"SMALL POP BOX,FUNKY MONKEY\", 2, 125], [\"542085\", \"22498\", \"WOODEN REGATTA BUNTING\", 2, 595], [\"542085\", \"47566B\", \"TEA TIME PARTY BUNTING\", 1, 465], [\"542085\", \"47566\", \"PARTY BUNTING\", 1, 465], [\"542085\", \"22727\", \"ALARM CLOCK BAKELIKE RED\", 3, 375], [\"542085\", \"22659\", \"LUNCH BOX I LOVE LONDON\", 4, 195], [\"542085\", \"22713\", \"CARD I LOVE LONDON\", 12, 42], [\"542085\", \"22035\", \"VINTAGE CARAVAN GREETING CARD\", 12, 42], [\"542085\", \"22037\", \"ROBOT BIRTHDAY CARD\", 12, 42], [\"542085\", \"22894\", \"TABLECLOTH RED APPLES DESIGN\", 1, 850], [\"542085\", \"22897\", \"OVEN MITT APPLES DESIGN\", 1, 145], [\"542085\", \"22900\", \"SET 2 TEA TOWELS I LOVE LONDON\", 5, 295], [\"542085\", \"22967\", \"SET 3 SONG BIRD PAPER EGGS ASSORTED\", 3, 295], [\"542085\", \"22021\", \"BLUE FELT EASTER EGG BASKET\", 4, 165], [\"542085\", \"85206A\", \"CREAM FELT EASTER EGG BASKET\", 4, 165], [\"542085\", \"22911\", \"PAPER CHAIN KIT LONDON\", 2, 295], [\"542085\", \"20978\", \"36 PENCILS TUBE SKULLS\", 16, 125], [\"542085\", \"22374\", \"AIRLINE BAG VINTAGE JET SET RED\", 1, 425], [\"542085\", \"22372\", \"AIRLINE BAG VINTAGE WORLD CHAMPION\", 1, 425], [\"542085\", \"21621\", \"VINTAGE UNION JACK BUNTING\", 12, 850], [\"542085\", \"21626\", \"VINTAGE UNION JACK PENNANT\", 10, 195], [\"542085\", \"21033\", \"JUMBO BAG CHARLIE AND LOLA TOYS\", 10, 295], [\"542085\", \"20713\", \"JUMBO BAG OWLS\", 10, 195]]\n\nHow many pieces of stock code 22659 should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "542085",
+            "22971",
+            "QUEENS GUARD COFFEE MUG",
+            6,
+            255
+          ],
+          [
+            "542085",
+            "22988",
+            "SOLDIERS EGG CUP",
+            12,
+            125
+          ],
+          [
+            "542085",
+            "22727",
+            "ALARM CLOCK BAKELIKE RED",
+            2,
+            375
+          ],
+          [
+            "542085",
+            "22629",
+            "SPACEBOY LUNCH BOX",
+            2,
+            195
+          ],
+          [
+            "542085",
+            "22659",
+            "LUNCH BOX I LOVE LONDON",
+            2,
+            195
+          ],
+          [
+            "542085",
+            "47310M",
+            "SMALL POP BOX,FUNKY MONKEY",
+            2,
+            125
+          ],
+          [
+            "542085",
+            "22498",
+            "WOODEN REGATTA BUNTING",
+            2,
+            595
+          ],
+          [
+            "542085",
+            "47566B",
+            "TEA TIME PARTY BUNTING",
+            1,
+            465
+          ],
+          [
+            "542085",
+            "47566",
+            "PARTY BUNTING",
+            1,
+            465
+          ],
+          [
+            "542085",
+            "22727",
+            "ALARM CLOCK BAKELIKE RED",
+            3,
+            375
+          ],
+          [
+            "542085",
+            "22659",
+            "LUNCH BOX I LOVE LONDON",
+            4,
+            195
+          ],
+          [
+            "542085",
+            "22713",
+            "CARD I LOVE LONDON",
+            12,
+            42
+          ],
+          [
+            "542085",
+            "22035",
+            "VINTAGE CARAVAN GREETING CARD",
+            12,
+            42
+          ],
+          [
+            "542085",
+            "22037",
+            "ROBOT BIRTHDAY CARD",
+            12,
+            42
+          ],
+          [
+            "542085",
+            "22894",
+            "TABLECLOTH RED APPLES DESIGN",
+            1,
+            850
+          ],
+          [
+            "542085",
+            "22897",
+            "OVEN MITT APPLES DESIGN",
+            1,
+            145
+          ],
+          [
+            "542085",
+            "22900",
+            "SET 2 TEA TOWELS I LOVE LONDON",
+            5,
+            295
+          ],
+          [
+            "542085",
+            "22967",
+            "SET 3 SONG BIRD PAPER EGGS ASSORTED",
+            3,
+            295
+          ],
+          [
+            "542085",
+            "22021",
+            "BLUE FELT EASTER EGG BASKET",
+            4,
+            165
+          ],
+          [
+            "542085",
+            "85206A",
+            "CREAM FELT EASTER EGG BASKET",
+            4,
+            165
+          ],
+          [
+            "542085",
+            "22911",
+            "PAPER CHAIN KIT LONDON",
+            2,
+            295
+          ],
+          [
+            "542085",
+            "20978",
+            "36 PENCILS TUBE SKULLS",
+            16,
+            125
+          ],
+          [
+            "542085",
+            "22374",
+            "AIRLINE BAG VINTAGE JET SET RED",
+            1,
+            425
+          ],
+          [
+            "542085",
+            "22372",
+            "AIRLINE BAG VINTAGE WORLD CHAMPION",
+            1,
+            425
+          ],
+          [
+            "542085",
+            "21621",
+            "VINTAGE UNION JACK BUNTING",
+            12,
+            850
+          ],
+          [
+            "542085",
+            "21626",
+            "VINTAGE UNION JACK PENNANT",
+            10,
+            195
+          ],
+          [
+            "542085",
+            "21033",
+            "JUMBO BAG CHARLIE AND LOLA TOYS",
+            10,
+            295
+          ],
+          [
+            "542085",
+            "20713",
+            "JUMBO BAG OWLS",
+            10,
+            195
+          ]
+        ],
+        "value": "6",
+        "unit": "count"
+      }
+    },
+    "extract12": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"545518\", \"85194S\", \"HANGING SPRING FLOWER EGG SMALL\", 24, 65], [\"545518\", \"85187\", \"S/12 MINI RABBIT EASTER\", 12, 165], [\"545518\", \"20727\", \"LUNCH BAG  BLACK SKULL.\", 10, 165], [\"545518\", \"21934\", \"SKULL SHOULDER BAG\", 10, 165], [\"545518\", \"22383\", \"LUNCH BAG SUKI DESIGN\", 10, 165], [\"545518\", \"85099F\", \"JUMBO BAG STRAWBERRY\", 10, 195], [\"545518\", \"21935\", \"SUKI  SHOULDER BAG\", 10, 165], [\"545518\", \"21327\", \"SKULLS WRITING SET\", 12, 165], [\"545518\", \"16235\", \"RECYCLED PENCIL WITH RABBIT ERASER\", 60, 21], [\"545518\", \"22502\", \"PICNIC BASKET WICKER SMALL\", 8, 595], [\"545518\", \"22621\", \"TRADITIONAL KNITTING NANCY\", 12, 145], [\"545518\", \"85186A\", \"EASTER BUNNY GARLAND OF FLOWERS\", 48, 42], [\"545518\", \"85186C\", \"BUNNY EGG GARLAND\", 48, 42], [\"545518\", \"85188A\", \"GREEN METAL SWINGING BUNNY\", 24, 85], [\"545518\", \"85194L\", \"HANGING SPRING FLOWER EGG LARGE\", 12, 85], [\"545518\", \"85186A\", \"EASTER BUNNY GARLAND OF FLOWERS\", 48, 42]]\n\nHow many pieces of stock code 85186A should we pick across the shown entries for that code?",
+      "expected": {
+        "arm": "query",
+        "rows": [
+          [
+            "545518",
+            "85194S",
+            "HANGING SPRING FLOWER EGG SMALL",
+            24,
+            65
+          ],
+          [
+            "545518",
+            "85187",
+            "S/12 MINI RABBIT EASTER",
+            12,
+            165
+          ],
+          [
+            "545518",
+            "20727",
+            "LUNCH BAG  BLACK SKULL.",
+            10,
+            165
+          ],
+          [
+            "545518",
+            "21934",
+            "SKULL SHOULDER BAG",
+            10,
+            165
+          ],
+          [
+            "545518",
+            "22383",
+            "LUNCH BAG SUKI DESIGN",
+            10,
+            165
+          ],
+          [
+            "545518",
+            "85099F",
+            "JUMBO BAG STRAWBERRY",
+            10,
+            195
+          ],
+          [
+            "545518",
+            "21935",
+            "SUKI  SHOULDER BAG",
+            10,
+            165
+          ],
+          [
+            "545518",
+            "21327",
+            "SKULLS WRITING SET",
+            12,
+            165
+          ],
+          [
+            "545518",
+            "16235",
+            "RECYCLED PENCIL WITH RABBIT ERASER",
+            60,
+            21
+          ],
+          [
+            "545518",
+            "22502",
+            "PICNIC BASKET WICKER SMALL",
+            8,
+            595
+          ],
+          [
+            "545518",
+            "22621",
+            "TRADITIONAL KNITTING NANCY",
+            12,
+            145
+          ],
+          [
+            "545518",
+            "85186A",
+            "EASTER BUNNY GARLAND OF FLOWERS",
+            48,
+            42
+          ],
+          [
+            "545518",
+            "85186C",
+            "BUNNY EGG GARLAND",
+            48,
+            42
+          ],
+          [
+            "545518",
+            "85188A",
+            "GREEN METAL SWINGING BUNNY",
+            24,
+            85
+          ],
+          [
+            "545518",
+            "85194L",
+            "HANGING SPRING FLOWER EGG LARGE",
+            12,
+            85
+          ],
+          [
+            "545518",
+            "85186A",
+            "EASTER BUNNY GARLAND OF FLOWERS",
+            48,
+            42
+          ]
+        ],
+        "value": "96",
+        "unit": "count"
+      }
+    }
+  },
+  "sequence": [
+    "extract01",
+    "extract02",
+    "extract03",
+    "extract04",
+    "extract05",
+    "extract06",
+    "extract07",
+    "extract08",
+    "extract09",
+    "extract10",
+    "extract11",
+    "extract12"
+  ],
+  "task": "Combining repeated pick lines",
+  "source": "UCI Online Retail, Daqing Chen, DOI 10.24432/C5BW33, CC BY 4.0"
+}

@@ -1,0 +1,1453 @@
+{
+  "instruction": "Enter the single numeric answer in the desk's amount or quantity field. Read the worksheet as supplied. No tools.",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "shop-ledger",
+  "cases": {
+    "extract01": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"539551\", \"21731\", \"RED TOADSTOOL LED NIGHT LIGHT\", 12, 165], [\"539551\", \"22466\", \"FAIRY TALE COTTAGE NIGHTLIGHT\", 24, 195], [\"539551\", \"84051\", \"ASS COLOUR GLOWING TIARAS\", 10, 85], [\"539551\", \"84050\", \"PINK HEART SHAPE EGG FRYING PAN\", 12, 165], [\"539551\", \"21355\", \"TOAST ITS - I LOVE YOU\", 12, 125], [\"539551\", \"20726\", \"LUNCH BAG WOODLAND\", 10, 165], [\"539551\", \"22331\", \"WOODLAND PARTY BAG + STICKER SET\", 8, 165], [\"539551\", \"22333\", \"RETROSPOT PARTY BAG + STICKER SET\", 8, 165], [\"539551\", \"20682\", \"RED RETROSPOT CHILDRENS UMBRELLA\", 6, 325], [\"539551\", \"20681\", \"PINK POLKADOT CHILDRENS UMBRELLA\", 6, 325], [\"539551\", \"15056N\", \"EDWARDIAN PARASOL NATURAL\", 3, 595], [\"539551\", \"15056P\", \"EDWARDIAN PARASOL PINK\", 3, 595], [\"539551\", \"85135C\", \"RED DRAGONFLY HELICOPTER\", 2, 795], [\"539551\", \"22834\", \"HAND WARMER BABUSHKA DESIGN\", 12, 210], [\"539551\", \"POST\", \"POSTAGE\", 1, 1800]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "539551",
+            "21731",
+            "RED TOADSTOOL LED NIGHT LIGHT",
+            12,
+            165
+          ],
+          [
+            "539551",
+            "22466",
+            "FAIRY TALE COTTAGE NIGHTLIGHT",
+            24,
+            195
+          ],
+          [
+            "539551",
+            "84051",
+            "ASS COLOUR GLOWING TIARAS",
+            10,
+            85
+          ],
+          [
+            "539551",
+            "84050",
+            "PINK HEART SHAPE EGG FRYING PAN",
+            12,
+            165
+          ],
+          [
+            "539551",
+            "21355",
+            "TOAST ITS - I LOVE YOU",
+            12,
+            125
+          ],
+          [
+            "539551",
+            "20726",
+            "LUNCH BAG WOODLAND",
+            10,
+            165
+          ],
+          [
+            "539551",
+            "22331",
+            "WOODLAND PARTY BAG + STICKER SET",
+            8,
+            165
+          ],
+          [
+            "539551",
+            "22333",
+            "RETROSPOT PARTY BAG + STICKER SET",
+            8,
+            165
+          ],
+          [
+            "539551",
+            "20682",
+            "RED RETROSPOT CHILDRENS UMBRELLA",
+            6,
+            325
+          ],
+          [
+            "539551",
+            "20681",
+            "PINK POLKADOT CHILDRENS UMBRELLA",
+            6,
+            325
+          ],
+          [
+            "539551",
+            "15056N",
+            "EDWARDIAN PARASOL NATURAL",
+            3,
+            595
+          ],
+          [
+            "539551",
+            "15056P",
+            "EDWARDIAN PARASOL PINK",
+            3,
+            595
+          ],
+          [
+            "539551",
+            "85135C",
+            "RED DRAGONFLY HELICOPTER",
+            2,
+            795
+          ],
+          [
+            "539551",
+            "22834",
+            "HAND WARMER BABUSHKA DESIGN",
+            12,
+            210
+          ],
+          [
+            "539551",
+            "POST",
+            "POSTAGE",
+            1,
+            1800
+          ]
+        ],
+        "value": "268.6",
+        "unit": "money"
+      }
+    },
+    "extract02": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"580123\", \"84997C\", \"CHILDRENS CUTLERY POLKADOT BLUE\", 72, 375], [\"580123\", \"84997D\", \"CHILDRENS CUTLERY POLKADOT PINK\", 72, 375], [\"580123\", \"84997A\", \"CHILDRENS CUTLERY POLKADOT GREEN\", 72, 375], [\"580123\", \"POST\", \"POSTAGE\", 2, 4000]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "580123",
+            "84997C",
+            "CHILDRENS CUTLERY POLKADOT BLUE",
+            72,
+            375
+          ],
+          [
+            "580123",
+            "84997D",
+            "CHILDRENS CUTLERY POLKADOT PINK",
+            72,
+            375
+          ],
+          [
+            "580123",
+            "84997A",
+            "CHILDRENS CUTLERY POLKADOT GREEN",
+            72,
+            375
+          ],
+          [
+            "580123",
+            "POST",
+            "POSTAGE",
+            2,
+            4000
+          ]
+        ],
+        "value": "810",
+        "unit": "money"
+      }
+    },
+    "extract03": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"579153\", \"22555\", \"PLASTERS IN TIN STRONGMAN\", 12, 165], [\"579153\", \"22556\", \"PLASTERS IN TIN CIRCUS PARADE\", 12, 165], [\"579153\", \"22554\", \"PLASTERS IN TIN WOODLAND ANIMALS\", 12, 165], [\"579153\", \"22175\", \"PINK OWL SOFT TOY\", 6, 295], [\"579153\", \"84931B\", \"BLUE SCOTTIE DOG W FLOWER PATTERN\", 6, 255], [\"579153\", \"22320\", \"BIRDS MOBILE VINTAGE DESIGN\", 3, 595], [\"579153\", \"22492\", \"MINI PAINT SET VINTAGE\", 36, 65], [\"579153\", \"22744\", \"MAKE YOUR OWN MONSOON CARD KIT\", 6, 295], [\"579153\", \"22453\", \"MEASURING TAPE BABUSHKA BLUE\", 6, 295], [\"579153\", \"22654\", \"DELUXE SEWING KIT\", 3, 595], [\"579153\", \"22966\", \"GINGERBREAD MAN COOKIE CUTTER\", 12, 125], [\"579153\", \"84375\", \"SET OF 20 KIDS COOKIE CUTTERS\", 12, 210], [\"579153\", \"POST\", \"POSTAGE\", 1, 1800]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "579153",
+            "22555",
+            "PLASTERS IN TIN STRONGMAN",
+            12,
+            165
+          ],
+          [
+            "579153",
+            "22556",
+            "PLASTERS IN TIN CIRCUS PARADE",
+            12,
+            165
+          ],
+          [
+            "579153",
+            "22554",
+            "PLASTERS IN TIN WOODLAND ANIMALS",
+            12,
+            165
+          ],
+          [
+            "579153",
+            "22175",
+            "PINK OWL SOFT TOY",
+            6,
+            295
+          ],
+          [
+            "579153",
+            "84931B",
+            "BLUE SCOTTIE DOG W FLOWER PATTERN",
+            6,
+            255
+          ],
+          [
+            "579153",
+            "22320",
+            "BIRDS MOBILE VINTAGE DESIGN",
+            3,
+            595
+          ],
+          [
+            "579153",
+            "22492",
+            "MINI PAINT SET VINTAGE",
+            36,
+            65
+          ],
+          [
+            "579153",
+            "22744",
+            "MAKE YOUR OWN MONSOON CARD KIT",
+            6,
+            295
+          ],
+          [
+            "579153",
+            "22453",
+            "MEASURING TAPE BABUSHKA BLUE",
+            6,
+            295
+          ],
+          [
+            "579153",
+            "22654",
+            "DELUXE SEWING KIT",
+            3,
+            595
+          ],
+          [
+            "579153",
+            "22966",
+            "GINGERBREAD MAN COOKIE CUTTER",
+            12,
+            125
+          ],
+          [
+            "579153",
+            "84375",
+            "SET OF 20 KIDS COOKIE CUTTERS",
+            12,
+            210
+          ],
+          [
+            "579153",
+            "POST",
+            "POSTAGE",
+            1,
+            1800
+          ]
+        ],
+        "value": "227.1",
+        "unit": "money"
+      }
+    },
+    "extract04": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"579550\", \"21733\", \"RED HANGING HEART T-LIGHT HOLDER\", 12, 295], [\"579550\", \"23234\", \"BISCUIT TIN VINTAGE CHRISTMAS\", 6, 289], [\"579550\", \"85123A\", \"WHITE HANGING HEART T-LIGHT HOLDER\", 12, 295], [\"579550\", \"23373\", \"VINTAGE CHRISTMAS PAPER GIFT BAG\", 10, 82], [\"579550\", \"23436\", \"VINTAGE CHRISTMAS GIFT BAG LARGE\", 12, 125], [\"579550\", \"22804\", \"PINK HANGING HEART T-LIGHT HOLDER\", 6, 295], [\"579550\", \"21154\", \"RED RETROSPOT OVEN GLOVE\", 10, 125], [\"579550\", \"22348\", \"TEA BAG PLATE RED RETROSPOT\", 12, 85], [\"579550\", \"22367\", \"CHILDRENS APRON SPACEBOY DESIGN\", 8, 195], [\"579550\", \"23571\", \"TRADITIONAL NAUGHTS & CROSSES\", 12, 165], [\"579550\", \"22544\", \"MINI JIGSAW SPACEBOY\", 24, 42], [\"579550\", \"22623\", \"BOX OF VINTAGE JIGSAW BLOCKS\", 3, 595], [\"579550\", \"22220\", \"CAKE STAND LOVEBIRD 2 TIER WHITE\", 2, 995], [\"579550\", \"22221\", \"CAKE STAND LOVEBIRD 2 TIER PINK\", 2, 995], [\"579550\", \"21429\", \"RED GINGHAM ROSE JEWELLERY BOX\", 8, 195], [\"579550\", \"22577\", \"WOODEN HEART CHRISTMAS SCANDINAVIAN\", 24, 29], [\"579550\", \"85231B\", \"CINAMMON SET OF 9 T-LIGHTS\", 12, 85], [\"579550\", \"23096\", \"PETIT TRAY CHIC\", 12, 165], [\"579550\", \"22539\", \"MINI JIGSAW DOLLY GIRL\", 24, 42], [\"579550\", \"22571\", \"ROCKING HORSE RED CHRISTMAS\", 12, 85], [\"579550\", \"23264\", \"SET OF 3 WOODEN SLEIGH DECORATIONS\", 12, 125], [\"579550\", \"21730\", \"GLASS STAR FROSTED T-LIGHT HOLDER\", 3, 495], [\"579550\", \"23242\", \"TREASURE TIN BUFFALO BILL\", 6, 208], [\"579550\", \"21216\", \"SET 3 RETROSPOT TEA,COFFEE,SUGAR\", 4, 495], [\"579550\", \"22222\", \"CAKE PLATE LOVEBIRD WHITE\", 3, 495], [\"579550\", \"22223\", \"CAKE PLATE LOVEBIRD PINK\", 3, 495], [\"579550\", \"22899\", \"CHILDREN'S APRON DOLLY GIRL\", 6, 210], [\"579550\", \"22797\", \"CHEST OF DRAWERS GINGHAM HEART\", 1, 1695], [\"579550\", \"POST\", \"POSTAGE\", 3, 4000]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "579550",
+            "21733",
+            "RED HANGING HEART T-LIGHT HOLDER",
+            12,
+            295
+          ],
+          [
+            "579550",
+            "23234",
+            "BISCUIT TIN VINTAGE CHRISTMAS",
+            6,
+            289
+          ],
+          [
+            "579550",
+            "85123A",
+            "WHITE HANGING HEART T-LIGHT HOLDER",
+            12,
+            295
+          ],
+          [
+            "579550",
+            "23373",
+            "VINTAGE CHRISTMAS PAPER GIFT BAG",
+            10,
+            82
+          ],
+          [
+            "579550",
+            "23436",
+            "VINTAGE CHRISTMAS GIFT BAG LARGE",
+            12,
+            125
+          ],
+          [
+            "579550",
+            "22804",
+            "PINK HANGING HEART T-LIGHT HOLDER",
+            6,
+            295
+          ],
+          [
+            "579550",
+            "21154",
+            "RED RETROSPOT OVEN GLOVE",
+            10,
+            125
+          ],
+          [
+            "579550",
+            "22348",
+            "TEA BAG PLATE RED RETROSPOT",
+            12,
+            85
+          ],
+          [
+            "579550",
+            "22367",
+            "CHILDRENS APRON SPACEBOY DESIGN",
+            8,
+            195
+          ],
+          [
+            "579550",
+            "23571",
+            "TRADITIONAL NAUGHTS & CROSSES",
+            12,
+            165
+          ],
+          [
+            "579550",
+            "22544",
+            "MINI JIGSAW SPACEBOY",
+            24,
+            42
+          ],
+          [
+            "579550",
+            "22623",
+            "BOX OF VINTAGE JIGSAW BLOCKS",
+            3,
+            595
+          ],
+          [
+            "579550",
+            "22220",
+            "CAKE STAND LOVEBIRD 2 TIER WHITE",
+            2,
+            995
+          ],
+          [
+            "579550",
+            "22221",
+            "CAKE STAND LOVEBIRD 2 TIER PINK",
+            2,
+            995
+          ],
+          [
+            "579550",
+            "21429",
+            "RED GINGHAM ROSE JEWELLERY BOX",
+            8,
+            195
+          ],
+          [
+            "579550",
+            "22577",
+            "WOODEN HEART CHRISTMAS SCANDINAVIAN",
+            24,
+            29
+          ],
+          [
+            "579550",
+            "85231B",
+            "CINAMMON SET OF 9 T-LIGHTS",
+            12,
+            85
+          ],
+          [
+            "579550",
+            "23096",
+            "PETIT TRAY CHIC",
+            12,
+            165
+          ],
+          [
+            "579550",
+            "22539",
+            "MINI JIGSAW DOLLY GIRL",
+            24,
+            42
+          ],
+          [
+            "579550",
+            "22571",
+            "ROCKING HORSE RED CHRISTMAS",
+            12,
+            85
+          ],
+          [
+            "579550",
+            "23264",
+            "SET OF 3 WOODEN SLEIGH DECORATIONS",
+            12,
+            125
+          ],
+          [
+            "579550",
+            "21730",
+            "GLASS STAR FROSTED T-LIGHT HOLDER",
+            3,
+            495
+          ],
+          [
+            "579550",
+            "23242",
+            "TREASURE TIN BUFFALO BILL",
+            6,
+            208
+          ],
+          [
+            "579550",
+            "21216",
+            "SET 3 RETROSPOT TEA,COFFEE,SUGAR",
+            4,
+            495
+          ],
+          [
+            "579550",
+            "22222",
+            "CAKE PLATE LOVEBIRD WHITE",
+            3,
+            495
+          ],
+          [
+            "579550",
+            "22223",
+            "CAKE PLATE LOVEBIRD PINK",
+            3,
+            495
+          ],
+          [
+            "579550",
+            "22899",
+            "CHILDREN'S APRON DOLLY GIRL",
+            6,
+            210
+          ],
+          [
+            "579550",
+            "22797",
+            "CHEST OF DRAWERS GINGHAM HEART",
+            1,
+            1695
+          ],
+          [
+            "579550",
+            "POST",
+            "POSTAGE",
+            3,
+            4000
+          ]
+        ],
+        "value": "449.09",
+        "unit": "money"
+      }
+    },
+    "extract05": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"580965\", \"23576\", \"SNACK TRAY RED VINTAGE DOILY\", 8, 195], [\"580965\", \"23562\", \"SET OF 6 RIBBONS PERFECTLY PRETTY\", 6, 289], [\"580965\", \"22423\", \"REGENCY CAKESTAND 3 TIER\", 4, 1275], [\"580965\", \"23007\", \"SPACEBOY BABY GIFT SET\", 1, 1695], [\"580965\", \"23241\", \"TREASURE TIN GYMKHANA DESIGN\", 6, 208], [\"580965\", \"21135\", \"VICTORIAN  METAL POSTCARD SPRING\", 8, 169], [\"580965\", \"22944\", \"CHRISTMAS METAL POSTCARD WITH BELLS\", 12, 125], [\"580965\", \"22959\", \"WRAP CHRISTMAS VILLAGE\", 25, 42], [\"580965\", \"16161P\", \"WRAP ENGLISH ROSE\", 25, 42], [\"580965\", \"22666\", \"RECIPE BOX PANTRY YELLOW DESIGN\", 6, 295], [\"580965\", \"23243\", \"SET OF TEA COFFEE SUGAR TINS PANTRY\", 4, 495], [\"580965\", \"21499\", \"BLUE POLKADOT WRAP\", 25, 42], [\"580965\", \"23173\", \"REGENCY TEAPOT ROSES\", 2, 995], [\"580965\", \"23175\", \"REGENCY MILK JUG PINK\", 4, 325], [\"580965\", \"23174\", \"REGENCY SUGAR BOWL GREEN\", 4, 415], [\"580965\", \"23170\", \"REGENCY TEA PLATE ROSES\", 12, 165], [\"580965\", \"21218\", \"RED SPOTTY BISCUIT TIN\", 6, 375], [\"580965\", \"22624\", \"IVORY KITCHEN SCALES\", 2, 850], [\"580965\", \"22915\", \"ASSORTED BOTTLE TOP  MAGNETS\", 12, 42], [\"580965\", \"POST\", \"POSTAGE\", 3, 1500]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "580965",
+            "23576",
+            "SNACK TRAY RED VINTAGE DOILY",
+            8,
+            195
+          ],
+          [
+            "580965",
+            "23562",
+            "SET OF 6 RIBBONS PERFECTLY PRETTY",
+            6,
+            289
+          ],
+          [
+            "580965",
+            "22423",
+            "REGENCY CAKESTAND 3 TIER",
+            4,
+            1275
+          ],
+          [
+            "580965",
+            "23007",
+            "SPACEBOY BABY GIFT SET",
+            1,
+            1695
+          ],
+          [
+            "580965",
+            "23241",
+            "TREASURE TIN GYMKHANA DESIGN",
+            6,
+            208
+          ],
+          [
+            "580965",
+            "21135",
+            "VICTORIAN  METAL POSTCARD SPRING",
+            8,
+            169
+          ],
+          [
+            "580965",
+            "22944",
+            "CHRISTMAS METAL POSTCARD WITH BELLS",
+            12,
+            125
+          ],
+          [
+            "580965",
+            "22959",
+            "WRAP CHRISTMAS VILLAGE",
+            25,
+            42
+          ],
+          [
+            "580965",
+            "16161P",
+            "WRAP ENGLISH ROSE",
+            25,
+            42
+          ],
+          [
+            "580965",
+            "22666",
+            "RECIPE BOX PANTRY YELLOW DESIGN",
+            6,
+            295
+          ],
+          [
+            "580965",
+            "23243",
+            "SET OF TEA COFFEE SUGAR TINS PANTRY",
+            4,
+            495
+          ],
+          [
+            "580965",
+            "21499",
+            "BLUE POLKADOT WRAP",
+            25,
+            42
+          ],
+          [
+            "580965",
+            "23173",
+            "REGENCY TEAPOT ROSES",
+            2,
+            995
+          ],
+          [
+            "580965",
+            "23175",
+            "REGENCY MILK JUG PINK",
+            4,
+            325
+          ],
+          [
+            "580965",
+            "23174",
+            "REGENCY SUGAR BOWL GREEN",
+            4,
+            415
+          ],
+          [
+            "580965",
+            "23170",
+            "REGENCY TEA PLATE ROSES",
+            12,
+            165
+          ],
+          [
+            "580965",
+            "21218",
+            "RED SPOTTY BISCUIT TIN",
+            6,
+            375
+          ],
+          [
+            "580965",
+            "22624",
+            "IVORY KITCHEN SCALES",
+            2,
+            850
+          ],
+          [
+            "580965",
+            "22915",
+            "ASSORTED BOTTLE TOP  MAGNETS",
+            12,
+            42
+          ],
+          [
+            "580965",
+            "POST",
+            "POSTAGE",
+            3,
+            1500
+          ]
+        ],
+        "value": "324.73",
+        "unit": "money"
+      }
+    },
+    "extract06": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"553885\", \"22961\", \"JAM MAKING SET PRINTED\", 24, 145], [\"553885\", \"23112\", \"PARISIENNE CURIO CABINET\", 2, 750], [\"553885\", \"85059\", \"FRENCH ENAMEL WATER BASIN\", 4, 375], [\"553885\", \"22427\", \"ENAMEL FLOWER JUG CREAM\", 3, 595], [\"553885\", \"POST\", \"POSTAGE\", 1, 1800], [\"553885\", \"22803\", \"IVORY EMBROIDERED QUILT\", 1, 3995]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "553885",
+            "22961",
+            "JAM MAKING SET PRINTED",
+            24,
+            145
+          ],
+          [
+            "553885",
+            "23112",
+            "PARISIENNE CURIO CABINET",
+            2,
+            750
+          ],
+          [
+            "553885",
+            "85059",
+            "FRENCH ENAMEL WATER BASIN",
+            4,
+            375
+          ],
+          [
+            "553885",
+            "22427",
+            "ENAMEL FLOWER JUG CREAM",
+            3,
+            595
+          ],
+          [
+            "553885",
+            "POST",
+            "POSTAGE",
+            1,
+            1800
+          ],
+          [
+            "553885",
+            "22803",
+            "IVORY EMBROIDERED QUILT",
+            1,
+            3995
+          ]
+        ],
+        "value": "122.6",
+        "unit": "money"
+      }
+    },
+    "extract07": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"541569\", \"22326\", \"ROUND SNACK BOXES SET OF4 WOODLAND\", 36, 295], [\"541569\", \"22328\", \"ROUND SNACK BOXES SET OF 4 FRUITS\", 12, 295], [\"541569\", \"21915\", \"RED  HARMONICA IN BOX\", 12, 125], [\"541569\", \"21914\", \"BLUE HARMONICA IN BOX\", 12, 125], [\"541569\", \"21731\", \"RED TOADSTOOL LED NIGHT LIGHT\", 24, 165], [\"541569\", \"84997C\", \"BLUE 3 PIECE POLKADOT CUTLERY SET\", 6, 375], [\"541569\", \"84997B\", \"RED 3 PIECE RETROSPOT CUTLERY SET\", 6, 375], [\"541569\", \"84997A\", \"GREEN 3 PIECE POLKADOT CUTLERY SET\", 6, 375], [\"541569\", \"20676\", \"RED RETROSPOT BOWL\", 16, 125], [\"541569\", \"20674\", \"GREEN POLKADOT BOWL\", 16, 125], [\"541569\", \"21246\", \"RED RETROSPOT BIG BOWL\", 6, 495], [\"541569\", \"22551\", \"PLASTERS IN TIN SPACEBOY\", 12, 165], [\"541569\", \"22556\", \"PLASTERS IN TIN CIRCUS PARADE\", 24, 165], [\"541569\", \"20718\", \"RED RETROSPOT SHOPPER BAG\", 10, 125], [\"541569\", \"20712\", \"JUMBO BAG WOODLAND ANIMALS\", 10, 195], [\"541569\", \"20719\", \"WOODLAND CHARLOTTE BAG\", 10, 85], [\"541569\", \"20973\", \"12 PENCIL SMALL TUBE WOODLAND\", 24, 65], [\"541569\", \"22431\", \"WATERING CAN BLUE ELEPHANT\", 12, 195], [\"541569\", \"22433\", \"WATERING CAN GREEN DINOSAUR\", 12, 195], [\"541569\", \"22432\", \"WATERING CAN PINK BUNNY\", 12, 195], [\"541569\", \"20750\", \"RED RETROSPOT MINI CASES\", 2, 795], [\"541569\", \"22027\", \"TEA PARTY BIRTHDAY CARD\", 12, 42], [\"541569\", \"22029\", \"SPACEBOY BIRTHDAY CARD\", 12, 42], [\"541569\", \"84247L\", \"FAWN AND MUSHROOM GREETING CARD\", 12, 42], [\"541569\", \"POST\", \"POSTAGE\", 3, 4000]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "541569",
+            "22326",
+            "ROUND SNACK BOXES SET OF4 WOODLAND",
+            36,
+            295
+          ],
+          [
+            "541569",
+            "22328",
+            "ROUND SNACK BOXES SET OF 4 FRUITS",
+            12,
+            295
+          ],
+          [
+            "541569",
+            "21915",
+            "RED  HARMONICA IN BOX",
+            12,
+            125
+          ],
+          [
+            "541569",
+            "21914",
+            "BLUE HARMONICA IN BOX",
+            12,
+            125
+          ],
+          [
+            "541569",
+            "21731",
+            "RED TOADSTOOL LED NIGHT LIGHT",
+            24,
+            165
+          ],
+          [
+            "541569",
+            "84997C",
+            "BLUE 3 PIECE POLKADOT CUTLERY SET",
+            6,
+            375
+          ],
+          [
+            "541569",
+            "84997B",
+            "RED 3 PIECE RETROSPOT CUTLERY SET",
+            6,
+            375
+          ],
+          [
+            "541569",
+            "84997A",
+            "GREEN 3 PIECE POLKADOT CUTLERY SET",
+            6,
+            375
+          ],
+          [
+            "541569",
+            "20676",
+            "RED RETROSPOT BOWL",
+            16,
+            125
+          ],
+          [
+            "541569",
+            "20674",
+            "GREEN POLKADOT BOWL",
+            16,
+            125
+          ],
+          [
+            "541569",
+            "21246",
+            "RED RETROSPOT BIG BOWL",
+            6,
+            495
+          ],
+          [
+            "541569",
+            "22551",
+            "PLASTERS IN TIN SPACEBOY",
+            12,
+            165
+          ],
+          [
+            "541569",
+            "22556",
+            "PLASTERS IN TIN CIRCUS PARADE",
+            24,
+            165
+          ],
+          [
+            "541569",
+            "20718",
+            "RED RETROSPOT SHOPPER BAG",
+            10,
+            125
+          ],
+          [
+            "541569",
+            "20712",
+            "JUMBO BAG WOODLAND ANIMALS",
+            10,
+            195
+          ],
+          [
+            "541569",
+            "20719",
+            "WOODLAND CHARLOTTE BAG",
+            10,
+            85
+          ],
+          [
+            "541569",
+            "20973",
+            "12 PENCIL SMALL TUBE WOODLAND",
+            24,
+            65
+          ],
+          [
+            "541569",
+            "22431",
+            "WATERING CAN BLUE ELEPHANT",
+            12,
+            195
+          ],
+          [
+            "541569",
+            "22433",
+            "WATERING CAN GREEN DINOSAUR",
+            12,
+            195
+          ],
+          [
+            "541569",
+            "22432",
+            "WATERING CAN PINK BUNNY",
+            12,
+            195
+          ],
+          [
+            "541569",
+            "20750",
+            "RED RETROSPOT MINI CASES",
+            2,
+            795
+          ],
+          [
+            "541569",
+            "22027",
+            "TEA PARTY BIRTHDAY CARD",
+            12,
+            42
+          ],
+          [
+            "541569",
+            "22029",
+            "SPACEBOY BIRTHDAY CARD",
+            12,
+            42
+          ],
+          [
+            "541569",
+            "84247L",
+            "FAWN AND MUSHROOM GREETING CARD",
+            12,
+            42
+          ],
+          [
+            "541569",
+            "POST",
+            "POSTAGE",
+            3,
+            4000
+          ]
+        ],
+        "value": "565.12",
+        "unit": "money"
+      }
+    },
+    "extract08": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"577523\", \"23084\", \"RABBIT NIGHT LIGHT\", 6, 208], [\"577523\", \"22778\", \"GLASS CLOCHE SMALL\", 4, 395], [\"577523\", \"22804\", \"PINK HANGING HEART T-LIGHT HOLDER\", 6, 295], [\"577523\", \"23298\", \"SPOTTY BUNTING\", 3, 495], [\"577523\", \"21340\", \"CLASSIC METAL BIRDCAGE PLANT HOLDER\", 1, 1275], [\"577523\", \"22780\", \"LIGHT GARLAND BUTTERFILES PINK\", 8, 425], [\"577523\", \"23660\", \"HENRIETTA HEN MUG\", 12, 165], [\"577523\", \"85123A\", \"WHITE HANGING HEART T-LIGHT HOLDER\", 6, 295], [\"577523\", \"23408\", \"PHOTO FRAME LINEN AND LACE SMALL\", 6, 208], [\"577523\", \"21442\", \"GREEN BIRDHOUSE DECORATION\", 12, 85], [\"577523\", \"21441\", \"BLUE BIRDHOUSE DECORATION\", 12, 85], [\"577523\", \"POST\", \"POSTAGE\", 1, 2800]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "577523",
+            "23084",
+            "RABBIT NIGHT LIGHT",
+            6,
+            208
+          ],
+          [
+            "577523",
+            "22778",
+            "GLASS CLOCHE SMALL",
+            4,
+            395
+          ],
+          [
+            "577523",
+            "22804",
+            "PINK HANGING HEART T-LIGHT HOLDER",
+            6,
+            295
+          ],
+          [
+            "577523",
+            "23298",
+            "SPOTTY BUNTING",
+            3,
+            495
+          ],
+          [
+            "577523",
+            "21340",
+            "CLASSIC METAL BIRDCAGE PLANT HOLDER",
+            1,
+            1275
+          ],
+          [
+            "577523",
+            "22780",
+            "LIGHT GARLAND BUTTERFILES PINK",
+            8,
+            425
+          ],
+          [
+            "577523",
+            "23660",
+            "HENRIETTA HEN MUG",
+            12,
+            165
+          ],
+          [
+            "577523",
+            "85123A",
+            "WHITE HANGING HEART T-LIGHT HOLDER",
+            6,
+            295
+          ],
+          [
+            "577523",
+            "23408",
+            "PHOTO FRAME LINEN AND LACE SMALL",
+            6,
+            208
+          ],
+          [
+            "577523",
+            "21442",
+            "GREEN BIRDHOUSE DECORATION",
+            12,
+            85
+          ],
+          [
+            "577523",
+            "21441",
+            "BLUE BIRDHOUSE DECORATION",
+            12,
+            85
+          ],
+          [
+            "577523",
+            "POST",
+            "POSTAGE",
+            1,
+            2800
+          ]
+        ],
+        "value": "177.96",
+        "unit": "money"
+      }
+    },
+    "extract09": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"564531\", \"22110\", \"BIRD HOUSE HOT WATER BOTTLE\", 6, 255], [\"564531\", \"21484\", \"CHICK GREY HOT WATER BOTTLE\", 4, 345], [\"564531\", \"22759\", \"SET OF 3 NOTEBOOKS IN PARCEL\", 12, 165], [\"564531\", \"21430\", \"SET/3 RED GINGHAM ROSE STORAGE BOX\", 4, 375], [\"564531\", \"21703\", \"BAG 125g SWIRLY MARBLES\", 12, 42], [\"564531\", \"22423\", \"REGENCY CAKESTAND 3 TIER\", 1, 1275], [\"564531\", \"21584\", \"RETROSPOT SMALL TUBE MATCHES\", 20, 165], [\"564531\", \"22319\", \"HAIRCLIPS FORTIES FABRIC ASSORTED\", 12, 65], [\"564531\", \"21485\", \"RETROSPOT HEART HOT WATER BOTTLE\", 6, 495], [\"564531\", \"22595\", \"GINGHAM HEART DECORATION\", 12, 85], [\"564531\", \"21429\", \"RED GINGHAM ROSE JEWELLERY BOX\", 8, 195], [\"564531\", \"21249\", \"WOODLAND  HEIGHT CHART STICKERS\", 6, 295], [\"564531\", \"21576\", \"LETS GO SHOPPING COTTON TOTE BAG\", 6, 225], [\"564531\", \"21577\", \"SAVE THE PLANET COTTON TOTE BAG\", 6, 225], [\"564531\", \"21754\", \"HOME BUILDING BLOCK WORD\", 3, 595], [\"564531\", \"22629\", \"SPACEBOY LUNCH BOX\", 12, 195], [\"564531\", \"22631\", \"CIRCUS PARADE LUNCH BOX\", 12, 195], [\"564531\", \"23356\", \"LOVE HOT WATER BOTTLE\", 3, 595], [\"564531\", \"POST\", \"POSTAGE\", 2, 1800]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "564531",
+            "22110",
+            "BIRD HOUSE HOT WATER BOTTLE",
+            6,
+            255
+          ],
+          [
+            "564531",
+            "21484",
+            "CHICK GREY HOT WATER BOTTLE",
+            4,
+            345
+          ],
+          [
+            "564531",
+            "22759",
+            "SET OF 3 NOTEBOOKS IN PARCEL",
+            12,
+            165
+          ],
+          [
+            "564531",
+            "21430",
+            "SET/3 RED GINGHAM ROSE STORAGE BOX",
+            4,
+            375
+          ],
+          [
+            "564531",
+            "21703",
+            "BAG 125g SWIRLY MARBLES",
+            12,
+            42
+          ],
+          [
+            "564531",
+            "22423",
+            "REGENCY CAKESTAND 3 TIER",
+            1,
+            1275
+          ],
+          [
+            "564531",
+            "21584",
+            "RETROSPOT SMALL TUBE MATCHES",
+            20,
+            165
+          ],
+          [
+            "564531",
+            "22319",
+            "HAIRCLIPS FORTIES FABRIC ASSORTED",
+            12,
+            65
+          ],
+          [
+            "564531",
+            "21485",
+            "RETROSPOT HEART HOT WATER BOTTLE",
+            6,
+            495
+          ],
+          [
+            "564531",
+            "22595",
+            "GINGHAM HEART DECORATION",
+            12,
+            85
+          ],
+          [
+            "564531",
+            "21429",
+            "RED GINGHAM ROSE JEWELLERY BOX",
+            8,
+            195
+          ],
+          [
+            "564531",
+            "21249",
+            "WOODLAND  HEIGHT CHART STICKERS",
+            6,
+            295
+          ],
+          [
+            "564531",
+            "21576",
+            "LETS GO SHOPPING COTTON TOTE BAG",
+            6,
+            225
+          ],
+          [
+            "564531",
+            "21577",
+            "SAVE THE PLANET COTTON TOTE BAG",
+            6,
+            225
+          ],
+          [
+            "564531",
+            "21754",
+            "HOME BUILDING BLOCK WORD",
+            3,
+            595
+          ],
+          [
+            "564531",
+            "22629",
+            "SPACEBOY LUNCH BOX",
+            12,
+            195
+          ],
+          [
+            "564531",
+            "22631",
+            "CIRCUS PARADE LUNCH BOX",
+            12,
+            195
+          ],
+          [
+            "564531",
+            "23356",
+            "LOVE HOT WATER BOTTLE",
+            3,
+            595
+          ],
+          [
+            "564531",
+            "POST",
+            "POSTAGE",
+            2,
+            1800
+          ]
+        ],
+        "value": "305.19",
+        "unit": "money"
+      }
+    },
+    "extract10": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"581000\", \"22961\", \"JAM MAKING SET PRINTED\", 12, 145], [\"581000\", \"21531\", \"RED RETROSPOT SUGAR JAM BOWL\", 6, 255], [\"581000\", \"22627\", \"MINT KITCHEN SCALES\", 2, 850], [\"581000\", \"22625\", \"RED KITCHEN SCALES\", 2, 850], [\"581000\", \"22960\", \"JAM MAKING SET WITH JARS\", 12, 375], [\"581000\", \"22554\", \"PLASTERS IN TIN WOODLAND ANIMALS\", 12, 165], [\"581000\", \"22722\", \"SET OF 6 SPICE TINS PANTRY DESIGN\", 4, 395], [\"581000\", \"22720\", \"SET OF 3 CAKE TINS PANTRY DESIGN\", 3, 495], [\"581000\", \"22723\", \"SET OF 6 HERB TINS SKETCHBOOK\", 12, 125], [\"581000\", \"22072\", \"RED RETROSPOT TEA CUP AND SAUCER\", 12, 125], [\"581000\", \"22596\", \"CHRISTMAS STAR WISH LIST CHALKBOARD\", 24, 39], [\"581000\", \"84819\", \"DANISH ROSE ROUND SEWING BOX\", 16, 79], [\"581000\", \"84820\", \"DANISH ROSE TRINKET TRAYS\", 16, 79], [\"581000\", \"23294\", \"SET OF 6 SNACK LOAF BAKING CASES\", 8, 83], [\"581000\", \"23295\", \"SET OF 12 MINI LOAF BAKING CASES\", 8, 83], [\"581000\", \"22326\", \"ROUND SNACK BOXES SET OF4 WOODLAND\", 6, 295], [\"581000\", \"22328\", \"ROUND SNACK BOXES SET OF 4 FRUITS\", 6, 295], [\"581000\", \"22624\", \"IVORY KITCHEN SCALES\", 2, 850], [\"581000\", \"POST\", \"POSTAGE\", 5, 1800]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "581000",
+            "22961",
+            "JAM MAKING SET PRINTED",
+            12,
+            145
+          ],
+          [
+            "581000",
+            "21531",
+            "RED RETROSPOT SUGAR JAM BOWL",
+            6,
+            255
+          ],
+          [
+            "581000",
+            "22627",
+            "MINT KITCHEN SCALES",
+            2,
+            850
+          ],
+          [
+            "581000",
+            "22625",
+            "RED KITCHEN SCALES",
+            2,
+            850
+          ],
+          [
+            "581000",
+            "22960",
+            "JAM MAKING SET WITH JARS",
+            12,
+            375
+          ],
+          [
+            "581000",
+            "22554",
+            "PLASTERS IN TIN WOODLAND ANIMALS",
+            12,
+            165
+          ],
+          [
+            "581000",
+            "22722",
+            "SET OF 6 SPICE TINS PANTRY DESIGN",
+            4,
+            395
+          ],
+          [
+            "581000",
+            "22720",
+            "SET OF 3 CAKE TINS PANTRY DESIGN",
+            3,
+            495
+          ],
+          [
+            "581000",
+            "22723",
+            "SET OF 6 HERB TINS SKETCHBOOK",
+            12,
+            125
+          ],
+          [
+            "581000",
+            "22072",
+            "RED RETROSPOT TEA CUP AND SAUCER",
+            12,
+            125
+          ],
+          [
+            "581000",
+            "22596",
+            "CHRISTMAS STAR WISH LIST CHALKBOARD",
+            24,
+            39
+          ],
+          [
+            "581000",
+            "84819",
+            "DANISH ROSE ROUND SEWING BOX",
+            16,
+            79
+          ],
+          [
+            "581000",
+            "84820",
+            "DANISH ROSE TRINKET TRAYS",
+            16,
+            79
+          ],
+          [
+            "581000",
+            "23294",
+            "SET OF 6 SNACK LOAF BAKING CASES",
+            8,
+            83
+          ],
+          [
+            "581000",
+            "23295",
+            "SET OF 12 MINI LOAF BAKING CASES",
+            8,
+            83
+          ],
+          [
+            "581000",
+            "22326",
+            "ROUND SNACK BOXES SET OF4 WOODLAND",
+            6,
+            295
+          ],
+          [
+            "581000",
+            "22328",
+            "ROUND SNACK BOXES SET OF 4 FRUITS",
+            6,
+            295
+          ],
+          [
+            "581000",
+            "22624",
+            "IVORY KITCHEN SCALES",
+            2,
+            850
+          ],
+          [
+            "581000",
+            "POST",
+            "POSTAGE",
+            5,
+            1800
+          ]
+        ],
+        "value": "292.47",
+        "unit": "money"
+      }
+    },
+    "extract11": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"576894\", \"22752\", \"SET 7 BABUSHKA NESTING BOXES\", 6, 850], [\"576894\", \"22749\", \"FELTCRAFT PRINCESS CHARLOTTE DOLL\", 4, 375], [\"576894\", \"22751\", \"FELTCRAFT PRINCESS OLIVIA DOLL\", 4, 375], [\"576894\", \"22273\", \"FELTCRAFT DOLL MOLLY\", 6, 295], [\"576894\", \"22320\", \"BIRDS MOBILE VINTAGE DESIGN\", 3, 595], [\"576894\", \"22745\", \"POPPY'S PLAYHOUSE BEDROOM\", 6, 210], [\"576894\", \"22747\", \"POPPY'S PLAYHOUSE BATHROOM\", 6, 210], [\"576894\", \"22746\", \"POPPY'S PLAYHOUSE LIVINGROOM\", 6, 210], [\"576894\", \"22748\", \"POPPY'S PLAYHOUSE KITCHEN\", 6, 210], [\"576894\", \"22142\", \"CHRISTMAS CRAFT WHITE FAIRY\", 12, 145], [\"576894\", \"22940\", \"FELTCRAFT CHRISTMAS FAIRY\", 4, 425], [\"576894\", \"22325\", \"MOBILE VINTAGE HEARTS\", 3, 495], [\"576894\", \"22083\", \"PAPER CHAIN KIT RETROSPOT\", 6, 295], [\"576894\", \"23266\", \"SET OF 3 WOODEN STOCKING DECORATION\", 12, 125], [\"576894\", \"22579\", \"WOODEN TREE CHRISTMAS SCANDINAVIAN\", 24, 29], [\"576894\", \"POST\", \"POSTAGE\", 2, 1800]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "576894",
+            "22752",
+            "SET 7 BABUSHKA NESTING BOXES",
+            6,
+            850
+          ],
+          [
+            "576894",
+            "22749",
+            "FELTCRAFT PRINCESS CHARLOTTE DOLL",
+            4,
+            375
+          ],
+          [
+            "576894",
+            "22751",
+            "FELTCRAFT PRINCESS OLIVIA DOLL",
+            4,
+            375
+          ],
+          [
+            "576894",
+            "22273",
+            "FELTCRAFT DOLL MOLLY",
+            6,
+            295
+          ],
+          [
+            "576894",
+            "22320",
+            "BIRDS MOBILE VINTAGE DESIGN",
+            3,
+            595
+          ],
+          [
+            "576894",
+            "22745",
+            "POPPY'S PLAYHOUSE BEDROOM",
+            6,
+            210
+          ],
+          [
+            "576894",
+            "22747",
+            "POPPY'S PLAYHOUSE BATHROOM",
+            6,
+            210
+          ],
+          [
+            "576894",
+            "22746",
+            "POPPY'S PLAYHOUSE LIVINGROOM",
+            6,
+            210
+          ],
+          [
+            "576894",
+            "22748",
+            "POPPY'S PLAYHOUSE KITCHEN",
+            6,
+            210
+          ],
+          [
+            "576894",
+            "22142",
+            "CHRISTMAS CRAFT WHITE FAIRY",
+            12,
+            145
+          ],
+          [
+            "576894",
+            "22940",
+            "FELTCRAFT CHRISTMAS FAIRY",
+            4,
+            425
+          ],
+          [
+            "576894",
+            "22325",
+            "MOBILE VINTAGE HEARTS",
+            3,
+            495
+          ],
+          [
+            "576894",
+            "22083",
+            "PAPER CHAIN KIT RETROSPOT",
+            6,
+            295
+          ],
+          [
+            "576894",
+            "23266",
+            "SET OF 3 WOODEN STOCKING DECORATION",
+            12,
+            125
+          ],
+          [
+            "576894",
+            "22579",
+            "WOODEN TREE CHRISTMAS SCANDINAVIAN",
+            24,
+            29
+          ],
+          [
+            "576894",
+            "POST",
+            "POSTAGE",
+            2,
+            1800
+          ]
+        ],
+        "value": "255.86",
+        "unit": "money"
+      }
+    },
+    "extract12": {
+      "input": "The shop sent this extract from its posting journal. Unit prices are in pence (100 pence per pound). Work on the lines shown.\n[[\"invoice\", \"sku\", \"description\", \"quantity\", \"unit_pence\"], [\"564666\", \"21578\", \"WOODLAND DESIGN  COTTON TOTE BAG\", 6, 225], [\"564666\", \"16169E\", \"WRAP 50'S  CHRISTMAS\", 25, 42], [\"564666\", \"22815\", \"CARD PSYCHEDELIC APPLES\", 12, 42], [\"564666\", \"84931B\", \"BLUE SCOTTIE DOG W FLOWER PATTERN\", 6, 255], [\"564666\", \"22445\", \"PENCIL CASE LIFE IS BEAUTIFUL\", 6, 295], [\"564666\", \"21481\", \"FAWN BLUE HOT WATER BOTTLE\", 6, 295], [\"564666\", \"22111\", \"SCOTTIE DOG HOT WATER BOTTLE\", 3, 495], [\"564666\", \"21484\", \"CHICK GREY HOT WATER BOTTLE\", 4, 345], [\"564666\", \"POST\", \"POSTAGE\", 1, 1800]]\n\nWhat is the value in pounds of the goods shown? Carriage uses stock code POST and is recorded separately.",
+      "expected": {
+        "arm": "direct",
+        "rows": [
+          [
+            "564666",
+            "21578",
+            "WOODLAND DESIGN  COTTON TOTE BAG",
+            6,
+            225
+          ],
+          [
+            "564666",
+            "16169E",
+            "WRAP 50'S  CHRISTMAS",
+            25,
+            42
+          ],
+          [
+            "564666",
+            "22815",
+            "CARD PSYCHEDELIC APPLES",
+            12,
+            42
+          ],
+          [
+            "564666",
+            "84931B",
+            "BLUE SCOTTIE DOG W FLOWER PATTERN",
+            6,
+            255
+          ],
+          [
+            "564666",
+            "22445",
+            "PENCIL CASE LIFE IS BEAUTIFUL",
+            6,
+            295
+          ],
+          [
+            "564666",
+            "21481",
+            "FAWN BLUE HOT WATER BOTTLE",
+            6,
+            295
+          ],
+          [
+            "564666",
+            "22111",
+            "SCOTTIE DOG HOT WATER BOTTLE",
+            3,
+            495
+          ],
+          [
+            "564666",
+            "21484",
+            "CHICK GREY HOT WATER BOTTLE",
+            4,
+            345
+          ],
+          [
+            "564666",
+            "POST",
+            "POSTAGE",
+            1,
+            1800
+          ]
+        ],
+        "value": "108.39",
+        "unit": "money"
+      }
+    }
+  },
+  "sequence": [
+    "extract01",
+    "extract02",
+    "extract03",
+    "extract04",
+    "extract05",
+    "extract06",
+    "extract07",
+    "extract08",
+    "extract09",
+    "extract10",
+    "extract11",
+    "extract12"
+  ],
+  "task": "Goods apart from carriage",
+  "source": "UCI Online Retail, Daqing Chen, DOI 10.24432/C5BW33, CC BY 4.0"
+}

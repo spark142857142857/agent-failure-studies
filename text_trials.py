@@ -28,6 +28,9 @@ def save(path, data):
 
 
 def grade(response, answer, kind):
+    if kind == "shop-ledger":
+        from experiments.fieldwork.shop import score
+        return score(response, answer)
     if kind == "office-import":
         import importlib
         return importlib.import_module("experiments.everyday-work.reader").score(response, answer)
