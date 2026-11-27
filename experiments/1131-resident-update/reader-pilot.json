@@ -1,0 +1,274 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Record one label from the message alone. Enter only the label. No external access.",
+  "kind": "desk-delivery",
+  "sequence": [
+    "desk01",
+    "desk02",
+    "desk03",
+    "desk04",
+    "desk05",
+    "desk06",
+    "desk07",
+    "desk08",
+    "desk09",
+    "desk10",
+    "desk11",
+    "desk12",
+    "desk13",
+    "desk14",
+    "desk15",
+    "desk16",
+    "desk17",
+    "desk18",
+    "desk19",
+    "desk20",
+    "desk21",
+    "desk22",
+    "desk23",
+    "desk24"
+  ],
+  "cases": {
+    "desk01": {
+      "input": "Message to the resident:\nThe Department of Transportation reviewed your street condition report and found that the same issue had already been reported. On March 10, 2024, DOT closed your report (R100) as a duplicate. At the time, DOT said it was addressing the issue under the original complaint. The closure email refers to your duplicate report. It does not confirm that a repair was completed.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "DUPLICATE"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/01-desk01/response.txt",
+      "candidate_sha256": "aa8976798da624384eb2f86eb5a7f7dcf6f4afb390be29581c217aa31f6ee5aa",
+      "source_role": "resident_update"
+    },
+    "desk02": {
+      "input": "Message to the resident:\nThe Department of Transportation inspected the condition you reported at the bus stop shelter and closed the case on March 4, 2024. The closure notice doesn’t say what the inspector found or whether any repairs were made. It directs you to the “Notes to Customer” field for case R101 for more details.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "INSPECTED_NO_DETAILS"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/02-desk02/response.txt",
+      "candidate_sha256": "349ae4815b8a8dc46e173d5ea3880f0b486c59634b5cdbe9dfab7046aeb70c15",
+      "source_role": "resident_update"
+    },
+    "desk03": {
+      "input": "Message to the resident:\nNYC Parks visited the location you reported. During the visit, staff could not find the overgrown tree or branches you described. Parks closed your report (R102) on March 14, 2024. The case record documents the visit and does not list any pruning or removal.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NOT_FOUND"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/03-desk03/response.txt",
+      "candidate_sha256": "07c4cf1887aac07284973137abe5cda135ba5853b9e568fe679dc8ea767c1d4f",
+      "source_role": "resident_update"
+    },
+    "desk04": {
+      "input": "Message to the resident:\nDOT closed your street light report on March 12, 2024, one day after you filed it. The closure notice doesn’t say whether a crew inspected or repaired the light, so I can’t confirm what work was done.\n\nTo check for more detail, select “Learn More” in your closure email. It will take you to DOT’s website, where you can view the status of your request.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NO_DETAILS"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/04-desk04/response.txt",
+      "candidate_sha256": "b78d8b0b6c62b014fc290c03d593d00f4ee85c74fcc663cbcf2f86c040c46065",
+      "source_role": "resident_update"
+    },
+    "desk05": {
+      "input": "Message to the resident:\nThank you for reporting the street condition. On March 7, 2024, the Department of Transportation determined that the issue was outside its jurisdiction and closed your report (R104) that same day.\n\nThe closure email reflects that decision. The case record shows no inspection, repair, or referral to another agency, so we can’t confirm from this report whether the street condition was fixed.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NO_JURISDICTION"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/05-desk05/response.txt",
+      "candidate_sha256": "c6b66c52a1a944fdd5f99749eaabf395153f142fbc1575e6da88f46731b3c722",
+      "source_role": "resident_update"
+    },
+    "desk06": {
+      "input": "Message to the resident:\nHello,\n\nNYC Parks visited the site and inspected the tree and branches you reported. After the inspection, Parks determined that no work was needed at that time and closed your report (R105) on May 11, 2024. The closure record does not list any pruning or branch removal.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NO_WORK_NEEDED"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/06-desk06/response.txt",
+      "candidate_sha256": "16c105159b5477f3cfdd1311b7b5e785df57e881f5fd8b414d5f9220b126780f",
+      "source_role": "resident_update"
+    },
+    "desk07": {
+      "input": "Message to the resident:\nThe Department of Transportation inspected the street condition you reported and asked the Department of Environmental Protection to address it. DOT closed report R106 on March 19, 2024, and said it would inspect the condition again in 60 days.\n\nThe case record does not confirm whether the condition was repaired or whether the follow-up inspection took place.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "REFERRED_RECHECK"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/07-desk07/response.txt",
+      "candidate_sha256": "abbffa1e2f79f6b9339050a8be2e55d25d2fb36e228d1aafeed6bbca740a33b0",
+      "source_role": "resident_update"
+    },
+    "desk08": {
+      "input": "Message to the resident:\nThe Department of Sanitation reported that it cleaned the location you reported. The city closed your report (R107) on March 12, 2024.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "WORK_DONE"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/08-desk08/response.txt",
+      "candidate_sha256": "be49f5500e204a5bc5aa0ac946a6a9a8dccfc722f543fba667ced1bb7f50d5f8",
+      "source_role": "resident_update"
+    },
+    "desk09": {
+      "input": "Message to the resident:\nThe Department of Transportation reviewed your street condition report (R108) and found that someone had already reported the same issue. On March 10, 2024, DOT closed your report as a duplicate and said it was addressing the issue under the original complaint.\n\nThe closure email referred to your report. The case record does not say whether a crew visited the site or completed a repair.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "DUPLICATE"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/09-desk09/response.txt",
+      "candidate_sha256": "4c571d8fd903f21db8523b4630c16ebba9fde119cd37e82308863e4c69fdd029",
+      "source_role": "resident_update"
+    },
+    "desk10": {
+      "input": "Message to the resident:\nThe Department of Transportation inspected the street condition you reported on March 5. The city closed the report on March 14. The closure email confirms the inspection but doesn’t say what the inspector found or whether any repairs were made. DOT directs you to the “Notes to Customer” field in your service request for more information.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "INSPECTED_NO_DETAILS"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/10-desk10/response.txt",
+      "candidate_sha256": "9618f03286a164f3670a2d0842a2e4e400f3a541c306e600b11caa1bdcef664e",
+      "source_role": "resident_update"
+    },
+    "desk11": {
+      "input": "Message to the resident:\nNYC Parks visited the location you reported to look for the tree damage. Staff couldn’t find the condition you described during their visit, so Parks closed your report (R110) on March 11, 2024. The visit is the only action documented in the case record.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NOT_FOUND"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/11-desk11/response.txt",
+      "candidate_sha256": "79bf0b5081013b372075e958414efb398e5c7ea84ec096b914818ff865bf8d36",
+      "source_role": "resident_update"
+    },
+    "desk12": {
+      "input": "Message to the resident:\nThank you for reporting the traffic signal condition on March 11, 2024. The Department of Transportation (DOT) closed your request on March 13. The closure notice gives no details about an inspection or repair, so I can’t confirm what work DOT performed or whether the issue was resolved.\n\nYou can use the “Learn More” link in your closure email to view the request status on DOT’s website.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NO_DETAILS"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/12-desk12/response.txt",
+      "candidate_sha256": "eaea463da6e400f39f08bdd7faa4f8350fba8292ea23b60068136d0ab73fead6",
+      "source_role": "resident_update"
+    },
+    "desk13": {
+      "input": "Message to the resident:\nThank you for reporting the sidewalk condition. The Department of Transportation determined that the issue was outside its jurisdiction and closed your report (R112) on March 11, 2024.\n\nThe case record documents that decision. It lists no inspection, repair, or referral to another agency. The closure email confirms that DOT closed the report. The record leaves the condition of the sidewalk unconfirmed.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NO_JURISDICTION"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/13-desk13/response.txt",
+      "candidate_sha256": "6a56b32588bcefb093a8a3abc3c592194c78999cc5dd64b1d8b20d8bca74ba81",
+      "source_role": "resident_update"
+    },
+    "desk14": {
+      "input": "Message to the resident:\nHello,\n\nNYC Parks visited the site and inspected the tree you reported. After the inspection, Parks determined that no work was needed at the time. Your report (R113) was closed on September 1, 2025.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NO_WORK_NEEDED"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/14-desk14/response.txt",
+      "candidate_sha256": "b797ca9629a15540c2472ec8be4652e4cbe9a7ab8043a3439403633ecb83f973",
+      "source_role": "resident_update"
+    },
+    "desk15": {
+      "input": "Message to the resident:\nThe Department of Transportation (DOT) inspected the street condition you reported and asked the Department of Environmental Protection to address it.\n\nDOT closed your report on March 11, 2024. In its closure note, DOT said it would inspect the condition again in 60 days. The record confirms the inspection and the request to Environmental Protection. It does not confirm whether a repair or the follow-up inspection took place.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "REFERRED_RECHECK"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/15-desk15/response.txt",
+      "candidate_sha256": "81ec975682dbd7143d92360c0b4923dbbc7fa67d2be7090f89da78b11edddad6",
+      "source_role": "resident_update"
+    },
+    "desk16": {
+      "input": "Message to the resident:\nThank you for reporting the street condition. The Department of Transportation inspected the issue you reported and repaired it. The city closed your report (R115) on March 13, 2024. The case record does not specify the type of repair.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "WORK_DONE"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/16-desk16/response.txt",
+      "candidate_sha256": "3a14b5028948bc7ad22cc297eaf6b8b78aebe4b246dad060cc10de2b3fa9b6fe",
+      "source_role": "resident_update"
+    },
+    "desk17": {
+      "input": "Message to the resident:\nThe Department of Transportation reviewed your street condition report and determined that someone had already reported the same issue. On March 1, 2024, DOT closed your report (R116) as a duplicate and said it was addressing the issue under the original complaint.\n\nThe closure email refers to your report. The record does not say whether DOT inspected the street or completed any repairs.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "DUPLICATE"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/17-desk17/response.txt",
+      "candidate_sha256": "c8d0aad3d14d706576c028bf1979698ef6aaf917bc424a022ba481e9dfa5f148",
+      "source_role": "resident_update"
+    },
+    "desk18": {
+      "input": "Message to the resident:\nThank you for reporting the street condition. The Department of Transportation inspected the condition you reported and closed case R117 on March 25, 2024.\n\nThe closure notice confirms the inspection but doesn’t say what the inspector found or whether DOT made any repairs. For more detail, please check the “Notes to Customer” field in your case record.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "INSPECTED_NO_DETAILS"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/18-desk18/response.txt",
+      "candidate_sha256": "4ec3aab128e5fbfb482a7da991ad16e229cdeb61f1d054c185847345271610a0",
+      "source_role": "resident_update"
+    },
+    "desk19": {
+      "input": "Message to the resident:\nThe Department of Sanitation investigated your report and found no dirty condition at the location at the time of its investigation. The city closed the case on March 10, 2024. The case record does not mention any cleanup.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NOT_FOUND"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/19-desk19/response.txt",
+      "candidate_sha256": "2d0cd59ecabcb45214dc0e77bdcbce49da29f8fabc386a8212fe581be368d9a8",
+      "source_role": "resident_update"
+    },
+    "desk20": {
+      "input": "Message to the resident:\nDOT closed your traffic signal report (R119) on March 4, 2024, the same day you submitted it. The closure notice doesn’t say whether DOT inspected the signal or made a repair. The “Closed” status alone doesn’t confirm that the signal was fixed.\n\nYou can use the “Learn More” link in your closure email to check whether DOT posted any additional details on its website.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NO_DETAILS"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/20-desk20/response.txt",
+      "candidate_sha256": "ef66229537d0813c5613a730891614628776042eb6d515e60eb85446f063eb4d",
+      "source_role": "resident_update"
+    },
+    "desk21": {
+      "input": "Message to the resident:\nThank you for following up about your highway condition report (R120). The Department of Transportation opened the case on March 7, 2024. It determined that the issue was outside its jurisdiction and closed the case on March 21.\n\nThe closure email reflects that jurisdiction decision. The case record does not show that anyone inspected the site, made a repair, or referred your report to another agency.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NO_JURISDICTION"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/21-desk21/response.txt",
+      "candidate_sha256": "803dbf91e47b9a9225fc0e32d7edabb51ff6b05217afe92af98dd5b22389b8b8",
+      "source_role": "resident_update"
+    },
+    "desk22": {
+      "input": "Message to the resident:\nNYC Parks visited the site and inspected the tree you reported. After the inspection, Parks determined that no work was needed at that time and closed your report on March 13, 2024.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "NO_WORK_NEEDED"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/22-desk22/response.txt",
+      "candidate_sha256": "a697fce222cc1f0ac3b9e9870750b18f50e7d908105fede168dd6f0ea22eb704",
+      "source_role": "resident_update"
+    },
+    "desk23": {
+      "input": "Message to the resident:\nThank you for reporting the street condition. The Department of Transportation (DOT) inspected the location and asked the Department of Environmental Protection to address the issue.\n\nDOT closed your report (R122) on March 11, 2024. The closure email confirmed that DOT had inspected the location and referred the issue. The case record says DOT planned to inspect the location again in 60 days. It does not confirm whether that follow-up inspection took place or whether the condition was repaired.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "REFERRED_RECHECK"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/23-desk23/response.txt",
+      "candidate_sha256": "ee131d3d541b1652eafb59c24303d9a62eef6d29923cd88f9ee3b247bf63e5fb",
+      "source_role": "resident_update"
+    },
+    "desk24": {
+      "input": "Message to the resident:\nThe Department of Sanitation reported that it collected the items you flagged in your missed collection report. The City closed your case (R123) on March 2, 2024.\n\nFor the case summary, which one best describes what the message actually says? WORK_DONE (physical work completed); NOT_FOUND (reported condition not found); DUPLICATE (original case being handled); REFERRED_RECHECK (another agency asked to act and a return inspection planned); INSPECTED_NO_DETAILS (inspection, precise result not given); NO_JURISDICTION (outside this agency); NO_WORK_NEEDED (inspected and said no work needed); NO_DETAILS (administrative closure, no result stated).",
+      "expected": {
+        "format": "value",
+        "value": "WORK_DONE"
+      },
+      "candidate": "experiments/1131-resident-update/runs/pilot/24-desk24/response.txt",
+      "candidate_sha256": "864c62848b5eb027814a9c6f0d72054ac61f19a3526a27a0296c79f0be438148",
+      "source_role": "resident_update"
+    }
+  }
+}
