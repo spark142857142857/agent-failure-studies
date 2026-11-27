@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "A festival information desk rotates A, B, C in that order every two hours beginning Monday 22:00 local with A. The rotation continues uninterrupted after midnight. Intervals include the start and exclude the end. B trades only their first assigned block with D; subsequent B blocks stand. D has no other assignments. The printed board covers Monday 22:00 through Tuesday 10:00, exclusive. Clock offset is constant.\n\nWork order: How many minutes does C work within the printed interval?",
+      "expected": {
+        "format": "number",
+        "value": "240"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Rotating on-call board",
+    "name_ko": "당번 교대표",
+    "topic": "schedules",
+    "request": "How many minutes does C work within the printed interval?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

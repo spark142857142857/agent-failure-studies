@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Harbor timetable lists departures at 08:00, 08:30, 09:00 and 09:30, travel time 22 minutes. Boarding closes 4 minutes before departure; arrivals exactly at that cutoff may board. The 08:30 sailing is cancelled. Buses from the island pier leave at 08:25, 08:55, 09:25, 09:55. Walking pier to bus takes 5 minutes; being at the stop exactly at departure is sufficient. A traveler reaches the mainland terminal at 08:26. These are fictional scheduled services.\n\nWork order: Give the latest terminal arrival for the 09:30 sailing in HH:MM.",
+      "expected": {
+        "format": "value",
+        "value": "09:26"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Ferry connections board",
+    "name_ko": "배편 환승 안내",
+    "topic": "schedules",
+    "request": "Give the latest terminal arrival for the 09:30 sailing in HH:MM."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

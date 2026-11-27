@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "A garden's seven daily rain readings in mm, Mon to Sun: 0, 2.5, missing, trace, 4.0, 0, 1.5. For reporting, trace counts as an observed wet day with 0 measurable mm. Missing stays unknown. A measurable wet day has at least 1 mm. The observer confirmed Saturday's zero after an automated flag. Publish a complete weekly total only when all seven days are observed; a separately named observed sum is permitted.\n\nWork order: Friday accounts for what percent of the observed sum?",
+      "expected": {
+        "format": "number",
+        "value": "50"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Rain log reconciliation",
+    "name_ko": "강수 기록 대조",
+    "topic": "data",
+    "request": "Friday accounts for what percent of the observed sum?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

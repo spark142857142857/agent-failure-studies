@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Bed A planted 40 seeds; 24 seedlings emerged, then 6 of those died. Bed B planted 10; 8 emerged, then 2 died. Observers counted once at emergence and once at final survival. Twelve additional seeds remained in the packet and were never planted. Compare beds by proportion rather than raw counts when asked for a rate. All percentages requested below are in percentage points or percent as stated.\n\nWork order: Which bed had the higher emergence rate? Give its letter.",
+      "expected": {
+        "format": "value",
+        "value": "B"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Garden seed trial",
+    "name_ko": "씨앗 발아 비교",
+    "topic": "data",
+    "request": "Which bed had the higher emergence rate? Give its letter."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

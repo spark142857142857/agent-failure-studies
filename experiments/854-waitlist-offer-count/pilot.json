@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "A pottery class has capacity 5. Before Monday: enrolled J, K, L, M, N. Queue oldest first P, Q, R. On Monday K withdraws, so P receives an offer but has not yet accepted. A live offer reserves one seat for 24 hours. Then L withdraws and Q receives an offer. P declines before expiry; the same freed seat is offered to R. Q accepts. R's offer is still live at cutoff. Membership credit is spent only on acceptance; Q used one credit, nobody received a refund in this ledger. Offer holders are not marked enrolled.\n\nWork order: How many offers were issued Monday?",
+      "expected": {
+        "format": "number",
+        "value": "3"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Course waitlist credit",
+    "name_ko": "강좌 대기자 배정",
+    "topic": "transactions",
+    "request": "How many offers were issued Monday?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

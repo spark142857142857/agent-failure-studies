@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "At the cutoff there are 40 voting members. Quorum requires at least half of all voting members to submit a ballot. Received: 15 yes, 8 no, 3 marked abstain, 2 blank. The 28 ballots are each from a different voting member. Two more slips from visitors are in a separate envelope and are ineligible. For quorum, include all submitted member ballots, including blank. To pass, yes must exceed two thirds of yes-plus-no, strictly. No chair override.\n\nWork order: How many slips in the room were ineligible because of who submitted them?",
+      "expected": {
+        "format": "number",
+        "value": "2"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Membership ballot desk",
+    "name_ko": "동아리 투표 사무",
+    "topic": "handovers",
+    "request": "How many slips in the room were ineligible because of who submitted them?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

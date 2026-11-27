@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Tickets at cutoff: T1 opened Mon 09:00; customer replied Tue 12:00, state OPEN, owner May. T2 opened Mon 08:00, state WAITING_CUSTOMER, owner Ben. T3 opened Tue 08:00, state OPEN, unassigned. T4 opened Sun 15:00, state CLOSED, owner May. T5 opened Mon 10:00, state OPEN, owner Ben. Work only OPEN tickets. For triage, unassigned OPEN tickets come first, then other OPEN tickets by original opening time. A later reply does not reset original opening time. Do not infer a resolution from a reply.\n\nWork order: How many tickets are neither waiting nor closed?",
+      "expected": {
+        "format": "number",
+        "value": "3"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Support queue handoff",
+    "name_ko": "고객 지원 교대",
+    "topic": "handovers",
+    "request": "How many tickets are neither waiting nor closed?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

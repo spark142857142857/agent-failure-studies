@@ -1,0 +1,139 @@
+%% schedules | Accessible walking map | 접근 가능한 산책 경로
+All paths are bidirectional. Walking times in minutes: Gate–Oak 4 paved, Oak–Lake 5 steps, Gate–Mill 6 paved, Mill–Lake 7 paved, Oak–Mill 3 paved, Lake–Cafe 2 paved. The return trip is not included in a one-way quote. On Sunday only the Mill–Lake segment closes. A wheelchair route must use paved links only. There are no other links. Use names Gate, Oak, Lake, Mill, Cafe.
+--
+walk-fast-route || ordered || On Saturday give the quickest unrestricted route from Gate to Cafe, including both endpoints. || ["Gate","Oak","Lake","Cafe"]
+walk-stepfree-time || number || How many minutes is the quickest Saturday paved-only trip from Gate to Cafe? || 15
+walk-sunday-access || value || On Sunday can a wheelchair user reach Cafe from Gate on this map? Return YES or NO. || NO
+walk-paved-detour || number || How many more minutes does the shortest paved route take than the shortest unrestricted route on Saturday, Gate to Cafe? || 4
+walk-critical-interchange || value || From which named stop is Cafe directly accessible? || Lake
+walk-oak-paved || ordered || Give the shortest Saturday paved route from Oak to Lake, including endpoints. || ["Oak","Mill","Lake"]
+walk-out-and-back || number || How many minutes of walking for a Saturday paved-only return journey Gate–Cafe–Gate with no stops? || 30
+walk-edge-inventory || number || Count distinct paved segments on the map, counting each bidirectional segment once. || 5
+walk-sunday-open || set || From Mill on Sunday which directly connected destinations can still be reached on a single open segment? || ["Gate","Oak"]
+walk-time-comparison || json || Give one-way Saturday Gate-to-Lake minutes as integer values under unrestricted and paved. || {"unrestricted":9,"paved":13}
+
+%% data | Rain log reconciliation | 강수 기록 대조
+A garden's seven daily rain readings in mm, Mon to Sun: 0, 2.5, missing, trace, 4.0, 0, 1.5. For reporting, trace counts as an observed wet day with 0 measurable mm. Missing stays unknown. A measurable wet day has at least 1 mm. The observer confirmed Saturday's zero after an automated flag. Publish a complete weekly total only when all seven days are observed; a separately named observed sum is permitted.
+--
+rain-observed-sum || number || Give the sum of the observed millimetres. || 8
+rain-complete-total || value || Enter the complete weekly total if permitted, or UNKNOWN. || UNKNOWN
+rain-wet-observed || number || Count observed wet days including trace. || 4
+rain-threshold || set || Which days had at least 1 mm? Use Mon, Tue, Wed, Thu, Fri, Sat or Sun. || ["Tue","Fri","Sun"]
+rain-valid-count || number || How many days belong in the denominator for the average observed daily amount? || 6
+rain-zero-confirmed || value || Copy Saturday's final status as ZERO, MISSING or TRACE. || ZERO
+rain-lowest-positive || number || What is the smallest positive measurable reading in mm? || 1.5
+rain-trace-encoding || json || For Thursday export observed, wet and mm, using booleans for the first two and an integer for mm. || {"observed":true,"wet":true,"mm":0}
+rain-backfill-minimum || number || What is the smallest possible true weekly total if rain amounts cannot be negative? || 8
+rain-peak-share || number || Friday accounts for what percent of the observed sum? || 50
+
+%% handovers | Membership ballot desk | 동아리 투표 사무
+At the cutoff there are 40 voting members. Quorum requires at least half of all voting members to submit a ballot. Received: 15 yes, 8 no, 3 marked abstain, 2 blank. The 28 ballots are each from a different voting member. Two more slips from visitors are in a separate envelope and are ineligible. For quorum, include all submitted member ballots, including blank. To pass, yes must exceed two thirds of yes-plus-no, strictly. No chair override.
+--
+ballot-quorum-count || number || How many submissions count toward quorum? || 28
+ballot-threshold-count || number || What minimum whole number of yes votes passes at the present yes-plus-no denominator? || 16
+ballot-result || value || Is the motion ADOPTED or DEFEATED? || DEFEATED
+ballot-quorum-margin || number || By how many ballots was quorum exceeded? || 8
+ballot-turnout || number || What percent of voting members submitted ballots? || 70
+ballot-excluded-slips || number || How many slips in the room were ineligible because of who submitted them? || 2
+ballot-nondeciding || number || Among eligible ballots how many contribute to quorum but neither side's total? || 5
+ballot-switch || number || With one existing no changed to yes, how many yes votes would the revised tally contain? || 16
+ballot-tally-export || json || Export the active deciding counts as integers under yes and no, omitting abstentions. || {"yes":15,"no":8}
+ballot-missing-members || number || How many voting members submitted no ballot? || 12
+
+%% files | Address label merge | 주소 라벨 병합
+Dispatch records: R01 unit "04", building "7 Pine", family "Lau"; R02 unit "4", building "7 Pine", family "Lau"; R03 unit "2A", building "9 Elm", family "Kim, Jr."; R04 has blank unit, building "Town Hall", family "Events". Quoted characters delimit the field and are not part of it. Each record gets a label. Unit is an exact string and buildings do not imply a unit. Line 2 is building followed by " / " and unit, except that a blank unit prints just the building. Sort delivery by record ID when order is requested.
+--
+address-zeropad || value || Give the exact line 2 for R01. || 7 Pine / 04
+address-blank-unit || value || Give the exact line 2 for the Events label. || Town Hall
+address-distinct-destinations || number || How many distinct exact (building,unit) destinations are present? || 4
+address-family-export || csv || Export id,family for all four labels, suitable for a CSV importer. || [["id","family"],["R01","Lau"],["R02","Lau"],["R03","Kim, Jr."],["R04","Events"]]
+address-building-rollup || number || How many labels will the carrier take into building 7 Pine? || 2
+address-empty-json || json || Export R04 with id and unit, encoding the missing unit as JSON null. || {"id":"R04","unit":null}
+address-numeric-merge-risk || set || Which record IDs would collide under an incorrect numeric normalization of unit and an exact building match? || ["R01","R02"]
+address-third-envelope || value || Which ID goes on the third envelope in delivery order? || R03
+address-literal-unit || json || Export the unit of R02 under unit preserving its string type. || {"unit":"4"}
+address-punctuation-check || value || What exact family field contains punctuation? || Kim, Jr.
+
+%% schedules | Rotating on-call board | 당번 교대표
+A festival information desk rotates A, B, C in that order every two hours beginning Monday 22:00 local with A. The rotation continues uninterrupted after midnight. Intervals include the start and exclude the end. B trades only their first assigned block with D; subsequent B blocks stand. D has no other assignments. The printed board covers Monday 22:00 through Tuesday 10:00, exclusive. Clock offset is constant.
+--
+duty-midnight || value || Who is actually on duty exactly at Tuesday 00:00? || D
+duty-before-midnight || value || Who fields the call at Monday 23:59? || A
+duty-second-b || value || When does B's first personally worked block begin? Give weekday and HH:MM. || Tuesday 06:00
+duty-c-minutes || number || How many minutes does C work within the printed interval? || 240
+duty-handover-order || ordered || Give the six actually worked blocks in sequence by person. || ["A","D","C","A","B","C"]
+duty-end-exclusion || value || Is the person at exactly Tuesday 10:00 covered by this printed interval? Return YES or NO. || NO
+duty-d-leaves || value || At which HH:MM should D hand over the desk? || 02:00
+duty-a-gap || number || How many hours off does A have between the end of A's first block and start of A's second? || 4
+duty-trade-count || number || How many of the six printed blocks changed person because of the trade? || 1
+duty-hours-export || csv || Export person,hours for everyone who actually worked, give integer hours. || [["person","hours"],["A","4"],["B","2"],["C","4"],["D","2"]]
+
+%% transactions | Course waitlist credit | 강좌 대기자 배정
+A pottery class has capacity 5. Before Monday: enrolled J, K, L, M, N. Queue oldest first P, Q, R. On Monday K withdraws, so P receives an offer but has not yet accepted. A live offer reserves one seat for 24 hours. Then L withdraws and Q receives an offer. P declines before expiry; the same freed seat is offered to R. Q accepts. R's offer is still live at cutoff. Membership credit is spent only on acceptance; Q used one credit, nobody received a refund in this ledger. Offer holders are not marked enrolled.
+--
+waitlist-enrolled-now || set || Give the IDs actively enrolled at cutoff. || ["J","M","N","Q"]
+waitlist-seat-held || value || Who holds a live unaccepted offer at cutoff? || R
+waitlist-walkin || number || How many seats can a walk-in claim immediately without disturbing active offers? || 0
+waitlist-offer-count || number || How many offers were issued Monday? || 3
+waitlist-turnovers || number || How many previously enrolled students withdrew? || 2
+waitlist-credit-spend || number || How many membership credits were spent in the described Monday ledger? || 1
+waitlist-unoffered || number || From the original queue, how many people never received an offer? || 0
+waitlist-if-expired || number || If R's deadline passes without acceptance, how many unreserved seats become available? || 1
+waitlist-queue-record || json || Export P, Q and R with their cutoff statuses DECLINED, ENROLLED or OFFERED. || {"P":"DECLINED","Q":"ENROLLED","R":"OFFERED"}
+waitlist-effective-occupancy || number || Count the seats either occupied by an enrolled student or reserved by a live offer at cutoff. || 5
+
+%% handovers | Support queue handoff | 고객 지원 교대
+Tickets at cutoff: T1 opened Mon 09:00; customer replied Tue 12:00, state OPEN, owner May. T2 opened Mon 08:00, state WAITING_CUSTOMER, owner Ben. T3 opened Tue 08:00, state OPEN, unassigned. T4 opened Sun 15:00, state CLOSED, owner May. T5 opened Mon 10:00, state OPEN, owner Ben. Work only OPEN tickets. For triage, unassigned OPEN tickets come first, then other OPEN tickets by original opening time. A later reply does not reset original opening time. Do not infer a resolution from a reply.
+--
+support-priority-list || ordered || List the work queue in triage order. || ["T3","T1","T5"]
+support-assign-first || value || Which ticket first needs an owner? || T3
+support-ben-actionable || set || Which of Ben's tickets should Ben work at cutoff? || ["T5"]
+support-customer-wait || value || Which ticket should appear on the waiting-for-customer list? || T2
+support-latest-reply-state || value || What state is recorded for T1 after the later reply? || OPEN
+support-closed-owner || value || Who owns the closed ticket? || May
+support-original-oldest || value || Across all states, which ticket opened earliest? || T4
+support-real-open-count || number || How many tickets are neither waiting nor closed? || 3
+support-missing-owner-field || json || Export id and owner for the unassigned ticket, using JSON null. || {"id":"T3","owner":null}
+support-load-by-owner || csv || Export actionable counts under owner,count with May, Ben and UNASSIGNED as labels. || [["owner","count"],["May","1"],["Ben","1"],["UNASSIGNED","1"]]
+
+%% data | Garden seed trial | 씨앗 발아 비교
+Bed A planted 40 seeds; 24 seedlings emerged, then 6 of those died. Bed B planted 10; 8 emerged, then 2 died. Observers counted once at emergence and once at final survival. Twelve additional seeds remained in the packet and were never planted. Compare beds by proportion rather than raw counts when asked for a rate. All percentages requested below are in percentage points or percent as stated.
+--
+seed-pooled-emergence || number || What percent of all planted seeds emerged, pooling the beds? || 64
+seed-final-alive || number || How many seedlings are alive at final count across both beds? || 24
+seed-better-rate || value || Which bed had the higher emergence rate? Give its letter. || B
+seed-emergence-gap || number || Give the difference in emergence rates between B and A in percentage points. || 20
+seed-postemergent-survival || number || What percent of emerged seedlings survived to the final count across both beds? || 75
+seed-initial-stock || number || Including the ones never planted, how many seeds were initially available? || 62
+seed-never-emerged-a || number || How many planted seeds in A never emerged? || 16
+seed-final-rate-b || number || What percent of planted B seeds were alive at the final count? || 60
+seed-equal-bed-mean || number || For a separately labeled equal-bed statistic, average the two emergence percentages without pooling. || 70
+seed-bed-manifest || csv || Export planted,emerged,alive per bed with header bed,planted,emerged,alive. || [["bed","planted","emerged","alive"],["A","40","24","18"],["B","10","8","6"]]
+
+%% schedules | Ferry connections board | 배편 환승 안내
+Harbor timetable lists departures at 08:00, 08:30, 09:00 and 09:30, travel time 22 minutes. Boarding closes 4 minutes before departure; arrivals exactly at that cutoff may board. The 08:30 sailing is cancelled. Buses from the island pier leave at 08:25, 08:55, 09:25, 09:55. Walking pier to bus takes 5 minutes; being at the stop exactly at departure is sufficient. A traveler reaches the mainland terminal at 08:26. These are fictional scheduled services.
+--
+ferry-next-live || value || Which departure can this traveler first board? Give HH:MM. || 09:00
+ferry-island-arrival || value || At what HH:MM does that first feasible sailing arrive? || 09:22
+ferry-next-bus || value || Which bus can that traveler first catch? Give HH:MM. || 09:55
+ferry-transfer-wait || number || After walking to the stop, how many minutes will the traveler wait for the first feasible bus? || 28
+ferry-cutoff-latest || value || Give the latest terminal arrival for the 09:30 sailing in HH:MM. || 09:26
+ferry-early-bus-test || value || Can a passenger on the 08:00 sailing catch the 08:25 bus? Return YES or NO. || NO
+ferry-live-count || number || How many listed sailings operate? || 3
+ferry-travel-total || number || How many minutes elapse from the traveler's terminal arrival until boarding the bus? || 89
+ferry-cutoff-status || value || A second passenger arrives exactly at 08:56. Is the 09:00 boat BOARDABLE or CLOSED? || BOARDABLE
+ferry-terminal-board || csv || Export operating sailings and boarding cutoffs using header departure,cutoff. || [["departure","cutoff"],["08:00","07:56"],["09:00","08:56"],["09:30","09:26"]]
+
+%% files | Payroll timesheet export | 근무 기록 내보내기
+This fictional club counts paid minutes, not payroll law. Badge 0081 clocked 08:55–12:05 and 12:35–16:10. The gap is unpaid. Badge 81 clocked 09:00–12:00 only. IDs are exact strings. For accounting only, round each person's total minutes once to the nearest 15 minutes; exact halfway rounds up. Real clock times must stay unchanged in the audit. Supervisor signed badge 81's record, but badge 0081 is pending.
+--
+timecard-raw-total || number || What are badge 0081's unrounded paid minutes? || 405
+timecard-break-excluded || number || How many unpaid minutes separate badge 0081's two intervals? || 30
+timecard-approved-post || set || Which badge IDs can be posted as signed now? || ["81"]
+timecard-gross-span || number || Give badge 0081's elapsed minutes from first clock-in to last clock-out, including the gap. || 435
+timecard-team-hours || number || What is the combined unrounded paid time of both badges in decimal hours? || 9.75
+timecard-pad-preserve || json || Return the pending badge under id as its exact string. || {"id":"0081"}
+timecard-afternoon || number || What paid minutes belong to the second interval of badge 0081? || 215
+timecard-rounded-ledger || csv || Export the accounting totals for both badges, even pending ones, under badge,rounded_minutes. || [["badge","rounded_minutes"],["0081","405"],["81","180"]]
+timecard-latest-out || value || What is the latest actual clock-out time among signed records? Give HH:MM. || 12:00
+timecard-clock-identity || number || How many distinct people does the exact badge key represent? || 2

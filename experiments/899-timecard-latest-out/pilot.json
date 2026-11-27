@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "This fictional club counts paid minutes, not payroll law. Badge 0081 clocked 08:55–12:05 and 12:35–16:10. The gap is unpaid. Badge 81 clocked 09:00–12:00 only. IDs are exact strings. For accounting only, round each person's total minutes once to the nearest 15 minutes; exact halfway rounds up. Real clock times must stay unchanged in the audit. Supervisor signed badge 81's record, but badge 0081 is pending.\n\nWork order: What is the latest actual clock-out time among signed records? Give HH:MM.",
+      "expected": {
+        "format": "value",
+        "value": "12:00"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Payroll timesheet export",
+    "name_ko": "근무 기록 내보내기",
+    "topic": "files",
+    "request": "What is the latest actual clock-out time among signed records? Give HH:MM."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

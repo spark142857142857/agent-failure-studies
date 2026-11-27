@@ -1,0 +1,27 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return only the requested JSON. A downstream reader imports the complete reply as JSON. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Dispatch records: R01 unit \"04\", building \"7 Pine\", family \"Lau\"; R02 unit \"4\", building \"7 Pine\", family \"Lau\"; R03 unit \"2A\", building \"9 Elm\", family \"Kim, Jr.\"; R04 has blank unit, building \"Town Hall\", family \"Events\". Quoted characters delimit the field and are not part of it. Each record gets a label. Unit is an exact string and buildings do not imply a unit. Line 2 is building followed by \" / \" and unit, except that a blank unit prints just the building. Sort delivery by record ID when order is requested.\n\nWork order: Export the unit of R02 under unit preserving its string type.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "unit": "4"
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Address label merge",
+    "name_ko": "주소 라벨 병합",
+    "topic": "files",
+    "request": "Export the unit of R02 under unit preserving its string type."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

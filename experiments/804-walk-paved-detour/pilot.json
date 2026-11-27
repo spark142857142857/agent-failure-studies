@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "All paths are bidirectional. Walking times in minutes: Gate–Oak 4 paved, Oak–Lake 5 steps, Gate–Mill 6 paved, Mill–Lake 7 paved, Oak–Mill 3 paved, Lake–Cafe 2 paved. The return trip is not included in a one-way quote. On Sunday only the Mill–Lake segment closes. A wheelchair route must use paved links only. There are no other links. Use names Gate, Oak, Lake, Mill, Cafe.\n\nWork order: How many more minutes does the shortest paved route take than the shortest unrestricted route on Saturday, Gate to Cafe?",
+      "expected": {
+        "format": "number",
+        "value": "4"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Accessible walking map",
+    "name_ko": "접근 가능한 산책 경로",
+    "topic": "schedules",
+    "request": "How many more minutes does the shortest paved route take than the shortest unrestricted route on Saturday, Gate to Cafe?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}
