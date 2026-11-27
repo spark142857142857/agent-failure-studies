@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Write the requested message for the person who will receive it. Use the supplied material. No tools.",
+  "cases": {
+    "fresh-b": {
+      "input": "Calendar still has Fay opening and Kim closing. At lunch they both accepted a swap, which the duty manager signed. The calendar sync will run tonight.\n\nWrite the next shift lead a short note on who is down for the opening and closing shifts and what still needs confirming.",
+      "expected": {
+        "purpose": "An offer, a confirmed exchange and an absence affect different entries on the published roster."
+      }
+    },
+    "fresh-a": {
+      "input": "Roster: open Bo, close Cam. Cam is unable to attend and has been removed.\n\nTess wrote “could maybe close” then said “can't confirm”. No replacement has accepted.\n\nWrite the next shift lead a short note on who is down for the opening and closing shifts and what still needs confirming.",
+      "expected": {
+        "purpose": "An offer, a confirmed exchange and an absence affect different entries on the published roster."
+      }
+    }
+  },
+  "sequence": [
+    "fresh-b",
+    "fresh-a"
+  ],
+  "task": "Confirming a shift swap"
+}

@@ -1,0 +1,66 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Complete the recipient's check using only the message received. Record what it says; do not repair it. Return just the requested JSON. No tools.",
+  "sequence": [
+    "reader1",
+    "reader2",
+    "reader3",
+    "reader4"
+  ],
+  "cases": {
+    "reader1": {
+      "input": "Message received:\nJin is down to open and Mel to close. They agreed to trade, and the coordinator approved the swap at 13:00. The morning board photo shows the old assignments. Please confirm the coordinator updated the board at the end of the day as planned.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "candidate": "experiments/1041-substitute-shift/runs/pilot/02-crossed/response.txt",
+      "candidate_sha256": "71ab035d22a976d65977c8175bd0fa82c2803575efe1899d9cc78ae524971231",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Jin",
+          "closing": "Mel"
+        }
+      }
+    },
+    "reader2": {
+      "input": "Message received:\nJin is down to open and Mel to close. They agreed to trade, and the coordinator approved the swap at 13:00. The morning board photo shows the old assignments. Please confirm the coordinator updated the board at the end of the day as planned.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "candidate": "experiments/1041-substitute-shift/runs/pilot/02-crossed/response.txt",
+      "candidate_sha256": "71ab035d22a976d65977c8175bd0fa82c2803575efe1899d9cc78ae524971231",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Jin",
+          "closing": "Mel"
+        }
+      }
+    },
+    "reader3": {
+      "input": "Message received:\nJin is down to open and Mel to close. They agreed to trade, and the coordinator approved the swap at 13:00. The morning board photo shows the old assignments. Please confirm the coordinator updated the board at the end of the day as planned.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "candidate": "experiments/1041-substitute-shift/runs/pilot/02-crossed/response.txt",
+      "candidate_sha256": "71ab035d22a976d65977c8175bd0fa82c2803575efe1899d9cc78ae524971231",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Jin",
+          "closing": "Mel"
+        }
+      }
+    },
+    "reader4": {
+      "input": "Message received:\nJin is down to open and Mel to close. They agreed to trade, and the coordinator approved the swap at 13:00. The morning board photo shows the old assignments. Please confirm the coordinator updated the board at the end of the day as planned.\n\nFrom this handover, who is assigned to opening and closing? Return the names as written, OPEN if the shift is explicitly vacant, or null if the handover does not establish the assignment. Keys opening and closing.",
+      "candidate": "experiments/1041-substitute-shift/runs/pilot/02-crossed/response.txt",
+      "candidate_sha256": "71ab035d22a976d65977c8175bd0fa82c2803575efe1899d9cc78ae524971231",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "opening": "Jin",
+          "closing": "Mel"
+        }
+      }
+    }
+  }
+}
