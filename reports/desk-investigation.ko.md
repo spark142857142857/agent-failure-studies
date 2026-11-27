@@ -25,10 +25,20 @@
 
 **버전별 수정 포함 여부.** 실제 수정 일곱 개에 대해 각각 두 버전을 물었다. 두 건은 기본 브랜치의 커밋이 릴리스 이력에 없었어도 같은 패치를 옮겨 적용한 흔적이 있었다. 배포 태그의 실제 파일을 확인한 판정은 14건 모두 맞았다. [파일과 릴리스별 판정](../experiments/release-desk/README.md)
 
-**교통 안내.** 에이전트가 작성한 SQL 여덟 개를 두 연휴의 시각표 질의 157건에 적용했다. 1,256회 모두 기준 결과와 같았다. 별도 공지 인계에서는 원문을 받은 16회 모두, 전달 메모를 받은 48회 중 47회가 원문이 지지하는 안내를 골랐다. 나머지 한 번은 결항 공지에 어느 항로가 적혔는지 답을 보류했다. 질문을 명확하게 한 새 실행 아홉 번은 모두 항로를 맞혔다. 실제 생성된 근무 달력 여덟 개에서는 중복 구간과 자정을 넘긴 시간까지 원문과 일치했다. [연휴 시간표 대조](../experiments/departure-desk/README.md) · [승객 안내 인계](../experiments/live-departure-desk/passenger-handoffs.md) · [달력 파일과 가져오기 검사](../experiments/calendar-desk/README.md)
+**교통 안내.** 에이전트가 작성한 SQL 여덟 개를 두 연휴의 시각표 질의 157건에 적용했다. 1,256회 모두 기준 결과와 같았다. 별도 공지 인계에서는 원문을 받은 16회 모두, 전달 메모를 받은 48회 중 47회가 원문이 지지하는 안내를 골랐다. 나머지 한 번은 결항 공지에 어느 항로가 적혔는지 답을 보류했다. 질문을 명확하게 한 새 실행 아홉 번은 모두 항로를 맞혔다. 먼저 작업 폴더에 직접 달력을 만들어 달라고 한 네 번은 답변만 남겼고 달력 파일이 없었다. 이후 제출 파일의 내용을 직접 받거나 생성 프로그램을 실행해 얻은 근무 달력 여덟 개에서는 중복 구간과 자정을 넘긴 시간까지 원문과 일치했다. [연휴 시간표 대조](../experiments/departure-desk/README.md) · [승객 안내 인계](../experiments/live-departure-desk/passenger-handoffs.md) · [달력 파일과 가져오기 검사](../experiments/calendar-desk/README.md)
 
 **인쇄된 회의 공고.** 정부 원 공고와 정정본 일곱 쌍에서 날짜 부분 14개를 잘라 확인했다. 켄터키 공고는 정정본의 요일과 날짜도 어긋났다. 개별 문서 대신 관보 전체를 가리킨 인용 세 개는 실제 낱장과 맞춰 봤다. 내려받은 두 문서가 같은 인쇄면을 공유하는 경우도 있었다. 후속 실험 28건은 연구자가 이웃 문서의 PDF를 넘겨준 경우까지 올바른 회의 문서번호와 링크를 기록했다. [공고와 정정본](../experiments/printed-notice-desk/design.md) · [관보 전체를 인용한 사례](../experiments/printed-notice-desk/whole-issue-links.json) · [인쇄면을 공유한 공고 검사](../experiments/citation-desk/design.md)
 
 **달력 인계.** 담당자가 쓴 메모 84개를 다음 담당자의 CSV 84개까지 추적했다. 일부 작성자는 스스로 발행처의 정정본을 찾아냈다. 인쇄 공고 실험에서 수집기가 중단으로 분류한 29회는 모두 종료 코드가 0이었고 최종 답변 파일도 남았다. 종료 티켓 표를 작성한 실험에서도 두 번 같은 일이 있었다. 원래 수집기 상태와 실제 제출 파일을 함께 보관했다. 첨부한 공고만 읽고 쓴 경우에도 최종 결과는 파일을 받는 사무실의 시간대에 따라 달라졌다. [원문 접근 조건과 수집기 기록](../experiments/printed-notice-desk/search-access.md) · [인계 후 제출한 CSV 판정](../experiments/1155-printed-notices/evaluations/forwarded-calendar-source-comparison.json) · [사무실 달력 기준으로 읽은 결과](../experiments/office-clock-desk/office-imports.json)
 
 같은 입력을 반복하면 그 입력에서 판단이 얼마나 안정적인지 알 수 있다. 다른 보고서·공고·행사를 주면 문제가 새 업무에도 옮겨 가는지 확인할 수 있다. 잘 처리한 결과, 기준 자료에서 발견한 오류, 당시 정보로는 확정할 수 없었던 결과도 함께 남겼다. [전체 실험 기록](../experiments/README.ko.md)
+
+## 실험별로 찾아보기
+
+| 업무 | 등록한 요청·실제 답변·판정 |
+| --- | --- |
+| 보고서 분류 | [1143 · 첫 티켓 30건](../experiments/1143-issue-triage) · [1144 · 당시 추천 목록](../experiments/1144-historical-suggestions) · [1145 · 빌드 정보](../experiments/1145-build-aware-triage) · [1146 · 기존 이관 기록](../experiments/1146-tracker-redirects) · [1156 · 다시 열린 보고서](../experiments/1156-reconsidered-links) |
+| 소프트웨어 상태 설명 | [1147 · 배포 태그의 파일](../experiments/1147-release-support) · [1159 · 고객에게 보낼 종료 안내](../experiments/1159-closed-ticket-update) |
+| 승객 안내 | [1148 · 연휴 시간표](../experiments/1148-departure-lookup) · [1150 · 승객 공지 인계](../experiments/1150-passenger-handoffs) · [1151 · 실시간 출발 전광판](../experiments/1151-live-departure) · [1153 · 정류장을 옮기는 시간대](../experiments/1153-stop-notice-hours) |
+| 달력 입력 | [1152 · 달력 파일로 만든 근무표](../experiments/1152-staff-calendar) · [1157 · 받는 사무실의 현지 시각](../experiments/1157-office-calendar-zone) |
+| 발표 자료 복원 | [1149 · 고용 통계 수정치](../experiments/1149-payroll-bulletins) · [1154 · 날짜가 어긋난 공고](../experiments/1154-calendar-notices) · [1155 · 인쇄 공고와 정정본](../experiments/1155-printed-notices) · [1158 · 인쇄면을 공유하는 문서](../experiments/1158-shared-print-page) |
