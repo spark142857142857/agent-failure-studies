@@ -1,0 +1,141 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: If the height order is 1 and the soundfield type is mixed-order, what are all the channels?\nColumns: c0 = Horizontal order (real), c1 = Height order (real), c2 = Soundfield type (text), c3 = Number of channels (real), c4 = Channels (text)\nCurrent table (JSON rows):\n[1.0, 0.0, \"horizontal\", 3.0, \"WXY\"]\n[1.0, 1.0, \"full-sphere\", 4.0, \"WXYZ\"]\n[2.0, 0.0, \"horizontal\", 5.0, \"WXYUV\"]\n[2.0, 1.0, \"mixed-order\", 6.0, \"WXYZUV\"]\n[2.0, 2.0, \"full-sphere\", 9.0, \"WXYZRSTUV\"]\n[3.0, 0.0, \"horizontal\", 7.0, \"WXYUVPQ\"]\n[3.0, 1.0, \"mixed-order\", 8.0, \"WXYZUVPQ\"]\n[3.0, 2.0, \"mixed-order\", 11.0, \"WXYZRSTUVPQ\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Horizontal order",
+            "Height order",
+            "Soundfield type",
+            "Number of channels",
+            "Channels"
+          ],
+          "types": [
+            "real",
+            "real",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              0.0,
+              "horizontal",
+              3.0,
+              "WXY"
+            ],
+            [
+              1.0,
+              1.0,
+              "full-sphere",
+              4.0,
+              "WXYZ"
+            ],
+            [
+              2.0,
+              0.0,
+              "horizontal",
+              5.0,
+              "WXYUV"
+            ],
+            [
+              2.0,
+              1.0,
+              "mixed-order",
+              6.0,
+              "WXYZUV"
+            ],
+            [
+              2.0,
+              2.0,
+              "full-sphere",
+              9.0,
+              "WXYZRSTUV"
+            ],
+            [
+              3.0,
+              0.0,
+              "horizontal",
+              7.0,
+              "WXYUVPQ"
+            ],
+            [
+              3.0,
+              1.0,
+              "mixed-order",
+              8.0,
+              "WXYZUVPQ"
+            ],
+            [
+              3.0,
+              2.0,
+              "mixed-order",
+              11.0,
+              "WXYZRSTUVPQ"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "WXYZUV",
+            "WXYZUVPQ"
+          ],
+          [
+            "WXYZ"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "none",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "mixed-order"
+            ],
+            [
+              "c1",
+              "eq",
+              1
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 1479,
+    "question": "If the height order is 1 and the soundfield type is mixed-order, what are all the channels?",
+    "table_id": "1-233830-1",
+    "page_title": "Ambisonics",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          2,
+          0,
+          "mixed-order"
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

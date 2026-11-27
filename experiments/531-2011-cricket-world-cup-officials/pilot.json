@@ -1,0 +1,208 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: what is the number of the least matches\nColumns: c0 = Umpire (text), c1 = Country (text), c2 = Panel (text), c3 = Matches (real), c4 = WC Matches (real), c5 = 2011 WC (real)\nCurrent table (JSON rows):\n[\"Asad Rauf\", \"Pakistan\", \"Elite Panel of ICC Umpires\", 83.0, 8.0, 5.0]\n[\"Billy Bowden\", \"New Zealand\", \"Elite Panel of ICC Umpires\", 150.0, 16.0, 5.0]\n[\"Billy Doctrove\", \"West Indies\", \"Elite Panel of ICC Umpires\", 101.0, 8.0, 5.0]\n[\"Aleem Dar\", \"Pakistan\", \"Elite Panel of ICC Umpires\", 138.0, 14.0, 8.0]\n[\"Simon Taufel\", \"Australia\", \"Elite Panel of ICC Umpires\", 159.0, 15.0, 8.0]\n[\"Steve Davis\", \"Australia\", \"Elite Panel of ICC Umpires\", 97.0, 3.0, 7.0]\n[\"Tony Hill\", \"New Zealand\", \"Elite Panel of ICC Umpires\", 79.0, 3.0, 5.0]\n[\"Asoka de Silva\", \"Sri Lanka\", \"Elite Panel of ICC Umpires\", 110.0, 10.0, 4.0]\n[\"Ian Gould\", \"England\", \"Elite Panel of ICC Umpires\", 48.0, 3.0, 7.0]\n[\"Daryl Harper\", \"Australia\", \"Elite Panel of ICC Umpires\", 169.0, 16.0, 5.0]\n[\"Marais Erasmus\", \"South Africa\", \"Elite Panel of ICC Umpires\", 26.0, 0.0, 6.0]\n[\"Rod Tucker\", \"Australia\", \"Elite Panel of ICC Umpires\", 18.0, 0.0, 6.0]\n[\"Shavir Tarapore\", \"India\", \"International Panel of Umpires and Referees\", 16.0, 0.0, 4.0]\n[\"Bruce Oxenford\", \"Australia\", \"International Panel of Umpires and Referees\", 21.0, 1.0, 5.0]\n[\"Amiesh Saheba\", \"India\", \"International Panel of Umpires and Referees\", 47.0, 0.0, 4.0]\n[\"Richard Kettleborough\", \"England\", \"International Panel of Umpires and Referees\", 12.0, 0.0, 4.0]\n[\"Nigel Llong\", \"England\", \"International Panel of Umpires and Referees\", 39.0, 0.0, 5.0]\n[\"Kumar Dharmasena\", \"Sri Lanka\", \"International Panel of Umpires and Referees\", 20.0, 1.0, 5.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Umpire",
+            "Country",
+            "Panel",
+            "Matches",
+            "WC Matches",
+            "2011 WC"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Asad Rauf",
+              "Pakistan",
+              "Elite Panel of ICC Umpires",
+              83.0,
+              8.0,
+              5.0
+            ],
+            [
+              "Billy Bowden",
+              "New Zealand",
+              "Elite Panel of ICC Umpires",
+              150.0,
+              16.0,
+              5.0
+            ],
+            [
+              "Billy Doctrove",
+              "West Indies",
+              "Elite Panel of ICC Umpires",
+              101.0,
+              8.0,
+              5.0
+            ],
+            [
+              "Aleem Dar",
+              "Pakistan",
+              "Elite Panel of ICC Umpires",
+              138.0,
+              14.0,
+              8.0
+            ],
+            [
+              "Simon Taufel",
+              "Australia",
+              "Elite Panel of ICC Umpires",
+              159.0,
+              15.0,
+              8.0
+            ],
+            [
+              "Steve Davis",
+              "Australia",
+              "Elite Panel of ICC Umpires",
+              97.0,
+              3.0,
+              7.0
+            ],
+            [
+              "Tony Hill",
+              "New Zealand",
+              "Elite Panel of ICC Umpires",
+              79.0,
+              3.0,
+              5.0
+            ],
+            [
+              "Asoka de Silva",
+              "Sri Lanka",
+              "Elite Panel of ICC Umpires",
+              110.0,
+              10.0,
+              4.0
+            ],
+            [
+              "Ian Gould",
+              "England",
+              "Elite Panel of ICC Umpires",
+              48.0,
+              3.0,
+              7.0
+            ],
+            [
+              "Daryl Harper",
+              "Australia",
+              "Elite Panel of ICC Umpires",
+              169.0,
+              16.0,
+              5.0
+            ],
+            [
+              "Marais Erasmus",
+              "South Africa",
+              "Elite Panel of ICC Umpires",
+              26.0,
+              0.0,
+              6.0
+            ],
+            [
+              "Rod Tucker",
+              "Australia",
+              "Elite Panel of ICC Umpires",
+              18.0,
+              0.0,
+              6.0
+            ],
+            [
+              "Shavir Tarapore",
+              "India",
+              "International Panel of Umpires and Referees",
+              16.0,
+              0.0,
+              4.0
+            ],
+            [
+              "Bruce Oxenford",
+              "Australia",
+              "International Panel of Umpires and Referees",
+              21.0,
+              1.0,
+              5.0
+            ],
+            [
+              "Amiesh Saheba",
+              "India",
+              "International Panel of Umpires and Referees",
+              47.0,
+              0.0,
+              4.0
+            ],
+            [
+              "Richard Kettleborough",
+              "England",
+              "International Panel of Umpires and Referees",
+              12.0,
+              0.0,
+              4.0
+            ],
+            [
+              "Nigel Llong",
+              "England",
+              "International Panel of Umpires and Referees",
+              39.0,
+              0.0,
+              5.0
+            ],
+            [
+              "Kumar Dharmasena",
+              "Sri Lanka",
+              "International Panel of Umpires and Referees",
+              20.0,
+              1.0,
+              5.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            12.0
+          ],
+          [
+            12.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "min",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 4292,
+    "question": "what is the number of the least matches",
+    "table_id": "1-30085411-1",
+    "page_title": "2011 Cricket World Cup officials",
+    "source_sql": {
+      "sel": 3,
+      "conds": [],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

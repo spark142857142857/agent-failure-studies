@@ -1,0 +1,112 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the last year on this list someone was first elected?\nColumns: c0 = District (text), c1 = Incumbent (text), c2 = Party (text), c3 = First elected (real), c4 = Result (text), c5 = Candidates (text)\nCurrent table (JSON rows):\n[\"South Carolina 1\", \"Richard S. Whaley\", \"Democratic\", 1913.0, \"Retired Democratic hold\", \"W. Turner Logan (D) 92.6% ? Saspartas (I) 7.4%\"]\n[\"South Carolina 2\", \"James F. Byrnes\", \"Democratic\", 1910.0, \"Re-elected\", \"James F. Byrnes (D) Unopposed\"]\n[\"South Carolina 3\", \"Frederick H. Dominick\", \"Democratic\", 1916.0, \"Re-elected\", \"Frederick H. Dominick (D) Unopposed\"]\n[\"South Carolina 4\", \"Samuel J. Nicholls\", \"Democratic\", 1915.0, \"Retired Democratic hold\", \"John J. McSwain (D) Unopposed\"]\n[\"South Carolina 5\", \"William F. Stevenson\", \"Democratic\", 1917.0, \"Re-elected\", \"William F. Stevenson (D) Unopposed\"]\n[\"South Carolina 6\", \"Philip H. Stoll\", \"Democratic\", 1919.0, \"Re-elected\", \"Philip H. Stoll (D) Unopposed\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "District",
+            "Incumbent",
+            "Party",
+            "First elected",
+            "Result",
+            "Candidates"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "South Carolina 1",
+              "Richard S. Whaley",
+              "Democratic",
+              1913.0,
+              "Retired Democratic hold",
+              "W. Turner Logan (D) 92.6% ? Saspartas (I) 7.4%"
+            ],
+            [
+              "South Carolina 2",
+              "James F. Byrnes",
+              "Democratic",
+              1910.0,
+              "Re-elected",
+              "James F. Byrnes (D) Unopposed"
+            ],
+            [
+              "South Carolina 3",
+              "Frederick H. Dominick",
+              "Democratic",
+              1916.0,
+              "Re-elected",
+              "Frederick H. Dominick (D) Unopposed"
+            ],
+            [
+              "South Carolina 4",
+              "Samuel J. Nicholls",
+              "Democratic",
+              1915.0,
+              "Retired Democratic hold",
+              "John J. McSwain (D) Unopposed"
+            ],
+            [
+              "South Carolina 5",
+              "William F. Stevenson",
+              "Democratic",
+              1917.0,
+              "Re-elected",
+              "William F. Stevenson (D) Unopposed"
+            ],
+            [
+              "South Carolina 6",
+              "Philip H. Stoll",
+              "Democratic",
+              1919.0,
+              "Re-elected",
+              "Philip H. Stoll (D) Unopposed"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1919.0
+          ],
+          [
+            1919.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "max",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 791,
+    "question": "What is the last year on this list someone was first elected?",
+    "table_id": "1-1342451-38",
+    "page_title": "United States House of Representatives elections, 1920",
+    "source_sql": {
+      "sel": 3,
+      "conds": [],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

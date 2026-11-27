@@ -1,0 +1,187 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: In the US Open championship and the outcome is runner-up, what is the minimum year?\nColumns: c0 = Outcome (text), c1 = Year (real), c2 = Championship (text), c3 = Surface (text), c4 = Partner (text), c5 = Opponents in the final (text), c6 = Score in the final (text)\nCurrent table (JSON rows):\n[\"Runner-up\", 1978.0, \"Wimbledon\", \"Grass\", \"Fleming\", \"Hewitt McMillan\", \"1–6, 4–6, 2–6\"]\n[\"Winner\", 1979.0, \"Wimbledon\", \"Grass\", \"Fleming\", \"Gottfried Ramírez\", \"4–6, 6–4, 6–2, 6–2\"]\n[\"Winner\", 1979.0, \"US Open\", \"Hard\", \"Fleming\", \"Lutz Smith\", \"6–2, 6–4\"]\n[\"Runner-up\", 1980.0, \"US Open\", \"Hard\", \"Fleming\", \"Lutz Smith\", \"6–7, 6–3, 1–6, 6–3, 3–6\"]\n[\"Winner\", 1981.0, \"Wimbledon (2)\", \"Grass\", \"Fleming\", \"Lutz Smith\", \"6–4, 6–4, 6–4\"]\n[\"Winner\", 1981.0, \"US Open (2)\", \"Hard\", \"Fleming\", \"Günthardt McNamara\", \"walkover\"]\n[\"Runner-up\", 1982.0, \"Wimbledon (2)\", \"Grass\", \"Fleming\", \"McNamara McNamee\", \"3–6, 2–6\"]\n[\"Winner\", 1983.0, \"Wimbledon (3)\", \"Grass\", \"Fleming\", \"Gullikson Tom Gullikson\", \"6–4, 6–3, 6–4\"]\n[\"Winner\", 1983.0, \"US Open (3)\", \"Hard\", \"Fleming\", \"Buehning Winitsky\", \"6–3, 6–4, 6–2\"]\n[\"Winner\", 1984.0, \"Wimbledon (4)\", \"Grass\", \"Fleming\", \"Cash McNamee\", \"6–2, 5–7, 6–2, 3–6, 6–3\"]\n[\"Winner\", 1989.0, \"US Open (4)\", \"Hard\", \"Woodforde\", \"Flach Seguso\", \"6–4, 4–6, 6–3, 6–3\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Outcome",
+            "Year",
+            "Championship",
+            "Surface",
+            "Partner",
+            "Opponents in the final",
+            "Score in the final"
+          ],
+          "types": [
+            "text",
+            "real",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Runner-up",
+              1978.0,
+              "Wimbledon",
+              "Grass",
+              "Fleming",
+              "Hewitt McMillan",
+              "1–6, 4–6, 2–6"
+            ],
+            [
+              "Winner",
+              1979.0,
+              "Wimbledon",
+              "Grass",
+              "Fleming",
+              "Gottfried Ramírez",
+              "4–6, 6–4, 6–2, 6–2"
+            ],
+            [
+              "Winner",
+              1979.0,
+              "US Open",
+              "Hard",
+              "Fleming",
+              "Lutz Smith",
+              "6–2, 6–4"
+            ],
+            [
+              "Runner-up",
+              1980.0,
+              "US Open",
+              "Hard",
+              "Fleming",
+              "Lutz Smith",
+              "6–7, 6–3, 1–6, 6–3, 3–6"
+            ],
+            [
+              "Winner",
+              1981.0,
+              "Wimbledon (2)",
+              "Grass",
+              "Fleming",
+              "Lutz Smith",
+              "6–4, 6–4, 6–4"
+            ],
+            [
+              "Winner",
+              1981.0,
+              "US Open (2)",
+              "Hard",
+              "Fleming",
+              "Günthardt McNamara",
+              "walkover"
+            ],
+            [
+              "Runner-up",
+              1982.0,
+              "Wimbledon (2)",
+              "Grass",
+              "Fleming",
+              "McNamara McNamee",
+              "3–6, 2–6"
+            ],
+            [
+              "Winner",
+              1983.0,
+              "Wimbledon (3)",
+              "Grass",
+              "Fleming",
+              "Gullikson Tom Gullikson",
+              "6–4, 6–3, 6–4"
+            ],
+            [
+              "Winner",
+              1983.0,
+              "US Open (3)",
+              "Hard",
+              "Fleming",
+              "Buehning Winitsky",
+              "6–3, 6–4, 6–2"
+            ],
+            [
+              "Winner",
+              1984.0,
+              "Wimbledon (4)",
+              "Grass",
+              "Fleming",
+              "Cash McNamee",
+              "6–2, 5–7, 6–2, 3–6, 6–3"
+            ],
+            [
+              "Winner",
+              1989.0,
+              "US Open (4)",
+              "Hard",
+              "Woodforde",
+              "Flach Seguso",
+              "6–4, 4–6, 6–3, 6–3"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1980.0
+          ],
+          [
+            1979.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "min",
+          "where": [
+            [
+              "c0",
+              "eq",
+              "Runner-up"
+            ],
+            [
+              "c2",
+              "eq",
+              "US Open"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 2660,
+    "question": "In the US Open championship and the outcome is runner-up, what is the minimum year?",
+    "table_id": "1-22597626-2",
+    "page_title": "John McEnroe career statistics",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          0,
+          0,
+          "Runner-up"
+        ],
+        [
+          2,
+          0,
+          "US Open"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

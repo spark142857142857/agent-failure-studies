@@ -1,0 +1,380 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which Total Goals have an FA Cup Goals of 0, and an FA Cup Apps of 3, and a Position of fw?\nColumns: c0 = Name (text), c1 = Position (text), c2 = League Apps (text), c3 = League Goals (real), c4 = FA Cup Apps (text), c5 = FA Cup Goals (real), c6 = League Cup Apps (real), c7 = League Cup Goals (real), c8 = Total Apps (text), c9 = Total Goals (real)\nCurrent table (JSON rows):\n[\"Sam Allardyce\", \"DF\", \"37\", 0.0, \"3\", 0.0, 2.0, 0.0, \"42\", 0.0]\n[\"David Burke\", \"DF\", \"31\", 1.0, \"3\", 0.0, 2.0, 0.0, \"36\", 1.0]\n[\"Peter Butler\", \"MF\", \"0 (4)\", 0.0, \"0\", 0.0, 0.0, 0.0, \"0 (4)\", 0.0]\n[\"Mick Carmody\", \"DF\", \"8\", 0.0, \"0\", 0.0, 0.0, 0.0, \"8\", 0.0]\n[\"Graham Cooper\", \"FW\", \"31 (3)\", 5.0, \"3\", 0.0, 2.0, 0.0, \"36 (3)\", 5.0]\n[\"David Cowling\", \"MF\", \"29 (3)\", 4.0, \"3\", 0.0, 1.0, 0.0, \"33 (3)\", 4.0]\n[\"Brian Cox\", \"GK\", \"37\", 0.0, \"3\", 0.0, 2.0, 0.0, \"42\", 0.0]\n[\"Steve Doyle\", \"MF\", \"36\", 2.0, \"3\", 0.0, 2.0, 0.0, \"41\", 2.0]\n[\"Paul Jones\", \"DF\", \"23\", 1.0, \"0\", 0.0, 2.0, 1.0, \"25\", 2.0]\n[\"Brian Laws\", \"DF\", \"25\", 1.0, \"3\", 0.0, 2.0, 0.0, \"30\", 1.0]\n[\"Mark Lillis\", \"MF\", \"35\", 13.0, \"3\", 2.0, 1.0, 1.0, \"39\", 16.0]\n[\"Keith Mason\", \"GK\", \"5\", 0.0, \"0\", 0.0, 0.0, 0.0, \"5\", 0.0]\n[\"Ian Measham\", \"DF\", \"17\", 0.0, \"0\", 0.0, 0.0, 0.0, \"17\", 0.0]\n[\"Daral Pugh\", \"MF\", \"24 (5)\", 1.0, \"1 (2)\", 1.0, 1.0, 0.0, \"26 (7)\", 2.0]\n[\"Liam Robinson\", \"FW\", \"13 (2)\", 1.0, \"0\", 0.0, 0.0, 0.0, \"13 (2)\", 1.0]\n[\"Brian Stanton\", \"MF\", \"3\", 1.0, \"0\", 0.0, 0.0, 0.0, \"3\", 1.0]\n[\"Steve Stoutt\", \"DF\", \"3\", 0.0, \"3\", 0.0, 0.0, 0.0, \"6\", 0.0]\n[\"Dale Tempest\", \"FW\", \"34 (1)\", 15.0, \"2\", 1.0, 1.0, 0.0, \"37 (1)\", 16.0]\n[\"Robbie Turner\", \"FW\", \"0 (2)\", 0.0, \"0\", 0.0, 1.0, 0.0, \"1 (2)\", 0.0]\n[\"Ian Wadsworth\", \"FW\", \"0 (1)\", 0.0, \"0\", 0.0, 0.0, 0.0, \"0 (1)\", 0.0]\n[\"Simon Webster\", \"DF\", \"16\", 1.0, \"0\", 0.0, 0.0, 0.0, \"16\", 1.0]\n[\"Phil Wilson\", \"MF\", \"40\", 3.0, \"3\", 0.0, 2.0, 0.0, \"45\", 3.0]\n[\"Julian Winter\", \"MF\", \"15 (1)\", 2.0, \"0 (1)\", 0.0, 1.0, 0.0, \"16 (2)\", 2.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Name",
+            "Position",
+            "League Apps",
+            "League Goals",
+            "FA Cup Apps",
+            "FA Cup Goals",
+            "League Cup Apps",
+            "League Cup Goals",
+            "Total Apps",
+            "Total Goals"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text",
+            "real",
+            "real",
+            "real",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              "Sam Allardyce",
+              "DF",
+              "37",
+              0.0,
+              "3",
+              0.0,
+              2.0,
+              0.0,
+              "42",
+              0.0
+            ],
+            [
+              "David Burke",
+              "DF",
+              "31",
+              1.0,
+              "3",
+              0.0,
+              2.0,
+              0.0,
+              "36",
+              1.0
+            ],
+            [
+              "Peter Butler",
+              "MF",
+              "0 (4)",
+              0.0,
+              "0",
+              0.0,
+              0.0,
+              0.0,
+              "0 (4)",
+              0.0
+            ],
+            [
+              "Mick Carmody",
+              "DF",
+              "8",
+              0.0,
+              "0",
+              0.0,
+              0.0,
+              0.0,
+              "8",
+              0.0
+            ],
+            [
+              "Graham Cooper",
+              "FW",
+              "31 (3)",
+              5.0,
+              "3",
+              0.0,
+              2.0,
+              0.0,
+              "36 (3)",
+              5.0
+            ],
+            [
+              "David Cowling",
+              "MF",
+              "29 (3)",
+              4.0,
+              "3",
+              0.0,
+              1.0,
+              0.0,
+              "33 (3)",
+              4.0
+            ],
+            [
+              "Brian Cox",
+              "GK",
+              "37",
+              0.0,
+              "3",
+              0.0,
+              2.0,
+              0.0,
+              "42",
+              0.0
+            ],
+            [
+              "Steve Doyle",
+              "MF",
+              "36",
+              2.0,
+              "3",
+              0.0,
+              2.0,
+              0.0,
+              "41",
+              2.0
+            ],
+            [
+              "Paul Jones",
+              "DF",
+              "23",
+              1.0,
+              "0",
+              0.0,
+              2.0,
+              1.0,
+              "25",
+              2.0
+            ],
+            [
+              "Brian Laws",
+              "DF",
+              "25",
+              1.0,
+              "3",
+              0.0,
+              2.0,
+              0.0,
+              "30",
+              1.0
+            ],
+            [
+              "Mark Lillis",
+              "MF",
+              "35",
+              13.0,
+              "3",
+              2.0,
+              1.0,
+              1.0,
+              "39",
+              16.0
+            ],
+            [
+              "Keith Mason",
+              "GK",
+              "5",
+              0.0,
+              "0",
+              0.0,
+              0.0,
+              0.0,
+              "5",
+              0.0
+            ],
+            [
+              "Ian Measham",
+              "DF",
+              "17",
+              0.0,
+              "0",
+              0.0,
+              0.0,
+              0.0,
+              "17",
+              0.0
+            ],
+            [
+              "Daral Pugh",
+              "MF",
+              "24 (5)",
+              1.0,
+              "1 (2)",
+              1.0,
+              1.0,
+              0.0,
+              "26 (7)",
+              2.0
+            ],
+            [
+              "Liam Robinson",
+              "FW",
+              "13 (2)",
+              1.0,
+              "0",
+              0.0,
+              0.0,
+              0.0,
+              "13 (2)",
+              1.0
+            ],
+            [
+              "Brian Stanton",
+              "MF",
+              "3",
+              1.0,
+              "0",
+              0.0,
+              0.0,
+              0.0,
+              "3",
+              1.0
+            ],
+            [
+              "Steve Stoutt",
+              "DF",
+              "3",
+              0.0,
+              "3",
+              0.0,
+              0.0,
+              0.0,
+              "6",
+              0.0
+            ],
+            [
+              "Dale Tempest",
+              "FW",
+              "34 (1)",
+              15.0,
+              "2",
+              1.0,
+              1.0,
+              0.0,
+              "37 (1)",
+              16.0
+            ],
+            [
+              "Robbie Turner",
+              "FW",
+              "0 (2)",
+              0.0,
+              "0",
+              0.0,
+              1.0,
+              0.0,
+              "1 (2)",
+              0.0
+            ],
+            [
+              "Ian Wadsworth",
+              "FW",
+              "0 (1)",
+              0.0,
+              "0",
+              0.0,
+              0.0,
+              0.0,
+              "0 (1)",
+              0.0
+            ],
+            [
+              "Simon Webster",
+              "DF",
+              "16",
+              1.0,
+              "0",
+              0.0,
+              0.0,
+              0.0,
+              "16",
+              1.0
+            ],
+            [
+              "Phil Wilson",
+              "MF",
+              "40",
+              3.0,
+              "3",
+              0.0,
+              2.0,
+              0.0,
+              "45",
+              3.0
+            ],
+            [
+              "Julian Winter",
+              "MF",
+              "15 (1)",
+              2.0,
+              "0 (1)",
+              0.0,
+              1.0,
+              0.0,
+              "16 (2)",
+              2.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            5.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c9",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c5",
+              "eq",
+              0
+            ],
+            [
+              "c4",
+              "eq",
+              "3"
+            ],
+            [
+              "c1",
+              "eq",
+              "fw"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 13744,
+    "question": "Which Total Goals have an FA Cup Goals of 0, and an FA Cup Apps of 3, and a Position of fw?",
+    "table_id": "2-18491733-1",
+    "page_title": "1984–85 Huddersfield Town F.C. season",
+    "source_sql": {
+      "sel": 9,
+      "conds": [
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          "3"
+        ],
+        [
+          1,
+          0,
+          "fw"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

@@ -1,0 +1,147 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: what is the year when the notes is 5000 m and the competition is world junior championships in athletics?\nColumns: c0 = Year (real), c1 = Competition (text), c2 = Venue (text), c3 = Position (text), c4 = Notes (text)\nCurrent table (JSON rows):\n[2007.0, \"World Cross Country Championships\", \"Mombasa , Kenya\", \"5th\", \"Junior race\"]\n[2008.0, \"World Cross Country Championships\", \"Edinburgh , Scotland\", \"1st\", \"Junior race\"]\n[2008.0, \"World Junior Championships in Athletics\", \"Bydgoszcz , Poland\", \"2nd\", \"5000 m\"]\n[2009.0, \"World Cross Country Championships\", \"Amman , Jordan\", \"1st\", \"Junior race\"]\n[2009.0, \"Ethiopian Athletics Championships\", \"Addis Ababa , Ethiopia\", \"1st\", \"5000 m\"]\n[2009.0, \"African Junior Championships\", \"Bambous , Mauritius\", \"1st\", \"5000 m\"]\n[2009.0, \"World Championships\", \"Berlin , Germany\", \"8th\", \"5000 m\"]\n[2010.0, \"World Junior Championships\", \"Moncton , Canada\", \"1st\", \"5000 m\"]\n[2012.0, \"World Indoor Championships\", \"Istanbul , Turkey\", \"1st\", \"1500 m\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Competition",
+            "Venue",
+            "Position",
+            "Notes"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              2007.0,
+              "World Cross Country Championships",
+              "Mombasa , Kenya",
+              "5th",
+              "Junior race"
+            ],
+            [
+              2008.0,
+              "World Cross Country Championships",
+              "Edinburgh , Scotland",
+              "1st",
+              "Junior race"
+            ],
+            [
+              2008.0,
+              "World Junior Championships in Athletics",
+              "Bydgoszcz , Poland",
+              "2nd",
+              "5000 m"
+            ],
+            [
+              2009.0,
+              "World Cross Country Championships",
+              "Amman , Jordan",
+              "1st",
+              "Junior race"
+            ],
+            [
+              2009.0,
+              "Ethiopian Athletics Championships",
+              "Addis Ababa , Ethiopia",
+              "1st",
+              "5000 m"
+            ],
+            [
+              2009.0,
+              "African Junior Championships",
+              "Bambous , Mauritius",
+              "1st",
+              "5000 m"
+            ],
+            [
+              2009.0,
+              "World Championships",
+              "Berlin , Germany",
+              "8th",
+              "5000 m"
+            ],
+            [
+              2010.0,
+              "World Junior Championships",
+              "Moncton , Canada",
+              "1st",
+              "5000 m"
+            ],
+            [
+              2012.0,
+              "World Indoor Championships",
+              "Istanbul , Turkey",
+              "1st",
+              "1500 m"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "count",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "5000 m"
+            ],
+            [
+              "c1",
+              "eq",
+              "world junior championships in athletics"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 8602,
+    "question": "what is the year when the notes is 5000 m and the competition is world junior championships in athletics?",
+    "table_id": "2-16675572-1",
+    "page_title": "Genzebe Dibaba",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          4,
+          0,
+          "5000 m"
+        ],
+        [
+          1,
+          0,
+          "world junior championships in athletics"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

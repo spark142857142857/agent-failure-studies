@@ -1,0 +1,164 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the highest round of Ian Cole, who played position d from the United States?\nColumns: c0 = Round (real), c1 = Player (text), c2 = Position (text), c3 = Nationality (text), c4 = College/Junior/Club Team (League) (text)\nCurrent table (JSON rows):\n[1.0, \"Lars Eller\", \"C\", \"Denmark\", \"Frölunda HC ( Swedish Elite League )\"]\n[1.0, \"Ian Cole\", \"D\", \"United States\", \"US National Team Development Program ( NAHL )\"]\n[1.0, \"David Perron\", \"LW\", \"Canada\", \"Lewiston Maineiacs ( QMJHL )\"]\n[2.0, \"Simon Hjalmarsson\", \"RW\", \"Sweden\", \"Frölunda HC ( Swe Jr. )\"]\n[2.0, \"Aaron Palushaj\", \"RW\", \"United States\", \"Des Moines Buccaneers ( USHL )\"]\n[3.0, \"Brett Sonne\", \"C/LW\", \"Canada\", \"Calgary Hitmen ( WHL )\"]\n[4.0, \"Cade Fairchild\", \"D\", \"United States\", \"US National Team Development Program ( NAHL )\"]\n[4.0, \"Travis Erstad\", \"C/RW\", \"United States\", \"Lincoln Stars ( USHL )\"]\n[6.0, \"Anthony Peluso\", \"D\", \"Canada\", \"Erie Otters ( OHL )\"]\n[7.0, \"Trevor Nill\", \"C\", \"United States\", \"Detroit Compuware (Michigan midget)\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Round",
+            "Player",
+            "Position",
+            "Nationality",
+            "College/Junior/Club Team (League)"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Lars Eller",
+              "C",
+              "Denmark",
+              "Frölunda HC ( Swedish Elite League )"
+            ],
+            [
+              1.0,
+              "Ian Cole",
+              "D",
+              "United States",
+              "US National Team Development Program ( NAHL )"
+            ],
+            [
+              1.0,
+              "David Perron",
+              "LW",
+              "Canada",
+              "Lewiston Maineiacs ( QMJHL )"
+            ],
+            [
+              2.0,
+              "Simon Hjalmarsson",
+              "RW",
+              "Sweden",
+              "Frölunda HC ( Swe Jr. )"
+            ],
+            [
+              2.0,
+              "Aaron Palushaj",
+              "RW",
+              "United States",
+              "Des Moines Buccaneers ( USHL )"
+            ],
+            [
+              3.0,
+              "Brett Sonne",
+              "C/LW",
+              "Canada",
+              "Calgary Hitmen ( WHL )"
+            ],
+            [
+              4.0,
+              "Cade Fairchild",
+              "D",
+              "United States",
+              "US National Team Development Program ( NAHL )"
+            ],
+            [
+              4.0,
+              "Travis Erstad",
+              "C/RW",
+              "United States",
+              "Lincoln Stars ( USHL )"
+            ],
+            [
+              6.0,
+              "Anthony Peluso",
+              "D",
+              "Canada",
+              "Erie Otters ( OHL )"
+            ],
+            [
+              7.0,
+              "Trevor Nill",
+              "C",
+              "United States",
+              "Detroit Compuware (Michigan midget)"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "max",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "d"
+            ],
+            [
+              "c3",
+              "eq",
+              "united states"
+            ],
+            [
+              "c1",
+              "eq",
+              "ian cole"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 5515,
+    "question": "What is the highest round of Ian Cole, who played position d from the United States?",
+    "table_id": "2-11801649-17",
+    "page_title": "2007–08 St. Louis Blues season",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          2,
+          0,
+          "d"
+        ],
+        [
+          3,
+          0,
+          "united states"
+        ],
+        [
+          1,
+          0,
+          "ian cole"
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

@@ -1,0 +1,126 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What Number of electorates (2009) has a District of mathura, and a Name of mant?\nColumns: c0 = Constituency number (text), c1 = Name (text), c2 = Reserved for ( SC / ST /None) (text), c3 = District (text), c4 = Number of electorates (2009) (real)\nCurrent table (JSON rows):\n[\"81\", \"Chhata\", \"None\", \"Mathura\", 258625.0]\n[\"82\", \"Mant\", \"None\", \"Mathura\", 260036.0]\n[\"83\", \"Goverdhan\", \"None\", \"Mathura\", 234537.0]\n[\"84\", \"Mathura\", \"None\", \"Mathura\", 300773.0]\n[\"85\", \"Baldev\", \"SC\", \"Mathura\", 283495.0]\n[\"Total:\", \"Total:\", \"Total:\", \"Total:\", 1337466.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Constituency number",
+            "Name",
+            "Reserved for ( SC / ST /None)",
+            "District",
+            "Number of electorates (2009)"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              "81",
+              "Chhata",
+              "None",
+              "Mathura",
+              258625.0
+            ],
+            [
+              "82",
+              "Mant",
+              "None",
+              "Mathura",
+              260036.0
+            ],
+            [
+              "83",
+              "Goverdhan",
+              "None",
+              "Mathura",
+              234537.0
+            ],
+            [
+              "84",
+              "Mathura",
+              "None",
+              "Mathura",
+              300773.0
+            ],
+            [
+              "85",
+              "Baldev",
+              "SC",
+              "Mathura",
+              283495.0
+            ],
+            [
+              "Total:",
+              "Total:",
+              "Total:",
+              "Total:",
+              1337466.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            260036.0
+          ],
+          [
+            283495.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "min",
+          "where": [
+            [
+              "c3",
+              "eq",
+              "mathura"
+            ],
+            [
+              "c1",
+              "eq",
+              "mant"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 13118,
+    "question": "What Number of electorates (2009) has a District of mathura, and a Name of mant?",
+    "table_id": "2-18125350-1",
+    "page_title": "Mathura (Lok Sabha constituency)",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          3,
+          0,
+          "mathura"
+        ],
+        [
+          1,
+          0,
+          "mant"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

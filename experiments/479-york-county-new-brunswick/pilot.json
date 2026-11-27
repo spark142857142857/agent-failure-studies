@@ -1,0 +1,154 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: With an Area km 2 of less than 130.68, what is McAdam's Population?\nColumns: c0 = Official Name (text), c1 = Status (text), c2 = Area km 2 (real), c3 = Population (real), c4 = Census Ranking (text)\nCurrent table (JSON rows):\n[\"Fredericton\", \"City\", 130.68, 56224.0, \"90 of 5,008\"]\n[\"New Maryland\", \"Village\", 21.23, 4232.0, \"791 of 5,008\"]\n[\"Upper Miramichi\", \"Rural community\", 1835.01, 2373.0, \"1,180 of 5,008\"]\n[\"McAdam\", \"Village\", 14.47, 1284.0, \"1,773 of 5,008\"]\n[\"Nackawic\", \"Town\", 8.4, 1049.0, \"2,016 of 5,008\"]\n[\"Stanley\", \"Village\", 17.34, 419.0, \"3,234 of 5,008\"]\n[\"Canterbury\", \"Village\", 5.34, 331.0, \"3,527 of 5,008\"]\n[\"Harvey\", \"Village\", 2.46, 363.0, \"3,420 of 5,008\"]\n[\"Millville\", \"Village\", 12.16, 307.0, \"3,612 of 5,008\"]\n[\"Meductic\", \"Village\", 5.57, 270.0, \"3,741 of 5,008\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Official Name",
+            "Status",
+            "Area km 2",
+            "Population",
+            "Census Ranking"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Fredericton",
+              "City",
+              130.68,
+              56224.0,
+              "90 of 5,008"
+            ],
+            [
+              "New Maryland",
+              "Village",
+              21.23,
+              4232.0,
+              "791 of 5,008"
+            ],
+            [
+              "Upper Miramichi",
+              "Rural community",
+              1835.01,
+              2373.0,
+              "1,180 of 5,008"
+            ],
+            [
+              "McAdam",
+              "Village",
+              14.47,
+              1284.0,
+              "1,773 of 5,008"
+            ],
+            [
+              "Nackawic",
+              "Town",
+              8.4,
+              1049.0,
+              "2,016 of 5,008"
+            ],
+            [
+              "Stanley",
+              "Village",
+              17.34,
+              419.0,
+              "3,234 of 5,008"
+            ],
+            [
+              "Canterbury",
+              "Village",
+              5.34,
+              331.0,
+              "3,527 of 5,008"
+            ],
+            [
+              "Harvey",
+              "Village",
+              2.46,
+              363.0,
+              "3,420 of 5,008"
+            ],
+            [
+              "Millville",
+              "Village",
+              12.16,
+              307.0,
+              "3,612 of 5,008"
+            ],
+            [
+              "Meductic",
+              "Village",
+              5.57,
+              270.0,
+              "3,741 of 5,008"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1284.0
+          ],
+          [
+            331.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c2",
+              "lt",
+              130.68
+            ],
+            [
+              "c0",
+              "eq",
+              "mcadam"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 13236,
+    "question": "With an Area km 2 of less than 130.68, what is McAdam's Population?",
+    "table_id": "2-176533-1",
+    "page_title": "York County, New Brunswick",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          2,
+          2,
+          130.68
+        ],
+        [
+          0,
+          0,
+          "mcadam"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

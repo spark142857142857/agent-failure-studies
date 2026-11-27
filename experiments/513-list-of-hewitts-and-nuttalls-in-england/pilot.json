@@ -1,0 +1,224 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the lowest height for Parent grasmoor when it has a Prom larger than 117?\nColumns: c0 = Peak (text), c1 = Height (m) (real), c2 = Prom. (m) (real), c3 = Class (text), c4 = Parent (text)\nCurrent table (JSON rows):\n[\"Grasmoor\", 852.0, 519.0, \"Marilyn\", \"Scafell Pike\"]\n[\"Crag Hill\", 839.0, 117.0, \"Hewitt\", \"Grasmoor\"]\n[\"Grisedale Pike\", 791.0, 189.0, \"Marilyn\", \"Grasmoor\"]\n[\"Sail\", 773.0, 32.0, \"Hewitt\", \"Crag Hill\"]\n[\"Wandope\", 772.0, 30.0, \"Hewitt\", \"Crag Hill\"]\n[\"Hopegill Head\", 770.0, 97.0, \"Hewitt\", \"Grisedale Pike\"]\n[\"Sand Hill\", 756.0, 18.0, \"Nuttall\", \"Hopegill Head\"]\n[\"Dale Head\", 753.0, 397.0, \"Marilyn\", \"Great Gable\"]\n[\"Hobcarton Crag\", 739.0, 37.0, \"Hewitt\", \"Grisedale Pike\"]\n[\"Robinson\", 737.0, 161.0, \"Marilyn\", \"Dale Head\"]\n[\"Hindscarth\", 727.0, 71.0, \"Hewitt\", \"Dale Head\"]\n[\"Whiteside east top\", 719.0, 39.0, \"Hewitt\", \"Hopegill Head\"]\n[\"Whiteside\", 707.0, 18.0, \"Nuttall\", \"Whiteside east top\"]\n[\"Ladyside Pike\", 703.0, 28.0, \"Nuttall\", \"Hopegill Head\"]\n[\"Scar Crags\", 672.0, 55.0, \"Hewitt\", \"Crag Hill\"]\n[\"Whiteless Pike\", 660.0, 36.0, \"Hewitt\", \"Crag Hill\"]\n[\"High Spy\", 653.0, 148.0, \"Hewitt\", \"Dale Head\"]\n[\"Causey Pike\", 637.0, 40.0, \"Hewitt\", \"Scar Crags\"]\n[\"High Spy north top\", 634.0, 16.0, \"Nuttall\", \"High Spy\"]\n[\"Hobcarton End\", 634.0, 15.0, \"Nuttall\", \"Grisedale Pike\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Peak",
+            "Height (m)",
+            "Prom. (m)",
+            "Class",
+            "Parent"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Grasmoor",
+              852.0,
+              519.0,
+              "Marilyn",
+              "Scafell Pike"
+            ],
+            [
+              "Crag Hill",
+              839.0,
+              117.0,
+              "Hewitt",
+              "Grasmoor"
+            ],
+            [
+              "Grisedale Pike",
+              791.0,
+              189.0,
+              "Marilyn",
+              "Grasmoor"
+            ],
+            [
+              "Sail",
+              773.0,
+              32.0,
+              "Hewitt",
+              "Crag Hill"
+            ],
+            [
+              "Wandope",
+              772.0,
+              30.0,
+              "Hewitt",
+              "Crag Hill"
+            ],
+            [
+              "Hopegill Head",
+              770.0,
+              97.0,
+              "Hewitt",
+              "Grisedale Pike"
+            ],
+            [
+              "Sand Hill",
+              756.0,
+              18.0,
+              "Nuttall",
+              "Hopegill Head"
+            ],
+            [
+              "Dale Head",
+              753.0,
+              397.0,
+              "Marilyn",
+              "Great Gable"
+            ],
+            [
+              "Hobcarton Crag",
+              739.0,
+              37.0,
+              "Hewitt",
+              "Grisedale Pike"
+            ],
+            [
+              "Robinson",
+              737.0,
+              161.0,
+              "Marilyn",
+              "Dale Head"
+            ],
+            [
+              "Hindscarth",
+              727.0,
+              71.0,
+              "Hewitt",
+              "Dale Head"
+            ],
+            [
+              "Whiteside east top",
+              719.0,
+              39.0,
+              "Hewitt",
+              "Hopegill Head"
+            ],
+            [
+              "Whiteside",
+              707.0,
+              18.0,
+              "Nuttall",
+              "Whiteside east top"
+            ],
+            [
+              "Ladyside Pike",
+              703.0,
+              28.0,
+              "Nuttall",
+              "Hopegill Head"
+            ],
+            [
+              "Scar Crags",
+              672.0,
+              55.0,
+              "Hewitt",
+              "Crag Hill"
+            ],
+            [
+              "Whiteless Pike",
+              660.0,
+              36.0,
+              "Hewitt",
+              "Crag Hill"
+            ],
+            [
+              "High Spy",
+              653.0,
+              148.0,
+              "Hewitt",
+              "Dale Head"
+            ],
+            [
+              "Causey Pike",
+              637.0,
+              40.0,
+              "Hewitt",
+              "Scar Crags"
+            ],
+            [
+              "High Spy north top",
+              634.0,
+              16.0,
+              "Nuttall",
+              "High Spy"
+            ],
+            [
+              "Hobcarton End",
+              634.0,
+              15.0,
+              "Nuttall",
+              "Grisedale Pike"
+            ]
+          ]
+        },
+        "results": [
+          [
+            791.0
+          ],
+          [
+            634.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "min",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "grasmoor"
+            ],
+            [
+              "c2",
+              "gt",
+              117
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6184,
+    "question": "What is the lowest height for Parent grasmoor when it has a Prom larger than 117?",
+    "table_id": "2-10814429-3",
+    "page_title": "List of Hewitts and Nuttalls in England",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          4,
+          0,
+          "grasmoor"
+        ],
+        [
+          2,
+          1,
+          117
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

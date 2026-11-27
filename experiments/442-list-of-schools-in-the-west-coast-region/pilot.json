@@ -1,0 +1,174 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the average roll of a school with state authority and a decile of 9?\nColumns: c0 = Name (text), c1 = Years (text), c2 = Area (text), c3 = Authority (text), c4 = Decile (real), c5 = Roll (real)\nCurrent table (JSON rows):\n[\"Buller High School\", \"9–15\", \"Westport\", \"State\", 3.0, 361.0]\n[\"Granity School\", \"1–8\", \"Granity\", \"State\", 4.0, 37.0]\n[\"Inangahua Junction School\", \"1–6\", \"Inangahua Junction\", \"State\", 6.0, 14.0]\n[\"Karamea Area School\", \"1–15\", \"Karamea\", \"State\", 5.0, 93.0]\n[\"Maruia School\", \"1–8\", \"Maruia\", \"State\", 9.0, 19.0]\n[\"Reefton Area School\", \"1–15\", \"Reefton\", \"State\", 3.0, 206.0]\n[\"Sacred Heart School\", \"1–8\", \"Reefton\", \"State integrated\", 4.0, 34.0]\n[\"St Canice's School\", \"1–8\", \"Westport\", \"State integrated\", 4.0, 160.0]\n[\"Waimangaroa School\", \"1–8\", \"Waimangaroa\", \"State\", 2.0, 18.0]\n[\"Westport North School\", \"1–8\", \"Westport\", \"State\", 4.0, 260.0]\n[\"Westport South School\", \"1–8\", \"Westport\", \"State\", 4.0, 274.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Name",
+            "Years",
+            "Area",
+            "Authority",
+            "Decile",
+            "Roll"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Buller High School",
+              "9–15",
+              "Westport",
+              "State",
+              3.0,
+              361.0
+            ],
+            [
+              "Granity School",
+              "1–8",
+              "Granity",
+              "State",
+              4.0,
+              37.0
+            ],
+            [
+              "Inangahua Junction School",
+              "1–6",
+              "Inangahua Junction",
+              "State",
+              6.0,
+              14.0
+            ],
+            [
+              "Karamea Area School",
+              "1–15",
+              "Karamea",
+              "State",
+              5.0,
+              93.0
+            ],
+            [
+              "Maruia School",
+              "1–8",
+              "Maruia",
+              "State",
+              9.0,
+              19.0
+            ],
+            [
+              "Reefton Area School",
+              "1–15",
+              "Reefton",
+              "State",
+              3.0,
+              206.0
+            ],
+            [
+              "Sacred Heart School",
+              "1–8",
+              "Reefton",
+              "State integrated",
+              4.0,
+              34.0
+            ],
+            [
+              "St Canice's School",
+              "1–8",
+              "Westport",
+              "State integrated",
+              4.0,
+              160.0
+            ],
+            [
+              "Waimangaroa School",
+              "1–8",
+              "Waimangaroa",
+              "State",
+              2.0,
+              18.0
+            ],
+            [
+              "Westport North School",
+              "1–8",
+              "Westport",
+              "State",
+              4.0,
+              260.0
+            ],
+            [
+              "Westport South School",
+              "1–8",
+              "Westport",
+              "State",
+              4.0,
+              274.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            19.0
+          ],
+          [
+            206.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c3",
+              "eq",
+              "state"
+            ],
+            [
+              "c4",
+              "eq",
+              9
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 14726,
+    "question": "What is the average roll of a school with state authority and a decile of 9?",
+    "table_id": "2-12300697-1",
+    "page_title": "List of schools in the West Coast Region",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          3,
+          0,
+          "state"
+        ],
+        [
+          4,
+          0,
+          9
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

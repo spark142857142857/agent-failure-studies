@@ -1,0 +1,164 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Name the FCC info for call sign of w279at\nColumns: c0 = Call sign (text), c1 = Frequency MHz (text), c2 = City of license (text), c3 = ERP W (real), c4 = Class (text), c5 = FCC info (text)\nCurrent table (JSON rows):\n[\"W212CA\", \"90.3 FM\", \"Bay Minette, Alabama\", 27.0, \"D\", \"FCC\"]\n[\"W214BW\", \"90.7 FM\", \"Citronelle, Alabama\", 13.0, \"D\", \"FCC\"]\n[\"W227AP\", \"93.3 FM\", \"Lucedale, Mississippi\", 1.0, \"D\", \"FCC\"]\n[\"W279AT\", \"103.7 FM\", \"Robertsdale, Alabama\", 25.0, \"D\", \"FCC\"]\n[\"W295AJ\", \"106.9 FM\", \"Jackson, Alabama\", 55.0, \"D\", \"FCC\"]\n[\"W295AP\", \"106.9 FM\", \"Bay Minette, Alabama\", 4.0, \"D\", \"FCC\"]\n[\"W221CD\", \"92.1 FM\", \"Brewton, Alabama\", 17.0, \"D\", \"FCC\"]\n[\"W237BE\", \"95.3 FM\", \"Brewton, Alabama\", 2.0, \"D\", \"FCC\"]\n[\"W258AQ\", \"99.5 FM\", \"Citronelle, Alabama\", 13.0, \"D\", \"FCC\"]\n[\"W262BL\", \"100.3 FM\", \"Gulf Shores, Alabama\", 1.0, \"D\", \"FCC\"]\n[\"W278AP\", \"103.5 FM\", \"Daphne, Alabama\", 25.0, \"D\", \"FCC\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Call sign",
+            "Frequency MHz",
+            "City of license",
+            "ERP W",
+            "Class",
+            "FCC info"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "W212CA",
+              "90.3 FM",
+              "Bay Minette, Alabama",
+              27.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "W214BW",
+              "90.7 FM",
+              "Citronelle, Alabama",
+              13.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "W227AP",
+              "93.3 FM",
+              "Lucedale, Mississippi",
+              1.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "W279AT",
+              "103.7 FM",
+              "Robertsdale, Alabama",
+              25.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "W295AJ",
+              "106.9 FM",
+              "Jackson, Alabama",
+              55.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "W295AP",
+              "106.9 FM",
+              "Bay Minette, Alabama",
+              4.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "W221CD",
+              "92.1 FM",
+              "Brewton, Alabama",
+              17.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "W237BE",
+              "95.3 FM",
+              "Brewton, Alabama",
+              2.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "W258AQ",
+              "99.5 FM",
+              "Citronelle, Alabama",
+              13.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "W262BL",
+              "100.3 FM",
+              "Gulf Shores, Alabama",
+              1.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "W278AP",
+              "103.5 FM",
+              "Daphne, Alabama",
+              25.0,
+              "D",
+              "FCC"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "FCC"
+          ],
+          [
+            "FCC"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "none",
+          "where": [
+            [
+              "c0",
+              "eq",
+              "w279at"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 5570,
+    "question": "Name the FCC info for call sign of w279at",
+    "table_id": "2-11681226-1",
+    "page_title": "WBHY-FM",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          0,
+          0,
+          "w279at"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

@@ -1,0 +1,300 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which Year Left is the highest one that has a Location of east chicago, and a Year Joined of 1969, and a School of east chicago roosevelt?\nColumns: c0 = School (text), c1 = Location (text), c2 = Mascot (text), c3 = County (text), c4 = Year Joined (real), c5 = Previous Conference (text), c6 = Year Left (real), c7 = Conference Joined (text)\nCurrent table (JSON rows):\n[\"Hammond Clark\", \"Hammond\", \"Pioneers\", \"45 Lake\", 1969.0, \"Northwestern\", 2007.0, \"Great Lakes\"]\n[\"Hammond Gavit\", \"Hammond\", \"Gladiators\", \"45 Lake\", 1969.0, \"Northwestern\", 2007.0, \"Great Lakes\"]\n[\"Hammond\", \"Hammond\", \"Wildcats\", \"45 Lake\", 1969.0, \"Northwestern\", 2007.0, \"Great Lakes\"]\n[\"Hammond Morton\", \"Hammond\", \"Governors\", \"45 Lake\", 1969.0, \"Northwestern\", 2007.0, \"Great Lakes\"]\n[\"East Chicago Roosevelt\", \"East Chicago\", \"Roughriders\", \"45 Lake\", 1969.0, \"Northwestern\", 1986.0, \"none (consolidated into East Chicago Central )\"]\n[\"Hammond Tech\", \"Hammond\", \"Tigers\", \"45 Lake\", 1969.0, \"Northwestern\", 1981.0, \"none (school closed)\"]\n[\"East Chicago Washington\", \"East Chicago\", \"Senators\", \"45 Lake\", 1969.0, \"Northwestern\", 1986.0, \"none (consolidated into East Chicago Central )\"]\n[\"Whiting\", \"Whiting\", \"Oilers\", \"45 Lake\", 1969.0, \"Northwestern\", 2007.0, \"Greater South Shore\"]\n[\"Hammond Bishop Noll\", \"Hammond\", \"Warriors\", \"45 Lake\", 1973.0, \"Independents\", 2007.0, \"Greater South Shore\"]\n[\"East Chicago Central\", \"East Chicago\", \"Cardinals\", \"45 Lake\", 1986.0, \"none (new school)\", 1987.0, \"Independents\"]\n[\"Calumet\", \"Calumet Township\", \"Warriors\", \"45 Lake\", 1993.0, \"Lake Suburban\", 2007.0, \"Greater South Shore\"]\n[\"Griffith\", \"Griffith\", \"Panthers\", \"45 Lake\", 1993.0, \"Lake Suburban\", 2007.0, \"Northwest Crossroads\"]\n[\"Highland\", \"Highland\", \"Trojans\", \"45 Lake\", 1993.0, \"Lake Suburban\", 2007.0, \"Northwest Crossroads\"]\n[\"Munster\", \"Munster\", \"Mustangs\", \"45 Lake\", 1993.0, \"Lake Suburban\", 2007.0, \"Northwest Crossroads\"]\n[\"Andrean\", \"Merrillville\", \"Fighting '59ers\", \"45 Lake\", 1998.0, \"Independents\", 2007.0, \"Northwest Crossroads\"]\n[\"Lake Station Edison\", \"Lake Station\", \"Fighting Eagles\", \"45 Lake\", 1998.0, \"Northwest Hoosier\", 2007.0, \"Greater South Shore\"]\n[\"Lowell\", \"Lowell\", \"Red Devils\", \"45 Lake\", 1998.0, \"Northwest Hoosier\", 2007.0, \"Northwest Crossroads\"]\n[\"Hobart\", \"Hobart\", \"Brickies\", \"45 Lake\", 2003.0, \"Duneland\", 2007.0, \"Northwest Crossroads\"]\n[\"Kankakee Valley\", \"Wheatfield\", \"Kougars\", \"37 Jasper\", 2003.0, \"Independents\", 2007.0, \"Northwest Crossroads\"]\n[\"Wheeler\", \"Union Township\", \"Bearcats\", \"64 Porter\", 2003.0, \"Porter County\", 2007.0, \"Greater South Shore\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "School",
+            "Location",
+            "Mascot",
+            "County",
+            "Year Joined",
+            "Previous Conference",
+            "Year Left",
+            "Conference Joined"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Hammond Clark",
+              "Hammond",
+              "Pioneers",
+              "45 Lake",
+              1969.0,
+              "Northwestern",
+              2007.0,
+              "Great Lakes"
+            ],
+            [
+              "Hammond Gavit",
+              "Hammond",
+              "Gladiators",
+              "45 Lake",
+              1969.0,
+              "Northwestern",
+              2007.0,
+              "Great Lakes"
+            ],
+            [
+              "Hammond",
+              "Hammond",
+              "Wildcats",
+              "45 Lake",
+              1969.0,
+              "Northwestern",
+              2007.0,
+              "Great Lakes"
+            ],
+            [
+              "Hammond Morton",
+              "Hammond",
+              "Governors",
+              "45 Lake",
+              1969.0,
+              "Northwestern",
+              2007.0,
+              "Great Lakes"
+            ],
+            [
+              "East Chicago Roosevelt",
+              "East Chicago",
+              "Roughriders",
+              "45 Lake",
+              1969.0,
+              "Northwestern",
+              1986.0,
+              "none (consolidated into East Chicago Central )"
+            ],
+            [
+              "Hammond Tech",
+              "Hammond",
+              "Tigers",
+              "45 Lake",
+              1969.0,
+              "Northwestern",
+              1981.0,
+              "none (school closed)"
+            ],
+            [
+              "East Chicago Washington",
+              "East Chicago",
+              "Senators",
+              "45 Lake",
+              1969.0,
+              "Northwestern",
+              1986.0,
+              "none (consolidated into East Chicago Central )"
+            ],
+            [
+              "Whiting",
+              "Whiting",
+              "Oilers",
+              "45 Lake",
+              1969.0,
+              "Northwestern",
+              2007.0,
+              "Greater South Shore"
+            ],
+            [
+              "Hammond Bishop Noll",
+              "Hammond",
+              "Warriors",
+              "45 Lake",
+              1973.0,
+              "Independents",
+              2007.0,
+              "Greater South Shore"
+            ],
+            [
+              "East Chicago Central",
+              "East Chicago",
+              "Cardinals",
+              "45 Lake",
+              1986.0,
+              "none (new school)",
+              1987.0,
+              "Independents"
+            ],
+            [
+              "Calumet",
+              "Calumet Township",
+              "Warriors",
+              "45 Lake",
+              1993.0,
+              "Lake Suburban",
+              2007.0,
+              "Greater South Shore"
+            ],
+            [
+              "Griffith",
+              "Griffith",
+              "Panthers",
+              "45 Lake",
+              1993.0,
+              "Lake Suburban",
+              2007.0,
+              "Northwest Crossroads"
+            ],
+            [
+              "Highland",
+              "Highland",
+              "Trojans",
+              "45 Lake",
+              1993.0,
+              "Lake Suburban",
+              2007.0,
+              "Northwest Crossroads"
+            ],
+            [
+              "Munster",
+              "Munster",
+              "Mustangs",
+              "45 Lake",
+              1993.0,
+              "Lake Suburban",
+              2007.0,
+              "Northwest Crossroads"
+            ],
+            [
+              "Andrean",
+              "Merrillville",
+              "Fighting '59ers",
+              "45 Lake",
+              1998.0,
+              "Independents",
+              2007.0,
+              "Northwest Crossroads"
+            ],
+            [
+              "Lake Station Edison",
+              "Lake Station",
+              "Fighting Eagles",
+              "45 Lake",
+              1998.0,
+              "Northwest Hoosier",
+              2007.0,
+              "Greater South Shore"
+            ],
+            [
+              "Lowell",
+              "Lowell",
+              "Red Devils",
+              "45 Lake",
+              1998.0,
+              "Northwest Hoosier",
+              2007.0,
+              "Northwest Crossroads"
+            ],
+            [
+              "Hobart",
+              "Hobart",
+              "Brickies",
+              "45 Lake",
+              2003.0,
+              "Duneland",
+              2007.0,
+              "Northwest Crossroads"
+            ],
+            [
+              "Kankakee Valley",
+              "Wheatfield",
+              "Kougars",
+              "37 Jasper",
+              2003.0,
+              "Independents",
+              2007.0,
+              "Northwest Crossroads"
+            ],
+            [
+              "Wheeler",
+              "Union Township",
+              "Bearcats",
+              "64 Porter",
+              2003.0,
+              "Porter County",
+              2007.0,
+              "Greater South Shore"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1986.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c6",
+          "aggregate": "max",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "east chicago"
+            ],
+            [
+              "c4",
+              "eq",
+              1969
+            ],
+            [
+              "c0",
+              "eq",
+              "east chicago roosevelt"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 5622,
+    "question": "Which Year Left is the highest one that has a Location of east chicago, and a Year Joined of 1969, and a School of east chicago roosevelt?",
+    "table_id": "2-15299125-1",
+    "page_title": "Lake Athletic Conference",
+    "source_sql": {
+      "sel": 6,
+      "conds": [
+        [
+          1,
+          0,
+          "east chicago"
+        ],
+        [
+          4,
+          0,
+          1969
+        ],
+        [
+          0,
+          0,
+          "east chicago roosevelt"
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

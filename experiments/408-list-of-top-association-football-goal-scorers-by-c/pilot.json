@@ -1,0 +1,144 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the Rank of the player with 362 Matches?\nColumns: c0 = Rank (real), c1 = Name (text), c2 = Years (text), c3 = Matches (real), c4 = Goals (real)\nCurrent table (JSON rows):\n[1.0, \"Alon Mizrahi\", \"1989–2005\", 385.0, 207.0]\n[2.0, \"Oded Machnes\", \"1974–1990\", 413.0, 197.0]\n[3.0, \"Avi Nimni\", \"1989–2008\", 429.0, 194.0]\n[4.0, \"Moshe Romano\", \"1965–1982\", 439.0, 192.0]\n[5.0, \"Shay Holtzman\", \"1990–2009\", 474.0, 178.0]\n[6.0, \"Mordechai Spiegler\", \"1963–1977\", 900.0, 168.0]\n[7.0, \"Uri Malmilian\", \"1973–1993\", 466.0, 159.0]\n[8.0, \"David Lavi\", \"1973–1986\", 362.0, 158.0]\n[9.0, \"Nahum Stelmach\", \"1951–1970\", 365.0, 155.0]\n[10.0, \"Yehoshua Feigenbaum\", \"1964–1983\", 430.0, 148.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Name",
+            "Years",
+            "Matches",
+            "Goals"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Alon Mizrahi",
+              "1989–2005",
+              385.0,
+              207.0
+            ],
+            [
+              2.0,
+              "Oded Machnes",
+              "1974–1990",
+              413.0,
+              197.0
+            ],
+            [
+              3.0,
+              "Avi Nimni",
+              "1989–2008",
+              429.0,
+              194.0
+            ],
+            [
+              4.0,
+              "Moshe Romano",
+              "1965–1982",
+              439.0,
+              192.0
+            ],
+            [
+              5.0,
+              "Shay Holtzman",
+              "1990–2009",
+              474.0,
+              178.0
+            ],
+            [
+              6.0,
+              "Mordechai Spiegler",
+              "1963–1977",
+              900.0,
+              168.0
+            ],
+            [
+              7.0,
+              "Uri Malmilian",
+              "1973–1993",
+              466.0,
+              159.0
+            ],
+            [
+              8.0,
+              "David Lavi",
+              "1973–1986",
+              362.0,
+              158.0
+            ],
+            [
+              9.0,
+              "Nahum Stelmach",
+              "1951–1970",
+              365.0,
+              155.0
+            ],
+            [
+              10.0,
+              "Yehoshua Feigenbaum",
+              "1964–1983",
+              430.0,
+              148.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            8.0
+          ],
+          [
+            5.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "max",
+          "where": [
+            [
+              "c3",
+              "eq",
+              362
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 3878,
+    "question": "What is the Rank of the player with 362 Matches?",
+    "table_id": "2-1590321-38",
+    "page_title": "List of top association football goal scorers by country",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          3,
+          0,
+          362
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

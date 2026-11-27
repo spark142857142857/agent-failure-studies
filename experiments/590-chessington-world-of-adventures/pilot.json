@@ -1,0 +1,157 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the latest year a ride opened that was manufactured by Zamperla, was a convoy ride, and had a name of Tiny Truckers?\nColumns: c0 = Ride Name (text), c1 = Type (text), c2 = Opened in (real), c3 = Themed Land (text), c4 = Manufacture (text)\nCurrent table (JSON rows):\n[\"Flying Jumbos\", \"Mini Jet Red Baron\", 1987.0, \"Zufari\", \"Zamperla\"]\n[\"Tiny Truckers\", \"Convoy Ride\", 1994.0, \"Market Square\", \"Zamperla\"]\n[\"Carousel\", \"Carousel\", 1996.0, \"Market Square\", \"Bertazzon\"]\n[\"Jungle Bouncers\", \"Mini Drop Tower\", 2001.0, \"Africa\", \"Zamperla\"]\n[\"Toadie's Crazy Cars\", \"Convoy Ride\", 2001.0, \"Africa\", \"Zamperla\"]\n[\"Canopy Capers\", \"Tree House Attraction\", 2004.0, \"Land of the Dragons\", \"Tussauds Studios\"]\n[\"Sea Dragons\", \"Spinning Boat Ride\", 2004.0, \"Land of the Dragons\", \"Mack Rides\"]\n[\"Griffin's Galleon\", \"Rock n Tug ride\", 2004.0, \"Land of the Dragons\", \"Zierer\"]\n[\"Jungle Bus\", \"Crazy Bus\", 2001.0, \"Wild Asia\", \"Zamperla\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Ride Name",
+            "Type",
+            "Opened in",
+            "Themed Land",
+            "Manufacture"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Flying Jumbos",
+              "Mini Jet Red Baron",
+              1987.0,
+              "Zufari",
+              "Zamperla"
+            ],
+            [
+              "Tiny Truckers",
+              "Convoy Ride",
+              1994.0,
+              "Market Square",
+              "Zamperla"
+            ],
+            [
+              "Carousel",
+              "Carousel",
+              1996.0,
+              "Market Square",
+              "Bertazzon"
+            ],
+            [
+              "Jungle Bouncers",
+              "Mini Drop Tower",
+              2001.0,
+              "Africa",
+              "Zamperla"
+            ],
+            [
+              "Toadie's Crazy Cars",
+              "Convoy Ride",
+              2001.0,
+              "Africa",
+              "Zamperla"
+            ],
+            [
+              "Canopy Capers",
+              "Tree House Attraction",
+              2004.0,
+              "Land of the Dragons",
+              "Tussauds Studios"
+            ],
+            [
+              "Sea Dragons",
+              "Spinning Boat Ride",
+              2004.0,
+              "Land of the Dragons",
+              "Mack Rides"
+            ],
+            [
+              "Griffin's Galleon",
+              "Rock n Tug ride",
+              2004.0,
+              "Land of the Dragons",
+              "Zierer"
+            ],
+            [
+              "Jungle Bus",
+              "Crazy Bus",
+              2001.0,
+              "Wild Asia",
+              "Zamperla"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1994.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "max",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "zamperla"
+            ],
+            [
+              "c1",
+              "eq",
+              "convoy ride"
+            ],
+            [
+              "c0",
+              "eq",
+              "tiny truckers"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 15500,
+    "question": "What is the latest year a ride opened that was manufactured by Zamperla, was a convoy ride, and had a name of Tiny Truckers?",
+    "table_id": "2-1255817-4",
+    "page_title": "Chessington World of Adventures",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          4,
+          0,
+          "zamperla"
+        ],
+        [
+          1,
+          0,
+          "convoy ride"
+        ],
+        [
+          0,
+          0,
+          "tiny truckers"
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

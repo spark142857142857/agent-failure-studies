@@ -1,0 +1,190 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which County has a Rank larger than 8, and a Player of joe mckenna?\nColumns: c0 = Rank (real), c1 = Player (text), c2 = County (text), c3 = Tally (text), c4 = Total (real), c5 = Opposition (text)\nCurrent table (JSON rows):\n[1.0, \"Éamonn Moroney\", \"Clare\", \"2–4\", 10.0, \"Waterford\"]\n[1.0, \"Joe McKenna\", \"Clare\", \"2–4\", 10.0, \"Kilkenny\"]\n[1.0, \"Liam 'Chunky' O'Brien\", \"Clare\", \"1–7\", 10.0, \"Kilkenny\"]\n[1.0, \"Ned Buggy\", \"Wexford\", \"0–10\", 10.0, \"Offaly\"]\n[5.0, \"Mick Holden\", \"Dublin\", \"2–3\", 9.0, \"Kilkenny\"]\n[5.0, \"P. J. Molloy\", \"Galway\", \"1–6\", 9.0, \"Cork\"]\n[5.0, \"Ned Buggy\", \"Wexford\", \"1–6\", 9.0, \"Kilkenny\"]\n[8.0, \"Éamonn Cregan\", \"Limerick\", \"0–8\", 8.0, \"Clare\"]\n[8.0, \"Mick 'Cloney' Brennan\", \"Kilkenny\", \"0–8\", 8.0, \"Wexford\"]\n[10.0, \"Mick Crotty\", \"Kilkenny\", \"1–4\", 7.0, \"Dublin\"]\n[10.0, \"Joe McKenna\", \"Limerick\", \"1–4\", 7.0, \"Waterford\"]\n[10.0, \"Matt Ruth\", \"Kilkenny\", \"1–4\", 7.0, \"Wexford\"]\n[10.0, \"Charlie McCarthy\", \"Cork\", \"1–4\", 7.0, \"Limerick\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Player",
+            "County",
+            "Tally",
+            "Total",
+            "Opposition"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Éamonn Moroney",
+              "Clare",
+              "2–4",
+              10.0,
+              "Waterford"
+            ],
+            [
+              1.0,
+              "Joe McKenna",
+              "Clare",
+              "2–4",
+              10.0,
+              "Kilkenny"
+            ],
+            [
+              1.0,
+              "Liam 'Chunky' O'Brien",
+              "Clare",
+              "1–7",
+              10.0,
+              "Kilkenny"
+            ],
+            [
+              1.0,
+              "Ned Buggy",
+              "Wexford",
+              "0–10",
+              10.0,
+              "Offaly"
+            ],
+            [
+              5.0,
+              "Mick Holden",
+              "Dublin",
+              "2–3",
+              9.0,
+              "Kilkenny"
+            ],
+            [
+              5.0,
+              "P. J. Molloy",
+              "Galway",
+              "1–6",
+              9.0,
+              "Cork"
+            ],
+            [
+              5.0,
+              "Ned Buggy",
+              "Wexford",
+              "1–6",
+              9.0,
+              "Kilkenny"
+            ],
+            [
+              8.0,
+              "Éamonn Cregan",
+              "Limerick",
+              "0–8",
+              8.0,
+              "Clare"
+            ],
+            [
+              8.0,
+              "Mick 'Cloney' Brennan",
+              "Kilkenny",
+              "0–8",
+              8.0,
+              "Wexford"
+            ],
+            [
+              10.0,
+              "Mick Crotty",
+              "Kilkenny",
+              "1–4",
+              7.0,
+              "Dublin"
+            ],
+            [
+              10.0,
+              "Joe McKenna",
+              "Limerick",
+              "1–4",
+              7.0,
+              "Waterford"
+            ],
+            [
+              10.0,
+              "Matt Ruth",
+              "Kilkenny",
+              "1–4",
+              7.0,
+              "Wexford"
+            ],
+            [
+              10.0,
+              "Charlie McCarthy",
+              "Cork",
+              "1–4",
+              7.0,
+              "Limerick"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "Limerick"
+          ],
+          [
+            "Kilkenny"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "none",
+          "where": [
+            [
+              "c0",
+              "gt",
+              8
+            ],
+            [
+              "c1",
+              "eq",
+              "joe mckenna"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 7422,
+    "question": "Which County has a Rank larger than 8, and a Player of joe mckenna?",
+    "table_id": "2-18936986-3",
+    "page_title": "1979 All-Ireland Senior Hurling Championship",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          0,
+          1,
+          8
+        ],
+        [
+          1,
+          0,
+          "joe mckenna"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

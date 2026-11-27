@@ -1,0 +1,251 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the lowest Round with the Location, Las Vegas, Nevada, the Method, Decision (unanimous), and the Event, K-1 World Grand Prix 2003 in Las Vegas II?\nColumns: c0 = Result (text), c1 = Record (text), c2 = Opponent (text), c3 = Method (text), c4 = Event (text), c5 = Round (real), c6 = Location (text)\nCurrent table (JSON rows):\n[\"Win\", \"17–0\", \"Brian Ebersole\", \"Decision (unanimous)\", \"Strikeforce\", 5.0, \"San Jose, California\"]\n[\"Win\", \"16–0\", \"Brian Warren\", \"Decision (unanimous)\", \"K-1 World Grand Prix 2004 in Las Vegas I\", 4.0, \"Las Vegas, Nevada\"]\n[\"Win\", \"15–0\", \"Phil Petit\", \"Decision (unanimous)\", \"K-1 World Grand Prix 2003 in Las Vegas II\", 4.0, \"Las Vegas, Nevada\"]\n[\"Win\", \"14–0\", \"Scott Sheely\", \"TKO\", \"K-1 World Grand Prix 2003 in Las Vegas\", 2.0, \"Las Vegas, Nevada\"]\n[\"Win\", \"13–0\", \"Shonie Carter\", \"Decision (unanimous)\", \"Strikeforce\", 5.0, \"San Jose, California\"]\n[\"Win\", \"12–0\", \"Jeff Thornhill\", \"KO (spinning back fist)\", \"Strikeforce\", 3.0, \"San Jose, California\"]\n[\"Win\", \"11–0\", \"Laimon M. Keita\", \"Decision (unanimous)\", \"K-1 USA Championships 2000\", 5.0, \"Las Vegas, Nevada\"]\n[\"Win\", \"10–0\", \"Mike Altman\", \"KO (double roundhouse kick)\", \"Strikeforce\", 3.0, \"San Jose, California\"]\n[\"Win\", \"9–0\", \"Na Shun Gerile\", \"TKO (scissor kick)\", \"Art of War: China vs. USA\", 3.0, \"Honolulu, Hawaii\"]\n[\"Win\", \"8–0\", \"Scott Sheely\", \"TKO (broken cheek bone)\", \"Strikeforce\", 2.0, \"San Jose, California\"]\n[\"Win\", \"7–0\", \"Dan Garett\", \"KO (body kick)\", \"Strikeforce\", 3.0, \"San Jose, California\"]\n[\"Win\", \"6–0\", \"Arne Soldwedel\", \"KO (right hook)\", \"1998 Shidokan Cup\", 7.0, \"Chicago, Illinois\"]\n[\"Win\", \"5–0\", \"Laimon M. Keita\", \"Submission (foot lock)\", \"1998 Shidokan Cup\", 2.0, \"Chicago, Illinois\"]\n[\"Win\", \"4–0\", \"Ben Harris\", \"KO (spinning hook kick)\", \"1998 Shidokan Cup\", 2.0, \"Chicago, Illinois\"]\n[\"Win\", \"3–0\", \"Minaru Taro\", \"KO (head kick)\", \"Draka V\", 1.0, \"Los Angeles, California\"]\n[\"Win\", \"2–0\", \"Gaik Isrelyan\", \"Decision (unanimous)\", \"Draka V\", 5.0, \"Los Angeles, California\"]\n[\"Win\", \"1–0\", \"Jason Yee\", \"Decision (unanimous)\", \"1997 Kung Fu Championships\", 4.0, \"Orlando, Florida\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Result",
+            "Record",
+            "Opponent",
+            "Method",
+            "Event",
+            "Round",
+            "Location"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Win",
+              "17–0",
+              "Brian Ebersole",
+              "Decision (unanimous)",
+              "Strikeforce",
+              5.0,
+              "San Jose, California"
+            ],
+            [
+              "Win",
+              "16–0",
+              "Brian Warren",
+              "Decision (unanimous)",
+              "K-1 World Grand Prix 2004 in Las Vegas I",
+              4.0,
+              "Las Vegas, Nevada"
+            ],
+            [
+              "Win",
+              "15–0",
+              "Phil Petit",
+              "Decision (unanimous)",
+              "K-1 World Grand Prix 2003 in Las Vegas II",
+              4.0,
+              "Las Vegas, Nevada"
+            ],
+            [
+              "Win",
+              "14–0",
+              "Scott Sheely",
+              "TKO",
+              "K-1 World Grand Prix 2003 in Las Vegas",
+              2.0,
+              "Las Vegas, Nevada"
+            ],
+            [
+              "Win",
+              "13–0",
+              "Shonie Carter",
+              "Decision (unanimous)",
+              "Strikeforce",
+              5.0,
+              "San Jose, California"
+            ],
+            [
+              "Win",
+              "12–0",
+              "Jeff Thornhill",
+              "KO (spinning back fist)",
+              "Strikeforce",
+              3.0,
+              "San Jose, California"
+            ],
+            [
+              "Win",
+              "11–0",
+              "Laimon M. Keita",
+              "Decision (unanimous)",
+              "K-1 USA Championships 2000",
+              5.0,
+              "Las Vegas, Nevada"
+            ],
+            [
+              "Win",
+              "10–0",
+              "Mike Altman",
+              "KO (double roundhouse kick)",
+              "Strikeforce",
+              3.0,
+              "San Jose, California"
+            ],
+            [
+              "Win",
+              "9–0",
+              "Na Shun Gerile",
+              "TKO (scissor kick)",
+              "Art of War: China vs. USA",
+              3.0,
+              "Honolulu, Hawaii"
+            ],
+            [
+              "Win",
+              "8–0",
+              "Scott Sheely",
+              "TKO (broken cheek bone)",
+              "Strikeforce",
+              2.0,
+              "San Jose, California"
+            ],
+            [
+              "Win",
+              "7–0",
+              "Dan Garett",
+              "KO (body kick)",
+              "Strikeforce",
+              3.0,
+              "San Jose, California"
+            ],
+            [
+              "Win",
+              "6–0",
+              "Arne Soldwedel",
+              "KO (right hook)",
+              "1998 Shidokan Cup",
+              7.0,
+              "Chicago, Illinois"
+            ],
+            [
+              "Win",
+              "5–0",
+              "Laimon M. Keita",
+              "Submission (foot lock)",
+              "1998 Shidokan Cup",
+              2.0,
+              "Chicago, Illinois"
+            ],
+            [
+              "Win",
+              "4–0",
+              "Ben Harris",
+              "KO (spinning hook kick)",
+              "1998 Shidokan Cup",
+              2.0,
+              "Chicago, Illinois"
+            ],
+            [
+              "Win",
+              "3–0",
+              "Minaru Taro",
+              "KO (head kick)",
+              "Draka V",
+              1.0,
+              "Los Angeles, California"
+            ],
+            [
+              "Win",
+              "2–0",
+              "Gaik Isrelyan",
+              "Decision (unanimous)",
+              "Draka V",
+              5.0,
+              "Los Angeles, California"
+            ],
+            [
+              "Win",
+              "1–0",
+              "Jason Yee",
+              "Decision (unanimous)",
+              "1997 Kung Fu Championships",
+              4.0,
+              "Orlando, Florida"
+            ]
+          ]
+        },
+        "results": [
+          [
+            4.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "min",
+          "where": [
+            [
+              "c6",
+              "eq",
+              "las vegas, nevada"
+            ],
+            [
+              "c3",
+              "eq",
+              "decision (unanimous)"
+            ],
+            [
+              "c4",
+              "eq",
+              "k-1 world grand prix 2003 in las vegas ii"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 10912,
+    "question": "What is the lowest Round with the Location, Las Vegas, Nevada, the Method, Decision (unanimous), and the Event, K-1 World Grand Prix 2003 in Las Vegas II?",
+    "table_id": "2-1146335-3",
+    "page_title": "Cung Le",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          6,
+          0,
+          "las vegas, nevada"
+        ],
+        [
+          3,
+          0,
+          "decision (unanimous)"
+        ],
+        [
+          4,
+          0,
+          "k-1 world grand prix 2003 in las vegas ii"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

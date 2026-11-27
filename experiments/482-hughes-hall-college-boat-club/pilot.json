@@ -1,0 +1,126 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the year that the 3rd say is Rowed-Over and the 4th day was bumped Corpus Christi?\nColumns: c0 = Year (real), c1 = Finish position (text), c2 = 1st day (text), c3 = 2nd day (text), c4 = 3rd day (text), c5 = 4th Day (text)\nCurrent table (JSON rows):\n[2008.0, \"40th\", \"bumped Darwin\", \"bumped Magdalene\", \"bumped 1st & 3rd Trinity\", \"bumped Jesus\"]\n[2009.0, \"36th\", \"bumped Trinity Hall\", \"bumped Queens'\", \"bumped Wolfson\", \"bumped Girton\"]\n[2010.0, \"34th\", \"rowed-over\", \"bumped Caius\", \"rowed-over\", \"bumped Corpus Christi\"]\n[2011.0, \"33rd\", \"bumped Downing\", \"bumped Clare\", \"bumped by Clare\", \"rowed-over\"]\n[2012.0, \"35th\", \"bumped by Downing\", \"rowed-over\", \"rowed-over\", \"bumped by Caius\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Finish position",
+            "1st day",
+            "2nd day",
+            "3rd day",
+            "4th Day"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              2008.0,
+              "40th",
+              "bumped Darwin",
+              "bumped Magdalene",
+              "bumped 1st & 3rd Trinity",
+              "bumped Jesus"
+            ],
+            [
+              2009.0,
+              "36th",
+              "bumped Trinity Hall",
+              "bumped Queens'",
+              "bumped Wolfson",
+              "bumped Girton"
+            ],
+            [
+              2010.0,
+              "34th",
+              "rowed-over",
+              "bumped Caius",
+              "rowed-over",
+              "bumped Corpus Christi"
+            ],
+            [
+              2011.0,
+              "33rd",
+              "bumped Downing",
+              "bumped Clare",
+              "bumped by Clare",
+              "rowed-over"
+            ],
+            [
+              2012.0,
+              "35th",
+              "bumped by Downing",
+              "rowed-over",
+              "rowed-over",
+              "bumped by Caius"
+            ]
+          ]
+        },
+        "results": [
+          [
+            2010.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "rowed-over"
+            ],
+            [
+              "c5",
+              "eq",
+              "bumped corpus christi"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 13314,
+    "question": "What is the year that the 3rd say is Rowed-Over and the 4th day was bumped Corpus Christi?",
+    "table_id": "2-18880596-4",
+    "page_title": "Hughes Hall College Boat Club",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          4,
+          0,
+          "rowed-over"
+        ],
+        [
+          5,
+          0,
+          "bumped corpus christi"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

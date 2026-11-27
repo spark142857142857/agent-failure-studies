@@ -1,0 +1,151 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which Year has a Position of 9th?\nColumns: c0 = Year (real), c1 = Competition (text), c2 = Venue (text), c3 = Position (text), c4 = Notes (text)\nCurrent table (JSON rows):\n[2007.0, \"European U23 Championships\", \"Debrecen , Hungary\", \"9th\", \"63.74 m\"]\n[2008.0, \"European Winter Throwing Cup\", \"Split , Croatia\", \"1st\", \"71.84 m\"]\n[2008.0, \"Olympic Games\", \"Beijing , China\", \"6th\", \"71.56 m\"]\n[2008.0, \"World Athletics Final\", \"Stuttgart , Germany\", \"3rd\", \"70.97 m\"]\n[2009.0, \"European Team Championships\", \"Leiria , Portugal\", \"1st\", \"75.23 m\"]\n[2009.0, \"World Championships\", \"Berlin , Germany\", \"1st\", \"77.96 m\"]\n[2010.0, \"European Championships\", \"Barcelona , Spain\", \"3rd\", \"73.56 m\"]\n[2011.0, \"World Championships\", \"Daegu, South Korea\", \"5th\", \"73.56 m\"]\n[2012.0, \"European Championships\", \"Helsinki, Finland\", \"1st\", \"74.29 m\"]\n[2012.0, \"Olympic Games\", \"London , United Kingdom\", \"2nd\", \"77.60 m\"]\n[2013.0, \"World Championships\", \"Moscow, Russia\", \"2nd\", \"78.46 m\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Competition",
+            "Venue",
+            "Position",
+            "Notes"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              2007.0,
+              "European U23 Championships",
+              "Debrecen , Hungary",
+              "9th",
+              "63.74 m"
+            ],
+            [
+              2008.0,
+              "European Winter Throwing Cup",
+              "Split , Croatia",
+              "1st",
+              "71.84 m"
+            ],
+            [
+              2008.0,
+              "Olympic Games",
+              "Beijing , China",
+              "6th",
+              "71.56 m"
+            ],
+            [
+              2008.0,
+              "World Athletics Final",
+              "Stuttgart , Germany",
+              "3rd",
+              "70.97 m"
+            ],
+            [
+              2009.0,
+              "European Team Championships",
+              "Leiria , Portugal",
+              "1st",
+              "75.23 m"
+            ],
+            [
+              2009.0,
+              "World Championships",
+              "Berlin , Germany",
+              "1st",
+              "77.96 m"
+            ],
+            [
+              2010.0,
+              "European Championships",
+              "Barcelona , Spain",
+              "3rd",
+              "73.56 m"
+            ],
+            [
+              2011.0,
+              "World Championships",
+              "Daegu, South Korea",
+              "5th",
+              "73.56 m"
+            ],
+            [
+              2012.0,
+              "European Championships",
+              "Helsinki, Finland",
+              "1st",
+              "74.29 m"
+            ],
+            [
+              2012.0,
+              "Olympic Games",
+              "London , United Kingdom",
+              "2nd",
+              "77.60 m"
+            ],
+            [
+              2013.0,
+              "World Championships",
+              "Moscow, Russia",
+              "2nd",
+              "78.46 m"
+            ]
+          ]
+        },
+        "results": [
+          [
+            2007.0
+          ],
+          [
+            2012.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c3",
+              "eq",
+              "9th"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 7269,
+    "question": "Which Year has a Position of 9th?",
+    "table_id": "2-18977789-1",
+    "page_title": "Anita Włodarczyk",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          3,
+          0,
+          "9th"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

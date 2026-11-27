@@ -1,0 +1,119 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: For events with under 3 times played and fewer than 1 cut made, what is the total number of top-10 finishes?\nColumns: c0 = Tournament (text), c1 = Wins (real), c2 = Top-10 (real), c3 = Events (real), c4 = Cuts made (real)\nCurrent table (JSON rows):\n[\"Masters Tournament\", 0.0, 0.0, 1.0, 0.0]\n[\"U.S. Open\", 0.0, 0.0, 1.0, 1.0]\n[\"The Open Championship\", 0.0, 0.0, 3.0, 2.0]\n[\"PGA Championship\", 0.0, 1.0, 3.0, 1.0]\n[\"Totals\", 0.0, 1.0, 8.0, 4.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Tournament",
+            "Wins",
+            "Top-10",
+            "Events",
+            "Cuts made"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Masters Tournament",
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              "U.S. Open",
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              "The Open Championship",
+              0.0,
+              0.0,
+              3.0,
+              2.0
+            ],
+            [
+              "PGA Championship",
+              0.0,
+              1.0,
+              3.0,
+              1.0
+            ],
+            [
+              "Totals",
+              0.0,
+              1.0,
+              8.0,
+              4.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "count",
+          "where": [
+            [
+              "c3",
+              "lt",
+              3
+            ],
+            [
+              "c4",
+              "lt",
+              1
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 7840,
+    "question": "For events with under 3 times played and fewer than 1 cut made, what is the total number of top-10 finishes?",
+    "table_id": "2-12857063-3",
+    "page_title": "Jamie Donaldson",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          3,
+          2,
+          3
+        ],
+        [
+          4,
+          2,
+          1
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

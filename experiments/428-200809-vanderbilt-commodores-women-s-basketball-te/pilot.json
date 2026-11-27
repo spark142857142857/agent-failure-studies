@@ -1,0 +1,242 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many blockings occured in the game with 198 rebounds?\nColumns: c0 = Player (text), c1 = Games Played (real), c2 = Minutes (real), c3 = Field Goals (real), c4 = Three Pointers (real), c5 = Free Throws (real), c6 = Rebounds (real), c7 = Assists (real), c8 = Blocks (real), c9 = Steals (real), c10 = Points (real)\nCurrent table (JSON rows):\n[\"Christina Wirth\", 35.0, 1176.0, 212.0, 80.0, 78.0, 198.0, 74.0, 8.0, 52.0, 582.0]\n[\"Hannah Tuomi\", 28.0, 682.0, 143.0, 0.0, 34.0, 166.0, 27.0, 5.0, 25.0, 320.0]\n[\"Merideth Marsh\", 35.0, 1122.0, 124.0, 81.0, 45.0, 86.0, 62.0, 0.0, 30.0, 374.0]\n[\"Jennifer Risper\", 35.0, 1031.0, 117.0, 0.0, 92.0, 199.0, 99.0, 4.0, 81.0, 326.0]\n[\"Jessica Mooney\", 35.0, 704.0, 88.0, 14.0, 59.0, 79.0, 83.0, 17.0, 50.0, 249.0]\n[\"Jence Rhoads\", 35.0, 1028.0, 84.0, 1.0, 52.0, 81.0, 132.0, 12.0, 42.0, 221.0]\n[\"Tia Gibbs\", 29.0, 372.0, 52.0, 24.0, 19.0, 71.0, 17.0, 3.0, 23.0, 147.0]\n[\"Chanel Chisholm\", 34.0, 387.0, 64.0, 0.0, 43.0, 100.0, 14.0, 8.0, 35.0, 171.0]\n[\"Lauren Lueders\", 24.0, 186.0, 21.0, 14.0, 5.0, 31.0, 26.0, 1.0, 11.0, 61.0]\n[\"Jordan Coleman\", 19.0, 108.0, 10.0, 0.0, 9.0, 32.0, 1.0, 0.0, 2.0, 29.0]\n[\"Ashlee Bridge\", 14.0, 92.0, 4.0, 0.0, 9.0, 16.0, 3.0, 3.0, 2.0, 17.0]\n[\"Rebecca Silinski\", 8.0, 30.0, 3.0, 0.0, 1.0, 5.0, 0.0, 0.0, 1.0, 7.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Player",
+            "Games Played",
+            "Minutes",
+            "Field Goals",
+            "Three Pointers",
+            "Free Throws",
+            "Rebounds",
+            "Assists",
+            "Blocks",
+            "Steals",
+            "Points"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Christina Wirth",
+              35.0,
+              1176.0,
+              212.0,
+              80.0,
+              78.0,
+              198.0,
+              74.0,
+              8.0,
+              52.0,
+              582.0
+            ],
+            [
+              "Hannah Tuomi",
+              28.0,
+              682.0,
+              143.0,
+              0.0,
+              34.0,
+              166.0,
+              27.0,
+              5.0,
+              25.0,
+              320.0
+            ],
+            [
+              "Merideth Marsh",
+              35.0,
+              1122.0,
+              124.0,
+              81.0,
+              45.0,
+              86.0,
+              62.0,
+              0.0,
+              30.0,
+              374.0
+            ],
+            [
+              "Jennifer Risper",
+              35.0,
+              1031.0,
+              117.0,
+              0.0,
+              92.0,
+              199.0,
+              99.0,
+              4.0,
+              81.0,
+              326.0
+            ],
+            [
+              "Jessica Mooney",
+              35.0,
+              704.0,
+              88.0,
+              14.0,
+              59.0,
+              79.0,
+              83.0,
+              17.0,
+              50.0,
+              249.0
+            ],
+            [
+              "Jence Rhoads",
+              35.0,
+              1028.0,
+              84.0,
+              1.0,
+              52.0,
+              81.0,
+              132.0,
+              12.0,
+              42.0,
+              221.0
+            ],
+            [
+              "Tia Gibbs",
+              29.0,
+              372.0,
+              52.0,
+              24.0,
+              19.0,
+              71.0,
+              17.0,
+              3.0,
+              23.0,
+              147.0
+            ],
+            [
+              "Chanel Chisholm",
+              34.0,
+              387.0,
+              64.0,
+              0.0,
+              43.0,
+              100.0,
+              14.0,
+              8.0,
+              35.0,
+              171.0
+            ],
+            [
+              "Lauren Lueders",
+              24.0,
+              186.0,
+              21.0,
+              14.0,
+              5.0,
+              31.0,
+              26.0,
+              1.0,
+              11.0,
+              61.0
+            ],
+            [
+              "Jordan Coleman",
+              19.0,
+              108.0,
+              10.0,
+              0.0,
+              9.0,
+              32.0,
+              1.0,
+              0.0,
+              2.0,
+              29.0
+            ],
+            [
+              "Ashlee Bridge",
+              14.0,
+              92.0,
+              4.0,
+              0.0,
+              9.0,
+              16.0,
+              3.0,
+              3.0,
+              2.0,
+              17.0
+            ],
+            [
+              "Rebecca Silinski",
+              8.0,
+              30.0,
+              3.0,
+              0.0,
+              1.0,
+              5.0,
+              0.0,
+              0.0,
+              1.0,
+              7.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            8.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c8",
+          "aggregate": "max",
+          "where": [
+            [
+              "c6",
+              "eq",
+              198
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 1415,
+    "question": "How many blockings occured in the game with 198 rebounds?",
+    "table_id": "1-22993636-5",
+    "page_title": "2008–09 Vanderbilt Commodores women's basketball team",
+    "source_sql": {
+      "sel": 8,
+      "conds": [
+        [
+          6,
+          0,
+          198
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

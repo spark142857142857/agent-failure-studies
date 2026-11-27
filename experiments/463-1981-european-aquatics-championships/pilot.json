@@ -1,0 +1,232 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many total medals for the nation ranked 7 with 1 silver and under 4 bronzes?\nColumns: c0 = Rank (text), c1 = Nation (text), c2 = Gold (real), c3 = Silver (real), c4 = Bronze (real), c5 = Total (real)\nCurrent table (JSON rows):\n[\"1\", \"East Germany\", 15.0, 11.0, 3.0, 29.0]\n[\"2\", \"Soviet Union\", 13.0, 11.0, 8.0, 32.0]\n[\"3\", \"Great Britain\", 3.0, 2.0, 3.0, 8.0]\n[\"4\", \"West Germany\", 2.0, 2.0, 4.0, 8.0]\n[\"5\", \"Hungary\", 2.0, 0.0, 1.0, 3.0]\n[\"6\", \"Sweden\", 1.0, 4.0, 2.0, 7.0]\n[\"7\", \"Yugoslavia\", 1.0, 1.0, 1.0, 3.0]\n[\"8\", \"Netherlands\", 0.0, 3.0, 4.0, 7.0]\n[\"9\", \"Poland\", 0.0, 1.0, 3.0, 4.0]\n[\"10\", \"Austria\", 0.0, 1.0, 2.0, 3.0]\n[\"11\", \"Italy\", 0.0, 1.0, 1.0, 2.0]\n[\"12\", \"Spain\", 0.0, 0.0, 1.0, 1.0]\n[\"12\", \"Czechoslovakia\", 0.0, 0.0, 1.0, 1.0]\n[\"12\", \"France\", 0.0, 0.0, 1.0, 1.0]\n[\"12\", \"Romania\", 0.0, 0.0, 1.0, 1.0]\n[\"12\", \"Switzerland\", 0.0, 0.0, 1.0, 1.0]\n[\"Total\", \"Total\", 37.0, 37.0, 37.0, 111.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Nation",
+            "Gold",
+            "Silver",
+            "Bronze",
+            "Total"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "1",
+              "East Germany",
+              15.0,
+              11.0,
+              3.0,
+              29.0
+            ],
+            [
+              "2",
+              "Soviet Union",
+              13.0,
+              11.0,
+              8.0,
+              32.0
+            ],
+            [
+              "3",
+              "Great Britain",
+              3.0,
+              2.0,
+              3.0,
+              8.0
+            ],
+            [
+              "4",
+              "West Germany",
+              2.0,
+              2.0,
+              4.0,
+              8.0
+            ],
+            [
+              "5",
+              "Hungary",
+              2.0,
+              0.0,
+              1.0,
+              3.0
+            ],
+            [
+              "6",
+              "Sweden",
+              1.0,
+              4.0,
+              2.0,
+              7.0
+            ],
+            [
+              "7",
+              "Yugoslavia",
+              1.0,
+              1.0,
+              1.0,
+              3.0
+            ],
+            [
+              "8",
+              "Netherlands",
+              0.0,
+              3.0,
+              4.0,
+              7.0
+            ],
+            [
+              "9",
+              "Poland",
+              0.0,
+              1.0,
+              3.0,
+              4.0
+            ],
+            [
+              "10",
+              "Austria",
+              0.0,
+              1.0,
+              2.0,
+              3.0
+            ],
+            [
+              "11",
+              "Italy",
+              0.0,
+              1.0,
+              1.0,
+              2.0
+            ],
+            [
+              "12",
+              "Spain",
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              "12",
+              "Czechoslovakia",
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              "12",
+              "France",
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              "12",
+              "Romania",
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              "12",
+              "Switzerland",
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              "Total",
+              "Total",
+              37.0,
+              37.0,
+              37.0,
+              111.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            3.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c4",
+              "lt",
+              4
+            ],
+            [
+              "c3",
+              "eq",
+              1
+            ],
+            [
+              "c0",
+              "eq",
+              "7"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 15571,
+    "question": "How many total medals for the nation ranked 7 with 1 silver and under 4 bronzes?",
+    "table_id": "2-13038386-1",
+    "page_title": "1981 European Aquatics Championships",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          4,
+          2,
+          4
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          "7"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

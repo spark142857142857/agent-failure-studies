@@ -1,0 +1,150 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many bronzes for Iceland with over 2 silvers?\nColumns: c0 = Rank (real), c1 = Nation (text), c2 = Gold (real), c3 = Silver (real), c4 = Bronze (real), c5 = Total (real)\nCurrent table (JSON rows):\n[1.0, \"Iceland\", 27.0, 19.0, 18.0, 64.0]\n[2.0, \"Luxembourg\", 23.0, 22.0, 15.0, 60.0]\n[3.0, \"Cyprus\", 22.0, 16.0, 23.0, 61.0]\n[4.0, \"Monaco\", 8.0, 13.0, 14.0, 35.0]\n[5.0, \"San Marino\", 1.0, 2.0, 5.0, 8.0]\n[6.0, \"Malta\", 1.0, 2.0, 4.0, 7.0]\n[7.0, \"Andorra\", 0.0, 5.0, 9.0, 14.0]\n[8.0, \"Liechtenstein\", 0.0, 3.0, 3.0, 6.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Nation",
+            "Gold",
+            "Silver",
+            "Bronze",
+            "Total"
+          ],
+          "types": [
+            "real",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Iceland",
+              27.0,
+              19.0,
+              18.0,
+              64.0
+            ],
+            [
+              2.0,
+              "Luxembourg",
+              23.0,
+              22.0,
+              15.0,
+              60.0
+            ],
+            [
+              3.0,
+              "Cyprus",
+              22.0,
+              16.0,
+              23.0,
+              61.0
+            ],
+            [
+              4.0,
+              "Monaco",
+              8.0,
+              13.0,
+              14.0,
+              35.0
+            ],
+            [
+              5.0,
+              "San Marino",
+              1.0,
+              2.0,
+              5.0,
+              8.0
+            ],
+            [
+              6.0,
+              "Malta",
+              1.0,
+              2.0,
+              4.0,
+              7.0
+            ],
+            [
+              7.0,
+              "Andorra",
+              0.0,
+              5.0,
+              9.0,
+              14.0
+            ],
+            [
+              8.0,
+              "Liechtenstein",
+              0.0,
+              3.0,
+              3.0,
+              6.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            18.0
+          ],
+          [
+            14.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c3",
+              "gt",
+              2
+            ],
+            [
+              "c1",
+              "eq",
+              "iceland"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6281,
+    "question": "How many bronzes for Iceland with over 2 silvers?",
+    "table_id": "2-11736225-1",
+    "page_title": "1991 Games of the Small States of Europe",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          "iceland"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

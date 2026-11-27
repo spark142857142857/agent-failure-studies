@@ -1,0 +1,176 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How much Gold has a Silver smaller than 14, and a Rank larger than 8, and a Bronze of 3?\nColumns: c0 = Rank (real), c1 = Nation (text), c2 = Gold (real), c3 = Silver (real), c4 = Bronze (real), c5 = Total (real)\nCurrent table (JSON rows):\n[1.0, \"France (host nation)\", 26.0, 41.0, 34.0, 101.0]\n[2.0, \"United States\", 19.0, 14.0, 14.0, 47.0]\n[3.0, \"Great Britain\", 15.0, 6.0, 9.0, 30.0]\n[4.0, \"Mixed team\", 6.0, 3.0, 3.0, 12.0]\n[5.0, \"Switzerland\", 6.0, 2.0, 1.0, 9.0]\n[6.0, \"Belgium\", 5.0, 5.0, 5.0, 15.0]\n[7.0, \"Germany\", 4.0, 2.0, 2.0, 8.0]\n[8.0, \"Italy\", 2.0, 2.0, 0.0, 4.0]\n[9.0, \"Australia\", 2.0, 0.0, 3.0, 5.0]\n[10.0, \"Denmark\", 1.0, 3.0, 2.0, 6.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Nation",
+            "Gold",
+            "Silver",
+            "Bronze",
+            "Total"
+          ],
+          "types": [
+            "real",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "France (host nation)",
+              26.0,
+              41.0,
+              34.0,
+              101.0
+            ],
+            [
+              2.0,
+              "United States",
+              19.0,
+              14.0,
+              14.0,
+              47.0
+            ],
+            [
+              3.0,
+              "Great Britain",
+              15.0,
+              6.0,
+              9.0,
+              30.0
+            ],
+            [
+              4.0,
+              "Mixed team",
+              6.0,
+              3.0,
+              3.0,
+              12.0
+            ],
+            [
+              5.0,
+              "Switzerland",
+              6.0,
+              2.0,
+              1.0,
+              9.0
+            ],
+            [
+              6.0,
+              "Belgium",
+              5.0,
+              5.0,
+              5.0,
+              15.0
+            ],
+            [
+              7.0,
+              "Germany",
+              4.0,
+              2.0,
+              2.0,
+              8.0
+            ],
+            [
+              8.0,
+              "Italy",
+              2.0,
+              2.0,
+              0.0,
+              4.0
+            ],
+            [
+              9.0,
+              "Australia",
+              2.0,
+              0.0,
+              3.0,
+              5.0
+            ],
+            [
+              10.0,
+              "Denmark",
+              1.0,
+              3.0,
+              2.0,
+              6.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "count",
+          "where": [
+            [
+              "c3",
+              "lt",
+              14
+            ],
+            [
+              "c0",
+              "gt",
+              8
+            ],
+            [
+              "c4",
+              "eq",
+              3
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 9327,
+    "question": "How much Gold has a Silver smaller than 14, and a Rank larger than 8, and a Bronze of 3?",
+    "table_id": "2-169719-4",
+    "page_title": "1900 Summer Olympics",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          3,
+          2,
+          14
+        ],
+        [
+          0,
+          1,
+          8
+        ],
+        [
+          4,
+          0,
+          3
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

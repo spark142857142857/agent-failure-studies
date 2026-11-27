@@ -1,0 +1,116 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: what season did the juventus win\nColumns: c0 = Season (text), c1 = Champion (text), c2 = Runner Up (text), c3 = 1st leg (text), c4 = 2nd leg (text), c5 = Host City (text)\nCurrent table (JSON rows):\n[\"2007–08\", \"Nevėžis\", \"VEF Rīga\", \"81–68\", \"–\", \"Rīga\"]\n[\"2008–09\", \"Sakalai\", \"VEF Rīga\", \"84–77\", \"–\", \"Utena\"]\n[\"2009–10\", \"Norrköping Dolphins\", \"Rūdupis\", \"77–87\", \"107–72\", \"Prienai & Norrköping\"]\n[\"2010–11\", \"Juventus\", \"KK Kaunas\", \"87–81\", \"89–72\", \"Kaunas & Utena\"]\n[\"2011–12\", \"Lietkabelis\", \"Rakvere Tarvas\", \"89–74\", \"71–82\", \"Rakvere & Panevėžys\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Season",
+            "Champion",
+            "Runner Up",
+            "1st leg",
+            "2nd leg",
+            "Host City"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "2007–08",
+              "Nevėžis",
+              "VEF Rīga",
+              "81–68",
+              "–",
+              "Rīga"
+            ],
+            [
+              "2008–09",
+              "Sakalai",
+              "VEF Rīga",
+              "84–77",
+              "–",
+              "Utena"
+            ],
+            [
+              "2009–10",
+              "Norrköping Dolphins",
+              "Rūdupis",
+              "77–87",
+              "107–72",
+              "Prienai & Norrköping"
+            ],
+            [
+              "2010–11",
+              "Juventus",
+              "KK Kaunas",
+              "87–81",
+              "89–72",
+              "Kaunas & Utena"
+            ],
+            [
+              "2011–12",
+              "Lietkabelis",
+              "Rakvere Tarvas",
+              "89–74",
+              "71–82",
+              "Rakvere & Panevėžys"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "2010–11"
+          ],
+          [
+            "2009–10"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "none",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "juventus"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 5897,
+    "question": "what season did the juventus win",
+    "table_id": "2-13840192-3",
+    "page_title": "Baltic Basketball League",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          1,
+          0,
+          "juventus"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

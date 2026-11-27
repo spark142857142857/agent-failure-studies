@@ -1,0 +1,253 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: what is the name when the type is freighter, nationality is united kingdom on 3 may 1940?\nColumns: c0 = Name (text), c1 = Type (text), c2 = Nationality (text), c3 = Date (text), c4 = Displacement (text)\nCurrent table (JSON rows):\n[\"Scientist\", \"Freighter\", \"United Kingdom\", \"3 May 1940\", \"6,200 t\"]\n[\"Tirrana\", \"Freighter\", \"Norway\", \"10 June 1940\", \"7,230 t\"]\n[\"City of Baghdad\", \"Freighter\", \"United Kingdom\", \"11 July 1940\", \"7,505 t\"]\n[\"Kemmndine\", \"Passenger liner\", \"United Kingdom\", \"13 July 1940\", \"7,770 t\"]\n[\"Talleyrand\", \"Motor vessel\", \"Norway\", \"2 August 1940\", \"6,730 t\"]\n[\"King City\", \"Freighter\", \"United Kingdom\", \"24 August 1940\", \"4,745 t\"]\n[\"Athelking\", \"Tanker\", \"United Kingdom\", \"9 September 1940\", \"9,550 t\"]\n[\"Benarty\", \"Freighter\", \"United Kingdom\", \"10 September 1940\", \"5,800 t\"]\n[\"Commissaire Ramel\", \"Passenger liner\", \"France\", \"20 September 1940\", \"10,060 t\"]\n[\"Durmitor\", \"Freighter\", \"Kingdom of Yugoslavia\", \"22 October 1940\", \"5,620 t\"]\n[\"Teddy\", \"Tanker\", \"Norway\", \"9 November 1940\", \"6,750 t\"]\n[\"Ole Jacob\", \"Tanker\", \"Norway\", \"10 November 1940\", \"8,305 t\"]\n[\"Automedon\", \"Freighter\", \"United Kingdom\", \"11 November 1940\", \"7,530 t\"]\n[\"Mandasor\", \"Freighter\", \"United Kingdom\", \"24 January 1941\", \"5,145 t\"]\n[\"Speybank\", \"Freighter\", \"United Kingdom\", \"31 January 1941\", \"5,150 t\"]\n[\"Ketty Brøvig\", \"Freighter\", \"Norway\", \"2 February 1941\", \"7,300 t\"]\n[\"Zamzam\", \"Passenger liner\", \"Egypt\", \"17 April 1941\", \"8,300 t\"]\n[\"Rabaul\", \"Freighter\", \"United Kingdom\", \"14 May 1941\", \"6,810 t\"]\n[\"Trafalgar\", \"Freighter\", \"United Kingdom\", \"24 May 1941\", \"4,530 t\"]\n[\"Tottenham\", \"Freighter\", \"United Kingdom\", \"17 June 1941\", \"4,760 t\"]\n[\"Balzac\", \"Freighter\", \"United Kingdom\", \"23 June 1941\", \"5,375 t\"]\n[\"Silvaplana\", \"Motor vessel\", \"Norway\", \"10 September 1941\", \"4,790 t\"]\n[\"Total:\", \"Total:\", \"Total:\", \"Total:\", \"145,960 t\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Name",
+            "Type",
+            "Nationality",
+            "Date",
+            "Displacement"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Scientist",
+              "Freighter",
+              "United Kingdom",
+              "3 May 1940",
+              "6,200 t"
+            ],
+            [
+              "Tirrana",
+              "Freighter",
+              "Norway",
+              "10 June 1940",
+              "7,230 t"
+            ],
+            [
+              "City of Baghdad",
+              "Freighter",
+              "United Kingdom",
+              "11 July 1940",
+              "7,505 t"
+            ],
+            [
+              "Kemmndine",
+              "Passenger liner",
+              "United Kingdom",
+              "13 July 1940",
+              "7,770 t"
+            ],
+            [
+              "Talleyrand",
+              "Motor vessel",
+              "Norway",
+              "2 August 1940",
+              "6,730 t"
+            ],
+            [
+              "King City",
+              "Freighter",
+              "United Kingdom",
+              "24 August 1940",
+              "4,745 t"
+            ],
+            [
+              "Athelking",
+              "Tanker",
+              "United Kingdom",
+              "9 September 1940",
+              "9,550 t"
+            ],
+            [
+              "Benarty",
+              "Freighter",
+              "United Kingdom",
+              "10 September 1940",
+              "5,800 t"
+            ],
+            [
+              "Commissaire Ramel",
+              "Passenger liner",
+              "France",
+              "20 September 1940",
+              "10,060 t"
+            ],
+            [
+              "Durmitor",
+              "Freighter",
+              "Kingdom of Yugoslavia",
+              "22 October 1940",
+              "5,620 t"
+            ],
+            [
+              "Teddy",
+              "Tanker",
+              "Norway",
+              "9 November 1940",
+              "6,750 t"
+            ],
+            [
+              "Ole Jacob",
+              "Tanker",
+              "Norway",
+              "10 November 1940",
+              "8,305 t"
+            ],
+            [
+              "Automedon",
+              "Freighter",
+              "United Kingdom",
+              "11 November 1940",
+              "7,530 t"
+            ],
+            [
+              "Mandasor",
+              "Freighter",
+              "United Kingdom",
+              "24 January 1941",
+              "5,145 t"
+            ],
+            [
+              "Speybank",
+              "Freighter",
+              "United Kingdom",
+              "31 January 1941",
+              "5,150 t"
+            ],
+            [
+              "Ketty Brøvig",
+              "Freighter",
+              "Norway",
+              "2 February 1941",
+              "7,300 t"
+            ],
+            [
+              "Zamzam",
+              "Passenger liner",
+              "Egypt",
+              "17 April 1941",
+              "8,300 t"
+            ],
+            [
+              "Rabaul",
+              "Freighter",
+              "United Kingdom",
+              "14 May 1941",
+              "6,810 t"
+            ],
+            [
+              "Trafalgar",
+              "Freighter",
+              "United Kingdom",
+              "24 May 1941",
+              "4,530 t"
+            ],
+            [
+              "Tottenham",
+              "Freighter",
+              "United Kingdom",
+              "17 June 1941",
+              "4,760 t"
+            ],
+            [
+              "Balzac",
+              "Freighter",
+              "United Kingdom",
+              "23 June 1941",
+              "5,375 t"
+            ],
+            [
+              "Silvaplana",
+              "Motor vessel",
+              "Norway",
+              "10 September 1941",
+              "4,790 t"
+            ],
+            [
+              "Total:",
+              "Total:",
+              "Total:",
+              "Total:",
+              "145,960 t"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "Scientist"
+          ],
+          []
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "none",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "freighter"
+            ],
+            [
+              "c2",
+              "eq",
+              "united kingdom"
+            ],
+            [
+              "c3",
+              "eq",
+              "3 may 1940"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 8492,
+    "question": "what is the name when the type is freighter, nationality is united kingdom on 3 may 1940?",
+    "table_id": "2-167446-1",
+    "page_title": "German auxiliary cruiser Atlantis",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          1,
+          0,
+          "freighter"
+        ],
+        [
+          2,
+          0,
+          "united kingdom"
+        ],
+        [
+          3,
+          0,
+          "3 may 1940"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

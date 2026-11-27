@@ -1,0 +1,130 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What was Maxim Podoprigora's lowest rank?\nColumns: c0 = Rank (real), c1 = Lane (real), c2 = Name (text), c3 = Nationality (text), c4 = Time (text)\nCurrent table (JSON rows):\n[1.0, 1.0, \"Kyle Salyards\", \"United States\", \"2:13.38\"]\n[2.0, 4.0, \"Daniel Málek\", \"Czech Republic\", \"2:13.46\"]\n[3.0, 7.0, \"Yohann Bernard\", \"France\", \"2:13.48\"]\n[4.0, 2.0, \"Terence Parkin\", \"South Africa\", \"2:13.57\"]\n[5.0, 8.0, \"Dmitry Komornikov\", \"Russia\", \"2:13.95\"]\n[6.0, 5.0, \"Maxim Podoprigora\", \"Austria\", \"2:14.20\"]\n[7.0, 3.0, \"Stéphan Perrot\", \"France\", \"2:14.59\"]\n[8.0, 6.0, \"Martin Gustavsson\", \"Sweden\", \"2:15.23\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Lane",
+            "Name",
+            "Nationality",
+            "Time"
+          ],
+          "types": [
+            "real",
+            "real",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              1.0,
+              "Kyle Salyards",
+              "United States",
+              "2:13.38"
+            ],
+            [
+              2.0,
+              4.0,
+              "Daniel Málek",
+              "Czech Republic",
+              "2:13.46"
+            ],
+            [
+              3.0,
+              7.0,
+              "Yohann Bernard",
+              "France",
+              "2:13.48"
+            ],
+            [
+              4.0,
+              2.0,
+              "Terence Parkin",
+              "South Africa",
+              "2:13.57"
+            ],
+            [
+              5.0,
+              8.0,
+              "Dmitry Komornikov",
+              "Russia",
+              "2:13.95"
+            ],
+            [
+              6.0,
+              5.0,
+              "Maxim Podoprigora",
+              "Austria",
+              "2:14.20"
+            ],
+            [
+              7.0,
+              3.0,
+              "Stéphan Perrot",
+              "France",
+              "2:14.59"
+            ],
+            [
+              8.0,
+              6.0,
+              "Martin Gustavsson",
+              "Sweden",
+              "2:15.23"
+            ]
+          ]
+        },
+        "results": [
+          [
+            6.0
+          ],
+          [
+            4.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "min",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "maxim podoprigora"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 7936,
+    "question": "What was Maxim Podoprigora's lowest rank?",
+    "table_id": "2-12386570-3",
+    "page_title": "Swimming at the 2000 Summer Olympics – Men's 200 metre breaststroke",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          2,
+          0,
+          "maxim podoprigora"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

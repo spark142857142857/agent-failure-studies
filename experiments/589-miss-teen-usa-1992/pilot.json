@@ -1,0 +1,168 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the highest average for a contestant with an evening gown larger than 9.449 from Kansas?\nColumns: c0 = State (text), c1 = Swimsuit (real), c2 = Interview (real), c3 = Evening Gown (real), c4 = Average (real)\nCurrent table (JSON rows):\n[\"Iowa\", 9.267, 9.651, 9.62, 9.513]\n[\"Oklahoma\", 9.226, 9.309, 9.487, 9.341]\n[\"Kansas\", 9.221, 9.6, 9.6, 9.474]\n[\"Alabama\", 9.01, 9.326, 9.449, 9.262]\n[\"North Carolina\", 9.079, 9.207, 9.5, 9.262]\n[\"California\", 9.34, 9.514, 9.486, 9.447]\n[\"Rhode Island\", 9.087, 9.279, 9.341, 9.235]\n[\"Maryland\", 9.021, 9.206, 9.271, 9.166]\n[\"Indiana\", 8.966, 9.103, 9.37, 9.146]\n[\"Virginia\", 8.984, 9.112, 9.279, 9.125]\n[\"Mississippi\", 8.917, 9.2, 9.247, 9.121]\n[\"Illinois\", 8.897, 8.969, 9.286, 9.05]",
+      "expected": {
+        "table": {
+          "header": [
+            "State",
+            "Swimsuit",
+            "Interview",
+            "Evening Gown",
+            "Average"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Iowa",
+              9.267,
+              9.651,
+              9.62,
+              9.513
+            ],
+            [
+              "Oklahoma",
+              9.226,
+              9.309,
+              9.487,
+              9.341
+            ],
+            [
+              "Kansas",
+              9.221,
+              9.6,
+              9.6,
+              9.474
+            ],
+            [
+              "Alabama",
+              9.01,
+              9.326,
+              9.449,
+              9.262
+            ],
+            [
+              "North Carolina",
+              9.079,
+              9.207,
+              9.5,
+              9.262
+            ],
+            [
+              "California",
+              9.34,
+              9.514,
+              9.486,
+              9.447
+            ],
+            [
+              "Rhode Island",
+              9.087,
+              9.279,
+              9.341,
+              9.235
+            ],
+            [
+              "Maryland",
+              9.021,
+              9.206,
+              9.271,
+              9.166
+            ],
+            [
+              "Indiana",
+              8.966,
+              9.103,
+              9.37,
+              9.146
+            ],
+            [
+              "Virginia",
+              8.984,
+              9.112,
+              9.279,
+              9.125
+            ],
+            [
+              "Mississippi",
+              8.917,
+              9.2,
+              9.247,
+              9.121
+            ],
+            [
+              "Illinois",
+              8.897,
+              8.969,
+              9.286,
+              9.05
+            ]
+          ]
+        },
+        "results": [
+          [
+            9.474
+          ],
+          [
+            9.235
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "max",
+          "where": [
+            [
+              "c3",
+              "gt",
+              9.449
+            ],
+            [
+              "c0",
+              "eq",
+              "kansas"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 10395,
+    "question": "What is the highest average for a contestant with an evening gown larger than 9.449 from Kansas?",
+    "table_id": "2-11999947-1",
+    "page_title": "Miss Teen USA 1992",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          3,
+          1,
+          9.449
+        ],
+        [
+          0,
+          0,
+          "kansas"
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

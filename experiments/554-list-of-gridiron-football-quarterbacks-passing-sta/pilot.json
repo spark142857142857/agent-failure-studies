@@ -1,0 +1,431 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the number of interceptions with less than 3,487 completions , more than 40,551 yardage, and the comp % is 55.8?\nColumns: c0 = Rank (real), c1 = Name (text), c2 = Tenure (text), c3 = Leagues (text), c4 = Attempts (real), c5 = Completions (real), c6 = Comp % (real), c7 = Touchdowns (real), c8 = Interceptions (real), c9 = Yardage (real), c10 = QB Rating (real)\nCurrent table (JSON rows):\n[1.0, \"Anthony Calvillo Category:Articles with hCards\", \"1994-present\", \"CFL\", 9437.0, 5892.0, 62.4, 455.0, 224.0, 79816.0, 95.5]\n[2.0, \"Damon Allen Category:Articles with hCards\", \"1985-2007\", \"CFL\", 9138.0, 5158.0, 56.4, 394.0, 278.0, 72381.0, 83.8]\n[3.0, \"Brett Favre Category:Articles with hCards\", \"1991-2010\", \"NFL\", 10169.0, 6300.0, 62.0, 508.0, 336.0, 71838.0, 86.0]\n[4.0, \"Warren Moon Category:Articles with hCards\", \"1978-2000\", \"CFL/NFL\", 9205.0, 5357.0, 58.2, 435.0, 310.0, 70553.0, 84.2]\n[5.0, \"Peyton Manning Category:Articles with hCards\", \"1998-present\", \"NFL\", 8033.0, 5260.0, 65.5, 458.0, 211.0, 61666.0, 96.7]\n[6.0, \"Dan Marino Category:Articles with hCards\", \"1983-1999\", \"NFL\", 8358.0, 4967.0, 59.4, 420.0, 252.0, 61361.0, 86.4]\n[7.0, \"Doug Flutie Category:Articles with hCards\", \"1985-2005\", \"CFL/NFL/USFL\", 7276.0, 4286.0, 58.9, 369.0, 237.0, 58179.0, 87.8]\n[8.0, \"Danny McManus Category:Articles with hCards\", \"1988,1990-2006\", \"CFL/NFL\", 6689.0, 3640.0, 54.4, 259.0, 281.0, 53255.0, 76.0]\n[9.0, \"Henry Burris Category:Articles with hCards\", \"1998-present\", \"CFL/NFL\", 6043.0, 3690.0, 61.1, 327.0, 196.0, 51733.0, 93.2]\n[10.0, \"John Elway Category:Articles with hCards\", \"1983-1998\", \"NFL\", 7250.0, 4123.0, 56.9, 300.0, 226.0, 51475.0, 79.9]\n[11.0, \"Ron Lancaster Category:Articles with hCards\", \"1960-1978\", \"CFL\", 6233.0, 3384.0, 54.3, 333.0, 396.0, 50535.0, 72.4]\n[12.0, \"Drew Brees Category:Articles with hCards\", \"2001-present\", \"NFL\", 6386.0, 4192.0, 65.6, 338.0, 170.0, 47877.0, 94.6]\n[13.0, \"Ricky Ray Category:Articles with hCards\", \"2002-present\", \"CFL\", 5597.0, 3780.0, 67.5, 251.0, 143.0, 47466.0, 98.0]\n[14.0, \"Fran Tarkenton Category:Articles with hCards\", \"1961-1978\", \"NFL\", 6487.0, 3686.0, 56.8, 342.0, 266.0, 47003.0, 80.1]\n[15.0, \"Tom Brady Category:Articles with hCards\", \"2000-present\", \"NFL\", 6197.0, 3934.0, 63.5, 342.0, 127.0, 46286.0, 96.0]\n[16.0, \"Vinny Testaverde Category:Articles with hCards\", \"1987-2007\", \"NFL\", 6701.0, 3787.0, 56.5, 275.0, 267.0, 46233.0, 75.0]\n[17.0, \"Jim Kelly Category:Articles with hCards\", \"1984-1996\", \"NFL/USFL\", 5933.0, 3604.0, 60.7, 320.0, 195.0, 45309.0, 88.8]\n[18.0, \"Drew Bledsoe Category:Articles with hCards\", \"1993-2006\", \"NFL\", 6717.0, 3839.0, 57.2, 251.0, 206.0, 44611.0, 77.1]\n[19.0, \"Matt Dunigan Category:Articles with hCards\", \"1983-1996\", \"CFL\", 5476.0, 3057.0, 55.8, 306.0, 211.0, 43857.0, 84.5]\n[20.0, \"Jeff Garcia Category:Articles with hCards\", \"1994-2011\", \"CFL/NFL/UFL\", 5955.0, 3645.0, 61.2, 281.0, 146.0, 43300.0, 88.9]\n[21.0, \"Dan Fouts Category:Articles with hCards\", \"1973-1987\", \"NFL\", 5604.0, 3297.0, 58.8, 254.0, 242.0, 43040.0, 80.2]\n[22.0, \"Kerry Collins Category:Articles with hCards\", \"1995-2011\", \"NFL\", 6261.0, 3487.0, 55.7, 208.0, 196.0, 40922.0, 73.8]\n[23.0, \"Joe Montana Category:Articles with hCards\", \"1979-1994\", \"NFL\", 5391.0, 3409.0, 63.2, 273.0, 139.0, 40551.0, 92.3]\n[24.0, \"Tracy Ham Category:Articles with hCards\", \"1987-1999\", \"CFL\", 4945.0, 2670.0, 54.0, 284.0, 164.0, 40534.0, 86.6]\n[25.0, \"Johnny Unitas Category:Articles with hCards\", \"1956-1973\", \"NFL\", 5186.0, 2830.0, 54.6, 290.0, 253.0, 40239.0, 78.2]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Name",
+            "Tenure",
+            "Leagues",
+            "Attempts",
+            "Completions",
+            "Comp %",
+            "Touchdowns",
+            "Interceptions",
+            "Yardage",
+            "QB Rating"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Anthony Calvillo Category:Articles with hCards",
+              "1994-present",
+              "CFL",
+              9437.0,
+              5892.0,
+              62.4,
+              455.0,
+              224.0,
+              79816.0,
+              95.5
+            ],
+            [
+              2.0,
+              "Damon Allen Category:Articles with hCards",
+              "1985-2007",
+              "CFL",
+              9138.0,
+              5158.0,
+              56.4,
+              394.0,
+              278.0,
+              72381.0,
+              83.8
+            ],
+            [
+              3.0,
+              "Brett Favre Category:Articles with hCards",
+              "1991-2010",
+              "NFL",
+              10169.0,
+              6300.0,
+              62.0,
+              508.0,
+              336.0,
+              71838.0,
+              86.0
+            ],
+            [
+              4.0,
+              "Warren Moon Category:Articles with hCards",
+              "1978-2000",
+              "CFL/NFL",
+              9205.0,
+              5357.0,
+              58.2,
+              435.0,
+              310.0,
+              70553.0,
+              84.2
+            ],
+            [
+              5.0,
+              "Peyton Manning Category:Articles with hCards",
+              "1998-present",
+              "NFL",
+              8033.0,
+              5260.0,
+              65.5,
+              458.0,
+              211.0,
+              61666.0,
+              96.7
+            ],
+            [
+              6.0,
+              "Dan Marino Category:Articles with hCards",
+              "1983-1999",
+              "NFL",
+              8358.0,
+              4967.0,
+              59.4,
+              420.0,
+              252.0,
+              61361.0,
+              86.4
+            ],
+            [
+              7.0,
+              "Doug Flutie Category:Articles with hCards",
+              "1985-2005",
+              "CFL/NFL/USFL",
+              7276.0,
+              4286.0,
+              58.9,
+              369.0,
+              237.0,
+              58179.0,
+              87.8
+            ],
+            [
+              8.0,
+              "Danny McManus Category:Articles with hCards",
+              "1988,1990-2006",
+              "CFL/NFL",
+              6689.0,
+              3640.0,
+              54.4,
+              259.0,
+              281.0,
+              53255.0,
+              76.0
+            ],
+            [
+              9.0,
+              "Henry Burris Category:Articles with hCards",
+              "1998-present",
+              "CFL/NFL",
+              6043.0,
+              3690.0,
+              61.1,
+              327.0,
+              196.0,
+              51733.0,
+              93.2
+            ],
+            [
+              10.0,
+              "John Elway Category:Articles with hCards",
+              "1983-1998",
+              "NFL",
+              7250.0,
+              4123.0,
+              56.9,
+              300.0,
+              226.0,
+              51475.0,
+              79.9
+            ],
+            [
+              11.0,
+              "Ron Lancaster Category:Articles with hCards",
+              "1960-1978",
+              "CFL",
+              6233.0,
+              3384.0,
+              54.3,
+              333.0,
+              396.0,
+              50535.0,
+              72.4
+            ],
+            [
+              12.0,
+              "Drew Brees Category:Articles with hCards",
+              "2001-present",
+              "NFL",
+              6386.0,
+              4192.0,
+              65.6,
+              338.0,
+              170.0,
+              47877.0,
+              94.6
+            ],
+            [
+              13.0,
+              "Ricky Ray Category:Articles with hCards",
+              "2002-present",
+              "CFL",
+              5597.0,
+              3780.0,
+              67.5,
+              251.0,
+              143.0,
+              47466.0,
+              98.0
+            ],
+            [
+              14.0,
+              "Fran Tarkenton Category:Articles with hCards",
+              "1961-1978",
+              "NFL",
+              6487.0,
+              3686.0,
+              56.8,
+              342.0,
+              266.0,
+              47003.0,
+              80.1
+            ],
+            [
+              15.0,
+              "Tom Brady Category:Articles with hCards",
+              "2000-present",
+              "NFL",
+              6197.0,
+              3934.0,
+              63.5,
+              342.0,
+              127.0,
+              46286.0,
+              96.0
+            ],
+            [
+              16.0,
+              "Vinny Testaverde Category:Articles with hCards",
+              "1987-2007",
+              "NFL",
+              6701.0,
+              3787.0,
+              56.5,
+              275.0,
+              267.0,
+              46233.0,
+              75.0
+            ],
+            [
+              17.0,
+              "Jim Kelly Category:Articles with hCards",
+              "1984-1996",
+              "NFL/USFL",
+              5933.0,
+              3604.0,
+              60.7,
+              320.0,
+              195.0,
+              45309.0,
+              88.8
+            ],
+            [
+              18.0,
+              "Drew Bledsoe Category:Articles with hCards",
+              "1993-2006",
+              "NFL",
+              6717.0,
+              3839.0,
+              57.2,
+              251.0,
+              206.0,
+              44611.0,
+              77.1
+            ],
+            [
+              19.0,
+              "Matt Dunigan Category:Articles with hCards",
+              "1983-1996",
+              "CFL",
+              5476.0,
+              3057.0,
+              55.8,
+              306.0,
+              211.0,
+              43857.0,
+              84.5
+            ],
+            [
+              20.0,
+              "Jeff Garcia Category:Articles with hCards",
+              "1994-2011",
+              "CFL/NFL/UFL",
+              5955.0,
+              3645.0,
+              61.2,
+              281.0,
+              146.0,
+              43300.0,
+              88.9
+            ],
+            [
+              21.0,
+              "Dan Fouts Category:Articles with hCards",
+              "1973-1987",
+              "NFL",
+              5604.0,
+              3297.0,
+              58.8,
+              254.0,
+              242.0,
+              43040.0,
+              80.2
+            ],
+            [
+              22.0,
+              "Kerry Collins Category:Articles with hCards",
+              "1995-2011",
+              "NFL",
+              6261.0,
+              3487.0,
+              55.7,
+              208.0,
+              196.0,
+              40922.0,
+              73.8
+            ],
+            [
+              23.0,
+              "Joe Montana Category:Articles with hCards",
+              "1979-1994",
+              "NFL",
+              5391.0,
+              3409.0,
+              63.2,
+              273.0,
+              139.0,
+              40551.0,
+              92.3
+            ],
+            [
+              24.0,
+              "Tracy Ham Category:Articles with hCards",
+              "1987-1999",
+              "CFL",
+              4945.0,
+              2670.0,
+              54.0,
+              284.0,
+              164.0,
+              40534.0,
+              86.6
+            ],
+            [
+              25.0,
+              "Johnny Unitas Category:Articles with hCards",
+              "1956-1973",
+              "NFL",
+              5186.0,
+              2830.0,
+              54.6,
+              290.0,
+              253.0,
+              40239.0,
+              78.2
+            ]
+          ]
+        },
+        "results": [
+          [
+            211.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c8",
+          "aggregate": "min",
+          "where": [
+            [
+              "c5",
+              "lt",
+              "3,487"
+            ],
+            [
+              "c9",
+              "gt",
+              "40,551"
+            ],
+            [
+              "c6",
+              "eq",
+              55.8
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 7632,
+    "question": "What is the number of interceptions with less than 3,487 completions , more than 40,551 yardage, and the comp % is 55.8?",
+    "table_id": "2-18686317-1",
+    "page_title": "List of gridiron football quarterbacks passing statistics",
+    "source_sql": {
+      "sel": 8,
+      "conds": [
+        [
+          5,
+          2,
+          "3,487"
+        ],
+        [
+          9,
+          1,
+          "40,551"
+        ],
+        [
+          6,
+          0,
+          55.8
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

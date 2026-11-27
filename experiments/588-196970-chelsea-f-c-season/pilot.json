@@ -1,0 +1,150 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the highest attendance at a game with a result of 5-1?\nColumns: c0 = Date (text), c1 = Round (text), c2 = Opponent (text), c3 = Venue (text), c4 = Result (text), c5 = Attendance (real), c6 = Scorers (text)\nCurrent table (JSON rows):\n[\"3 January 1970\", \"R3\", \"Birmingham City\", \"H\", \"3-0\", 45088.0, \"Osgood , Hutchinson (2)\"]\n[\"24 January 1970\", \"R4\", \"Burnley\", \"H\", \"2-2\", 42282.0, \"Hollins , Osgood\"]\n[\"27 January 1970\", \"R4 (R)\", \"Burnley\", \"A\", \"3-1 ( a.e.t. )\", 32000.0, \"Baldwin , Houseman (2)\"]\n[\"7 February 1970\", \"R5\", \"Crystal Palace\", \"A\", \"4-1\", 48479.0, \"Osgood , Dempsey , Houseman , Hutchinson\"]\n[\"21 February 1970\", \"QF\", \"Queens Park Rangers\", \"A\", \"4-2\", 33572.0, \"Osgood (3), Webb\"]\n[\"14 March 1970\", \"SF\", \"Watford\", \"N\", \"5-1\", 55209.0, \"Webb , Osgood , Houseman (2), Hutchinson\"]\n[\"11 April 1970\", \"F\", \"Leeds United\", \"N\", \"2-2 ( a.e.t. )\", 100000.0, \"Houseman , Hutchinson\"]\n[\"29 April 1970\", \"F (R)\", \"Leeds United\", \"N\", \"2-1 ( a.e.t. )\", 62078.0, \"Osgood , Webb\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Date",
+            "Round",
+            "Opponent",
+            "Venue",
+            "Result",
+            "Attendance",
+            "Scorers"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "3 January 1970",
+              "R3",
+              "Birmingham City",
+              "H",
+              "3-0",
+              45088.0,
+              "Osgood , Hutchinson (2)"
+            ],
+            [
+              "24 January 1970",
+              "R4",
+              "Burnley",
+              "H",
+              "2-2",
+              42282.0,
+              "Hollins , Osgood"
+            ],
+            [
+              "27 January 1970",
+              "R4 (R)",
+              "Burnley",
+              "A",
+              "3-1 ( a.e.t. )",
+              32000.0,
+              "Baldwin , Houseman (2)"
+            ],
+            [
+              "7 February 1970",
+              "R5",
+              "Crystal Palace",
+              "A",
+              "4-1",
+              48479.0,
+              "Osgood , Dempsey , Houseman , Hutchinson"
+            ],
+            [
+              "21 February 1970",
+              "QF",
+              "Queens Park Rangers",
+              "A",
+              "4-2",
+              33572.0,
+              "Osgood (3), Webb"
+            ],
+            [
+              "14 March 1970",
+              "SF",
+              "Watford",
+              "N",
+              "5-1",
+              55209.0,
+              "Webb , Osgood , Houseman (2), Hutchinson"
+            ],
+            [
+              "11 April 1970",
+              "F",
+              "Leeds United",
+              "N",
+              "2-2 ( a.e.t. )",
+              100000.0,
+              "Houseman , Hutchinson"
+            ],
+            [
+              "29 April 1970",
+              "F (R)",
+              "Leeds United",
+              "N",
+              "2-1 ( a.e.t. )",
+              62078.0,
+              "Osgood , Webb"
+            ]
+          ]
+        },
+        "results": [
+          [
+            55209.0
+          ],
+          [
+            100000.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "max",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "5-1"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6731,
+    "question": "What is the highest attendance at a game with a result of 5-1?",
+    "table_id": "2-17907102-4",
+    "page_title": "1969–70 Chelsea F.C. season",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          4,
+          0,
+          "5-1"
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

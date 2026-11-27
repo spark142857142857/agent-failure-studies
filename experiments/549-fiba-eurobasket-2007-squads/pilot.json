@@ -1,0 +1,168 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: When was tony parker (guard) born?\nColumns: c0 = Player (text), c1 = Height (real), c2 = Position (text), c3 = Year born (real), c4 = Current Club (text)\nCurrent table (JSON rows):\n[\"Joseph Gomis\", 1.8, \"Guard\", 1978.0, \"Grupo Capitol Valladolid\"]\n[\"Pape Badiane\", 2.08, \"Center\", 1980.0, \"Roanne\"]\n[\"Sacha Giffa\", 1.97, \"Forward\", 1977.0, \"Strasbourg\"]\n[\"Yohann Sangare\", 1.92, \"Guard\", 1983.0, \"Lyon-Villeurbanne\"]\n[\"Yakhouba Diawara\", 2.01, \"Forward\", 1982.0, \"Denver Nuggets\"]\n[\"Tony Parker\", 1.86, \"Guard\", 1982.0, \"San Antonio Spurs\"]\n[\"Cédric Ferchaud\", 1.94, \"Guard\", 1980.0, \"Pau-Orthez\"]\n[\"Florent Piétrus\", 2.02, \"Forward\", 1981.0, \"Unicaja Málaga\"]\n[\"Tariq Kirksay\", 1.98, \"Guard\", 1978.0, \"Nancy\"]\n[\"Boris Diaw\", 2.03, \"Forward\", 1982.0, \"Phoenix Suns\"]\n[\"Ronny Turiaf\", 2.06, \"Center\", 1983.0, \"Los Angeles Lakers\"]\n[\"Frédéric Weis\", 2.18, \"Center\", 1977.0, \"Iurbentia Bilbao\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Player",
+            "Height",
+            "Position",
+            "Year born",
+            "Current Club"
+          ],
+          "types": [
+            "text",
+            "real",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Joseph Gomis",
+              1.8,
+              "Guard",
+              1978.0,
+              "Grupo Capitol Valladolid"
+            ],
+            [
+              "Pape Badiane",
+              2.08,
+              "Center",
+              1980.0,
+              "Roanne"
+            ],
+            [
+              "Sacha Giffa",
+              1.97,
+              "Forward",
+              1977.0,
+              "Strasbourg"
+            ],
+            [
+              "Yohann Sangare",
+              1.92,
+              "Guard",
+              1983.0,
+              "Lyon-Villeurbanne"
+            ],
+            [
+              "Yakhouba Diawara",
+              2.01,
+              "Forward",
+              1982.0,
+              "Denver Nuggets"
+            ],
+            [
+              "Tony Parker",
+              1.86,
+              "Guard",
+              1982.0,
+              "San Antonio Spurs"
+            ],
+            [
+              "Cédric Ferchaud",
+              1.94,
+              "Guard",
+              1980.0,
+              "Pau-Orthez"
+            ],
+            [
+              "Florent Piétrus",
+              2.02,
+              "Forward",
+              1981.0,
+              "Unicaja Málaga"
+            ],
+            [
+              "Tariq Kirksay",
+              1.98,
+              "Guard",
+              1978.0,
+              "Nancy"
+            ],
+            [
+              "Boris Diaw",
+              2.03,
+              "Forward",
+              1982.0,
+              "Phoenix Suns"
+            ],
+            [
+              "Ronny Turiaf",
+              2.06,
+              "Center",
+              1983.0,
+              "Los Angeles Lakers"
+            ],
+            [
+              "Frédéric Weis",
+              2.18,
+              "Center",
+              1977.0,
+              "Iurbentia Bilbao"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1982.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "max",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "guard"
+            ],
+            [
+              "c0",
+              "eq",
+              "tony parker"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 14695,
+    "question": "When was tony parker (guard) born?",
+    "table_id": "2-12962773-13",
+    "page_title": "FIBA EuroBasket 2007 squads",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          2,
+          0,
+          "guard"
+        ],
+        [
+          0,
+          0,
+          "tony parker"
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

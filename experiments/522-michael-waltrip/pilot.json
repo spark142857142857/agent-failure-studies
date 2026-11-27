@@ -1,0 +1,287 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which Year has a Finish of 22, and a Team of swan?\nColumns: c0 = Year (real), c1 = Manufacturer (text), c2 = Start (text), c3 = Finish (text), c4 = Team (text)\nCurrent table (JSON rows):\n[1986.0, \"Pontiac\", \"DNQ\", \"DNQ\", \"Dick Bahre\"]\n[1987.0, \"Chevrolet\", \"18\", \"22\", \"Bahari\"]\n[1988.0, \"Pontiac\", \"DNQ\", \"DNQ\", \"Bahari\"]\n[1988.0, \"Pontiac\", \"24\", \"22\", \"Mueller\"]\n[1989.0, \"Pontiac\", \"23\", \"21\", \"Bahari\"]\n[1990.0, \"Pontiac\", \"24\", \"8\", \"Bahari\"]\n[1991.0, \"Pontiac\", \"13\", \"38\", \"Bahari\"]\n[1992.0, \"Pontiac\", \"10\", \"18\", \"Bahari\"]\n[1993.0, \"Pontiac\", \"28\", \"16\", \"Bahari\"]\n[1994.0, \"Pontiac\", \"14\", \"31\", \"Bahari\"]\n[1995.0, \"Pontiac\", \"15\", \"6\", \"Bahari\"]\n[1996.0, \"Ford\", \"11\", \"10\", \"Wood\"]\n[1997.0, \"Ford\", \"12\", \"32\", \"Wood\"]\n[1998.0, \"Ford\", \"6\", \"9\", \"Wood\"]\n[1999.0, \"Chevrolet\", \"13\", \"5\", \"Mattei\"]\n[2000.0, \"Chevrolet\", \"10\", \"39\", \"Ultra\"]\n[2001.0, \"Chevrolet\", \"19\", \"1\", \"DEI\"]\n[2002.0, \"Chevrolet\", \"4\", \"5\", \"DEI\"]\n[2003.0, \"Chevrolet\", \"4\", \"1\", \"DEI\"]\n[2004.0, \"Chevrolet\", \"9\", \"38\", \"DEI\"]\n[2005.0, \"Chevrolet\", \"3\", \"37\", \"DEI\"]\n[2006.0, \"Dodge\", \"30\", \"18\", \"Davis\"]\n[2007.0, \"Toyota\", \"15\", \"30\", \"M. Waltrip\"]\n[2008.0, \"Toyota\", \"2\", \"29\", \"M. Waltrip\"]\n[2009.0, \"Toyota\", \"27\", \"7\", \"M. Waltrip\"]\n[2010.0, \"Toyota\", \"43\", \"18\", \"M. Waltrip\"]\n[2011.0, \"Toyota\", \"8\", \"40\", \"M. Waltrip\"]\n[2012.0, \"Toyota\", \"DNQ\", \"DNQ\", \"Hillman\"]\n[2013.0, \"Toyota\", \"29\", \"22\", \"Swan\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Manufacturer",
+            "Start",
+            "Finish",
+            "Team"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1986.0,
+              "Pontiac",
+              "DNQ",
+              "DNQ",
+              "Dick Bahre"
+            ],
+            [
+              1987.0,
+              "Chevrolet",
+              "18",
+              "22",
+              "Bahari"
+            ],
+            [
+              1988.0,
+              "Pontiac",
+              "DNQ",
+              "DNQ",
+              "Bahari"
+            ],
+            [
+              1988.0,
+              "Pontiac",
+              "24",
+              "22",
+              "Mueller"
+            ],
+            [
+              1989.0,
+              "Pontiac",
+              "23",
+              "21",
+              "Bahari"
+            ],
+            [
+              1990.0,
+              "Pontiac",
+              "24",
+              "8",
+              "Bahari"
+            ],
+            [
+              1991.0,
+              "Pontiac",
+              "13",
+              "38",
+              "Bahari"
+            ],
+            [
+              1992.0,
+              "Pontiac",
+              "10",
+              "18",
+              "Bahari"
+            ],
+            [
+              1993.0,
+              "Pontiac",
+              "28",
+              "16",
+              "Bahari"
+            ],
+            [
+              1994.0,
+              "Pontiac",
+              "14",
+              "31",
+              "Bahari"
+            ],
+            [
+              1995.0,
+              "Pontiac",
+              "15",
+              "6",
+              "Bahari"
+            ],
+            [
+              1996.0,
+              "Ford",
+              "11",
+              "10",
+              "Wood"
+            ],
+            [
+              1997.0,
+              "Ford",
+              "12",
+              "32",
+              "Wood"
+            ],
+            [
+              1998.0,
+              "Ford",
+              "6",
+              "9",
+              "Wood"
+            ],
+            [
+              1999.0,
+              "Chevrolet",
+              "13",
+              "5",
+              "Mattei"
+            ],
+            [
+              2000.0,
+              "Chevrolet",
+              "10",
+              "39",
+              "Ultra"
+            ],
+            [
+              2001.0,
+              "Chevrolet",
+              "19",
+              "1",
+              "DEI"
+            ],
+            [
+              2002.0,
+              "Chevrolet",
+              "4",
+              "5",
+              "DEI"
+            ],
+            [
+              2003.0,
+              "Chevrolet",
+              "4",
+              "1",
+              "DEI"
+            ],
+            [
+              2004.0,
+              "Chevrolet",
+              "9",
+              "38",
+              "DEI"
+            ],
+            [
+              2005.0,
+              "Chevrolet",
+              "3",
+              "37",
+              "DEI"
+            ],
+            [
+              2006.0,
+              "Dodge",
+              "30",
+              "18",
+              "Davis"
+            ],
+            [
+              2007.0,
+              "Toyota",
+              "15",
+              "30",
+              "M. Waltrip"
+            ],
+            [
+              2008.0,
+              "Toyota",
+              "2",
+              "29",
+              "M. Waltrip"
+            ],
+            [
+              2009.0,
+              "Toyota",
+              "27",
+              "7",
+              "M. Waltrip"
+            ],
+            [
+              2010.0,
+              "Toyota",
+              "43",
+              "18",
+              "M. Waltrip"
+            ],
+            [
+              2011.0,
+              "Toyota",
+              "8",
+              "40",
+              "M. Waltrip"
+            ],
+            [
+              2012.0,
+              "Toyota",
+              "DNQ",
+              "DNQ",
+              "Hillman"
+            ],
+            [
+              2013.0,
+              "Toyota",
+              "29",
+              "22",
+              "Swan"
+            ]
+          ]
+        },
+        "results": [
+          [
+            2013.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c3",
+              "eq",
+              "22"
+            ],
+            [
+              "c4",
+              "eq",
+              "swan"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 6253,
+    "question": "Which Year has a Finish of 22, and a Team of swan?",
+    "table_id": "2-1432362-1",
+    "page_title": "Michael Waltrip",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          3,
+          0,
+          "22"
+        ],
+        [
+          4,
+          0,
+          "swan"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

@@ -1,0 +1,330 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which Played has Draws smaller than 7, and Goals for smaller than 61, and Goals against smaller than 48, and a Position of 5?\nColumns: c0 = Position (real), c1 = Club (text), c2 = Played (real), c3 = Points (real), c4 = Wins (real), c5 = Draws (real), c6 = Losses (real), c7 = Goals for (real), c8 = Goals against (real), c9 = Goal Difference (real)\nCurrent table (JSON rows):\n[1.0, \"Real Oviedo\", 34.0, 50.0, 21.0, 8.0, 5.0, 73.0, 22.0, 51.0]\n[2.0, \"CD Sabadell CF\", 34.0, 50.0, 23.0, 4.0, 7.0, 61.0, 28.0, 33.0]\n[3.0, \"Real Santander\", 34.0, 40.0, 18.0, 4.0, 12.0, 58.0, 46.0, 12.0]\n[4.0, \"SD Indauchu\", 34.0, 39.0, 16.0, 7.0, 11.0, 64.0, 41.0, 23.0]\n[5.0, \"CD Condal\", 34.0, 37.0, 16.0, 5.0, 13.0, 56.0, 40.0, 16.0]\n[6.0, \"Rayo Vallecano\", 34.0, 34.0, 12.0, 10.0, 12.0, 44.0, 43.0, 1.0]\n[7.0, \"Deportivo Alavés\", 34.0, 33.0, 13.0, 7.0, 14.0, 47.0, 44.0, 3.0]\n[8.0, \"CD Basconia\", 34.0, 33.0, 12.0, 9.0, 13.0, 39.0, 56.0, -17.0]\n[9.0, \"Gerona CF\", 34.0, 33.0, 14.0, 5.0, 15.0, 42.0, 57.0, -15.0]\n[10.0, \"Club Sestao\", 34.0, 32.0, 12.0, 8.0, 14.0, 40.0, 48.0, -8.0]\n[11.0, \"Real Avilés CF\", 34.0, 32.0, 12.0, 8.0, 14.0, 52.0, 70.0, -18.0]\n[12.0, \"Club Ferrol\", 34.0, 32.0, 13.0, 6.0, 15.0, 45.0, 58.0, -13.0]\n[13.0, \"Deportivo La Coruña\", 34.0, 32.0, 14.0, 4.0, 16.0, 52.0, 52.0, 0.0]\n[14.0, \"CD Tarrasa\", 34.0, 30.0, 12.0, 6.0, 16.0, 57.0, 61.0, -4.0]\n[15.0, \"Caudal Deportivo\", 34.0, 29.0, 11.0, 7.0, 16.0, 34.0, 40.0, -16.0]\n[16.0, \"Cultural Leonesa\", 34.0, 28.0, 11.0, 6.0, 17.0, 38.0, 48.0, -10.0]\n[17.0, \"SD Eibar\", 34.0, 25.0, 8.0, 9.0, 17.0, 39.0, 55.0, -16.0]\n[18.0, \"CP La Felguera\", 34.0, 23.0, 8.0, 7.0, 19.0, 38.0, 70.0, -32.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Position",
+            "Club",
+            "Played",
+            "Points",
+            "Wins",
+            "Draws",
+            "Losses",
+            "Goals for",
+            "Goals against",
+            "Goal Difference"
+          ],
+          "types": [
+            "real",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Real Oviedo",
+              34.0,
+              50.0,
+              21.0,
+              8.0,
+              5.0,
+              73.0,
+              22.0,
+              51.0
+            ],
+            [
+              2.0,
+              "CD Sabadell CF",
+              34.0,
+              50.0,
+              23.0,
+              4.0,
+              7.0,
+              61.0,
+              28.0,
+              33.0
+            ],
+            [
+              3.0,
+              "Real Santander",
+              34.0,
+              40.0,
+              18.0,
+              4.0,
+              12.0,
+              58.0,
+              46.0,
+              12.0
+            ],
+            [
+              4.0,
+              "SD Indauchu",
+              34.0,
+              39.0,
+              16.0,
+              7.0,
+              11.0,
+              64.0,
+              41.0,
+              23.0
+            ],
+            [
+              5.0,
+              "CD Condal",
+              34.0,
+              37.0,
+              16.0,
+              5.0,
+              13.0,
+              56.0,
+              40.0,
+              16.0
+            ],
+            [
+              6.0,
+              "Rayo Vallecano",
+              34.0,
+              34.0,
+              12.0,
+              10.0,
+              12.0,
+              44.0,
+              43.0,
+              1.0
+            ],
+            [
+              7.0,
+              "Deportivo Alavés",
+              34.0,
+              33.0,
+              13.0,
+              7.0,
+              14.0,
+              47.0,
+              44.0,
+              3.0
+            ],
+            [
+              8.0,
+              "CD Basconia",
+              34.0,
+              33.0,
+              12.0,
+              9.0,
+              13.0,
+              39.0,
+              56.0,
+              -17.0
+            ],
+            [
+              9.0,
+              "Gerona CF",
+              34.0,
+              33.0,
+              14.0,
+              5.0,
+              15.0,
+              42.0,
+              57.0,
+              -15.0
+            ],
+            [
+              10.0,
+              "Club Sestao",
+              34.0,
+              32.0,
+              12.0,
+              8.0,
+              14.0,
+              40.0,
+              48.0,
+              -8.0
+            ],
+            [
+              11.0,
+              "Real Avilés CF",
+              34.0,
+              32.0,
+              12.0,
+              8.0,
+              14.0,
+              52.0,
+              70.0,
+              -18.0
+            ],
+            [
+              12.0,
+              "Club Ferrol",
+              34.0,
+              32.0,
+              13.0,
+              6.0,
+              15.0,
+              45.0,
+              58.0,
+              -13.0
+            ],
+            [
+              13.0,
+              "Deportivo La Coruña",
+              34.0,
+              32.0,
+              14.0,
+              4.0,
+              16.0,
+              52.0,
+              52.0,
+              0.0
+            ],
+            [
+              14.0,
+              "CD Tarrasa",
+              34.0,
+              30.0,
+              12.0,
+              6.0,
+              16.0,
+              57.0,
+              61.0,
+              -4.0
+            ],
+            [
+              15.0,
+              "Caudal Deportivo",
+              34.0,
+              29.0,
+              11.0,
+              7.0,
+              16.0,
+              34.0,
+              40.0,
+              -16.0
+            ],
+            [
+              16.0,
+              "Cultural Leonesa",
+              34.0,
+              28.0,
+              11.0,
+              6.0,
+              17.0,
+              38.0,
+              48.0,
+              -10.0
+            ],
+            [
+              17.0,
+              "SD Eibar",
+              34.0,
+              25.0,
+              8.0,
+              9.0,
+              17.0,
+              39.0,
+              55.0,
+              -16.0
+            ],
+            [
+              18.0,
+              "CP La Felguera",
+              34.0,
+              23.0,
+              8.0,
+              7.0,
+              19.0,
+              38.0,
+              70.0,
+              -32.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            34.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "max",
+          "where": [
+            [
+              "c5",
+              "lt",
+              7
+            ],
+            [
+              "c7",
+              "lt",
+              61
+            ],
+            [
+              "c8",
+              "lt",
+              48
+            ],
+            [
+              "c0",
+              "eq",
+              5
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6511,
+    "question": "Which Played has Draws smaller than 7, and Goals for smaller than 61, and Goals against smaller than 48, and a Position of 5?",
+    "table_id": "2-17693482-2",
+    "page_title": "1957–58 Segunda División",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          5,
+          2,
+          7
+        ],
+        [
+          7,
+          2,
+          61
+        ],
+        [
+          8,
+          2,
+          48
+        ],
+        [
+          0,
+          0,
+          5
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

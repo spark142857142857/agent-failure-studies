@@ -1,0 +1,158 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many stories is the torre reforma building?\nColumns: c0 = Building (text), c1 = City (text), c2 = Height (text), c3 = Stories (real), c4 = Status (text)\nCurrent table (JSON rows):\n[\"Torre KOI\", \"Monterrey\", \"m (ft)\", 67.0, \"under construction\"]\n[\"Torre Mitikah\", \"Mexico City\", \"m (ft)\", 60.0, \"under construction\"]\n[\"Punto Chapultepec\", \"Mexico City\", \"m (ft)\", 59.0, \"proposed\"]\n[\"Torre Reforma\", \"Mexico City\", \"m (ft)\", 57.0, \"under construction\"]\n[\"Corporativo BBVA Bancomer\", \"Mexico City\", \"m (ft)\", 50.0, \"under construction\"]\n[\"Reforma 432\", \"Mexico City\", \"m (ft)\", 52.0, \"under construction\"]\n[\"Torre New York Life\", \"Mexico City\", \"m (ft))\", 32.0, \"under construction\"]\n[\"LIU East\", \"Monterrey\", \"m (ft))\", 37.0, \"under construction\"]\n[\"Residencial Vidalta Torre Altaire 2\", \"Mexico City\", \"m (ft)\", 44.0, \"on-hold\"]\n[\"Residencial Vidalta Torre Altaire 3\", \"Mexico City\", \"m (ft))\", 44.0, \"on-hold\"]\n[\"Reforma 90\", \"Mexico City\", \"m (ft)\", 42.0, \"on-hold\"]\n[\"Ritz-Carlton Mexico City\", \"Mexico City\", \"m (ft)\", 34.0, \"on-hold\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Building",
+            "City",
+            "Height",
+            "Stories",
+            "Status"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Torre KOI",
+              "Monterrey",
+              "m (ft)",
+              67.0,
+              "under construction"
+            ],
+            [
+              "Torre Mitikah",
+              "Mexico City",
+              "m (ft)",
+              60.0,
+              "under construction"
+            ],
+            [
+              "Punto Chapultepec",
+              "Mexico City",
+              "m (ft)",
+              59.0,
+              "proposed"
+            ],
+            [
+              "Torre Reforma",
+              "Mexico City",
+              "m (ft)",
+              57.0,
+              "under construction"
+            ],
+            [
+              "Corporativo BBVA Bancomer",
+              "Mexico City",
+              "m (ft)",
+              50.0,
+              "under construction"
+            ],
+            [
+              "Reforma 432",
+              "Mexico City",
+              "m (ft)",
+              52.0,
+              "under construction"
+            ],
+            [
+              "Torre New York Life",
+              "Mexico City",
+              "m (ft))",
+              32.0,
+              "under construction"
+            ],
+            [
+              "LIU East",
+              "Monterrey",
+              "m (ft))",
+              37.0,
+              "under construction"
+            ],
+            [
+              "Residencial Vidalta Torre Altaire 2",
+              "Mexico City",
+              "m (ft)",
+              44.0,
+              "on-hold"
+            ],
+            [
+              "Residencial Vidalta Torre Altaire 3",
+              "Mexico City",
+              "m (ft))",
+              44.0,
+              "on-hold"
+            ],
+            [
+              "Reforma 90",
+              "Mexico City",
+              "m (ft)",
+              42.0,
+              "on-hold"
+            ],
+            [
+              "Ritz-Carlton Mexico City",
+              "Mexico City",
+              "m (ft)",
+              34.0,
+              "on-hold"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "count",
+          "where": [
+            [
+              "c0",
+              "eq",
+              "torre reforma"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6406,
+    "question": "How many stories is the torre reforma building?",
+    "table_id": "2-11241317-2",
+    "page_title": "List of tallest buildings in Mexico",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          0,
+          0,
+          "torre reforma"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

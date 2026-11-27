@@ -1,0 +1,214 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the number of points when goals were 29–30?\nColumns: c0 = Season (text), c1 = Level (text), c2 = Goals (text), c3 = Points (real), c4 = Domestic Cup (text)\nCurrent table (JSON rows):\n[\"1992\", \"3rd\", \"21–10\", 21.0, \"Round of 32\"]\n[\"1992–93\", \"2nd\", \"29–30\", 33.0, \"Round of 64\"]\n[\"1993–94\", \"2nd\", \"32–33\", 22.0, \"Round of 16\"]\n[\"1994–95\", \"2nd\", \"64–31\", 39.0, \"Round of 64\"]\n[\"1995\", \"2nd\", \"25–15\", 26.0, \"Round of 16\"]\n[\"1996\", \"2nd\", \"45–17\", 45.0, \"Round of 16\"]\n[\"1997\", \"1st\", \"32–61\", 30.0, \"Round of 32\"]\n[\"1998\", \"1st\", \"14–63\", 14.0, \"Round of 16\"]\n[\"1999\", \"2nd\", \"57–29\", 59.0, \"Round of 32\"]\n[\"2000\", \"1st\", \"19–66\", 17.0, \"Round of 32\"]\n[\"2001\", \"2nd\", \"33–42\", 32.0, \"Round of 16\"]\n[\"2002\", \"2nd\", \"27–41\", 35.0, \"Round of 32\"]\n[\"2003\", \"2nd\", \"37–39\", 42.0, \"Round of 32\"]\n[\"2004\", \"2nd\", \"33–47\", 34.0, \"Round of 64\"]\n[\"2005\", \"2nd\", \"35–43\", 28.0, \"Round of 16\"]\n[\"2006\", \"2nd\", \"32–44\", 26.0, \"Round of 32\"]\n[\"2007\", \"2nd\", \"22–48\", 20.0, \"Round of 64\"]\n[\"2008\", \"2nd\", \"21–36\", 25.0, \"Round of 32\"]\n[\"2009\", \"2nd\", \"20–32\", 29.0, \"Round of 16\"]\n[\"2010\", \"2nd\", \"23–48\", 28.0, \"Round of 32\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Season",
+            "Level",
+            "Goals",
+            "Points",
+            "Domestic Cup"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "1992",
+              "3rd",
+              "21–10",
+              21.0,
+              "Round of 32"
+            ],
+            [
+              "1992–93",
+              "2nd",
+              "29–30",
+              33.0,
+              "Round of 64"
+            ],
+            [
+              "1993–94",
+              "2nd",
+              "32–33",
+              22.0,
+              "Round of 16"
+            ],
+            [
+              "1994–95",
+              "2nd",
+              "64–31",
+              39.0,
+              "Round of 64"
+            ],
+            [
+              "1995",
+              "2nd",
+              "25–15",
+              26.0,
+              "Round of 16"
+            ],
+            [
+              "1996",
+              "2nd",
+              "45–17",
+              45.0,
+              "Round of 16"
+            ],
+            [
+              "1997",
+              "1st",
+              "32–61",
+              30.0,
+              "Round of 32"
+            ],
+            [
+              "1998",
+              "1st",
+              "14–63",
+              14.0,
+              "Round of 16"
+            ],
+            [
+              "1999",
+              "2nd",
+              "57–29",
+              59.0,
+              "Round of 32"
+            ],
+            [
+              "2000",
+              "1st",
+              "19–66",
+              17.0,
+              "Round of 32"
+            ],
+            [
+              "2001",
+              "2nd",
+              "33–42",
+              32.0,
+              "Round of 16"
+            ],
+            [
+              "2002",
+              "2nd",
+              "27–41",
+              35.0,
+              "Round of 32"
+            ],
+            [
+              "2003",
+              "2nd",
+              "37–39",
+              42.0,
+              "Round of 32"
+            ],
+            [
+              "2004",
+              "2nd",
+              "33–47",
+              34.0,
+              "Round of 64"
+            ],
+            [
+              "2005",
+              "2nd",
+              "35–43",
+              28.0,
+              "Round of 16"
+            ],
+            [
+              "2006",
+              "2nd",
+              "32–44",
+              26.0,
+              "Round of 32"
+            ],
+            [
+              "2007",
+              "2nd",
+              "22–48",
+              20.0,
+              "Round of 64"
+            ],
+            [
+              "2008",
+              "2nd",
+              "21–36",
+              25.0,
+              "Round of 32"
+            ],
+            [
+              "2009",
+              "2nd",
+              "20–32",
+              29.0,
+              "Round of 16"
+            ],
+            [
+              "2010",
+              "2nd",
+              "23–48",
+              28.0,
+              "Round of 32"
+            ]
+          ]
+        },
+        "results": [
+          [
+            33.0
+          ],
+          [
+            22.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "29–30"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 12913,
+    "question": "What is the number of points when goals were 29–30?",
+    "table_id": "2-17876929-1",
+    "page_title": "FC Kommunalnik Slonim",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          2,
+          0,
+          "29–30"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

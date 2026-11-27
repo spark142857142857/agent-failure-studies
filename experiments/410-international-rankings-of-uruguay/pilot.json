@@ -1,0 +1,192 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many countries were sampled in the index created by The Economist, published in 2007 and ranked 2nd in the LA Ranking?\nColumns: c0 = Index (Year) (text), c1 = Author / Editor / Source (text), c2 = Year of publication (text), c3 = Countries sampled (real), c4 = World Ranking (1) (text), c5 = Ranking L.A. (2) (text)\nCurrent table (JSON rows):\n[\"Human Poverty, HPI-1 (2005) (3)\", \"United Nations (UNDP)\", \"2007–08\", 108.0, \"2nd\", \"1st\"]\n[\"Poverty below $2 a day (1990–2005) (4)\", \"United Nations (UNDP)\", \"2007–08\", 71.0, \"3rd\", \"2nd\"]\n[\"Global Peace (2009)\", \"The Economist\", \"2008\", 140.0, \"21st\", \"2nd\"]\n[\"Corruption Perception (2008) (6)\", \"Transparency International\", \"2008\", 180.0, \"23rd\", \"1st\"]\n[\"Democracy (2006)\", \"The Economist\", \"2007\", 167.0, \"23rd\", \"2nd\"]\n[\"Prosperity Index (2008)\", \"Legatum Institute\", \"2008\", 104.0, \"36th\", \"3rd\"]\n[\"Press Freedom (2007)\", \"Reporters Without Borders\", \"2007\", 169.0, \"37th\", \"2nd\"]\n[\"Economic Freedom (2008)\", \"The Wall Street Journal\", \"2008\", 157.0, \"38th\", \"3rd\"]\n[\"Human Development (2005)\", \"United Nations (UNDP)\", \"2007–08\", 177.0, \"46th\", \"3rd\"]\n[\"Quality-of-life (2005)\", \"The Economist\", \"2007\", 111.0, \"46th\", \"6th\"]\n[\"Travel and Tourism Competitiveness (2008)\", \"World Economic Forum\", \"2008\", 130.0, \"63rd\", \"7th\"]\n[\"Global Competitiveness (2009–2010)\", \"World Economic Forum\", \"2009–10\", 131.0, \"65th\", \"6th\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Index (Year)",
+            "Author / Editor / Source",
+            "Year of publication",
+            "Countries sampled",
+            "World Ranking (1)",
+            "Ranking L.A. (2)"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Human Poverty, HPI-1 (2005) (3)",
+              "United Nations (UNDP)",
+              "2007–08",
+              108.0,
+              "2nd",
+              "1st"
+            ],
+            [
+              "Poverty below $2 a day (1990–2005) (4)",
+              "United Nations (UNDP)",
+              "2007–08",
+              71.0,
+              "3rd",
+              "2nd"
+            ],
+            [
+              "Global Peace (2009)",
+              "The Economist",
+              "2008",
+              140.0,
+              "21st",
+              "2nd"
+            ],
+            [
+              "Corruption Perception (2008) (6)",
+              "Transparency International",
+              "2008",
+              180.0,
+              "23rd",
+              "1st"
+            ],
+            [
+              "Democracy (2006)",
+              "The Economist",
+              "2007",
+              167.0,
+              "23rd",
+              "2nd"
+            ],
+            [
+              "Prosperity Index (2008)",
+              "Legatum Institute",
+              "2008",
+              104.0,
+              "36th",
+              "3rd"
+            ],
+            [
+              "Press Freedom (2007)",
+              "Reporters Without Borders",
+              "2007",
+              169.0,
+              "37th",
+              "2nd"
+            ],
+            [
+              "Economic Freedom (2008)",
+              "The Wall Street Journal",
+              "2008",
+              157.0,
+              "38th",
+              "3rd"
+            ],
+            [
+              "Human Development (2005)",
+              "United Nations (UNDP)",
+              "2007–08",
+              177.0,
+              "46th",
+              "3rd"
+            ],
+            [
+              "Quality-of-life (2005)",
+              "The Economist",
+              "2007",
+              111.0,
+              "46th",
+              "6th"
+            ],
+            [
+              "Travel and Tourism Competitiveness (2008)",
+              "World Economic Forum",
+              "2008",
+              130.0,
+              "63rd",
+              "7th"
+            ],
+            [
+              "Global Competitiveness (2009–2010)",
+              "World Economic Forum",
+              "2009–10",
+              131.0,
+              "65th",
+              "6th"
+            ]
+          ]
+        },
+        "results": [
+          [
+            167.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "max",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "The Economist"
+            ],
+            [
+              "c2",
+              "eq",
+              "2007"
+            ],
+            [
+              "c5",
+              "eq",
+              "2nd"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 2204,
+    "question": "How many countries were sampled in the index created by The Economist, published in 2007 and ranked 2nd in the LA Ranking?",
+    "table_id": "1-19948664-1",
+    "page_title": "International rankings of Uruguay",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          1,
+          0,
+          "The Economist"
+        ],
+        [
+          2,
+          0,
+          "2007"
+        ],
+        [
+          5,
+          0,
+          "2nd"
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

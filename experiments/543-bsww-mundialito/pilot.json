@@ -1,0 +1,260 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What year was the runner-up Portugal with Italy in third place, and the gold keeper Nuno Hidalgo?\nColumns: c0 = Year (real), c1 = Winners (text), c2 = Runner-up (text), c3 = Third place (text), c4 = Fourth place (text), c5 = Best goalkeeper (text), c6 = Top goal scorer(s) (text)\nCurrent table (JSON rows):\n[1994.0, \"Brazil\", \"Italy\", \"United States\", \"Argentina\", \"–\", \"–\"]\n[1997.0, \"Brazil\", \"Spain\", \"Canada\", \"Portugal\", \"–\", \"–\"]\n[1998.0, \"United States\", \"Peru\", \"Brazil\", \"Portugal\", \"–\", \"–\"]\n[1999.0, \"Brazil\", \"Portugal\", \"Uruguay\", \"France\", \"–\", \"–\"]\n[2000.0, \"Brazil\", \"Portugal\", \"France\", \"Spain\", \"–\", \"–\"]\n[2001.0, \"Brazil\", \"Portugal\", \"Spain\", \"France\", \"–\", \"–\"]\n[2002.0, \"Brazil\", \"Portugal\", \"Italy\", \"Argentina\", \"–\", \"–\"]\n[2003.0, \"Portugal\", \"Brazil\", \"Spain\", \"Uruguay\", \"–\", \"–\"]\n[2004.0, \"Brazil\", \"Spain\", \"Italy\", \"Portugal\", \"Roberto Valeiro\", \"Madjer\"]\n[2005.0, \"Brazil\", \"Portugal\", \"France\", \"Ukraine\", \"Pierre\", \"Madjer\"]\n[2006.0, \"Brazil\", \"Portugal\", \"Argentina\", \"England\", \"–\", \"–\"]\n[2007.0, \"Brazil\", \"Portugal\", \"Japan\", \"Switzerland\", \"–\", \"–\"]\n[2008.0, \"Portugal\", \"Brazil\", \"Argentina\", \"France\", \"Mão\", \"Madjer\"]\n[2009.0, \"Portugal\", \"Brazil\", \"Spain\", \"United Arab Emirates\", \"Mão\", \"Amarelle\"]\n[2010.0, \"Brazil\", \"Portugal\", \"Argentina\", \"United States\", \"Mendoza\", \"Madjer , Daniel , Sidney , De Ezeyza\"]\n[2011.0, \"Brazil\", \"Portugal\", \"Mexico\", \"France\", \"Paulo Graça\", \"Belchior\"]\n[2012.0, \"Portugal\", \"Spain\", \"Germany\", \"China\", \"Paulo Graça\", \"Madjer\"]\n[2013.0, \"Spain\", \"Portugal\", \"Italy\", \"Japan\", \"Nuno Hidalgo\", \"Belchior , Llorenç\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Winners",
+            "Runner-up",
+            "Third place",
+            "Fourth place",
+            "Best goalkeeper",
+            "Top goal scorer(s)"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1994.0,
+              "Brazil",
+              "Italy",
+              "United States",
+              "Argentina",
+              "–",
+              "–"
+            ],
+            [
+              1997.0,
+              "Brazil",
+              "Spain",
+              "Canada",
+              "Portugal",
+              "–",
+              "–"
+            ],
+            [
+              1998.0,
+              "United States",
+              "Peru",
+              "Brazil",
+              "Portugal",
+              "–",
+              "–"
+            ],
+            [
+              1999.0,
+              "Brazil",
+              "Portugal",
+              "Uruguay",
+              "France",
+              "–",
+              "–"
+            ],
+            [
+              2000.0,
+              "Brazil",
+              "Portugal",
+              "France",
+              "Spain",
+              "–",
+              "–"
+            ],
+            [
+              2001.0,
+              "Brazil",
+              "Portugal",
+              "Spain",
+              "France",
+              "–",
+              "–"
+            ],
+            [
+              2002.0,
+              "Brazil",
+              "Portugal",
+              "Italy",
+              "Argentina",
+              "–",
+              "–"
+            ],
+            [
+              2003.0,
+              "Portugal",
+              "Brazil",
+              "Spain",
+              "Uruguay",
+              "–",
+              "–"
+            ],
+            [
+              2004.0,
+              "Brazil",
+              "Spain",
+              "Italy",
+              "Portugal",
+              "Roberto Valeiro",
+              "Madjer"
+            ],
+            [
+              2005.0,
+              "Brazil",
+              "Portugal",
+              "France",
+              "Ukraine",
+              "Pierre",
+              "Madjer"
+            ],
+            [
+              2006.0,
+              "Brazil",
+              "Portugal",
+              "Argentina",
+              "England",
+              "–",
+              "–"
+            ],
+            [
+              2007.0,
+              "Brazil",
+              "Portugal",
+              "Japan",
+              "Switzerland",
+              "–",
+              "–"
+            ],
+            [
+              2008.0,
+              "Portugal",
+              "Brazil",
+              "Argentina",
+              "France",
+              "Mão",
+              "Madjer"
+            ],
+            [
+              2009.0,
+              "Portugal",
+              "Brazil",
+              "Spain",
+              "United Arab Emirates",
+              "Mão",
+              "Amarelle"
+            ],
+            [
+              2010.0,
+              "Brazil",
+              "Portugal",
+              "Argentina",
+              "United States",
+              "Mendoza",
+              "Madjer , Daniel , Sidney , De Ezeyza"
+            ],
+            [
+              2011.0,
+              "Brazil",
+              "Portugal",
+              "Mexico",
+              "France",
+              "Paulo Graça",
+              "Belchior"
+            ],
+            [
+              2012.0,
+              "Portugal",
+              "Spain",
+              "Germany",
+              "China",
+              "Paulo Graça",
+              "Madjer"
+            ],
+            [
+              2013.0,
+              "Spain",
+              "Portugal",
+              "Italy",
+              "Japan",
+              "Nuno Hidalgo",
+              "Belchior , Llorenç"
+            ]
+          ]
+        },
+        "results": [
+          [
+            2013.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "portugal"
+            ],
+            [
+              "c3",
+              "eq",
+              "italy"
+            ],
+            [
+              "c5",
+              "eq",
+              "nuno hidalgo"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 7203,
+    "question": "What year was the runner-up Portugal with Italy in third place, and the gold keeper Nuno Hidalgo?",
+    "table_id": "2-18517912-2",
+    "page_title": "BSWW Mundialito",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          2,
+          0,
+          "portugal"
+        ],
+        [
+          3,
+          0,
+          "italy"
+        ],
+        [
+          5,
+          0,
+          "nuno hidalgo"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

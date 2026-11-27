@@ -1,0 +1,128 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is maximum number of episodes for a show?\nColumns: c0 = Japanese Title (text), c1 = Romaji Title (text), c2 = TV Station (text), c3 = Time Frame (text), c4 = Starring Actors (text), c5 = Theme Song(s) (text), c6 = Episodes (real), c7 = Average Ratings (text)\nCurrent table (JSON rows):\n[\"離婚弁護士II～ハンサムウーマン～\", \"Rikon Bengoshi II ~Handsome Woman~\", \"Fuji TV\", \"Tuesdays 21:00~21:54 19 April 2005 to 21 June 2005\", \"Yuki Amami , Tetsuji Tamayama\", \"Hoshimura Mai \\\"EVERY\\\"\", 11.0, \"13.2%\"]\n[\"エンジン\", \"ENGINE\", \"Fuji TV\", \"Mondays 21:00~21:54 18 April 2005 to 27 June 2005\", \"Takuya Kimura , Koyuki , Juri Ueno\", \"Jimmy Cliff \\\"I Can See Clearly Now\\\"\", 11.0, \"22.4%\"]\n[\"曲がり角の彼女\", \"Magarikado no Kanojo\", \"Fuji TV\", \"Tuesdays 22:00~22:54 19 April 2005 to 21 June 2005\", \"Izumi Inamori , Yumiko Shaku , Jun Kaname\", \"shela \\\"Dear my friends\\\"\", 11.0, \"14.5%\"]\n[\"汚れた舌\", \"Kegareta Shita\", \"TBS\", \"Thursdays 22:00~22:54 2005-04-xx to 2005-06-xx\", \"Naoko Iijima\", \"dorlis \\\"肌のすきま\\\" (Hada no Sukima)\", 11.0, \"10.0%\"]\n[\"あいくるしい\", \"Ai Kurushii\", \"TBS\", \"Sundays 21:00~21:54 10 April 2005 to 26 June 2005\", \"Hayato Ichihara , Haruka Ayase\", \"Michael Jackson \\\" Ben \\\"\", 11.0, \"11.6%\"]\n[\"タイガー&ドラゴン\", \"Tiger & Dragon\", \"TBS\", \"Fridays 22:00~22:54 15 April 2005 to 24 June 2005\", \"Tomoya Nagase , Junichi Okada\", \"V6 \\\"UTAO-UTAO\\\"\", 11.0, \"12.8%\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Japanese Title",
+            "Romaji Title",
+            "TV Station",
+            "Time Frame",
+            "Starring Actors",
+            "Theme Song(s)",
+            "Episodes",
+            "Average Ratings"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "離婚弁護士II～ハンサムウーマン～",
+              "Rikon Bengoshi II ~Handsome Woman~",
+              "Fuji TV",
+              "Tuesdays 21:00~21:54 19 April 2005 to 21 June 2005",
+              "Yuki Amami , Tetsuji Tamayama",
+              "Hoshimura Mai \"EVERY\"",
+              11.0,
+              "13.2%"
+            ],
+            [
+              "エンジン",
+              "ENGINE",
+              "Fuji TV",
+              "Mondays 21:00~21:54 18 April 2005 to 27 June 2005",
+              "Takuya Kimura , Koyuki , Juri Ueno",
+              "Jimmy Cliff \"I Can See Clearly Now\"",
+              11.0,
+              "22.4%"
+            ],
+            [
+              "曲がり角の彼女",
+              "Magarikado no Kanojo",
+              "Fuji TV",
+              "Tuesdays 22:00~22:54 19 April 2005 to 21 June 2005",
+              "Izumi Inamori , Yumiko Shaku , Jun Kaname",
+              "shela \"Dear my friends\"",
+              11.0,
+              "14.5%"
+            ],
+            [
+              "汚れた舌",
+              "Kegareta Shita",
+              "TBS",
+              "Thursdays 22:00~22:54 2005-04-xx to 2005-06-xx",
+              "Naoko Iijima",
+              "dorlis \"肌のすきま\" (Hada no Sukima)",
+              11.0,
+              "10.0%"
+            ],
+            [
+              "あいくるしい",
+              "Ai Kurushii",
+              "TBS",
+              "Sundays 21:00~21:54 10 April 2005 to 26 June 2005",
+              "Hayato Ichihara , Haruka Ayase",
+              "Michael Jackson \" Ben \"",
+              11.0,
+              "11.6%"
+            ],
+            [
+              "タイガー&ドラゴン",
+              "Tiger & Dragon",
+              "TBS",
+              "Fridays 22:00~22:54 15 April 2005 to 24 June 2005",
+              "Tomoya Nagase , Junichi Okada",
+              "V6 \"UTAO-UTAO\"",
+              11.0,
+              "12.8%"
+            ]
+          ]
+        },
+        "results": [
+          [
+            11.0
+          ],
+          [
+            11.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c6",
+          "aggregate": "max",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 961,
+    "question": "What is maximum number of episodes for a show?",
+    "table_id": "1-18540104-1",
+    "page_title": "2005 Japanese television dramas",
+    "source_sql": {
+      "sel": 6,
+      "conds": [],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

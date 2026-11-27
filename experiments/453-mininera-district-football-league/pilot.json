@@ -1,0 +1,174 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many wins for the team with more than 1282 against and fewer than 14 losses?\nColumns: c0 = Mininera DFL (text), c1 = Wins (real), c2 = Byes (real), c3 = Losses (real), c4 = Draws (real), c5 = Against (real)\nCurrent table (JSON rows):\n[\"Tatyoon\", 13.0, 2.0, 3.0, 0.0, 996.0]\n[\"SWM Rovers\", 13.0, 2.0, 3.0, 0.0, 1056.0]\n[\"Moyston-Willaura\", 12.0, 2.0, 4.0, 0.0, 985.0]\n[\"Wickliffe-Lake Bolac\", 12.0, 2.0, 4.0, 0.0, 1187.0]\n[\"Hawkesdale-Macarthur\", 10.0, 2.0, 6.0, 0.0, 1166.0]\n[\"Glenthompson-Dunkeld\", 9.0, 2.0, 7.0, 0.0, 1116.0]\n[\"Penshurst\", 6.0, 2.0, 10.0, 0.0, 1266.0]\n[\"Caramut\", 6.0, 2.0, 10.0, 0.0, 1282.0]\n[\"Lismore-Derrinallum\", 5.0, 2.0, 11.0, 0.0, 1517.0]\n[\"Ararat Eagles\", 2.0, 2.0, 14.0, 0.0, 1990.0]\n[\"Woorndoo-Mortlake\", 0.0, 2.0, 16.0, 0.0, 2636.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Mininera DFL",
+            "Wins",
+            "Byes",
+            "Losses",
+            "Draws",
+            "Against"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Tatyoon",
+              13.0,
+              2.0,
+              3.0,
+              0.0,
+              996.0
+            ],
+            [
+              "SWM Rovers",
+              13.0,
+              2.0,
+              3.0,
+              0.0,
+              1056.0
+            ],
+            [
+              "Moyston-Willaura",
+              12.0,
+              2.0,
+              4.0,
+              0.0,
+              985.0
+            ],
+            [
+              "Wickliffe-Lake Bolac",
+              12.0,
+              2.0,
+              4.0,
+              0.0,
+              1187.0
+            ],
+            [
+              "Hawkesdale-Macarthur",
+              10.0,
+              2.0,
+              6.0,
+              0.0,
+              1166.0
+            ],
+            [
+              "Glenthompson-Dunkeld",
+              9.0,
+              2.0,
+              7.0,
+              0.0,
+              1116.0
+            ],
+            [
+              "Penshurst",
+              6.0,
+              2.0,
+              10.0,
+              0.0,
+              1266.0
+            ],
+            [
+              "Caramut",
+              6.0,
+              2.0,
+              10.0,
+              0.0,
+              1282.0
+            ],
+            [
+              "Lismore-Derrinallum",
+              5.0,
+              2.0,
+              11.0,
+              0.0,
+              1517.0
+            ],
+            [
+              "Ararat Eagles",
+              2.0,
+              2.0,
+              14.0,
+              0.0,
+              1990.0
+            ],
+            [
+              "Woorndoo-Mortlake",
+              0.0,
+              2.0,
+              16.0,
+              0.0,
+              2636.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            5.0
+          ],
+          [
+            6.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "min",
+          "where": [
+            [
+              "c5",
+              "gt",
+              1282
+            ],
+            [
+              "c3",
+              "lt",
+              14
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 12702,
+    "question": "How many wins for the team with more than 1282 against and fewer than 14 losses?",
+    "table_id": "2-17732555-9",
+    "page_title": "Mininera & District Football League",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          5,
+          1,
+          1282
+        ],
+        [
+          3,
+          2,
+          14
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

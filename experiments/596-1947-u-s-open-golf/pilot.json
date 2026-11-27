@@ -1,0 +1,172 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is T3 Place Player Bobby Locke's Score?\nColumns: c0 = Place (text), c1 = Player (text), c2 = Country (text), c3 = Score (text), c4 = To par (text), c5 = Money ($) (text)\nCurrent table (JSON rows):\n[\"T1\", \"Lew Worsham\", \"United States\", \"70-70-71-71=282\", \"–2\", \"Playoff\"]\n[\"T1\", \"Sam Snead\", \"United States\", \"72-70-70-70=282\", \"–2\", \"Playoff\"]\n[\"T3\", \"Bobby Locke\", \"South Africa\", \"68-74-70-73=285\", \"+1\", \"900\"]\n[\"T3\", \"Ed Oliver\", \"United States\", \"73-70-71-71=285\", \"+1\", \"900\"]\n[\"5\", \"Bud Ward (a)\", \"United States\", \"69-72-73-73=287\", \"+3\", \"0\"]\n[\"T6\", \"Jim Ferrier\", \"Australia United States\", \"71-70-74-74=289\", \"+5\", \"400\"]\n[\"T6\", \"Vic Ghezzi\", \"United States\", \"74-73-73-69=289\", \"+5\", \"400\"]\n[\"T6\", \"Leland Gibson\", \"United States\", \"69-76-73-71=289\", \"+5\", \"400\"]\n[\"T6\", \"Ben Hogan\", \"United States\", \"70-75-70-74=289\", \"+5\", \"400\"]\n[\"T6\", \"Johnny Palmer\", \"United States\", \"72-70-75-72=289\", \"+5\", \"400\"]\n[\"T6\", \"Paul Runyan\", \"United States\", \"71-74-72-72=289\", \"+5\", \"400\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Place",
+            "Player",
+            "Country",
+            "Score",
+            "To par",
+            "Money ($)"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "T1",
+              "Lew Worsham",
+              "United States",
+              "70-70-71-71=282",
+              "–2",
+              "Playoff"
+            ],
+            [
+              "T1",
+              "Sam Snead",
+              "United States",
+              "72-70-70-70=282",
+              "–2",
+              "Playoff"
+            ],
+            [
+              "T3",
+              "Bobby Locke",
+              "South Africa",
+              "68-74-70-73=285",
+              "+1",
+              "900"
+            ],
+            [
+              "T3",
+              "Ed Oliver",
+              "United States",
+              "73-70-71-71=285",
+              "+1",
+              "900"
+            ],
+            [
+              "5",
+              "Bud Ward (a)",
+              "United States",
+              "69-72-73-73=287",
+              "+3",
+              "0"
+            ],
+            [
+              "T6",
+              "Jim Ferrier",
+              "Australia United States",
+              "71-70-74-74=289",
+              "+5",
+              "400"
+            ],
+            [
+              "T6",
+              "Vic Ghezzi",
+              "United States",
+              "74-73-73-69=289",
+              "+5",
+              "400"
+            ],
+            [
+              "T6",
+              "Leland Gibson",
+              "United States",
+              "69-76-73-71=289",
+              "+5",
+              "400"
+            ],
+            [
+              "T6",
+              "Ben Hogan",
+              "United States",
+              "70-75-70-74=289",
+              "+5",
+              "400"
+            ],
+            [
+              "T6",
+              "Johnny Palmer",
+              "United States",
+              "72-70-75-72=289",
+              "+5",
+              "400"
+            ],
+            [
+              "T6",
+              "Paul Runyan",
+              "United States",
+              "71-74-72-72=289",
+              "+5",
+              "400"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "68-74-70-73=285"
+          ],
+          []
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "none",
+          "where": [
+            [
+              "c0",
+              "eq",
+              "t3"
+            ],
+            [
+              "c1",
+              "eq",
+              "bobby locke"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 9985,
+    "question": "What is T3 Place Player Bobby Locke's Score?",
+    "table_id": "2-17290229-2",
+    "page_title": "1947 U.S. Open (golf)",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          0,
+          0,
+          "t3"
+        ],
+        [
+          1,
+          0,
+          "bobby locke"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

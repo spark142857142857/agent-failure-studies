@@ -1,0 +1,116 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What was the playoff result when they finished 5th, north in the regular sesason?\nColumns: c0 = Year (real), c1 = Division (real), c2 = League (text), c3 = Regular Season (text), c4 = Playoffs (text), c5 = Open Cup (text)\nCurrent table (JSON rows):\n[2008.0, 4.0, \"NPSL\", \"5th, North\", \"Did not qualify\", \"Did not qualify\"]\n[2009.0, 4.0, \"NPSL\", \"4th, Atlantic\", \"Did not qualify\", \"Did not enter\"]\n[2010.0, 4.0, \"NPSL\", \"4th, Atlantic\", \"Did not qualify\", \"Did not enter\"]\n[2011.0, 4.0, \"NPSL\", \"5th, Atlantic\", \"Did not qualify\", \"Did not enter\"]\n[2012.0, 4.0, \"NPSL\", \"2nd, Atlantic\", \"Division Semi-Finals\", \"Did not enter\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Division",
+            "League",
+            "Regular Season",
+            "Playoffs",
+            "Open Cup"
+          ],
+          "types": [
+            "real",
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              2008.0,
+              4.0,
+              "NPSL",
+              "5th, North",
+              "Did not qualify",
+              "Did not qualify"
+            ],
+            [
+              2009.0,
+              4.0,
+              "NPSL",
+              "4th, Atlantic",
+              "Did not qualify",
+              "Did not enter"
+            ],
+            [
+              2010.0,
+              4.0,
+              "NPSL",
+              "4th, Atlantic",
+              "Did not qualify",
+              "Did not enter"
+            ],
+            [
+              2011.0,
+              4.0,
+              "NPSL",
+              "5th, Atlantic",
+              "Did not qualify",
+              "Did not enter"
+            ],
+            [
+              2012.0,
+              4.0,
+              "NPSL",
+              "2nd, Atlantic",
+              "Division Semi-Finals",
+              "Did not enter"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "Did not qualify"
+          ],
+          [
+            "Did not qualify"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "none",
+          "where": [
+            [
+              "c3",
+              "eq",
+              "5th, North"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 1171,
+    "question": "What was the playoff result when they finished 5th, north in the regular sesason?",
+    "table_id": "1-15056103-1",
+    "page_title": "Morris County Colonials",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          3,
+          0,
+          "5th, North"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

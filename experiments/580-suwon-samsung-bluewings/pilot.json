@@ -1,0 +1,232 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many teams played before 2008, had a K League Classic of runners-up, and a Manager of kim ho?\nColumns: c0 = Season (real), c1 = Teams (real), c2 = K League Classic (text), c3 = K-League Cup (text), c4 = FA Cup (text), c5 = Manager (text)\nCurrent table (JSON rows):\n[1996.0, 9.0, \"Runners-up\", \"6th( A )\", \"Runners-up\", \"Kim Ho\"]\n[1997.0, 10.0, \"5th\", \"6th( A ) 3rd( P )\", \"Quarter-finals\", \"Kim Ho\"]\n[1998.0, 10.0, \"Champions\", \"6th( A ) 4th( PM )\", \"Quarter-finals\", \"Kim Ho\"]\n[1999.0, 10.0, \"Champions\", \"Champions( A ) Champions( D )\", \"1st round\", \"Kim Ho\"]\n[2000.0, 10.0, \"5th\", \"Champions( A ) 8th( D )\", \"Quarter-finals\", \"Kim Ho\"]\n[2001.0, 10.0, \"3rd\", \"Champions( A )\", \"1st round\", \"Kim Ho\"]\n[2002.0, 10.0, \"3rd\", \"4th( A )\", \"Champions\", \"Kim Ho\"]\n[2003.0, 12.0, \"3rd\", \"No competition\", \"Round of 32\", \"Kim Ho\"]\n[2004.0, 13.0, \"Champions\", \"4th( S )\", \"Round of 16\", \"Cha Bum-Kun\"]\n[2005.0, 13.0, \"10th\", \"Champions( S )\", \"Round of 16\", \"Cha Bum-Kun\"]\n[2006.0, 14.0, \"Runners-up\", \"12th( S )\", \"Runners-up\", \"Cha Bum-Kun\"]\n[2007.0, 14.0, \"3rd\", \"Semi-finals( S )\", \"Round of 16\", \"Cha Bum-Kun\"]\n[2008.0, 14.0, \"Champions\", \"Champions( S )\", \"Round of 16\", \"Cha Bum-Kun\"]\n[2009.0, 15.0, \"10th\", \"Quarter-finals( PK )\", \"Champions\", \"Cha Bum-Kun\"]\n[2010.0, 15.0, \"7th\", \"Semi-finals( PC )\", \"Champions\", \"Cha Bum-Kun Yoon Sung-Hyo\"]\n[2011.0, 16.0, \"4th\", \"Semi-finals( RC )\", \"Runners-up\", \"Yoon Sung-Hyo\"]\n[2012.0, 16.0, \"4th\", \"No Competition\", \"Quarter-finals\", \"Yoon Sung-Hyo\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Season",
+            "Teams",
+            "K League Classic",
+            "K-League Cup",
+            "FA Cup",
+            "Manager"
+          ],
+          "types": [
+            "real",
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1996.0,
+              9.0,
+              "Runners-up",
+              "6th( A )",
+              "Runners-up",
+              "Kim Ho"
+            ],
+            [
+              1997.0,
+              10.0,
+              "5th",
+              "6th( A ) 3rd( P )",
+              "Quarter-finals",
+              "Kim Ho"
+            ],
+            [
+              1998.0,
+              10.0,
+              "Champions",
+              "6th( A ) 4th( PM )",
+              "Quarter-finals",
+              "Kim Ho"
+            ],
+            [
+              1999.0,
+              10.0,
+              "Champions",
+              "Champions( A ) Champions( D )",
+              "1st round",
+              "Kim Ho"
+            ],
+            [
+              2000.0,
+              10.0,
+              "5th",
+              "Champions( A ) 8th( D )",
+              "Quarter-finals",
+              "Kim Ho"
+            ],
+            [
+              2001.0,
+              10.0,
+              "3rd",
+              "Champions( A )",
+              "1st round",
+              "Kim Ho"
+            ],
+            [
+              2002.0,
+              10.0,
+              "3rd",
+              "4th( A )",
+              "Champions",
+              "Kim Ho"
+            ],
+            [
+              2003.0,
+              12.0,
+              "3rd",
+              "No competition",
+              "Round of 32",
+              "Kim Ho"
+            ],
+            [
+              2004.0,
+              13.0,
+              "Champions",
+              "4th( S )",
+              "Round of 16",
+              "Cha Bum-Kun"
+            ],
+            [
+              2005.0,
+              13.0,
+              "10th",
+              "Champions( S )",
+              "Round of 16",
+              "Cha Bum-Kun"
+            ],
+            [
+              2006.0,
+              14.0,
+              "Runners-up",
+              "12th( S )",
+              "Runners-up",
+              "Cha Bum-Kun"
+            ],
+            [
+              2007.0,
+              14.0,
+              "3rd",
+              "Semi-finals( S )",
+              "Round of 16",
+              "Cha Bum-Kun"
+            ],
+            [
+              2008.0,
+              14.0,
+              "Champions",
+              "Champions( S )",
+              "Round of 16",
+              "Cha Bum-Kun"
+            ],
+            [
+              2009.0,
+              15.0,
+              "10th",
+              "Quarter-finals( PK )",
+              "Champions",
+              "Cha Bum-Kun"
+            ],
+            [
+              2010.0,
+              15.0,
+              "7th",
+              "Semi-finals( PC )",
+              "Champions",
+              "Cha Bum-Kun Yoon Sung-Hyo"
+            ],
+            [
+              2011.0,
+              16.0,
+              "4th",
+              "Semi-finals( RC )",
+              "Runners-up",
+              "Yoon Sung-Hyo"
+            ],
+            [
+              2012.0,
+              16.0,
+              "4th",
+              "No Competition",
+              "Quarter-finals",
+              "Yoon Sung-Hyo"
+            ]
+          ]
+        },
+        "results": [
+          [
+            9.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c0",
+              "lt",
+              2008
+            ],
+            [
+              "c2",
+              "eq",
+              "runners-up"
+            ],
+            [
+              "c5",
+              "eq",
+              "kim ho"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 4903,
+    "question": "How many teams played before 2008, had a K League Classic of runners-up, and a Manager of kim ho?",
+    "table_id": "2-1054817-1",
+    "page_title": "Suwon Samsung Bluewings",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          0,
+          2,
+          2008
+        ],
+        [
+          2,
+          0,
+          "runners-up"
+        ],
+        [
+          5,
+          0,
+          "kim ho"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

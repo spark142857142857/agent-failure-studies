@@ -1,0 +1,246 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: ERP W that has a Class of d, and a Call sign of k299ar is what total number?\nColumns: c0 = Call sign (text), c1 = Frequency MHz (real), c2 = City of license (text), c3 = ERP W (real), c4 = Class (text), c5 = FCC info (text)\nCurrent table (JSON rows):\n[\"KJRL\", 105.7, \"Herington, Kansas\", 12500.0, \"C3\", \"FCC\"]\n[\"KJLG\", 91.9, \"Emporia, Kansas\", 3000.0, \"A\", \"FCC\"]\n[\"KJVL\", 88.1, \"Hutchinson, Kansas\", 570.0, \"A\", \"FCC\"]\n[\"KJLJ\", 88.5, \"Scott City, Kansas\", 25000.0, \"C3\", \"FCC\"]\n[\"K234AG\", 94.7, \"Ashland, Kansas\", 232.0, \"D\", \"FCC\"]\n[\"K255AZ\", 98.9, \"Nickerson, Kansas\", 200.0, \"D\", \"FCC\"]\n[\"K228EE\", 93.5, \"Elkhart, Kansas\", 170.0, \"D\", \"FCC\"]\n[\"K220FA\", 91.9, \"Haviland, Kansas\", 171.0, \"D\", \"FCC\"]\n[\"K203FB\", 88.5, \"Hays, Kansas\", 250.0, \"D\", \"FCC\"]\n[\"K265DY\", 100.9, \"Ness City, Kansas\", 170.0, \"D\", \"FCC\"]\n[\"K237DN\", 95.3, \"Pratt, Kansas\", 170.0, \"D\", \"FCC\"]\n[\"K214AU\", 90.9, \"Sharon Springs, Kansas\", 92.0, \"D\", \"FCC\"]\n[\"K222AX\", 92.3, \"Junction City, Kansas\", 170.0, \"D\", \"FCC\"]\n[\"K239AX\", 95.7, \"Larned, Kansas\", 170.0, \"D\", \"FCC\"]\n[\"K299AR\", 107.7, \"McPherson, Kansas\", 170.0, \"D\", \"FCC\"]\n[\"K243BD\", 96.5, \"Salina, Kansas\", 200.0, \"D\", \"FCC\"]\n[\"K207BP\", 89.3, \"Quinter, Kansas\", 232.0, \"D\", \"FCC\"]\n[\"K219DC\", 91.7, \"St. John, Kansas\", 225.0, \"D\", \"FCC\"]\n[\"K204CD\", 88.7, \"Tribune, Kansas\", 204.0, \"D\", \"FCC\"]\n[\"K231BG\", 94.1, \"WaKeeney, Kansas\", 170.0, \"D\", \"FCC\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Call sign",
+            "Frequency MHz",
+            "City of license",
+            "ERP W",
+            "Class",
+            "FCC info"
+          ],
+          "types": [
+            "text",
+            "real",
+            "text",
+            "real",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "KJRL",
+              105.7,
+              "Herington, Kansas",
+              12500.0,
+              "C3",
+              "FCC"
+            ],
+            [
+              "KJLG",
+              91.9,
+              "Emporia, Kansas",
+              3000.0,
+              "A",
+              "FCC"
+            ],
+            [
+              "KJVL",
+              88.1,
+              "Hutchinson, Kansas",
+              570.0,
+              "A",
+              "FCC"
+            ],
+            [
+              "KJLJ",
+              88.5,
+              "Scott City, Kansas",
+              25000.0,
+              "C3",
+              "FCC"
+            ],
+            [
+              "K234AG",
+              94.7,
+              "Ashland, Kansas",
+              232.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K255AZ",
+              98.9,
+              "Nickerson, Kansas",
+              200.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K228EE",
+              93.5,
+              "Elkhart, Kansas",
+              170.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K220FA",
+              91.9,
+              "Haviland, Kansas",
+              171.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K203FB",
+              88.5,
+              "Hays, Kansas",
+              250.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K265DY",
+              100.9,
+              "Ness City, Kansas",
+              170.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K237DN",
+              95.3,
+              "Pratt, Kansas",
+              170.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K214AU",
+              90.9,
+              "Sharon Springs, Kansas",
+              92.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K222AX",
+              92.3,
+              "Junction City, Kansas",
+              170.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K239AX",
+              95.7,
+              "Larned, Kansas",
+              170.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K299AR",
+              107.7,
+              "McPherson, Kansas",
+              170.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K243BD",
+              96.5,
+              "Salina, Kansas",
+              200.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K207BP",
+              89.3,
+              "Quinter, Kansas",
+              232.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K219DC",
+              91.7,
+              "St. John, Kansas",
+              225.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K204CD",
+              88.7,
+              "Tribune, Kansas",
+              204.0,
+              "D",
+              "FCC"
+            ],
+            [
+              "K231BG",
+              94.1,
+              "WaKeeney, Kansas",
+              170.0,
+              "D",
+              "FCC"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "count",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "d"
+            ],
+            [
+              "c0",
+              "eq",
+              "k299ar"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 3551,
+    "question": "ERP W that has a Class of d, and a Call sign of k299ar is what total number?",
+    "table_id": "2-14993406-1",
+    "page_title": "KJIL",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          4,
+          0,
+          "d"
+        ],
+        [
+          0,
+          0,
+          "k299ar"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

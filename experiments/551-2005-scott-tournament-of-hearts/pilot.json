@@ -1,0 +1,217 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the lowest PF?\nColumns: c0 = Locale (text), c1 = Skip (text), c2 = W (real), c3 = L (real), c4 = PF (real), c5 = PA (real), c6 = Ends Won (real), c7 = Ends Lost (real), c8 = Blank Ends (real), c9 = Stolen Ends (real), c10 = Shot Pct. (real)\nCurrent table (JSON rows):\n[\"Manitoba\", \"Jennifer Jones\", 9.0, 2.0, 82.0, 55.0, 49.0, 38.0, 10.0, 18.0, 80.0]\n[\"British Columbia\", \"Kelly Scott\", 8.0, 3.0, 64.0, 50.0, 46.0, 34.0, 20.0, 20.0, 80.0]\n[\"Saskatchewan\", \"Stefanie Lawton\", 7.0, 4.0, 69.0, 56.0, 42.0, 46.0, 17.0, 7.0, 83.0]\n[\"Ontario\", \"Jenn Hanna\", 6.0, 5.0, 65.0, 69.0, 44.0, 45.0, 11.0, 7.0, 83.0]\n[\"Alberta\", \"Cathy King\", 6.0, 5.0, 68.0, 62.0, 45.0, 45.0, 13.0, 12.0, 79.0]\n[\"Canada\", \"Colleen Jones\", 6.0, 5.0, 77.0, 68.0, 49.0, 44.0, 11.0, 15.0, 82.0]\n[\"New Brunswick\", \"Sandy Comeau\", 6.0, 5.0, 69.0, 77.0, 46.0, 52.0, 7.0, 12.0, 77.0]\n[\"Nova Scotia\", \"Kay Zinck\", 5.0, 6.0, 65.0, 62.0, 42.0, 46.0, 11.0, 10.0, 76.0]\n[\"Quebec\", \"Brenda Nicholls\", 4.0, 7.0, 63.0, 73.0, 45.0, 50.0, 9.0, 14.0, 79.0]\n[\"Northwest Territories Yukon\", \"Kerry Koe\", 4.0, 7.0, 70.0, 73.0, 49.0, 44.0, 11.0, 14.0, 77.0]\n[\"Prince Edward Island\", \"Rebecca Jean MacPhee\", 4.0, 7.0, 70.0, 73.0, 49.0, 44.0, 11.0, 14.0, 77.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Locale",
+            "Skip",
+            "W",
+            "L",
+            "PF",
+            "PA",
+            "Ends Won",
+            "Ends Lost",
+            "Blank Ends",
+            "Stolen Ends",
+            "Shot Pct."
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Manitoba",
+              "Jennifer Jones",
+              9.0,
+              2.0,
+              82.0,
+              55.0,
+              49.0,
+              38.0,
+              10.0,
+              18.0,
+              80.0
+            ],
+            [
+              "British Columbia",
+              "Kelly Scott",
+              8.0,
+              3.0,
+              64.0,
+              50.0,
+              46.0,
+              34.0,
+              20.0,
+              20.0,
+              80.0
+            ],
+            [
+              "Saskatchewan",
+              "Stefanie Lawton",
+              7.0,
+              4.0,
+              69.0,
+              56.0,
+              42.0,
+              46.0,
+              17.0,
+              7.0,
+              83.0
+            ],
+            [
+              "Ontario",
+              "Jenn Hanna",
+              6.0,
+              5.0,
+              65.0,
+              69.0,
+              44.0,
+              45.0,
+              11.0,
+              7.0,
+              83.0
+            ],
+            [
+              "Alberta",
+              "Cathy King",
+              6.0,
+              5.0,
+              68.0,
+              62.0,
+              45.0,
+              45.0,
+              13.0,
+              12.0,
+              79.0
+            ],
+            [
+              "Canada",
+              "Colleen Jones",
+              6.0,
+              5.0,
+              77.0,
+              68.0,
+              49.0,
+              44.0,
+              11.0,
+              15.0,
+              82.0
+            ],
+            [
+              "New Brunswick",
+              "Sandy Comeau",
+              6.0,
+              5.0,
+              69.0,
+              77.0,
+              46.0,
+              52.0,
+              7.0,
+              12.0,
+              77.0
+            ],
+            [
+              "Nova Scotia",
+              "Kay Zinck",
+              5.0,
+              6.0,
+              65.0,
+              62.0,
+              42.0,
+              46.0,
+              11.0,
+              10.0,
+              76.0
+            ],
+            [
+              "Quebec",
+              "Brenda Nicholls",
+              4.0,
+              7.0,
+              63.0,
+              73.0,
+              45.0,
+              50.0,
+              9.0,
+              14.0,
+              79.0
+            ],
+            [
+              "Northwest Territories Yukon",
+              "Kerry Koe",
+              4.0,
+              7.0,
+              70.0,
+              73.0,
+              49.0,
+              44.0,
+              11.0,
+              14.0,
+              77.0
+            ],
+            [
+              "Prince Edward Island",
+              "Rebecca Jean MacPhee",
+              4.0,
+              7.0,
+              70.0,
+              73.0,
+              49.0,
+              44.0,
+              11.0,
+              14.0,
+              77.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            63.0
+          ],
+          [
+            63.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "min",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 408,
+    "question": "What is the lowest PF?",
+    "table_id": "1-1370559-1",
+    "page_title": "2005 Scott Tournament of Hearts",
+    "source_sql": {
+      "sel": 4,
+      "conds": [],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

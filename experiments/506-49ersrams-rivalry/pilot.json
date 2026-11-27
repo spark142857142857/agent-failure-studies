@@ -1,0 +1,287 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What's the total attendance at anaheim stadium after 1983 when the result is 14-28?\nColumns: c0 = Year (real), c1 = Date (text), c2 = Home Team (text), c3 = Result (text), c4 = Visiting Team (text), c5 = Venue (text), c6 = Attendance (real)\nCurrent table (JSON rows):\n[1980.0, \"October 5\", \"Los Angeles Rams\", \"48-26\", \"San Francisco 49ers\", \"Anaheim Stadium\", 62188.0]\n[1980.0, \"October 19\", \"San Francisco 49ers\", \"17-31\", \"Los Angeles Rams\", \"Candlestick Park\", 55306.0]\n[1981.0, \"October 25\", \"San Francisco 49ers\", \"20-17\", \"Los Angeles Rams\", \"Candlestick Park\", 59190.0]\n[1981.0, \"November 22\", \"Los Angeles Rams\", \"31-33\", \"San Francisco 49ers\", \"Anaheim Stadium\", 63456.0]\n[1982.0, \"December 2\", \"Los Angeles Rams\", \"24-30\", \"San Francisco 49ers\", \"Anaheim Stadium\", 58574.0]\n[1982.0, \"January 2\", \"San Francisco 49ers\", \"20-21\", \"Los Angeles Rams\", \"Candlestick Park\", 54256.0]\n[1983.0, \"October 9\", \"San Francisco 49ers\", \"7-10\", \"Los Angeles Rams\", \"Candlestick Park\", 59119.0]\n[1983.0, \"October 23\", \"Los Angeles Rams\", \"35-45\", \"San Francisco 49ers\", \"Anaheim Stadium\", 66070.0]\n[1984.0, \"October 28\", \"Los Angeles Rams\", \"0-33\", \"San Francisco 49ers\", \"Anaheim Stadium\", 65481.0]\n[1984.0, \"December 14\", \"San Francisco 49ers\", \"19-16\", \"Los Angeles Rams\", \"Candlestick Park\", 59743.0]\n[1985.0, \"October 27\", \"Los Angeles Rams\", \"14-28\", \"San Francisco 49ers\", \"Anaheim Stadium\", 65939.0]\n[1985.0, \"December 9\", \"San Francisco 49ers\", \"20-27\", \"Los Angeles Rams\", \"Candlestick Park\", 60581.0]\n[1986.0, \"September 14\", \"Los Angeles Rams\", \"16-13\", \"San Francisco 49ers\", \"Anaheim Stadium\", 65195.0]\n[1986.0, \"December 19\", \"San Francisco 49ers\", \"24-14\", \"Los Angeles Rams\", \"Candlestick Park\", 60366.0]\n[1987.0, \"November 1\", \"Los Angeles Rams\", \"10-31\", \"San Francisco 49ers\", \"Anaheim Stadium\", 55328.0]\n[1987.0, \"December 27\", \"San Francisco 49ers\", \"48-0\", \"Los Angeles Rams\", \"Candlestick Park\", 57950.0]\n[1988.0, \"October 16\", \"Los Angeles Rams\", \"21-24\", \"San Francisco 49ers\", \"Anaheim Stadium\", 65450.0]\n[1988.0, \"December 18\", \"San Francisco 49ers\", \"16-38\", \"Los Angeles Rams\", \"Candlestick Park\", 62444.0]\n[1989.0, \"October 1\", \"San Francisco 49ers\", \"12-13\", \"Los Angeles Rams\", \"Candlestick Park\", 64250.0]\n[1989.0, \"December 11\", \"Los Angeles Rams\", \"27-30\", \"San Francisco 49ers\", \"Anaheim Stadium\", 67959.0]\n[1989.0, \"January 14\", \"San Francisco 49ers\", \"30-3\", \"Los Angeles Rams\", \"Candlestick Park\", 64769.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Date",
+            "Home Team",
+            "Result",
+            "Visiting Team",
+            "Venue",
+            "Attendance"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              1980.0,
+              "October 5",
+              "Los Angeles Rams",
+              "48-26",
+              "San Francisco 49ers",
+              "Anaheim Stadium",
+              62188.0
+            ],
+            [
+              1980.0,
+              "October 19",
+              "San Francisco 49ers",
+              "17-31",
+              "Los Angeles Rams",
+              "Candlestick Park",
+              55306.0
+            ],
+            [
+              1981.0,
+              "October 25",
+              "San Francisco 49ers",
+              "20-17",
+              "Los Angeles Rams",
+              "Candlestick Park",
+              59190.0
+            ],
+            [
+              1981.0,
+              "November 22",
+              "Los Angeles Rams",
+              "31-33",
+              "San Francisco 49ers",
+              "Anaheim Stadium",
+              63456.0
+            ],
+            [
+              1982.0,
+              "December 2",
+              "Los Angeles Rams",
+              "24-30",
+              "San Francisco 49ers",
+              "Anaheim Stadium",
+              58574.0
+            ],
+            [
+              1982.0,
+              "January 2",
+              "San Francisco 49ers",
+              "20-21",
+              "Los Angeles Rams",
+              "Candlestick Park",
+              54256.0
+            ],
+            [
+              1983.0,
+              "October 9",
+              "San Francisco 49ers",
+              "7-10",
+              "Los Angeles Rams",
+              "Candlestick Park",
+              59119.0
+            ],
+            [
+              1983.0,
+              "October 23",
+              "Los Angeles Rams",
+              "35-45",
+              "San Francisco 49ers",
+              "Anaheim Stadium",
+              66070.0
+            ],
+            [
+              1984.0,
+              "October 28",
+              "Los Angeles Rams",
+              "0-33",
+              "San Francisco 49ers",
+              "Anaheim Stadium",
+              65481.0
+            ],
+            [
+              1984.0,
+              "December 14",
+              "San Francisco 49ers",
+              "19-16",
+              "Los Angeles Rams",
+              "Candlestick Park",
+              59743.0
+            ],
+            [
+              1985.0,
+              "October 27",
+              "Los Angeles Rams",
+              "14-28",
+              "San Francisco 49ers",
+              "Anaheim Stadium",
+              65939.0
+            ],
+            [
+              1985.0,
+              "December 9",
+              "San Francisco 49ers",
+              "20-27",
+              "Los Angeles Rams",
+              "Candlestick Park",
+              60581.0
+            ],
+            [
+              1986.0,
+              "September 14",
+              "Los Angeles Rams",
+              "16-13",
+              "San Francisco 49ers",
+              "Anaheim Stadium",
+              65195.0
+            ],
+            [
+              1986.0,
+              "December 19",
+              "San Francisco 49ers",
+              "24-14",
+              "Los Angeles Rams",
+              "Candlestick Park",
+              60366.0
+            ],
+            [
+              1987.0,
+              "November 1",
+              "Los Angeles Rams",
+              "10-31",
+              "San Francisco 49ers",
+              "Anaheim Stadium",
+              55328.0
+            ],
+            [
+              1987.0,
+              "December 27",
+              "San Francisco 49ers",
+              "48-0",
+              "Los Angeles Rams",
+              "Candlestick Park",
+              57950.0
+            ],
+            [
+              1988.0,
+              "October 16",
+              "Los Angeles Rams",
+              "21-24",
+              "San Francisco 49ers",
+              "Anaheim Stadium",
+              65450.0
+            ],
+            [
+              1988.0,
+              "December 18",
+              "San Francisco 49ers",
+              "16-38",
+              "Los Angeles Rams",
+              "Candlestick Park",
+              62444.0
+            ],
+            [
+              1989.0,
+              "October 1",
+              "San Francisco 49ers",
+              "12-13",
+              "Los Angeles Rams",
+              "Candlestick Park",
+              64250.0
+            ],
+            [
+              1989.0,
+              "December 11",
+              "Los Angeles Rams",
+              "27-30",
+              "San Francisco 49ers",
+              "Anaheim Stadium",
+              67959.0
+            ],
+            [
+              1989.0,
+              "January 14",
+              "San Francisco 49ers",
+              "30-3",
+              "Los Angeles Rams",
+              "Candlestick Park",
+              64769.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c6",
+          "aggregate": "count",
+          "where": [
+            [
+              "c0",
+              "gt",
+              1983
+            ],
+            [
+              "c5",
+              "eq",
+              "anaheim stadium"
+            ],
+            [
+              "c3",
+              "eq",
+              "14-28"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6872,
+    "question": "What's the total attendance at anaheim stadium after 1983 when the result is 14-28?",
+    "table_id": "2-18226024-5",
+    "page_title": "49ers–Rams rivalry",
+    "source_sql": {
+      "sel": 6,
+      "conds": [
+        [
+          0,
+          1,
+          1983
+        ],
+        [
+          5,
+          0,
+          "anaheim stadium"
+        ],
+        [
+          3,
+          0,
+          "14-28"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

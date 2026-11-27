@@ -1,0 +1,232 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: WHAT IS THE NUMBER OF VIEWERS WITH EPISODE LARGER THAN 10, RATING SMALLER THAN 2?\nColumns: c0 = Episode number (real), c1 = Episode (text), c2 = Rating (real), c3 = Share (real), c4 = Rating/Share (18-49) (text), c5 = Viewers (millions) (real), c6 = Rank (Overall) (text)\nCurrent table (JSON rows):\n[1.0, \"\\\"Pilot/102\\\"\", 4.7, 7.0, \"2.1/7\", 7.68, \"66\"]\n[2.0, \"\\\"103/104\\\"\", 3.5, 6.0, \"1.8/6\", 6.06, \"115\"]\n[3.0, \"\\\"105/106\\\"\", 3.4, 6.0, \"1.6/6\", 5.54, \"132\"]\n[4.0, \"\\\"107/108\\\"\", 3.3, 5.0, \"1.5/5\", 5.24, \"141\"]\n[5.0, \"\\\"109\\\"\", 3.0, 4.0, \"1.3/4\", 4.69, \"190\"]\n[6.0, \"\\\"110\\\"\", 2.5, 4.0, \"1.2/4\", 4.08, \"267\"]\n[7.0, \"\\\"111\\\"\", 2.6, 5.0, \"1.1/4\", 3.97, \"289\"]\n[8.0, \"\\\"112\\\"\", 2.7, 5.0, \"1.3/5\", 4.56, \"199\"]\n[9.0, \"\\\"113\\\"\", 2.4, 5.0, \"TBA\", 4.03, \"277\"]\n[10.0, \"\\\"114\\\"\", 2.5, 5.0, \"1.3/5\", 3.89, \"318\"]\n[11.0, \"\\\"115\\\"\", 2.5, 4.0, \"1.0/4\", 3.2, \"408\"]\n[12.0, \"\\\"116\\\"\", 2.1, 4.0, \"1.0/4\", 3.11, \"700\"]\n[13.0, \"\\\"117\\\"\", 2.1, 4.0, \"1.1/4\", 3.06, \"509\"]\n[14.0, \"\\\"118\\\"\", 1.9, 3.0, \"1.0/3\", 2.47, \"831\"]\n[15.0, \"\\\"119\\\"\", 2.0, 4.0, \"0.9/3\", 3.34, \"TBA\"]\n[16.0, \"\\\"Finale\\\"\", 2.2, 4.0, \"1.7/4\", 3.29, \"832\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Episode number",
+            "Episode",
+            "Rating",
+            "Share",
+            "Rating/Share (18-49)",
+            "Viewers (millions)",
+            "Rank (Overall)"
+          ],
+          "types": [
+            "real",
+            "text",
+            "real",
+            "real",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              "\"Pilot/102\"",
+              4.7,
+              7.0,
+              "2.1/7",
+              7.68,
+              "66"
+            ],
+            [
+              2.0,
+              "\"103/104\"",
+              3.5,
+              6.0,
+              "1.8/6",
+              6.06,
+              "115"
+            ],
+            [
+              3.0,
+              "\"105/106\"",
+              3.4,
+              6.0,
+              "1.6/6",
+              5.54,
+              "132"
+            ],
+            [
+              4.0,
+              "\"107/108\"",
+              3.3,
+              5.0,
+              "1.5/5",
+              5.24,
+              "141"
+            ],
+            [
+              5.0,
+              "\"109\"",
+              3.0,
+              4.0,
+              "1.3/4",
+              4.69,
+              "190"
+            ],
+            [
+              6.0,
+              "\"110\"",
+              2.5,
+              4.0,
+              "1.2/4",
+              4.08,
+              "267"
+            ],
+            [
+              7.0,
+              "\"111\"",
+              2.6,
+              5.0,
+              "1.1/4",
+              3.97,
+              "289"
+            ],
+            [
+              8.0,
+              "\"112\"",
+              2.7,
+              5.0,
+              "1.3/5",
+              4.56,
+              "199"
+            ],
+            [
+              9.0,
+              "\"113\"",
+              2.4,
+              5.0,
+              "TBA",
+              4.03,
+              "277"
+            ],
+            [
+              10.0,
+              "\"114\"",
+              2.5,
+              5.0,
+              "1.3/5",
+              3.89,
+              "318"
+            ],
+            [
+              11.0,
+              "\"115\"",
+              2.5,
+              4.0,
+              "1.0/4",
+              3.2,
+              "408"
+            ],
+            [
+              12.0,
+              "\"116\"",
+              2.1,
+              4.0,
+              "1.0/4",
+              3.11,
+              "700"
+            ],
+            [
+              13.0,
+              "\"117\"",
+              2.1,
+              4.0,
+              "1.1/4",
+              3.06,
+              "509"
+            ],
+            [
+              14.0,
+              "\"118\"",
+              1.9,
+              3.0,
+              "1.0/3",
+              2.47,
+              "831"
+            ],
+            [
+              15.0,
+              "\"119\"",
+              2.0,
+              4.0,
+              "0.9/3",
+              3.34,
+              "TBA"
+            ],
+            [
+              16.0,
+              "\"Finale\"",
+              2.2,
+              4.0,
+              "1.7/4",
+              3.29,
+              "832"
+            ]
+          ]
+        },
+        "results": [
+          [
+            2.47
+          ],
+          [
+            7.68
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "max",
+          "where": [
+            [
+              "c0",
+              "gt",
+              10
+            ],
+            [
+              "c2",
+              "lt",
+              2
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 4632,
+    "question": "WHAT IS THE NUMBER OF VIEWERS WITH EPISODE LARGER THAN 10, RATING SMALLER THAN 2?",
+    "table_id": "2-16993379-1",
+    "page_title": "Howie Do It",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          0,
+          1,
+          10
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

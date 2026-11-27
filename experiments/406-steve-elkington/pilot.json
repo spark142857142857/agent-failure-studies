@@ -1,0 +1,143 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many Wins have a Top-10 smaller than 6, and Cuts made larger than 7, and a Top-5 of 0?\nColumns: c0 = Tournament (text), c1 = Wins (real), c2 = Top-5 (real), c3 = Top-10 (real), c4 = Top-25 (real), c5 = Events (real), c6 = Cuts made (real)\nCurrent table (JSON rows):\n[\"Masters Tournament\", 0.0, 2.0, 2.0, 5.0, 11.0, 8.0]\n[\"U.S. Open\", 0.0, 0.0, 0.0, 3.0, 12.0, 9.0]\n[\"The Open Championship\", 0.0, 1.0, 2.0, 2.0, 15.0, 7.0]\n[\"PGA Championship\", 1.0, 5.0, 6.0, 8.0, 19.0, 13.0]\n[\"Totals\", 1.0, 8.0, 10.0, 18.0, 57.0, 37.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Tournament",
+            "Wins",
+            "Top-5",
+            "Top-10",
+            "Top-25",
+            "Events",
+            "Cuts made"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Masters Tournament",
+              0.0,
+              2.0,
+              2.0,
+              5.0,
+              11.0,
+              8.0
+            ],
+            [
+              "U.S. Open",
+              0.0,
+              0.0,
+              0.0,
+              3.0,
+              12.0,
+              9.0
+            ],
+            [
+              "The Open Championship",
+              0.0,
+              1.0,
+              2.0,
+              2.0,
+              15.0,
+              7.0
+            ],
+            [
+              "PGA Championship",
+              1.0,
+              5.0,
+              6.0,
+              8.0,
+              19.0,
+              13.0
+            ],
+            [
+              "Totals",
+              1.0,
+              8.0,
+              10.0,
+              18.0,
+              57.0,
+              37.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "count",
+          "where": [
+            [
+              "c3",
+              "lt",
+              6
+            ],
+            [
+              "c6",
+              "gt",
+              7
+            ],
+            [
+              "c2",
+              "eq",
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 6563,
+    "question": "How many Wins have a Top-10 smaller than 6, and Cuts made larger than 7, and a Top-5 of 0?",
+    "table_id": "2-1507220-4",
+    "page_title": "Steve Elkington",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          6,
+          1,
+          7
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

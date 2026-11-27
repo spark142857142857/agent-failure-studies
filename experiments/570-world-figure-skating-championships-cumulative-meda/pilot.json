@@ -1,0 +1,256 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the highest amount of gold medals awarded to a team with more than 9 silver, 7 bronze and more than 13 medals total?\nColumns: c0 = Rank (real), c1 = Nation (text), c2 = Gold (real), c3 = Silver (real), c4 = Bronze (real), c5 = Total (real)\nCurrent table (JSON rows):\n[1.0, \"Soviet Union\", 25.0, 19.0, 8.0, 52.0]\n[2.0, \"Germany\", 16.0, 9.0, 10.0, 35.0]\n[3.0, \"Canada\", 10.0, 7.0, 10.0, 27.0]\n[4.0, \"Russia\", 8.0, 8.0, 8.0, 24.0]\n[5.0, \"Austria\", 7.0, 13.0, 7.0, 27.0]\n[6.0, \"China\", 5.0, 7.0, 4.0, 16.0]\n[7.0, \"Hungary\", 5.0, 3.0, 5.0, 13.0]\n[8.0, \"France\", 4.0, 1.0, 1.0, 6.0]\n[9.0, \"Finland\", 3.0, 4.0, 0.0, 7.0]\n[10.0, \"Great Britain\", 3.0, 3.0, 5.0, 11.0]\n[11.0, \"United States\", 2.0, 6.0, 17.0, 25.0]\n[12.0, \"Belgium\", 2.0, 0.0, 1.0, 3.0]\n[13.0, \"East Germany\", 1.0, 6.0, 6.0, 13.0]\n[14.0, \"Czech Republic\", 1.0, 0.0, 0.0, 1.0]\n[15.0, \"Czechoslovakia\", 0.0, 2.0, 1.0, 3.0]\n[16.0, \"Sweden\", 0.0, 1.0, 3.0, 4.0]\n[17.0, \"Norway\", 0.0, 1.0, 2.0, 3.0]\n[18.0, \"Switzerland\", 0.0, 1.0, 0.0, 1.0]\n[19.0, \"Japan\", 0.0, 0.0, 1.0, 1.0]\n[19.0, \"Poland\", 1.0, 0.0, 0.0, 1.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Nation",
+            "Gold",
+            "Silver",
+            "Bronze",
+            "Total"
+          ],
+          "types": [
+            "real",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Soviet Union",
+              25.0,
+              19.0,
+              8.0,
+              52.0
+            ],
+            [
+              2.0,
+              "Germany",
+              16.0,
+              9.0,
+              10.0,
+              35.0
+            ],
+            [
+              3.0,
+              "Canada",
+              10.0,
+              7.0,
+              10.0,
+              27.0
+            ],
+            [
+              4.0,
+              "Russia",
+              8.0,
+              8.0,
+              8.0,
+              24.0
+            ],
+            [
+              5.0,
+              "Austria",
+              7.0,
+              13.0,
+              7.0,
+              27.0
+            ],
+            [
+              6.0,
+              "China",
+              5.0,
+              7.0,
+              4.0,
+              16.0
+            ],
+            [
+              7.0,
+              "Hungary",
+              5.0,
+              3.0,
+              5.0,
+              13.0
+            ],
+            [
+              8.0,
+              "France",
+              4.0,
+              1.0,
+              1.0,
+              6.0
+            ],
+            [
+              9.0,
+              "Finland",
+              3.0,
+              4.0,
+              0.0,
+              7.0
+            ],
+            [
+              10.0,
+              "Great Britain",
+              3.0,
+              3.0,
+              5.0,
+              11.0
+            ],
+            [
+              11.0,
+              "United States",
+              2.0,
+              6.0,
+              17.0,
+              25.0
+            ],
+            [
+              12.0,
+              "Belgium",
+              2.0,
+              0.0,
+              1.0,
+              3.0
+            ],
+            [
+              13.0,
+              "East Germany",
+              1.0,
+              6.0,
+              6.0,
+              13.0
+            ],
+            [
+              14.0,
+              "Czech Republic",
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              15.0,
+              "Czechoslovakia",
+              0.0,
+              2.0,
+              1.0,
+              3.0
+            ],
+            [
+              16.0,
+              "Sweden",
+              0.0,
+              1.0,
+              3.0,
+              4.0
+            ],
+            [
+              17.0,
+              "Norway",
+              0.0,
+              1.0,
+              2.0,
+              3.0
+            ],
+            [
+              18.0,
+              "Switzerland",
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ],
+            [
+              19.0,
+              "Japan",
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              19.0,
+              "Poland",
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            7.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "max",
+          "where": [
+            [
+              "c5",
+              "gt",
+              13
+            ],
+            [
+              "c3",
+              "gt",
+              9
+            ],
+            [
+              "c4",
+              "eq",
+              7
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 7352,
+    "question": "What is the highest amount of gold medals awarded to a team with more than 9 silver, 7 bronze and more than 13 medals total?",
+    "table_id": "2-15409776-3",
+    "page_title": "World Figure Skating Championships cumulative medal count",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          5,
+          1,
+          13
+        ],
+        [
+          3,
+          1,
+          9
+        ],
+        [
+          4,
+          0,
+          7
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

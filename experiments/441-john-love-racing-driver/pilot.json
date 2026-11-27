@@ -1,0 +1,144 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What year did Cooper Car Company enter?\nColumns: c0 = Year (real), c1 = Entrant (text), c2 = Chassis (text), c3 = Engine (text), c4 = Points (real)\nCurrent table (JSON rows):\n[1962.0, \"John Love\", \"Cooper T55\", \"Climax Straight-4\", 0.0]\n[1963.0, \"John Love\", \"Cooper T55\", \"Climax Straight-4\", 0.0]\n[1964.0, \"Cooper Car Company\", \"Cooper T73\", \"Climax V8\", 0.0]\n[1965.0, \"John Love\", \"Cooper T55\", \"Climax Straight-4\", 0.0]\n[1967.0, \"John Love\", \"Cooper T79\", \"Climax Straight-4\", 6.0]\n[1968.0, \"Team Gunston\", \"Brabham BT20\", \"Repco V8\", 0.0]\n[1969.0, \"Team Gunston\", \"Lotus 49\", \"Cosworth V8\", 0.0]\n[1970.0, \"Team Gunston\", \"Lotus 49\", \"Cosworth V8\", 0.0]\n[1971.0, \"Team Peco/Gunston\", \"March 701\", \"Cosworth V8\", 0.0]\n[1972.0, \"Team Gunston\", \"Surtees TS9\", \"Cosworth V8\", 0.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Entrant",
+            "Chassis",
+            "Engine",
+            "Points"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              1962.0,
+              "John Love",
+              "Cooper T55",
+              "Climax Straight-4",
+              0.0
+            ],
+            [
+              1963.0,
+              "John Love",
+              "Cooper T55",
+              "Climax Straight-4",
+              0.0
+            ],
+            [
+              1964.0,
+              "Cooper Car Company",
+              "Cooper T73",
+              "Climax V8",
+              0.0
+            ],
+            [
+              1965.0,
+              "John Love",
+              "Cooper T55",
+              "Climax Straight-4",
+              0.0
+            ],
+            [
+              1967.0,
+              "John Love",
+              "Cooper T79",
+              "Climax Straight-4",
+              6.0
+            ],
+            [
+              1968.0,
+              "Team Gunston",
+              "Brabham BT20",
+              "Repco V8",
+              0.0
+            ],
+            [
+              1969.0,
+              "Team Gunston",
+              "Lotus 49",
+              "Cosworth V8",
+              0.0
+            ],
+            [
+              1970.0,
+              "Team Gunston",
+              "Lotus 49",
+              "Cosworth V8",
+              0.0
+            ],
+            [
+              1971.0,
+              "Team Peco/Gunston",
+              "March 701",
+              "Cosworth V8",
+              0.0
+            ],
+            [
+              1972.0,
+              "Team Gunston",
+              "Surtees TS9",
+              "Cosworth V8",
+              0.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1964.0
+          ],
+          [
+            1963.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "cooper car company"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 15708,
+    "question": "What year did Cooper Car Company enter?",
+    "table_id": "2-1235746-1",
+    "page_title": "John Love (racing driver)",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          1,
+          0,
+          "cooper car company"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

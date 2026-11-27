@@ -1,0 +1,142 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What Scores by each individual judge has a Status of eliminated, and a Date performed of august 13?\nColumns: c0 = Main contestant (text), c1 = Co-contestant (Yaar vs. Pyaar) (text), c2 = Date performed (text), c3 = Scores by each individual judge (text), c4 = Total score/week (text), c5 = Position (text), c6 = Status (text)\nCurrent table (JSON rows):\n[\"Kashmira Shah\", \"Mukul Dev\", \"August 13\", \"6 + 5 + 7 = 18\", \"48/60\", \"Bottom 2\", \"Current\"]\n[\"Kashmira Shah\", \"Krushna Abhishek\", \"August 14\", \"10 + 10 + 10 = 30\", \"48/60\", \"Bottom 2\", \"Current\"]\n[\"Karanvir Bohra\", \"Tina Parekh\", \"August 13\", \"7 + 9 + 8 = 24\", \"54/60\", \"Safe\", \"Current\"]\n[\"Karanvir Bohra\", \"Teejay Sidhu\", \"August 14\", \"10 + 10 + 10 = 30\", \"54/60\", \"Safe\", \"Current\"]\n[\"Mridul Singhvi\", \"Wasna Ahmed\", \"August 13\", \"6 + 7 + 8 = 21\", \"51/60\", \"Bottom 2\", \"Eliminated\"]\n[\"Mridul Singhvi\", \"Tina Sachdev\", \"August 14\", \"10 + 10 + 10 = 30\", \"51/60\", \"Bottom 2\", \"Eliminated\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Main contestant",
+            "Co-contestant (Yaar vs. Pyaar)",
+            "Date performed",
+            "Scores by each individual judge",
+            "Total score/week",
+            "Position",
+            "Status"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Kashmira Shah",
+              "Mukul Dev",
+              "August 13",
+              "6 + 5 + 7 = 18",
+              "48/60",
+              "Bottom 2",
+              "Current"
+            ],
+            [
+              "Kashmira Shah",
+              "Krushna Abhishek",
+              "August 14",
+              "10 + 10 + 10 = 30",
+              "48/60",
+              "Bottom 2",
+              "Current"
+            ],
+            [
+              "Karanvir Bohra",
+              "Tina Parekh",
+              "August 13",
+              "7 + 9 + 8 = 24",
+              "54/60",
+              "Safe",
+              "Current"
+            ],
+            [
+              "Karanvir Bohra",
+              "Teejay Sidhu",
+              "August 14",
+              "10 + 10 + 10 = 30",
+              "54/60",
+              "Safe",
+              "Current"
+            ],
+            [
+              "Mridul Singhvi",
+              "Wasna Ahmed",
+              "August 13",
+              "6 + 7 + 8 = 21",
+              "51/60",
+              "Bottom 2",
+              "Eliminated"
+            ],
+            [
+              "Mridul Singhvi",
+              "Tina Sachdev",
+              "August 14",
+              "10 + 10 + 10 = 30",
+              "51/60",
+              "Bottom 2",
+              "Eliminated"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "6 + 7 + 8 = 21"
+          ],
+          [
+            "10 + 10 + 10 = 30"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "none",
+          "where": [
+            [
+              "c6",
+              "eq",
+              "eliminated"
+            ],
+            [
+              "c2",
+              "eq",
+              "august 13"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 12323,
+    "question": "What Scores by each individual judge has a Status of eliminated, and a Date performed of august 13?",
+    "table_id": "2-18278508-6",
+    "page_title": "Kabhi Kabhii Pyaar Kabhi Kabhii Yaar",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          6,
+          0,
+          "eliminated"
+        ],
+        [
+          2,
+          0,
+          "august 13"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

@@ -1,0 +1,134 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which venue had a status of five nations, an against larger than 12 and took place on 15/02/1975?\nColumns: c0 = Opposing Teams (text), c1 = Against (real), c2 = Date (text), c3 = Venue (text), c4 = Status (text)\nCurrent table (JSON rows):\n[\"Ireland\", 12.0, \"18/01/1975\", \"Lansdowne Road , Dublin\", \"Five Nations\"]\n[\"France\", 27.0, \"01/02/1975\", \"Twickenham , London\", \"Five Nations\"]\n[\"Wales\", 20.0, \"15/02/1975\", \"Cardiff Arms Park , Cardiff\", \"Five Nations\"]\n[\"Scotland\", 6.0, \"15/03/1975\", \"Twickenham , London\", \"Five Nations\"]\n[\"Australia\", 16.0, \"24/05/1975\", \"Sydney Cricket Ground , Sydney\", \"First Test\"]\n[\"Australia\", 30.0, \"31/05/1975\", \"Ballymore , Brisbane\", \"Second Test\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Opposing Teams",
+            "Against",
+            "Date",
+            "Venue",
+            "Status"
+          ],
+          "types": [
+            "text",
+            "real",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Ireland",
+              12.0,
+              "18/01/1975",
+              "Lansdowne Road , Dublin",
+              "Five Nations"
+            ],
+            [
+              "France",
+              27.0,
+              "01/02/1975",
+              "Twickenham , London",
+              "Five Nations"
+            ],
+            [
+              "Wales",
+              20.0,
+              "15/02/1975",
+              "Cardiff Arms Park , Cardiff",
+              "Five Nations"
+            ],
+            [
+              "Scotland",
+              6.0,
+              "15/03/1975",
+              "Twickenham , London",
+              "Five Nations"
+            ],
+            [
+              "Australia",
+              16.0,
+              "24/05/1975",
+              "Sydney Cricket Ground , Sydney",
+              "First Test"
+            ],
+            [
+              "Australia",
+              30.0,
+              "31/05/1975",
+              "Ballymore , Brisbane",
+              "Second Test"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "Cardiff Arms Park , Cardiff"
+          ],
+          []
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "none",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "five nations"
+            ],
+            [
+              "c1",
+              "gt",
+              12
+            ],
+            [
+              "c2",
+              "eq",
+              "15/02/1975"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 13201,
+    "question": "Which venue had a status of five nations, an against larger than 12 and took place on 15/02/1975?",
+    "table_id": "2-18178924-6",
+    "page_title": "List of England national rugby union team results 1970–79",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          4,
+          0,
+          "five nations"
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          2,
+          0,
+          "15/02/1975"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

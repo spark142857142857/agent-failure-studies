@@ -1,0 +1,188 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the average attendance for the game on September 26, 1976?\nColumns: c0 = Week (real), c1 = Date (text), c2 = Opponent (text), c3 = Result (text), c4 = Venue (text), c5 = Attendance (real)\nCurrent table (JSON rows):\n[1.0, \"September 12, 1976\", \"San Francisco 49ers\", \"L 26–14\", \"Lambeau Field\", 54628.0]\n[2.0, \"September 19, 1976\", \"at St. Louis Cardinals\", \"L 29–0\", \"Busch Memorial Stadium\", 48842.0]\n[3.0, \"September 26, 1976\", \"at Cincinnati Bengals\", \"L 28–7\", \"Riverfront Stadium\", 44103.0]\n[4.0, \"October 3, 1976\", \"Detroit Lions\", \"W 24-14\", \"Lambeau Field\", 55041.0]\n[5.0, \"October 10, 1976\", \"Seattle Seahawks\", \"W 27–20\", \"Milwaukee County Stadium\", 54983.0]\n[6.0, \"October 17, 1976\", \"Philadelphia Eagles\", \"W 28–13\", \"Lambeau Field\", 55398.0]\n[7.0, \"October 24, 1976\", \"at Oakland Raiders\", \"L 18–14\", \"Oakland-Alameda County Coliseum\", 52232.0]\n[8.0, \"October 31, 1976\", \"at Detroit Lions\", \"L 27–6\", \"Pontiac Silverdome\", 74992.0]\n[9.0, \"November 7, 1976\", \"New Orleans Saints\", \"W 32–27\", \"Milwaukee County Stadium\", 52936.0]\n[10.0, \"November 14, 1976\", \"at Chicago Bears\", \"L 24–13\", \"Soldier Field\", 52907.0]\n[11.0, \"November 21, 1976\", \"Minnesota Vikings\", \"L 17–10\", \"Milwaukee County Stadium\", 53104.0]\n[12.0, \"November 28, 1976\", \"Chicago Bears\", \"L 16–10\", \"Lambeau Field\", 56267.0]\n[13.0, \"December 5, 1976\", \"at Minnesota Vikings\", \"L 20–9\", \"Metropolitan Stadium\", 43700.0]\n[14.0, \"December 12, 1976\", \"at Atlanta Falcons\", \"W 24–20\", \"Atlanta-Fulton County Stadium\", 23436.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Week",
+            "Date",
+            "Opponent",
+            "Result",
+            "Venue",
+            "Attendance"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "September 12, 1976",
+              "San Francisco 49ers",
+              "L 26–14",
+              "Lambeau Field",
+              54628.0
+            ],
+            [
+              2.0,
+              "September 19, 1976",
+              "at St. Louis Cardinals",
+              "L 29–0",
+              "Busch Memorial Stadium",
+              48842.0
+            ],
+            [
+              3.0,
+              "September 26, 1976",
+              "at Cincinnati Bengals",
+              "L 28–7",
+              "Riverfront Stadium",
+              44103.0
+            ],
+            [
+              4.0,
+              "October 3, 1976",
+              "Detroit Lions",
+              "W 24-14",
+              "Lambeau Field",
+              55041.0
+            ],
+            [
+              5.0,
+              "October 10, 1976",
+              "Seattle Seahawks",
+              "W 27–20",
+              "Milwaukee County Stadium",
+              54983.0
+            ],
+            [
+              6.0,
+              "October 17, 1976",
+              "Philadelphia Eagles",
+              "W 28–13",
+              "Lambeau Field",
+              55398.0
+            ],
+            [
+              7.0,
+              "October 24, 1976",
+              "at Oakland Raiders",
+              "L 18–14",
+              "Oakland-Alameda County Coliseum",
+              52232.0
+            ],
+            [
+              8.0,
+              "October 31, 1976",
+              "at Detroit Lions",
+              "L 27–6",
+              "Pontiac Silverdome",
+              74992.0
+            ],
+            [
+              9.0,
+              "November 7, 1976",
+              "New Orleans Saints",
+              "W 32–27",
+              "Milwaukee County Stadium",
+              52936.0
+            ],
+            [
+              10.0,
+              "November 14, 1976",
+              "at Chicago Bears",
+              "L 24–13",
+              "Soldier Field",
+              52907.0
+            ],
+            [
+              11.0,
+              "November 21, 1976",
+              "Minnesota Vikings",
+              "L 17–10",
+              "Milwaukee County Stadium",
+              53104.0
+            ],
+            [
+              12.0,
+              "November 28, 1976",
+              "Chicago Bears",
+              "L 16–10",
+              "Lambeau Field",
+              56267.0
+            ],
+            [
+              13.0,
+              "December 5, 1976",
+              "at Minnesota Vikings",
+              "L 20–9",
+              "Metropolitan Stadium",
+              43700.0
+            ],
+            [
+              14.0,
+              "December 12, 1976",
+              "at Atlanta Falcons",
+              "W 24–20",
+              "Atlanta-Fulton County Stadium",
+              23436.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            44103.0
+          ],
+          [
+            52232.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "september 26, 1976"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 3524,
+    "question": "What is the average attendance for the game on September 26, 1976?",
+    "table_id": "2-14656139-2",
+    "page_title": "1976 Green Bay Packers season",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          1,
+          0,
+          "september 26, 1976"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

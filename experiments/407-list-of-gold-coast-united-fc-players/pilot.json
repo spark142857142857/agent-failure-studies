@@ -1,0 +1,389 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Name the mosst finals apps\nColumns: c0 = Name (text), c1 = Nationality (text), c2 = from (real), c3 = to (text), c4 = League Apps (real), c5 = League Goals (real), c6 = Finals Apps (real), c7 = Finals Goals (real), c8 = Position (text)\nCurrent table (JSON rows):\n[\"Anderson\", \"– BRA\", 2009.0, \"present\", 26.0, 0.0, 1.0, 0.0, \"DF\"]\n[\"Anderson, Zachary\", \"– AUS\", 2009.0, \"present\", 2.0, 0.0, 0.0, 0.0, \"MF\"]\n[\"Barisic, Andrew\", \"– AUS\", 2009.0, \"present\", 6.0, 1.0, 0.0, 0.0, \"FW\"]\n[\"Bevan, Mitch\", \"– AUS\", 2009.0, \"present\", 1.0, 0.0, 0.0, 0.0, \"MF\"]\n[\"Brown, James\", \"– AUS\", 2009.0, \"present\", 8.0, 1.0, 1.0, 0.0, \"MF\"]\n[\"Byrnes, Mark\", \"– AUS\", 2009.0, \"2009\", 1.0, 0.0, 0.0, 0.0, \"DF\"]\n[\"Caravella, Zenon\", \"– AUS\", 2009.0, \"present\", 23.0, 1.0, 1.0, 0.0, \"MF\"]\n[\"Culina, Jason\", \"– AUS\", 2009.0, \"present\", 25.0, 3.0, 1.0, 0.0, \"MF\"]\n[\"Djulbić, Dino\", \"– AUS\", 2009.0, \"present\", 5.0, 0.0, 1.0, 0.0, \"DF\"]\n[\"Fitzsimmons, Steve\", \"– AUS\", 2009.0, \"present\", 19.0, 2.0, 0.0, 0.0, \"MF\"]\n[\"Griffiths, Adam\", \"– AUS\", 2009.0, \"2009\", 1.0, 0.0, 0.0, 0.0, \"DF\"]\n[\"Higgins, Scott\", \"– AUS\", 2009.0, \"present\", 11.0, 0.0, 0.0, 0.0, \"GK\"]\n[\"Jefferson\", \"– BRA\", 2009.0, \"present\", 1.0, 0.0, 0.0, 0.0, \"MF\"]\n[\"Lustica, Steve\", \"– AUS\", 2009.0, \"present\", 2.0, 0.0, 0.0, 0.0, \"MF\"]\n[\"Mebrahtu, Gol-Gol\", \"– AUS\", 2009.0, \"present\", 6.0, 0.0, 0.0, 0.0, \"FW\"]\n[\"Miller, Charlie\", \"– SCO\", 2009.0, \"2010\", 9.0, 1.0, 1.0, 0.0, \"MF\"]\n[\"Milson\", \"– BRA\", 2009.0, \"2010\", 9.0, 0.0, 0.0, 0.0, \"FW\"]\n[\"Minniecon, Tahj\", \"– AUS\", 2009.0, \"present\", 17.0, 1.0, 0.0, 0.0, \"FW\"]\n[\"Osman, Matthew\", \"– AUS\", 2009.0, \"present\", 14.0, 0.0, 1.0, 0.0, \"MF\"]\n[\"Pantelidis, Steve\", \"– AUS\", 2009.0, \"present\", 20.0, 0.0, 0.0, 0.0, \"MF\"]\n[\"Piorkowski, Daniel\", \"– AUS\", 2009.0, \"present\", 2.0, 0.0, 0.0, 0.0, \"DF\"]\n[\"Porter, Joel\", \"– AUS\", 2009.0, \"present\", 23.0, 5.0, 1.0, 0.0, \"FW\"]\n[\"Rees, Kristian\", \"– AUS\", 2009.0, \"present\", 25.0, 2.0, 1.0, 0.0, \"DF\"]\n[\"Robson\", \"– BRA\", 2009.0, \"present\", 10.0, 1.0, 1.0, 0.0, \"MF\"]\n[\"Smeltz, Shane\", \"– NZL\", 2009.0, \"present\", 25.0, 19.0, 1.0, 0.0, \"FW\"]\n[\"Thwaite, Michael\", \"– AUS\", 2009.0, \"present\", 27.0, 0.0, 1.0, 0.0, \"DF\"]\n[\"Traoré, Adama\", \"– CIV\", 2009.0, \"present\", 11.0, 0.0, 0.0, 0.0, \"DF\"]\n[\"van den Brink, Bas\", \"– NED\", 2009.0, \"present\", 26.0, 1.0, 1.0, 0.0, \"DF\"]\n[\"Vanstrattan, Jess\", \"– AUS\", 2009.0, \"present\", 17.0, 0.0, 1.0, 0.0, \"GK\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Name",
+            "Nationality",
+            "from",
+            "to",
+            "League Apps",
+            "League Goals",
+            "Finals Apps",
+            "Finals Goals",
+            "Position"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Anderson",
+              "– BRA",
+              2009.0,
+              "present",
+              26.0,
+              0.0,
+              1.0,
+              0.0,
+              "DF"
+            ],
+            [
+              "Anderson, Zachary",
+              "– AUS",
+              2009.0,
+              "present",
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Barisic, Andrew",
+              "– AUS",
+              2009.0,
+              "present",
+              6.0,
+              1.0,
+              0.0,
+              0.0,
+              "FW"
+            ],
+            [
+              "Bevan, Mitch",
+              "– AUS",
+              2009.0,
+              "present",
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Brown, James",
+              "– AUS",
+              2009.0,
+              "present",
+              8.0,
+              1.0,
+              1.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Byrnes, Mark",
+              "– AUS",
+              2009.0,
+              "2009",
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              "DF"
+            ],
+            [
+              "Caravella, Zenon",
+              "– AUS",
+              2009.0,
+              "present",
+              23.0,
+              1.0,
+              1.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Culina, Jason",
+              "– AUS",
+              2009.0,
+              "present",
+              25.0,
+              3.0,
+              1.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Djulbić, Dino",
+              "– AUS",
+              2009.0,
+              "present",
+              5.0,
+              0.0,
+              1.0,
+              0.0,
+              "DF"
+            ],
+            [
+              "Fitzsimmons, Steve",
+              "– AUS",
+              2009.0,
+              "present",
+              19.0,
+              2.0,
+              0.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Griffiths, Adam",
+              "– AUS",
+              2009.0,
+              "2009",
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              "DF"
+            ],
+            [
+              "Higgins, Scott",
+              "– AUS",
+              2009.0,
+              "present",
+              11.0,
+              0.0,
+              0.0,
+              0.0,
+              "GK"
+            ],
+            [
+              "Jefferson",
+              "– BRA",
+              2009.0,
+              "present",
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Lustica, Steve",
+              "– AUS",
+              2009.0,
+              "present",
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Mebrahtu, Gol-Gol",
+              "– AUS",
+              2009.0,
+              "present",
+              6.0,
+              0.0,
+              0.0,
+              0.0,
+              "FW"
+            ],
+            [
+              "Miller, Charlie",
+              "– SCO",
+              2009.0,
+              "2010",
+              9.0,
+              1.0,
+              1.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Milson",
+              "– BRA",
+              2009.0,
+              "2010",
+              9.0,
+              0.0,
+              0.0,
+              0.0,
+              "FW"
+            ],
+            [
+              "Minniecon, Tahj",
+              "– AUS",
+              2009.0,
+              "present",
+              17.0,
+              1.0,
+              0.0,
+              0.0,
+              "FW"
+            ],
+            [
+              "Osman, Matthew",
+              "– AUS",
+              2009.0,
+              "present",
+              14.0,
+              0.0,
+              1.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Pantelidis, Steve",
+              "– AUS",
+              2009.0,
+              "present",
+              20.0,
+              0.0,
+              0.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Piorkowski, Daniel",
+              "– AUS",
+              2009.0,
+              "present",
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              "DF"
+            ],
+            [
+              "Porter, Joel",
+              "– AUS",
+              2009.0,
+              "present",
+              23.0,
+              5.0,
+              1.0,
+              0.0,
+              "FW"
+            ],
+            [
+              "Rees, Kristian",
+              "– AUS",
+              2009.0,
+              "present",
+              25.0,
+              2.0,
+              1.0,
+              0.0,
+              "DF"
+            ],
+            [
+              "Robson",
+              "– BRA",
+              2009.0,
+              "present",
+              10.0,
+              1.0,
+              1.0,
+              0.0,
+              "MF"
+            ],
+            [
+              "Smeltz, Shane",
+              "– NZL",
+              2009.0,
+              "present",
+              25.0,
+              19.0,
+              1.0,
+              0.0,
+              "FW"
+            ],
+            [
+              "Thwaite, Michael",
+              "– AUS",
+              2009.0,
+              "present",
+              27.0,
+              0.0,
+              1.0,
+              0.0,
+              "DF"
+            ],
+            [
+              "Traoré, Adama",
+              "– CIV",
+              2009.0,
+              "present",
+              11.0,
+              0.0,
+              0.0,
+              0.0,
+              "DF"
+            ],
+            [
+              "van den Brink, Bas",
+              "– NED",
+              2009.0,
+              "present",
+              26.0,
+              1.0,
+              1.0,
+              0.0,
+              "DF"
+            ],
+            [
+              "Vanstrattan, Jess",
+              "– AUS",
+              2009.0,
+              "present",
+              17.0,
+              0.0,
+              1.0,
+              0.0,
+              "GK"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c6",
+          "aggregate": "max",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 1196,
+    "question": "Name the mosst finals apps",
+    "table_id": "1-21220720-1",
+    "page_title": "List of Gold Coast United FC players",
+    "source_sql": {
+      "sel": 6,
+      "conds": [],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

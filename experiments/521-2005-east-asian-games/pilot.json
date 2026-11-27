@@ -1,0 +1,156 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which Gold has a Total of 721?\nColumns: c0 = Rank (text), c1 = Nation (text), c2 = Gold (real), c3 = Silver (real), c4 = Bronze (real), c5 = Total (real)\nCurrent table (JSON rows):\n[\"1\", \"China (CHN)\", 127.0, 63.0, 33.0, 223.0]\n[\"2\", \"Japan (JPN)\", 46.0, 56.0, 77.0, 179.0]\n[\"3\", \"South Korea (KOR)\", 32.0, 48.0, 65.0, 145.0]\n[\"4\", \"Chinese Taipei (TPE)\", 12.0, 34.0, 26.0, 72.0]\n[\"5\", \"Macau (MAC)\", 11.0, 16.0, 17.0, 44.0]\n[\"6\", \"North Korea (PRK)\", 6.0, 10.0, 20.0, 36.0]\n[\"7\", \"Hong Kong (HKG)\", 2.0, 2.0, 9.0, 13.0]\n[\"8\", \"Mongolia (MGL)\", 1.0, 1.0, 6.0, 8.0]\n[\"9\", \"Guam (GUM)\", 0.0, 0.0, 1.0, 1.0]\n[\"Total\", \"Total\", 237.0, 230.0, 254.0, 721.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Nation",
+            "Gold",
+            "Silver",
+            "Bronze",
+            "Total"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "1",
+              "China (CHN)",
+              127.0,
+              63.0,
+              33.0,
+              223.0
+            ],
+            [
+              "2",
+              "Japan (JPN)",
+              46.0,
+              56.0,
+              77.0,
+              179.0
+            ],
+            [
+              "3",
+              "South Korea (KOR)",
+              32.0,
+              48.0,
+              65.0,
+              145.0
+            ],
+            [
+              "4",
+              "Chinese Taipei (TPE)",
+              12.0,
+              34.0,
+              26.0,
+              72.0
+            ],
+            [
+              "5",
+              "Macau (MAC)",
+              11.0,
+              16.0,
+              17.0,
+              44.0
+            ],
+            [
+              "6",
+              "North Korea (PRK)",
+              6.0,
+              10.0,
+              20.0,
+              36.0
+            ],
+            [
+              "7",
+              "Hong Kong (HKG)",
+              2.0,
+              2.0,
+              9.0,
+              13.0
+            ],
+            [
+              "8",
+              "Mongolia (MGL)",
+              1.0,
+              1.0,
+              6.0,
+              8.0
+            ],
+            [
+              "9",
+              "Guam (GUM)",
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              "Total",
+              "Total",
+              237.0,
+              230.0,
+              254.0,
+              721.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            237.0
+          ],
+          [
+            2.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c5",
+              "eq",
+              721
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 13246,
+    "question": "Which Gold has a Total of 721?",
+    "table_id": "2-17841851-1",
+    "page_title": "2005 East Asian Games",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          5,
+          0,
+          721
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

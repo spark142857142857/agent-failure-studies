@@ -1,0 +1,195 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: what is the minimum attendance with record being 4–6\nColumns: c0 = Week (real), c1 = Date (text), c2 = Opponent (text), c3 = Result (text), c4 = Stadium (text), c5 = Record (text), c6 = Attendance (real)\nCurrent table (JSON rows):\n[1.0, \"September 10, 1961\", \"Denver Broncos\", \"L 22–10\", \"War Memorial Stadium\", \"0–1\", 16636.0]\n[2.0, \"September 17, 1961\", \"New York Titans\", \"W 41–31\", \"War Memorial Stadium\", \"1–1\", 15584.0]\n[3.0, \"September 23, 1961\", \"Boston Patriots\", \"L 23–21\", \"War Memorial Stadium\", \"1–2\", 21504.0]\n[4.0, \"September 30, 1961\", \"San Diego Chargers\", \"L 19–11\", \"War Memorial Stadium\", \"1–3\", 20742.0]\n[5.0, \"October 8, 1961\", \"at Houston Oilers\", \"W 22–12\", \"Jeppesen Stadium\", \"2–3\", 22761.0]\n[6.0, \"October 15, 1961\", \"Dallas Texans\", \"W 27–24\", \"War Memorial Stadium\", \"3–3\", 20678.0]\n[7.0, \"October 22, 1961\", \"at Boston Patriots\", \"L 52–21\", \"Boston University Field\", \"3–4\", 9398.0]\n[8.0, \"October 29, 1961\", \"Houston Oilers\", \"L 28–16\", \"War Memorial Stadium\", \"3–5\", 21237.0]\n[9.0, \"November 5, 1961\", \"Oakland Raiders\", \"L 31–22\", \"War Memorial Stadium\", \"3–6\", 17027.0]\n[10.0, \"November 12, 1961\", \"at Dallas Texans\", \"W 30–20\", \"Cotton Bowl\", \"4–6\", 15000.0]\n[11.0, \"November 19, 1961\", \"at Denver Broncos\", \"W 23–10\", \"Bears Stadium\", \"5–6\", 7645.0]\n[12.0, \"November 23, 1961\", \"at New York Titans\", \"L 21–14\", \"Polo Grounds\", \"5–7\", 12023.0]\n[13.0, \"December 3, 1961\", \"at Oakland Raiders\", \"W 26–21\", \"Candlestick Park\", \"6–7\", 8011.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Week",
+            "Date",
+            "Opponent",
+            "Result",
+            "Stadium",
+            "Record",
+            "Attendance"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "September 10, 1961",
+              "Denver Broncos",
+              "L 22–10",
+              "War Memorial Stadium",
+              "0–1",
+              16636.0
+            ],
+            [
+              2.0,
+              "September 17, 1961",
+              "New York Titans",
+              "W 41–31",
+              "War Memorial Stadium",
+              "1–1",
+              15584.0
+            ],
+            [
+              3.0,
+              "September 23, 1961",
+              "Boston Patriots",
+              "L 23–21",
+              "War Memorial Stadium",
+              "1–2",
+              21504.0
+            ],
+            [
+              4.0,
+              "September 30, 1961",
+              "San Diego Chargers",
+              "L 19–11",
+              "War Memorial Stadium",
+              "1–3",
+              20742.0
+            ],
+            [
+              5.0,
+              "October 8, 1961",
+              "at Houston Oilers",
+              "W 22–12",
+              "Jeppesen Stadium",
+              "2–3",
+              22761.0
+            ],
+            [
+              6.0,
+              "October 15, 1961",
+              "Dallas Texans",
+              "W 27–24",
+              "War Memorial Stadium",
+              "3–3",
+              20678.0
+            ],
+            [
+              7.0,
+              "October 22, 1961",
+              "at Boston Patriots",
+              "L 52–21",
+              "Boston University Field",
+              "3–4",
+              9398.0
+            ],
+            [
+              8.0,
+              "October 29, 1961",
+              "Houston Oilers",
+              "L 28–16",
+              "War Memorial Stadium",
+              "3–5",
+              21237.0
+            ],
+            [
+              9.0,
+              "November 5, 1961",
+              "Oakland Raiders",
+              "L 31–22",
+              "War Memorial Stadium",
+              "3–6",
+              17027.0
+            ],
+            [
+              10.0,
+              "November 12, 1961",
+              "at Dallas Texans",
+              "W 30–20",
+              "Cotton Bowl",
+              "4–6",
+              15000.0
+            ],
+            [
+              11.0,
+              "November 19, 1961",
+              "at Denver Broncos",
+              "W 23–10",
+              "Bears Stadium",
+              "5–6",
+              7645.0
+            ],
+            [
+              12.0,
+              "November 23, 1961",
+              "at New York Titans",
+              "L 21–14",
+              "Polo Grounds",
+              "5–7",
+              12023.0
+            ],
+            [
+              13.0,
+              "December 3, 1961",
+              "at Oakland Raiders",
+              "W 26–21",
+              "Candlestick Park",
+              "6–7",
+              8011.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            15000.0
+          ],
+          [
+            7645.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c6",
+          "aggregate": "min",
+          "where": [
+            [
+              "c5",
+              "eq",
+              "4–6"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 935,
+    "question": "what is the minimum attendance with record being 4–6",
+    "table_id": "1-14102379-4",
+    "page_title": "1961 Buffalo Bills season",
+    "source_sql": {
+      "sel": 6,
+      "conds": [
+        [
+          5,
+          0,
+          "4–6"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

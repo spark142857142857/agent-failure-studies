@@ -1,0 +1,148 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is Fleet Number(s), when Quantity Preserved is \"0\", when Quantity Made is 1, and when Class is \"Z\"?\nColumns: c0 = Class (text), c1 = Wheel arrangement (text), c2 = Fleet number(s) (text), c3 = Quantity made (text), c4 = Quantity preserved (text)\nCurrent table (JSON rows):\n[\"2-6-0 — oOOO — Mogul\", \"2-6-0 — oOOO — Mogul\", \"2-6-0 — oOOO — Mogul\", \"2-6-0 — oOOO — Mogul\", \"2-6-0 — oOOO — Mogul\"]\n[\"D\", \"2-6-0\", \"100–107\", \"8\", \"0\"]\n[\"D-1\", \"2-6-0\", \"200–207\", \"8\", \"0\"]\n[\"D-2\", \"2-6-0\", \"108–172\", \"65\", \"0\"]\n[\"D-3\", \"2-6-0\", \"208\", \"1\", \"0\"]\n[\"D-4\", \"2-6-0\", \"209\", \"1\", \"0\"]\n[\"D-20\", \"2-6-0\", \"2100–2120\", \"21\", \"0\"]\n[\"Z\", \"2-6-0\", \"322\", \"1\", \"0\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Class",
+            "Wheel arrangement",
+            "Fleet number(s)",
+            "Quantity made",
+            "Quantity preserved"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "2-6-0 — oOOO — Mogul",
+              "2-6-0 — oOOO — Mogul",
+              "2-6-0 — oOOO — Mogul",
+              "2-6-0 — oOOO — Mogul",
+              "2-6-0 — oOOO — Mogul"
+            ],
+            [
+              "D",
+              "2-6-0",
+              "100–107",
+              "8",
+              "0"
+            ],
+            [
+              "D-1",
+              "2-6-0",
+              "200–207",
+              "8",
+              "0"
+            ],
+            [
+              "D-2",
+              "2-6-0",
+              "108–172",
+              "65",
+              "0"
+            ],
+            [
+              "D-3",
+              "2-6-0",
+              "208",
+              "1",
+              "0"
+            ],
+            [
+              "D-4",
+              "2-6-0",
+              "209",
+              "1",
+              "0"
+            ],
+            [
+              "D-20",
+              "2-6-0",
+              "2100–2120",
+              "21",
+              "0"
+            ],
+            [
+              "Z",
+              "2-6-0",
+              "322",
+              "1",
+              "0"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "322"
+          ],
+          []
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "none",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "0"
+            ],
+            [
+              "c3",
+              "eq",
+              "1"
+            ],
+            [
+              "c0",
+              "eq",
+              "z"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 9782,
+    "question": "What is Fleet Number(s), when Quantity Preserved is \"0\", when Quantity Made is 1, and when Class is \"Z\"?",
+    "table_id": "2-17248696-4",
+    "page_title": "Soo Line locomotives",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          4,
+          0,
+          "0"
+        ],
+        [
+          3,
+          0,
+          "1"
+        ],
+        [
+          0,
+          0,
+          "z"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

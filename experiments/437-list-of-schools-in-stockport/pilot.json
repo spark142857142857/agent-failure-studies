@@ -1,0 +1,220 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the Website of the Cheadle Hulme School with a Report of Ofsted for Ages 4-19?\nColumns: c0 = School (text), c1 = Locality (text), c2 = Ages (text), c3 = Report (text), c4 = Website (text)\nCurrent table (JSON rows):\n[\"Acorns School\", \"Marple\", \"5-16\", \"Ofsted\", \"—\"]\n[\"Brabyns Preparatory School\", \"Marple\", \"2-11\", \"ISI [ dead link ]\", \"website\"]\n[\"Bridge College\", \"Offerton\", \"16-99\", \"134143\", \"website [ dead link ]\"]\n[\"Cheadle Hulme School\", \"Cheadle Hulme\", \"4-18\", \"ISI [ dead link ]\", \"website\"]\n[\"Covenant Christian School\", \"Heaton Moor\", \"5-16\", \"Ofsted\", \"website\"]\n[\"C.Y.C.E.S\", \"Cheadle\", \"8-16\", \"Ofsted\", \"website [ dead link ]\"]\n[\"Greenbank School\", \"Cheadle Hulme\", \"2-11\", \"ISI [ dead link ]\", \"website\"]\n[\"Hillcrest Grammar School\", \"Shaw Heath\", \"2-17\", \"ISI [ dead link ]\", \"website\"]\n[\"Hulme Hall Grammar School\", \"Cheadle Hulme\", \"2-16\", \"ISI [ dead link ]\", \"website\"]\n[\"Inscape House School\", \"Cheadle\", \"4-19\", \"Ofsted\", \"website [ dead link ]\"]\n[\"Lady Barn House School\", \"Cheadle\", \"2-11\", \"ISI [ dead link ]\", \"website\"]\n[\"Mereside Education Trust\", \"Heaton Mersey\", \"7-18\", \"—\", \"—\"]\n[\"Penarth Group School\", \"Hazel Grove\", \"8-16\", \"—\", \"website\"]\n[\"Ramillies Hall School\", \"Cheadle Hulme\", \"0-14\", \"ISI [ dead link ]\", \"website\"]\n[\"Seashell Trust\", \"Cheadle Hulme\", \"4-19\", \"Ofsted\", \"website\"]\n[\"St James Independent School\", \"Heaton Norris\", \"3-11\", \"Ofsted\", \"website [ dead link ]\"]\n[\"Stella Maris School\", \"Heaton Mersey\", \"3-11\", \"Ofsted\", \"website\"]\n[\"Stockport Grammar School\", \"Heaviley\", \"2-18\", \"ISI [ dead link ]\", \"website\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "School",
+            "Locality",
+            "Ages",
+            "Report",
+            "Website"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Acorns School",
+              "Marple",
+              "5-16",
+              "Ofsted",
+              "—"
+            ],
+            [
+              "Brabyns Preparatory School",
+              "Marple",
+              "2-11",
+              "ISI [ dead link ]",
+              "website"
+            ],
+            [
+              "Bridge College",
+              "Offerton",
+              "16-99",
+              "134143",
+              "website [ dead link ]"
+            ],
+            [
+              "Cheadle Hulme School",
+              "Cheadle Hulme",
+              "4-18",
+              "ISI [ dead link ]",
+              "website"
+            ],
+            [
+              "Covenant Christian School",
+              "Heaton Moor",
+              "5-16",
+              "Ofsted",
+              "website"
+            ],
+            [
+              "C.Y.C.E.S",
+              "Cheadle",
+              "8-16",
+              "Ofsted",
+              "website [ dead link ]"
+            ],
+            [
+              "Greenbank School",
+              "Cheadle Hulme",
+              "2-11",
+              "ISI [ dead link ]",
+              "website"
+            ],
+            [
+              "Hillcrest Grammar School",
+              "Shaw Heath",
+              "2-17",
+              "ISI [ dead link ]",
+              "website"
+            ],
+            [
+              "Hulme Hall Grammar School",
+              "Cheadle Hulme",
+              "2-16",
+              "ISI [ dead link ]",
+              "website"
+            ],
+            [
+              "Inscape House School",
+              "Cheadle",
+              "4-19",
+              "Ofsted",
+              "website [ dead link ]"
+            ],
+            [
+              "Lady Barn House School",
+              "Cheadle",
+              "2-11",
+              "ISI [ dead link ]",
+              "website"
+            ],
+            [
+              "Mereside Education Trust",
+              "Heaton Mersey",
+              "7-18",
+              "—",
+              "—"
+            ],
+            [
+              "Penarth Group School",
+              "Hazel Grove",
+              "8-16",
+              "—",
+              "website"
+            ],
+            [
+              "Ramillies Hall School",
+              "Cheadle Hulme",
+              "0-14",
+              "ISI [ dead link ]",
+              "website"
+            ],
+            [
+              "Seashell Trust",
+              "Cheadle Hulme",
+              "4-19",
+              "Ofsted",
+              "website"
+            ],
+            [
+              "St James Independent School",
+              "Heaton Norris",
+              "3-11",
+              "Ofsted",
+              "website [ dead link ]"
+            ],
+            [
+              "Stella Maris School",
+              "Heaton Mersey",
+              "3-11",
+              "Ofsted",
+              "website"
+            ],
+            [
+              "Stockport Grammar School",
+              "Heaviley",
+              "2-18",
+              "ISI [ dead link ]",
+              "website"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "website"
+          ],
+          [
+            "website"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "none",
+          "where": [
+            [
+              "c3",
+              "eq",
+              "ofsted"
+            ],
+            [
+              "c2",
+              "eq",
+              "4-19"
+            ],
+            [
+              "c1",
+              "eq",
+              "cheadle hulme"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 8441,
+    "question": "What is the Website of the Cheadle Hulme School with a Report of Ofsted for Ages 4-19?",
+    "table_id": "2-16931017-4",
+    "page_title": "List of schools in Stockport",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          3,
+          0,
+          "ofsted"
+        ],
+        [
+          2,
+          0,
+          "4-19"
+        ],
+        [
+          1,
+          0,
+          "cheadle hulme"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

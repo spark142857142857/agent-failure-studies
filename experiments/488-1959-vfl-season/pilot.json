@@ -1,0 +1,132 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What was the highest crowd at Windy Hill?\nColumns: c0 = Home team (text), c1 = Home team score (text), c2 = Away team (text), c3 = Away team score (text), c4 = Venue (text), c5 = Crowd (real), c6 = Date (text)\nCurrent table (JSON rows):\n[\"Melbourne\", \"13.10 (88)\", \"Richmond\", \"7.9 (51)\", \"MCG\", 21979.0, \"18 July 1959\"]\n[\"Footscray\", \"10.15 (75)\", \"St Kilda\", \"12.14 (86)\", \"Western Oval\", 16189.0, \"18 July 1959\"]\n[\"North Melbourne\", \"11.10 (76)\", \"Geelong\", \"8.15 (63)\", \"Arden Street Oval\", 10000.0, \"18 July 1959\"]\n[\"Hawthorn\", \"8.13 (61)\", \"Fitzroy\", \"8.19 (67)\", \"Glenferrie Oval\", 15500.0, \"18 July 1959\"]\n[\"South Melbourne\", \"6.9 (45)\", \"Collingwood\", \"12.13 (85)\", \"Lake Oval\", 40000.0, \"18 July 1959\"]\n[\"Essendon\", \"15.10 (100)\", \"Carlton\", \"7.18 (60)\", \"Windy Hill\", 28000.0, \"18 July 1959\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Home team",
+            "Home team score",
+            "Away team",
+            "Away team score",
+            "Venue",
+            "Crowd",
+            "Date"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Melbourne",
+              "13.10 (88)",
+              "Richmond",
+              "7.9 (51)",
+              "MCG",
+              21979.0,
+              "18 July 1959"
+            ],
+            [
+              "Footscray",
+              "10.15 (75)",
+              "St Kilda",
+              "12.14 (86)",
+              "Western Oval",
+              16189.0,
+              "18 July 1959"
+            ],
+            [
+              "North Melbourne",
+              "11.10 (76)",
+              "Geelong",
+              "8.15 (63)",
+              "Arden Street Oval",
+              10000.0,
+              "18 July 1959"
+            ],
+            [
+              "Hawthorn",
+              "8.13 (61)",
+              "Fitzroy",
+              "8.19 (67)",
+              "Glenferrie Oval",
+              15500.0,
+              "18 July 1959"
+            ],
+            [
+              "South Melbourne",
+              "6.9 (45)",
+              "Collingwood",
+              "12.13 (85)",
+              "Lake Oval",
+              40000.0,
+              "18 July 1959"
+            ],
+            [
+              "Essendon",
+              "15.10 (100)",
+              "Carlton",
+              "7.18 (60)",
+              "Windy Hill",
+              28000.0,
+              "18 July 1959"
+            ]
+          ]
+        },
+        "results": [
+          [
+            28000.0
+          ],
+          [
+            21979.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "max",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "windy hill"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 4843,
+    "question": "What was the highest crowd at Windy Hill?",
+    "table_id": "2-10775038-12",
+    "page_title": "1959 VFL season",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          4,
+          0,
+          "windy hill"
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

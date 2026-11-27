@@ -1,0 +1,182 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which of the private colleges is the oldest, and whose nickname is the Mountaineers?\nColumns: c0 = Institution (text), c1 = Nickname (text), c2 = Location (text), c3 = Founded (real), c4 = Type (text), c5 = Enrollment (real)\nCurrent table (JSON rows):\n[\"Alice Lloyd College\", \"Eagles\", \"Pippa Passes, Kentucky\", 1923.0, \"Private\", 600.0]\n[\"Asbury University\", \"Eagles\", \"Wilmore, Kentucky\", 1890.0, \"Private\", 1300.0]\n[\"Berea College\", \"Mountaineers\", \"Berea, Kentucky\", 1855.0, \"Private\", 1514.0]\n[\"Brescia University\", \"Bearcats\", \"Owensboro, Kentucky\", 1950.0, \"Private\", 750.0]\n[\"Carlow University 1\", \"Celtics\", \"Pittsburgh, Pennsylvania\", 1929.0, \"Private\", 2400.0]\n[\"Cincinnati Christian University\", \"Eagles\", \"Cincinnati, Ohio\", 1924.0, \"Private\", 1100.0]\n[\"Indiana University East\", \"Red Wolves\", \"Richmond, Indiana\", 1971.0, \"Public\", 2700.0]\n[\"Indiana University Kokomo\", \"Cougars\", \"Kokomo, Indiana\", 1945.0, \"Public\", 3719.0]\n[\"Indiana University Southeast\", \"Grenadiers\", \"New Albany, Indiana\", 1941.0, \"Public\", 6840.0]\n[\"Midway College 1\", \"Eagles\", \"Midway, Kentucky\", 1847.0, \"Private\", 1800.0]\n[\"Point Park University\", \"Pioneers\", \"Pittsburgh, Pennsylvania\", 1960.0, \"Private\", 3376.0]\n[\"St. Louis College of Pharmacy\", \"Eutectics\", \"St. Louis, Missouri\", 1864.0, \"Private\", 1000.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Institution",
+            "Nickname",
+            "Location",
+            "Founded",
+            "Type",
+            "Enrollment"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              "Alice Lloyd College",
+              "Eagles",
+              "Pippa Passes, Kentucky",
+              1923.0,
+              "Private",
+              600.0
+            ],
+            [
+              "Asbury University",
+              "Eagles",
+              "Wilmore, Kentucky",
+              1890.0,
+              "Private",
+              1300.0
+            ],
+            [
+              "Berea College",
+              "Mountaineers",
+              "Berea, Kentucky",
+              1855.0,
+              "Private",
+              1514.0
+            ],
+            [
+              "Brescia University",
+              "Bearcats",
+              "Owensboro, Kentucky",
+              1950.0,
+              "Private",
+              750.0
+            ],
+            [
+              "Carlow University 1",
+              "Celtics",
+              "Pittsburgh, Pennsylvania",
+              1929.0,
+              "Private",
+              2400.0
+            ],
+            [
+              "Cincinnati Christian University",
+              "Eagles",
+              "Cincinnati, Ohio",
+              1924.0,
+              "Private",
+              1100.0
+            ],
+            [
+              "Indiana University East",
+              "Red Wolves",
+              "Richmond, Indiana",
+              1971.0,
+              "Public",
+              2700.0
+            ],
+            [
+              "Indiana University Kokomo",
+              "Cougars",
+              "Kokomo, Indiana",
+              1945.0,
+              "Public",
+              3719.0
+            ],
+            [
+              "Indiana University Southeast",
+              "Grenadiers",
+              "New Albany, Indiana",
+              1941.0,
+              "Public",
+              6840.0
+            ],
+            [
+              "Midway College 1",
+              "Eagles",
+              "Midway, Kentucky",
+              1847.0,
+              "Private",
+              1800.0
+            ],
+            [
+              "Point Park University",
+              "Pioneers",
+              "Pittsburgh, Pennsylvania",
+              1960.0,
+              "Private",
+              3376.0
+            ],
+            [
+              "St. Louis College of Pharmacy",
+              "Eutectics",
+              "St. Louis, Missouri",
+              1864.0,
+              "Private",
+              1000.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1855.0
+          ],
+          [
+            1929.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "min",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "private"
+            ],
+            [
+              "c1",
+              "eq",
+              "mountaineers"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 2618,
+    "question": "Which of the private colleges is the oldest, and whose nickname is the Mountaineers?",
+    "table_id": "2-10581768-2",
+    "page_title": "Kentucky Intercollegiate Athletic Conference",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          4,
+          0,
+          "private"
+        ],
+        [
+          1,
+          0,
+          "mountaineers"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

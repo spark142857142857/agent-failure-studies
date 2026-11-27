@@ -1,0 +1,340 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many games were played where the height of the player is 1.92m?\nColumns: c0 = Player (text), c1 = Position (text), c2 = Starting No.# (real), c3 = D.O.B (text), c4 = Club (text), c5 = Height (text), c6 = Weight (text), c7 = Games (real)\nCurrent table (JSON rows):\n[\"Shelden O’Hagen\", \"Prop\", 1.0, \"07.10.76\", \"Ruapehu\", \"1.88m\", \"110kg\", 35.0]\n[\"Cole Baldwin\", \"Hooker\", 2.0, \"16.07.83\", \"Pirates\", \"1.93m\", \"94kg\", 29.0]\n[\"Matt Gilbert\", \"Prop\", 3.0, \"21.11.79\", \"Utiku OB\", \"1.95m\", \"125kg\", 31.0]\n[\"Michael Fitzgerald\", \"Lock\", 4.0, \"08.02.87\", \"Marist\", \"1.97m\", \"101kg\", 22.0]\n[\"Jon Smyth\", \"Lock\", 5.0, \"13.12.84\", \"Pirates\", \"1.97m\", \"108kg\", 20.0]\n[\"David Gower\", \"Flanker (capt)\", 6.0, \"16.07.76\", \"Ruapehu\", \"1.86m\", \"103kg\", 18.0]\n[\"Peter Rowe\", \"Flanker\", 7.0, \"07.12.81\", \"Ruapehu\", \"1.85m\", \"103kg\", 48.0]\n[\"Ron Katonivere\", \"No 8\", 8.0, \"28.03.87\", \"Marist\", \"1.85m\", \"98kg\", 16.0]\n[\"Denning Tyrell\", \"Half Back\", 9.0, \"09.05.76\", \"Kaierau\", \"1.77m\", \"88kg\", 59.0]\n[\"Leon Mason\", \"First Five\", 10.0, \"06.05.78\", \"Ratana\", \"1.70m\", \"82kg\", 53.0]\n[\"Cameron Crowley\", \"Wing\", 11.0, \"30.11.89\", \"Marist\", \"1.83m\", \"80kg\", 10.0]\n[\"Caleb Maraku\", \"Mid Field\", 12.0, \"16.10.86\", \"Ratana\", \"1.80m\", \"85kg\", 10.0]\n[\"Faapulou Soolefai\", \"Mid Field\", 13.0, \"08.05.77\", \"Inglewood\", \"1.90m\", \"108kg\", 10.0]\n[\"Johnny Mow\", \"Wing\", 14.0, \"18.02.80\", \"Coastal\", \"1.83m\", \"91kg\", 14.0]\n[\"Asaeli Tikoirotuma\", \"Fullback\", 15.0, \"24.06.86\", \"Marist\", \"1.83m\", \"89kg\", 27.0]\n[\"Shaun O’Donough\", \"Prop\", 16.0, \"15.08.77\", \"Ruapehu\", \"1.84m\", \"128kg\", 8.0]\n[\"Darren Munro\", \"Flanker\", 17.0, \"03.02.83\", \"Kaierau\", \"1.86m\", \"91kg\", 3.0]\n[\"Todd Wise\", \"Lock\", 18.0, \"24.01.77\", \"Ruapehu\", \"1.92m\", \"91kg\", 7.0]\n[\"Fraser Hammond\", \"Flanker\", 19.0, \"23.10.84\", \"Ruapehu\", \"1.85m\", \"103kg\", 14.0]\n[\"Scott Sargison\", \"Loose Forward\", 20.0, \"11.12.78\", \"Taihape\", \"1.87m\", \"100kg\", 9.0]\n[\"Chris Rayner\", \"Flanker\", 21.0, \"12.11.81\", \"Marton\", \"1.80m\", \"88kg\", 2.0]\n[\"Justin Locke\", \"Hooker\", 22.0, \"03.11.80\", \"Marist\", \"1.80m\", \"108kg\", 20.0]\n[\"Jordan Farrington\", \"Utility Back\", 23.0, \"09.01.86\", \"Kaierau\", \"1.86m\", \"87kg\", 1.0]\n[\"Josh Edwards\", \"Half Back\", 24.0, \"28.01.83\", \"Ratana\", \"1.75m\", \"76kg\", 30.0]\n[\"Aaron Paranihi\", \"Wing/Fullback\", 25.0, \"08.05.89\", \"Ratana\", \"1.82m\", \"74kg\", 7.0]\n[\"Mark Davis\", \"Second Five\", 26.0, \"08.12.81\", \"Coastal\", \"1.75m\", \"88kg\", 10.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Player",
+            "Position",
+            "Starting No.#",
+            "D.O.B",
+            "Club",
+            "Height",
+            "Weight",
+            "Games"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              "Shelden O’Hagen",
+              "Prop",
+              1.0,
+              "07.10.76",
+              "Ruapehu",
+              "1.88m",
+              "110kg",
+              35.0
+            ],
+            [
+              "Cole Baldwin",
+              "Hooker",
+              2.0,
+              "16.07.83",
+              "Pirates",
+              "1.93m",
+              "94kg",
+              29.0
+            ],
+            [
+              "Matt Gilbert",
+              "Prop",
+              3.0,
+              "21.11.79",
+              "Utiku OB",
+              "1.95m",
+              "125kg",
+              31.0
+            ],
+            [
+              "Michael Fitzgerald",
+              "Lock",
+              4.0,
+              "08.02.87",
+              "Marist",
+              "1.97m",
+              "101kg",
+              22.0
+            ],
+            [
+              "Jon Smyth",
+              "Lock",
+              5.0,
+              "13.12.84",
+              "Pirates",
+              "1.97m",
+              "108kg",
+              20.0
+            ],
+            [
+              "David Gower",
+              "Flanker (capt)",
+              6.0,
+              "16.07.76",
+              "Ruapehu",
+              "1.86m",
+              "103kg",
+              18.0
+            ],
+            [
+              "Peter Rowe",
+              "Flanker",
+              7.0,
+              "07.12.81",
+              "Ruapehu",
+              "1.85m",
+              "103kg",
+              48.0
+            ],
+            [
+              "Ron Katonivere",
+              "No 8",
+              8.0,
+              "28.03.87",
+              "Marist",
+              "1.85m",
+              "98kg",
+              16.0
+            ],
+            [
+              "Denning Tyrell",
+              "Half Back",
+              9.0,
+              "09.05.76",
+              "Kaierau",
+              "1.77m",
+              "88kg",
+              59.0
+            ],
+            [
+              "Leon Mason",
+              "First Five",
+              10.0,
+              "06.05.78",
+              "Ratana",
+              "1.70m",
+              "82kg",
+              53.0
+            ],
+            [
+              "Cameron Crowley",
+              "Wing",
+              11.0,
+              "30.11.89",
+              "Marist",
+              "1.83m",
+              "80kg",
+              10.0
+            ],
+            [
+              "Caleb Maraku",
+              "Mid Field",
+              12.0,
+              "16.10.86",
+              "Ratana",
+              "1.80m",
+              "85kg",
+              10.0
+            ],
+            [
+              "Faapulou Soolefai",
+              "Mid Field",
+              13.0,
+              "08.05.77",
+              "Inglewood",
+              "1.90m",
+              "108kg",
+              10.0
+            ],
+            [
+              "Johnny Mow",
+              "Wing",
+              14.0,
+              "18.02.80",
+              "Coastal",
+              "1.83m",
+              "91kg",
+              14.0
+            ],
+            [
+              "Asaeli Tikoirotuma",
+              "Fullback",
+              15.0,
+              "24.06.86",
+              "Marist",
+              "1.83m",
+              "89kg",
+              27.0
+            ],
+            [
+              "Shaun O’Donough",
+              "Prop",
+              16.0,
+              "15.08.77",
+              "Ruapehu",
+              "1.84m",
+              "128kg",
+              8.0
+            ],
+            [
+              "Darren Munro",
+              "Flanker",
+              17.0,
+              "03.02.83",
+              "Kaierau",
+              "1.86m",
+              "91kg",
+              3.0
+            ],
+            [
+              "Todd Wise",
+              "Lock",
+              18.0,
+              "24.01.77",
+              "Ruapehu",
+              "1.92m",
+              "91kg",
+              7.0
+            ],
+            [
+              "Fraser Hammond",
+              "Flanker",
+              19.0,
+              "23.10.84",
+              "Ruapehu",
+              "1.85m",
+              "103kg",
+              14.0
+            ],
+            [
+              "Scott Sargison",
+              "Loose Forward",
+              20.0,
+              "11.12.78",
+              "Taihape",
+              "1.87m",
+              "100kg",
+              9.0
+            ],
+            [
+              "Chris Rayner",
+              "Flanker",
+              21.0,
+              "12.11.81",
+              "Marton",
+              "1.80m",
+              "88kg",
+              2.0
+            ],
+            [
+              "Justin Locke",
+              "Hooker",
+              22.0,
+              "03.11.80",
+              "Marist",
+              "1.80m",
+              "108kg",
+              20.0
+            ],
+            [
+              "Jordan Farrington",
+              "Utility Back",
+              23.0,
+              "09.01.86",
+              "Kaierau",
+              "1.86m",
+              "87kg",
+              1.0
+            ],
+            [
+              "Josh Edwards",
+              "Half Back",
+              24.0,
+              "28.01.83",
+              "Ratana",
+              "1.75m",
+              "76kg",
+              30.0
+            ],
+            [
+              "Aaron Paranihi",
+              "Wing/Fullback",
+              25.0,
+              "08.05.89",
+              "Ratana",
+              "1.82m",
+              "74kg",
+              7.0
+            ],
+            [
+              "Mark Davis",
+              "Second Five",
+              26.0,
+              "08.12.81",
+              "Coastal",
+              "1.75m",
+              "88kg",
+              10.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c7",
+          "aggregate": "count",
+          "where": [
+            [
+              "c5",
+              "eq",
+              "1.92m"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 1977,
+    "question": "How many games were played where the height of the player is 1.92m?",
+    "table_id": "1-26847237-2",
+    "page_title": "2008/09 Wanganui Heartland Rugby team",
+    "source_sql": {
+      "sel": 7,
+      "conds": [
+        [
+          5,
+          0,
+          "1.92m"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

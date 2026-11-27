@@ -1,0 +1,148 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the sum of NGC numbers for Constellation vela?\nColumns: c0 = NGC number (real), c1 = Object type (text), c2 = Constellation (text), c3 = Right ascension ( J2000 ) (text), c4 = Declination ( J2000 ) (text), c5 = Apparent magnitude (real)\nCurrent table (JSON rows):\n[3201.0, \"Globular cluster\", \"Vela\", \"10h17m36.8s\", \"°24′40″\", 9.2]\n[3218.0, \"Spiral galaxy\", \"Draco\", \"10h21m48.9s\", \"°10′40″\", 12.5]\n[3226.0, \"Elliptical galaxy\", \"Leo\", \"10h23m27.1s\", \"°53′55″\", 13.3]\n[3227.0, \"Spiral galaxy\", \"Leo\", \"10h23m30.6s\", \"°51′54″\", 13.5]\n[3242.0, \"Planetary nebula\", \"Hydra\", \"10h24m46.1s\", \"°38′33″\", 10.3]\n[3244.0, \"Spiral galaxy\", \"Antlia\", \"10h25m29.2s\", \"°49′40″\", 12.3]\n[3245.0, \"Lenticular galaxy\", \"Leo Minor\", \"10h27m18.5s\", \"°30′25″\", 11.6]\n[3265.0, \"Elliptical galaxy\", \"Leo Minor\", \"10h31m06.8s\", \"°47′47″\", 14.1]\n[3293.0, \"Open cluster\", \"Carina\", \"10h35m48.8s\", \"°13′00″\", 4.8]",
+      "expected": {
+        "table": {
+          "header": [
+            "NGC number",
+            "Object type",
+            "Constellation",
+            "Right ascension ( J2000 )",
+            "Declination ( J2000 )",
+            "Apparent magnitude"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              3201.0,
+              "Globular cluster",
+              "Vela",
+              "10h17m36.8s",
+              "°24′40″",
+              9.2
+            ],
+            [
+              3218.0,
+              "Spiral galaxy",
+              "Draco",
+              "10h21m48.9s",
+              "°10′40″",
+              12.5
+            ],
+            [
+              3226.0,
+              "Elliptical galaxy",
+              "Leo",
+              "10h23m27.1s",
+              "°53′55″",
+              13.3
+            ],
+            [
+              3227.0,
+              "Spiral galaxy",
+              "Leo",
+              "10h23m30.6s",
+              "°51′54″",
+              13.5
+            ],
+            [
+              3242.0,
+              "Planetary nebula",
+              "Hydra",
+              "10h24m46.1s",
+              "°38′33″",
+              10.3
+            ],
+            [
+              3244.0,
+              "Spiral galaxy",
+              "Antlia",
+              "10h25m29.2s",
+              "°49′40″",
+              12.3
+            ],
+            [
+              3245.0,
+              "Lenticular galaxy",
+              "Leo Minor",
+              "10h27m18.5s",
+              "°30′25″",
+              11.6
+            ],
+            [
+              3265.0,
+              "Elliptical galaxy",
+              "Leo Minor",
+              "10h31m06.8s",
+              "°47′47″",
+              14.1
+            ],
+            [
+              3293.0,
+              "Open cluster",
+              "Carina",
+              "10h35m48.8s",
+              "°13′00″",
+              4.8
+            ]
+          ]
+        },
+        "results": [
+          [
+            3201.0
+          ],
+          [
+            3265.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "vela"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6291,
+    "question": "What is the sum of NGC numbers for Constellation vela?",
+    "table_id": "2-11097691-3",
+    "page_title": "List of NGC objects (3001–4000)",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          2,
+          0,
+          "vela"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

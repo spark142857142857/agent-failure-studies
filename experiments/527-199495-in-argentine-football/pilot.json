@@ -1,0 +1,237 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Name the most played\nColumns: c0 = Team (text), c1 = Average (text), c2 = Points (real), c3 = Played (real), c4 = 1992-93 (text), c5 = 1993-94 (text), c6 = 1994-1995 (real)\nCurrent table (JSON rows):\n[\"San Lorenzo\", \"1.272\", 145.0, 114.0, \"45\", \"44\", 56.0]\n[\"River Plate\", \"1.228\", 140.0, 114.0, \"46\", \"45\", 49.0]\n[\"Vélez Sársfield\", \"1.211\", 138.0, 114.0, \"48\", \"38\", 52.0]\n[\"Boca Juniors\", \"1.149\", 131.0, 114.0, \"48\", \"42\", 41.0]\n[\"Independiente\", \"1.106\", 126.0, 114.0, \"41\", \"48\", 37.0]\n[\"Gimnasia de La Plata\", \"1.053\", 120.0, 114.0, \"34\", \"37\", 49.0]\n[\"Lanús\", \"1.026\", 117.0, 114.0, \"37\", \"41\", 39.0]\n[\"Racing Club\", \"1.026\", 117.0, 114.0, \"36\", \"42\", 39.0]\n[\"Rosario Central\", \"1.018\", 116.0, 114.0, \"39\", \"38\", 39.0]\n[\"Huracán\", \"1.009\", 115.0, 114.0, \"43\", \"43\", 29.0]\n[\"Banfield\", \"1.000\", 76.0, 76.0, \"N/A\", \"40\", 36.0]\n[\"Belgrano de Córdoba\", \"0.956\", 109.0, 114.0, \"38\", \"35\", 36.0]\n[\"Deportivo Español\", \"0.956\", 109.0, 114.0, \"41\", \"32\", 36.0]\n[\"Ferro Carril Oeste\", \"0.921\", 105.0, 114.0, \"38\", \"35\", 32.0]\n[\"Argentinos Juniors\", \"0.903\", 103.0, 114.0, \"33\", \"36\", 34.0]\n[\"Platense\", \"0.886\", 101.0, 114.0, \"28\", \"38\", 35.0]\n[\"Newell's Old Boys\", \"0.868\", 99.0, 114.0, \"25\", \"36\", 38.0]\n[\"Gimnasia de Jujuy\", \"0.842\", 32.0, 38.0, \"N/A\", \"N/A\", 32.0]\n[\"Textil Mandiyú\", \"0.807\", 92.0, 114.0, \"37\", \"30\", 25.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Team",
+            "Average",
+            "Points",
+            "Played",
+            "1992-93",
+            "1993-94",
+            "1994-1995"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              "San Lorenzo",
+              "1.272",
+              145.0,
+              114.0,
+              "45",
+              "44",
+              56.0
+            ],
+            [
+              "River Plate",
+              "1.228",
+              140.0,
+              114.0,
+              "46",
+              "45",
+              49.0
+            ],
+            [
+              "Vélez Sársfield",
+              "1.211",
+              138.0,
+              114.0,
+              "48",
+              "38",
+              52.0
+            ],
+            [
+              "Boca Juniors",
+              "1.149",
+              131.0,
+              114.0,
+              "48",
+              "42",
+              41.0
+            ],
+            [
+              "Independiente",
+              "1.106",
+              126.0,
+              114.0,
+              "41",
+              "48",
+              37.0
+            ],
+            [
+              "Gimnasia de La Plata",
+              "1.053",
+              120.0,
+              114.0,
+              "34",
+              "37",
+              49.0
+            ],
+            [
+              "Lanús",
+              "1.026",
+              117.0,
+              114.0,
+              "37",
+              "41",
+              39.0
+            ],
+            [
+              "Racing Club",
+              "1.026",
+              117.0,
+              114.0,
+              "36",
+              "42",
+              39.0
+            ],
+            [
+              "Rosario Central",
+              "1.018",
+              116.0,
+              114.0,
+              "39",
+              "38",
+              39.0
+            ],
+            [
+              "Huracán",
+              "1.009",
+              115.0,
+              114.0,
+              "43",
+              "43",
+              29.0
+            ],
+            [
+              "Banfield",
+              "1.000",
+              76.0,
+              76.0,
+              "N/A",
+              "40",
+              36.0
+            ],
+            [
+              "Belgrano de Córdoba",
+              "0.956",
+              109.0,
+              114.0,
+              "38",
+              "35",
+              36.0
+            ],
+            [
+              "Deportivo Español",
+              "0.956",
+              109.0,
+              114.0,
+              "41",
+              "32",
+              36.0
+            ],
+            [
+              "Ferro Carril Oeste",
+              "0.921",
+              105.0,
+              114.0,
+              "38",
+              "35",
+              32.0
+            ],
+            [
+              "Argentinos Juniors",
+              "0.903",
+              103.0,
+              114.0,
+              "33",
+              "36",
+              34.0
+            ],
+            [
+              "Platense",
+              "0.886",
+              101.0,
+              114.0,
+              "28",
+              "38",
+              35.0
+            ],
+            [
+              "Newell's Old Boys",
+              "0.868",
+              99.0,
+              114.0,
+              "25",
+              "36",
+              38.0
+            ],
+            [
+              "Gimnasia de Jujuy",
+              "0.842",
+              32.0,
+              38.0,
+              "N/A",
+              "N/A",
+              32.0
+            ],
+            [
+              "Textil Mandiyú",
+              "0.807",
+              92.0,
+              114.0,
+              "37",
+              "30",
+              25.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            114.0
+          ],
+          [
+            114.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "max",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 457,
+    "question": "Name the most played",
+    "table_id": "1-14323347-1",
+    "page_title": "1994–95 in Argentine football",
+    "source_sql": {
+      "sel": 3,
+      "conds": [],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

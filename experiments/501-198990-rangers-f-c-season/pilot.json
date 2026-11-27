@@ -1,0 +1,116 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Can you tell me the average Attendance rhat has the Opponent of dunfermline athletic?\nColumns: c0 = Date (text), c1 = Opponent (text), c2 = Venue (text), c3 = Result (text), c4 = Attendance (real), c5 = Scorers (text)\nCurrent table (JSON rows):\n[\"15 August 1989\", \"Arbroath\", \"H\", \"4–0\", 31762.0, \"McCoist (3), I.Ferguson\"]\n[\"23 August 1989\", \"Greenock Morton\", \"A\", \"2–1\", 11821.0, \"Walters, Pickering (o.g.)\"]\n[\"30 August 1989\", \"Hamilton Academical\", \"A\", \"3–0\", 9162.0, \"Walters (2), Steven\"]\n[\"19 September 1989\", \"Dunfermline Athletic\", \"N\", \"5–0\", 41643.0, \"Steven, Johnston, Walters, McCoist, I.Ferguson\"]\n[\"22 October 1989\", \"Aberdeen\", \"N\", \"1–2\", 61190.0, \"Walters (pen.)\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Date",
+            "Opponent",
+            "Venue",
+            "Result",
+            "Attendance",
+            "Scorers"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "15 August 1989",
+              "Arbroath",
+              "H",
+              "4–0",
+              31762.0,
+              "McCoist (3), I.Ferguson"
+            ],
+            [
+              "23 August 1989",
+              "Greenock Morton",
+              "A",
+              "2–1",
+              11821.0,
+              "Walters, Pickering (o.g.)"
+            ],
+            [
+              "30 August 1989",
+              "Hamilton Academical",
+              "A",
+              "3–0",
+              9162.0,
+              "Walters (2), Steven"
+            ],
+            [
+              "19 September 1989",
+              "Dunfermline Athletic",
+              "N",
+              "5–0",
+              41643.0,
+              "Steven, Johnston, Walters, McCoist, I.Ferguson"
+            ],
+            [
+              "22 October 1989",
+              "Aberdeen",
+              "N",
+              "1–2",
+              61190.0,
+              "Walters (pen.)"
+            ]
+          ]
+        },
+        "results": [
+          [
+            41643.0
+          ],
+          [
+            11821.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "dunfermline athletic"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 9170,
+    "question": "Can you tell me the average Attendance rhat has the Opponent of dunfermline athletic?",
+    "table_id": "2-16649722-6",
+    "page_title": "1989–90 Rangers F.C. season",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          1,
+          0,
+          "dunfermline athletic"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

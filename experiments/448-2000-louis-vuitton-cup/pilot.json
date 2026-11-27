@@ -1,0 +1,180 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Name the most rr1 pts for 7 ranking\nColumns: c0 = Team name (text), c1 = Races (real), c2 = Won (real), c3 = RR1 Pts. (real), c4 = RR2 Pts. (real), c5 = RR3 Pts. (real), c6 = Total Pts. (real), c7 = Ranking (real)\nCurrent table (JSON rows):\n[\"Prada Challenge\", 29.0, 26.0, 10.0, 36.0, 63.0, 109.0, 1.0]\n[\"Nippon Challenge\", 30.0, 20.0, 6.0, 24.0, 72.0, 102.0, 2.0]\n[\"America True\", 30.0, 21.0, 6.0, 32.0, 63.0, 101.0, 3.0]\n[\"AmericaOne\", 30.0, 22.0, 8.0, 28.0, 63.0, 99.0, 4.0]\n[\"Team Dennis Conner\", 30.0, 18.0, 5.0, 28.0, 54.0, 87.0, 5.0]\n[\"Le Defi BTT\", 29.0, 12.0, 2.0, 12.0, 63.0, 77.0, 6.0]\n[\"Desafio Espanol\", 30.0, 14.0, 5.0, 12.0, 54.0, 71.0, 7.0]\n[\"Young America\", 30.0, 16.0, 8.0, 16.0, 36.0, 60.0, 8.0]\n[\"Aloha Racing\", 30.0, 11.0, 4.0, 12.0, 36.0, 52.0, 9.0]\n[\"Young Australia\", 30.0, 4.0, 1.0, 8.0, 9.0, 18.0, 10.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Team name",
+            "Races",
+            "Won",
+            "RR1 Pts.",
+            "RR2 Pts.",
+            "RR3 Pts.",
+            "Total Pts.",
+            "Ranking"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Prada Challenge",
+              29.0,
+              26.0,
+              10.0,
+              36.0,
+              63.0,
+              109.0,
+              1.0
+            ],
+            [
+              "Nippon Challenge",
+              30.0,
+              20.0,
+              6.0,
+              24.0,
+              72.0,
+              102.0,
+              2.0
+            ],
+            [
+              "America True",
+              30.0,
+              21.0,
+              6.0,
+              32.0,
+              63.0,
+              101.0,
+              3.0
+            ],
+            [
+              "AmericaOne",
+              30.0,
+              22.0,
+              8.0,
+              28.0,
+              63.0,
+              99.0,
+              4.0
+            ],
+            [
+              "Team Dennis Conner",
+              30.0,
+              18.0,
+              5.0,
+              28.0,
+              54.0,
+              87.0,
+              5.0
+            ],
+            [
+              "Le Defi BTT",
+              29.0,
+              12.0,
+              2.0,
+              12.0,
+              63.0,
+              77.0,
+              6.0
+            ],
+            [
+              "Desafio Espanol",
+              30.0,
+              14.0,
+              5.0,
+              12.0,
+              54.0,
+              71.0,
+              7.0
+            ],
+            [
+              "Young America",
+              30.0,
+              16.0,
+              8.0,
+              16.0,
+              36.0,
+              60.0,
+              8.0
+            ],
+            [
+              "Aloha Racing",
+              30.0,
+              11.0,
+              4.0,
+              12.0,
+              36.0,
+              52.0,
+              9.0
+            ],
+            [
+              "Young Australia",
+              30.0,
+              4.0,
+              1.0,
+              8.0,
+              9.0,
+              18.0,
+              10.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            5.0
+          ],
+          [
+            6.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "max",
+          "where": [
+            [
+              "c7",
+              "eq",
+              7
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 1236,
+    "question": "Name the most rr1 pts for 7 ranking",
+    "table_id": "1-21471897-2",
+    "page_title": "2000 Louis Vuitton Cup",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          7,
+          0,
+          7
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

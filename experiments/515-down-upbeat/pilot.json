@@ -1,0 +1,137 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What was the region of the release from May 27, 2009?\nColumns: c0 = Region (text), c1 = Date (text), c2 = Label (text), c3 = Format (text), c4 = Catalog (text)\nCurrent table (JSON rows):\n[\"Japan\", \"October 25, 1984\", \"Alfa Records\", \"stereo LP\", \"ALR-28063\"]\n[\"Japan\", \"October 25, 1984\", \"Alfa Records\", \"CD\", \"38XA-25\"]\n[\"Japan\", \"January 25, 1987\", \"Alfa Records\", \"CD\", \"32XA-119\"]\n[\"Japan\", \"March 21, 1992\", \"Alfa Records\", \"CD\", \"ALCA-282\"]\n[\"Japan\", \"August 31, 1994\", \"Alfa Records\", \"CD\", \"ALCA-9012\"]\n[\"Japan\", \"August 29, 1998\", \"Alfa Records\", \"CD\", \"ALCA-9207\"]\n[\"Japan\", \"January 23, 2002\", \"Village Records\", \"ed remaster CD\", \"VRCL-2212\"]\n[\"Japan\", \"February 14, 2002\", \"Village Records\", \"ed remaster CD\", \"VRCL-2232\"]\n[\"Japan\", \"May 27, 2009\", \"Sony Music Direct\", \"ed remaster CD\", \"MHCL-20014\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Region",
+            "Date",
+            "Label",
+            "Format",
+            "Catalog"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Japan",
+              "October 25, 1984",
+              "Alfa Records",
+              "stereo LP",
+              "ALR-28063"
+            ],
+            [
+              "Japan",
+              "October 25, 1984",
+              "Alfa Records",
+              "CD",
+              "38XA-25"
+            ],
+            [
+              "Japan",
+              "January 25, 1987",
+              "Alfa Records",
+              "CD",
+              "32XA-119"
+            ],
+            [
+              "Japan",
+              "March 21, 1992",
+              "Alfa Records",
+              "CD",
+              "ALCA-282"
+            ],
+            [
+              "Japan",
+              "August 31, 1994",
+              "Alfa Records",
+              "CD",
+              "ALCA-9012"
+            ],
+            [
+              "Japan",
+              "August 29, 1998",
+              "Alfa Records",
+              "CD",
+              "ALCA-9207"
+            ],
+            [
+              "Japan",
+              "January 23, 2002",
+              "Village Records",
+              "ed remaster CD",
+              "VRCL-2212"
+            ],
+            [
+              "Japan",
+              "February 14, 2002",
+              "Village Records",
+              "ed remaster CD",
+              "VRCL-2232"
+            ],
+            [
+              "Japan",
+              "May 27, 2009",
+              "Sony Music Direct",
+              "ed remaster CD",
+              "MHCL-20014"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "Japan"
+          ],
+          [
+            "Japan"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "none",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "may 27, 2009"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 8302,
+    "question": "What was the region of the release from May 27, 2009?",
+    "table_id": "2-12703978-2",
+    "page_title": "Down Upbeat",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          1,
+          0,
+          "may 27, 2009"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

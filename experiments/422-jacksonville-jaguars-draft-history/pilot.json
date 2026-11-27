@@ -1,0 +1,150 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which Round is the average one that has a Pick # larger than 26, and a Position of defensive back?\nColumns: c0 = Round (real), c1 = Pick # (real), c2 = Overall (real), c3 = Name (text), c4 = Position (text), c5 = College (text)\nCurrent table (JSON rows):\n[1.0, 26.0, 26.0, \"Fernando Bryant\", \"Cornerback\", \"Alabama\"]\n[2.0, 25.0, 56.0, \"Larry Smith\", \"Defensive Tackle\", \"Florida State\"]\n[3.0, 27.0, 88.0, \"Anthony Cesario\", \"Guard\", \"Colorado State\"]\n[4.0, 26.0, 121.0, \"Kevin Landolt\", \"Defensive Tackle\", \"West Virginia\"]\n[5.0, 26.0, 150.0, \"Jason Craft\", \"Cornerback\", \"Colorado State\"]\n[6.0, 13.0, 182.0, \"Emarlos Leroy\", \"Defensive Tackle\", \"Georgia\"]\n[7.0, 36.0, 242.0, \"Dee Moronkola\", \"Defensive Back\", \"Washington State\"]\n[7.0, 40.0, 246.0, \"Chris White\", \"Defensive End\", \"Southern\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Round",
+            "Pick #",
+            "Overall",
+            "Name",
+            "Position",
+            "College"
+          ],
+          "types": [
+            "real",
+            "real",
+            "real",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              26.0,
+              26.0,
+              "Fernando Bryant",
+              "Cornerback",
+              "Alabama"
+            ],
+            [
+              2.0,
+              25.0,
+              56.0,
+              "Larry Smith",
+              "Defensive Tackle",
+              "Florida State"
+            ],
+            [
+              3.0,
+              27.0,
+              88.0,
+              "Anthony Cesario",
+              "Guard",
+              "Colorado State"
+            ],
+            [
+              4.0,
+              26.0,
+              121.0,
+              "Kevin Landolt",
+              "Defensive Tackle",
+              "West Virginia"
+            ],
+            [
+              5.0,
+              26.0,
+              150.0,
+              "Jason Craft",
+              "Cornerback",
+              "Colorado State"
+            ],
+            [
+              6.0,
+              13.0,
+              182.0,
+              "Emarlos Leroy",
+              "Defensive Tackle",
+              "Georgia"
+            ],
+            [
+              7.0,
+              36.0,
+              242.0,
+              "Dee Moronkola",
+              "Defensive Back",
+              "Washington State"
+            ],
+            [
+              7.0,
+              40.0,
+              246.0,
+              "Chris White",
+              "Defensive End",
+              "Southern"
+            ]
+          ]
+        },
+        "results": [
+          [
+            7.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c1",
+              "gt",
+              26
+            ],
+            [
+              "c4",
+              "eq",
+              "defensive back"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 5318,
+    "question": "Which Round is the average one that has a Pick # larger than 26, and a Position of defensive back?",
+    "table_id": "2-15100419-5",
+    "page_title": "Jacksonville Jaguars draft history",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          1,
+          1,
+          26
+        ],
+        [
+          4,
+          0,
+          "defensive back"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

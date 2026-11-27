@@ -1,0 +1,238 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many laps did Jos Verstappen do on Grid 2?\nColumns: c0 = Driver (text), c1 = Constructor (text), c2 = Laps (real), c3 = Time/Retired (text), c4 = Grid (real)\nCurrent table (JSON rows):\n[\"Michael Schumacher\", \"Ferrari\", 73.0, \"1:36:30.883\", 1.0]\n[\"Rubens Barrichello\", \"Ferrari\", 73.0, \"+12.118\", 4.0]\n[\"Heinz-Harald Frentzen\", \"Jordan - Mugen-Honda\", 73.0, \"+17.368\", 7.0]\n[\"Jacques Villeneuve\", \"BAR - Honda\", 73.0, \"+17.936\", 8.0]\n[\"David Coulthard\", \"McLaren - Mercedes\", 73.0, \"+28.813\", 2.0]\n[\"Ricardo Zonta\", \"BAR - Honda\", 73.0, \"+51.694\", 12.0]\n[\"Eddie Irvine\", \"Jaguar - Cosworth\", 73.0, \"+1:11.115\", 17.0]\n[\"Pedro Diniz\", \"Sauber - Petronas\", 72.0, \"+1 Lap\", 9.0]\n[\"Nick Heidfeld\", \"Prost - Peugeot\", 72.0, \"+1 Lap\", 16.0]\n[\"Alexander Wurz\", \"Benetton - Playlife\", 72.0, \"+1 Lap\", 11.0]\n[\"Johnny Herbert\", \"Jaguar - Cosworth\", 72.0, \"+1 Lap\", 19.0]\n[\"Marc Gené\", \"Minardi - Fondmetal\", 72.0, \"+1 Lap\", 22.0]\n[\"Jean Alesi\", \"Prost - Peugeot\", 64.0, \"Engine\", 20.0]\n[\"Gastón Mazzacane\", \"Minardi - Fondmetal\", 59.0, \"Engine\", 21.0]\n[\"Ralf Schumacher\", \"Williams - BMW\", 58.0, \"Engine\", 10.0]\n[\"Pedro de la Rosa\", \"Arrows - Supertec\", 45.0, \"Gearbox\", 18.0]\n[\"Giancarlo Fisichella\", \"Benetton - Playlife\", 44.0, \"Engine\", 15.0]\n[\"Jos Verstappen\", \"Arrows - Supertec\", 34.0, \"Brakes\", 13.0]\n[\"Mika Häkkinen\", \"McLaren - Mercedes\", 25.0, \"Engine\", 3.0]\n[\"Mika Salo\", \"Sauber - Petronas\", 18.0, \"Spun off\", 14.0]\n[\"Jenson Button\", \"Williams - BMW\", 14.0, \"Engine\", 6.0]\n[\"Jarno Trulli\", \"Jordan - Mugen-Honda\", 12.0, \"Collision\", 5.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Driver",
+            "Constructor",
+            "Laps",
+            "Time/Retired",
+            "Grid"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              "Michael Schumacher",
+              "Ferrari",
+              73.0,
+              "1:36:30.883",
+              1.0
+            ],
+            [
+              "Rubens Barrichello",
+              "Ferrari",
+              73.0,
+              "+12.118",
+              4.0
+            ],
+            [
+              "Heinz-Harald Frentzen",
+              "Jordan - Mugen-Honda",
+              73.0,
+              "+17.368",
+              7.0
+            ],
+            [
+              "Jacques Villeneuve",
+              "BAR - Honda",
+              73.0,
+              "+17.936",
+              8.0
+            ],
+            [
+              "David Coulthard",
+              "McLaren - Mercedes",
+              73.0,
+              "+28.813",
+              2.0
+            ],
+            [
+              "Ricardo Zonta",
+              "BAR - Honda",
+              73.0,
+              "+51.694",
+              12.0
+            ],
+            [
+              "Eddie Irvine",
+              "Jaguar - Cosworth",
+              73.0,
+              "+1:11.115",
+              17.0
+            ],
+            [
+              "Pedro Diniz",
+              "Sauber - Petronas",
+              72.0,
+              "+1 Lap",
+              9.0
+            ],
+            [
+              "Nick Heidfeld",
+              "Prost - Peugeot",
+              72.0,
+              "+1 Lap",
+              16.0
+            ],
+            [
+              "Alexander Wurz",
+              "Benetton - Playlife",
+              72.0,
+              "+1 Lap",
+              11.0
+            ],
+            [
+              "Johnny Herbert",
+              "Jaguar - Cosworth",
+              72.0,
+              "+1 Lap",
+              19.0
+            ],
+            [
+              "Marc Gené",
+              "Minardi - Fondmetal",
+              72.0,
+              "+1 Lap",
+              22.0
+            ],
+            [
+              "Jean Alesi",
+              "Prost - Peugeot",
+              64.0,
+              "Engine",
+              20.0
+            ],
+            [
+              "Gastón Mazzacane",
+              "Minardi - Fondmetal",
+              59.0,
+              "Engine",
+              21.0
+            ],
+            [
+              "Ralf Schumacher",
+              "Williams - BMW",
+              58.0,
+              "Engine",
+              10.0
+            ],
+            [
+              "Pedro de la Rosa",
+              "Arrows - Supertec",
+              45.0,
+              "Gearbox",
+              18.0
+            ],
+            [
+              "Giancarlo Fisichella",
+              "Benetton - Playlife",
+              44.0,
+              "Engine",
+              15.0
+            ],
+            [
+              "Jos Verstappen",
+              "Arrows - Supertec",
+              34.0,
+              "Brakes",
+              13.0
+            ],
+            [
+              "Mika Häkkinen",
+              "McLaren - Mercedes",
+              25.0,
+              "Engine",
+              3.0
+            ],
+            [
+              "Mika Salo",
+              "Sauber - Petronas",
+              18.0,
+              "Spun off",
+              14.0
+            ],
+            [
+              "Jenson Button",
+              "Williams - BMW",
+              14.0,
+              "Engine",
+              6.0
+            ],
+            [
+              "Jarno Trulli",
+              "Jordan - Mugen-Honda",
+              12.0,
+              "Collision",
+              5.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            34.0
+          ],
+          [
+            18.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c4",
+              "gt",
+              2
+            ],
+            [
+              "c0",
+              "eq",
+              "jos verstappen"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6272,
+    "question": "How many laps did Jos Verstappen do on Grid 2?",
+    "table_id": "2-1123406-2",
+    "page_title": "2000 United States Grand Prix",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          4,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          "jos verstappen"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

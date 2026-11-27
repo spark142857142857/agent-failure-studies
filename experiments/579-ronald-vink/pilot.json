@@ -1,0 +1,119 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What year was the US Open that had a partnering of Maikel Scheffers?\nColumns: c0 = Year (real), c1 = Championship (text), c2 = Partnering (text), c3 = Opponents in Final (text), c4 = Score in Final (text)\nCurrent table (JSON rows):\n[2007.0, \"Wimbledon\", \"Robin Ammerlaan\", \"Shingo Kunieda Satoshi Saida\", \"4–6, 7–5, 6–2\"]\n[2008.0, \"Wimbledon\", \"Robin Ammerlaan\", \"Stephane Houdet Nicolas Peifer\", \"6–7(6), 6–1, 6–3\"]\n[2010.0, \"US Open\", \"Maikel Scheffers\", \"Nicolas Peifer Jon Rydberg\", \"6–0, 6–0\"]\n[2011.0, \"Wimbledon\", \"Maikel Scheffers\", \"Stephane Houdet Michael Jeremiasz\", \"7–5, 6–2\"]\n[2012.0, \"Australian Open\", \"Robin Ammerlaan\", \"Stephane Houdet Nicolas Peifer\", \"6–2, 4–6, 6–1\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Championship",
+            "Partnering",
+            "Opponents in Final",
+            "Score in Final"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              2007.0,
+              "Wimbledon",
+              "Robin Ammerlaan",
+              "Shingo Kunieda Satoshi Saida",
+              "4–6, 7–5, 6–2"
+            ],
+            [
+              2008.0,
+              "Wimbledon",
+              "Robin Ammerlaan",
+              "Stephane Houdet Nicolas Peifer",
+              "6–7(6), 6–1, 6–3"
+            ],
+            [
+              2010.0,
+              "US Open",
+              "Maikel Scheffers",
+              "Nicolas Peifer Jon Rydberg",
+              "6–0, 6–0"
+            ],
+            [
+              2011.0,
+              "Wimbledon",
+              "Maikel Scheffers",
+              "Stephane Houdet Michael Jeremiasz",
+              "7–5, 6–2"
+            ],
+            [
+              2012.0,
+              "Australian Open",
+              "Robin Ammerlaan",
+              "Stephane Houdet Nicolas Peifer",
+              "6–2, 4–6, 6–1"
+            ]
+          ]
+        },
+        "results": [
+          [
+            2010.0
+          ],
+          [
+            4016.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "maikel scheffers"
+            ],
+            [
+              "c1",
+              "eq",
+              "us open"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 12737,
+    "question": "What year was the US Open that had a partnering of Maikel Scheffers?",
+    "table_id": "2-17773978-1",
+    "page_title": "Ronald Vink",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          2,
+          0,
+          "maikel scheffers"
+        ],
+        [
+          1,
+          0,
+          "us open"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

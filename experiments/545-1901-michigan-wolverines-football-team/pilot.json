@@ -1,0 +1,119 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the total number of field goals a player had when there were more than 0 extra points and there were 5 touchdowns?\nColumns: c0 = Player (text), c1 = Touchdowns (real), c2 = Extra points (real), c3 = Field goals (real), c4 = Points (real)\nCurrent table (JSON rows):\n[\"Heston\", 3.0, 0.0, 0.0, 15.0]\n[\"Shaw\", 1.0, 0.0, 0.0, 5.0]\n[\"Snow\", 1.0, 0.0, 0.0, 5.0]\n[\"Shorts\", 0.0, 4.0, 0.0, 4.0]\n[\"Total\", 5.0, 4.0, 0.0, 29.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Player",
+            "Touchdowns",
+            "Extra points",
+            "Field goals",
+            "Points"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Heston",
+              3.0,
+              0.0,
+              0.0,
+              15.0
+            ],
+            [
+              "Shaw",
+              1.0,
+              0.0,
+              0.0,
+              5.0
+            ],
+            [
+              "Snow",
+              1.0,
+              0.0,
+              0.0,
+              5.0
+            ],
+            [
+              "Shorts",
+              0.0,
+              4.0,
+              0.0,
+              4.0
+            ],
+            [
+              "Total",
+              5.0,
+              4.0,
+              0.0,
+              29.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "count",
+          "where": [
+            [
+              "c2",
+              "gt",
+              0
+            ],
+            [
+              "c1",
+              "eq",
+              5
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 3268,
+    "question": "What is the total number of field goals a player had when there were more than 0 extra points and there were 5 touchdowns?",
+    "table_id": "2-14342210-5",
+    "page_title": "1901 Michigan Wolverines football team",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          5
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

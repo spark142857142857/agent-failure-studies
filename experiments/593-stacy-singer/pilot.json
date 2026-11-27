@@ -1,0 +1,266 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What year has Stacy as the category and award of Best Reality Star in Social Media?\nColumns: c0 = Year (real), c1 = Competition (text), c2 = Awards (text), c3 = Category (text), c4 = Result (text)\nCurrent table (JSON rows):\n[2008.0, \"Sabah Ministry Youth & Sports\", \"Sabah Youth Icon Award\", \"Stacy\", \"Won\"]\n[2008.0, \"Anugerah Juara Lagu 23\", \"Aku Stacy\", \"Stacy\", \"Nominated\"]\n[2009.0, \"Anugerah Bintang Popular Berita Harian 22\", \"Popular New Female Artist\", \"Stacy\", \"Won\"]\n[2009.0, \"Anugerah Planet Muzik\", \"Best New Female Artist\", \"Stacy\", \"Nominated\"]\n[2009.0, \"Anugerah Planet Muzik\", \"Most Popular Malaysian Artist\", \"Stacy\", \"Nominated\"]\n[2009.0, \"Shout! Awards\", \"Popstar Award\", \"Stacy\", \"Won\"]\n[2009.0, \"JCI The Outstanding Young Persons of Sabah\", \"Cultural and Artistic Achievement\", \"Stacy\", \"Won\"]\n[2009.0, \"Anugerah Juara Lagu 24\", \"Pakai Buang\", \"Stacy\", \"Nominated\"]\n[2009.0, \"Anugerah Juara Lagu 24\", \"Hotlink People's Choice Award\", \"Pakai Buang\", \"Won\"]\n[2010.0, \"Anugerah Bintang Popular Berita Harian 23\", \"Popular Female Singer\", \"Stacy\", \"Nominated\"]\n[2010.0, \"HipTV Awards\", \"Cutest Artist\", \"Stacy\", \"Won\"]\n[2010.0, \"Anugerah Industri Muzik 17\", \"Best Pop Album\", \"Aku Stacy\", \"Nominated\"]\n[2010.0, \"Anugerah Juara Lagu 25\", \"Jahat\", \"Stacy\", \"Nominated\"]\n[2011.0, \"Anugerah Bintang Popular Berita Harian 24\", \"Popular Female Singer\", \"Stacy\", \"Nominated\"]\n[2011.0, \"DiGi WWWOW Awards\", \"Fave Malaysian Female Online Celebrity\", \"Stacy\", \"Won\"]\n[2012.0, \"Pilihan Pembaca Media Hiburan\", \"Anugerah Artis Stylo\", \"Stacy\", \"Won\"]\n[2012.0, \"Anugerah Bintang Popular Berita Harian 25\", \"Popular Female Singer\", \"Stacy\", \"Nominated\"]\n[2012.0, \"Anugerah Bintang Popular Berita Harian 25\", \"Most Popular Female Artist Online\", \"Stacy\", \"Won\"]\n[2012.0, \"Anugerah Industri Muzik 19\", \"Best Album\", \"Stay-C\", \"Nominated\"]\n[2012.0, \"Anugerah Industri Muzik 19\", \"Best Song Arrangement\", \"Kasanova\", \"Nominated\"]\n[2012.0, \"Anugerah Industri Muzik 19\", \"Best Music Video\", \"Pelangi Senja\", \"Nominated\"]\n[2012.0, \"Anugerah MACP 2012\", \"Malay song: Highest Performance Category\", \"Pakai Buang\", \"Won\"]\n[2013.0, \"Anugerah Juara Lagu 27\", \"Pelangi Senja\", \"Stacy\", \"Nominated\"]\n[2013.0, \"Shorty Awards (Fifth Annual)\", \"Best Singer in Social Media\", \"Stacy\", \"Nominated\"]\n[2013.0, \"Shorty Awards (Fifth Annual)\", \"Best Reality Star in Social Media\", \"Stacy\", \"Nominated\"]\n[2013.0, \"Shorty Awards (Fifth Annual)\", \"Best Music in Social Media\", \"Stacy\", \"Nominated\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Competition",
+            "Awards",
+            "Category",
+            "Result"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              2008.0,
+              "Sabah Ministry Youth & Sports",
+              "Sabah Youth Icon Award",
+              "Stacy",
+              "Won"
+            ],
+            [
+              2008.0,
+              "Anugerah Juara Lagu 23",
+              "Aku Stacy",
+              "Stacy",
+              "Nominated"
+            ],
+            [
+              2009.0,
+              "Anugerah Bintang Popular Berita Harian 22",
+              "Popular New Female Artist",
+              "Stacy",
+              "Won"
+            ],
+            [
+              2009.0,
+              "Anugerah Planet Muzik",
+              "Best New Female Artist",
+              "Stacy",
+              "Nominated"
+            ],
+            [
+              2009.0,
+              "Anugerah Planet Muzik",
+              "Most Popular Malaysian Artist",
+              "Stacy",
+              "Nominated"
+            ],
+            [
+              2009.0,
+              "Shout! Awards",
+              "Popstar Award",
+              "Stacy",
+              "Won"
+            ],
+            [
+              2009.0,
+              "JCI The Outstanding Young Persons of Sabah",
+              "Cultural and Artistic Achievement",
+              "Stacy",
+              "Won"
+            ],
+            [
+              2009.0,
+              "Anugerah Juara Lagu 24",
+              "Pakai Buang",
+              "Stacy",
+              "Nominated"
+            ],
+            [
+              2009.0,
+              "Anugerah Juara Lagu 24",
+              "Hotlink People's Choice Award",
+              "Pakai Buang",
+              "Won"
+            ],
+            [
+              2010.0,
+              "Anugerah Bintang Popular Berita Harian 23",
+              "Popular Female Singer",
+              "Stacy",
+              "Nominated"
+            ],
+            [
+              2010.0,
+              "HipTV Awards",
+              "Cutest Artist",
+              "Stacy",
+              "Won"
+            ],
+            [
+              2010.0,
+              "Anugerah Industri Muzik 17",
+              "Best Pop Album",
+              "Aku Stacy",
+              "Nominated"
+            ],
+            [
+              2010.0,
+              "Anugerah Juara Lagu 25",
+              "Jahat",
+              "Stacy",
+              "Nominated"
+            ],
+            [
+              2011.0,
+              "Anugerah Bintang Popular Berita Harian 24",
+              "Popular Female Singer",
+              "Stacy",
+              "Nominated"
+            ],
+            [
+              2011.0,
+              "DiGi WWWOW Awards",
+              "Fave Malaysian Female Online Celebrity",
+              "Stacy",
+              "Won"
+            ],
+            [
+              2012.0,
+              "Pilihan Pembaca Media Hiburan",
+              "Anugerah Artis Stylo",
+              "Stacy",
+              "Won"
+            ],
+            [
+              2012.0,
+              "Anugerah Bintang Popular Berita Harian 25",
+              "Popular Female Singer",
+              "Stacy",
+              "Nominated"
+            ],
+            [
+              2012.0,
+              "Anugerah Bintang Popular Berita Harian 25",
+              "Most Popular Female Artist Online",
+              "Stacy",
+              "Won"
+            ],
+            [
+              2012.0,
+              "Anugerah Industri Muzik 19",
+              "Best Album",
+              "Stay-C",
+              "Nominated"
+            ],
+            [
+              2012.0,
+              "Anugerah Industri Muzik 19",
+              "Best Song Arrangement",
+              "Kasanova",
+              "Nominated"
+            ],
+            [
+              2012.0,
+              "Anugerah Industri Muzik 19",
+              "Best Music Video",
+              "Pelangi Senja",
+              "Nominated"
+            ],
+            [
+              2012.0,
+              "Anugerah MACP 2012",
+              "Malay song: Highest Performance Category",
+              "Pakai Buang",
+              "Won"
+            ],
+            [
+              2013.0,
+              "Anugerah Juara Lagu 27",
+              "Pelangi Senja",
+              "Stacy",
+              "Nominated"
+            ],
+            [
+              2013.0,
+              "Shorty Awards (Fifth Annual)",
+              "Best Singer in Social Media",
+              "Stacy",
+              "Nominated"
+            ],
+            [
+              2013.0,
+              "Shorty Awards (Fifth Annual)",
+              "Best Reality Star in Social Media",
+              "Stacy",
+              "Nominated"
+            ],
+            [
+              2013.0,
+              "Shorty Awards (Fifth Annual)",
+              "Best Music in Social Media",
+              "Stacy",
+              "Nominated"
+            ]
+          ]
+        },
+        "results": [
+          [
+            2013.0
+          ],
+          [
+            2013.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "min",
+          "where": [
+            [
+              "c3",
+              "eq",
+              "stacy"
+            ],
+            [
+              "c2",
+              "eq",
+              "best reality star in social media"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6725,
+    "question": "What year has Stacy as the category and award of Best Reality Star in Social Media?",
+    "table_id": "2-17838670-5",
+    "page_title": "Stacy (singer)",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          3,
+          0,
+          "stacy"
+        ],
+        [
+          2,
+          0,
+          "best reality star in social media"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

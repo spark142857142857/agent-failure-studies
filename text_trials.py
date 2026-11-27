@@ -28,6 +28,9 @@ def save(path, data):
 
 
 def grade(response, answer, kind):
+    if kind == "table-recipe":
+        from experiments.extension.recipes import score
+        return score(response, answer)
     if kind == "reference-values":
         def normalize(value):
             value = " ".join(value.split()).casefold()

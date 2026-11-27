@@ -1,0 +1,134 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the highest rank when the metal total is 1 and the nation is the United Kingdom?\nColumns: c0 = Rank (real), c1 = Nation (text), c2 = Gold (real), c3 = Silver (real), c4 = Bronze (real), c5 = Total (real)\nCurrent table (JSON rows):\n[1.0, \"Canada\", 2.0, 0.0, 3.0, 5.0]\n[2.0, \"Germany\", 2.0, 1.0, 0.0, 3.0]\n[3.0, \"Switzerland\", 1.0, 1.0, 1.0, 3.0]\n[4.0, \"United States\", 0.0, 1.0, 1.0, 2.0]\n[5.0, \"Russia\", 0.0, 1.0, 0.0, 1.0]\n[6.0, \"United Kingdom\", 0.0, 1.0, 0.0, 1.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Nation",
+            "Gold",
+            "Silver",
+            "Bronze",
+            "Total"
+          ],
+          "types": [
+            "real",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Canada",
+              2.0,
+              0.0,
+              3.0,
+              5.0
+            ],
+            [
+              2.0,
+              "Germany",
+              2.0,
+              1.0,
+              0.0,
+              3.0
+            ],
+            [
+              3.0,
+              "Switzerland",
+              1.0,
+              1.0,
+              1.0,
+              3.0
+            ],
+            [
+              4.0,
+              "United States",
+              0.0,
+              1.0,
+              1.0,
+              2.0
+            ],
+            [
+              5.0,
+              "Russia",
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ],
+            [
+              6.0,
+              "United Kingdom",
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            6.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "max",
+          "where": [
+            [
+              "c5",
+              "eq",
+              1
+            ],
+            [
+              "c1",
+              "eq",
+              "united kingdom"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 12017,
+    "question": "What is the highest rank when the metal total is 1 and the nation is the United Kingdom?",
+    "table_id": "2-11357988-6",
+    "page_title": "FIBT World Championships 2005",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          "united kingdom"
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

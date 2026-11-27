@@ -1,0 +1,116 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the first track where the production credit is margret arranged by e. mergency?\nColumns: c0 = Track (real), c1 = Title (text), c2 = Songwriter(s) (text), c3 = Production credits (text), c4 = Time (text)\nCurrent table (JSON rows):\n[1.0, \"\\\"Welcome To My Party\\\"\", \"R.Sommer, M. Schimscheimer, J. van Katwijk\", \"Nigel Wright and John Smits\", \"3:00\"]\n[2.0, \"\\\"Girl Like Me\\\"\", \"Nigel Stock\", \"Nigel Wright Arranged by Nigel Stock\", \"4:12\"]\n[3.0, \"\\\"I Don't Wanna Be Lonely\\\"\", \"Nigel Stock\", \"Nigel Wright Arranged by Nigel Stock\", \"4:07\"]\n[4.0, \"\\\"Naughty\\\"\", \"M. Farina, G. Crivillente\", \"Nigel Wright and John Smits\", \"3:58\"]\n[5.0, \"\\\"No Cure No Pay\\\"\", \"E. Mergency\", \"Nigel Wright and John Smits\", \"3:39\"]\n[6.0, \"\\\"Medley\\\" (12\\\" Version)\", \"Janschen & Janschens\", \"Margret Arranged by E. Mergency\", \"7:14\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Track",
+            "Title",
+            "Songwriter(s)",
+            "Production credits",
+            "Time"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              "\"Welcome To My Party\"",
+              "R.Sommer, M. Schimscheimer, J. van Katwijk",
+              "Nigel Wright and John Smits",
+              "3:00"
+            ],
+            [
+              2.0,
+              "\"Girl Like Me\"",
+              "Nigel Stock",
+              "Nigel Wright Arranged by Nigel Stock",
+              "4:12"
+            ],
+            [
+              3.0,
+              "\"I Don't Wanna Be Lonely\"",
+              "Nigel Stock",
+              "Nigel Wright Arranged by Nigel Stock",
+              "4:07"
+            ],
+            [
+              4.0,
+              "\"Naughty\"",
+              "M. Farina, G. Crivillente",
+              "Nigel Wright and John Smits",
+              "3:58"
+            ],
+            [
+              5.0,
+              "\"No Cure No Pay\"",
+              "E. Mergency",
+              "Nigel Wright and John Smits",
+              "3:39"
+            ],
+            [
+              6.0,
+              "\"Medley\" (12\" Version)",
+              "Janschen & Janschens",
+              "Margret Arranged by E. Mergency",
+              "7:14"
+            ]
+          ]
+        },
+        "results": [
+          [
+            6.0
+          ],
+          [
+            3.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "min",
+          "where": [
+            [
+              "c3",
+              "eq",
+              "margret arranged by e. mergency"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 12827,
+    "question": "What is the first track where the production credit is margret arranged by e. mergency?",
+    "table_id": "2-18317337-1",
+    "page_title": "For You (EP)",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          3,
+          0,
+          "margret arranged by e. mergency"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

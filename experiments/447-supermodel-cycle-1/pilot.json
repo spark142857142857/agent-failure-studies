@@ -1,0 +1,125 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the longest number of weeks any 1 song was at number #1?\nColumns: c0 = Number One(s) (real), c1 = Artist(s) (text), c2 = Song(s) — Weeks (text), c3 = Issue Years (real), c4 = Whole Weeks (real)\nCurrent table (JSON rows):\n[2.0, \"One Direction\", \"Up All Night — 11\", 2012.0, 13.0]\n[2.0, \"One Direction\", \"Take Me Home — 2\", 2012.0, 13.0]\n[2.0, \"Rihanna\", \"Talk That Talk — 1\", 2012.0, 2.0]\n[2.0, \"Rihanna\", \"Unapologetic — 1\", 2012.0, 2.0]\n[2.0, \"Luke Bryan\", \"Spring Break...Here To Party — 1\", 2013.0, 2.0]\n[2.0, \"Luke Bryan\", \"Crash My Party — 1\", 2013.0, 2.0]\n[2.0, \"Justin Timberlake\", \"The 20/20 Experience — 3\", 2013.0, 4.0]\n[2.0, \"Justin Timberlake\", \"The 20/20 Experience: 2 of 2 — 1\", 2013.0, 4.0]\n[2.0, \"Katy Perry\", \"Teenage Dream: The Complete Confection — 4\", 2012.0, 5.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Number One(s)",
+            "Artist(s)",
+            "Song(s) — Weeks",
+            "Issue Years",
+            "Whole Weeks"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              2.0,
+              "One Direction",
+              "Up All Night — 11",
+              2012.0,
+              13.0
+            ],
+            [
+              2.0,
+              "One Direction",
+              "Take Me Home — 2",
+              2012.0,
+              13.0
+            ],
+            [
+              2.0,
+              "Rihanna",
+              "Talk That Talk — 1",
+              2012.0,
+              2.0
+            ],
+            [
+              2.0,
+              "Rihanna",
+              "Unapologetic — 1",
+              2012.0,
+              2.0
+            ],
+            [
+              2.0,
+              "Luke Bryan",
+              "Spring Break...Here To Party — 1",
+              2013.0,
+              2.0
+            ],
+            [
+              2.0,
+              "Luke Bryan",
+              "Crash My Party — 1",
+              2013.0,
+              2.0
+            ],
+            [
+              2.0,
+              "Justin Timberlake",
+              "The 20/20 Experience — 3",
+              2013.0,
+              4.0
+            ],
+            [
+              2.0,
+              "Justin Timberlake",
+              "The 20/20 Experience: 2 of 2 — 1",
+              2013.0,
+              4.0
+            ],
+            [
+              2.0,
+              "Katy Perry",
+              "Teenage Dream: The Complete Confection — 4",
+              2012.0,
+              5.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            13.0
+          ],
+          [
+            13.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "max",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 1062,
+    "question": "What is the longest number of weeks any 1 song was at number #1?",
+    "table_id": "1-19542477-9",
+    "page_title": "Supermodel (cycle 1)",
+    "source_sql": {
+      "sel": 4,
+      "conds": [],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

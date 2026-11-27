@@ -1,0 +1,199 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Position of member, and a Tenure Began of 2010, and a Name of xue hanqin has what lowest term ending?\nColumns: c0 = Name (text), c1 = Nationality (text), c2 = Position (text), c3 = Tenure Began (real), c4 = Term Ending (real)\nCurrent table (JSON rows):\n[\"Peter Tomka\", \"Slovakia\", \"President (2012–2015)\", 2003.0, 2021.0]\n[\"Bernardo Sepúlveda Amor\", \"Mexico\", \"Vice-President (2012–2015)\", 2006.0, 2015.0]\n[\"Hisashi Owada\", \"Japan\", \"Member\", 2003.0, 2021.0]\n[\"Ronny Abraham\", \"France\", \"Member\", 2005.0, 2018.0]\n[\"Sir Kenneth Keith\", \"New Zealand\", \"Member\", 2006.0, 2015.0]\n[\"Mohamed Bennouna\", \"Morocco\", \"Member\", 2006.0, 2015.0]\n[\"Leonid Skotnikov\", \"Russia\", \"Member\", 2006.0, 2015.0]\n[\"Antônio Augusto Cançado Trindade\", \"Brazil\", \"Member\", 2009.0, 2018.0]\n[\"Abdulqawi Ahmed Yusuf\", \"Somalia\", \"Member\", 2009.0, 2018.0]\n[\"Sir Christopher Greenwood\", \"United Kingdom\", \"Member\", 2009.0, 2018.0]\n[\"Xue Hanqin\", \"People's Republic of China\", \"Member\", 2010.0, 2021.0]\n[\"Joan E. Donoghue\", \"United States\", \"Member\", 2010.0, 2015.0]\n[\"Giorgio Gaja\", \"Italy\", \"Member\", 2012.0, 2021.0]\n[\"Julia Sebutinde\", \"Uganda\", \"Member\", 2012.0, 2021.0]\n[\"Dalveer Bhandari\", \"India\", \"Member\", 2012.0, 2018.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Name",
+            "Nationality",
+            "Position",
+            "Tenure Began",
+            "Term Ending"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Peter Tomka",
+              "Slovakia",
+              "President (2012–2015)",
+              2003.0,
+              2021.0
+            ],
+            [
+              "Bernardo Sepúlveda Amor",
+              "Mexico",
+              "Vice-President (2012–2015)",
+              2006.0,
+              2015.0
+            ],
+            [
+              "Hisashi Owada",
+              "Japan",
+              "Member",
+              2003.0,
+              2021.0
+            ],
+            [
+              "Ronny Abraham",
+              "France",
+              "Member",
+              2005.0,
+              2018.0
+            ],
+            [
+              "Sir Kenneth Keith",
+              "New Zealand",
+              "Member",
+              2006.0,
+              2015.0
+            ],
+            [
+              "Mohamed Bennouna",
+              "Morocco",
+              "Member",
+              2006.0,
+              2015.0
+            ],
+            [
+              "Leonid Skotnikov",
+              "Russia",
+              "Member",
+              2006.0,
+              2015.0
+            ],
+            [
+              "Antônio Augusto Cançado Trindade",
+              "Brazil",
+              "Member",
+              2009.0,
+              2018.0
+            ],
+            [
+              "Abdulqawi Ahmed Yusuf",
+              "Somalia",
+              "Member",
+              2009.0,
+              2018.0
+            ],
+            [
+              "Sir Christopher Greenwood",
+              "United Kingdom",
+              "Member",
+              2009.0,
+              2018.0
+            ],
+            [
+              "Xue Hanqin",
+              "People's Republic of China",
+              "Member",
+              2010.0,
+              2021.0
+            ],
+            [
+              "Joan E. Donoghue",
+              "United States",
+              "Member",
+              2010.0,
+              2015.0
+            ],
+            [
+              "Giorgio Gaja",
+              "Italy",
+              "Member",
+              2012.0,
+              2021.0
+            ],
+            [
+              "Julia Sebutinde",
+              "Uganda",
+              "Member",
+              2012.0,
+              2021.0
+            ],
+            [
+              "Dalveer Bhandari",
+              "India",
+              "Member",
+              2012.0,
+              2018.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            2021.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "min",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "member"
+            ],
+            [
+              "c3",
+              "eq",
+              2010
+            ],
+            [
+              "c0",
+              "eq",
+              "xue hanqin"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 5265,
+    "question": "Position of member, and a Tenure Began of 2010, and a Name of xue hanqin has what lowest term ending?",
+    "table_id": "2-14918-1",
+    "page_title": "International Court of Justice",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          2,
+          0,
+          "member"
+        ],
+        [
+          3,
+          0,
+          2010
+        ],
+        [
+          0,
+          0,
+          "xue hanqin"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

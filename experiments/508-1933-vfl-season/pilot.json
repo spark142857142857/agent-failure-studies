@@ -1,0 +1,132 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What was the largest crowd when Melbourne was the away team?\nColumns: c0 = Home team (text), c1 = Home team score (text), c2 = Away team (text), c3 = Away team score (text), c4 = Venue (text), c5 = Crowd (real), c6 = Date (text)\nCurrent table (JSON rows):\n[\"North Melbourne\", \"15.17 (107)\", \"St Kilda\", \"10.12 (72)\", \"Arden Street Oval\", 9000.0, \"19 August 1933\"]\n[\"Footscray\", \"19.10 (124)\", \"Melbourne\", \"14.10 (94)\", \"Western Oval\", 8000.0, \"19 August 1933\"]\n[\"Fitzroy\", \"15.8 (98)\", \"Geelong\", \"11.20 (86)\", \"Brunswick Street Oval\", 21000.0, \"19 August 1933\"]\n[\"Carlton\", \"14.8 (92)\", \"Collingwood\", \"15.11 (101)\", \"Princes Park\", 19000.0, \"19 August 1933\"]\n[\"Richmond\", \"11.17 (83)\", \"Hawthorn\", \"9.6 (60)\", \"Punt Road Oval\", 9000.0, \"19 August 1933\"]\n[\"South Melbourne\", \"11.16 (82)\", \"Essendon\", \"6.4 (40)\", \"Lake Oval\", 13000.0, \"19 August 1933\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Home team",
+            "Home team score",
+            "Away team",
+            "Away team score",
+            "Venue",
+            "Crowd",
+            "Date"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "North Melbourne",
+              "15.17 (107)",
+              "St Kilda",
+              "10.12 (72)",
+              "Arden Street Oval",
+              9000.0,
+              "19 August 1933"
+            ],
+            [
+              "Footscray",
+              "19.10 (124)",
+              "Melbourne",
+              "14.10 (94)",
+              "Western Oval",
+              8000.0,
+              "19 August 1933"
+            ],
+            [
+              "Fitzroy",
+              "15.8 (98)",
+              "Geelong",
+              "11.20 (86)",
+              "Brunswick Street Oval",
+              21000.0,
+              "19 August 1933"
+            ],
+            [
+              "Carlton",
+              "14.8 (92)",
+              "Collingwood",
+              "15.11 (101)",
+              "Princes Park",
+              19000.0,
+              "19 August 1933"
+            ],
+            [
+              "Richmond",
+              "11.17 (83)",
+              "Hawthorn",
+              "9.6 (60)",
+              "Punt Road Oval",
+              9000.0,
+              "19 August 1933"
+            ],
+            [
+              "South Melbourne",
+              "11.16 (82)",
+              "Essendon",
+              "6.4 (40)",
+              "Lake Oval",
+              13000.0,
+              "19 August 1933"
+            ]
+          ]
+        },
+        "results": [
+          [
+            8000.0
+          ],
+          [
+            9000.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "max",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "melbourne"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 10668,
+    "question": "What was the largest crowd when Melbourne was the away team?",
+    "table_id": "2-10790397-16",
+    "page_title": "1933 VFL season",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          2,
+          0,
+          "melbourne"
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

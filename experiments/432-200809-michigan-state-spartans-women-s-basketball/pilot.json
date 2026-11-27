@@ -1,0 +1,148 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many points did the opponents with a 6-2 record against the Spartans score?\nColumns: c0 = Date (text), c1 = Location (text), c2 = Opponent (text), c3 = Spartans Points (real), c4 = Opp. Points (real), c5 = Record (text)\nCurrent table (JSON rows):\n[\"Nov. 14/08\", \"East Lansing, MI\", \"Niagara\", 116.0, 50.0, \"1-0\"]\n[\"Nov. 16/08\", \"East Lansing, MI\", \"Stony Brook\", 73.0, 42.0, \"2-0\"]\n[\"Nov. 19/08\", \"East Lansing, MI\", \"Dertroit Mercy\", 85.0, 48.0, \"3-0\"]\n[\"Nov. 22/08\", \"Burlington, VT\", \"Dartmouth\", 60.0, 52.0, \"4-0\"]\n[\"Nov. 23/08\", \"Burlington, VT\", \"Quinnipiac\", 81.0, 48.0, \"5-0\"]\n[\"Nov. 26/08\", \"East Lansing, MI\", \"Old Dominion\", 78.0, 48.0, \"6-0\"]\n[\"Nov. 29/08\", \"Notre Dame, IN\", \"Notre Dame\", 72.0, 78.0, \"6-1\"]\n[\"Dec. 3/08\", \"Atlanta, GA\", \"Georgia Tech\", 57.0, 70.0, \"6-2\"]\n[\"Dec. 7/08\", \"St. Bonaventure\", \"St. Bonaventure\", 52.0, 63.0, \"6-3\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Date",
+            "Location",
+            "Opponent",
+            "Spartans Points",
+            "Opp. Points",
+            "Record"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Nov. 14/08",
+              "East Lansing, MI",
+              "Niagara",
+              116.0,
+              50.0,
+              "1-0"
+            ],
+            [
+              "Nov. 16/08",
+              "East Lansing, MI",
+              "Stony Brook",
+              73.0,
+              42.0,
+              "2-0"
+            ],
+            [
+              "Nov. 19/08",
+              "East Lansing, MI",
+              "Dertroit Mercy",
+              85.0,
+              48.0,
+              "3-0"
+            ],
+            [
+              "Nov. 22/08",
+              "Burlington, VT",
+              "Dartmouth",
+              60.0,
+              52.0,
+              "4-0"
+            ],
+            [
+              "Nov. 23/08",
+              "Burlington, VT",
+              "Quinnipiac",
+              81.0,
+              48.0,
+              "5-0"
+            ],
+            [
+              "Nov. 26/08",
+              "East Lansing, MI",
+              "Old Dominion",
+              78.0,
+              48.0,
+              "6-0"
+            ],
+            [
+              "Nov. 29/08",
+              "Notre Dame, IN",
+              "Notre Dame",
+              72.0,
+              78.0,
+              "6-1"
+            ],
+            [
+              "Dec. 3/08",
+              "Atlanta, GA",
+              "Georgia Tech",
+              57.0,
+              70.0,
+              "6-2"
+            ],
+            [
+              "Dec. 7/08",
+              "St. Bonaventure",
+              "St. Bonaventure",
+              52.0,
+              63.0,
+              "6-3"
+            ]
+          ]
+        },
+        "results": [
+          [
+            70.0
+          ],
+          [
+            78.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "min",
+          "where": [
+            [
+              "c5",
+              "eq",
+              "6-2"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 2733,
+    "question": "How many points did the opponents with a 6-2 record against the Spartans score?",
+    "table_id": "1-22860990-3",
+    "page_title": "2008–09 Michigan State Spartans women's basketball team",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          5,
+          0,
+          "6-2"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

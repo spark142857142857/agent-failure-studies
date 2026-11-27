@@ -1,0 +1,170 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many termini are there that have \"east west\" listed in their direction section, \"none\" listed in their junction section, and have a route name of \"sh 202\"?\nColumns: c0 = Route Name (text), c1 = Direction (text), c2 = Termini (text), c3 = Junctions (text), c4 = Length (text), c5 = Population Area (text), c6 = Remarks (text)\nCurrent table (JSON rows):\n[\"SH 2\", \"South North\", \"Laredo, Texas La Salle County\", \"none\", \"miles (km)\", \"Laredo Webb\", \"Replaced by US 81\"]\n[\"SH 4\", \"South North\", \"Zapata County Dimmit County\", \"none\", \"miles (km)\", \"Laredo Webb\", \"Replaced by US 83\"]\n[\"US 81\", \"South North\", \"Laredo, Texas La Salle County\", \"none\", \"miles (km)\", \"Laredo Webb\", \"Replaced by I-35\"]\n[\"US 83 Bus.\", \"South North\", \"Gateway to the Americas Int'l Bridge I-35\", \"I-35 US 83\", \"miles (km)\", \"Laredo\", \"Replaced by BSI-35\"]\n[\"SH 96\", \"East West\", \"Duval County Laredo\", \"none\", \"miles (km)\", \"Las Lomas Laredo\", \"Replaced by US 59\"]\n[\"SH 202\", \"East West\", \"Duval County Laredo\", \"none\", \"miles (km)\", \"Las Lomas Laredo\", \"Replaced by US 96\"]\n[\"LP 420\", \"South North\", \"Gateway to the Americas Int'l Bridge I-35\", \"I-35 US 83\", \"miles (km)\", \"Laredo\", \"Replaced by US 83 Bus.\"]\n[\"FM 863\", \"East West\", \"Duval County US 83\", \"US 83\", \"miles (km)\", \"None\", \"Replaced by SH 44\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Route Name",
+            "Direction",
+            "Termini",
+            "Junctions",
+            "Length",
+            "Population Area",
+            "Remarks"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "SH 2",
+              "South North",
+              "Laredo, Texas La Salle County",
+              "none",
+              "miles (km)",
+              "Laredo Webb",
+              "Replaced by US 81"
+            ],
+            [
+              "SH 4",
+              "South North",
+              "Zapata County Dimmit County",
+              "none",
+              "miles (km)",
+              "Laredo Webb",
+              "Replaced by US 83"
+            ],
+            [
+              "US 81",
+              "South North",
+              "Laredo, Texas La Salle County",
+              "none",
+              "miles (km)",
+              "Laredo Webb",
+              "Replaced by I-35"
+            ],
+            [
+              "US 83 Bus.",
+              "South North",
+              "Gateway to the Americas Int'l Bridge I-35",
+              "I-35 US 83",
+              "miles (km)",
+              "Laredo",
+              "Replaced by BSI-35"
+            ],
+            [
+              "SH 96",
+              "East West",
+              "Duval County Laredo",
+              "none",
+              "miles (km)",
+              "Las Lomas Laredo",
+              "Replaced by US 59"
+            ],
+            [
+              "SH 202",
+              "East West",
+              "Duval County Laredo",
+              "none",
+              "miles (km)",
+              "Las Lomas Laredo",
+              "Replaced by US 96"
+            ],
+            [
+              "LP 420",
+              "South North",
+              "Gateway to the Americas Int'l Bridge I-35",
+              "I-35 US 83",
+              "miles (km)",
+              "Laredo",
+              "Replaced by US 83 Bus."
+            ],
+            [
+              "FM 863",
+              "East West",
+              "Duval County US 83",
+              "US 83",
+              "miles (km)",
+              "None",
+              "Replaced by SH 44"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "count",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "East West"
+            ],
+            [
+              "c3",
+              "eq",
+              "none"
+            ],
+            [
+              "c0",
+              "eq",
+              "SH 202"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 117,
+    "question": "How many termini are there that have \"east west\" listed in their direction section, \"none\" listed in their junction section, and have a route name of \"sh 202\"?",
+    "table_id": "1-11336756-6",
+    "page_title": "List of highways in Webb County, Texas",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          1,
+          0,
+          "East West"
+        ],
+        [
+          3,
+          0,
+          "none"
+        ],
+        [
+          0,
+          0,
+          "SH 202"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

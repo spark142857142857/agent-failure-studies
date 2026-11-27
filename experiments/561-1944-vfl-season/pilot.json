@@ -1,0 +1,132 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What's the average crowd size when the Home team is melbourne?\nColumns: c0 = Home team (text), c1 = Home team score (text), c2 = Away team (text), c3 = Away team score (text), c4 = Venue (text), c5 = Crowd (real), c6 = Date (text)\nCurrent table (JSON rows):\n[\"Hawthorn\", \"12.12 (84)\", \"North Melbourne\", \"15.19 (109)\", \"Glenferrie Oval\", 5000.0, \"26 August 1944\"]\n[\"Footscray\", \"5.14 (44)\", \"Richmond\", \"9.15 (69)\", \"Western Oval\", 26500.0, \"26 August 1944\"]\n[\"Essendon\", \"28.21 (189)\", \"St Kilda\", \"12.11 (83)\", \"Windy Hill\", 8000.0, \"26 August 1944\"]\n[\"Carlton\", \"23.28 (166)\", \"Geelong\", \"8.12 (60)\", \"Princes Park\", 7000.0, \"26 August 1944\"]\n[\"South Melbourne\", \"8.13 (61)\", \"Fitzroy\", \"17.14 (116)\", \"Junction Oval\", 16000.0, \"26 August 1944\"]\n[\"Melbourne\", \"11.17 (83)\", \"Collingwood\", \"15.12 (102)\", \"Punt Road Oval\", 8000.0, \"26 August 1944\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Home team",
+            "Home team score",
+            "Away team",
+            "Away team score",
+            "Venue",
+            "Crowd",
+            "Date"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Hawthorn",
+              "12.12 (84)",
+              "North Melbourne",
+              "15.19 (109)",
+              "Glenferrie Oval",
+              5000.0,
+              "26 August 1944"
+            ],
+            [
+              "Footscray",
+              "5.14 (44)",
+              "Richmond",
+              "9.15 (69)",
+              "Western Oval",
+              26500.0,
+              "26 August 1944"
+            ],
+            [
+              "Essendon",
+              "28.21 (189)",
+              "St Kilda",
+              "12.11 (83)",
+              "Windy Hill",
+              8000.0,
+              "26 August 1944"
+            ],
+            [
+              "Carlton",
+              "23.28 (166)",
+              "Geelong",
+              "8.12 (60)",
+              "Princes Park",
+              7000.0,
+              "26 August 1944"
+            ],
+            [
+              "South Melbourne",
+              "8.13 (61)",
+              "Fitzroy",
+              "17.14 (116)",
+              "Junction Oval",
+              16000.0,
+              "26 August 1944"
+            ],
+            [
+              "Melbourne",
+              "11.17 (83)",
+              "Collingwood",
+              "15.12 (102)",
+              "Punt Road Oval",
+              8000.0,
+              "26 August 1944"
+            ]
+          ]
+        },
+        "results": [
+          [
+            8000.0
+          ],
+          [
+            16000.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c0",
+              "eq",
+              "melbourne"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6312,
+    "question": "What's the average crowd size when the Home team is melbourne?",
+    "table_id": "2-10809142-17",
+    "page_title": "1944 VFL season",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          0,
+          0,
+          "melbourne"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

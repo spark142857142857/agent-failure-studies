@@ -1,0 +1,127 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the Catalog when the format is ed remaster cd, and a Label of village records, and a Date of march 13, 2002?\nColumns: c0 = Region (text), c1 = Date (text), c2 = Label (text), c3 = Format (text), c4 = Catalog (text)\nCurrent table (JSON rows):\n[\"Japan\", \"May 21, 1993\", \"Alfa Records\", \"CD\", \"ALCA-487\"]\n[\"Japan\", \"June 29, 1994\", \"Alfa Records\", \"CD\", \"ALCA-9016\"]\n[\"Japan\", \"February 20, 2002\", \"Village Records\", \"ed remaster CD\", \"VRCL-2216\"]\n[\"Japan\", \"March 13, 2002\", \"Village Records\", \"ed remaster CD\", \"VRCL-2236\"]\n[\"Japan\", \"May 27, 2009\", \"Sony Music Direct\", \"ed remaster CD\", \"MHCL-20018\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Region",
+            "Date",
+            "Label",
+            "Format",
+            "Catalog"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Japan",
+              "May 21, 1993",
+              "Alfa Records",
+              "CD",
+              "ALCA-487"
+            ],
+            [
+              "Japan",
+              "June 29, 1994",
+              "Alfa Records",
+              "CD",
+              "ALCA-9016"
+            ],
+            [
+              "Japan",
+              "February 20, 2002",
+              "Village Records",
+              "ed remaster CD",
+              "VRCL-2216"
+            ],
+            [
+              "Japan",
+              "March 13, 2002",
+              "Village Records",
+              "ed remaster CD",
+              "VRCL-2236"
+            ],
+            [
+              "Japan",
+              "May 27, 2009",
+              "Sony Music Direct",
+              "ed remaster CD",
+              "MHCL-20018"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "VRCL-2236"
+          ],
+          []
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "none",
+          "where": [
+            [
+              "c3",
+              "eq",
+              "ed remaster cd"
+            ],
+            [
+              "c2",
+              "eq",
+              "village records"
+            ],
+            [
+              "c1",
+              "eq",
+              "march 13, 2002"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 7689,
+    "question": "What is the Catalog when the format is ed remaster cd, and a Label of village records, and a Date of march 13, 2002?",
+    "table_id": "2-15755111-2",
+    "page_title": "Dramatic (album)",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          3,
+          0,
+          "ed remaster cd"
+        ],
+        [
+          2,
+          0,
+          "village records"
+        ],
+        [
+          1,
+          0,
+          "march 13, 2002"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

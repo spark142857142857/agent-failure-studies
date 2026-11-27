@@ -1,0 +1,144 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: what is the least amount of cattle head\nColumns: c0 = Province (text), c1 = Number of Dairy Farms (real), c2 = Number of Dairy Cows (real), c3 = Production (hectolitres) (real), c4 = Dairy Cows per Farm (real), c5 = Production (hectolitres) per Farm (real)\nCurrent table (JSON rows):\n[\"British Columbia\", 512.0, 70500.0, 6766330.0, 138.0, 13215.0]\n[\"Alberta\", 592.0, 90000.0, 6603623.0, 152.0, 11155.0]\n[\"Saskatchewan\", 182.0, 30000.0, 2304452.0, 165.0, 12662.0]\n[\"Manitoba\", 344.0, 44500.0, 3213844.0, 129.0, 9343.0]\n[\"Ontario\", 4137.0, 322000.0, 25385472.0, 78.0, 6136.0]\n[\"Quebec\", 6281.0, 366000.0, 28958369.0, 58.0, 4610.0]\n[\"New Brunswick\", 219.0, 18700.0, 1335831.0, 85.0, 6100.0]\n[\"Nova Scotia\", 245.0, 22500.0, 1700045.0, 92.0, 6939.0]\n[\"Prince Edward Island\", 200.0, 13000.0, 1005675.0, 65.0, 5028.0]\n[\"Newfoundland & Labrador\", 34.0, 5900.0, 476783.0, 174.0, 14023.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Province",
+            "Number of Dairy Farms",
+            "Number of Dairy Cows",
+            "Production (hectolitres)",
+            "Dairy Cows per Farm",
+            "Production (hectolitres) per Farm"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "British Columbia",
+              512.0,
+              70500.0,
+              6766330.0,
+              138.0,
+              13215.0
+            ],
+            [
+              "Alberta",
+              592.0,
+              90000.0,
+              6603623.0,
+              152.0,
+              11155.0
+            ],
+            [
+              "Saskatchewan",
+              182.0,
+              30000.0,
+              2304452.0,
+              165.0,
+              12662.0
+            ],
+            [
+              "Manitoba",
+              344.0,
+              44500.0,
+              3213844.0,
+              129.0,
+              9343.0
+            ],
+            [
+              "Ontario",
+              4137.0,
+              322000.0,
+              25385472.0,
+              78.0,
+              6136.0
+            ],
+            [
+              "Quebec",
+              6281.0,
+              366000.0,
+              28958369.0,
+              58.0,
+              4610.0
+            ],
+            [
+              "New Brunswick",
+              219.0,
+              18700.0,
+              1335831.0,
+              85.0,
+              6100.0
+            ],
+            [
+              "Nova Scotia",
+              245.0,
+              22500.0,
+              1700045.0,
+              92.0,
+              6939.0
+            ],
+            [
+              "Prince Edward Island",
+              200.0,
+              13000.0,
+              1005675.0,
+              65.0,
+              5028.0
+            ],
+            [
+              "Newfoundland & Labrador",
+              34.0,
+              5900.0,
+              476783.0,
+              174.0,
+              14023.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            5900.0
+          ],
+          [
+            5900.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "min",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 4170,
+    "question": "what is the least amount of cattle head",
+    "table_id": "1-29012710-1",
+    "page_title": "Dairy farming in Canada",
+    "source_sql": {
+      "sel": 2,
+      "conds": [],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

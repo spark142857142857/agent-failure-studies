@@ -1,0 +1,208 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What's the total long for more than 24 loss, a gain over 273, and an avg/g of 207.8?\nColumns: c0 = Name (text), c1 = GP-GS (text), c2 = Gain (real), c3 = Loss (real), c4 = Long (real), c5 = Avg/G (real)\nCurrent table (JSON rows):\n[\"Curtis Brinkley\", \"8-8\", 416.0, 45.0, 29.0, 46.4]\n[\"Doug Hogue\", \"9-4\", 275.0, 24.0, 20.0, 27.9]\n[\"Paul Chiara\", \"12-0\", 97.0, 2.0, 22.0, 7.9]\n[\"Jeremy Sellers\", \"12-0\", 50.0, 1.0, 9.0, 4.1]\n[\"Max Suter\", \"12-1\", 42.0, 4.0, 12.0, 3.2]\n[\"Derrell Smith\", \"12-0\", 28.0, 6.0, 8.0, 1.8]\n[\"Taj Smith\", \"12-12\", 16.0, 0.0, 7.0, 1.3]\n[\"Tony Fiammetta\", \"11-8\", 8.0, 0.0, 4.0, 0.7]\n[\"John Barker\", \"12-0\", 3.0, 0.0, 3.0, 0.2]\n[\"Cameron Dantley\", \"8-1\", 12.0, 35.0, 6.0, -2.9]\n[\"TEAM\", \"9-0\", 0.0, 38.0, 0.0, -4.2]\n[\"Andrew Robinson\", \"11-11\", 273.0, 312.0, 18.0, -3.5]\n[\"Total\", \"12\", 1220.0, 467.0, 29.0, 62.8]\n[\"Opponents\", \"12\", 2687.0, 193.0, 75.0, 207.8]",
+      "expected": {
+        "table": {
+          "header": [
+            "Name",
+            "GP-GS",
+            "Gain",
+            "Loss",
+            "Long",
+            "Avg/G"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Curtis Brinkley",
+              "8-8",
+              416.0,
+              45.0,
+              29.0,
+              46.4
+            ],
+            [
+              "Doug Hogue",
+              "9-4",
+              275.0,
+              24.0,
+              20.0,
+              27.9
+            ],
+            [
+              "Paul Chiara",
+              "12-0",
+              97.0,
+              2.0,
+              22.0,
+              7.9
+            ],
+            [
+              "Jeremy Sellers",
+              "12-0",
+              50.0,
+              1.0,
+              9.0,
+              4.1
+            ],
+            [
+              "Max Suter",
+              "12-1",
+              42.0,
+              4.0,
+              12.0,
+              3.2
+            ],
+            [
+              "Derrell Smith",
+              "12-0",
+              28.0,
+              6.0,
+              8.0,
+              1.8
+            ],
+            [
+              "Taj Smith",
+              "12-12",
+              16.0,
+              0.0,
+              7.0,
+              1.3
+            ],
+            [
+              "Tony Fiammetta",
+              "11-8",
+              8.0,
+              0.0,
+              4.0,
+              0.7
+            ],
+            [
+              "John Barker",
+              "12-0",
+              3.0,
+              0.0,
+              3.0,
+              0.2
+            ],
+            [
+              "Cameron Dantley",
+              "8-1",
+              12.0,
+              35.0,
+              6.0,
+              -2.9
+            ],
+            [
+              "TEAM",
+              "9-0",
+              0.0,
+              38.0,
+              0.0,
+              -4.2
+            ],
+            [
+              "Andrew Robinson",
+              "11-11",
+              273.0,
+              312.0,
+              18.0,
+              -3.5
+            ],
+            [
+              "Total",
+              "12",
+              1220.0,
+              467.0,
+              29.0,
+              62.8
+            ],
+            [
+              "Opponents",
+              "12",
+              2687.0,
+              193.0,
+              75.0,
+              207.8
+            ]
+          ]
+        },
+        "results": [
+          [
+            75.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c3",
+              "gt",
+              24
+            ],
+            [
+              "c2",
+              "gt",
+              273
+            ],
+            [
+              "c5",
+              "eq",
+              207.8
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 12242,
+    "question": "What's the total long for more than 24 loss, a gain over 273, and an avg/g of 207.8?",
+    "table_id": "2-18064020-18",
+    "page_title": "2007 Syracuse Orange football team",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          3,
+          1,
+          24
+        ],
+        [
+          2,
+          1,
+          273
+        ],
+        [
+          5,
+          0,
+          207.8
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

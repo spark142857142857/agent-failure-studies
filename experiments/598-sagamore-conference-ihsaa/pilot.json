@@ -1,0 +1,150 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the enrollment of the school whose mascot is hot dogs?\nColumns: c0 = School (text), c1 = Location (text), c2 = Mascot (text), c3 = Enrollment (real), c4 = IHSAA Class (text), c5 = County (text), c6 = Year Joined (real)\nCurrent table (JSON rows):\n[\"Crawfordsville\", \"Crawfordsville\", \"Athenians\", 726.0, \"AAA\", \"54 Montgomery\", 1967.0]\n[\"Danville\", \"Danville\", \"Warriors\", 811.0, \"AAAA\", \"32 Hendricks\", 1999.0]\n[\"Frankfort\", \"Frankfort\", \"Hot Dogs\", 1006.0, \"AAAA\", \"12 Clinton\", 1967.0]\n[\"Lebanon\", \"Lebanon\", \"Tigers\", 1043.0, \"AAAA\", \"06 Boone\", 1967.0]\n[\"North Montgomery\", \"Linden\", \"Chargers\", 684.0, \"AAA\", \"54 Montgomery\", 1974.0]\n[\"South Montgomery\", \"Crafordsville\", \"Mounties\", 625.0, \"AAA\", \"54 Montgomery\", 1985.0]\n[\"Tri-West\", \"Lizton\", \"Bruins\", 604.0, \"AAA\", \"32 Hendricks\", 1999.0]\n[\"Western Boone\", \"Thorntown\", \"Stars\", 902.0, \"AAA\", \"06 Boone\", 1983.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "School",
+            "Location",
+            "Mascot",
+            "Enrollment",
+            "IHSAA Class",
+            "County",
+            "Year Joined"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              "Crawfordsville",
+              "Crawfordsville",
+              "Athenians",
+              726.0,
+              "AAA",
+              "54 Montgomery",
+              1967.0
+            ],
+            [
+              "Danville",
+              "Danville",
+              "Warriors",
+              811.0,
+              "AAAA",
+              "32 Hendricks",
+              1999.0
+            ],
+            [
+              "Frankfort",
+              "Frankfort",
+              "Hot Dogs",
+              1006.0,
+              "AAAA",
+              "12 Clinton",
+              1967.0
+            ],
+            [
+              "Lebanon",
+              "Lebanon",
+              "Tigers",
+              1043.0,
+              "AAAA",
+              "06 Boone",
+              1967.0
+            ],
+            [
+              "North Montgomery",
+              "Linden",
+              "Chargers",
+              684.0,
+              "AAA",
+              "54 Montgomery",
+              1974.0
+            ],
+            [
+              "South Montgomery",
+              "Crafordsville",
+              "Mounties",
+              625.0,
+              "AAA",
+              "54 Montgomery",
+              1985.0
+            ],
+            [
+              "Tri-West",
+              "Lizton",
+              "Bruins",
+              604.0,
+              "AAA",
+              "32 Hendricks",
+              1999.0
+            ],
+            [
+              "Western Boone",
+              "Thorntown",
+              "Stars",
+              902.0,
+              "AAA",
+              "06 Boone",
+              1983.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1006.0
+          ],
+          [
+            2086.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "hot dogs"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 13479,
+    "question": "What is the enrollment of the school whose mascot is hot dogs?",
+    "table_id": "2-18926196-1",
+    "page_title": "Sagamore Conference (IHSAA)",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          2,
+          0,
+          "hot dogs"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

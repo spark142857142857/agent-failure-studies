@@ -1,0 +1,255 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the total number of Built, when Floors is less than 22, when Rank is less than 8, and when Name is White, Mediacityuk?\nColumns: c0 = Rank (real), c1 = Name (text), c2 = Built (real), c3 = Height (text), c4 = Floors (real)\nCurrent table (JSON rows):\n[1.0, \"Blue, MediaCityUK\", 2010.0, \"90 metres (300ft)\", 18.0]\n[2.0, \"TheHeart, MediaCityUK\", 2010.0, \"82 metres (268ft)\", 22.0]\n[3.0, \"North Tower\", 1966.0, \"80 metres (262ft)\", 25.0]\n[4.0, \"Briar Hill Court\", 1970.0, \"75 metres (246ft)\", 25.0]\n[5.0, \"NumberOne, MediaCityUK\", 2010.0, \"74 metres (241ft)\", 22.0]\n[6.0, \"White, MediaCityUK\", 2010.0, \"68 metres (223ft)\", 15.0]\n[7.0, \"Millennium Tower\", 2008.0, \"67 metres (220ft)\", 21.0]\n[8.0, \"Sovereign Point\", 2005.0, \"66 metres (217ft)\", 20.0]\n[9.0, \"Churchill Court\", 1970.0, \"66 metres (217ft)\", 23.0]\n[9.0, \"Fitzwarren Court\", 1970.0, \"66 metres (217ft)\", 23.0]\n[9.0, \"Bronte Court\", 1970.0, \"66 metres (217ft)\", 23.0]\n[9.0, \"Spruce Court\", 1969.0, \"66 metres (217ft)\", 23.0]\n[9.0, \"Thorn Court\", 1969.0, \"66 metres (217ft)\", 23.0]\n[14.0, \"City Lofts\", 2007.0, \"61 metres (200ft)\", 21.0]\n[15.0, \"The Edge (B)\", 2005.0, \"60 metres (197ft)\", 18.0]\n[15.0, \"The Edge (C)\", 2005.0, \"60 metres (197ft)\", 18.0]\n[15.0, \"Charter House\", 1970.0, \"60 metres (197ft)\", 20.0]\n[15.0, \"5 Exchange Quay\", 1997.0, \"60 metres (197ft)\", 20.0]\n[19.0, \"Orange, MediaCityUK\", 2010.0, \"58 metres (190ft)\", 9.0]\n[20.0, \"NV Building 1\", 2004.0, \"55 metres (180ft)\", 18.0]\n[20.0, \"NV Building 2\", 2005.0, \"55 metres (180ft)\", 18.0]\n[20.0, \"NV Building 3\", 2005.0, \"55 metres (180ft)\", 18.0]\n[20.0, \"Peel House\", 1976.0, \"55 metres (180ft)\", 16.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Name",
+            "Built",
+            "Height",
+            "Floors"
+          ],
+          "types": [
+            "real",
+            "text",
+            "real",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Blue, MediaCityUK",
+              2010.0,
+              "90 metres (300ft)",
+              18.0
+            ],
+            [
+              2.0,
+              "TheHeart, MediaCityUK",
+              2010.0,
+              "82 metres (268ft)",
+              22.0
+            ],
+            [
+              3.0,
+              "North Tower",
+              1966.0,
+              "80 metres (262ft)",
+              25.0
+            ],
+            [
+              4.0,
+              "Briar Hill Court",
+              1970.0,
+              "75 metres (246ft)",
+              25.0
+            ],
+            [
+              5.0,
+              "NumberOne, MediaCityUK",
+              2010.0,
+              "74 metres (241ft)",
+              22.0
+            ],
+            [
+              6.0,
+              "White, MediaCityUK",
+              2010.0,
+              "68 metres (223ft)",
+              15.0
+            ],
+            [
+              7.0,
+              "Millennium Tower",
+              2008.0,
+              "67 metres (220ft)",
+              21.0
+            ],
+            [
+              8.0,
+              "Sovereign Point",
+              2005.0,
+              "66 metres (217ft)",
+              20.0
+            ],
+            [
+              9.0,
+              "Churchill Court",
+              1970.0,
+              "66 metres (217ft)",
+              23.0
+            ],
+            [
+              9.0,
+              "Fitzwarren Court",
+              1970.0,
+              "66 metres (217ft)",
+              23.0
+            ],
+            [
+              9.0,
+              "Bronte Court",
+              1970.0,
+              "66 metres (217ft)",
+              23.0
+            ],
+            [
+              9.0,
+              "Spruce Court",
+              1969.0,
+              "66 metres (217ft)",
+              23.0
+            ],
+            [
+              9.0,
+              "Thorn Court",
+              1969.0,
+              "66 metres (217ft)",
+              23.0
+            ],
+            [
+              14.0,
+              "City Lofts",
+              2007.0,
+              "61 metres (200ft)",
+              21.0
+            ],
+            [
+              15.0,
+              "The Edge (B)",
+              2005.0,
+              "60 metres (197ft)",
+              18.0
+            ],
+            [
+              15.0,
+              "The Edge (C)",
+              2005.0,
+              "60 metres (197ft)",
+              18.0
+            ],
+            [
+              15.0,
+              "Charter House",
+              1970.0,
+              "60 metres (197ft)",
+              20.0
+            ],
+            [
+              15.0,
+              "5 Exchange Quay",
+              1997.0,
+              "60 metres (197ft)",
+              20.0
+            ],
+            [
+              19.0,
+              "Orange, MediaCityUK",
+              2010.0,
+              "58 metres (190ft)",
+              9.0
+            ],
+            [
+              20.0,
+              "NV Building 1",
+              2004.0,
+              "55 metres (180ft)",
+              18.0
+            ],
+            [
+              20.0,
+              "NV Building 2",
+              2005.0,
+              "55 metres (180ft)",
+              18.0
+            ],
+            [
+              20.0,
+              "NV Building 3",
+              2005.0,
+              "55 metres (180ft)",
+              18.0
+            ],
+            [
+              20.0,
+              "Peel House",
+              1976.0,
+              "55 metres (180ft)",
+              16.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "count",
+          "where": [
+            [
+              "c4",
+              "lt",
+              22
+            ],
+            [
+              "c0",
+              "lt",
+              8
+            ],
+            [
+              "c1",
+              "eq",
+              "white, mediacityuk"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 3861,
+    "question": "What is the total number of Built, when Floors is less than 22, when Rank is less than 8, and when Name is White, Mediacityuk?",
+    "table_id": "2-15947425-1",
+    "page_title": "List of tallest buildings and structures in Salford",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          4,
+          2,
+          22
+        ],
+        [
+          0,
+          2,
+          8
+        ],
+        [
+          1,
+          0,
+          "white, mediacityuk"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

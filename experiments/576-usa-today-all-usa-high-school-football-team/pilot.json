@@ -1,0 +1,169 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What college has a position of defensive line and Grant high school?\nColumns: c0 = Player (text), c1 = Position (text), c2 = School (text), c3 = Hometown (text), c4 = College (text)\nCurrent table (JSON rows):\n[\"Jadeveon Clowney\", \"Defensive line\", \"South Pointe High School\", \"Rock Hill, South Carolina\", \"South Carolina\"]\n[\"Tim Jernigan\", \"Defensive line\", \"Columbia High School\", \"Lake City, Florida\", \"Florida State\"]\n[\"Anthony Johnson\", \"Defensive line\", \"O. Perry Walker High School\", \"New Orleans, Louisiana\", \"LSU\"]\n[\"Viliami Moala\", \"Defensive line\", \"Grant High School\", \"Sacramento, California\", \"California\"]\n[\"Ray Drew\", \"Defensive line\", \"Thomas County Central High School\", \"Thomasville, Georgia\", \"Georgia\"]\n[\"Curtis Grant\", \"Linebacker\", \"Hermitage High School\", \"Richmond, Virginia\", \"Ohio State\"]\n[\"James Wilder, Jr.\", \"Linebacker\", \"Plant High School\", \"Tampa, Florida\", \"Florida State\"]\n[\"Stephone Anthony\", \"Linebacker\", \"Anson High School\", \"Wadesboro, North Carolina\", \"Clemson\"]\n[\"Tony Steward\", \"Linebacker\", \"Pedro Menendez High School\", \"St. Augustine, Florida\", \"Clemson\"]\n[\"De'Anthony Thomas\", \"Defensive back\", \"Crenshaw High School\", \"Los Angeles, California\", \"Oregon\"]\n[\"Ha'Sean Clinton-Dix\", \"Defensive back\", \"Dr. Phillips High School\", \"Orlando, Florida\", \"Alabama\"]\n[\"Jordan Phillips\", \"Athlete\", \"Circle High School\", \"Towanda, Kansas\", \"Oklahoma\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Player",
+            "Position",
+            "School",
+            "Hometown",
+            "College"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Jadeveon Clowney",
+              "Defensive line",
+              "South Pointe High School",
+              "Rock Hill, South Carolina",
+              "South Carolina"
+            ],
+            [
+              "Tim Jernigan",
+              "Defensive line",
+              "Columbia High School",
+              "Lake City, Florida",
+              "Florida State"
+            ],
+            [
+              "Anthony Johnson",
+              "Defensive line",
+              "O. Perry Walker High School",
+              "New Orleans, Louisiana",
+              "LSU"
+            ],
+            [
+              "Viliami Moala",
+              "Defensive line",
+              "Grant High School",
+              "Sacramento, California",
+              "California"
+            ],
+            [
+              "Ray Drew",
+              "Defensive line",
+              "Thomas County Central High School",
+              "Thomasville, Georgia",
+              "Georgia"
+            ],
+            [
+              "Curtis Grant",
+              "Linebacker",
+              "Hermitage High School",
+              "Richmond, Virginia",
+              "Ohio State"
+            ],
+            [
+              "James Wilder, Jr.",
+              "Linebacker",
+              "Plant High School",
+              "Tampa, Florida",
+              "Florida State"
+            ],
+            [
+              "Stephone Anthony",
+              "Linebacker",
+              "Anson High School",
+              "Wadesboro, North Carolina",
+              "Clemson"
+            ],
+            [
+              "Tony Steward",
+              "Linebacker",
+              "Pedro Menendez High School",
+              "St. Augustine, Florida",
+              "Clemson"
+            ],
+            [
+              "De'Anthony Thomas",
+              "Defensive back",
+              "Crenshaw High School",
+              "Los Angeles, California",
+              "Oregon"
+            ],
+            [
+              "Ha'Sean Clinton-Dix",
+              "Defensive back",
+              "Dr. Phillips High School",
+              "Orlando, Florida",
+              "Alabama"
+            ],
+            [
+              "Jordan Phillips",
+              "Athlete",
+              "Circle High School",
+              "Towanda, Kansas",
+              "Oklahoma"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "California"
+          ],
+          [
+            "Ohio State",
+            "Ohio State"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "none",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "defensive line"
+            ],
+            [
+              "c2",
+              "eq",
+              "grant high school"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6083,
+    "question": "What college has a position of defensive line and Grant high school?",
+    "table_id": "2-11677691-2",
+    "page_title": "USA Today All-USA high school football team",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          1,
+          0,
+          "defensive line"
+        ],
+        [
+          2,
+          0,
+          "grant high school"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

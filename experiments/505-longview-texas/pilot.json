@@ -1,0 +1,336 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Frequency (MHz) that has a Type of primary, and a Call letters of ktbb-fm has what total number?\nColumns: c0 = Frequency (MHz) (real), c1 = Call letters (text), c2 = Licensed location (text), c3 = Type (text), c4 = Format (text)\nCurrent table (JSON rows):\n[88.7, \"KZLO\", \"Kilgore\", \"Translator of K-LOVE\", \"Contemporary Christian\"]\n[89.5, \"KVNE\", \"Tyler\", \"Primary\", \"Christian radio\"]\n[89.9, \"KDAQ\", \"Shreveport\", \"Primary\", \"NPR , Classical, Jazz\"]\n[90.3, \"KBJS\", \"Jacksonville\", \"Primary\", \"Christian talk\"]\n[90.7, \"KTAA\", \"Big Sandy\", \"Translator of KCCV-FM\", \"Christian talk\"]\n[91.3, \"KGLY\", \"Tyler\", \"Primary\", \"Traditional Christian\"]\n[91.9, \"KHCJ\", \"Jefferson\", \"Translator of KHCB-FM\", \"Christian radio\"]\n[92.1, \"KTBB-FM\", \"Tyler\", \"Primary\", \"Talk radio\"]\n[92.3, \"KCUL-FM\", \"Marshall\", \"Translator of KOYE\", \"Regional Mexican\"]\n[93.1, \"KTYL-FM\", \"Tyler\", \"Primary\", \"Hot Adult Contemporary\"]\n[93.7, \"KXKS-FM\", \"Shreveport\", \"Primary\", \"Country\"]\n[94.5, \"KRUF\", \"Shreveport\", \"Primary\", \"Top 40\"]\n[95.3, \"KFRO-FM\", \"Gilmer\", \"Translator of KLJT\", \"Top 40\"]\n[96.1, \"KKTX-FM\", \"Kilgore\", \"Primary\", \"Album-oriented rock\"]\n[96.5, \"KVKI-FM\", \"Shreveport\", \"Primary\", \"Adult Contemporary\"]\n[98.1, \"KTAL-FM\", \"Texarkana/Shreveport\", \"Primary\", \"Classic rock\"]\n[98.9, \"KTUX\", \"Carthage/Shreveport\", \"Primary\", \"Album-oriented rock\"]\n[99.3, \"KAPW\", \"White Oak\", \"Primary (?)\", \"Talk radio\"]\n[100.3, \"KZQX-FM\", \"Tatum\", \"Primary\", \"Adult Standards, jazz\"]\n[100.7, \"KPXI\", \"Overton\", \"Primary\", \"Country\"]\n[101.1, \"KRMD-FM\", \"Oil City\", \"Primary\", \"Country\"]\n[101.5, \"KNUE\", \"Tyler\", \"Primary\", \"Country\"]\n[101.9, \"K270AW\", \"Longview\", \"Translator of KXAL-LP\", \"Light Classical, Jazz\"]\n[102.3, \"KLJT\", \"Jacksonville\", \"Primary\", \"Top 40\"]\n[102.7, \"KBLZ\", \"Winona\", \"Primary\", \"Rhythmic contemporary\"]\n[103.1, \"KMPA\", \"Pittsburg\", \"Primary\", \"Spanish Contemporary\"]\n[103.9, \"KMHT-FM\", \"Marshall\", \"Primary\", \"Country /Sports\"]\n[104.1, \"KKUS\", \"Tyler\", \"Primary\", \"Classic Country\"]\n[104.3, \"KGAS-FM\", \"Carthage\", \"Primary\", \"Country\"]\n[104.5, \"KJTX\", \"Jefferson\", \"Primary\", \"Gospel\"]\n[104.7, \"KXAL-LP\", \"Chalk Hill\", \"Primary, Low Power\", \"Light Classical, Jazz\"]\n[105.3, \"K287AJ\", \"Kilgore\", \"Translator of KXAL-LP\", \"Light Classical, Jazz\"]\n[105.7, \"KYKX\", \"Longview\", \"Primary\", \"Country\"]\n[106.5, \"KOOI\", \"Jacksonville\", \"Primary\", \"Adult Contemporary\"]\n[106.9, \"KAZE\", \"Ore City\", \"Translator of KBLZ\", \"Rhythmic contemporary\"]\n[107.3, \"KISX\", \"Whitehouse\", \"Primary\", \"Urban adult contemporary\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Frequency (MHz)",
+            "Call letters",
+            "Licensed location",
+            "Type",
+            "Format"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              88.7,
+              "KZLO",
+              "Kilgore",
+              "Translator of K-LOVE",
+              "Contemporary Christian"
+            ],
+            [
+              89.5,
+              "KVNE",
+              "Tyler",
+              "Primary",
+              "Christian radio"
+            ],
+            [
+              89.9,
+              "KDAQ",
+              "Shreveport",
+              "Primary",
+              "NPR , Classical, Jazz"
+            ],
+            [
+              90.3,
+              "KBJS",
+              "Jacksonville",
+              "Primary",
+              "Christian talk"
+            ],
+            [
+              90.7,
+              "KTAA",
+              "Big Sandy",
+              "Translator of KCCV-FM",
+              "Christian talk"
+            ],
+            [
+              91.3,
+              "KGLY",
+              "Tyler",
+              "Primary",
+              "Traditional Christian"
+            ],
+            [
+              91.9,
+              "KHCJ",
+              "Jefferson",
+              "Translator of KHCB-FM",
+              "Christian radio"
+            ],
+            [
+              92.1,
+              "KTBB-FM",
+              "Tyler",
+              "Primary",
+              "Talk radio"
+            ],
+            [
+              92.3,
+              "KCUL-FM",
+              "Marshall",
+              "Translator of KOYE",
+              "Regional Mexican"
+            ],
+            [
+              93.1,
+              "KTYL-FM",
+              "Tyler",
+              "Primary",
+              "Hot Adult Contemporary"
+            ],
+            [
+              93.7,
+              "KXKS-FM",
+              "Shreveport",
+              "Primary",
+              "Country"
+            ],
+            [
+              94.5,
+              "KRUF",
+              "Shreveport",
+              "Primary",
+              "Top 40"
+            ],
+            [
+              95.3,
+              "KFRO-FM",
+              "Gilmer",
+              "Translator of KLJT",
+              "Top 40"
+            ],
+            [
+              96.1,
+              "KKTX-FM",
+              "Kilgore",
+              "Primary",
+              "Album-oriented rock"
+            ],
+            [
+              96.5,
+              "KVKI-FM",
+              "Shreveport",
+              "Primary",
+              "Adult Contemporary"
+            ],
+            [
+              98.1,
+              "KTAL-FM",
+              "Texarkana/Shreveport",
+              "Primary",
+              "Classic rock"
+            ],
+            [
+              98.9,
+              "KTUX",
+              "Carthage/Shreveport",
+              "Primary",
+              "Album-oriented rock"
+            ],
+            [
+              99.3,
+              "KAPW",
+              "White Oak",
+              "Primary (?)",
+              "Talk radio"
+            ],
+            [
+              100.3,
+              "KZQX-FM",
+              "Tatum",
+              "Primary",
+              "Adult Standards, jazz"
+            ],
+            [
+              100.7,
+              "KPXI",
+              "Overton",
+              "Primary",
+              "Country"
+            ],
+            [
+              101.1,
+              "KRMD-FM",
+              "Oil City",
+              "Primary",
+              "Country"
+            ],
+            [
+              101.5,
+              "KNUE",
+              "Tyler",
+              "Primary",
+              "Country"
+            ],
+            [
+              101.9,
+              "K270AW",
+              "Longview",
+              "Translator of KXAL-LP",
+              "Light Classical, Jazz"
+            ],
+            [
+              102.3,
+              "KLJT",
+              "Jacksonville",
+              "Primary",
+              "Top 40"
+            ],
+            [
+              102.7,
+              "KBLZ",
+              "Winona",
+              "Primary",
+              "Rhythmic contemporary"
+            ],
+            [
+              103.1,
+              "KMPA",
+              "Pittsburg",
+              "Primary",
+              "Spanish Contemporary"
+            ],
+            [
+              103.9,
+              "KMHT-FM",
+              "Marshall",
+              "Primary",
+              "Country /Sports"
+            ],
+            [
+              104.1,
+              "KKUS",
+              "Tyler",
+              "Primary",
+              "Classic Country"
+            ],
+            [
+              104.3,
+              "KGAS-FM",
+              "Carthage",
+              "Primary",
+              "Country"
+            ],
+            [
+              104.5,
+              "KJTX",
+              "Jefferson",
+              "Primary",
+              "Gospel"
+            ],
+            [
+              104.7,
+              "KXAL-LP",
+              "Chalk Hill",
+              "Primary, Low Power",
+              "Light Classical, Jazz"
+            ],
+            [
+              105.3,
+              "K287AJ",
+              "Kilgore",
+              "Translator of KXAL-LP",
+              "Light Classical, Jazz"
+            ],
+            [
+              105.7,
+              "KYKX",
+              "Longview",
+              "Primary",
+              "Country"
+            ],
+            [
+              106.5,
+              "KOOI",
+              "Jacksonville",
+              "Primary",
+              "Adult Contemporary"
+            ],
+            [
+              106.9,
+              "KAZE",
+              "Ore City",
+              "Translator of KBLZ",
+              "Rhythmic contemporary"
+            ],
+            [
+              107.3,
+              "KISX",
+              "Whitehouse",
+              "Primary",
+              "Urban adult contemporary"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "count",
+          "where": [
+            [
+              "c3",
+              "eq",
+              "primary"
+            ],
+            [
+              "c1",
+              "eq",
+              "ktbb-fm"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 5642,
+    "question": "Frequency (MHz) that has a Type of primary, and a Call letters of ktbb-fm has what total number?",
+    "table_id": "2-151199-6",
+    "page_title": "Longview, Texas",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          3,
+          0,
+          "primary"
+        ],
+        [
+          1,
+          0,
+          "ktbb-fm"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

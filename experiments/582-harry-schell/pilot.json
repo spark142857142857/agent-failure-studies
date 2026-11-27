@@ -1,0 +1,224 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What year did Ecurie Bleue score more than 0 points?\nColumns: c0 = Year (real), c1 = Entrant (text), c2 = Chassis (text), c3 = Engine (text), c4 = Pts. (real)\nCurrent table (JSON rows):\n[1950.0, \"Horschell Racing Corporation\", \"Cooper T12\", \"JAP V-twin\", 0.0]\n[1950.0, \"Ecurie Bleue\", \"Talbot-Lago T26C\", \"Talbot L6\", 0.0]\n[1951.0, \"Enrico Platé\", \"Maserati 4CLT/48\", \"Maserati L4 C\", 0.0]\n[1952.0, \"Enrico Platé\", \"Maserati 4CLT/50\", \"Platé L4\", 0.0]\n[1953.0, \"Equipe Gordini\", \"Gordini T16\", \"Gordini L6\", 0.0]\n[1954.0, \"Harry Schell\", \"Maserati A6GCM\", \"Maserati L6\", 0.0]\n[1954.0, \"Harry Schell\", \"Maserati 250F\", \"Maserati L6\", 0.0]\n[1954.0, \"Officine Alfieri Maserati\", \"Maserati 250F\", \"Maserati L6\", 0.0]\n[1955.0, \"Officine Alfieri Maserati\", \"Maserati 250F\", \"Maserati L6\", 0.0]\n[1955.0, \"Scuderia Ferrari\", \"Ferrari 555\", \"Ferrari L4\", 0.0]\n[1955.0, \"Vandervell Products Ltd.\", \"Vanwall\", \"Vanwall L4\", 0.0]\n[1956.0, \"Vandervell Products Ltd.\", \"Vanwall\", \"Vanwall L4\", 3.0]\n[1956.0, \"Scuderia Centro Sud\", \"Maserati 250F\", \"Maserati L6\", 3.0]\n[1957.0, \"Scuderia Centro Sud\", \"Maserati 250F\", \"Maserati L6\", 10.0]\n[1957.0, \"Officine Alfieri Maserati\", \"Maserati 250F\", \"Maserati L6\", 10.0]\n[1958.0, \"Joakim Bonnier Racing Team\", \"Maserati 250F\", \"Maserati L6\", 14.0]\n[1958.0, \"Owen Racing Organisation\", \"BRM P25\", \"BRM L4\", 14.0]\n[1959.0, \"Owen Racing Organisation\", \"BRM P25\", \"BRM L4\", 5.0]\n[1959.0, \"Ecurie Bleue\", \"Cooper T51\", \"Climax L4\", 5.0]\n[1960.0, \"Ecurie Bleue\", \"Cooper T51\", \"Climax L4\", 0.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Entrant",
+            "Chassis",
+            "Engine",
+            "Pts."
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              1950.0,
+              "Horschell Racing Corporation",
+              "Cooper T12",
+              "JAP V-twin",
+              0.0
+            ],
+            [
+              1950.0,
+              "Ecurie Bleue",
+              "Talbot-Lago T26C",
+              "Talbot L6",
+              0.0
+            ],
+            [
+              1951.0,
+              "Enrico Platé",
+              "Maserati 4CLT/48",
+              "Maserati L4 C",
+              0.0
+            ],
+            [
+              1952.0,
+              "Enrico Platé",
+              "Maserati 4CLT/50",
+              "Platé L4",
+              0.0
+            ],
+            [
+              1953.0,
+              "Equipe Gordini",
+              "Gordini T16",
+              "Gordini L6",
+              0.0
+            ],
+            [
+              1954.0,
+              "Harry Schell",
+              "Maserati A6GCM",
+              "Maserati L6",
+              0.0
+            ],
+            [
+              1954.0,
+              "Harry Schell",
+              "Maserati 250F",
+              "Maserati L6",
+              0.0
+            ],
+            [
+              1954.0,
+              "Officine Alfieri Maserati",
+              "Maserati 250F",
+              "Maserati L6",
+              0.0
+            ],
+            [
+              1955.0,
+              "Officine Alfieri Maserati",
+              "Maserati 250F",
+              "Maserati L6",
+              0.0
+            ],
+            [
+              1955.0,
+              "Scuderia Ferrari",
+              "Ferrari 555",
+              "Ferrari L4",
+              0.0
+            ],
+            [
+              1955.0,
+              "Vandervell Products Ltd.",
+              "Vanwall",
+              "Vanwall L4",
+              0.0
+            ],
+            [
+              1956.0,
+              "Vandervell Products Ltd.",
+              "Vanwall",
+              "Vanwall L4",
+              3.0
+            ],
+            [
+              1956.0,
+              "Scuderia Centro Sud",
+              "Maserati 250F",
+              "Maserati L6",
+              3.0
+            ],
+            [
+              1957.0,
+              "Scuderia Centro Sud",
+              "Maserati 250F",
+              "Maserati L6",
+              10.0
+            ],
+            [
+              1957.0,
+              "Officine Alfieri Maserati",
+              "Maserati 250F",
+              "Maserati L6",
+              10.0
+            ],
+            [
+              1958.0,
+              "Joakim Bonnier Racing Team",
+              "Maserati 250F",
+              "Maserati L6",
+              14.0
+            ],
+            [
+              1958.0,
+              "Owen Racing Organisation",
+              "BRM P25",
+              "BRM L4",
+              14.0
+            ],
+            [
+              1959.0,
+              "Owen Racing Organisation",
+              "BRM P25",
+              "BRM L4",
+              5.0
+            ],
+            [
+              1959.0,
+              "Ecurie Bleue",
+              "Cooper T51",
+              "Climax L4",
+              5.0
+            ],
+            [
+              1960.0,
+              "Ecurie Bleue",
+              "Cooper T51",
+              "Climax L4",
+              0.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1959.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c4",
+              "gt",
+              0
+            ],
+            [
+              "c1",
+              "eq",
+              "ecurie bleue"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 15840,
+    "question": "What year did Ecurie Bleue score more than 0 points?",
+    "table_id": "2-1226457-1",
+    "page_title": "Harry Schell",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          4,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          "ecurie bleue"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

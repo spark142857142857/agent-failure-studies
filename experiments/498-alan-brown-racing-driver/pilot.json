@@ -1,0 +1,109 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many years had more than 0 points?\nColumns: c0 = Year (real), c1 = Entrant (text), c2 = Chassis (text), c3 = Engine (text), c4 = Points (real)\nCurrent table (JSON rows):\n[1952.0, \"Ecurie Richmond\", \"Cooper T20\", \"Bristol Straight-6\", 2.0]\n[1953.0, \"Cooper Car Company\", \"Cooper T20\", \"Bristol Straight-6\", 0.0]\n[1953.0, \"RJ Chase\", \"Cooper T23\", \"Bristol Straight-6\", 0.0]\n[1953.0, \"Equipe Anglaise\", \"Cooper T23\", \"Bristol Straight-6\", 0.0]\n[1954.0, \"Equipe Anglaise\", \"Cooper T23\", \"Bristol Straight-6\", 0.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Entrant",
+            "Chassis",
+            "Engine",
+            "Points"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              1952.0,
+              "Ecurie Richmond",
+              "Cooper T20",
+              "Bristol Straight-6",
+              2.0
+            ],
+            [
+              1953.0,
+              "Cooper Car Company",
+              "Cooper T20",
+              "Bristol Straight-6",
+              0.0
+            ],
+            [
+              1953.0,
+              "RJ Chase",
+              "Cooper T23",
+              "Bristol Straight-6",
+              0.0
+            ],
+            [
+              1953.0,
+              "Equipe Anglaise",
+              "Cooper T23",
+              "Bristol Straight-6",
+              0.0
+            ],
+            [
+              1954.0,
+              "Equipe Anglaise",
+              "Cooper T23",
+              "Bristol Straight-6",
+              0.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1952.0
+          ],
+          [
+            3906.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c4",
+              "gt",
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 8010,
+    "question": "How many years had more than 0 points?",
+    "table_id": "2-1226970-1",
+    "page_title": "Alan Brown (racing driver)",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          4,
+          1,
+          0
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

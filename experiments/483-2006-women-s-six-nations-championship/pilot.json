@@ -1,0 +1,234 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Can you tell me the average Points that has a Pts/game larger than 4, and the Nation of england, and the Games smaller than 5?\nColumns: c0 = Name (text), c1 = Nation (text), c2 = Points (real), c3 = Games (real), c4 = Pts/game (real)\nCurrent table (JSON rows):\n[\"Estelle Sartini\", \"France\", 33.0, 5.0, 6.6]\n[\"Karen Andrew\", \"England\", 31.0, 5.0, 6.2]\n[\"Non Evans\", \"Wales\", 29.0, 5.0, 5.8]\n[\"Nicola Crawford\", \"England\", 25.0, 5.0, 5.0]\n[\"Susan Day\", \"England\", 20.0, 5.0, 4.0]\n[\"Helen Clayton\", \"England\", 20.0, 5.0, 4.0]\n[\"Daniella Waterman\", \"England\", 20.0, 5.0, 4.0]\n[\"Lucie Elodie\", \"France\", 20.0, 5.0, 4.0]\n[\"Paula Chalmers\", \"Scotland\", 18.0, 5.0, 3.6]\n[\"Michaela Staniford\", \"England\", 15.0, 5.0, 3.0]\n[\"Shelley Rae\", \"England\", 12.0, 4.0, 3.0]\n[\"Georgia Stevens\", \"England\", 10.0, 5.0, 2.0]\n[\"Delphine Plantet\", \"France\", 10.0, 5.0, 2.0]\n[\"Joy Neville\", \"Ireland\", 10.0, 5.0, 2.0]\n[\"Ines Etxeguibel\", \"Spain\", 10.0, 5.0, 2.0]\n[\"Amy Turner\", \"England\", 10.0, 2.0, 5.0]\n[\"Fanny Horta\", \"France\", 10.0, 6.0, 1.67]\n[\"Rachel Poolman\", \"Wales\", 10.0, 5.0, 2.0]\n[\"Sara Jane Belton\", \"Ireland\", 7.0, 5.0, 1.4]\n[\"Philippa Tuttiett\", \"France\", 6.0, 1.0, 6.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Name",
+            "Nation",
+            "Points",
+            "Games",
+            "Pts/game"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Estelle Sartini",
+              "France",
+              33.0,
+              5.0,
+              6.6
+            ],
+            [
+              "Karen Andrew",
+              "England",
+              31.0,
+              5.0,
+              6.2
+            ],
+            [
+              "Non Evans",
+              "Wales",
+              29.0,
+              5.0,
+              5.8
+            ],
+            [
+              "Nicola Crawford",
+              "England",
+              25.0,
+              5.0,
+              5.0
+            ],
+            [
+              "Susan Day",
+              "England",
+              20.0,
+              5.0,
+              4.0
+            ],
+            [
+              "Helen Clayton",
+              "England",
+              20.0,
+              5.0,
+              4.0
+            ],
+            [
+              "Daniella Waterman",
+              "England",
+              20.0,
+              5.0,
+              4.0
+            ],
+            [
+              "Lucie Elodie",
+              "France",
+              20.0,
+              5.0,
+              4.0
+            ],
+            [
+              "Paula Chalmers",
+              "Scotland",
+              18.0,
+              5.0,
+              3.6
+            ],
+            [
+              "Michaela Staniford",
+              "England",
+              15.0,
+              5.0,
+              3.0
+            ],
+            [
+              "Shelley Rae",
+              "England",
+              12.0,
+              4.0,
+              3.0
+            ],
+            [
+              "Georgia Stevens",
+              "England",
+              10.0,
+              5.0,
+              2.0
+            ],
+            [
+              "Delphine Plantet",
+              "France",
+              10.0,
+              5.0,
+              2.0
+            ],
+            [
+              "Joy Neville",
+              "Ireland",
+              10.0,
+              5.0,
+              2.0
+            ],
+            [
+              "Ines Etxeguibel",
+              "Spain",
+              10.0,
+              5.0,
+              2.0
+            ],
+            [
+              "Amy Turner",
+              "England",
+              10.0,
+              2.0,
+              5.0
+            ],
+            [
+              "Fanny Horta",
+              "France",
+              10.0,
+              6.0,
+              1.67
+            ],
+            [
+              "Rachel Poolman",
+              "Wales",
+              10.0,
+              5.0,
+              2.0
+            ],
+            [
+              "Sara Jane Belton",
+              "Ireland",
+              7.0,
+              5.0,
+              1.4
+            ],
+            [
+              "Philippa Tuttiett",
+              "France",
+              6.0,
+              1.0,
+              6.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            10.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c4",
+              "gt",
+              4
+            ],
+            [
+              "c1",
+              "eq",
+              "england"
+            ],
+            [
+              "c3",
+              "lt",
+              5
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 6414,
+    "question": "Can you tell me the average Points that has a Pts/game larger than 4, and the Nation of england, and the Games smaller than 5?",
+    "table_id": "2-12005739-2",
+    "page_title": "2006 Women's Six Nations Championship",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          4,
+          1,
+          4
+        ],
+        [
+          1,
+          0,
+          "england"
+        ],
+        [
+          3,
+          2,
+          5
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

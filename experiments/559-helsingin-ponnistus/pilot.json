@@ -1,0 +1,203 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which Season has a Level of tier 4, and a Position of 11th?\nColumns: c0 = Season (real), c1 = Level (text), c2 = Division (text), c3 = Administration (text), c4 = Position (text)\nCurrent table (JSON rows):\n[1994.0, \"Tier 2\", \"Ykkönen (First Division)\", \"Finnish FA (Suomen Pallolitto)\", \"1st\"]\n[1995.0, \"Tier 1\", \"Veikkausliiga (Premier League)\", \"Finnish FA (Suomen Pallolitto)\", \"14th\"]\n[1996.0, \"Tier 2\", \"Ykkönen (First Division)\", \"Finnish FA (Suomen Pallolitto)\", \"7th\"]\n[1997.0, \"Tier 2\", \"Ykkönen (First Division)\", \"Finnish FA (Suomen Pallolitto)\", \"10th\"]\n[1998.0, \"Tier 3\", \"Kakkonen (Second Division)\", \"Finnish FA (Suomen Pallolitto)\", \"8th\"]\n[1999.0, \"Tier 3\", \"Kakkonen (Second Division)\", \"Finnish FA (Suomen Pallolitto)\", \"9th\"]\n[2000.0, \"Tier 3\", \"Kakkonen (Second Division)\", \"Finnish FA (Suomen Pallolitto)\", \"4th\"]\n[2001.0, \"Tier 3\", \"Kakkonen (Second Division)\", \"Finnish FA (Suomen Pallolitto)\", \"2nd\"]\n[2002.0, \"Tier 3\", \"Kakkonen (Second Division)\", \"Finnish FA (Suomen Pallolitto)\", \"11th\"]\n[2003.0, \"Tier 4\", \"Kolmonen (Third Division)\", \"Helsinki & Uusimaa (SPL Helsinki)\", \"3rd\"]\n[2004.0, \"Tier 4\", \"Kolmonen (Third Division)\", \"Helsinki & Uusimaa (SPL Uusimaa)\", \"1st\"]\n[2005.0, \"Tier 3\", \"Kakkonen (Second Division)\", \"Finnish FA (Suomen Pallolitto)\", \"10th\"]\n[2006.0, \"Tier 3\", \"Kakkonen (Second Division)\", \"Finnish FA (Suomen Pallolitto)\", \"14th\"]\n[2007.0, \"Tier 4\", \"Kolmonen (Third Division)\", \"Helsinki & Uusimaa (SPL Uusimaa)\", \"6th\"]\n[2008.0, \"Tier 4\", \"Kolmonen (Third Division)\", \"Helsinki & Uusimaa (SPL Uusimaa)\", \"3rd\"]\n[2009.0, \"Tier 4\", \"Kolmonen (Third Division)\", \"Helsinki & Uusimaa (SPL Uusimaa)\", \"4th\"]\n[2010.0, \"Tier 4\", \"Kolmonen (Third Division)\", \"Helsinki & Uusimaa (SPL Helsinki)\", \"11th\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Season",
+            "Level",
+            "Division",
+            "Administration",
+            "Position"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1994.0,
+              "Tier 2",
+              "Ykkönen (First Division)",
+              "Finnish FA (Suomen Pallolitto)",
+              "1st"
+            ],
+            [
+              1995.0,
+              "Tier 1",
+              "Veikkausliiga (Premier League)",
+              "Finnish FA (Suomen Pallolitto)",
+              "14th"
+            ],
+            [
+              1996.0,
+              "Tier 2",
+              "Ykkönen (First Division)",
+              "Finnish FA (Suomen Pallolitto)",
+              "7th"
+            ],
+            [
+              1997.0,
+              "Tier 2",
+              "Ykkönen (First Division)",
+              "Finnish FA (Suomen Pallolitto)",
+              "10th"
+            ],
+            [
+              1998.0,
+              "Tier 3",
+              "Kakkonen (Second Division)",
+              "Finnish FA (Suomen Pallolitto)",
+              "8th"
+            ],
+            [
+              1999.0,
+              "Tier 3",
+              "Kakkonen (Second Division)",
+              "Finnish FA (Suomen Pallolitto)",
+              "9th"
+            ],
+            [
+              2000.0,
+              "Tier 3",
+              "Kakkonen (Second Division)",
+              "Finnish FA (Suomen Pallolitto)",
+              "4th"
+            ],
+            [
+              2001.0,
+              "Tier 3",
+              "Kakkonen (Second Division)",
+              "Finnish FA (Suomen Pallolitto)",
+              "2nd"
+            ],
+            [
+              2002.0,
+              "Tier 3",
+              "Kakkonen (Second Division)",
+              "Finnish FA (Suomen Pallolitto)",
+              "11th"
+            ],
+            [
+              2003.0,
+              "Tier 4",
+              "Kolmonen (Third Division)",
+              "Helsinki & Uusimaa (SPL Helsinki)",
+              "3rd"
+            ],
+            [
+              2004.0,
+              "Tier 4",
+              "Kolmonen (Third Division)",
+              "Helsinki & Uusimaa (SPL Uusimaa)",
+              "1st"
+            ],
+            [
+              2005.0,
+              "Tier 3",
+              "Kakkonen (Second Division)",
+              "Finnish FA (Suomen Pallolitto)",
+              "10th"
+            ],
+            [
+              2006.0,
+              "Tier 3",
+              "Kakkonen (Second Division)",
+              "Finnish FA (Suomen Pallolitto)",
+              "14th"
+            ],
+            [
+              2007.0,
+              "Tier 4",
+              "Kolmonen (Third Division)",
+              "Helsinki & Uusimaa (SPL Uusimaa)",
+              "6th"
+            ],
+            [
+              2008.0,
+              "Tier 4",
+              "Kolmonen (Third Division)",
+              "Helsinki & Uusimaa (SPL Uusimaa)",
+              "3rd"
+            ],
+            [
+              2009.0,
+              "Tier 4",
+              "Kolmonen (Third Division)",
+              "Helsinki & Uusimaa (SPL Uusimaa)",
+              "4th"
+            ],
+            [
+              2010.0,
+              "Tier 4",
+              "Kolmonen (Third Division)",
+              "Helsinki & Uusimaa (SPL Helsinki)",
+              "11th"
+            ]
+          ]
+        },
+        "results": [
+          [
+            2010.0
+          ],
+          [
+            2006.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "tier 4"
+            ],
+            [
+              "c4",
+              "eq",
+              "11th"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 5763,
+    "question": "Which Season has a Level of tier 4, and a Position of 11th?",
+    "table_id": "2-15020951-1",
+    "page_title": "Helsingin Ponnistus",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          1,
+          0,
+          "tier 4"
+        ],
+        [
+          4,
+          0,
+          "11th"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

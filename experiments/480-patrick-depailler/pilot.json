@@ -1,0 +1,164 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What year did Elf Team Tyrrell have 39 points and a Tyrrell 007 Chassis?\nColumns: c0 = Year (real), c1 = Entrant (text), c2 = Chassis (text), c3 = Engine (text), c4 = Points (text)\nCurrent table (JSON rows):\n[1972.0, \"Elf Team Tyrrell\", \"Tyrrell 004\", \"Ford V8\", \"0\"]\n[1974.0, \"Elf Team Tyrrell\", \"Tyrrell 005 / 006\", \"Ford V8\", \"14\"]\n[1974.0, \"Elf Team Tyrrell\", \"Tyrrell 007\", \"Ford V8\", \"14\"]\n[1975.0, \"Elf Team Tyrrell\", \"Tyrrell 007\", \"Ford V8\", \"12\"]\n[1976.0, \"Elf Team Tyrrell\", \"Tyrrell 007\", \"Ford V8\", \"39\"]\n[1976.0, \"Elf Team Tyrrell\", \"Tyrrell P34\", \"Ford V8\", \"39\"]\n[1977.0, \"Elf Team Tyrrell\", \"Tyrrell P34B\", \"Ford V8\", \"20\"]\n[1978.0, \"Elf Team Tyrrell\", \"Tyrrell 008\", \"Ford V8\", \"34\"]\n[1979.0, \"Ligier Gitanes\", \"Ligier JS11\", \"Ford V8\", \"20 (22)\"]\n[1980.0, \"Marlboro Team Alfa Romeo\", \"Alfa Romeo 179\", \"Alfa Romeo V12\", \"0\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Entrant",
+            "Chassis",
+            "Engine",
+            "Points"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1972.0,
+              "Elf Team Tyrrell",
+              "Tyrrell 004",
+              "Ford V8",
+              "0"
+            ],
+            [
+              1974.0,
+              "Elf Team Tyrrell",
+              "Tyrrell 005 / 006",
+              "Ford V8",
+              "14"
+            ],
+            [
+              1974.0,
+              "Elf Team Tyrrell",
+              "Tyrrell 007",
+              "Ford V8",
+              "14"
+            ],
+            [
+              1975.0,
+              "Elf Team Tyrrell",
+              "Tyrrell 007",
+              "Ford V8",
+              "12"
+            ],
+            [
+              1976.0,
+              "Elf Team Tyrrell",
+              "Tyrrell 007",
+              "Ford V8",
+              "39"
+            ],
+            [
+              1976.0,
+              "Elf Team Tyrrell",
+              "Tyrrell P34",
+              "Ford V8",
+              "39"
+            ],
+            [
+              1977.0,
+              "Elf Team Tyrrell",
+              "Tyrrell P34B",
+              "Ford V8",
+              "20"
+            ],
+            [
+              1978.0,
+              "Elf Team Tyrrell",
+              "Tyrrell 008",
+              "Ford V8",
+              "34"
+            ],
+            [
+              1979.0,
+              "Ligier Gitanes",
+              "Ligier JS11",
+              "Ford V8",
+              "20 (22)"
+            ],
+            [
+              1980.0,
+              "Marlboro Team Alfa Romeo",
+              "Alfa Romeo 179",
+              "Alfa Romeo V12",
+              "0"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1976.0
+          ],
+          [
+            7892.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "elf team tyrrell"
+            ],
+            [
+              "c4",
+              "eq",
+              "39"
+            ],
+            [
+              "c2",
+              "eq",
+              "tyrrell 007"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 15877,
+    "question": "What year did Elf Team Tyrrell have 39 points and a Tyrrell 007 Chassis?",
+    "table_id": "2-1226335-1",
+    "page_title": "Patrick Depailler",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          1,
+          0,
+          "elf team tyrrell"
+        ],
+        [
+          4,
+          0,
+          "39"
+        ],
+        [
+          2,
+          0,
+          "tyrrell 007"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

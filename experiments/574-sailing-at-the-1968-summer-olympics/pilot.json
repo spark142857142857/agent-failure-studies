@@ -1,0 +1,136 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the lowest value for Olympics, when Sailors is greater than 1, when First OG is after 1948, and when Class is \"Flying Dutchman\"?\nColumns: c0 = Class (text), c1 = Type (text), c2 = Sailors (real), c3 = Trapeze (real), c4 = First OG (real), c5 = Olympics so far (real)\nCurrent table (JSON rows):\n[\"Finn\", \"Dinghy\", 1.0, 0.0, 1952.0, 5.0]\n[\"Flying Dutchman\", \"Dinghy\", 2.0, 1.0, 1960.0, 3.0]\n[\"Star\", \"Keelboat\", 2.0, 0.0, 1932.0, 8.0]\n[\"Dragon\", \"Keelboat\", 3.0, 0.0, 1948.0, 6.0]\n[\"5.5 Metre\", \"Keelboat\", 3.0, 0.0, 1952.0, 5.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Class",
+            "Type",
+            "Sailors",
+            "Trapeze",
+            "First OG",
+            "Olympics so far"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Finn",
+              "Dinghy",
+              1.0,
+              0.0,
+              1952.0,
+              5.0
+            ],
+            [
+              "Flying Dutchman",
+              "Dinghy",
+              2.0,
+              1.0,
+              1960.0,
+              3.0
+            ],
+            [
+              "Star",
+              "Keelboat",
+              2.0,
+              0.0,
+              1932.0,
+              8.0
+            ],
+            [
+              "Dragon",
+              "Keelboat",
+              3.0,
+              0.0,
+              1948.0,
+              6.0
+            ],
+            [
+              "5.5 Metre",
+              "Keelboat",
+              3.0,
+              0.0,
+              1952.0,
+              5.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            3.0
+          ],
+          [
+            3.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "min",
+          "where": [
+            [
+              "c2",
+              "gt",
+              1
+            ],
+            [
+              "c4",
+              "gt",
+              1948
+            ],
+            [
+              "c0",
+              "eq",
+              "flying dutchman"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 12932,
+    "question": "What is the lowest value for Olympics, when Sailors is greater than 1, when First OG is after 1948, and when Class is \"Flying Dutchman\"?",
+    "table_id": "2-1806946-2",
+    "page_title": "Sailing at the 1968 Summer Olympics",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          4,
+          1,
+          1948
+        ],
+        [
+          0,
+          0,
+          "flying dutchman"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

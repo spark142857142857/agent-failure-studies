@@ -1,0 +1,180 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which year did park tudor school join IHSAA class AA?\nColumns: c0 = School (text), c1 = Location (text), c2 = Mascot (text), c3 = Enrollment 12-13 (real), c4 = IHSAA Class (text), c5 = IHSAA Class Football (text), c6 = County (text), c7 = Year Joined (real), c8 = Previous Conference (text)\nCurrent table (JSON rows):\n[\"Beech Grove\", \"Beech Grove\", \"Hornets\", 819.0, \"AAA\", \"AAA\", \"49 Marion\", 2005.0, \"Mid-State\"]\n[\"Cardinal Ritter\", \"Indianapolis\", \"Raiders\", 532.0, \"AA\", \"AA\", \"49 Marion\", 2005.0, \"Independents\"]\n[\"Lapel *\", \"Lapel\", \"Bulldogs\", 439.0, \"AA\", \"A\", \"48 Madison\", 2009.0, \"White River\"]\n[\"Lutheran\", \"Indianapolis\", \"Saints\", 212.0, \"A\", \"A\", \"49 Marion\", 2009.0, \"Independents\"]\n[\"Park Tudor\", \"Indianapolis\", \"Panthers\", 423.0, \"AA\", \"AA\", \"49 Marion\", 2005.0, \"independent\"]\n[\"Scecina Memorial\", \"Indianapolis\", \"Crusaders\", 340.0, \"AA\", \"A\", \"49 Marion\", 2005.0, \"Rangeline\"]\n[\"Speedway\", \"Speedway\", \"Sparkplugs\", 493.0, \"AA\", \"AA\", \"49 Marion\", 2010.0, \"West Central\"]\n[\"Triton Central\", \"Fairland\", \"Tigers\", 510.0, \"AA\", \"AA\", \"73 Shelby\", 2012.0, \"Mid-Hoosier\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "School",
+            "Location",
+            "Mascot",
+            "Enrollment 12-13",
+            "IHSAA Class",
+            "IHSAA Class Football",
+            "County",
+            "Year Joined",
+            "Previous Conference"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Beech Grove",
+              "Beech Grove",
+              "Hornets",
+              819.0,
+              "AAA",
+              "AAA",
+              "49 Marion",
+              2005.0,
+              "Mid-State"
+            ],
+            [
+              "Cardinal Ritter",
+              "Indianapolis",
+              "Raiders",
+              532.0,
+              "AA",
+              "AA",
+              "49 Marion",
+              2005.0,
+              "Independents"
+            ],
+            [
+              "Lapel *",
+              "Lapel",
+              "Bulldogs",
+              439.0,
+              "AA",
+              "A",
+              "48 Madison",
+              2009.0,
+              "White River"
+            ],
+            [
+              "Lutheran",
+              "Indianapolis",
+              "Saints",
+              212.0,
+              "A",
+              "A",
+              "49 Marion",
+              2009.0,
+              "Independents"
+            ],
+            [
+              "Park Tudor",
+              "Indianapolis",
+              "Panthers",
+              423.0,
+              "AA",
+              "AA",
+              "49 Marion",
+              2005.0,
+              "independent"
+            ],
+            [
+              "Scecina Memorial",
+              "Indianapolis",
+              "Crusaders",
+              340.0,
+              "AA",
+              "A",
+              "49 Marion",
+              2005.0,
+              "Rangeline"
+            ],
+            [
+              "Speedway",
+              "Speedway",
+              "Sparkplugs",
+              493.0,
+              "AA",
+              "AA",
+              "49 Marion",
+              2010.0,
+              "West Central"
+            ],
+            [
+              "Triton Central",
+              "Fairland",
+              "Tigers",
+              510.0,
+              "AA",
+              "AA",
+              "73 Shelby",
+              2012.0,
+              "Mid-Hoosier"
+            ]
+          ]
+        },
+        "results": [
+          [
+            2005.0
+          ],
+          [
+            2009.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c7",
+          "aggregate": "none",
+          "where": [
+            [
+              "c5",
+              "eq",
+              "aa"
+            ],
+            [
+              "c0",
+              "eq",
+              "park tudor"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 14260,
+    "question": "Which year did park tudor school join IHSAA class AA?",
+    "table_id": "2-18672607-1",
+    "page_title": "Indiana Crossroads Conference",
+    "source_sql": {
+      "sel": 7,
+      "conds": [
+        [
+          5,
+          0,
+          "aa"
+        ],
+        [
+          0,
+          0,
+          "park tudor"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

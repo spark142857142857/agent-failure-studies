@@ -1,0 +1,238 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is Rider, when Grid is less than 16, when Laps is 21, when Manufacturer is Honda, and when Time is +10.583?\nColumns: c0 = Rider (text), c1 = Manufacturer (text), c2 = Laps (real), c3 = Time (text), c4 = Grid (real)\nCurrent table (JSON rows):\n[\"Valentino Rossi\", \"Yamaha\", 21.0, \"43:06.007\", 2.0]\n[\"Dani Pedrosa\", \"Honda\", 21.0, \"+4.008\", 1.0]\n[\"Andrea Dovizioso\", \"Honda\", 21.0, \"+8.536\", 6.0]\n[\"Nicky Hayden\", \"Honda\", 21.0, \"+8.858\", 4.0]\n[\"Shinya Nakano\", \"Honda\", 21.0, \"+10.583\", 15.0]\n[\"Casey Stoner\", \"Ducati\", 21.0, \"+13.640\", 7.0]\n[\"Loris Capirossi\", \"Suzuki\", 21.0, \"+15.936\", 8.0]\n[\"Colin Edwards\", \"Yamaha\", 21.0, \"+18.802\", 5.0]\n[\"Chris Vermeulen\", \"Suzuki\", 21.0, \"+23.174\", 11.0]\n[\"Randy de Puniet\", \"Honda\", 21.0, \"+25.516\", 9.0]\n[\"John Hopkins\", \"Kawasaki\", 21.0, \"+27.609\", 10.0]\n[\"Anthony West\", \"Kawasaki\", 21.0, \"+41.399\", 13.0]\n[\"Sylvain Guintoli\", \"Ducati\", 21.0, \"+45.617\", 16.0]\n[\"Alex de Angelis\", \"Honda\", 21.0, \"+49.003\", 17.0]\n[\"Toni Elias\", \"Ducati\", 21.0, \"+59.139\", 19.0]\n[\"Marco Melandri\", \"Ducati\", 21.0, \"+1:03.328\", 14.0]\n[\"Nobuatsu Aoki\", \"Suzuki\", 21.0, \"+1:48.363\", 18.0]\n[\"Jorge Lorenzo\", \"Yamaha\", 12.0, \"Accident\", 3.0]\n[\"James Toseland\", \"Yamaha\", 2.0, \"Accident\", 12.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rider",
+            "Manufacturer",
+            "Laps",
+            "Time",
+            "Grid"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              "Valentino Rossi",
+              "Yamaha",
+              21.0,
+              "43:06.007",
+              2.0
+            ],
+            [
+              "Dani Pedrosa",
+              "Honda",
+              21.0,
+              "+4.008",
+              1.0
+            ],
+            [
+              "Andrea Dovizioso",
+              "Honda",
+              21.0,
+              "+8.536",
+              6.0
+            ],
+            [
+              "Nicky Hayden",
+              "Honda",
+              21.0,
+              "+8.858",
+              4.0
+            ],
+            [
+              "Shinya Nakano",
+              "Honda",
+              21.0,
+              "+10.583",
+              15.0
+            ],
+            [
+              "Casey Stoner",
+              "Ducati",
+              21.0,
+              "+13.640",
+              7.0
+            ],
+            [
+              "Loris Capirossi",
+              "Suzuki",
+              21.0,
+              "+15.936",
+              8.0
+            ],
+            [
+              "Colin Edwards",
+              "Yamaha",
+              21.0,
+              "+18.802",
+              5.0
+            ],
+            [
+              "Chris Vermeulen",
+              "Suzuki",
+              21.0,
+              "+23.174",
+              11.0
+            ],
+            [
+              "Randy de Puniet",
+              "Honda",
+              21.0,
+              "+25.516",
+              9.0
+            ],
+            [
+              "John Hopkins",
+              "Kawasaki",
+              21.0,
+              "+27.609",
+              10.0
+            ],
+            [
+              "Anthony West",
+              "Kawasaki",
+              21.0,
+              "+41.399",
+              13.0
+            ],
+            [
+              "Sylvain Guintoli",
+              "Ducati",
+              21.0,
+              "+45.617",
+              16.0
+            ],
+            [
+              "Alex de Angelis",
+              "Honda",
+              21.0,
+              "+49.003",
+              17.0
+            ],
+            [
+              "Toni Elias",
+              "Ducati",
+              21.0,
+              "+59.139",
+              19.0
+            ],
+            [
+              "Marco Melandri",
+              "Ducati",
+              21.0,
+              "+1:03.328",
+              14.0
+            ],
+            [
+              "Nobuatsu Aoki",
+              "Suzuki",
+              21.0,
+              "+1:48.363",
+              18.0
+            ],
+            [
+              "Jorge Lorenzo",
+              "Yamaha",
+              12.0,
+              "Accident",
+              3.0
+            ],
+            [
+              "James Toseland",
+              "Yamaha",
+              2.0,
+              "Accident",
+              12.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            "Shinya Nakano"
+          ],
+          [
+            "Dani Pedrosa",
+            "Dani Pedrosa"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "none",
+          "where": [
+            [
+              "c4",
+              "lt",
+              16
+            ],
+            [
+              "c2",
+              "eq",
+              21
+            ],
+            [
+              "c1",
+              "eq",
+              "honda"
+            ],
+            [
+              "c3",
+              "eq",
+              "+10.583"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 9748,
+    "question": "What is Rider, when Grid is less than 16, when Laps is 21, when Manufacturer is Honda, and when Time is +10.583?",
+    "table_id": "2-16287116-1",
+    "page_title": "2008 Malaysian motorcycle Grand Prix",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          4,
+          2,
+          16
+        ],
+        [
+          2,
+          0,
+          21
+        ],
+        [
+          1,
+          0,
+          "honda"
+        ],
+        [
+          3,
+          0,
+          "+10.583"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

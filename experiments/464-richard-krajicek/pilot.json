@@ -1,0 +1,124 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many years was the opponent petr korda?\nColumns: c0 = Outcome (text), c1 = Year (real), c2 = Championship (text), c3 = Surface (text), c4 = Opponent (text), c5 = Score (text)\nCurrent table (JSON rows):\n[\"Runner-up\", 1996.0, \"Rome\", \"Clay\", \"Thomas Muster\", \"2–6, 4–6, 6–3, 3–6\"]\n[\"Runner-up\", 1997.0, \"Stuttgart\", \"Carpet\", \"Petr Korda\", \"6–7 (6–8) , 2–6, 4–6\"]\n[\"Runner-up\", 1998.0, \"Canada (Toronto)\", \"Hard\", \"Patrick Rafter\", \"6–7 (3–7) , 4–6\"]\n[\"Winner\", 1998.0, \"Stuttgart\", \"Carpet\", \"Yevgeny Kafelnikov\", \"6–4, 6–3, 6–3\"]\n[\"Winner\", 1999.0, \"Key Biscayne\", \"Hard\", \"Sébastien Grosjean\", \"4–6, 6–1, 6–2, 7–5\"]\n[\"Runner-up\", 1999.0, \"Stuttgart\", \"Carpet\", \"Thomas Enqvist\", \"1–6, 4–6, 7–5, 5–7\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Outcome",
+            "Year",
+            "Championship",
+            "Surface",
+            "Opponent",
+            "Score"
+          ],
+          "types": [
+            "text",
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Runner-up",
+              1996.0,
+              "Rome",
+              "Clay",
+              "Thomas Muster",
+              "2–6, 4–6, 6–3, 3–6"
+            ],
+            [
+              "Runner-up",
+              1997.0,
+              "Stuttgart",
+              "Carpet",
+              "Petr Korda",
+              "6–7 (6–8) , 2–6, 4–6"
+            ],
+            [
+              "Runner-up",
+              1998.0,
+              "Canada (Toronto)",
+              "Hard",
+              "Patrick Rafter",
+              "6–7 (3–7) , 4–6"
+            ],
+            [
+              "Winner",
+              1998.0,
+              "Stuttgart",
+              "Carpet",
+              "Yevgeny Kafelnikov",
+              "6–4, 6–3, 6–3"
+            ],
+            [
+              "Winner",
+              1999.0,
+              "Key Biscayne",
+              "Hard",
+              "Sébastien Grosjean",
+              "4–6, 6–1, 6–2, 7–5"
+            ],
+            [
+              "Runner-up",
+              1999.0,
+              "Stuttgart",
+              "Carpet",
+              "Thomas Enqvist",
+              "1–6, 4–6, 7–5, 5–7"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "count",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "petr korda"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 5195,
+    "question": "How many years was the opponent petr korda?",
+    "table_id": "2-161972-2",
+    "page_title": "Richard Krajicek",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          4,
+          0,
+          "petr korda"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

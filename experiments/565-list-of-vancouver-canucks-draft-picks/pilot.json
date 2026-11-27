@@ -1,0 +1,182 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the rd number where the reg GP is 0 and the pick is 150?\nColumns: c0 = Rd # (real), c1 = Pick # (real), c2 = Player (text), c3 = Team (League) (text), c4 = Reg GP (real), c5 = Pl GP (real)\nCurrent table (JSON rows):\n[1.0, 9.0, \"Cam Neely\", \"Portland Winterhawks ( WHL )\", 171.0, 7.0]\n[2.0, 30.0, \"David Bruce\", \"Kitchener Rangers ( OHL )\", 143.0, 1.0]\n[3.0, 50.0, \"Scott Tottle\", \"Peterborough Petes ( OHL )\", 0.0, 0.0]\n[4.0, 70.0, \"Tim Lorenz\", \"Portland Winterhawks ( WHL )\", 0.0, 0.0]\n[5.0, 90.0, \"Doug Quinn\", \"Nanaimo Islanders ( WHL )\", 0.0, 0.0]\n[6.0, 110.0, \"Dave Lowry\", \"London Knights ( OHL )\", 165.0, 3.0]\n[7.0, 130.0, \"Terry Maki\", \"Brantford Alexanders ( OHL )\", 0.0, 0.0]\n[8.0, 150.0, \"John Labatt\", \"University of Minnesota ( NCAA )\", 0.0, 0.0]\n[9.0, 170.0, \"Allan Measures\", \"Calgary Wranglers ( WHL )\", 0.0, 0.0]\n[10.0, 190.0, \"Roger Grillo\", \"University of Maine ( NCAA )\", 0.0, 0.0]\n[11.0, 210.0, \"Steve Kayser\", \"University of Vermont ( NCAA )\", 0.0, 0.0]\n[12.0, 230.0, \"Jay Mazur\", \"University of Maine ( NCAA )\", 47.0, 6.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rd #",
+            "Pick #",
+            "Player",
+            "Team (League)",
+            "Reg GP",
+            "Pl GP"
+          ],
+          "types": [
+            "real",
+            "real",
+            "text",
+            "text",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              9.0,
+              "Cam Neely",
+              "Portland Winterhawks ( WHL )",
+              171.0,
+              7.0
+            ],
+            [
+              2.0,
+              30.0,
+              "David Bruce",
+              "Kitchener Rangers ( OHL )",
+              143.0,
+              1.0
+            ],
+            [
+              3.0,
+              50.0,
+              "Scott Tottle",
+              "Peterborough Petes ( OHL )",
+              0.0,
+              0.0
+            ],
+            [
+              4.0,
+              70.0,
+              "Tim Lorenz",
+              "Portland Winterhawks ( WHL )",
+              0.0,
+              0.0
+            ],
+            [
+              5.0,
+              90.0,
+              "Doug Quinn",
+              "Nanaimo Islanders ( WHL )",
+              0.0,
+              0.0
+            ],
+            [
+              6.0,
+              110.0,
+              "Dave Lowry",
+              "London Knights ( OHL )",
+              165.0,
+              3.0
+            ],
+            [
+              7.0,
+              130.0,
+              "Terry Maki",
+              "Brantford Alexanders ( OHL )",
+              0.0,
+              0.0
+            ],
+            [
+              8.0,
+              150.0,
+              "John Labatt",
+              "University of Minnesota ( NCAA )",
+              0.0,
+              0.0
+            ],
+            [
+              9.0,
+              170.0,
+              "Allan Measures",
+              "Calgary Wranglers ( WHL )",
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              190.0,
+              "Roger Grillo",
+              "University of Maine ( NCAA )",
+              0.0,
+              0.0
+            ],
+            [
+              11.0,
+              210.0,
+              "Steve Kayser",
+              "University of Vermont ( NCAA )",
+              0.0,
+              0.0
+            ],
+            [
+              12.0,
+              230.0,
+              "Jay Mazur",
+              "University of Maine ( NCAA )",
+              47.0,
+              6.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "count",
+          "where": [
+            [
+              "c4",
+              "eq",
+              0
+            ],
+            [
+              "c1",
+              "eq",
+              150
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 11383,
+    "question": "What is the rd number where the reg GP is 0 and the pick is 150?",
+    "table_id": "2-11636955-15",
+    "page_title": "List of Vancouver Canucks draft picks",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          150
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

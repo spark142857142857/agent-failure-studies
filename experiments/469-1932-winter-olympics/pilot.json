@@ -1,0 +1,166 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which Rank has a Total of 1 and a Bronze larger than 0?\nColumns: c0 = Rank (real), c1 = Nation (text), c2 = Gold (real), c3 = Silver (real), c4 = Bronze (real), c5 = Total (real)\nCurrent table (JSON rows):\n[1.0, \"United States (host nation)\", 6.0, 4.0, 2.0, 12.0]\n[2.0, \"Norway\", 3.0, 4.0, 3.0, 10.0]\n[3.0, \"Sweden\", 1.0, 2.0, 0.0, 3.0]\n[4.0, \"Canada\", 1.0, 1.0, 5.0, 7.0]\n[5.0, \"Finland\", 1.0, 1.0, 1.0, 3.0]\n[6.0, \"Austria\", 1.0, 1.0, 0.0, 2.0]\n[7.0, \"France\", 1.0, 0.0, 0.0, 1.0]\n[8.0, \"Switzerland\", 0.0, 1.0, 0.0, 1.0]\n[9.0, \"Germany\", 0.0, 0.0, 2.0, 2.0]\n[10.0, \"Hungary\", 0.0, 0.0, 1.0, 1.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Nation",
+            "Gold",
+            "Silver",
+            "Bronze",
+            "Total"
+          ],
+          "types": [
+            "real",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "United States (host nation)",
+              6.0,
+              4.0,
+              2.0,
+              12.0
+            ],
+            [
+              2.0,
+              "Norway",
+              3.0,
+              4.0,
+              3.0,
+              10.0
+            ],
+            [
+              3.0,
+              "Sweden",
+              1.0,
+              2.0,
+              0.0,
+              3.0
+            ],
+            [
+              4.0,
+              "Canada",
+              1.0,
+              1.0,
+              5.0,
+              7.0
+            ],
+            [
+              5.0,
+              "Finland",
+              1.0,
+              1.0,
+              1.0,
+              3.0
+            ],
+            [
+              6.0,
+              "Austria",
+              1.0,
+              1.0,
+              0.0,
+              2.0
+            ],
+            [
+              7.0,
+              "France",
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              8.0,
+              "Switzerland",
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ],
+            [
+              9.0,
+              "Germany",
+              0.0,
+              0.0,
+              2.0,
+              2.0
+            ],
+            [
+              10.0,
+              "Hungary",
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            10.0
+          ],
+          [
+            5.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "max",
+          "where": [
+            [
+              "c5",
+              "eq",
+              1
+            ],
+            [
+              "c4",
+              "gt",
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 7692,
+    "question": "Which Rank has a Total of 1 and a Bronze larger than 0?",
+    "table_id": "2-156359-1",
+    "page_title": "1932 Winter Olympics",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          4,
+          1,
+          0
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

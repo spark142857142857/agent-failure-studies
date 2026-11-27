@@ -1,0 +1,178 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which smallest interview number had a swimsuit stat of less than 9.322, an evening gown score of more than 9.259, and an average number of 9.321?\nColumns: c0 = State (text), c1 = Interview (real), c2 = Swimsuit (real), c3 = Evening Gown (real), c4 = Average (real)\nCurrent table (JSON rows):\n[\"Michigan\", 9.261, 9.364, 9.489, 9.371]\n[\"New Jersey\", 9.344, 9.206, 9.414, 9.321]\n[\"Alaska\", 9.111, 9.322, 9.218, 9.217]\n[\"Kentucky\", 8.981, 9.1, 9.289, 9.123]\n[\"South Carolina\", 8.848, 9.139, 9.259, 9.082]\n[\"Georgia\", 8.683, 9.325, 9.1, 9.036]\n[\"District of Columbia\", 8.577, 9.078, 9.157, 8.937]\n[\"Tennessee\", 8.739, 8.903, 9.023, 8.888]\n[\"Texas\", 8.922, 8.839, 8.869, 8.876]\n[\"Illinois\", 8.622, 8.772, 9.176, 8.856]\n[\"Mississippi\", 8.574, 8.694, 8.792, 8.686]\n[\"Ohio\", 8.481, 8.37, 8.746, 8.532]",
+      "expected": {
+        "table": {
+          "header": [
+            "State",
+            "Interview",
+            "Swimsuit",
+            "Evening Gown",
+            "Average"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Michigan",
+              9.261,
+              9.364,
+              9.489,
+              9.371
+            ],
+            [
+              "New Jersey",
+              9.344,
+              9.206,
+              9.414,
+              9.321
+            ],
+            [
+              "Alaska",
+              9.111,
+              9.322,
+              9.218,
+              9.217
+            ],
+            [
+              "Kentucky",
+              8.981,
+              9.1,
+              9.289,
+              9.123
+            ],
+            [
+              "South Carolina",
+              8.848,
+              9.139,
+              9.259,
+              9.082
+            ],
+            [
+              "Georgia",
+              8.683,
+              9.325,
+              9.1,
+              9.036
+            ],
+            [
+              "District of Columbia",
+              8.577,
+              9.078,
+              9.157,
+              8.937
+            ],
+            [
+              "Tennessee",
+              8.739,
+              8.903,
+              9.023,
+              8.888
+            ],
+            [
+              "Texas",
+              8.922,
+              8.839,
+              8.869,
+              8.876
+            ],
+            [
+              "Illinois",
+              8.622,
+              8.772,
+              9.176,
+              8.856
+            ],
+            [
+              "Mississippi",
+              8.574,
+              8.694,
+              8.792,
+              8.686
+            ],
+            [
+              "Ohio",
+              8.481,
+              8.37,
+              8.746,
+              8.532
+            ]
+          ]
+        },
+        "results": [
+          [
+            9.344
+          ],
+          [
+            8.574
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "min",
+          "where": [
+            [
+              "c2",
+              "lt",
+              9.322
+            ],
+            [
+              "c3",
+              "gt",
+              9.259
+            ],
+            [
+              "c4",
+              "eq",
+              9.321
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 11424,
+    "question": "Which smallest interview number had a swimsuit stat of less than 9.322, an evening gown score of more than 9.259, and an average number of 9.321?",
+    "table_id": "2-12063332-2",
+    "page_title": "Miss USA 1990",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          2,
+          2,
+          9.322
+        ],
+        [
+          3,
+          1,
+          9.259
+        ],
+        [
+          4,
+          0,
+          9.321
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

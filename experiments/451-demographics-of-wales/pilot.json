@@ -1,0 +1,97 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the lowest 2011 number (,000)?\nColumns: c0 = Status (text), c1 = 2001 number (,000) (real), c2 = 2001 % (text), c3 = 2011 number (,000) (real), c4 = 2011 % (text)\nCurrent table (JSON rows):\n[\"Married\", 1204.0, \"52.0\", 1167.0, \"46.6\"]\n[\"Single\", 650.0, \"28.1\", 840.0, \"33.5\"]\n[\"Divorced / legally dissolved\", 201.0, \"8.7\", 242.0, \"9.7\"]\n[\"Widowed or surviving partner\", 218.0, \"9.4\", 198.0, \"7.9\"]\n[\"Separated\", 44.0, \"1.9\", 55.0, \"2.2\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Status",
+            "2001 number (,000)",
+            "2001 %",
+            "2011 number (,000)",
+            "2011 %"
+          ],
+          "types": [
+            "text",
+            "real",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Married",
+              1204.0,
+              "52.0",
+              1167.0,
+              "46.6"
+            ],
+            [
+              "Single",
+              650.0,
+              "28.1",
+              840.0,
+              "33.5"
+            ],
+            [
+              "Divorced / legally dissolved",
+              201.0,
+              "8.7",
+              242.0,
+              "9.7"
+            ],
+            [
+              "Widowed or surviving partner",
+              218.0,
+              "9.4",
+              198.0,
+              "7.9"
+            ],
+            [
+              "Separated",
+              44.0,
+              "1.9",
+              55.0,
+              "2.2"
+            ]
+          ]
+        },
+        "results": [
+          [
+            55.0
+          ],
+          [
+            55.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "min",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 2045,
+    "question": "What is the lowest 2011 number (,000)?",
+    "table_id": "1-273617-6",
+    "page_title": "Demographics of Wales",
+    "source_sql": {
+      "sel": 3,
+      "conds": [],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

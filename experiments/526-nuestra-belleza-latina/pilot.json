@@ -1,0 +1,414 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the total number of 3rd runners-up of the country ranked lower than 12 with a 10th runner-up of 0, an 8th runner-up less than 1, and a 7th runner-up of 0?\nColumns: c0 = Rank (real), c1 = Country/Territory (text), c2 = Nuestra Belleza Latina (real), c3 = 1st runner-up (real), c4 = 2nd runner-up (real), c5 = 3rd runner-up (real), c6 = 4th runner-up (real), c7 = 5th runner-up (real), c8 = 6th runner-up (real), c9 = 7th runner-up (real), c10 = 8th runner-up (real), c11 = 9th runner-up (real), c12 = 10th runner-up (real), c13 = 11th runner-up (real), c14 = Top 18/20/24/30 (real), c15 = Total (real)\nCurrent table (JSON rows):\n[1.0, \"Mexico\", 2.0, 3.0, 0.0, 1.0, 4.0, 1.0, 2.0, 3.0, 1.0, 4.0, 3.0, 3.0, 15.0, 42.0]\n[2.0, \"Puerto Rico\", 2.0, 1.0, 3.0, 0.0, 0.0, 2.0, 3.0, 1.0, 4.0, 0.0, 2.0, 0.0, 17.0, 35.0]\n[3.0, \"El Salvador\", 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0]\n[4.0, \"Cuba\", 1.0, 0.0, 1.0, 2.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 11.0, 19.0]\n[5.0, \"Nicaragua\", 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 3.0, 6.0]\n[6.0, \"Colombia\", 0.0, 1.0, 1.0, 1.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 3.0, 9.0]\n[7.0, \"Dominican Republic\", 0.0, 1.0, 0.0, 2.0, 2.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 5.0, 14.0]\n[8.0, \"Venezuela\", 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 5.0, 9.0]\n[9.0, \"Ecuador\", 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 3.0]\n[10.0, \"Honduras\", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0]\n[11.0, \"Guatemala\", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]\n[12.0, \"Argentina\", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 2.0]\n[13.0, \"Chile\", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0]\n[14.0, \"Peru\", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0]\n[15.0, \"Panama\", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0]\n[16.0, \"Brazil\", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Country/Territory",
+            "Nuestra Belleza Latina",
+            "1st runner-up",
+            "2nd runner-up",
+            "3rd runner-up",
+            "4th runner-up",
+            "5th runner-up",
+            "6th runner-up",
+            "7th runner-up",
+            "8th runner-up",
+            "9th runner-up",
+            "10th runner-up",
+            "11th runner-up",
+            "Top 18/20/24/30",
+            "Total"
+          ],
+          "types": [
+            "real",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Mexico",
+              2.0,
+              3.0,
+              0.0,
+              1.0,
+              4.0,
+              1.0,
+              2.0,
+              3.0,
+              1.0,
+              4.0,
+              3.0,
+              3.0,
+              15.0,
+              42.0
+            ],
+            [
+              2.0,
+              "Puerto Rico",
+              2.0,
+              1.0,
+              3.0,
+              0.0,
+              0.0,
+              2.0,
+              3.0,
+              1.0,
+              4.0,
+              0.0,
+              2.0,
+              0.0,
+              17.0,
+              35.0
+            ],
+            [
+              3.0,
+              "El Salvador",
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              2.0
+            ],
+            [
+              4.0,
+              "Cuba",
+              1.0,
+              0.0,
+              1.0,
+              2.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              11.0,
+              19.0
+            ],
+            [
+              5.0,
+              "Nicaragua",
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.0,
+              0.0,
+              3.0,
+              6.0
+            ],
+            [
+              6.0,
+              "Colombia",
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              3.0,
+              9.0
+            ],
+            [
+              7.0,
+              "Dominican Republic",
+              0.0,
+              1.0,
+              0.0,
+              2.0,
+              2.0,
+              1.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              5.0,
+              14.0
+            ],
+            [
+              8.0,
+              "Venezuela",
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              5.0,
+              9.0
+            ],
+            [
+              9.0,
+              "Ecuador",
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              3.0
+            ],
+            [
+              10.0,
+              "Honduras",
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.0
+            ],
+            [
+              11.0,
+              "Guatemala",
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              12.0,
+              "Argentina",
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              2.0
+            ],
+            [
+              13.0,
+              "Chile",
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              14.0,
+              "Peru",
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              15.0,
+              "Panama",
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              16.0,
+              "Brazil",
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            4
+          ],
+          [
+            2
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "count",
+          "where": [
+            [
+              "c12",
+              "eq",
+              0
+            ],
+            [
+              "c10",
+              "lt",
+              1
+            ],
+            [
+              "c9",
+              "eq",
+              0
+            ],
+            [
+              "c0",
+              "gt",
+              12
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 3018,
+    "question": "What is the total number of 3rd runners-up of the country ranked lower than 12 with a 10th runner-up of 0, an 8th runner-up less than 1, and a 7th runner-up of 0?",
+    "table_id": "2-15054180-6",
+    "page_title": "Nuestra Belleza Latina",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          10,
+          2,
+          1
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          12
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

@@ -1,0 +1,132 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Name the population for 2002 being ada\nColumns: c0 = Urban settlement (text), c1 = Cyrillic Name (text), c2 = City / municipality (text), c3 = District (text), c4 = Population (1991) (real), c5 = Population (2002) (real), c6 = Population (2011) (real)\nCurrent table (JSON rows):\n[\"Ada\", \"Ада\", \"Ada\", \"North Banat\", 12078.0, 10547.0, 9564.0]\n[\"Čoka\", \"Чока\", \"Čoka\", \"North Banat\", 5244.0, 4707.0, 4028.0]\n[\"Kanjiža\", \"Кањижа\", \"Kanjiža\", \"North Banat\", 11541.0, 10200.0, 9871.0]\n[\"Kikinda\", \"Кикинда\", \"Kikinda\", \"North Banat\", 43051.0, 41935.0, 38065.0]\n[\"Mol\", \"Мол\", \"Ada\", \"North Banat\", 7522.0, 6786.0, 6009.0]\n[\"Novi Kneževac\", \"Нови Кнежевац\", \"Novi Kneževac\", \"North Banat\", 8062.0, 7581.0, 6960.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Urban settlement",
+            "Cyrillic Name",
+            "City / municipality",
+            "District",
+            "Population (1991)",
+            "Population (2002)",
+            "Population (2011)"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Ada",
+              "Ада",
+              "Ada",
+              "North Banat",
+              12078.0,
+              10547.0,
+              9564.0
+            ],
+            [
+              "Čoka",
+              "Чока",
+              "Čoka",
+              "North Banat",
+              5244.0,
+              4707.0,
+              4028.0
+            ],
+            [
+              "Kanjiža",
+              "Кањижа",
+              "Kanjiža",
+              "North Banat",
+              11541.0,
+              10200.0,
+              9871.0
+            ],
+            [
+              "Kikinda",
+              "Кикинда",
+              "Kikinda",
+              "North Banat",
+              43051.0,
+              41935.0,
+              38065.0
+            ],
+            [
+              "Mol",
+              "Мол",
+              "Ada",
+              "North Banat",
+              7522.0,
+              6786.0,
+              6009.0
+            ],
+            [
+              "Novi Kneževac",
+              "Нови Кнежевац",
+              "Novi Kneževac",
+              "North Banat",
+              8062.0,
+              7581.0,
+              6960.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            10547.0
+          ],
+          [
+            7581.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "min",
+          "where": [
+            [
+              "c0",
+              "eq",
+              "Ada"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 3354,
+    "question": "Name the population for 2002 being ada",
+    "table_id": "1-2562572-5",
+    "page_title": "List of cities, towns and villages in Vojvodina",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          0,
+          0,
+          "Ada"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

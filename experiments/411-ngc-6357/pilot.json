@@ -1,0 +1,152 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the smallest possible radius?\nColumns: c0 = Star (Pismis24-#) (text), c1 = Spectral type (text), c2 = Magnitude (M bol ) (text), c3 = Temperature (K) (real), c4 = Radius (R ☉ ) (real), c5 = Mass (M ☉ ) (real)\nCurrent table (JSON rows):\n[\"1NE\", \"O3.5 If *\", \"−10.0\", 42000.0, 17.0, 74.0]\n[\"1SW\", \"O4 III\", \"−9.8\", 41500.0, 16.0, 66.0]\n[\"2\", \"O5.5 V(f)\", \"−8.9\", 40000.0, 12.0, 43.0]\n[\"3\", \"O8 V\", \"−7.7\", 33400.0, 9.0, 25.0]\n[\"10\", \"O9 V\", \"−7.2\", 31500.0, 8.0, 20.0]\n[\"12\", \"B1 V\", \"−5.3\", 30000.0, 4.0, 11.0]\n[\"13\", \"O6.5 III((f))\", \"−8.6\", 35600.0, 12.0, 35.0]\n[\"15\", \"O8 V\", \"−7.8\", 33400.0, 10.0, 25.0]\n[\"16\", \"O7.5 V\", \"−9.0\", 34000.0, 16.0, 38.0]\n[\"17\", \"O3.5 III\", \"−10.1\", 42700.0, 17.0, 78.0]\n[\"18\", \"B0.5 V\", \"−6.4\", 30000.0, 6.0, 15.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Star (Pismis24-#)",
+            "Spectral type",
+            "Magnitude (M bol )",
+            "Temperature (K)",
+            "Radius (R ☉ )",
+            "Mass (M ☉ )"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "1NE",
+              "O3.5 If *",
+              "−10.0",
+              42000.0,
+              17.0,
+              74.0
+            ],
+            [
+              "1SW",
+              "O4 III",
+              "−9.8",
+              41500.0,
+              16.0,
+              66.0
+            ],
+            [
+              "2",
+              "O5.5 V(f)",
+              "−8.9",
+              40000.0,
+              12.0,
+              43.0
+            ],
+            [
+              "3",
+              "O8 V",
+              "−7.7",
+              33400.0,
+              9.0,
+              25.0
+            ],
+            [
+              "10",
+              "O9 V",
+              "−7.2",
+              31500.0,
+              8.0,
+              20.0
+            ],
+            [
+              "12",
+              "B1 V",
+              "−5.3",
+              30000.0,
+              4.0,
+              11.0
+            ],
+            [
+              "13",
+              "O6.5 III((f))",
+              "−8.6",
+              35600.0,
+              12.0,
+              35.0
+            ],
+            [
+              "15",
+              "O8 V",
+              "−7.8",
+              33400.0,
+              10.0,
+              25.0
+            ],
+            [
+              "16",
+              "O7.5 V",
+              "−9.0",
+              34000.0,
+              16.0,
+              38.0
+            ],
+            [
+              "17",
+              "O3.5 III",
+              "−10.1",
+              42700.0,
+              17.0,
+              78.0
+            ],
+            [
+              "18",
+              "B0.5 V",
+              "−6.4",
+              30000.0,
+              6.0,
+              15.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            4.0
+          ],
+          [
+            4.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "min",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 48,
+    "question": "What is the smallest possible radius?",
+    "table_id": "1-10432351-1",
+    "page_title": "NGC 6357",
+    "source_sql": {
+      "sel": 4,
+      "conds": [],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

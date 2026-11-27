@@ -1,0 +1,214 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What was the score for Nick Faldo?\nColumns: c0 = Place (text), c1 = Player (text), c2 = Country (text), c3 = Score (real), c4 = To par (text)\nCurrent table (JSON rows):\n[\"T1\", \"Peter Jacobsen\", \"United States\", 67.0, \"–5\"]\n[\"T1\", \"Bill Longmuir\", \"Scotland\", 67.0, \"–5\"]\n[\"T1\", \"Greg Norman\", \"Australia\", 67.0, \"–5\"]\n[\"4\", \"Ian Baker-Finch\", \"Australia\", 68.0, \"–4\"]\n[\"T5\", \"Seve Ballesteros\", \"Spain\", 69.0, \"–3\"]\n[\"T5\", \"Eamonn Darcy\", \"Ireland\", 69.0, \"–3\"]\n[\"T5\", \"Nick Faldo\", \"England\", 69.0, \"–3\"]\n[\"T5\", \"Jaime Gonzalez\", \"Brazil\", 69.0, \"–3\"]\n[\"T5\", \"Tom Kite\", \"United States\", 69.0, \"–3\"]\n[\"T10\", \"José Maria Cañizares\", \"Spain\", 70.0, \"–2\"]\n[\"T10\", \"Fred Couples\", \"United States\", 70.0, \"–2\"]\n[\"T10\", \"Bernard Gallacher\", \"Scotland\", 70.0, \"–2\"]\n[\"T10\", \"Jeff Hall\", \"England\", 70.0, \"–2\"]\n[\"T10\", \"Rick Hartmann\", \"United States\", 70.0, \"–2\"]\n[\"T10\", \"Mark James\", \"England\", 70.0, \"–2\"]\n[\"T10\", \"Graham Marsh\", \"Australia\", 70.0, \"–2\"]\n[\"T10\", \"Tsuneyuki Nakajima\", \"Japan\", 70.0, \"–2\"]\n[\"T10\", \"Martin Poxon\", \"England\", 70.0, \"–2\"]\n[\"T10\", \"Lee Trevino\", \"United States\", 70.0, \"–2\"]\n[\"T10\", \"Lanny Wadkins\", \"United States\", 70.0, \"–2\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Place",
+            "Player",
+            "Country",
+            "Score",
+            "To par"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "T1",
+              "Peter Jacobsen",
+              "United States",
+              67.0,
+              "–5"
+            ],
+            [
+              "T1",
+              "Bill Longmuir",
+              "Scotland",
+              67.0,
+              "–5"
+            ],
+            [
+              "T1",
+              "Greg Norman",
+              "Australia",
+              67.0,
+              "–5"
+            ],
+            [
+              "4",
+              "Ian Baker-Finch",
+              "Australia",
+              68.0,
+              "–4"
+            ],
+            [
+              "T5",
+              "Seve Ballesteros",
+              "Spain",
+              69.0,
+              "–3"
+            ],
+            [
+              "T5",
+              "Eamonn Darcy",
+              "Ireland",
+              69.0,
+              "–3"
+            ],
+            [
+              "T5",
+              "Nick Faldo",
+              "England",
+              69.0,
+              "–3"
+            ],
+            [
+              "T5",
+              "Jaime Gonzalez",
+              "Brazil",
+              69.0,
+              "–3"
+            ],
+            [
+              "T5",
+              "Tom Kite",
+              "United States",
+              69.0,
+              "–3"
+            ],
+            [
+              "T10",
+              "José Maria Cañizares",
+              "Spain",
+              70.0,
+              "–2"
+            ],
+            [
+              "T10",
+              "Fred Couples",
+              "United States",
+              70.0,
+              "–2"
+            ],
+            [
+              "T10",
+              "Bernard Gallacher",
+              "Scotland",
+              70.0,
+              "–2"
+            ],
+            [
+              "T10",
+              "Jeff Hall",
+              "England",
+              70.0,
+              "–2"
+            ],
+            [
+              "T10",
+              "Rick Hartmann",
+              "United States",
+              70.0,
+              "–2"
+            ],
+            [
+              "T10",
+              "Mark James",
+              "England",
+              70.0,
+              "–2"
+            ],
+            [
+              "T10",
+              "Graham Marsh",
+              "Australia",
+              70.0,
+              "–2"
+            ],
+            [
+              "T10",
+              "Tsuneyuki Nakajima",
+              "Japan",
+              70.0,
+              "–2"
+            ],
+            [
+              "T10",
+              "Martin Poxon",
+              "England",
+              70.0,
+              "–2"
+            ],
+            [
+              "T10",
+              "Lee Trevino",
+              "United States",
+              70.0,
+              "–2"
+            ],
+            [
+              "T10",
+              "Lanny Wadkins",
+              "United States",
+              70.0,
+              "–2"
+            ]
+          ]
+        },
+        "results": [
+          [
+            69.0
+          ],
+          [
+            69.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "nick faldo"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 12428,
+    "question": "What was the score for Nick Faldo?",
+    "table_id": "2-18156085-4",
+    "page_title": "1984 Open Championship",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          1,
+          0,
+          "nick faldo"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

@@ -1,0 +1,154 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the Area of the Saint-Isidore Parish with a Population smaller than 4,268?\nColumns: c0 = Official Name (text), c1 = Status (text), c2 = Area km 2 (real), c3 = Population (real), c4 = Census Ranking (text)\nCurrent table (JSON rows):\n[\"Saumarez\", \"Parish\", 326.76, 6837.0, \"528 of 5,008\"]\n[\"Beresford\", \"Parish\", 455.93, 6301.0, \"576 of 5,008\"]\n[\"Shippagan\", \"Parish\", 207.25, 5370.0, \"648 of 5,008\"]\n[\"Bathurst\", \"Parish\", 1504.23, 5144.0, \"676 of 5,008\"]\n[\"Inkerman\", \"Parish\", 191.05, 4268.0, \"757 of 5,008\"]\n[\"Paquetville\", \"Parish\", 220.3, 2457.0, \"1,156 of 5,008\"]\n[\"Allardville\", \"Parish\", 655.11, 2151.0, \"1,257 of 5,008\"]\n[\"Saint-Isidore\", \"Parish\", 189.49, 1652.0, \"1,497 of 5,008\"]\n[\"Caraquet\", \"Parish\", 109.2, 1511.0, \"1,585 of 5,008\"]\n[\"New Bandon\", \"Parish\", 369.58, 1422.0, \"1,656 of 5,008\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Official Name",
+            "Status",
+            "Area km 2",
+            "Population",
+            "Census Ranking"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Saumarez",
+              "Parish",
+              326.76,
+              6837.0,
+              "528 of 5,008"
+            ],
+            [
+              "Beresford",
+              "Parish",
+              455.93,
+              6301.0,
+              "576 of 5,008"
+            ],
+            [
+              "Shippagan",
+              "Parish",
+              207.25,
+              5370.0,
+              "648 of 5,008"
+            ],
+            [
+              "Bathurst",
+              "Parish",
+              1504.23,
+              5144.0,
+              "676 of 5,008"
+            ],
+            [
+              "Inkerman",
+              "Parish",
+              191.05,
+              4268.0,
+              "757 of 5,008"
+            ],
+            [
+              "Paquetville",
+              "Parish",
+              220.3,
+              2457.0,
+              "1,156 of 5,008"
+            ],
+            [
+              "Allardville",
+              "Parish",
+              655.11,
+              2151.0,
+              "1,257 of 5,008"
+            ],
+            [
+              "Saint-Isidore",
+              "Parish",
+              189.49,
+              1652.0,
+              "1,497 of 5,008"
+            ],
+            [
+              "Caraquet",
+              "Parish",
+              109.2,
+              1511.0,
+              "1,585 of 5,008"
+            ],
+            [
+              "New Bandon",
+              "Parish",
+              369.58,
+              1422.0,
+              "1,656 of 5,008"
+            ]
+          ]
+        },
+        "results": [
+          [
+            189.49
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c3",
+              "lt",
+              "4,268"
+            ],
+            [
+              "c0",
+              "eq",
+              "saint-isidore"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 5163,
+    "question": "What is the Area of the Saint-Isidore Parish with a Population smaller than 4,268?",
+    "table_id": "2-171222-2",
+    "page_title": "Gloucester County, New Brunswick",
+    "source_sql": {
+      "sel": 2,
+      "conds": [
+        [
+          3,
+          2,
+          "4,268"
+        ],
+        [
+          0,
+          0,
+          "saint-isidore"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

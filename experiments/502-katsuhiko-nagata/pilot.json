@@ -1,0 +1,240 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the average round of the match in the Hero's 9 event with a time of 5:00?\nColumns: c0 = Res. (text), c1 = Record (text), c2 = Opponent (text), c3 = Method (text), c4 = Event (text), c5 = Round (real), c6 = Time (text), c7 = Location (text)\nCurrent table (JSON rows):\n[\"Draw\", \"6-7-2\", \"Koji Oishi\", \"Decision (draw)\", \"Pancrase - Passion Tour 11\", 2.0, \"5:00\", \"Tokyo , Japan\"]\n[\"Loss\", \"6-7-1\", \"Katsuya Inoue\", \"Decision (unanimous)\", \"GCM - Cage Force 17\", 3.0, \"5:00\", \"Tokyo , Japan\"]\n[\"Win\", \"6-6-1\", \"Koji Anjo\", \"Decision (majority)\", \"GCM - Cage Force 15\", 3.0, \"5:00\", \"Tokyo , Japan\"]\n[\"Win\", \"5-6-1\", \"Daisuke Hoshino\", \"Decision (unanimous)\", \"GCM - Cage Force 13\", 3.0, \"5:00\", \"Tokyo , Japan\"]\n[\"Loss\", \"4-6-1\", \"Kuniyoshi Hironaka\", \"TKO (punches)\", \"GCM - Cage Force 11\", 1.0, \"3:41\", \"Tokyo , Japan\"]\n[\"Loss\", \"4-5-1\", \"Vitor Ribeiro\", \"TKO (cut)\", \"DREAM 8\", 1.0, \"7:58\", \"Nagoya , Japan\"]\n[\"Draw\", \"4-4-1\", \"Yasunori Kanehara\", \"Draw\", \"GCM - Cage Force EX\", 3.0, \"5:00\", \"Tokorozawa , Japan\"]\n[\"Loss\", \"4-4\", \"Naoyuki Kotani\", \"Submission (heel hook)\", \"ZST - ZST.18: Sixth Anniversary\", 2.0, \"4:38\", \"Tokyo , Japan\"]\n[\"Loss\", \"4-3\", \"Shinya Aoki\", \"Submission (gogoplata)\", \"DREAM.4\", 1.0, \"5:12\", \"Yokohama , Japan\"]\n[\"Win\", \"4-2\", \"Artur Oumakhanov\", \"Decision (unanimous)\", \"DREAM 1\", 2.0, \"5:00\", \"Saitama , Japan\"]\n[\"Loss\", \"3-2\", \"Caol Uno\", \"Decision (unanimous)\", \"Hero's 9\", 3.0, \"5:00\", \"Yokohama , Japan\"]\n[\"Win\", \"3-1\", \"Isaiah Hill\", \"Decision (split)\", \"K-1 HERO's - Dynamite!! USA\", 3.0, \"5:00\", \"Los Angeles, California , USA\"]\n[\"Win\", \"2-1\", \"Shuichiro Katsumura\", \"TKO (punches)\", \"K-1 - Premium 2006 Dynamite!!\", 1.0, \"4:12\", \"Osaka , Japan\"]\n[\"Loss\", \"1-1\", \"Yoshihiro Akiyama\", \"KO (spinning back kick)\", \"Hero's 5\", 2.0, \"2:25\", \"Tokyo , Japan\"]\n[\"Win\", \"1-0\", \"Remigijus Morkevicius\", \"Decision (unanimous)\", \"K-1 - Premium 2005 Dynamite!!\", 2.0, \"5:00\", \"Osaka , Japan\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Res.",
+            "Record",
+            "Opponent",
+            "Method",
+            "Event",
+            "Round",
+            "Time",
+            "Location"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Draw",
+              "6-7-2",
+              "Koji Oishi",
+              "Decision (draw)",
+              "Pancrase - Passion Tour 11",
+              2.0,
+              "5:00",
+              "Tokyo , Japan"
+            ],
+            [
+              "Loss",
+              "6-7-1",
+              "Katsuya Inoue",
+              "Decision (unanimous)",
+              "GCM - Cage Force 17",
+              3.0,
+              "5:00",
+              "Tokyo , Japan"
+            ],
+            [
+              "Win",
+              "6-6-1",
+              "Koji Anjo",
+              "Decision (majority)",
+              "GCM - Cage Force 15",
+              3.0,
+              "5:00",
+              "Tokyo , Japan"
+            ],
+            [
+              "Win",
+              "5-6-1",
+              "Daisuke Hoshino",
+              "Decision (unanimous)",
+              "GCM - Cage Force 13",
+              3.0,
+              "5:00",
+              "Tokyo , Japan"
+            ],
+            [
+              "Loss",
+              "4-6-1",
+              "Kuniyoshi Hironaka",
+              "TKO (punches)",
+              "GCM - Cage Force 11",
+              1.0,
+              "3:41",
+              "Tokyo , Japan"
+            ],
+            [
+              "Loss",
+              "4-5-1",
+              "Vitor Ribeiro",
+              "TKO (cut)",
+              "DREAM 8",
+              1.0,
+              "7:58",
+              "Nagoya , Japan"
+            ],
+            [
+              "Draw",
+              "4-4-1",
+              "Yasunori Kanehara",
+              "Draw",
+              "GCM - Cage Force EX",
+              3.0,
+              "5:00",
+              "Tokorozawa , Japan"
+            ],
+            [
+              "Loss",
+              "4-4",
+              "Naoyuki Kotani",
+              "Submission (heel hook)",
+              "ZST - ZST.18: Sixth Anniversary",
+              2.0,
+              "4:38",
+              "Tokyo , Japan"
+            ],
+            [
+              "Loss",
+              "4-3",
+              "Shinya Aoki",
+              "Submission (gogoplata)",
+              "DREAM.4",
+              1.0,
+              "5:12",
+              "Yokohama , Japan"
+            ],
+            [
+              "Win",
+              "4-2",
+              "Artur Oumakhanov",
+              "Decision (unanimous)",
+              "DREAM 1",
+              2.0,
+              "5:00",
+              "Saitama , Japan"
+            ],
+            [
+              "Loss",
+              "3-2",
+              "Caol Uno",
+              "Decision (unanimous)",
+              "Hero's 9",
+              3.0,
+              "5:00",
+              "Yokohama , Japan"
+            ],
+            [
+              "Win",
+              "3-1",
+              "Isaiah Hill",
+              "Decision (split)",
+              "K-1 HERO's - Dynamite!! USA",
+              3.0,
+              "5:00",
+              "Los Angeles, California , USA"
+            ],
+            [
+              "Win",
+              "2-1",
+              "Shuichiro Katsumura",
+              "TKO (punches)",
+              "K-1 - Premium 2006 Dynamite!!",
+              1.0,
+              "4:12",
+              "Osaka , Japan"
+            ],
+            [
+              "Loss",
+              "1-1",
+              "Yoshihiro Akiyama",
+              "KO (spinning back kick)",
+              "Hero's 5",
+              2.0,
+              "2:25",
+              "Tokyo , Japan"
+            ],
+            [
+              "Win",
+              "1-0",
+              "Remigijus Morkevicius",
+              "Decision (unanimous)",
+              "K-1 - Premium 2005 Dynamite!!",
+              2.0,
+              "5:00",
+              "Osaka , Japan"
+            ]
+          ]
+        },
+        "results": [
+          [
+            3.0
+          ],
+          [
+            null
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c6",
+              "eq",
+              "5:00"
+            ],
+            [
+              "c4",
+              "eq",
+              "hero's 9"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 15554,
+    "question": "What is the average round of the match in the Hero's 9 event with a time of 5:00?",
+    "table_id": "2-12650591-2",
+    "page_title": "Katsuhiko Nagata",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          6,
+          0,
+          "5:00"
+        ],
+        [
+          4,
+          0,
+          "hero's 9"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

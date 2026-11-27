@@ -1,0 +1,116 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the minimum population of the parish with a 750.51 km area?\nColumns: c0 = Official Name (text), c1 = Status (text), c2 = Area km 2 (text), c3 = Population (real), c4 = Census Ranking (text)\nCurrent table (JSON rows):\n[\"Drummond\", \"Parish\", \"1,014.90\", 2250.0, \"1,231 of 5,008\"]\n[\"Denmark\", \"Parish\", \"750.51\", 1592.0, \"1,561 of 5,008\"]\n[\"Gordon\", \"Parish\", \"1,430.98\", 1567.0, \"1,574 of 5,008\"]\n[\"Grand Falls\", \"Parish\", \"158.43\", 1172.0, \"1,871 of 5,008\"]\n[\"Perth\", \"Parish\", \"318.06\", 1096.0, \"1,956 of 5,008\"]\n[\"Andover\", \"Parish\", \"123.57\", 942.0, \"2,160 of 5,008\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Official Name",
+            "Status",
+            "Area km 2",
+            "Population",
+            "Census Ranking"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Drummond",
+              "Parish",
+              "1,014.90",
+              2250.0,
+              "1,231 of 5,008"
+            ],
+            [
+              "Denmark",
+              "Parish",
+              "750.51",
+              1592.0,
+              "1,561 of 5,008"
+            ],
+            [
+              "Gordon",
+              "Parish",
+              "1,430.98",
+              1567.0,
+              "1,574 of 5,008"
+            ],
+            [
+              "Grand Falls",
+              "Parish",
+              "158.43",
+              1172.0,
+              "1,871 of 5,008"
+            ],
+            [
+              "Perth",
+              "Parish",
+              "318.06",
+              1096.0,
+              "1,956 of 5,008"
+            ],
+            [
+              "Andover",
+              "Parish",
+              "123.57",
+              942.0,
+              "2,160 of 5,008"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1592.0
+          ],
+          [
+            1567.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "min",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "750.51"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 1748,
+    "question": "What is the minimum population of the parish with a 750.51 km area?",
+    "table_id": "1-176524-2",
+    "page_title": "Victoria County, New Brunswick",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          2,
+          0,
+          "750.51"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

@@ -1,0 +1,136 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the lowest episode number?\nColumns: c0 = Episode # (real), c1 = Production Count (real), c2 = Original Airdate (text), c3 = Prod. Code (text), c4 = Title (text), c5 = Viewing figures millions (text)\nCurrent table (JSON rows):\n[1.0, 24.0, \"8 August 2003\", \"ICEC483X\", \"\\\"A Sporting Chance\\\"\", \"5.19\"]\n[2.0, 25.0, \"15 August 2003\", \"ICEC481J\", \"\\\"The Living Dead\\\"\", \"6.26\"]\n[3.0, 26.0, \"22 August 2003\", \"ICEC490F\", \"\\\"Taking The Credit\\\"\", \"6.40\"]\n[4.0, 27.0, \"29 August 2003\", \"ICEC485K\", \"\\\"It’s All In The Mind\\\"\", \"6.19\"]\n[5.0, 28.0, \"5 September 2003\", \"ICEC486E\", \"\\\"Space Virus\\\"\", \"6.49\"]\n[6.0, 29.0, \"12 September 2003\", \"ICEC482D\", \"\\\"The Mayor Of Northolt\\\"\", \"6.32\"]\n[7.0, 30.0, \"19 September 2003\", \"ICEC487Y\", \"\\\"Big\\\"\", \"6.19\"]\n[8.0, 31.0, \"26 September 2003\", \"ICEC484R\", \"\\\"The Consultant\\\"\", \"6.21\"]\n[9.0, 32.0, \"3 October 2003\", \"ICEC489L\", \"\\\"The Family Way\\\"\", \"6.51\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Episode #",
+            "Production Count",
+            "Original Airdate",
+            "Prod. Code",
+            "Title",
+            "Viewing figures millions"
+          ],
+          "types": [
+            "real",
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              24.0,
+              "8 August 2003",
+              "ICEC483X",
+              "\"A Sporting Chance\"",
+              "5.19"
+            ],
+            [
+              2.0,
+              25.0,
+              "15 August 2003",
+              "ICEC481J",
+              "\"The Living Dead\"",
+              "6.26"
+            ],
+            [
+              3.0,
+              26.0,
+              "22 August 2003",
+              "ICEC490F",
+              "\"Taking The Credit\"",
+              "6.40"
+            ],
+            [
+              4.0,
+              27.0,
+              "29 August 2003",
+              "ICEC485K",
+              "\"It’s All In The Mind\"",
+              "6.19"
+            ],
+            [
+              5.0,
+              28.0,
+              "5 September 2003",
+              "ICEC486E",
+              "\"Space Virus\"",
+              "6.49"
+            ],
+            [
+              6.0,
+              29.0,
+              "12 September 2003",
+              "ICEC482D",
+              "\"The Mayor Of Northolt\"",
+              "6.32"
+            ],
+            [
+              7.0,
+              30.0,
+              "19 September 2003",
+              "ICEC487Y",
+              "\"Big\"",
+              "6.19"
+            ],
+            [
+              8.0,
+              31.0,
+              "26 September 2003",
+              "ICEC484R",
+              "\"The Consultant\"",
+              "6.21"
+            ],
+            [
+              9.0,
+              32.0,
+              "3 October 2003",
+              "ICEC489L",
+              "\"The Family Way\"",
+              "6.51"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "min",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 3194,
+    "question": "What is the lowest episode number?",
+    "table_id": "1-2501754-4",
+    "page_title": "List of My Hero episodes",
+    "source_sql": {
+      "sel": 0,
+      "conds": [],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

@@ -1,0 +1,232 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which slope length has a type of surface lift, and an elevation groundstation smaller than 1974, and a construction year(s) of 1971, and a Name or route of alpmatten 1?\nColumns: c0 = Name or route (text), c1 = type (text), c2 = elevation groundstation (real), c3 = elevation mountainstation (real), c4 = slope length (real), c5 = capacity in persons/hour (real), c6 = construction year(s) (text)\nCurrent table (JSON rows):\n[\"Betten Betten Village\", \"aerial tramway\", 832.0, 1199.0, 872.0, 350.0, \"1950 1965\"]\n[\"Betten Village Bettmeralp\", \"aerial tramway\", 1199.0, 1931.0, 1610.0, 500.0, \"1951 1967 1979\"]\n[\"Betten Bettmeralp\", \"aerial tramway\", 832.0, 1933.0, 2446.0, 970.0, \"1974\"]\n[\"Bettmeralp Bettmerhorn\", \"gondola\", 1991.0, 2652.0, 2324.0, 2400.0, \"1975 1995\"]\n[\"Wurzenbord\", \"chairlift\", 1966.0, 2224.0, 1075.0, 2000.0, \"2003\"]\n[\"Schönbiel\", \"chairlift\", 1956.0, 2296.0, 1669.0, 2800.0, \"1998\"]\n[\"Alpmatten 1\", \"surface lift\", 1861.0, 1951.0, 294.0, 650.0, \"1971\"]\n[\"Alpmatten 2\", \"surface lift\", 1861.0, 1951.0, 294.0, 650.0, \"1971\"]\n[\"Bettmeralp 1\", \"surface lift\", 1940.0, 2067.0, 640.0, 1000.0, \"1972 1955\"]\n[\"Bettmeralp 2\", \"surface lift\", 1940.0, 2067.0, 640.0, 1000.0, \"1971\"]\n[\"Tanzbode\", \"surface lift\", 1985.0, 2016.0, 488.0, 720.0, \"1995 1992:Temporary lift\"]\n[\"Trainerlift\", \"surface lift\", 1974.0, 2026.0, 303.0, 820.0, \"1983 1st trainer:1969\"]\n[\"Lager 1\", \"surface lift\", 1974.0, 2035.0, 336.0, 1000.0, \"1983\"]\n[\"Lager 2\", \"surface lift\", 1974.0, 2022.0, 223.0, 720.0, \"1999\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Name or route",
+            "type",
+            "elevation groundstation",
+            "elevation mountainstation",
+            "slope length",
+            "capacity in persons/hour",
+            "construction year(s)"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "Betten Betten Village",
+              "aerial tramway",
+              832.0,
+              1199.0,
+              872.0,
+              350.0,
+              "1950 1965"
+            ],
+            [
+              "Betten Village Bettmeralp",
+              "aerial tramway",
+              1199.0,
+              1931.0,
+              1610.0,
+              500.0,
+              "1951 1967 1979"
+            ],
+            [
+              "Betten Bettmeralp",
+              "aerial tramway",
+              832.0,
+              1933.0,
+              2446.0,
+              970.0,
+              "1974"
+            ],
+            [
+              "Bettmeralp Bettmerhorn",
+              "gondola",
+              1991.0,
+              2652.0,
+              2324.0,
+              2400.0,
+              "1975 1995"
+            ],
+            [
+              "Wurzenbord",
+              "chairlift",
+              1966.0,
+              2224.0,
+              1075.0,
+              2000.0,
+              "2003"
+            ],
+            [
+              "Schönbiel",
+              "chairlift",
+              1956.0,
+              2296.0,
+              1669.0,
+              2800.0,
+              "1998"
+            ],
+            [
+              "Alpmatten 1",
+              "surface lift",
+              1861.0,
+              1951.0,
+              294.0,
+              650.0,
+              "1971"
+            ],
+            [
+              "Alpmatten 2",
+              "surface lift",
+              1861.0,
+              1951.0,
+              294.0,
+              650.0,
+              "1971"
+            ],
+            [
+              "Bettmeralp 1",
+              "surface lift",
+              1940.0,
+              2067.0,
+              640.0,
+              1000.0,
+              "1972 1955"
+            ],
+            [
+              "Bettmeralp 2",
+              "surface lift",
+              1940.0,
+              2067.0,
+              640.0,
+              1000.0,
+              "1971"
+            ],
+            [
+              "Tanzbode",
+              "surface lift",
+              1985.0,
+              2016.0,
+              488.0,
+              720.0,
+              "1995 1992:Temporary lift"
+            ],
+            [
+              "Trainerlift",
+              "surface lift",
+              1974.0,
+              2026.0,
+              303.0,
+              820.0,
+              "1983 1st trainer:1969"
+            ],
+            [
+              "Lager 1",
+              "surface lift",
+              1974.0,
+              2035.0,
+              336.0,
+              1000.0,
+              "1983"
+            ],
+            [
+              "Lager 2",
+              "surface lift",
+              1974.0,
+              2022.0,
+              223.0,
+              720.0,
+              "1999"
+            ]
+          ]
+        },
+        "results": [
+          [
+            294.0
+          ],
+          []
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "none",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "surface lift"
+            ],
+            [
+              "c2",
+              "lt",
+              1974
+            ],
+            [
+              "c6",
+              "eq",
+              "1971"
+            ],
+            [
+              "c0",
+              "eq",
+              "alpmatten 1"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 7014,
+    "question": "Which slope length has a type of surface lift, and an elevation groundstation smaller than 1974, and a construction year(s) of 1971, and a Name or route of alpmatten 1?",
+    "table_id": "2-17814458-1",
+    "page_title": "Bettmeralp",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          1,
+          0,
+          "surface lift"
+        ],
+        [
+          2,
+          2,
+          1974
+        ],
+        [
+          6,
+          0,
+          "1971"
+        ],
+        [
+          0,
+          0,
+          "alpmatten 1"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

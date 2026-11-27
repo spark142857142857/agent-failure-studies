@@ -1,0 +1,111 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the highest cable ranking?\nColumns: c0 = Episode no. (real), c1 = Airdate (text), c2 = Viewers (real), c3 = BBC Three weekly ranking (real), c4 = Cable rank (real)\nCurrent table (JSON rows):\n[1.0, \"24 March 2011\", 783000.0, 8.0, 17.0]\n[2.0, \"31 March 2011\", 898000.0, 4.0, 17.0]\n[3.0, \"7 April 2011\", 854000.0, 6.0, 16.0]\n[4.0, \"14 April 2011\", 1065000.0, 4.0, 12.0]\n[5.0, \"21 April 2011\", 983000.0, 8.0, 18.0]\n[6.0, \"28 April 2011\", 1043000.0, 7.0, 17.0]\n[7.0, \"5 May 2011\", 1120000.0, 5.0, 14.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Episode no.",
+            "Airdate",
+            "Viewers",
+            "BBC Three weekly ranking",
+            "Cable rank"
+          ],
+          "types": [
+            "real",
+            "text",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "24 March 2011",
+              783000.0,
+              8.0,
+              17.0
+            ],
+            [
+              2.0,
+              "31 March 2011",
+              898000.0,
+              4.0,
+              17.0
+            ],
+            [
+              3.0,
+              "7 April 2011",
+              854000.0,
+              6.0,
+              16.0
+            ],
+            [
+              4.0,
+              "14 April 2011",
+              1065000.0,
+              4.0,
+              12.0
+            ],
+            [
+              5.0,
+              "21 April 2011",
+              983000.0,
+              8.0,
+              18.0
+            ],
+            [
+              6.0,
+              "28 April 2011",
+              1043000.0,
+              7.0,
+              17.0
+            ],
+            [
+              7.0,
+              "5 May 2011",
+              1120000.0,
+              5.0,
+              14.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            18.0
+          ],
+          [
+            18.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "max",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 3047,
+    "question": "What is the highest cable ranking?",
+    "table_id": "1-24399615-6",
+    "page_title": "Russell Howard's Good News",
+    "source_sql": {
+      "sel": 4,
+      "conds": [],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

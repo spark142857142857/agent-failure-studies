@@ -1,0 +1,116 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What's the i_{high} value when C_{low} is 250.5?\nColumns: c0 = C_{low} (text), c1 = C_{high} (text), c2 = I_{low} (real), c3 = I_{high} (real), c4 = Category (text)\nCurrent table (JSON rows):\n[\"0\", \"12.0\", 0.0, 50.0, \"Good\"]\n[\"12.1\", \"35.4\", 51.0, 100.0, \"Moderate\"]\n[\"35.5\", \"55.4\", 101.0, 150.0, \"Unhealthy for Sensitive Groups\"]\n[\"55.5\", \"150.4\", 151.0, 200.0, \"Unhealthy\"]\n[\"150.5\", \"250.4\", 201.0, 300.0, \"Very Unhealthy\"]\n[\"250.5\", \"350.4\", 301.0, 400.0, \"Hazardous\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "C_{low}",
+            "C_{high}",
+            "I_{low}",
+            "I_{high}",
+            "Category"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "text"
+          ],
+          "rows": [
+            [
+              "0",
+              "12.0",
+              0.0,
+              50.0,
+              "Good"
+            ],
+            [
+              "12.1",
+              "35.4",
+              51.0,
+              100.0,
+              "Moderate"
+            ],
+            [
+              "35.5",
+              "55.4",
+              101.0,
+              150.0,
+              "Unhealthy for Sensitive Groups"
+            ],
+            [
+              "55.5",
+              "150.4",
+              151.0,
+              200.0,
+              "Unhealthy"
+            ],
+            [
+              "150.5",
+              "250.4",
+              201.0,
+              300.0,
+              "Very Unhealthy"
+            ],
+            [
+              "250.5",
+              "350.4",
+              301.0,
+              400.0,
+              "Hazardous"
+            ]
+          ]
+        },
+        "results": [
+          [
+            400.0
+          ],
+          [
+            150.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "min",
+          "where": [
+            [
+              "c0",
+              "eq",
+              "250.5"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 1045,
+    "question": "What's the i_{high} value when C_{low} is 250.5?",
+    "table_id": "1-1942366-9",
+    "page_title": "Air quality index",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          0,
+          0,
+          "250.5"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

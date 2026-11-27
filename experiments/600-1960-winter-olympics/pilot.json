@@ -1,0 +1,216 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many totals have golds of 3, silvers of 3, and bronzes under 3?\nColumns: c0 = Rank (text), c1 = Nation (text), c2 = Gold (text), c3 = Silver (text), c4 = Bronze (real), c5 = Total (real)\nCurrent table (JSON rows):\n[\"1\", \"Soviet Union\", \"7\", \"5\", 9.0, 21.0]\n[\"2\", \"Germany\", \"4\", \"3\", 1.0, 8.0]\n[\"3\", \"United States\", \"3\", \"4\", 3.0, 10.0]\n[\"4\", \"Norway\", \"3\", \"3\", 0.0, 6.0]\n[\"5\", \"Sweden\", \"3\", \"2\", 2.0, 7.0]\n[\"6\", \"Finland\", \"2\", \"3\", 3.0, 8.0]\n[\"7\", \"Canada\", \"2\", \"1\", 1.0, 4.0]\n[\"8\", \"Switzerland\", \"2\", \"0\", 0.0, 2.0]\n[\"9\", \"Austria\", \"1\", \"2\", 3.0, 6.0]\n[\"10\", \"France\", \"1\", \"0\", 2.0, 3.0]\n[\"11\", \"Netherlands\", \"0\", \"1\", 1.0, 2.0]\n[\"11\", \"Poland\", \"0\", \"1\", 1.0, 2.0]\n[\"13\", \"Czechoslovakia\", \"0\", \"1\", 0.0, 1.0]\n[\"14\", \"Italy\", \"0\", \"0\", 1.0, 1.0]\n[\"Total (14 NOCs)\", \"Total (14 NOCs)\", \"28‡\", \"26‡\", 27.0, 81.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Nation",
+            "Gold",
+            "Silver",
+            "Bronze",
+            "Total"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "1",
+              "Soviet Union",
+              "7",
+              "5",
+              9.0,
+              21.0
+            ],
+            [
+              "2",
+              "Germany",
+              "4",
+              "3",
+              1.0,
+              8.0
+            ],
+            [
+              "3",
+              "United States",
+              "3",
+              "4",
+              3.0,
+              10.0
+            ],
+            [
+              "4",
+              "Norway",
+              "3",
+              "3",
+              0.0,
+              6.0
+            ],
+            [
+              "5",
+              "Sweden",
+              "3",
+              "2",
+              2.0,
+              7.0
+            ],
+            [
+              "6",
+              "Finland",
+              "2",
+              "3",
+              3.0,
+              8.0
+            ],
+            [
+              "7",
+              "Canada",
+              "2",
+              "1",
+              1.0,
+              4.0
+            ],
+            [
+              "8",
+              "Switzerland",
+              "2",
+              "0",
+              0.0,
+              2.0
+            ],
+            [
+              "9",
+              "Austria",
+              "1",
+              "2",
+              3.0,
+              6.0
+            ],
+            [
+              "10",
+              "France",
+              "1",
+              "0",
+              2.0,
+              3.0
+            ],
+            [
+              "11",
+              "Netherlands",
+              "0",
+              "1",
+              1.0,
+              2.0
+            ],
+            [
+              "11",
+              "Poland",
+              "0",
+              "1",
+              1.0,
+              2.0
+            ],
+            [
+              "13",
+              "Czechoslovakia",
+              "0",
+              "1",
+              0.0,
+              1.0
+            ],
+            [
+              "14",
+              "Italy",
+              "0",
+              "0",
+              1.0,
+              1.0
+            ],
+            [
+              "Total (14 NOCs)",
+              "Total (14 NOCs)",
+              "28‡",
+              "26‡",
+              27.0,
+              81.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            6.0
+          ],
+          [
+            18.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "3"
+            ],
+            [
+              "c4",
+              "lt",
+              3
+            ],
+            [
+              "c3",
+              "eq",
+              "3"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 9528,
+    "question": "How many totals have golds of 3, silvers of 3, and bronzes under 3?",
+    "table_id": "2-163231-4",
+    "page_title": "1960 Winter Olympics",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          2,
+          0,
+          "3"
+        ],
+        [
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          0,
+          "3"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

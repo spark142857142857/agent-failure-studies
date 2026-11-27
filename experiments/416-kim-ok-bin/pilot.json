@@ -1,0 +1,139 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which group nominated Kim in years before 2010 for Thirst?\nColumns: c0 = Year (real), c1 = Group (text), c2 = Award (text), c3 = Film/Series (text), c4 = Result (text)\nCurrent table (JSON rows):\n[2005.0, \"Blue Dragon Film Awards\", \"Best New Actress\", \"Voice\", \"Nominated\"]\n[2006.0, \"Baeksang Arts Awards\", \"Best New Actress\", \"Voice\", \"Nominated\"]\n[2006.0, \"MBC Drama Awards\", \"PD Award\", \"Over the Rainbow\", \"Won\"]\n[2009.0, \"Sitges Film Festival\", \"Best Actress\", \"Thirst\", \"Won\"]\n[2009.0, \"Blue Dragon Film Awards\", \"Best Actress\", \"Thirst\", \"Nominated\"]\n[2010.0, \"Green Globe Film Awards\", \"Best International Actress\", \"Thirst\", \"Nominated\"]\n[2010.0, \"Baeksang Arts Awards\", \"Best Actress\", \"Thirst\", \"Nominated\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Group",
+            "Award",
+            "Film/Series",
+            "Result"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              2005.0,
+              "Blue Dragon Film Awards",
+              "Best New Actress",
+              "Voice",
+              "Nominated"
+            ],
+            [
+              2006.0,
+              "Baeksang Arts Awards",
+              "Best New Actress",
+              "Voice",
+              "Nominated"
+            ],
+            [
+              2006.0,
+              "MBC Drama Awards",
+              "PD Award",
+              "Over the Rainbow",
+              "Won"
+            ],
+            [
+              2009.0,
+              "Sitges Film Festival",
+              "Best Actress",
+              "Thirst",
+              "Won"
+            ],
+            [
+              2009.0,
+              "Blue Dragon Film Awards",
+              "Best Actress",
+              "Thirst",
+              "Nominated"
+            ],
+            [
+              2010.0,
+              "Green Globe Film Awards",
+              "Best International Actress",
+              "Thirst",
+              "Nominated"
+            ],
+            [
+              2010.0,
+              "Baeksang Arts Awards",
+              "Best Actress",
+              "Thirst",
+              "Nominated"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "Sitges Film Festival",
+            "Blue Dragon Film Awards"
+          ],
+          [
+            "Baeksang Arts Awards",
+            "MBC Drama Awards",
+            "Sitges Film Festival",
+            "Blue Dragon Film Awards",
+            "Baeksang Arts Awards",
+            "MBC Drama Awards"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "none",
+          "where": [
+            [
+              "c0",
+              "lt",
+              2010
+            ],
+            [
+              "c3",
+              "eq",
+              "thirst"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 6047,
+    "question": "Which group nominated Kim in years before 2010 for Thirst?",
+    "table_id": "2-14888584-4",
+    "page_title": "Kim Ok-bin",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          0,
+          2,
+          2010
+        ],
+        [
+          3,
+          0,
+          "thirst"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

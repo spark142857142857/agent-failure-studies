@@ -1,0 +1,193 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What's the sum of points for artist hari mata hari?\nColumns: c0 = Draw (real), c1 = Artist (text), c2 = Song (text), c3 = Points (real), c4 = Place (real)\nCurrent table (JSON rows):\n[1.0, \"Eldin Huseinbegović\", \"\\\"Volio obolio\\\"\", 13.0, 13.0]\n[2.0, \"Beat House\", \"\\\"Kunem te ja\\\"\", 39.0, 6.0]\n[3.0, \"Krug\", \"\\\"U ritmu novom\\\"\", 33.0, 8.0]\n[4.0, \"Seven Up\", \"\\\"Daj spusti se\\\"\", 58.0, 3.0]\n[5.0, \"Dražen Žerić\", \"\\\"Proveo bi život ispod mostova\\\"\", 16.0, 12.0]\n[6.0, \"Dunja Galineo & Nurudin Vatrenjak\", \"\\\"Budi tu\\\"\", 0.0, 17.0]\n[7.0, \"Sarajevo Old Stars\", \"\\\"Šampion\\\"\", 51.0, 4.0]\n[8.0, \"Zejnaida Mesihović\", \"\\\"Dala bih ti život\\\"\", 38.0, 7.0]\n[9.0, \"Željka Katavić-Pilj\", \"\\\"Bog mi je svjedok\\\"\", 40.0, 5.0]\n[10.0, \"Sanja Volić\", \"\\\"Jedini, ljubim te\\\"\", 10.0, 14.0]\n[11.0, \"Seid Memić-Vajta\", \"\\\"Stare melodije\\\"\", 19.0, 11.0]\n[12.0, \"Elvana Dučić\", \"\\\"Priznat ću ti sve\\\"\", 7.0, 16.0]\n[13.0, \"Hari Mata Hari\", \"\\\"Starac i more\\\"\", 70.0, 1.0]\n[14.0, \"Dino & Béatrice\", \"\\\"Putnici\\\"\", 65.0, 2.0]\n[15.0, \"Igor\", \"\\\"Glumica\\\"\", 28.0, 9.0]\n[16.0, \"Sarajevska Ruža\", \"\\\"Želja\\\"\", 10.0, 14.0]\n[17.0, \"Andrej i Romana\", \"\\\"Ostavi suze\\\"\", 25.0, 10.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Draw",
+            "Artist",
+            "Song",
+            "Points",
+            "Place"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Eldin Huseinbegović",
+              "\"Volio obolio\"",
+              13.0,
+              13.0
+            ],
+            [
+              2.0,
+              "Beat House",
+              "\"Kunem te ja\"",
+              39.0,
+              6.0
+            ],
+            [
+              3.0,
+              "Krug",
+              "\"U ritmu novom\"",
+              33.0,
+              8.0
+            ],
+            [
+              4.0,
+              "Seven Up",
+              "\"Daj spusti se\"",
+              58.0,
+              3.0
+            ],
+            [
+              5.0,
+              "Dražen Žerić",
+              "\"Proveo bi život ispod mostova\"",
+              16.0,
+              12.0
+            ],
+            [
+              6.0,
+              "Dunja Galineo & Nurudin Vatrenjak",
+              "\"Budi tu\"",
+              0.0,
+              17.0
+            ],
+            [
+              7.0,
+              "Sarajevo Old Stars",
+              "\"Šampion\"",
+              51.0,
+              4.0
+            ],
+            [
+              8.0,
+              "Zejnaida Mesihović",
+              "\"Dala bih ti život\"",
+              38.0,
+              7.0
+            ],
+            [
+              9.0,
+              "Željka Katavić-Pilj",
+              "\"Bog mi je svjedok\"",
+              40.0,
+              5.0
+            ],
+            [
+              10.0,
+              "Sanja Volić",
+              "\"Jedini, ljubim te\"",
+              10.0,
+              14.0
+            ],
+            [
+              11.0,
+              "Seid Memić-Vajta",
+              "\"Stare melodije\"",
+              19.0,
+              11.0
+            ],
+            [
+              12.0,
+              "Elvana Dučić",
+              "\"Priznat ću ti sve\"",
+              7.0,
+              16.0
+            ],
+            [
+              13.0,
+              "Hari Mata Hari",
+              "\"Starac i more\"",
+              70.0,
+              1.0
+            ],
+            [
+              14.0,
+              "Dino & Béatrice",
+              "\"Putnici\"",
+              65.0,
+              2.0
+            ],
+            [
+              15.0,
+              "Igor",
+              "\"Glumica\"",
+              28.0,
+              9.0
+            ],
+            [
+              16.0,
+              "Sarajevska Ruža",
+              "\"Želja\"",
+              10.0,
+              14.0
+            ],
+            [
+              17.0,
+              "Andrej i Romana",
+              "\"Ostavi suze\"",
+              25.0,
+              10.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            70.0
+          ],
+          [
+            28.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c3",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "hari mata hari"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 11302,
+    "question": "What's the sum of points for artist hari mata hari?",
+    "table_id": "2-11716268-1",
+    "page_title": "Bosnia and Herzegovina in the Eurovision Song Contest 1999",
+    "source_sql": {
+      "sel": 3,
+      "conds": [
+        [
+          1,
+          0,
+          "hari mata hari"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

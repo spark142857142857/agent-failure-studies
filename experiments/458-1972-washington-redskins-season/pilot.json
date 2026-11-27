@@ -1,0 +1,144 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Round of 11 had waht sum of pick?\nColumns: c0 = Round (real), c1 = Pick (real), c2 = Player (text), c3 = Position (text), c4 = School/Club Team (text)\nCurrent table (JSON rows):\n[8.0, 203.0, \"Moses Denson\", \"Running Back\", \"Maryland-Eastern Shore\"]\n[9.0, 229.0, \"Steve Boekholder\", \"Defensive End\", \"Drake\"]\n[10.0, 255.0, \"Mike Oldham\", \"Wide Receiver\", \"Michigan\"]\n[11.0, 281.0, \"Jeff Welch\", \"Defensive Back\", \"Arkansas Tech\"]\n[12.0, 307.0, \"Don Bunce\", \"Quarterback\", \"Stanford\"]\n[13.0, 332.0, \"Frank Grant\", \"Wide Receiver\", \"Southern Colorado\"]\n[15.0, 365.0, \"Mike O'Quinn\", \"Guard\", \"McNeese State\"]\n[15.0, 385.0, \"Carl Taibi\", \"Defensive End\", \"Colorado\"]\n[16.0, 411.0, \"Steve Higginbotham\", \"Defensive Back\", \"Alabama\"]\n[17.0, 437.0, \"Kevin Clemente\", \"Linebacker\", \"Boston College\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Round",
+            "Pick",
+            "Player",
+            "Position",
+            "School/Club Team"
+          ],
+          "types": [
+            "real",
+            "real",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              8.0,
+              203.0,
+              "Moses Denson",
+              "Running Back",
+              "Maryland-Eastern Shore"
+            ],
+            [
+              9.0,
+              229.0,
+              "Steve Boekholder",
+              "Defensive End",
+              "Drake"
+            ],
+            [
+              10.0,
+              255.0,
+              "Mike Oldham",
+              "Wide Receiver",
+              "Michigan"
+            ],
+            [
+              11.0,
+              281.0,
+              "Jeff Welch",
+              "Defensive Back",
+              "Arkansas Tech"
+            ],
+            [
+              12.0,
+              307.0,
+              "Don Bunce",
+              "Quarterback",
+              "Stanford"
+            ],
+            [
+              13.0,
+              332.0,
+              "Frank Grant",
+              "Wide Receiver",
+              "Southern Colorado"
+            ],
+            [
+              15.0,
+              365.0,
+              "Mike O'Quinn",
+              "Guard",
+              "McNeese State"
+            ],
+            [
+              15.0,
+              385.0,
+              "Carl Taibi",
+              "Defensive End",
+              "Colorado"
+            ],
+            [
+              16.0,
+              411.0,
+              "Steve Higginbotham",
+              "Defensive Back",
+              "Alabama"
+            ],
+            [
+              17.0,
+              437.0,
+              "Kevin Clemente",
+              "Linebacker",
+              "Boston College"
+            ]
+          ]
+        },
+        "results": [
+          [
+            281.0
+          ],
+          [
+            307.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c0",
+              "eq",
+              11
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 5761,
+    "question": "Round of 11 had waht sum of pick?",
+    "table_id": "2-15093587-1",
+    "page_title": "1972 Washington Redskins season",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          0,
+          0,
+          11
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

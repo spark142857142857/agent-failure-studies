@@ -1,0 +1,256 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Which Grid has a Rider of loic napoleone?\nColumns: c0 = Rider (text), c1 = Bike (text), c2 = Laps (real), c3 = Time (text), c4 = Grid (real)\nCurrent table (JSON rows):\n[\"Troy Bayliss\", \"Ducati 1098 F08\", 22.0, \"36:46.238\", 1.0]\n[\"Noriyuki Haga\", \"Yamaha YZF-R1\", 22.0, \"+0.082\", 2.0]\n[\"Carlos Checa\", \"Honda CBR1000RR\", 22.0, \"+6.336\", 6.0]\n[\"Ruben Xaus\", \"Ducati 1098 RS 08\", 22.0, \"+7.575\", 3.0]\n[\"Max Neukirchner\", \"Suzuki GSX-R1000\", 22.0, \"+8.011\", 5.0]\n[\"Yukio Kagayama\", \"Suzuki GSX-R1000\", 22.0, \"+13.999\", 7.0]\n[\"Gregorio Lavilla\", \"Honda CBR1000RR\", 22.0, \"+15.215\", 15.0]\n[\"Jakub Smrz\", \"Ducati 1098 RS 08\", 22.0, \"+16.376\", 8.0]\n[\"Makoto Tamada\", \"Kawasaki ZX-10R\", 22.0, \"+17.269\", 10.0]\n[\"Troy Corser\", \"Yamaha YZF-R1\", 22.0, \"+18.380\", 4.0]\n[\"Fonsi Nieto\", \"Suzuki GSX-R1000\", 22.0, \"+18.926\", 9.0]\n[\"Max Biaggi\", \"Ducati 1098 RS 08\", 22.0, \"+21.452\", 18.0]\n[\"Karl Muggeridge\", \"Honda CBR1000RR\", 22.0, \"+23.794\", 19.0]\n[\"Roberto Rolfo\", \"Honda CBR1000RR\", 22.0, \"+29.847\", 22.0]\n[\"Shinichi Nakatomi\", \"Yamaha YZF-R1\", 22.0, \"+30.252\", 17.0]\n[\"Régis Laconi\", \"Kawasaki ZX-10R\", 22.0, \"+31.249\", 11.0]\n[\"Sébastien Gimbert\", \"Yamaha YZF-R1\", 22.0, \"+31.328\", 23.0]\n[\"Ayrton Badovini\", \"Kawasaki ZX-10R\", 22.0, \"+39.814\", 20.0]\n[\"Kenan Sofuoğlu\", \"Honda CBR1000RR\", 22.0, \"+49.956\", 21.0]\n[\"Russell Holland\", \"Honda CBR1000RR\", 22.0, \"+51.554\", 24.0]\n[\"Shuhei Aoyama\", \"Honda CBR1000RR\", 22.0, \"+51.642\", 26.0]\n[\"Loic Napoleone\", \"Yamaha YZF-R1\", 22.0, \"+1:02.682\", 29.0]\n[\"Arie Vos\", \"Ducati 1098 RS 08\", 22.0, \"+1:02.729\", 25.0]\n[\"Michel Fabrizio\", \"Ducati 1098 F08\", 10.0, \"Retirement\", 12.0]\n[\"Ryuichi Kiyonari\", \"Honda CBR1000RR\", 8.0, \"Retirement\", 13.0]\n[\"Luca Morelli\", \"Honda CBR1000RR\", 4.0, \"Retirement\", 27.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rider",
+            "Bike",
+            "Laps",
+            "Time",
+            "Grid"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              "Troy Bayliss",
+              "Ducati 1098 F08",
+              22.0,
+              "36:46.238",
+              1.0
+            ],
+            [
+              "Noriyuki Haga",
+              "Yamaha YZF-R1",
+              22.0,
+              "+0.082",
+              2.0
+            ],
+            [
+              "Carlos Checa",
+              "Honda CBR1000RR",
+              22.0,
+              "+6.336",
+              6.0
+            ],
+            [
+              "Ruben Xaus",
+              "Ducati 1098 RS 08",
+              22.0,
+              "+7.575",
+              3.0
+            ],
+            [
+              "Max Neukirchner",
+              "Suzuki GSX-R1000",
+              22.0,
+              "+8.011",
+              5.0
+            ],
+            [
+              "Yukio Kagayama",
+              "Suzuki GSX-R1000",
+              22.0,
+              "+13.999",
+              7.0
+            ],
+            [
+              "Gregorio Lavilla",
+              "Honda CBR1000RR",
+              22.0,
+              "+15.215",
+              15.0
+            ],
+            [
+              "Jakub Smrz",
+              "Ducati 1098 RS 08",
+              22.0,
+              "+16.376",
+              8.0
+            ],
+            [
+              "Makoto Tamada",
+              "Kawasaki ZX-10R",
+              22.0,
+              "+17.269",
+              10.0
+            ],
+            [
+              "Troy Corser",
+              "Yamaha YZF-R1",
+              22.0,
+              "+18.380",
+              4.0
+            ],
+            [
+              "Fonsi Nieto",
+              "Suzuki GSX-R1000",
+              22.0,
+              "+18.926",
+              9.0
+            ],
+            [
+              "Max Biaggi",
+              "Ducati 1098 RS 08",
+              22.0,
+              "+21.452",
+              18.0
+            ],
+            [
+              "Karl Muggeridge",
+              "Honda CBR1000RR",
+              22.0,
+              "+23.794",
+              19.0
+            ],
+            [
+              "Roberto Rolfo",
+              "Honda CBR1000RR",
+              22.0,
+              "+29.847",
+              22.0
+            ],
+            [
+              "Shinichi Nakatomi",
+              "Yamaha YZF-R1",
+              22.0,
+              "+30.252",
+              17.0
+            ],
+            [
+              "Régis Laconi",
+              "Kawasaki ZX-10R",
+              22.0,
+              "+31.249",
+              11.0
+            ],
+            [
+              "Sébastien Gimbert",
+              "Yamaha YZF-R1",
+              22.0,
+              "+31.328",
+              23.0
+            ],
+            [
+              "Ayrton Badovini",
+              "Kawasaki ZX-10R",
+              22.0,
+              "+39.814",
+              20.0
+            ],
+            [
+              "Kenan Sofuoğlu",
+              "Honda CBR1000RR",
+              22.0,
+              "+49.956",
+              21.0
+            ],
+            [
+              "Russell Holland",
+              "Honda CBR1000RR",
+              22.0,
+              "+51.554",
+              24.0
+            ],
+            [
+              "Shuhei Aoyama",
+              "Honda CBR1000RR",
+              22.0,
+              "+51.642",
+              26.0
+            ],
+            [
+              "Loic Napoleone",
+              "Yamaha YZF-R1",
+              22.0,
+              "+1:02.682",
+              29.0
+            ],
+            [
+              "Arie Vos",
+              "Ducati 1098 RS 08",
+              22.0,
+              "+1:02.729",
+              25.0
+            ],
+            [
+              "Michel Fabrizio",
+              "Ducati 1098 F08",
+              10.0,
+              "Retirement",
+              12.0
+            ],
+            [
+              "Ryuichi Kiyonari",
+              "Honda CBR1000RR",
+              8.0,
+              "Retirement",
+              13.0
+            ],
+            [
+              "Luca Morelli",
+              "Honda CBR1000RR",
+              4.0,
+              "Retirement",
+              27.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            29.0
+          ],
+          [
+            27.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "avg",
+          "where": [
+            [
+              "c0",
+              "eq",
+              "loic napoleone"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 8789,
+    "question": "Which Grid has a Rider of loic napoleone?",
+    "table_id": "2-17004028-2",
+    "page_title": "2008 Assen Superbike World Championship round",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          0,
+          0,
+          "loic napoleone"
+        ]
+      ],
+      "agg": 5
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

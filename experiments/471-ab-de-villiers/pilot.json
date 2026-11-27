@@ -1,0 +1,178 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the lowest value for innings?\nColumns: c0 = Year (real), c1 = Matches (real), c2 = Innings (real), c3 = Not out (real), c4 = Runs (real), c5 = High Score (text), c6 = 100 (real), c7 = 50 (real), c8 = Average (text), c9 = Strike rate (text), c10 = Catches/Stumpings (text)\nCurrent table (JSON rows):\n[2005.0, 14.0, 14.0, 0.0, 221.0, \"39\", 0.0, 0.0, \"15.78\", \"66.76\", \"4/–\"]\n[2006.0, 12.0, 12.0, 1.0, 466.0, \"92*\", 0.0, 3.0, \"42.36\", \"84.88\", \"6/–\"]\n[2007.0, 33.0, 32.0, 5.0, 1209.0, \"146\", 3.0, 8.0, \"44.77\", \"92.29\", \"20/–\"]\n[2008.0, 17.0, 14.0, 2.0, 434.0, \"77\", 0.0, 3.0, \"36.16\", \"78.33\", \"15/–\"]\n[2009.0, 17.0, 17.0, 3.0, 762.0, \"121\", 1.0, 6.0, \"54.42\", \"92.81\", \"12/–\"]\n[2010.0, 16.0, 16.0, 4.0, 964.0, \"114*\", 5.0, 4.0, \"80.33\", \"102.11\", \"22/1\"]\n[2011.0, 10.0, 10.0, 1.0, 467.0, \"134\", 2.0, 2.0, \"51.88\", \"104.94\", \"7/1\"]\n[2012.0, 8.0, 8.0, 5.0, 475.0, \"125*\", 2.0, 2.0, \"158.33\", \"116.13\", \"13/1\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Matches",
+            "Innings",
+            "Not out",
+            "Runs",
+            "High Score",
+            "100",
+            "50",
+            "Average",
+            "Strike rate",
+            "Catches/Stumpings"
+          ],
+          "types": [
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "text",
+            "real",
+            "real",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              2005.0,
+              14.0,
+              14.0,
+              0.0,
+              221.0,
+              "39",
+              0.0,
+              0.0,
+              "15.78",
+              "66.76",
+              "4/–"
+            ],
+            [
+              2006.0,
+              12.0,
+              12.0,
+              1.0,
+              466.0,
+              "92*",
+              0.0,
+              3.0,
+              "42.36",
+              "84.88",
+              "6/–"
+            ],
+            [
+              2007.0,
+              33.0,
+              32.0,
+              5.0,
+              1209.0,
+              "146",
+              3.0,
+              8.0,
+              "44.77",
+              "92.29",
+              "20/–"
+            ],
+            [
+              2008.0,
+              17.0,
+              14.0,
+              2.0,
+              434.0,
+              "77",
+              0.0,
+              3.0,
+              "36.16",
+              "78.33",
+              "15/–"
+            ],
+            [
+              2009.0,
+              17.0,
+              17.0,
+              3.0,
+              762.0,
+              "121",
+              1.0,
+              6.0,
+              "54.42",
+              "92.81",
+              "12/–"
+            ],
+            [
+              2010.0,
+              16.0,
+              16.0,
+              4.0,
+              964.0,
+              "114*",
+              5.0,
+              4.0,
+              "80.33",
+              "102.11",
+              "22/1"
+            ],
+            [
+              2011.0,
+              10.0,
+              10.0,
+              1.0,
+              467.0,
+              "134",
+              2.0,
+              2.0,
+              "51.88",
+              "104.94",
+              "7/1"
+            ],
+            [
+              2012.0,
+              8.0,
+              8.0,
+              5.0,
+              475.0,
+              "125*",
+              2.0,
+              2.0,
+              "158.33",
+              "116.13",
+              "13/1"
+            ]
+          ]
+        },
+        "results": [
+          [
+            8.0
+          ],
+          [
+            8.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c2",
+          "aggregate": "min",
+          "where": []
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 4256,
+    "question": "What is the lowest value for innings?",
+    "table_id": "1-2985664-8",
+    "page_title": "AB de Villiers",
+    "source_sql": {
+      "sel": 2,
+      "conds": [],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

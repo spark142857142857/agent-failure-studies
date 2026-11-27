@@ -1,0 +1,154 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Team of honda 250cc, and a Time of 31’ 03.093 has what lowest rank?\nColumns: c0 = Rank (real), c1 = Rider (text), c2 = Team (text), c3 = Speed (text), c4 = Time (text)\nCurrent table (JSON rows):\n[1.0, \"Ian Lougher\", \"Honda 250cc\", \"100.741mph\", \"30’ 22.495\"]\n[2.0, \"Ryan Farquhar\", \"Honda 250cc\", \"100.265mph\", \"30’ 31.151\"]\n[3.0, \"Chris Palmer\", \"Honda 250cc\", \"98.607mph\", \"31’ 01.940\"]\n[4.0, \"Andrew Neill\", \"Honda 250cc\", \"98.546mph\", \"31’ 03.093\"]\n[5.0, \"Davy Morgan\", \"Honda 250cc\", \"96.314mph\", \"31’ 46.270\"]\n[6.0, \"Gary Owen\", \"Honda 250cc\", \"95.722mph\", \"31’ 58.045\"]\n[7.0, \"Phil Harvey\", \"Honda 250cc\", \"94.405mph\", \"32’ 24.803\"]\n[8.0, \"Paul Shoesmith\", \"Honda 250cc\", \"92.576mph\", \"30’ 17.957\"]\n[9.0, \"Sam Dunlop\", \"Honda 250cc\", \"92.470mph\", \"30’ 20.051\"]\n[10.0, \"Chris Barrett\", \"Yamaha 250cc\", \"91.630mph\", \"30’ 36.733\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Rider",
+            "Team",
+            "Speed",
+            "Time"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Ian Lougher",
+              "Honda 250cc",
+              "100.741mph",
+              "30’ 22.495"
+            ],
+            [
+              2.0,
+              "Ryan Farquhar",
+              "Honda 250cc",
+              "100.265mph",
+              "30’ 31.151"
+            ],
+            [
+              3.0,
+              "Chris Palmer",
+              "Honda 250cc",
+              "98.607mph",
+              "31’ 01.940"
+            ],
+            [
+              4.0,
+              "Andrew Neill",
+              "Honda 250cc",
+              "98.546mph",
+              "31’ 03.093"
+            ],
+            [
+              5.0,
+              "Davy Morgan",
+              "Honda 250cc",
+              "96.314mph",
+              "31’ 46.270"
+            ],
+            [
+              6.0,
+              "Gary Owen",
+              "Honda 250cc",
+              "95.722mph",
+              "31’ 58.045"
+            ],
+            [
+              7.0,
+              "Phil Harvey",
+              "Honda 250cc",
+              "94.405mph",
+              "32’ 24.803"
+            ],
+            [
+              8.0,
+              "Paul Shoesmith",
+              "Honda 250cc",
+              "92.576mph",
+              "30’ 17.957"
+            ],
+            [
+              9.0,
+              "Sam Dunlop",
+              "Honda 250cc",
+              "92.470mph",
+              "30’ 20.051"
+            ],
+            [
+              10.0,
+              "Chris Barrett",
+              "Yamaha 250cc",
+              "91.630mph",
+              "30’ 36.733"
+            ]
+          ]
+        },
+        "results": [
+          [
+            4.0
+          ],
+          [
+            10.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "min",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "honda 250cc"
+            ],
+            [
+              "c4",
+              "eq",
+              "31’ 03.093"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 5987,
+    "question": "Team of honda 250cc, and a Time of 31’ 03.093 has what lowest rank?",
+    "table_id": "2-14209455-11",
+    "page_title": "2008 Isle of Man TT",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          2,
+          0,
+          "honda 250cc"
+        ],
+        [
+          4,
+          0,
+          "31’ 03.093"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

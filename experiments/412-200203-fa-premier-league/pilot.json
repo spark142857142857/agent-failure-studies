@@ -1,0 +1,333 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Name the pos for west ham united\nColumns: c0 = Pos (real), c1 = Club (text), c2 = Games played (real), c3 = Red/Yellow cards (real), c4 = Positive play (real), c5 = Respect toward opponents (real), c6 = Respect toward referee (real), c7 = Behaviour of team officials (real), c8 = Points (real), c9 = Score (text), c10 = Average (text)\nCurrent table (JSON rows):\n[1.0, \"Manchester United\", 38.0, 332.0, 325.0, 223.0, 226.0, 206.0, 1312.0, \"328.00\", \"8.63\"]\n[2.0, \"Newcastle United\", 38.0, 325.0, 318.0, 217.0, 218.0, 200.0, 1278.0, \"319.50\", \"8.41\"]\n[3.0, \"Chelsea\", 38.0, 314.0, 306.0, 213.0, 221.0, 200.0, 1254.0, \"313.50\", \"8.25\"]\n[4.0, \"Liverpool\", 38.0, 324.0, 301.0, 224.0, 225.0, 180.0, 1254.0, \"313.50\", \"8.25\"]\n[5.0, \"Manchester City\", 38.0, 310.0, 288.0, 224.0, 231.0, 194.0, 1247.0, \"311.75\", \"8.20\"]\n[6.0, \"Arsenal\", 38.0, 315.0, 319.0, 214.0, 212.0, 180.0, 1240.0, \"310.00\", \"8.16\"]\n[7.0, \"Middlesbrough\", 38.0, 318.0, 290.0, 224.0, 229.0, 173.0, 1234.0, \"308.50\", \"8.12\"]\n[8.0, \"Blackburn Rovers\", 38.0, 307.0, 292.0, 219.0, 222.0, 178.0, 1218.0, \"304.50\", \"8.01\"]\n[9.0, \"Aston Villa\", 38.0, 304.0, 283.0, 212.0, 218.0, 201.0, 1218.0, \"304.50\", \"8.01\"]\n[10.0, \"Everton\", 38.0, 304.0, 293.0, 217.0, 214.0, 185.0, 1213.0, \"303.25\", \"7.98\"]\n[11.0, \"Sunderland\", 38.0, 314.0, 255.0, 220.0, 226.0, 196.0, 1211.0, \"302.75\", \"7.97\"]\n[12.0, \"Fulham\", 38.0, 304.0, 284.0, 203.0, 211.0, 203.0, 1205.0, \"301.25\", \"7.93\"]\n[13.0, \"Leeds United\", 38.0, 304.0, 290.0, 206.0, 210.0, 194.0, 1204.0, \"301.00\", \"7.92\"]\n[14.0, \"West Bromwich Albion\", 38.0, 316.0, 273.0, 219.0, 214.0, 181.0, 1203.0, \"300.75\", \"7.91\"]\n[15.0, \"Southampton\", 38.0, 323.0, 282.0, 221.0, 220.0, 154.0, 1200.0, \"300.00\", \"7.89\"]\n[16.0, \"Tottenham Hotspur\", 38.0, 309.0, 291.0, 215.0, 207.0, 174.0, 1196.0, \"299.00\", \"7.87\"]\n[17.0, \"West Ham United\", 38.0, 298.0, 281.0, 211.0, 212.0, 191.0, 1193.0, \"298.25\", \"7.85\"]\n[18.0, \"Charlton Athletic\", 38.0, 316.0, 270.0, 210.0, 214.0, 177.0, 1187.0, \"296.75\", \"7.81\"]\n[19.0, \"Bolton Wanderers\", 38.0, 299.0, 279.0, 218.0, 217.0, 161.0, 1174.0, \"293.50\", \"7.72\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Pos",
+            "Club",
+            "Games played",
+            "Red/Yellow cards",
+            "Positive play",
+            "Respect toward opponents",
+            "Respect toward referee",
+            "Behaviour of team officials",
+            "Points",
+            "Score",
+            "Average"
+          ],
+          "types": [
+            "real",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              1.0,
+              "Manchester United",
+              38.0,
+              332.0,
+              325.0,
+              223.0,
+              226.0,
+              206.0,
+              1312.0,
+              "328.00",
+              "8.63"
+            ],
+            [
+              2.0,
+              "Newcastle United",
+              38.0,
+              325.0,
+              318.0,
+              217.0,
+              218.0,
+              200.0,
+              1278.0,
+              "319.50",
+              "8.41"
+            ],
+            [
+              3.0,
+              "Chelsea",
+              38.0,
+              314.0,
+              306.0,
+              213.0,
+              221.0,
+              200.0,
+              1254.0,
+              "313.50",
+              "8.25"
+            ],
+            [
+              4.0,
+              "Liverpool",
+              38.0,
+              324.0,
+              301.0,
+              224.0,
+              225.0,
+              180.0,
+              1254.0,
+              "313.50",
+              "8.25"
+            ],
+            [
+              5.0,
+              "Manchester City",
+              38.0,
+              310.0,
+              288.0,
+              224.0,
+              231.0,
+              194.0,
+              1247.0,
+              "311.75",
+              "8.20"
+            ],
+            [
+              6.0,
+              "Arsenal",
+              38.0,
+              315.0,
+              319.0,
+              214.0,
+              212.0,
+              180.0,
+              1240.0,
+              "310.00",
+              "8.16"
+            ],
+            [
+              7.0,
+              "Middlesbrough",
+              38.0,
+              318.0,
+              290.0,
+              224.0,
+              229.0,
+              173.0,
+              1234.0,
+              "308.50",
+              "8.12"
+            ],
+            [
+              8.0,
+              "Blackburn Rovers",
+              38.0,
+              307.0,
+              292.0,
+              219.0,
+              222.0,
+              178.0,
+              1218.0,
+              "304.50",
+              "8.01"
+            ],
+            [
+              9.0,
+              "Aston Villa",
+              38.0,
+              304.0,
+              283.0,
+              212.0,
+              218.0,
+              201.0,
+              1218.0,
+              "304.50",
+              "8.01"
+            ],
+            [
+              10.0,
+              "Everton",
+              38.0,
+              304.0,
+              293.0,
+              217.0,
+              214.0,
+              185.0,
+              1213.0,
+              "303.25",
+              "7.98"
+            ],
+            [
+              11.0,
+              "Sunderland",
+              38.0,
+              314.0,
+              255.0,
+              220.0,
+              226.0,
+              196.0,
+              1211.0,
+              "302.75",
+              "7.97"
+            ],
+            [
+              12.0,
+              "Fulham",
+              38.0,
+              304.0,
+              284.0,
+              203.0,
+              211.0,
+              203.0,
+              1205.0,
+              "301.25",
+              "7.93"
+            ],
+            [
+              13.0,
+              "Leeds United",
+              38.0,
+              304.0,
+              290.0,
+              206.0,
+              210.0,
+              194.0,
+              1204.0,
+              "301.00",
+              "7.92"
+            ],
+            [
+              14.0,
+              "West Bromwich Albion",
+              38.0,
+              316.0,
+              273.0,
+              219.0,
+              214.0,
+              181.0,
+              1203.0,
+              "300.75",
+              "7.91"
+            ],
+            [
+              15.0,
+              "Southampton",
+              38.0,
+              323.0,
+              282.0,
+              221.0,
+              220.0,
+              154.0,
+              1200.0,
+              "300.00",
+              "7.89"
+            ],
+            [
+              16.0,
+              "Tottenham Hotspur",
+              38.0,
+              309.0,
+              291.0,
+              215.0,
+              207.0,
+              174.0,
+              1196.0,
+              "299.00",
+              "7.87"
+            ],
+            [
+              17.0,
+              "West Ham United",
+              38.0,
+              298.0,
+              281.0,
+              211.0,
+              212.0,
+              191.0,
+              1193.0,
+              "298.25",
+              "7.85"
+            ],
+            [
+              18.0,
+              "Charlton Athletic",
+              38.0,
+              316.0,
+              270.0,
+              210.0,
+              214.0,
+              177.0,
+              1187.0,
+              "296.75",
+              "7.81"
+            ],
+            [
+              19.0,
+              "Bolton Wanderers",
+              38.0,
+              299.0,
+              279.0,
+              218.0,
+              217.0,
+              161.0,
+              1174.0,
+              "293.50",
+              "7.72"
+            ]
+          ]
+        },
+        "results": [
+          [
+            17.0
+          ],
+          [
+            16.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "min",
+          "where": [
+            [
+              "c1",
+              "eq",
+              "West Ham United"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 1365,
+    "question": "Name the pos for west ham united",
+    "table_id": "1-226619-12",
+    "page_title": "2002–03 FA Premier League",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          1,
+          0,
+          "West Ham United"
+        ]
+      ],
+      "agg": 2
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

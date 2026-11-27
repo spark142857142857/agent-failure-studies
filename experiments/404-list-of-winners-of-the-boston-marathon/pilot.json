@@ -1,0 +1,284 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: How many won the Men's Open if the players are from Sweden?\nColumns: c0 = Country (text), c1 = Mens Open (real), c2 = Womens Open (real), c3 = Mens Wheelchair (real), c4 = Womens Wheelchair (real), c5 = Total (real)\nCurrent table (JSON rows):\n[\"United States\", 44.0, 15.0, 12.0, 25.0, 96.0]\n[\"Kenya\", 20.0, 10.0, 0.0, 0.0, 30.0]\n[\"Canada\", 16.0, 1.0, 4.0, 0.0, 21.0]\n[\"Japan\", 8.0, 0.0, 3.0, 5.0, 16.0]\n[\"Switzerland\", 0.0, 0.0, 7.0, 2.0, 9.0]\n[\"South Africa\", 0.0, 0.0, 9.0, 0.0, 9.0]\n[\"Ethiopia\", 4.0, 4.0, 0.0, 0.0, 8.0]\n[\"Finland\", 7.0, 0.0, 0.0, 0.0, 7.0]\n[\"Germany\", 1.0, 5.0, 0.0, 0.0, 6.0]\n[\"Australia\", 1.0, 0.0, 0.0, 4.0, 5.0]\n[\"Russia\", 0.0, 4.0, 0.0, 0.0, 4.0]\n[\"France\", 0.0, 0.0, 3.0, 0.0, 3.0]\n[\"New Zealand\", 1.0, 2.0, 0.0, 0.0, 3.0]\n[\"Portugal\", 0.0, 3.0, 0.0, 0.0, 3.0]\n[\"South Korea\", 3.0, 0.0, 0.0, 0.0, 3.0]\n[\"United Kingdom\", 3.0, 0.0, 0.0, 0.0, 3.0]\n[\"Belgium\", 2.0, 0.0, 0.0, 0.0, 2.0]\n[\"Norway\", 0.0, 2.0, 0.0, 0.0, 2.0]\n[\"Colombia\", 1.0, 0.0, 0.0, 0.0, 1.0]\n[\"Denmark\", 0.0, 0.0, 0.0, 1.0, 1.0]\n[\"Greece\", 1.0, 0.0, 0.0, 0.0, 1.0]\n[\"Guatemala\", 1.0, 0.0, 0.0, 0.0, 1.0]\n[\"Ireland\", 1.0, 0.0, 0.0, 0.0, 1.0]\n[\"Italy\", 1.0, 0.0, 0.0, 0.0, 1.0]\n[\"Poland\", 0.0, 1.0, 0.0, 0.0, 1.0]\n[\"Sweden\", 1.0, 0.0, 0.0, 0.0, 1.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Country",
+            "Mens Open",
+            "Womens Open",
+            "Mens Wheelchair",
+            "Womens Wheelchair",
+            "Total"
+          ],
+          "types": [
+            "text",
+            "real",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "United States",
+              44.0,
+              15.0,
+              12.0,
+              25.0,
+              96.0
+            ],
+            [
+              "Kenya",
+              20.0,
+              10.0,
+              0.0,
+              0.0,
+              30.0
+            ],
+            [
+              "Canada",
+              16.0,
+              1.0,
+              4.0,
+              0.0,
+              21.0
+            ],
+            [
+              "Japan",
+              8.0,
+              0.0,
+              3.0,
+              5.0,
+              16.0
+            ],
+            [
+              "Switzerland",
+              0.0,
+              0.0,
+              7.0,
+              2.0,
+              9.0
+            ],
+            [
+              "South Africa",
+              0.0,
+              0.0,
+              9.0,
+              0.0,
+              9.0
+            ],
+            [
+              "Ethiopia",
+              4.0,
+              4.0,
+              0.0,
+              0.0,
+              8.0
+            ],
+            [
+              "Finland",
+              7.0,
+              0.0,
+              0.0,
+              0.0,
+              7.0
+            ],
+            [
+              "Germany",
+              1.0,
+              5.0,
+              0.0,
+              0.0,
+              6.0
+            ],
+            [
+              "Australia",
+              1.0,
+              0.0,
+              0.0,
+              4.0,
+              5.0
+            ],
+            [
+              "Russia",
+              0.0,
+              4.0,
+              0.0,
+              0.0,
+              4.0
+            ],
+            [
+              "France",
+              0.0,
+              0.0,
+              3.0,
+              0.0,
+              3.0
+            ],
+            [
+              "New Zealand",
+              1.0,
+              2.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              "Portugal",
+              0.0,
+              3.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              "South Korea",
+              3.0,
+              0.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              "United Kingdom",
+              3.0,
+              0.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              "Belgium",
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              2.0
+            ],
+            [
+              "Norway",
+              0.0,
+              2.0,
+              0.0,
+              0.0,
+              2.0
+            ],
+            [
+              "Colombia",
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              "Denmark",
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              "Greece",
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              "Guatemala",
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              "Ireland",
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              "Italy",
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              "Poland",
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              "Sweden",
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "count",
+          "where": [
+            [
+              "c0",
+              "eq",
+              "Sweden"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 1836,
+    "question": "How many won the Men's Open if the players are from Sweden?",
+    "table_id": "1-182298-5",
+    "page_title": "List of winners of the Boston Marathon",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          0,
+          0,
+          "Sweden"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

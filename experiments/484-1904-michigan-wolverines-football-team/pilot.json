@@ -1,0 +1,168 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Name the number of field goals for 19 extra points\nColumns: c0 = Player (text), c1 = Position (text), c2 = Starter (text), c3 = Touchdowns (real), c4 = Extra points (real), c5 = Field goals (real), c6 = Points (real)\nCurrent table (JSON rows):\n[\"Curtis\", \"Left tackle\", \"Yes\", 6.0, 19.0, 0.0, 49.0]\n[\"Norcross\", \"Quarterback\", \"Yes\", 5.0, 0.0, 0.0, 25.0]\n[\"Clark\", \"Fullback\", \"Yes\", 3.0, 0.0, 0.0, 15.0]\n[\"Magoffin\", \"Right halfback\", \"Yes\", 2.0, 1.0, 0.0, 11.0]\n[\"Graham\", \"Right tackle\", \"Yes\", 1.0, 0.0, 0.0, 5.0]\n[\"Patrick\", \"Right tackle\", \"No\", 1.0, 0.0, 0.0, 5.0]\n[\"H. Hammond\", \"Right end\", \"Yes\", 1.0, 0.0, 0.0, 5.0]\n[\"Schulte\", \"Left guard\", \"Yes\", 1.0, 0.0, 0.0, 5.0]\n[\"Carter\", \"Right guard\", \"Yes\", 1.0, 0.0, 0.0, 5.0]\n[\"Becker\", \"Quarterback\", \"No\", 1.0, 0.0, 0.0, 5.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Player",
+            "Position",
+            "Starter",
+            "Touchdowns",
+            "Extra points",
+            "Field goals",
+            "Points"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "Curtis",
+              "Left tackle",
+              "Yes",
+              6.0,
+              19.0,
+              0.0,
+              49.0
+            ],
+            [
+              "Norcross",
+              "Quarterback",
+              "Yes",
+              5.0,
+              0.0,
+              0.0,
+              25.0
+            ],
+            [
+              "Clark",
+              "Fullback",
+              "Yes",
+              3.0,
+              0.0,
+              0.0,
+              15.0
+            ],
+            [
+              "Magoffin",
+              "Right halfback",
+              "Yes",
+              2.0,
+              1.0,
+              0.0,
+              11.0
+            ],
+            [
+              "Graham",
+              "Right tackle",
+              "Yes",
+              1.0,
+              0.0,
+              0.0,
+              5.0
+            ],
+            [
+              "Patrick",
+              "Right tackle",
+              "No",
+              1.0,
+              0.0,
+              0.0,
+              5.0
+            ],
+            [
+              "H. Hammond",
+              "Right end",
+              "Yes",
+              1.0,
+              0.0,
+              0.0,
+              5.0
+            ],
+            [
+              "Schulte",
+              "Left guard",
+              "Yes",
+              1.0,
+              0.0,
+              0.0,
+              5.0
+            ],
+            [
+              "Carter",
+              "Right guard",
+              "Yes",
+              1.0,
+              0.0,
+              0.0,
+              5.0
+            ],
+            [
+              "Becker",
+              "Quarterback",
+              "No",
+              1.0,
+              0.0,
+              0.0,
+              5.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c5",
+          "aggregate": "count",
+          "where": [
+            [
+              "c4",
+              "eq",
+              19
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 469,
+    "question": "Name the number of field goals for 19 extra points",
+    "table_id": "1-14342592-8",
+    "page_title": "1904 Michigan Wolverines football team",
+    "source_sql": {
+      "sel": 5,
+      "conds": [
+        [
+          4,
+          0,
+          19
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

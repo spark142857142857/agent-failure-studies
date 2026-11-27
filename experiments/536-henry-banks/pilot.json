@@ -1,0 +1,117 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What entrant drove a car with a Moore chassis prior to 1953?\nColumns: c0 = Year (real), c1 = Entrant (text), c2 = Chassis (text), c3 = Engine (text), c4 = Points (real)\nCurrent table (JSON rows):\n[1950.0, \"Indianapolis Race Cars\", \"Maserati 8CTF\", \"Offenhauser L4\", 0.0]\n[1951.0, \"Blue Crown Spark Plug / Hopkins\", \"Moore\", \"Offenhauser L4\", 0.0]\n[1952.0, \"Blue Crown Spark Plug / Hopkins\", \"Lesovsky\", \"Offenhauser L4\", 0.0]\n[1953.0, \"Hopkins / Motor Racers\", \"Lesovsky\", \"Offenhauser L4\", 0.0]\n[1954.0, \"Hopkins / Motor Racers\", \"Lesovsky\", \"Offenhauser L4\", 0.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Entrant",
+            "Chassis",
+            "Engine",
+            "Points"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              1950.0,
+              "Indianapolis Race Cars",
+              "Maserati 8CTF",
+              "Offenhauser L4",
+              0.0
+            ],
+            [
+              1951.0,
+              "Blue Crown Spark Plug / Hopkins",
+              "Moore",
+              "Offenhauser L4",
+              0.0
+            ],
+            [
+              1952.0,
+              "Blue Crown Spark Plug / Hopkins",
+              "Lesovsky",
+              "Offenhauser L4",
+              0.0
+            ],
+            [
+              1953.0,
+              "Hopkins / Motor Racers",
+              "Lesovsky",
+              "Offenhauser L4",
+              0.0
+            ],
+            [
+              1954.0,
+              "Hopkins / Motor Racers",
+              "Lesovsky",
+              "Offenhauser L4",
+              0.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            "Blue Crown Spark Plug / Hopkins"
+          ],
+          []
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "none",
+          "where": [
+            [
+              "c0",
+              "lt",
+              1953
+            ],
+            [
+              "c2",
+              "eq",
+              "moore"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 14648,
+    "question": "What entrant drove a car with a Moore chassis prior to 1953?",
+    "table_id": "2-1252093-3",
+    "page_title": "Henry Banks",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          0,
+          2,
+          1953
+        ],
+        [
+          2,
+          0,
+          "moore"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

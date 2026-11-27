@@ -1,0 +1,191 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: Who won for Forsythe Racing when Bobby Rahal had pole position?\nColumns: c0 = Name (text), c1 = Pole Position (text), c2 = Fastest Lap (text), c3 = Winning driver (text), c4 = Winning team (text), c5 = Report (text)\nCurrent table (JSON rows):\n[\"Kraco Dixie 200\", \"Rick Mears\", \"26.730\", \"Gordon Johncock\", \"Patrick Racing\", \"Report\"]\n[\"Indianapolis 500\", \"Teo Fabi\", \"2:53.582\", \"Tom Sneva\", \"Bignotti-Cotter Racing\", \"Report\"]\n[\"Dana-Rex Mays 150\", \"Teo Fabi\", \"26.259\", \"Tom Sneva\", \"Bignotti-Cotter Racing\", \"Report\"]\n[\"Budweiser Cleveland 500\", \"Mario Andretti\", \"1:13.516\", \"Al Unser\", \"Penske Racing\", \"Report\"]\n[\"Michigan 500\", \"Teo Fabi\", \"35.621\", \"John Paul, Jr.\", \"VDS Racing\", \"Report\"]\n[\"Promi Veal 200\", \"Mario Andretti\", \"1:58.898\", \"Mario Andretti\", \"Newman/Haas Racing\", \"Report\"]\n[\"Domino's Pizza 500\", \"Tom Sneva\", \"46.912\", \"Teo Fabi\", \"Forsythe Racing\", \"Report\"]\n[\"LA Times/Budweiser 500\", \"Teo Fabi\", \"1:30.887\", \"Bobby Rahal\", \"Truesports\", \"Report\"]\n[\"Escort Radar Warning 200\", \"Bobby Rahal\", \"1:21.364\", \"Teo Fabi\", \"Forsythe Racing\", \"Report\"]\n[\"Detroit News Grand Prix\", \"Bobby Rahal\", \"35.075\", \"Rick Mears\", \"Penske Racing\", \"Report\"]\n[\"Caesars Palace Grand Prix\", \"John Paul, Jr.\", \"34.888\", \"Mario Andretti\", \"Newman/Haas Racing\", \"Report\"]\n[\"Cribari Wines 300k\", \"Teo Fabi\", \"56.920\", \"Teo Fabi\", \"Forsythe Racing\", \"Report\"]\n[\"Miller High Life 150\", \"Teo Fabi\", \"24.947\", \"Teo Fabi\", \"Forsythe Racing\", \"Report\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Name",
+            "Pole Position",
+            "Fastest Lap",
+            "Winning driver",
+            "Winning team",
+            "Report"
+          ],
+          "types": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Kraco Dixie 200",
+              "Rick Mears",
+              "26.730",
+              "Gordon Johncock",
+              "Patrick Racing",
+              "Report"
+            ],
+            [
+              "Indianapolis 500",
+              "Teo Fabi",
+              "2:53.582",
+              "Tom Sneva",
+              "Bignotti-Cotter Racing",
+              "Report"
+            ],
+            [
+              "Dana-Rex Mays 150",
+              "Teo Fabi",
+              "26.259",
+              "Tom Sneva",
+              "Bignotti-Cotter Racing",
+              "Report"
+            ],
+            [
+              "Budweiser Cleveland 500",
+              "Mario Andretti",
+              "1:13.516",
+              "Al Unser",
+              "Penske Racing",
+              "Report"
+            ],
+            [
+              "Michigan 500",
+              "Teo Fabi",
+              "35.621",
+              "John Paul, Jr.",
+              "VDS Racing",
+              "Report"
+            ],
+            [
+              "Promi Veal 200",
+              "Mario Andretti",
+              "1:58.898",
+              "Mario Andretti",
+              "Newman/Haas Racing",
+              "Report"
+            ],
+            [
+              "Domino's Pizza 500",
+              "Tom Sneva",
+              "46.912",
+              "Teo Fabi",
+              "Forsythe Racing",
+              "Report"
+            ],
+            [
+              "LA Times/Budweiser 500",
+              "Teo Fabi",
+              "1:30.887",
+              "Bobby Rahal",
+              "Truesports",
+              "Report"
+            ],
+            [
+              "Escort Radar Warning 200",
+              "Bobby Rahal",
+              "1:21.364",
+              "Teo Fabi",
+              "Forsythe Racing",
+              "Report"
+            ],
+            [
+              "Detroit News Grand Prix",
+              "Bobby Rahal",
+              "35.075",
+              "Rick Mears",
+              "Penske Racing",
+              "Report"
+            ],
+            [
+              "Caesars Palace Grand Prix",
+              "John Paul, Jr.",
+              "34.888",
+              "Mario Andretti",
+              "Newman/Haas Racing",
+              "Report"
+            ],
+            [
+              "Cribari Wines 300k",
+              "Teo Fabi",
+              "56.920",
+              "Teo Fabi",
+              "Forsythe Racing",
+              "Report"
+            ],
+            [
+              "Miller High Life 150",
+              "Teo Fabi",
+              "24.947",
+              "Teo Fabi",
+              "Forsythe Racing",
+              "Report"
+            ]
+          ]
+        },
+        "results": [
+          [
+            "Escort Radar Warning 200"
+          ],
+          [
+            "LA Times/Budweiser 500",
+            "Escort Radar Warning 200"
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "none",
+          "where": [
+            [
+              "c4",
+              "eq",
+              "forsythe racing"
+            ],
+            [
+              "c1",
+              "eq",
+              "bobby rahal"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 4535,
+    "question": "Who won for Forsythe Racing when Bobby Rahal had pole position?",
+    "table_id": "2-10706961-2",
+    "page_title": "1983 IndyCar season",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          4,
+          0,
+          "forsythe racing"
+        ],
+        [
+          1,
+          0,
+          "bobby rahal"
+        ]
+      ],
+      "agg": 0
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

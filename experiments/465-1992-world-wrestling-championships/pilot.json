@@ -1,0 +1,158 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the total number of Bronze when gold is more than 1 and nation is total?\nColumns: c0 = Rank (text), c1 = Nation (text), c2 = Gold (real), c3 = Silver (real), c4 = Bronze (real), c5 = Total (real)\nCurrent table (JSON rows):\n[\"1\", \"China\", 4.0, 0.0, 1.0, 5.0]\n[\"2\", \"Venezuela\", 2.0, 0.0, 0.0, 2.0]\n[\"3\", \"Japan\", 1.0, 6.0, 1.0, 8.0]\n[\"4\", \"Norway\", 1.0, 0.0, 2.0, 3.0]\n[\"5\", \"United States\", 1.0, 0.0, 0.0, 1.0]\n[\"6\", \"Russia\", 0.0, 1.0, 3.0, 4.0]\n[\"7\", \"Chinese Taipei\", 0.0, 1.0, 1.0, 2.0]\n[\"7\", \"France\", 0.0, 1.0, 1.0, 2.0]\n[\"Total\", \"Total\", 9.0, 9.0, 9.0, 27.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Rank",
+            "Nation",
+            "Gold",
+            "Silver",
+            "Bronze",
+            "Total"
+          ],
+          "types": [
+            "text",
+            "text",
+            "real",
+            "real",
+            "real",
+            "real"
+          ],
+          "rows": [
+            [
+              "1",
+              "China",
+              4.0,
+              0.0,
+              1.0,
+              5.0
+            ],
+            [
+              "2",
+              "Venezuela",
+              2.0,
+              0.0,
+              0.0,
+              2.0
+            ],
+            [
+              "3",
+              "Japan",
+              1.0,
+              6.0,
+              1.0,
+              8.0
+            ],
+            [
+              "4",
+              "Norway",
+              1.0,
+              0.0,
+              2.0,
+              3.0
+            ],
+            [
+              "5",
+              "United States",
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              "6",
+              "Russia",
+              0.0,
+              1.0,
+              3.0,
+              4.0
+            ],
+            [
+              "7",
+              "Chinese Taipei",
+              0.0,
+              1.0,
+              1.0,
+              2.0
+            ],
+            [
+              "7",
+              "France",
+              0.0,
+              1.0,
+              1.0,
+              2.0
+            ],
+            [
+              "Total",
+              "Total",
+              9.0,
+              9.0,
+              9.0,
+              27.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "source_recipe": {
+          "field": "c4",
+          "aggregate": "count",
+          "where": [
+            [
+              "c2",
+              "gt",
+              1
+            ],
+            [
+              "c1",
+              "eq",
+              "total"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "dev",
+    "zero_based_line": 4026,
+    "question": "What is the total number of Bronze when gold is more than 1 and nation is total?",
+    "table_id": "2-15400315-1",
+    "page_title": "1992 World Wrestling Championships",
+    "source_sql": {
+      "sel": 4,
+      "conds": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          "total"
+        ]
+      ],
+      "agg": 3
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

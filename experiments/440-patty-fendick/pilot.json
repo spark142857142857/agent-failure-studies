@@ -1,0 +1,143 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the sum of Year(s), when Championship is \"Australian Open\", when Outcome is \"Runner-Up\", and when Score in Final is 3-6, 6-3, 6-2?\nColumns: c0 = Outcome (text), c1 = Year (real), c2 = Championship (text), c3 = Surface (text), c4 = Partner (text), c5 = Opponents in final (text), c6 = Score in final (text)\nCurrent table (JSON rows):\n[\"Runner-up\", 1988.0, \"US Open\", \"Hard\", \"Jill Hetherington\", \"Gigi Fernández Robin White\", \"6–4, 6–1\"]\n[\"Runner-up\", 1989.0, \"Australian Open\", \"Hard\", \"Jill Hetherington\", \"Martina Navrátilová Pam Shriver\", \"3-6, 6-3, 6-2\"]\n[\"Runner-up\", 1990.0, \"Australian Open\", \"Hard\", \"Mary Joe Fernandez\", \"Jana Novotná Helena Suková\", \"7–6(5), 7–6(6)\"]\n[\"Winner\", 1991.0, \"Australian Open\", \"Hard\", \"Mary Joe Fernandez\", \"Gigi Fernández Jana Novotná\", \"7–6(4), 6–1\"]\n[\"Runner-up\", 1994.0, \"Australian Open\", \"Hard\", \"Meredith McGrath\", \"Gigi Fernández Natalia Zvereva\", \"6–3, 4–6, 6–4\"]",
+      "expected": {
+        "table": {
+          "header": [
+            "Outcome",
+            "Year",
+            "Championship",
+            "Surface",
+            "Partner",
+            "Opponents in final",
+            "Score in final"
+          ],
+          "types": [
+            "text",
+            "real",
+            "text",
+            "text",
+            "text",
+            "text",
+            "text"
+          ],
+          "rows": [
+            [
+              "Runner-up",
+              1988.0,
+              "US Open",
+              "Hard",
+              "Jill Hetherington",
+              "Gigi Fernández Robin White",
+              "6–4, 6–1"
+            ],
+            [
+              "Runner-up",
+              1989.0,
+              "Australian Open",
+              "Hard",
+              "Jill Hetherington",
+              "Martina Navrátilová Pam Shriver",
+              "3-6, 6-3, 6-2"
+            ],
+            [
+              "Runner-up",
+              1990.0,
+              "Australian Open",
+              "Hard",
+              "Mary Joe Fernandez",
+              "Jana Novotná Helena Suková",
+              "7–6(5), 7–6(6)"
+            ],
+            [
+              "Winner",
+              1991.0,
+              "Australian Open",
+              "Hard",
+              "Mary Joe Fernandez",
+              "Gigi Fernández Jana Novotná",
+              "7–6(4), 6–1"
+            ],
+            [
+              "Runner-up",
+              1994.0,
+              "Australian Open",
+              "Hard",
+              "Meredith McGrath",
+              "Gigi Fernández Natalia Zvereva",
+              "6–3, 4–6, 6–4"
+            ]
+          ]
+        },
+        "results": [
+          [
+            1989.0
+          ],
+          [
+            3978.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c1",
+          "aggregate": "sum",
+          "where": [
+            [
+              "c2",
+              "eq",
+              "australian open"
+            ],
+            [
+              "c0",
+              "eq",
+              "runner-up"
+            ],
+            [
+              "c6",
+              "eq",
+              "3-6, 6-3, 6-2"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 8767,
+    "question": "What is the sum of Year(s), when Championship is \"Australian Open\", when Outcome is \"Runner-Up\", and when Score in Final is 3-6, 6-3, 6-2?",
+    "table_id": "2-1676941-1",
+    "page_title": "Patty Fendick",
+    "source_sql": {
+      "sel": 1,
+      "conds": [
+        [
+          2,
+          0,
+          "australian open"
+        ],
+        [
+          0,
+          0,
+          "runner-up"
+        ],
+        [
+          6,
+          0,
+          "3-6, 6-3, 6-2"
+        ]
+      ],
+      "agg": 4
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}

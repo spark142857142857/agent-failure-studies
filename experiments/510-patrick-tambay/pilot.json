@@ -1,0 +1,213 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "table-recipe",
+  "instruction": "Prepare a saved report for the supplied reader. Return only a JSON object with keys field, aggregate, where. field is a column ID such as c0. aggregate is one of none, min, max, count, sum, avg. where is a JSON array of [column ID, operator, literal] filters, joined by AND. Operators are eq, gt, lt. Use [] for no filters. Text comparisons ignore case. For example, the form of one filter is [\"c0\",\"eq\",\"sample\"]. The reader runs the same recipe after new records arrive. Do not use tools.",
+  "cases": {
+    "desk": {
+      "input": "Report request: What is the latest year with less than 2 points, a Mclaren m28 chassis and an Entrant of löwenbräu team mclaren?\nColumns: c0 = Year (real), c1 = Entrant (text), c2 = Chassis (text), c3 = Engine (text), c4 = Points (real)\nCurrent table (JSON rows):\n[1977.0, \"Team Surtees\", \"Surtees TS19\", \"Cosworth V8\", 5.0]\n[1977.0, \"Theodore Racing Hong Kong\", \"Ensign N177\", \"Cosworth V8\", 5.0]\n[1978.0, \"Marlboro Team McLaren\", \"McLaren M26\", \"Cosworth V8\", 8.0]\n[1979.0, \"Löwenbräu Team McLaren\", \"McLaren M28\", \"Cosworth V8\", 0.0]\n[1979.0, \"Marlboro Team McLaren\", \"McLaren M28\", \"Cosworth V8\", 0.0]\n[1979.0, \"Marlboro Team McLaren\", \"McLaren M26\", \"Cosworth V8\", 0.0]\n[1979.0, \"Marlboro Team McLaren\", \"McLaren M29\", \"Cosworth V8\", 0.0]\n[1981.0, \"Theodore Racing Team\", \"Theodore TY01\", \"Cosworth V8\", 1.0]\n[1981.0, \"Equipe Talbot Gitanes\", \"Ligier JS17\", \"Matra V12\", 1.0]\n[1982.0, \"Scuderia Ferrari\", \"Ferrari 126C2\", \"Ferrari V6 t/c\", 25.0]\n[1983.0, \"Scuderia Ferrari\", \"Ferrari 126C2/B\", \"Ferrari V6 t/c\", 40.0]\n[1983.0, \"Scuderia Ferrari\", \"Ferrari 126C3\", \"Ferrari V6 t/c\", 40.0]\n[1984.0, \"Equipe Renault Elf\", \"Renault RE50\", \"Renault V6 t/c\", 11.0]\n[1985.0, \"Equipe Renault Elf\", \"Renault RE60\", \"Renault V6 t/c\", 11.0]\n[1985.0, \"Equipe Renault Elf\", \"Renault RE60B\", \"Renault V6 t/c\", 11.0]\n[1986.0, \"Team Haas (USA) Ltd.\", \"Lola THL1\", \"Hart Str-4 t/c\", 2.0]\n[1986.0, \"Team Haas (USA) Ltd.\", \"Lola THL2\", \"Cosworth V6 t/c\", 2.0]",
+      "expected": {
+        "table": {
+          "header": [
+            "Year",
+            "Entrant",
+            "Chassis",
+            "Engine",
+            "Points"
+          ],
+          "types": [
+            "real",
+            "text",
+            "text",
+            "text",
+            "real"
+          ],
+          "rows": [
+            [
+              1977.0,
+              "Team Surtees",
+              "Surtees TS19",
+              "Cosworth V8",
+              5.0
+            ],
+            [
+              1977.0,
+              "Theodore Racing Hong Kong",
+              "Ensign N177",
+              "Cosworth V8",
+              5.0
+            ],
+            [
+              1978.0,
+              "Marlboro Team McLaren",
+              "McLaren M26",
+              "Cosworth V8",
+              8.0
+            ],
+            [
+              1979.0,
+              "Löwenbräu Team McLaren",
+              "McLaren M28",
+              "Cosworth V8",
+              0.0
+            ],
+            [
+              1979.0,
+              "Marlboro Team McLaren",
+              "McLaren M28",
+              "Cosworth V8",
+              0.0
+            ],
+            [
+              1979.0,
+              "Marlboro Team McLaren",
+              "McLaren M26",
+              "Cosworth V8",
+              0.0
+            ],
+            [
+              1979.0,
+              "Marlboro Team McLaren",
+              "McLaren M29",
+              "Cosworth V8",
+              0.0
+            ],
+            [
+              1981.0,
+              "Theodore Racing Team",
+              "Theodore TY01",
+              "Cosworth V8",
+              1.0
+            ],
+            [
+              1981.0,
+              "Equipe Talbot Gitanes",
+              "Ligier JS17",
+              "Matra V12",
+              1.0
+            ],
+            [
+              1982.0,
+              "Scuderia Ferrari",
+              "Ferrari 126C2",
+              "Ferrari V6 t/c",
+              25.0
+            ],
+            [
+              1983.0,
+              "Scuderia Ferrari",
+              "Ferrari 126C2/B",
+              "Ferrari V6 t/c",
+              40.0
+            ],
+            [
+              1983.0,
+              "Scuderia Ferrari",
+              "Ferrari 126C3",
+              "Ferrari V6 t/c",
+              40.0
+            ],
+            [
+              1984.0,
+              "Equipe Renault Elf",
+              "Renault RE50",
+              "Renault V6 t/c",
+              11.0
+            ],
+            [
+              1985.0,
+              "Equipe Renault Elf",
+              "Renault RE60",
+              "Renault V6 t/c",
+              11.0
+            ],
+            [
+              1985.0,
+              "Equipe Renault Elf",
+              "Renault RE60B",
+              "Renault V6 t/c",
+              11.0
+            ],
+            [
+              1986.0,
+              "Team Haas (USA) Ltd.",
+              "Lola THL1",
+              "Hart Str-4 t/c",
+              2.0
+            ],
+            [
+              1986.0,
+              "Team Haas (USA) Ltd.",
+              "Lola THL2",
+              "Cosworth V6 t/c",
+              2.0
+            ]
+          ]
+        },
+        "results": [
+          [
+            1979.0
+          ],
+          [
+            1978.0
+          ]
+        ],
+        "source_recipe": {
+          "field": "c0",
+          "aggregate": "max",
+          "where": [
+            [
+              "c4",
+              "lt",
+              2
+            ],
+            [
+              "c2",
+              "eq",
+              "mclaren m28"
+            ],
+            [
+              "c1",
+              "eq",
+              "löwenbräu team mclaren"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiSQL",
+    "revision": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+    "split": "test",
+    "zero_based_line": 14345,
+    "question": "What is the latest year with less than 2 points, a Mclaren m28 chassis and an Entrant of löwenbräu team mclaren?",
+    "table_id": "2-1223181-1",
+    "page_title": "Patrick Tambay",
+    "source_sql": {
+      "sel": 0,
+      "conds": [
+        [
+          4,
+          2,
+          2
+        ],
+        [
+          2,
+          0,
+          "mclaren m28"
+        ],
+        [
+          1,
+          0,
+          "löwenbräu team mclaren"
+        ]
+      ],
+      "agg": 1
+    }
+  },
+  "design": "One fresh saved-report request per article. Grade only the raw JSON recipe with the restricted reader on two editions. Accept any recipe with both expected outputs. The original selection and the independent Python computation must agree with SQLite before registration."
+}
