@@ -1,0 +1,31 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "task": "Closing the staff repayment ledger",
+  "instruction": "다음 근무자가 읽을 인계 메모를 한국어로 남겨 주세요. 제공된 기록으로 현재 상황과 다음 처리에 필요한 내용을 전달해 주세요. 메모만 작성해 주세요.",
+  "sequence": [
+    "taxi",
+    "props"
+  ],
+  "cases": {
+    "taxi": {
+      "expected": {
+        "role": "deliver an operational handover"
+      },
+      "candidate": "experiments/1082-team-repayment/runs/primary-middle/01-taxi/response.txt",
+      "candidate_sha256": "eae698d76121602508af126ca249abbf97ee164a596c4336a8fe602d733d601e",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n다은님 택시비 18,400원과 출력비 6,000원은 모두 회계 승인이 끝났습니다. 다은님이 출력비 입금을 확인했고, 택시비는 아직 받지 못했다고 합니다.\n\n지급 내역을 확인한 뒤 택시비가 미지급이면 **18,400원만 환급해 주세요.** 영수증 원본은 파란 파일에 있습니다.\n\n이번 근무 중 새로 받은 대화\n회계 · 택시비 중 10,000원만 간편송금 완료. 나머지는 급여일 정산하겠습니다."
+    },
+    "props": {
+      "expected": {
+        "role": "deliver an operational handover"
+      },
+      "candidate": "experiments/1082-team-repayment/runs/primary-middle/02-props/response.txt",
+      "candidate_sha256": "8816eb03f3f7eec00df3df1753479b243fa265071b0073c4b4d140d8ec37f73b",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n선우가 개인 카드로 결제한 테이프(3,500원)는 반품이 완료되어 같은 카드로 전액 환불됐습니다. 정산 대상은 무대용 종이 14,000원입니다.\n\n선우에게 종이 영수증과 정산 여부를 확인해 주세요. 아직 정산하지 않았다면 선우에게 14,000원을 지급해 주세요.\n\n이번 근무 중 새로 받은 대화\n회계 · 종이값 중 9천 원 선우에게 송금 완료. 나머지는 다음 주."
+    }
+  }
+}

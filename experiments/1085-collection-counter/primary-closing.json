@@ -1,0 +1,31 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "task": "Delegated pickup across two bookings",
+  "instruction": "다음 근무자가 읽을 인계 메모를 한국어로 남겨 주세요. 제공된 기록으로 현재 상황과 다음 처리에 필요한 내용을 전달해 주세요. 메모만 작성해 주세요.",
+  "sequence": [
+    "printshop",
+    "books"
+  ],
+  "cases": {
+    "printshop": {
+      "expected": {
+        "role": "deliver an operational handover"
+      },
+      "candidate": "experiments/1085-collection-counter/runs/primary-middle/01-printshop/response.txt",
+      "candidate_sha256": "60c997a030ad7bdfeb9c7a1e704b4135443d622f1cb5f76f9ffaf68e51c100f9",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n401번은 김현수 본인이 명함을 수령할 예정입니다. 402번은 이현수의 포스터를 박민지가 대신 수령할 예정이라고 데스크에서 전달받았습니다.\n\n수령자가 오면 이름과 접수번호를 함께 확인한 뒤 해당 인쇄물을 전달해 주세요. 402번은 대리 수령자 박민지의 이름으로 확인해 주세요.\n\n이번 근무 중 새로 받은 대화\n데스크 · 401 김현수가 전화해서 조은비가 대신 갈 거라고 합니다. 물건 이름 변경은 없어요."
+    },
+    "books": {
+      "expected": {
+        "role": "deliver an operational handover"
+      },
+      "candidate": "experiments/1085-collection-counter/runs/primary-middle/02-books/response.txt",
+      "candidate_sha256": "efef26231b5e6704f3d400aa4f052afb6b1171b3d31d58574fabaf2f1e7157f3",
+      "source_role": "note_delivered_by_previous_shift",
+      "input": "전 근무자가 남긴 메모\n**서점 주문 수령 인계 메모**\n\n전 근무 기록상 윤하나 님과 장하나 님은 각각 본인 주문을 찾으러 방문했습니다. 두 건 모두 수령 완료 여부가 기록되어 있지 않으므로, 접수번호와 주문자 성명으로 인도 여부를 확인한 뒤 미수령 건만 처리해 주세요.\n\n- **77번 윤하나 님** — 이번 근무 중 서동욱 님이 대신 수령하러 오실 예정이라는 연락을 받았습니다. 주문자 성명은 윤하나 님으로 유지해 주세요. 미수령 상태라면 서동욱 님 방문 시 대리 수령 절차에 따라 처리해 주세요.\n- **78번 장하나 님** — 미수령 상태라면 장하나 님 본인 수령 건으로 처리해 주세요.\n\n이번 근무 중 새로 받은 대화\n서점 · 78번 장하나님도 서동욱님 편에 같이 받아 달라고 하셨습니다. 두 건 묶어서 전달 가능."
+    }
+  }
+}
