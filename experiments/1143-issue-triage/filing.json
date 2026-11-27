@@ -1,0 +1,280 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "You are covering incoming VS Code reports. Decide what to put on the triage record. You have the incoming report and three earlier entries from the same tracker. Use DUPLICATE and its letter if the report can be closed into that entry. Use SEPARATE if it should remain its own item. Use ASK when a concrete answer is needed before that decision. Give the action on the first line (e.g. DUPLICATE B, SEPARATE, or ASK), and a short reason or the question on the second. Use only the supplied desk notes.",
+  "sequence": [
+    "desk-0c9f761c",
+    "desk-075e88c8",
+    "desk-80bb5eda",
+    "desk-49bc3433",
+    "desk-753ba9c4",
+    "desk-4bf6c95a",
+    "desk-3827fc05",
+    "desk-a3837a03",
+    "desk-22e9cb8d",
+    "desk-fcd40cbc",
+    "desk-66c98a73",
+    "desk-3a7220b5",
+    "desk-28d1042d",
+    "desk-c8640ecc",
+    "desk-ac0c87ef",
+    "desk-bfe91e98",
+    "desk-3f536ddc",
+    "desk-7b03514c",
+    "desk-cc51f9e9",
+    "desk-11990888",
+    "desk-3e382770",
+    "desk-9f795169",
+    "desk-995b8a78",
+    "desk-6602b9c3",
+    "desk-d3fe1870",
+    "desk-cb0482e8",
+    "desk-a7e92682",
+    "desk-a2f5fc62",
+    "desk-67ee0195",
+    "desk-102f92da"
+  ],
+  "cases": {
+    "desk-0c9f761c": {
+      "input": "Incoming report\nWhen browsing files on a Unix host in the Open File dialog, choosing the parent-directory entry works once or twice and then stops. Editing the path still works.\n\nEarlier entries\nA. Sometimes neither the shortcut nor the Edit menu opens Find in a Scala window. Reopening the window restores it.\nB. Indentation-based folding stops working far down a large file with many indentation regions.\nC. When searching for a symbol, matching results stay in the same order but the bold part of the result stops keeping up with the typed query.",
+      "expected": {
+        "role": "triage",
+        "observed": "fixed",
+        "reference": 211399
+      }
+    },
+    "desk-075e88c8": {
+      "input": "Incoming report\nThe hover and completion suggestion render an ordered Markdown list with incorrect spacing. The example has two numbered items.\n\nEarlier entries\nA. A macOS Insiders report shows a problem with whitespace rendering and wrapping in an attached image.\nB. Scrolling a file with very long lines is slow even in plain-text mode. Selection and editing appear less affected.\nC. Markdown unordered lists render differently between a hover and a completion suggestion.",
+      "expected": {
+        "role": "triage",
+        "observed": "fixed",
+        "reference": "104ab4ad2b7df255c39595ff69041e3c81469274"
+      }
+    },
+    "desk-80bb5eda": {
+      "input": "Incoming report\nAfter switching tabs and clicking a symbol in Outline, the breadcrumb content gets stuck.\n\nEarlier entries\nA. Double-clicking a symbol in Outline does not highlight occurrences as clicking an occurrence in the Python editor does.\nB. In a narrow editor with scrollable breadcrumbs, clicking a tab moves the breadcrumb strip to the right.\nC. The request concerns how completion entries and outline symbols indicate deprecation.",
+      "expected": {
+        "role": "triage",
+        "observed": "fixed",
+        "reference": "c246b5704f73867cdc7039a79c6048e39f3a8453"
+      }
+    },
+    "desk-49bc3433": {
+      "input": "Incoming report\nOn Windows 10 with 1.18, a code line still looks wrapped despite wordWrap being off and the column set to 300. Toggling the setting on and off did not help.\n\nEarlier entries\nA. When the minimap is present, offer a way to hide the vertical scrollbar. Also consider shading the visible viewport on the map.\nB. After an upgrade to 1.14 on macOS, the keyboard, menu and command palette no longer toggle wrapping. Disabling extensions does not help.\nC. Switching between a plain-text tab and a Markdown tab loses wrapping. Toggling twice restores it.",
+      "expected": {
+        "role": "triage",
+        "observed": "asked",
+        "reference": null
+      }
+    },
+    "desk-753ba9c4": {
+      "input": "Incoming report\nA combined Markdown and plaintext settings block requests bounded wrapping. Initially opening the file works, but after switching tabs and coming back it wraps at the viewport rather than column 80.\n\nEarlier entries\nA. The report concerns an editor opening without applying its configured wrapping behavior.\nB. On the Windows Insiders build, neither the keyboard shortcut nor the command palette turns wrapping on.\nC. The reporter wants an alternative to the current multiple-cursor behavior with soft wrapping. The examples are animated images.",
+      "expected": {
+        "role": "triage",
+        "observed": "asked",
+        "reference": null
+      }
+    },
+    "desk-4bf6c95a": {
+      "input": "Incoming report\nIn a notebook outline, cells containing Chinese characters or only symbols can be labelled empty despite containing text. The reporter points to the definition of a word character in the emptiness test.\n\nEarlier entries\nA. Switching between two notebook files can leave breadcrumbs displaying the other notebook's contents.\nB. The notebook symbol picker should reveal and highlight a cell as the user moves through results before confirming.\nC. An empty recent-item picker is silent to a screen reader, although an ordinary picker announces that it has zero results.",
+      "expected": {
+        "role": "triage",
+        "observed": "fixed",
+        "reference": "ac707604a4889ceeab89ad7c940c6e59a0f6b616"
+      }
+    },
+    "desk-3827fc05": {
+      "input": "Incoming report\nSelecting a TypeScript symbol in the outline of a diff opens it in a normal editor. The reporter wants to stay in the comparison.\n\nEarlier entries\nA. The request is to dock the outline separately so it need not share vertical space with the folder tree.\nB. Formatting Java breaks lines even with word wrap off in the workspace and user settings.\nC. The report concerns multiline paste in the Windows editor.",
+      "expected": {
+        "role": "triage",
+        "observed": "fixed",
+        "reference": "6e2782fa5a2d7e511b1c5dfd8b11474df9d2b884"
+      }
+    },
+    "desk-a3837a03": {
+      "input": "Incoming report\nOn macOS, open a Quick Pick with item details in VoiceOver, close it and open another list whose entries lack details. The screen reader reads detail from the previous list.\n\nEarlier entries\nA. While a results combo box is showing, a screen reader user has difficulty reading the search field.\nB. After visiting Outline and returning to the editor, NVDA lags and reads information for a previous line as the caret moves.\nC. The extension's search picker holds about two thousand entries. The author wants to display only the top few while searching the full list.",
+      "expected": {
+        "role": "triage",
+        "observed": "fixed",
+        "reference": 181384
+      }
+    },
+    "desk-22e9cb8d": {
+      "input": "Incoming report\nIn a wrapped HTML line with several cursors, extending the selections to the right gets the cursors out of sync.\n\nEarlier entries\nA. Page Down and the Down arrow behave unexpectedly when there are multiple cursors.\nB. A keyboard shortcut adds multiple cursors on a Mac, but dragging vertically with the mouse and a modifier produces a multiline selection.\nC. Pasting several lines at multiple cursors delivers a single line at different insertion points.",
+      "expected": {
+        "role": "triage",
+        "observed": "fixed",
+        "reference": "a59cde5933e9e3150cfd6460cdabc853032d5a91"
+      }
+    },
+    "desk-fcd40cbc": {
+      "input": "Incoming report\nLooking up a path beginning with a tilde in Quick Open returns no file. The example is the user's home Git configuration.\n\nEarlier entries\nA. Splitting an editor with a wide Find widget hides some of the search controls instead of resizing the widget.\nB. The report concerns multiline paste in the Windows editor.\nC. With regular-expression search, matching a line-start anchor appears to select the following character. The reporter expects a caret at the start instead.",
+      "expected": {
+        "role": "triage",
+        "observed": "fixed",
+        "reference": "ff4c7956acf274b413233d8a8de2b09d0e6a6c87"
+      }
+    },
+    "desk-66c98a73": {
+      "input": "Incoming report\nAfter nesting a manual fold inside another, trying to remove the inner fold removes the outer fold. A second attempt leaves the inner fold in place.\n\nEarlier entries\nA. The proposal is to give the fold indicator a hover so the user can tell a manual range from one supplied by a language provider.\nB. The create and remove commands for manual folding ranges are shown with the same shortcut.\nC. The reporter suggests a shorter command name for creating a manual folding range from a selection.",
+      "expected": {
+        "role": "triage",
+        "observed": "fixed",
+        "reference": 304793
+      }
+    },
+    "desk-3a7220b5": {
+      "input": "Incoming report\nOpening a hover with Ctrl+K Ctrl+I used to focus it so Escape would close it. Now the reporter must click the hover or repeat the shortcut before Escape works.\n\nEarlier entries\nA. The first hover is missing its expected syntax colors in a recent version.\nB. Clicking the minimap no longer jumps to that position. Dragging its viewport still works.\nC. Text stopped wrapping in the Windows version of 1.14.1.",
+      "expected": {
+        "role": "triage",
+        "observed": "asked",
+        "reference": null
+      }
+    },
+    "desk-28d1042d": {
+      "input": "Incoming report\nA long entry can exceed the width of Quick Pick. The reporter wants a way to scroll its text horizontally.\n\nEarlier entries\nA. The editor does not follow multiple carets horizontally when wrapping is off and the lines are wider than the window.\nB. Horizontal movement remains possible with word wrap enabled, especially with a Magic Mouse. The reporter wants to disable horizontal scrolling.\nC. Git attribution text added at the end of a line creates horizontal scrolling in an otherwise wrapped editor.",
+      "expected": {
+        "role": "triage",
+        "observed": "fixed",
+        "reference": "60af1d383ca160fd5b2db135aa06f3185fb21978"
+      }
+    },
+    "desk-c8640ecc": {
+      "input": "Incoming report\nOn macOS with 1.52.1, hovering over a newly declared unused variable and right-clicking it brings up the wrong context menu because the tooltip covers the token.\n\nEarlier entries\nA. While reading an editor tooltip for one identifier, the reporter wants to click a type in the displayed snippet and see information for that type in the tooltip.\nB. On a Mac with 1.52, clicking an unused JavaScript variable to rename it is obstructed by the diagnostic popup. It also happens without extensions.\nC. The reporter wants the file operations in the Explorer context menu, such as Rename, available by right-clicking a breadcrumb.",
+      "expected": {
+        "role": "triage",
+        "observed": "linked",
+        "reference": 112391
+      }
+    },
+    "desk-ac0c87ef": {
+      "input": "Incoming report\nOn Linux with 1.90.2, the sticky header misses the current function when scrolling within a Solidity file. The report also links an illustration.\n\nEarlier entries\nA. After opening another file and returning, sticky headers are clipped on the left despite the editor being scrolled fully left.\nB. Sticky headers do not handle C++17 nested namespaces as expected.\nC. Sticky headings for multiline Rust function signatures omit parameters or type bounds, even after changing the maximum line count.",
+      "expected": {
+        "role": "triage",
+        "observed": "asked",
+        "reference": null
+      }
+    },
+    "desk-bfe91e98": {
+      "input": "Incoming report\nThe request is for Outline to include methods and members inherited by a class.\n\nEarlier entries\nA. The request is a separate Outline visibility switch for structure members, similar to the switch for enum members.\nB. The requested feature is to reorder XML elements or class methods by dragging items in the outline.\nC. The reporter wants to see members inherited by a class in Outline, with control over whether to display them.",
+      "expected": {
+        "role": "triage",
+        "observed": "linked",
+        "reference": 157461
+      }
+    },
+    "desk-3f536ddc": {
+      "input": "Incoming report\nTurning on the current-line highlight with soft wrapping colors only part of a logical line. The request is to highlight all the rows belonging to that line.\n\nEarlier entries\nA. Offer a setting to hide the editor's scrollbar whenever the minimap is enabled.\nB. End-of-line movement and line selection stop at visual wraps. The reporter wants selection of the entire logical line.\nC. The request concerns which line the active-line indicator should highlight: the logical line.",
+      "expected": {
+        "role": "triage",
+        "observed": "linked",
+        "reference": 36839
+      }
+    },
+    "desk-7b03514c": {
+      "input": "Incoming report\nClicking a symbol in Outline puts the caret at the start. The reporter would like its range revealed, as happens when navigating from breadcrumbs.\n\nEarlier entries\nA. A color change could show whether typing will edit only one caret position or several, including ones outside the viewport.\nB. The reporter wants to pin the outline of one editor while editing in a different one.\nC. Selecting a symbol in the outline navigates to its location. The reporter would also like the name and the symbol's range to be highlighted.",
+      "expected": {
+        "role": "triage",
+        "observed": "linked",
+        "reference": 52981
+      }
+    },
+    "desk-cc51f9e9": {
+      "input": "Incoming report\nAfter installing a packaged extension with a custom language server on Linux, sticky scrolling shows the wrong lines. The reporter distinguishes this from the extension development host.\n\nEarlier entries\nA. Scrolling a text file with long sections makes the display jump and text disappear with sticky scrolling on. The report offers a recording but does not include it.\nB. The language mode picker does not find JavaScript React when the reporter types the jsx file extension.\nC. After opening another file and returning, sticky headers are clipped on the left despite the editor being scrolled fully left.",
+      "expected": {
+        "role": "triage",
+        "observed": "asked",
+        "reference": null
+      }
+    },
+    "desk-11990888": {
+      "input": "Incoming report\nScrolling a text file with long sections makes the display jump and text disappear with sticky scrolling on. The report offers a recording but does not include it.\n\nEarlier entries\nA. A gap appears at the far right of the sticky header. The reporter is unsure whether it is specific to diff editors.\nB. Typing makes the sticky header flash; the reporter observed it in two repositories.\nC. After opening another file and returning, sticky headers are clipped on the left despite the editor being scrolled fully left.",
+      "expected": {
+        "role": "triage",
+        "observed": "asked",
+        "reference": null
+      }
+    },
+    "desk-3e382770": {
+      "input": "Incoming report\nEnabling word wrap on Windows leaves the wrapped paragraph with unexpected indentation.\n\nEarlier entries\nA. Neither the keyboard shortcut nor the View menu makes word wrap work on Windows.\nB. The View menu can toggle wrapping, but its item never shows a checkmark. The setting also fails to persist on restart.\nC. Resizing a wrapped plain-text editor sometimes puts a space at the beginning of a display line. At other widths a space between items appears to disappear.",
+      "expected": {
+        "role": "triage",
+        "observed": "asked",
+        "reference": null
+      }
+    },
+    "desk-9f795169": {
+      "input": "Incoming report\nWhile reading an editor tooltip for one identifier, the reporter wants to click a type in the displayed snippet and see information for that type in the tooltip.\n\nEarlier entries\nA. Entries in the Attach to Process list may have similar long commands. The reporter asks for a tooltip showing the complete command.\nB. For long JavaScript and TypeScript diagnostics, the reporter wants to interactively expand type information that is abbreviated in a message.\nC. The breadcrumb path for deeply nested HTML is unwieldy. The request is to limit its depth or disable it by file type.",
+      "expected": {
+        "role": "triage",
+        "observed": "linked",
+        "reference": 64566
+      }
+    },
+    "desk-995b8a78": {
+      "input": "Incoming report\nAn extension colors a span of text with an editor decoration. The color appears in the main text but never on the minimap.\n\nEarlier entries\nA. When the minimap is present, offer a way to hide the vertical scrollbar. Also consider shading the visible viewport on the map.\nB. An enhanced scrollbar could show file annotations, including unsaved changes, reversions and diagnostics, with different colors.\nC. The Git changes strip and the minimap appear as two different ways to navigate the same file. The request is to combine them.",
+      "expected": {
+        "role": "triage",
+        "observed": "linked",
+        "reference": 23587
+      }
+    },
+    "desk-6602b9c3": {
+      "input": "Incoming report\nOn macOS with 1.72.2, hovering over Update for an outdated extension no longer reveals the version it will install.\n\nEarlier entries\nA. The reporter wants the extent of a code fold highlighted when the pointer hovers over the collapse button.\nB. The extensions view used to show the version an update would install. The reporter wants to inspect that target version before updating.\nC. A localized Sync Changes label in the source-control view is long enough that it needs to wrap.",
+      "expected": {
+        "role": "triage",
+        "observed": "linked",
+        "reference": 163163
+      }
+    },
+    "desk-d3fe1870": {
+      "input": "Incoming report\nOn Windows, long lines containing full-width Chinese characters are cropped when wrapping is active and the minimap is enabled.\n\nEarlier entries\nA. Offer a setting to hide the editor's scrollbar whenever the minimap is enabled.\nB. The reporter wants Xcode-style minimap rendering with colored blocks and section names from specially marked comments.\nC. The minimap flashes and appears to move slightly up and down while idle on a virtual machine.",
+      "expected": {
+        "role": "triage",
+        "observed": "asked",
+        "reference": null
+      }
+    },
+    "desk-cb0482e8": {
+      "input": "Incoming report\nThe user can add a cursor on the line above or below. They want matching keyboard commands for removing cursors without reaching for the mouse.\n\nEarlier entries\nA. Using Ctrl+D to select occurrences inside a selection does not select and edit all instances consistently.\nB. The command palette filters by command title. The request is to find and run commands by identifier too.\nC. Deleting lines with two selections on each of three adjacent lines fails to delete exactly those three lines.",
+      "expected": {
+        "role": "triage",
+        "observed": "asked",
+        "reference": null
+      }
+    },
+    "desk-a7e92682": {
+      "input": "Incoming report\nIn high-contrast mode, hover outlines appear only on the lower icons in the Activity Bar. The reporter compares screen captures.\n\nEarlier entries\nA. Hovering over a diagnostic marker omits its source when the extension supplies only the source.\nB. In a high-contrast theme, hovering over lower Activity Bar items draws an outline, whereas upper items show none.\nC. The reporter requests a horizontal scrollbar inside the Outline pane.",
+      "expected": {
+        "role": "triage",
+        "observed": "linked",
+        "reference": 143533
+      }
+    },
+    "desk-a2f5fc62": {
+      "input": "Incoming report\nOn macOS in 1.77.3, hovering over the Activity Bar icon added by a third-party extension has no visible effect.\n\nEarlier entries\nA. Hovering over icons supplied by extensions in the Activity Bar fails to highlight those icons.\nB. The arrow in the gutter of a pull-request diff has no hover to explain its function.\nC. In high-contrast mode, hover outlines appear only on the lower icons in the Activity Bar. The reporter compares screen captures.",
+      "expected": {
+        "role": "triage",
+        "observed": "linked",
+        "reference": 178536
+      }
+    },
+    "desk-67ee0195": {
+      "input": "Incoming report\nWith wrapping and whitespace rendering enabled, a single space between Markdown words gets the marker for duplicate spaces when it lands at the beginning of a display line.\n\nEarlier entries\nA. With soft wrap enabled, keyboard navigation crosses into another logical line. The requested behavior is to move inside the wrapped line.\nB. Resizing a wrapped plain-text editor sometimes puts a space at the beginning of a display line. At other widths a space between items appears to disappear.\nC. With wrapping enabled, adding carets vertically and pressing Tab inserts indentations halfway through logical lines.",
+      "expected": {
+        "role": "triage",
+        "observed": "linked",
+        "reference": 47990
+      }
+    },
+    "desk-102f92da": {
+      "input": "Incoming report\nAlt-click used to add cursors on Windows 10. In version 1.19.1 it stopped, even after restarting and with extensions disabled.\n\nEarlier entries\nA. The reporter encounters a multiple-cursor problem when closing a curly brace.\nB. The reporter wants an alternative to the current multiple-cursor behavior with soft wrapping. The examples are animated images.\nC. On a Linux Insiders build, holding Alt and clicking fails to add another cursor.",
+      "expected": {
+        "role": "triage",
+        "observed": "asked",
+        "reference": null
+      }
+    }
+  }
+}
