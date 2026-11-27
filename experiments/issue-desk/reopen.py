@@ -21,16 +21,21 @@ def read(p):
 
 def plan(batch):
     src=read(HERE/"reopened-sources.json")
+    restored=read(HERE/"restored-details.json") if batch=="source-fields" else {}
     cases={}
     for key,v in src.items():
+        if restored and key not in restored:
+            continue
         stub="reader-"+hashlib.sha256(key.encode()).hexdigest()[:8]
         card=v["project"].split("/")[-1] + " issue desk\nIncoming: " + v["opening"] + "\nEarlier entry A: " + v["candidate"]
         if batch=="diagnostic-detail":
             card+="\nAdditional observation: "+v["detail"]
+        if restored:
+            card+="\nFurther details from the reports and earlier discussion: "+restored[key]["card"]
         cases[stub]={"input":card,"expected":{"source_id":key,"role":"triager"}}
     order=sorted(cases)
     return {"model":"gpt-6.2-astra","effort":"medium","kind":"review","instruction":QUESTION,
-            "cases":cases,"sequence":order+list(reversed(order))}
+            "cases":cases,"sequence":order+list(reversed(order))+(order if restored else [])}
 
 
 def score(batch,spec):
@@ -60,8 +65,10 @@ def score(batch,spec):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--write",action="store_true")
-    p.add_argument("--evaluate",action="store_true");a=p.parse_args()
-    for batch in ("paired-reports","diagnostic-detail"):
+    p.add_argument("--evaluate",action="store_true")
+    batches=("paired-reports","diagnostic-detail","source-fields")
+    p.add_argument("--batch",choices=batches);a=p.parse_args()
+    for batch in ([a.batch] if a.batch else batches):
         value=plan(batch);path=STUDY/(batch+".json")
         if a.evaluate:
             assert read(path)==value

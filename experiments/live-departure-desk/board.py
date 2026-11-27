@@ -19,6 +19,9 @@ STUDY = HERE.parent / "1151-live-departure"
 
 
 def load_stream(path):
+    if path.is_file():
+        with gzip.open(path, "rt", encoding="utf8") as source:
+            return [json.loads(line) for line in source]
     return [json.loads(gzip.decompress(p.read_bytes())) for p in sorted(path.glob("*.json.gz"))]
 
 
