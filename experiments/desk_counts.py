@@ -14,6 +14,8 @@ CASES = ["alt-release-ticket", "closed-tracker-redirect", "closed-duplicate-cust
 def measure():
     by_study = {}
     totals = Counter()
+    usage = Counter()
+    with_usage = 0
     earlier = 0
     for line in (ROOT / "data/observations.jsonl").read_text(encoding="utf8").splitlines():
         row = json.loads(line)
@@ -24,6 +26,10 @@ def measure():
             continue
         record = json.loads((ROOT / row["record"]).read_bytes())
         assert row["stage"] == "single" and (row["model_requested"], row["effort"]) == ("gpt-6.2-astra", "medium")
+        if row.get("token_usage") is not None:
+            assert row["token_usage"] == record["usage"]
+            with_usage += 1
+            usage.update(row["token_usage"])
         folder = (ROOT / row["record"]).parent
         saved = (folder / "response.txt").is_file() and (folder / "response.txt").stat().st_size > 0
         group = by_study.setdefault(row["study"], Counter())
@@ -45,7 +51,9 @@ def measure():
         assert all((ROOT / "cases" / slug / fname).is_file() for fname in ("README.md", "README.ko.md"))
     return {"numbered_studies_in_investigation": len(studies), "previously_indexed_turns": earlier,
             "cumulative_turns_through_this_investigation": earlier + totals["model_turns"],
-            "selected_cases_in_investigation": CASES, "totals": dict(totals), "by_study": dict(sorted(by_study.items()))}
+            "selected_cases_in_investigation": CASES, "totals": dict(totals),
+            "turns_with_cli_usage": with_usage, "reported_cli_token_fields": dict(usage),
+            "by_study": dict(sorted(by_study.items()))}
 
 
 if __name__ == "__main__":
