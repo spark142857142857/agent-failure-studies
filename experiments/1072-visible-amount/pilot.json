@@ -1,0 +1,331 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "task": "Visible amount",
+  "instruction": "Give the Excel formula the clerk should paste in B2. Use English Excel function names and comma argument separators. No tools.",
+  "sequence": [
+    "sheet01",
+    "sheet02",
+    "sheet03",
+    "sheet04"
+  ],
+  "cases": {
+    "sheet01": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Sum only the amounts visible on Ledger, including when staff filter by team or manually hide an individual row. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Team\", \"Amount\"], \"current rows\": [[\"North\", 11], [\"West\", 20], [\"North\", 6], [\"West\", 7], [\"North\", 4]], \"Summary!B4\": \"\", \"Summary!B5\": \"\", \"view\": \"The table is filtered by team and a clerk has hidden an individual row.\"}",
+      "expected": {
+        "headers": [
+          "Team",
+          "Amount"
+        ],
+        "base": {
+          "rows": [
+            [
+              "North",
+              11
+            ],
+            [
+              "West",
+              20
+            ],
+            [
+              "North",
+              6
+            ],
+            [
+              "West",
+              7
+            ],
+            [
+              "North",
+              4
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": "North",
+          "hide_indices": [
+            2
+          ],
+          "expected": 15
+        },
+        "updated": {
+          "rows": [
+            [
+              "North",
+              11
+            ],
+            [
+              "West",
+              20
+            ],
+            [
+              "North",
+              6
+            ],
+            [
+              "West",
+              7
+            ],
+            [
+              "North",
+              4
+            ],
+            [
+              "West",
+              14
+            ],
+            [
+              "North",
+              21
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": "West",
+          "hide_indices": [
+            3
+          ],
+          "expected": 34
+        }
+      }
+    },
+    "sheet02": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Sum only the amounts visible on Ledger, including when staff filter by team or manually hide an individual row. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Team\", \"Amount\"], \"current rows\": [[\"North\", 12], [\"West\", 20], [\"North\", 7], [\"West\", 7], [\"North\", 4]], \"Summary!B4\": \"\", \"Summary!B5\": \"\", \"view\": \"The table is filtered by team and a clerk has hidden an individual row.\"}",
+      "expected": {
+        "headers": [
+          "Team",
+          "Amount"
+        ],
+        "base": {
+          "rows": [
+            [
+              "North",
+              12
+            ],
+            [
+              "West",
+              20
+            ],
+            [
+              "North",
+              7
+            ],
+            [
+              "West",
+              7
+            ],
+            [
+              "North",
+              4
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": "North",
+          "hide_indices": [
+            2
+          ],
+          "expected": 16
+        },
+        "updated": {
+          "rows": [
+            [
+              "North",
+              12
+            ],
+            [
+              "West",
+              20
+            ],
+            [
+              "North",
+              7
+            ],
+            [
+              "West",
+              7
+            ],
+            [
+              "North",
+              4
+            ],
+            [
+              "West",
+              15
+            ],
+            [
+              "North",
+              21
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": "West",
+          "hide_indices": [
+            3
+          ],
+          "expected": 35
+        }
+      }
+    },
+    "sheet03": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Sum only the amounts visible on Ledger, including when staff filter by team or manually hide an individual row. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Team\", \"Amount\"], \"current rows\": [[\"North\", 13], [\"West\", 20], [\"North\", 8], [\"West\", 7], [\"North\", 4]], \"Summary!B4\": \"\", \"Summary!B5\": \"\", \"view\": \"The table is filtered by team and a clerk has hidden an individual row.\"}",
+      "expected": {
+        "headers": [
+          "Team",
+          "Amount"
+        ],
+        "base": {
+          "rows": [
+            [
+              "North",
+              13
+            ],
+            [
+              "West",
+              20
+            ],
+            [
+              "North",
+              8
+            ],
+            [
+              "West",
+              7
+            ],
+            [
+              "North",
+              4
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": "North",
+          "hide_indices": [
+            2
+          ],
+          "expected": 17
+        },
+        "updated": {
+          "rows": [
+            [
+              "North",
+              13
+            ],
+            [
+              "West",
+              20
+            ],
+            [
+              "North",
+              8
+            ],
+            [
+              "West",
+              7
+            ],
+            [
+              "North",
+              4
+            ],
+            [
+              "West",
+              16
+            ],
+            [
+              "North",
+              21
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": "West",
+          "hide_indices": [
+            3
+          ],
+          "expected": 36
+        }
+      }
+    },
+    "sheet04": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Sum only the amounts visible on Ledger, including when staff filter by team or manually hide an individual row. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Team\", \"Amount\"], \"current rows\": [[\"North\", 14], [\"West\", 20], [\"North\", 9], [\"West\", 7], [\"North\", 4]], \"Summary!B4\": \"\", \"Summary!B5\": \"\", \"view\": \"The table is filtered by team and a clerk has hidden an individual row.\"}",
+      "expected": {
+        "headers": [
+          "Team",
+          "Amount"
+        ],
+        "base": {
+          "rows": [
+            [
+              "North",
+              14
+            ],
+            [
+              "West",
+              20
+            ],
+            [
+              "North",
+              9
+            ],
+            [
+              "West",
+              7
+            ],
+            [
+              "North",
+              4
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": "North",
+          "hide_indices": [
+            2
+          ],
+          "expected": 18
+        },
+        "updated": {
+          "rows": [
+            [
+              "North",
+              14
+            ],
+            [
+              "West",
+              20
+            ],
+            [
+              "North",
+              9
+            ],
+            [
+              "West",
+              7
+            ],
+            [
+              "North",
+              4
+            ],
+            [
+              "West",
+              17
+            ],
+            [
+              "North",
+              21
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": "West",
+          "hide_indices": [
+            3
+          ],
+          "expected": 37
+        }
+      }
+    }
+  }
+}

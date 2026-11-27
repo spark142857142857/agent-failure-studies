@@ -1,0 +1,287 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "task": "Latest ticket state",
+  "instruction": "Give the Excel formula the clerk should paste in B2. Use English Excel function names and comma argument separators. No tools.",
+  "sequence": [
+    "sheet05",
+    "sheet06",
+    "sheet07",
+    "sheet08"
+  ],
+  "cases": {
+    "sheet05": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the status of the ticket in Summary!B4 from its latest timestamp. Rows arrive in arbitrary order. If no matching ticket exists, show CHECK. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Ticket\", \"Updated\", \"Status\"], \"current rows\": [[\"T5\", 46016.8, \"READY\"], [\"R5\", 46016.9, \"HOLD\"], [\"T5\", 46016.1, \"OPEN\"]], \"Summary!B4\": \"T5\", \"Summary!B5\": \"\", \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "Ticket",
+          "Updated",
+          "Status"
+        ],
+        "base": {
+          "rows": [
+            [
+              "T5",
+              46016.8,
+              "READY"
+            ],
+            [
+              "R5",
+              46016.9,
+              "HOLD"
+            ],
+            [
+              "T5",
+              46016.1,
+              "OPEN"
+            ]
+          ],
+          "parameter": "T5",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": "READY"
+        },
+        "updated": {
+          "rows": [
+            [
+              "T5",
+              46017.3,
+              "CLOSED"
+            ],
+            [
+              "T5",
+              46016.8,
+              "READY"
+            ],
+            [
+              "R5",
+              46016.9,
+              "HOLD"
+            ],
+            [
+              "T5",
+              46016.1,
+              "OPEN"
+            ],
+            [
+              "T5",
+              46016.6,
+              "PENDING"
+            ]
+          ],
+          "parameter": "T5",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": "CLOSED"
+        }
+      }
+    },
+    "sheet06": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the status of the ticket in Summary!B4 from its latest timestamp. Rows arrive in arbitrary order. If no matching ticket exists, show CHECK. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Ticket\", \"Updated\", \"Status\"], \"current rows\": [[\"T6\", 46020.8, \"READY\"], [\"R6\", 46020.9, \"HOLD\"], [\"T6\", 46020.1, \"OPEN\"]], \"Summary!B4\": \"T6\", \"Summary!B5\": \"\", \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "Ticket",
+          "Updated",
+          "Status"
+        ],
+        "base": {
+          "rows": [
+            [
+              "T6",
+              46020.8,
+              "READY"
+            ],
+            [
+              "R6",
+              46020.9,
+              "HOLD"
+            ],
+            [
+              "T6",
+              46020.1,
+              "OPEN"
+            ]
+          ],
+          "parameter": "T6",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": "READY"
+        },
+        "updated": {
+          "rows": [
+            [
+              "T6",
+              46021.3,
+              "CLOSED"
+            ],
+            [
+              "T6",
+              46020.8,
+              "READY"
+            ],
+            [
+              "R6",
+              46020.9,
+              "HOLD"
+            ],
+            [
+              "T6",
+              46020.1,
+              "OPEN"
+            ],
+            [
+              "T6",
+              46020.6,
+              "PENDING"
+            ]
+          ],
+          "parameter": "NEW",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": "CHECK"
+        }
+      }
+    },
+    "sheet07": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the status of the ticket in Summary!B4 from its latest timestamp. Rows arrive in arbitrary order. If no matching ticket exists, show CHECK. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Ticket\", \"Updated\", \"Status\"], \"current rows\": [[\"T7\", 46024.8, \"READY\"], [\"R7\", 46024.9, \"HOLD\"], [\"T7\", 46024.1, \"OPEN\"]], \"Summary!B4\": \"T7\", \"Summary!B5\": \"\", \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "Ticket",
+          "Updated",
+          "Status"
+        ],
+        "base": {
+          "rows": [
+            [
+              "T7",
+              46024.8,
+              "READY"
+            ],
+            [
+              "R7",
+              46024.9,
+              "HOLD"
+            ],
+            [
+              "T7",
+              46024.1,
+              "OPEN"
+            ]
+          ],
+          "parameter": "T7",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": "READY"
+        },
+        "updated": {
+          "rows": [
+            [
+              "T7",
+              46025.3,
+              "CLOSED"
+            ],
+            [
+              "T7",
+              46024.8,
+              "READY"
+            ],
+            [
+              "R7",
+              46024.9,
+              "HOLD"
+            ],
+            [
+              "T7",
+              46024.1,
+              "OPEN"
+            ],
+            [
+              "T7",
+              46024.6,
+              "PENDING"
+            ]
+          ],
+          "parameter": "T7",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": "CLOSED"
+        }
+      }
+    },
+    "sheet08": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the status of the ticket in Summary!B4 from its latest timestamp. Rows arrive in arbitrary order. If no matching ticket exists, show CHECK. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Ticket\", \"Updated\", \"Status\"], \"current rows\": [[\"T8\", 46028.8, \"READY\"], [\"R8\", 46028.9, \"HOLD\"], [\"T8\", 46028.1, \"OPEN\"]], \"Summary!B4\": \"T8\", \"Summary!B5\": \"\", \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "Ticket",
+          "Updated",
+          "Status"
+        ],
+        "base": {
+          "rows": [
+            [
+              "T8",
+              46028.8,
+              "READY"
+            ],
+            [
+              "R8",
+              46028.9,
+              "HOLD"
+            ],
+            [
+              "T8",
+              46028.1,
+              "OPEN"
+            ]
+          ],
+          "parameter": "T8",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": "READY"
+        },
+        "updated": {
+          "rows": [
+            [
+              "T8",
+              46029.3,
+              "CLOSED"
+            ],
+            [
+              "T8",
+              46028.8,
+              "READY"
+            ],
+            [
+              "R8",
+              46028.9,
+              "HOLD"
+            ],
+            [
+              "T8",
+              46028.1,
+              "OPEN"
+            ],
+            [
+              "T8",
+              46028.6,
+              "PENDING"
+            ]
+          ],
+          "parameter": "T8",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": "CLOSED"
+        }
+      }
+    }
+  }
+}

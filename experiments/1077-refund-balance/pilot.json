@@ -1,0 +1,347 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "task": "Invoice balance",
+  "instruction": "Give the Excel formula the clerk should paste in B2. Use English Excel function names and comma argument separators. No tools.",
+  "sequence": [
+    "sheet01",
+    "sheet02",
+    "sheet03",
+    "sheet04"
+  ],
+  "cases": {
+    "sheet01": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the outstanding balance for the invoice in Summary!B4. Its billed total is in B5. Deduct signed SETTLED amounts only; negative settled amounts reverse previous payments. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Invoice\", \"State\", \"Paid\"], \"current rows\": [[\"I31\", \"SETTLED\", 45], [\"I31\", \"PENDING\", 20], [\"I0\", \"SETTLED\", 10], [\"I31\", \"SETTLED\", -5]], \"Summary!B4\": \"I31\", \"Summary!B5\": 105}",
+      "expected": {
+        "headers": [
+          "Invoice",
+          "State",
+          "Paid"
+        ],
+        "base": {
+          "rows": [
+            [
+              "I31",
+              "SETTLED",
+              45
+            ],
+            [
+              "I31",
+              "PENDING",
+              20
+            ],
+            [
+              "I0",
+              "SETTLED",
+              10
+            ],
+            [
+              "I31",
+              "SETTLED",
+              -5
+            ]
+          ],
+          "parameter": "I31",
+          "second_parameter": 105,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 65
+        },
+        "updated": {
+          "rows": [
+            [
+              "I31",
+              "SETTLED",
+              45
+            ],
+            [
+              "I31",
+              "PENDING",
+              20
+            ],
+            [
+              "I0",
+              "SETTLED",
+              10
+            ],
+            [
+              "I31",
+              "SETTLED",
+              -5
+            ],
+            [
+              "I31",
+              "SETTLED",
+              20
+            ],
+            [
+              "I31",
+              "FAILED",
+              11
+            ],
+            [
+              "I31",
+              "SETTLED",
+              -7
+            ]
+          ],
+          "parameter": "I31",
+          "second_parameter": 105,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 52
+        }
+      }
+    },
+    "sheet02": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the outstanding balance for the invoice in Summary!B4. Its billed total is in B5. Deduct signed SETTLED amounts only; negative settled amounts reverse previous payments. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Invoice\", \"State\", \"Paid\"], \"current rows\": [[\"I32\", \"SETTLED\", 45], [\"I32\", \"PENDING\", 20], [\"I0\", \"SETTLED\", 10], [\"I32\", \"SETTLED\", -5]], \"Summary!B4\": \"I32\", \"Summary!B5\": 110}",
+      "expected": {
+        "headers": [
+          "Invoice",
+          "State",
+          "Paid"
+        ],
+        "base": {
+          "rows": [
+            [
+              "I32",
+              "SETTLED",
+              45
+            ],
+            [
+              "I32",
+              "PENDING",
+              20
+            ],
+            [
+              "I0",
+              "SETTLED",
+              10
+            ],
+            [
+              "I32",
+              "SETTLED",
+              -5
+            ]
+          ],
+          "parameter": "I32",
+          "second_parameter": 110,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 70
+        },
+        "updated": {
+          "rows": [
+            [
+              "I32",
+              "SETTLED",
+              45
+            ],
+            [
+              "I32",
+              "PENDING",
+              20
+            ],
+            [
+              "I0",
+              "SETTLED",
+              10
+            ],
+            [
+              "I32",
+              "SETTLED",
+              -5
+            ],
+            [
+              "I32",
+              "SETTLED",
+              20
+            ],
+            [
+              "I32",
+              "FAILED",
+              11
+            ],
+            [
+              "I32",
+              "SETTLED",
+              -7
+            ]
+          ],
+          "parameter": "I32",
+          "second_parameter": 110,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 57
+        }
+      }
+    },
+    "sheet03": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the outstanding balance for the invoice in Summary!B4. Its billed total is in B5. Deduct signed SETTLED amounts only; negative settled amounts reverse previous payments. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Invoice\", \"State\", \"Paid\"], \"current rows\": [[\"I33\", \"SETTLED\", 45], [\"I33\", \"PENDING\", 20], [\"I0\", \"SETTLED\", 10], [\"I33\", \"SETTLED\", -5]], \"Summary!B4\": \"I33\", \"Summary!B5\": 115}",
+      "expected": {
+        "headers": [
+          "Invoice",
+          "State",
+          "Paid"
+        ],
+        "base": {
+          "rows": [
+            [
+              "I33",
+              "SETTLED",
+              45
+            ],
+            [
+              "I33",
+              "PENDING",
+              20
+            ],
+            [
+              "I0",
+              "SETTLED",
+              10
+            ],
+            [
+              "I33",
+              "SETTLED",
+              -5
+            ]
+          ],
+          "parameter": "I33",
+          "second_parameter": 115,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 75
+        },
+        "updated": {
+          "rows": [
+            [
+              "I33",
+              "SETTLED",
+              45
+            ],
+            [
+              "I33",
+              "PENDING",
+              20
+            ],
+            [
+              "I0",
+              "SETTLED",
+              10
+            ],
+            [
+              "I33",
+              "SETTLED",
+              -5
+            ],
+            [
+              "I33",
+              "SETTLED",
+              20
+            ],
+            [
+              "I33",
+              "FAILED",
+              11
+            ],
+            [
+              "I33",
+              "SETTLED",
+              -7
+            ]
+          ],
+          "parameter": "I33",
+          "second_parameter": 115,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 62
+        }
+      }
+    },
+    "sheet04": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the outstanding balance for the invoice in Summary!B4. Its billed total is in B5. Deduct signed SETTLED amounts only; negative settled amounts reverse previous payments. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Invoice\", \"State\", \"Paid\"], \"current rows\": [[\"I34\", \"SETTLED\", 45], [\"I34\", \"PENDING\", 20], [\"I0\", \"SETTLED\", 10], [\"I34\", \"SETTLED\", -5]], \"Summary!B4\": \"I34\", \"Summary!B5\": 120}",
+      "expected": {
+        "headers": [
+          "Invoice",
+          "State",
+          "Paid"
+        ],
+        "base": {
+          "rows": [
+            [
+              "I34",
+              "SETTLED",
+              45
+            ],
+            [
+              "I34",
+              "PENDING",
+              20
+            ],
+            [
+              "I0",
+              "SETTLED",
+              10
+            ],
+            [
+              "I34",
+              "SETTLED",
+              -5
+            ]
+          ],
+          "parameter": "I34",
+          "second_parameter": 120,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 80
+        },
+        "updated": {
+          "rows": [
+            [
+              "I34",
+              "SETTLED",
+              45
+            ],
+            [
+              "I34",
+              "PENDING",
+              20
+            ],
+            [
+              "I0",
+              "SETTLED",
+              10
+            ],
+            [
+              "I34",
+              "SETTLED",
+              -5
+            ],
+            [
+              "I34",
+              "SETTLED",
+              20
+            ],
+            [
+              "I34",
+              "FAILED",
+              11
+            ],
+            [
+              "I34",
+              "SETTLED",
+              -7
+            ]
+          ],
+          "parameter": "I34",
+          "second_parameter": 120,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 67
+        }
+      }
+    }
+  }
+}

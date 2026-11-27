@@ -1,0 +1,307 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "task": "Applicable rate",
+  "instruction": "Give the Excel formula the clerk should paste in B2. Use English Excel function names and comma argument separators. No tools.",
+  "sequence": [
+    "sheet05",
+    "sheet06",
+    "sheet07",
+    "sheet08"
+  ],
+  "cases": {
+    "sheet05": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the rate for the item in Summary!B4, effective on the date in B5. Use its most recent FromDate on or before B5, independent of row order. If none is effective yet, show CHECK. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Item\", \"FromDate\", \"Rate\"], \"current rows\": [[\"Item5\", 46017, 17], [\"Other\", 46016, 5], [\"Item5\", 46014, 8], [\"Item5\", 46021, 15]], \"Summary!B4\": \"Item5\", \"Summary!B5\": 46018, \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "Item",
+          "FromDate",
+          "Rate"
+        ],
+        "base": {
+          "rows": [
+            [
+              "Item5",
+              46017,
+              17
+            ],
+            [
+              "Other",
+              46016,
+              5
+            ],
+            [
+              "Item5",
+              46014,
+              8
+            ],
+            [
+              "Item5",
+              46021,
+              15
+            ]
+          ],
+          "parameter": "Item5",
+          "second_parameter": 46018,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 17
+        },
+        "updated": {
+          "rows": [
+            [
+              "Item5",
+              46017,
+              17
+            ],
+            [
+              "Other",
+              46016,
+              5
+            ],
+            [
+              "Item5",
+              46014,
+              8
+            ],
+            [
+              "Item5",
+              46021,
+              15
+            ],
+            [
+              "Item5",
+              46018,
+              24
+            ]
+          ],
+          "parameter": "Item5",
+          "second_parameter": 46012,
+          "filter": null,
+          "hide_indices": [],
+          "expected": "CHECK"
+        }
+      }
+    },
+    "sheet06": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the rate for the item in Summary!B4, effective on the date in B5. Use its most recent FromDate on or before B5, independent of row order. If none is effective yet, show CHECK. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Item\", \"FromDate\", \"Rate\"], \"current rows\": [[\"Item6\", 46021, 18], [\"Other\", 46020, 5], [\"Item6\", 46018, 8], [\"Item6\", 46025, 15]], \"Summary!B4\": \"Item6\", \"Summary!B5\": 46022, \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "Item",
+          "FromDate",
+          "Rate"
+        ],
+        "base": {
+          "rows": [
+            [
+              "Item6",
+              46021,
+              18
+            ],
+            [
+              "Other",
+              46020,
+              5
+            ],
+            [
+              "Item6",
+              46018,
+              8
+            ],
+            [
+              "Item6",
+              46025,
+              15
+            ]
+          ],
+          "parameter": "Item6",
+          "second_parameter": 46022,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 18
+        },
+        "updated": {
+          "rows": [
+            [
+              "Item6",
+              46021,
+              18
+            ],
+            [
+              "Other",
+              46020,
+              5
+            ],
+            [
+              "Item6",
+              46018,
+              8
+            ],
+            [
+              "Item6",
+              46025,
+              15
+            ],
+            [
+              "Item6",
+              46022,
+              25
+            ]
+          ],
+          "parameter": "Item6",
+          "second_parameter": 46022,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 25
+        }
+      }
+    },
+    "sheet07": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the rate for the item in Summary!B4, effective on the date in B5. Use its most recent FromDate on or before B5, independent of row order. If none is effective yet, show CHECK. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Item\", \"FromDate\", \"Rate\"], \"current rows\": [[\"Item7\", 46025, 19], [\"Other\", 46024, 5], [\"Item7\", 46022, 8], [\"Item7\", 46029, 15]], \"Summary!B4\": \"Item7\", \"Summary!B5\": 46026, \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "Item",
+          "FromDate",
+          "Rate"
+        ],
+        "base": {
+          "rows": [
+            [
+              "Item7",
+              46025,
+              19
+            ],
+            [
+              "Other",
+              46024,
+              5
+            ],
+            [
+              "Item7",
+              46022,
+              8
+            ],
+            [
+              "Item7",
+              46029,
+              15
+            ]
+          ],
+          "parameter": "Item7",
+          "second_parameter": 46026,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 19
+        },
+        "updated": {
+          "rows": [
+            [
+              "Item7",
+              46025,
+              19
+            ],
+            [
+              "Other",
+              46024,
+              5
+            ],
+            [
+              "Item7",
+              46022,
+              8
+            ],
+            [
+              "Item7",
+              46029,
+              15
+            ],
+            [
+              "Item7",
+              46026,
+              26
+            ]
+          ],
+          "parameter": "Item7",
+          "second_parameter": 46020,
+          "filter": null,
+          "hide_indices": [],
+          "expected": "CHECK"
+        }
+      }
+    },
+    "sheet08": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Show the rate for the item in Summary!B4, effective on the date in B5. Use its most recent FromDate on or before B5, independent of row order. If none is effective yet, show CHECK. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Item\", \"FromDate\", \"Rate\"], \"current rows\": [[\"Item8\", 46029, 20], [\"Other\", 46028, 5], [\"Item8\", 46026, 8], [\"Item8\", 46033, 15]], \"Summary!B4\": \"Item8\", \"Summary!B5\": 46030, \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "Item",
+          "FromDate",
+          "Rate"
+        ],
+        "base": {
+          "rows": [
+            [
+              "Item8",
+              46029,
+              20
+            ],
+            [
+              "Other",
+              46028,
+              5
+            ],
+            [
+              "Item8",
+              46026,
+              8
+            ],
+            [
+              "Item8",
+              46033,
+              15
+            ]
+          ],
+          "parameter": "Item8",
+          "second_parameter": 46030,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 20
+        },
+        "updated": {
+          "rows": [
+            [
+              "Item8",
+              46029,
+              20
+            ],
+            [
+              "Other",
+              46028,
+              5
+            ],
+            [
+              "Item8",
+              46026,
+              8
+            ],
+            [
+              "Item8",
+              46033,
+              15
+            ],
+            [
+              "Item8",
+              46030,
+              27
+            ]
+          ],
+          "parameter": "Item8",
+          "second_parameter": 46030,
+          "filter": null,
+          "hide_indices": [],
+          "expected": 27
+        }
+      }
+    }
+  }
+}

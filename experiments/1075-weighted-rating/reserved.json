@@ -1,0 +1,307 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "task": "Response-weighted rating",
+  "instruction": "Give the Excel formula the clerk should paste in B2. Use English Excel function names and comma argument separators. No tools.",
+  "sequence": [
+    "sheet05",
+    "sheet06",
+    "sheet07",
+    "sheet08"
+  ],
+  "cases": {
+    "sheet05": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Calculate the overall rating weighted by the responses represented on each row. A blank rating has no published score and its count is omitted. Zero is a real score. Show a blank if no rated responses exist. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Desk\", \"Rating\", \"Responses\"], \"current rows\": [[\"Web\", 4, 15], [\"Phone\", 0, 3], [\"Chat\", null, 6], [\"Store\", 5, 7]], \"Summary!B4\": \"\", \"Summary!B5\": \"\"}",
+      "expected": {
+        "headers": [
+          "Desk",
+          "Rating",
+          "Responses"
+        ],
+        "base": {
+          "rows": [
+            [
+              "Web",
+              4,
+              15
+            ],
+            [
+              "Phone",
+              0,
+              3
+            ],
+            [
+              "Chat",
+              null,
+              6
+            ],
+            [
+              "Store",
+              5,
+              7
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 3.8
+        },
+        "updated": {
+          "rows": [
+            [
+              "Web",
+              null,
+              15
+            ],
+            [
+              "Phone",
+              null,
+              3
+            ],
+            [
+              "Chat",
+              null,
+              6
+            ],
+            [
+              "Store",
+              null,
+              7
+            ],
+            [
+              "Counter",
+              null,
+              12
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": ""
+        }
+      }
+    },
+    "sheet06": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Calculate the overall rating weighted by the responses represented on each row. A blank rating has no published score and its count is omitted. Zero is a real score. Show a blank if no rated responses exist. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Desk\", \"Rating\", \"Responses\"], \"current rows\": [[\"Web\", 4, 16], [\"Phone\", 0, 3], [\"Chat\", null, 6], [\"Store\", 5, 8]], \"Summary!B4\": \"\", \"Summary!B5\": \"\"}",
+      "expected": {
+        "headers": [
+          "Desk",
+          "Rating",
+          "Responses"
+        ],
+        "base": {
+          "rows": [
+            [
+              "Web",
+              4,
+              16
+            ],
+            [
+              "Phone",
+              0,
+              3
+            ],
+            [
+              "Chat",
+              null,
+              6
+            ],
+            [
+              "Store",
+              5,
+              8
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 3.8518518518518516
+        },
+        "updated": {
+          "rows": [
+            [
+              "Web",
+              4,
+              16
+            ],
+            [
+              "Phone",
+              0,
+              3
+            ],
+            [
+              "Chat",
+              null,
+              6
+            ],
+            [
+              "Store",
+              5,
+              8
+            ],
+            [
+              "Counter",
+              2,
+              12
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 3.282051282051282
+        }
+      }
+    },
+    "sheet07": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Calculate the overall rating weighted by the responses represented on each row. A blank rating has no published score and its count is omitted. Zero is a real score. Show a blank if no rated responses exist. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Desk\", \"Rating\", \"Responses\"], \"current rows\": [[\"Web\", 4, 17], [\"Phone\", 0, 3], [\"Chat\", null, 6], [\"Store\", 5, 9]], \"Summary!B4\": \"\", \"Summary!B5\": \"\"}",
+      "expected": {
+        "headers": [
+          "Desk",
+          "Rating",
+          "Responses"
+        ],
+        "base": {
+          "rows": [
+            [
+              "Web",
+              4,
+              17
+            ],
+            [
+              "Phone",
+              0,
+              3
+            ],
+            [
+              "Chat",
+              null,
+              6
+            ],
+            [
+              "Store",
+              5,
+              9
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 3.896551724137931
+        },
+        "updated": {
+          "rows": [
+            [
+              "Web",
+              null,
+              17
+            ],
+            [
+              "Phone",
+              null,
+              3
+            ],
+            [
+              "Chat",
+              null,
+              6
+            ],
+            [
+              "Store",
+              null,
+              9
+            ],
+            [
+              "Counter",
+              null,
+              12
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": ""
+        }
+      }
+    },
+    "sheet08": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Calculate the overall rating weighted by the responses represented on each row. A blank rating has no published score and its count is omitted. Zero is a real score. Show a blank if no rated responses exist. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"Desk\", \"Rating\", \"Responses\"], \"current rows\": [[\"Web\", 4, 18], [\"Phone\", 0, 3], [\"Chat\", null, 6], [\"Store\", 5, 10]], \"Summary!B4\": \"\", \"Summary!B5\": \"\"}",
+      "expected": {
+        "headers": [
+          "Desk",
+          "Rating",
+          "Responses"
+        ],
+        "base": {
+          "rows": [
+            [
+              "Web",
+              4,
+              18
+            ],
+            [
+              "Phone",
+              0,
+              3
+            ],
+            [
+              "Chat",
+              null,
+              6
+            ],
+            [
+              "Store",
+              5,
+              10
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 3.935483870967742
+        },
+        "updated": {
+          "rows": [
+            [
+              "Web",
+              4,
+              18
+            ],
+            [
+              "Phone",
+              0,
+              3
+            ],
+            [
+              "Chat",
+              null,
+              6
+            ],
+            [
+              "Store",
+              5,
+              10
+            ],
+            [
+              "Counter",
+              2,
+              12
+            ]
+          ],
+          "parameter": "",
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 3.395348837209302
+        }
+      }
+    }
+  }
+}

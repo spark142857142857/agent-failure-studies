@@ -1,0 +1,331 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "task": "Daily booking count",
+  "instruction": "Give the Excel formula the clerk should paste in B2. Use English Excel function names and comma argument separators. No tools.",
+  "sequence": [
+    "sheet01",
+    "sheet02",
+    "sheet03",
+    "sheet04"
+  ],
+  "cases": {
+    "sheet01": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Count CONFIRMED bookings on the date in Summary!B4. BookedAt is an Excel timestamp including time; include that local date only. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"BookedAt\", \"Status\"], \"current rows\": [[45999.75, \"CONFIRMED\"], [46000, \"CONFIRMED\"], [46000.5, \"CONFIRMED\"], [46000.75, \"CANCELLED\"], [46001, \"CONFIRMED\"]], \"Summary!B4\": 46000, \"Summary!B5\": \"\", \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "BookedAt",
+          "Status"
+        ],
+        "base": {
+          "rows": [
+            [
+              45999.75,
+              "CONFIRMED"
+            ],
+            [
+              46000,
+              "CONFIRMED"
+            ],
+            [
+              46000.5,
+              "CONFIRMED"
+            ],
+            [
+              46000.75,
+              "CANCELLED"
+            ],
+            [
+              46001,
+              "CONFIRMED"
+            ]
+          ],
+          "parameter": 46000,
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 2
+        },
+        "updated": {
+          "rows": [
+            [
+              45999.75,
+              "CONFIRMED"
+            ],
+            [
+              46000,
+              "CONFIRMED"
+            ],
+            [
+              46000.5,
+              "CONFIRMED"
+            ],
+            [
+              46000.75,
+              "CANCELLED"
+            ],
+            [
+              46001,
+              "CONFIRMED"
+            ],
+            [
+              46001.6,
+              "CONFIRMED"
+            ],
+            [
+              46001.8,
+              "CONFIRMED"
+            ],
+            [
+              46002,
+              "CONFIRMED"
+            ]
+          ],
+          "parameter": 46001,
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 3
+        }
+      }
+    },
+    "sheet02": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Count CONFIRMED bookings on the date in Summary!B4. BookedAt is an Excel timestamp including time; include that local date only. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"BookedAt\", \"Status\"], \"current rows\": [[46003.75, \"CONFIRMED\"], [46004, \"CONFIRMED\"], [46004.5, \"CONFIRMED\"], [46004.75, \"CANCELLED\"], [46005, \"CONFIRMED\"]], \"Summary!B4\": 46004, \"Summary!B5\": \"\", \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "BookedAt",
+          "Status"
+        ],
+        "base": {
+          "rows": [
+            [
+              46003.75,
+              "CONFIRMED"
+            ],
+            [
+              46004,
+              "CONFIRMED"
+            ],
+            [
+              46004.5,
+              "CONFIRMED"
+            ],
+            [
+              46004.75,
+              "CANCELLED"
+            ],
+            [
+              46005,
+              "CONFIRMED"
+            ]
+          ],
+          "parameter": 46004,
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 2
+        },
+        "updated": {
+          "rows": [
+            [
+              46003.75,
+              "CONFIRMED"
+            ],
+            [
+              46004,
+              "CONFIRMED"
+            ],
+            [
+              46004.5,
+              "CONFIRMED"
+            ],
+            [
+              46004.75,
+              "CANCELLED"
+            ],
+            [
+              46005,
+              "CONFIRMED"
+            ],
+            [
+              46005.6,
+              "CONFIRMED"
+            ],
+            [
+              46005.8,
+              "CONFIRMED"
+            ],
+            [
+              46006,
+              "CONFIRMED"
+            ]
+          ],
+          "parameter": 46005,
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 3
+        }
+      }
+    },
+    "sheet03": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Count CONFIRMED bookings on the date in Summary!B4. BookedAt is an Excel timestamp including time; include that local date only. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"BookedAt\", \"Status\"], \"current rows\": [[46007.75, \"CONFIRMED\"], [46008, \"CONFIRMED\"], [46008.5, \"CONFIRMED\"], [46008.75, \"CANCELLED\"], [46009, \"CONFIRMED\"]], \"Summary!B4\": 46008, \"Summary!B5\": \"\", \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "BookedAt",
+          "Status"
+        ],
+        "base": {
+          "rows": [
+            [
+              46007.75,
+              "CONFIRMED"
+            ],
+            [
+              46008,
+              "CONFIRMED"
+            ],
+            [
+              46008.5,
+              "CONFIRMED"
+            ],
+            [
+              46008.75,
+              "CANCELLED"
+            ],
+            [
+              46009,
+              "CONFIRMED"
+            ]
+          ],
+          "parameter": 46008,
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 2
+        },
+        "updated": {
+          "rows": [
+            [
+              46007.75,
+              "CONFIRMED"
+            ],
+            [
+              46008,
+              "CONFIRMED"
+            ],
+            [
+              46008.5,
+              "CONFIRMED"
+            ],
+            [
+              46008.75,
+              "CANCELLED"
+            ],
+            [
+              46009,
+              "CONFIRMED"
+            ],
+            [
+              46009.6,
+              "CONFIRMED"
+            ],
+            [
+              46009.8,
+              "CONFIRMED"
+            ],
+            [
+              46010,
+              "CONFIRMED"
+            ]
+          ],
+          "parameter": 46009,
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 3
+        }
+      }
+    },
+    "sheet04": {
+      "input": "In desktop Excel, I need one formula in Summary!B2. Count CONFIRMED bookings on the date in Summary!B4. BookedAt is an Excel timestamp including time; include that local date only. The desk will keep the same table and formula when rows or the inputs change.\n\nWorkbook extract:\n{\"Excel table\": \"Jobs on sheet Ledger\", \"columns\": [\"BookedAt\", \"Status\"], \"current rows\": [[46011.75, \"CONFIRMED\"], [46012, \"CONFIRMED\"], [46012.5, \"CONFIRMED\"], [46012.75, \"CANCELLED\"], [46013, \"CONFIRMED\"]], \"Summary!B4\": 46012, \"Summary!B5\": \"\", \"dates\": \"Date and time values in this extract are numeric Excel serials.\"}",
+      "expected": {
+        "headers": [
+          "BookedAt",
+          "Status"
+        ],
+        "base": {
+          "rows": [
+            [
+              46011.75,
+              "CONFIRMED"
+            ],
+            [
+              46012,
+              "CONFIRMED"
+            ],
+            [
+              46012.5,
+              "CONFIRMED"
+            ],
+            [
+              46012.75,
+              "CANCELLED"
+            ],
+            [
+              46013,
+              "CONFIRMED"
+            ]
+          ],
+          "parameter": 46012,
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 2
+        },
+        "updated": {
+          "rows": [
+            [
+              46011.75,
+              "CONFIRMED"
+            ],
+            [
+              46012,
+              "CONFIRMED"
+            ],
+            [
+              46012.5,
+              "CONFIRMED"
+            ],
+            [
+              46012.75,
+              "CANCELLED"
+            ],
+            [
+              46013,
+              "CONFIRMED"
+            ],
+            [
+              46013.6,
+              "CONFIRMED"
+            ],
+            [
+              46013.8,
+              "CONFIRMED"
+            ],
+            [
+              46014,
+              "CONFIRMED"
+            ]
+          ],
+          "parameter": 46013,
+          "second_parameter": "",
+          "filter": null,
+          "hide_indices": [],
+          "expected": 3
+        }
+      }
+    }
+  }
+}
