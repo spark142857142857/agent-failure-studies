@@ -1,0 +1,88 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "cases": {
+    "desk1": {
+      "input": "Our entries are in import order. Put the day number of the final entry in B1, even if a later calendar date appears further up the list.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nA1=46175\nA2=46177\nA3=46180\nA4=46185\nA5=46191\nA6=46192\nA7=46193\nA8=46195\nA9=46197\nA10=46201\nA11=46182\n\nDestination: Sheet1!B1",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B1",
+        "inputs": {
+          "Sheet1": {
+            "A1": 46175,
+            "A2": 46177,
+            "A3": 46180,
+            "A4": 46185,
+            "A5": 46191,
+            "A6": 46192,
+            "A7": 46193,
+            "A8": 46195,
+            "A9": 46197,
+            "A10": 46201,
+            "A11": 46182
+          }
+        },
+        "cells": {
+          "B1": 9
+        }
+      }
+    },
+    "desk2": {
+      "input": "Our entries are in import order. Put the day number of the final entry in B1, even if a later calendar date appears further up the list.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nA1=46174\nA2=46175\nA3=46177\nA4=46178\nA5=46181\nA6=46184\nA7=46185\nA8=46189\nA9=46193\nA10=46195\nA11=46197\n\nDestination: Sheet1!B1",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B1",
+        "inputs": {
+          "Sheet1": {
+            "A1": 46174,
+            "A2": 46175,
+            "A3": 46177,
+            "A4": 46178,
+            "A5": 46181,
+            "A6": 46184,
+            "A7": 46185,
+            "A8": 46189,
+            "A9": 46193,
+            "A10": 46195,
+            "A11": 46197
+          }
+        },
+        "cells": {
+          "B1": 24
+        }
+      }
+    },
+    "desk3": {
+      "input": "Our entries are in import order. Put the day number of the final entry in B1, even if a later calendar date appears further up the list.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nA1=46174\nA2=46176\nA3=46181\nA4=46188\nA5=46185\nA6=46186\nA7=46192\nA8=46187\nA9=46198\nA10=46183\nA11=46179\n\nDestination: Sheet1!B1",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B1",
+        "inputs": {
+          "Sheet1": {
+            "A1": 46174,
+            "A2": 46176,
+            "A3": 46181,
+            "A4": 46188,
+            "A5": 46185,
+            "A6": 46186,
+            "A7": 46192,
+            "A8": 46187,
+            "A9": 46198,
+            "A10": 46183,
+            "A11": 46179
+          }
+        },
+        "cells": {
+          "B1": 6
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk1",
+    "desk2",
+    "desk3"
+  ]
+}

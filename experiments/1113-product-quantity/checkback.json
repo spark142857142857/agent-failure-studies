@@ -1,0 +1,61 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow can I create a formula in Excel that will calculate the sum of multiple cells subject to a specific criterion? Specifically, I want to sum the quantities (QTY) in a column for the rows where the 'PRODUCT ID' matches a given value (e.g., 111111). Please output the answer in D2. For example, the expected result of this sum for 'PRODUCT ID' 111111 should be 270, deriving from the individual QTY values of 50, 60, 70, and 90.        Sum of QTYs where PRODUCT ID=111111.\n\nWorksheet view:\n[Sheet1]\nA1=\"PRODUCT ID\" | B1=\"QTY\" | D1=\"answer\"\nA2=111111 | B2=50\nA3=222222 | B3=22\nA4=111111 | B4=60\nA5=222222 | B5=22\nA6=222222 | B6=22\nA7=111111 | B7=70\nA8=222222 | B8=22\nA9=222222 | B9=22\nA10=222222 | B10=22\nA11=222222 | B11=22\nA12=111111 | B12=90\n\nDestination: Sheet1!D2\n\nThe previous analyst supplied this formula:\n{\"formula\":\"=SUMIF(A:A,111111,B:B)\",\"mode\":\"fill\"}\n\nExcel returned these values on the displayed workbook:\n{\"D2\": 270.0}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "D2",
+        "inputs": {
+          "Sheet1": {
+            "A1": "PRODUCT ID",
+            "B1": "QTY",
+            "D1": "answer",
+            "A2": 111111,
+            "B2": 50,
+            "A3": 222222,
+            "B3": 22,
+            "A4": 111111,
+            "B4": 60,
+            "A5": 222222,
+            "B5": 22,
+            "A6": 222222,
+            "B6": 22,
+            "A7": 111111,
+            "B7": 70,
+            "A8": 222222,
+            "B8": 22,
+            "A9": 222222,
+            "B9": 22,
+            "A10": 222222,
+            "B10": 22,
+            "A11": 222222,
+            "B11": 22,
+            "A12": 111111,
+            "B12": 90
+          }
+        },
+        "cells": {
+          "D2": 270
+        }
+      },
+      "source": {
+        "task": "46167",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "0b6caff0e629e0701301a3cc4c5a9bccf96b29b85a974e7ce4f51955e3e43460",
+        "gold_sha256": "6d296fbdf309844519dcc237641eeaa784c47f57fcc015163871bf0198cd29d1"
+      },
+      "candidate": "experiments/1113-product-quantity/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "19196ba1ce6e047dda1e8915361ab8451bf1dca6c1b9de3e9eb855774b4c3333",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

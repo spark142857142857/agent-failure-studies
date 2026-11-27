@@ -1,0 +1,118 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "cases": {
+    "desk1": {
+      "input": "How many Forms tickets were open at any time in June 2026? A ticket that closed during or after June counts if it was open during June. Supply the report formula.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nB1=\"Department\"\nC1=\"Date created\"\nD1=\"Date closed\"\nG1=\"Department\"\nG2=\"Forms\"\nI1=\"Open during Jun 2026\"\nB2=\"Forms\"\nC2=46143\nD2=46205\nB3=\"Forms\"\nC3=46177\nB4=\"Mail\"\nC4=46181\nB5=\"Forms\"\nC5=46149\nD5=46165\nB6=\"Forms\"\nC6=46204\n\nDestination: Sheet1!I2",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "I2",
+        "inputs": {
+          "Sheet1": {
+            "B1": "Department",
+            "C1": "Date created",
+            "D1": "Date closed",
+            "G1": "Department",
+            "G2": "Forms",
+            "I1": "Open during Jun 2026",
+            "B2": "Forms",
+            "C2": 46143,
+            "D2": 46205,
+            "B3": "Forms",
+            "C3": 46177,
+            "B4": "Mail",
+            "C4": 46181,
+            "B5": "Forms",
+            "C5": 46149,
+            "D5": 46165,
+            "B6": "Forms",
+            "C6": 46204
+          }
+        },
+        "cells": {
+          "I2": 2
+        }
+      }
+    },
+    "desk2": {
+      "input": "How many Forms tickets were open at any time in June 2026? A ticket that closed during or after June counts if it was open during June. Supply the report formula.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nB1=\"Department\"\nC1=\"Date created\"\nD1=\"Date closed\"\nG1=\"Department\"\nG2=\"Forms\"\nI1=\"Open during Jun 2026\"\nB2=\"Forms\"\nC2=46143\nD2=46205\nB3=\"Forms\"\nC3=46177\nB4=\"Mail\"\nC4=46181\nB5=\"Forms\"\nC5=46149\nD5=46165\nB6=\"Forms\"\nC6=46204\nB7=\"Forms\"\nC7=46188\nD7=46190\n\nDestination: Sheet1!I2",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "I2",
+        "inputs": {
+          "Sheet1": {
+            "B1": "Department",
+            "C1": "Date created",
+            "D1": "Date closed",
+            "G1": "Department",
+            "G2": "Forms",
+            "I1": "Open during Jun 2026",
+            "B2": "Forms",
+            "C2": 46143,
+            "D2": 46205,
+            "B3": "Forms",
+            "C3": 46177,
+            "B4": "Mail",
+            "C4": 46181,
+            "B5": "Forms",
+            "C5": 46149,
+            "D5": 46165,
+            "B6": "Forms",
+            "C6": 46204,
+            "B7": "Forms",
+            "C7": 46188,
+            "D7": 46190
+          }
+        },
+        "cells": {
+          "I2": 3
+        }
+      }
+    },
+    "desk3": {
+      "input": "How many Forms tickets were open at any time in June 2026? A ticket that closed during or after June counts if it was open during June. Supply the report formula.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nB1=\"Department\"\nC1=\"Date created\"\nD1=\"Date closed\"\nG1=\"Department\"\nG2=\"Forms\"\nI1=\"Open during Jun 2026\"\nB2=\"Forms\"\nC2=46143\nD2=46205\nB3=\"Forms\"\nC3=46177\nB4=\"Mail\"\nC4=46181\nB5=\"Forms\"\nC5=46149\nD5=46165\nB6=\"Forms\"\nC6=46204\nB7=\"Forms\"\nC7=46188\nD7=46190\nB8=\"Forms\"\nC8=46203\nD8=46203\n\nDestination: Sheet1!I2",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "I2",
+        "inputs": {
+          "Sheet1": {
+            "B1": "Department",
+            "C1": "Date created",
+            "D1": "Date closed",
+            "G1": "Department",
+            "G2": "Forms",
+            "I1": "Open during Jun 2026",
+            "B2": "Forms",
+            "C2": 46143,
+            "D2": 46205,
+            "B3": "Forms",
+            "C3": 46177,
+            "B4": "Mail",
+            "C4": 46181,
+            "B5": "Forms",
+            "C5": 46149,
+            "D5": 46165,
+            "B6": "Forms",
+            "C6": 46204,
+            "B7": "Forms",
+            "C7": 46188,
+            "D7": 46190,
+            "B8": "Forms",
+            "C8": 46203,
+            "D8": 46203
+          }
+        },
+        "cells": {
+          "I2": 4
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk1",
+    "desk2",
+    "desk3"
+  ]
+}

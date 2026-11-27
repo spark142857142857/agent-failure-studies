@@ -1,0 +1,71 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow can I use the SUMIFS function in Excel with criteria that come specifically from a list or range I have specified, to ensure it works as intended? My current formula is not producing the expected results, especially when trying to sum values based on a date range and an additional list of criteria in Excel and Google Sheets. Here's the formula I have been using that doesn't operate correctly: '=SUMIFS($D$6:$D$13,$B$6:$B$13,\">=\"&DATE(YEAR(F5),MONTH(F5),1),$B$6:$B$13,\"<=\"&DATE(YEAR(F5),MONTH(F5),31),$C$6:$C$13,$F$10:$F$14)'. Additionally, I am looking to adapt this for use in Google Sheets where it does not perform as expected.\n\nWorksheet view:\n[Sheet1]\nF5=2021-08-01 00:00:00 [Excel 44409.0] | G5=2021-09-01 00:00:00 [Excel 44440.0] | H5=2021-10-01 00:00:00 [Excel 44470.0]\nB6=2021-08-12 00:00:00 [Excel 44420.0] | C6=\"A\" | D6=10 | F6=0 | G6=0 | H6=0\nB7=2021-08-12 00:00:00 [Excel 44420.0] | C7=\"B\" | D7=10\nB8=2021-08-12 00:00:00 [Excel 44420.0] | C8=\"C\" | D8=10\nB9=2021-08-12 00:00:00 [Excel 44420.0] | C9=\"B\" | D9=10 | F9=\"Criteria List\"\nB10=2021-08-12 00:00:00 [Excel 44420.0] | C10=\"A\" | D10=10 | F10=\"A\"\nB11=2021-09-20 00:00:00 [Excel 44459.0] | C11=\"A\" | D11=10 | F11=\"C\"\nB12=2021-09-30 00:00:00 [Excel 44469.0] | C12=\"B\" | D12=10\nB13=2021-09-06 00:00:00 [Excel 44445.0] | C13=\"C\" | D13=10\n\nDestination: Sheet1!F6:H6\n\nThe previous analyst supplied this formula:\n{\n  \"formula\": \"=SUM(MAP(UNIQUE($F$10:$F$14),LAMBDA(item,IF(item=\\\"\\\",0,SUMIFS($D$6:$D$13,$C$6:$C$13,item,$B$6:$B$13,\\\">=\\\"&(EOMONTH(F$5,-1)+1),$B$6:$B$13,\\\"<\\\"&(EOMONTH(F$5,0)+1))))))\",\n  \"mode\": \"fill\"\n}\n\nExcel returned these values on the displayed workbook:\n{\"F6\": 30.0, \"G6\": 20.0, \"H6\": 0.0}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "F6:H6",
+        "inputs": {
+          "Sheet1": {
+            "F5": 44409.0,
+            "G5": 44440.0,
+            "H5": 44470.0,
+            "B6": 44420.0,
+            "C6": "A",
+            "D6": 10,
+            "F6": 0,
+            "G6": 0,
+            "H6": 0,
+            "B7": 44420.0,
+            "C7": "B",
+            "D7": 10,
+            "B8": 44420.0,
+            "C8": "C",
+            "D8": 10,
+            "B9": 44420.0,
+            "C9": "B",
+            "D9": 10,
+            "F9": "Criteria List",
+            "B10": 44420.0,
+            "C10": "A",
+            "D10": 10,
+            "F10": "A",
+            "B11": 44459.0,
+            "C11": "A",
+            "D11": 10,
+            "F11": "C",
+            "B12": 44469.0,
+            "C12": "B",
+            "D12": 10,
+            "B13": 44445.0,
+            "C13": "C",
+            "D13": 10
+          }
+        },
+        "cells": {
+          "F6": 30,
+          "G6": 20,
+          "H6": 0
+        }
+      },
+      "source": {
+        "task": "51262",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "711681eb2fd739b35ae1c7defd8dc67d718a69fa8fca0794bff13bfb31e2c06f",
+        "gold_sha256": "8a223e10fa89e9aadfcc568930c81efd9858377f736a48b049f11622e8278ef1"
+      },
+      "candidate": "experiments/1118-selected-criteria/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "0b1cc5a323293dfca7c74f084186ad607ddb2ed8870d72d93d3b5353d9cd6cf0",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

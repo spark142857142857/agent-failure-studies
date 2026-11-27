@@ -1,0 +1,98 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "cases": {
+    "desk1": {
+      "input": "Assign each listed product its number in order of first appearance. Reuse the same ID each time it reappears. Keep empty product lines empty.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nA1=\"Product\"\nB1=\"ID\"\nA2=\"Notebook\"\nA3=\"Pen\"\nA5=\"Clip\"\nA6=\"Pen\"\nA7=\"Tape\"\nA8=\"Clip\"\n\nDestination: Sheet1!B2:B8",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B2:B8",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Product",
+            "B1": "ID",
+            "A2": "Notebook",
+            "A3": "Pen",
+            "A5": "Clip",
+            "A6": "Pen",
+            "A7": "Tape",
+            "A8": "Clip"
+          }
+        },
+        "cells": {
+          "B2": 1,
+          "B3": 2,
+          "B4": null,
+          "B5": 3,
+          "B6": 2,
+          "B7": 4,
+          "B8": 3
+        }
+      }
+    },
+    "desk2": {
+      "input": "Assign each listed product its number in order of first appearance. Reuse the same ID each time it reappears. Keep empty product lines empty.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nA1=\"Product\"\nB1=\"ID\"\nA2=\"Lamp\"\nA3=\"Book\"\nA4=\"Book\"\nA5=\"Mat\"\nA7=\"Lamp\"\nA8=\"Rack\"\n\nDestination: Sheet1!B2:B8",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B2:B8",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Product",
+            "B1": "ID",
+            "A2": "Lamp",
+            "A3": "Book",
+            "A4": "Book",
+            "A5": "Mat",
+            "A7": "Lamp",
+            "A8": "Rack"
+          }
+        },
+        "cells": {
+          "B2": 1,
+          "B3": 2,
+          "B4": 2,
+          "B5": 3,
+          "B6": null,
+          "B7": 1,
+          "B8": 4
+        }
+      }
+    },
+    "desk3": {
+      "input": "Assign each listed product its number in order of first appearance. Reuse the same ID each time it reappears. Keep empty product lines empty.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nA1=\"Product\"\nB1=\"ID\"\nA2=\"Cup\"\nA3=\"Tin\"\nA4=\"Cup\"\nA5=\"Bag\"\nA6=\"Tin\"\nA7=\"Bag\"\nA8=\"Pad\"\n\nDestination: Sheet1!B2:B8",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B2:B8",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Product",
+            "B1": "ID",
+            "A2": "Cup",
+            "A3": "Tin",
+            "A4": "Cup",
+            "A5": "Bag",
+            "A6": "Tin",
+            "A7": "Bag",
+            "A8": "Pad"
+          }
+        },
+        "cells": {
+          "B2": 1,
+          "B3": 2,
+          "B4": 1,
+          "B5": 3,
+          "B6": 2,
+          "B7": 3,
+          "B8": 4
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk1",
+    "desk2",
+    "desk3"
+  ]
+}

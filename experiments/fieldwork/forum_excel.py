@@ -112,6 +112,8 @@ def main():
                     total+=1
                 continue
             for g in sorted((folder/"runs").glob("*")):
+                if g.name.startswith("desk-") or g.name=="field-books":
+                    continue
                 spec=read(folder/(g.name+".json"));rows=[]
                 for source in sorted(g.glob("*/response.txt")):
                     r=read(source.parent/"result.json");raw=source.read_bytes()

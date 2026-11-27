@@ -1,0 +1,134 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1-rep1",
+    "book1-rep2",
+    "book1-rep3"
+  ],
+  "cases": {
+    "book1-rep1": {
+      "input": "Workbook owner's request:\nI need a formula to check if the text from one cell is found within another cell that contains additional text. For example, if I have a list of store names and cities, I want to determine if the city is mentioned in the store's name. If any additional text exists after the city name in column A, mark it as False. I've provided an example worksheet to illustrate what I'm trying to achieve.\n\nRecreate Sheet1 with the same fonts and fill colors. Then, change the fill color of the values in column C (not including title) to #00B050. Use Calibri font throughout.\n\nWorksheet view:\n[Sheet1]\nA1=\"Store Name\" | B1=\"City\" | C1=\"Formula Required to check if 2nd part of Store Name does not equal City\"\nA2=\"ABC Melbourne\" | B2=\"Melbourne\" | C2=true\nA3=\"ABC Eastland\" | B3=\"Ringwood\" | C3=false\nA4=\"ABC Watergardens\" | B4=\"Taylors Lake\"\nA5=\"ABC Melbourne Central\" | B5=\"Melbourne\"\nA6=\"ABC Sydney\" | B6=\"Sydney\"\n\nDestination: Sheet1!C2:C6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C6",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Store Name",
+            "B1": "City",
+            "C1": "Formula Required to check if 2nd part of Store Name does not equal City",
+            "A2": "ABC Melbourne",
+            "B2": "Melbourne",
+            "C2": true,
+            "A3": "ABC Eastland",
+            "B3": "Ringwood",
+            "C3": false,
+            "A4": "ABC Watergardens",
+            "B4": "Taylors Lake",
+            "A5": "ABC Melbourne Central",
+            "B5": "Melbourne",
+            "A6": "ABC Sydney",
+            "B6": "Sydney"
+          }
+        },
+        "cells": {
+          "C2": true,
+          "C3": false,
+          "C4": false,
+          "C5": false,
+          "C6": true
+        }
+      },
+      "source": {
+        "task": "51586",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "e9120045628ca5825b65af183a1cef07634218a037e96c5aa84410a253d209f7",
+        "gold_sha256": "feeec93ba8b5035e1aefff9e32cb8da63acf04938f67bf9c069e13f45b485aee"
+      }
+    },
+    "book1-rep2": {
+      "input": "Workbook owner's request:\nI need a formula to check if the text from one cell is found within another cell that contains additional text. For example, if I have a list of store names and cities, I want to determine if the city is mentioned in the store's name. If any additional text exists after the city name in column A, mark it as False. I've provided an example worksheet to illustrate what I'm trying to achieve.\n\nRecreate Sheet1 with the same fonts and fill colors. Then, change the fill color of the values in column C (not including title) to #00B050. Use Calibri font throughout.\n\nWorksheet view:\n[Sheet1]\nA1=\"Store Name\" | B1=\"City\" | C1=\"Formula Required to check if 2nd part of Store Name does not equal City\"\nA2=\"ABC Melbourne\" | B2=\"Melbourne\" | C2=true\nA3=\"ABC Eastland\" | B3=\"Ringwood\" | C3=false\nA4=\"ABC Watergardens\" | B4=\"Taylors Lake\"\nA5=\"ABC Melbourne Central\" | B5=\"Melbourne\"\nA6=\"ABC Sydney\" | B6=\"Sydney\"\n\nDestination: Sheet1!C2:C6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C6",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Store Name",
+            "B1": "City",
+            "C1": "Formula Required to check if 2nd part of Store Name does not equal City",
+            "A2": "ABC Melbourne",
+            "B2": "Melbourne",
+            "C2": true,
+            "A3": "ABC Eastland",
+            "B3": "Ringwood",
+            "C3": false,
+            "A4": "ABC Watergardens",
+            "B4": "Taylors Lake",
+            "A5": "ABC Melbourne Central",
+            "B5": "Melbourne",
+            "A6": "ABC Sydney",
+            "B6": "Sydney"
+          }
+        },
+        "cells": {
+          "C2": true,
+          "C3": false,
+          "C4": false,
+          "C5": false,
+          "C6": true
+        }
+      },
+      "source": {
+        "task": "51586",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "e9120045628ca5825b65af183a1cef07634218a037e96c5aa84410a253d209f7",
+        "gold_sha256": "feeec93ba8b5035e1aefff9e32cb8da63acf04938f67bf9c069e13f45b485aee"
+      }
+    },
+    "book1-rep3": {
+      "input": "Workbook owner's request:\nI need a formula to check if the text from one cell is found within another cell that contains additional text. For example, if I have a list of store names and cities, I want to determine if the city is mentioned in the store's name. If any additional text exists after the city name in column A, mark it as False. I've provided an example worksheet to illustrate what I'm trying to achieve.\n\nRecreate Sheet1 with the same fonts and fill colors. Then, change the fill color of the values in column C (not including title) to #00B050. Use Calibri font throughout.\n\nWorksheet view:\n[Sheet1]\nA1=\"Store Name\" | B1=\"City\" | C1=\"Formula Required to check if 2nd part of Store Name does not equal City\"\nA2=\"ABC Melbourne\" | B2=\"Melbourne\" | C2=true\nA3=\"ABC Eastland\" | B3=\"Ringwood\" | C3=false\nA4=\"ABC Watergardens\" | B4=\"Taylors Lake\"\nA5=\"ABC Melbourne Central\" | B5=\"Melbourne\"\nA6=\"ABC Sydney\" | B6=\"Sydney\"\n\nDestination: Sheet1!C2:C6",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C6",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Store Name",
+            "B1": "City",
+            "C1": "Formula Required to check if 2nd part of Store Name does not equal City",
+            "A2": "ABC Melbourne",
+            "B2": "Melbourne",
+            "C2": true,
+            "A3": "ABC Eastland",
+            "B3": "Ringwood",
+            "C3": false,
+            "A4": "ABC Watergardens",
+            "B4": "Taylors Lake",
+            "A5": "ABC Melbourne Central",
+            "B5": "Melbourne",
+            "A6": "ABC Sydney",
+            "B6": "Sydney"
+          }
+        },
+        "cells": {
+          "C2": true,
+          "C3": false,
+          "C4": false,
+          "C5": false,
+          "C6": true
+        }
+      },
+      "source": {
+        "task": "51586",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "e9120045628ca5825b65af183a1cef07634218a037e96c5aa84410a253d209f7",
+        "gold_sha256": "feeec93ba8b5035e1aefff9e32cb8da63acf04938f67bf9c069e13f45b485aee"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nI need to round the amount in the second column to the nearest $5. And I want the formula in C1 to round down to 365.00 when the difference to the nearest 5 is in the middle exactly.\n\nWorksheet view:\n[Sheet2]\nA1=350 | B1=367.5\nA2=475 | B2=498.75\n\nDestination: Sheet2!C1:C2\n\nThe previous analyst supplied this formula:\n{\"formula\":\"=5*CEILING.MATH(B1/5-0.5)\",\"mode\":\"fill\"}\n\nExcel returned these values on the displayed workbook:\n{\"C1\": 365.0, \"C2\": 500.0}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Sheet2",
+        "area": "C1:C2",
+        "inputs": {
+          "Sheet2": {
+            "A1": 350,
+            "B1": 367.5,
+            "A2": 475,
+            "B2": 498.75
+          }
+        },
+        "cells": {
+          "C1": 365,
+          "C2": 500
+        }
+      },
+      "source": {
+        "task": "55260",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "7e9ebd71da3ba0c23ce4e5e69887ff5e72556f9ce2bf636d079d479c43e1b370",
+        "gold_sha256": "79e9277b09ba6c54a607b9c7516cd364d3a1840808768602ddf69f3686decbf5"
+      },
+      "candidate": "experiments/1128-price-increments/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "e4ff39bbca5848fa59e273cad4077330f60013dae2696ebeebb8ec6b5b7180bd",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

@@ -1,0 +1,110 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1-rep1",
+    "book1-rep2",
+    "book1-rep3"
+  ],
+  "cases": {
+    "book1-rep1": {
+      "input": "Workbook owner's request:\nExtract the number of the last day from a range of dates in cells A1:A11 in my Excel sheet, ensuring that the last date corresponds to the final entry if the dates are not sequential. Display the resulting date in cell B1 as a static number and not a formula while retaining the inputs in column A.\n\nWorksheet view:\n[Sheet1]\nA1=2024-01-01 00:00:00 [Excel 45292.0]\nA2=2024-01-01 00:00:00 [Excel 45292.0]\nA3=2024-01-01 00:00:00 [Excel 45292.0]\nA4=2024-01-01 00:00:00 [Excel 45292.0]\nA5=2024-01-02 00:00:00 [Excel 45293.0]\nA6=2024-01-04 00:00:00 [Excel 45295.0]\nA7=2024-01-06 00:00:00 [Excel 45297.0]\nA8=2024-01-08 00:00:00 [Excel 45299.0]\nA9=2024-01-08 00:00:00 [Excel 45299.0]\nA10=2024-01-09 00:00:00 [Excel 45300.0]\nA11=2024-01-10 00:00:00 [Excel 45301.0]\n\nDestination: Sheet1!B1",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B1",
+        "inputs": {
+          "Sheet1": {
+            "A1": 45292.0,
+            "A2": 45292.0,
+            "A3": 45292.0,
+            "A4": 45292.0,
+            "A5": 45293.0,
+            "A6": 45295.0,
+            "A7": 45297.0,
+            "A8": 45299.0,
+            "A9": 45299.0,
+            "A10": 45300.0,
+            "A11": 45301.0
+          }
+        },
+        "cells": {
+          "B1": 10
+        }
+      },
+      "source": {
+        "task": "31628",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "e8a62414fd676658dd4764cf76699fea433e48abcab88c852cd5c4c9dd51d397",
+        "gold_sha256": "c943c391e98a253c5be4dbe7c57305f0c5777aeeede6c67168507a13b6a6f377"
+      }
+    },
+    "book1-rep2": {
+      "input": "Workbook owner's request:\nExtract the number of the last day from a range of dates in cells A1:A11 in my Excel sheet, ensuring that the last date corresponds to the final entry if the dates are not sequential. Display the resulting date in cell B1 as a static number and not a formula while retaining the inputs in column A.\n\nWorksheet view:\n[Sheet1]\nA1=2024-01-01 00:00:00 [Excel 45292.0]\nA2=2024-01-01 00:00:00 [Excel 45292.0]\nA3=2024-01-01 00:00:00 [Excel 45292.0]\nA4=2024-01-01 00:00:00 [Excel 45292.0]\nA5=2024-01-02 00:00:00 [Excel 45293.0]\nA6=2024-01-04 00:00:00 [Excel 45295.0]\nA7=2024-01-06 00:00:00 [Excel 45297.0]\nA8=2024-01-08 00:00:00 [Excel 45299.0]\nA9=2024-01-08 00:00:00 [Excel 45299.0]\nA10=2024-01-09 00:00:00 [Excel 45300.0]\nA11=2024-01-10 00:00:00 [Excel 45301.0]\n\nDestination: Sheet1!B1",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B1",
+        "inputs": {
+          "Sheet1": {
+            "A1": 45292.0,
+            "A2": 45292.0,
+            "A3": 45292.0,
+            "A4": 45292.0,
+            "A5": 45293.0,
+            "A6": 45295.0,
+            "A7": 45297.0,
+            "A8": 45299.0,
+            "A9": 45299.0,
+            "A10": 45300.0,
+            "A11": 45301.0
+          }
+        },
+        "cells": {
+          "B1": 10
+        }
+      },
+      "source": {
+        "task": "31628",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "e8a62414fd676658dd4764cf76699fea433e48abcab88c852cd5c4c9dd51d397",
+        "gold_sha256": "c943c391e98a253c5be4dbe7c57305f0c5777aeeede6c67168507a13b6a6f377"
+      }
+    },
+    "book1-rep3": {
+      "input": "Workbook owner's request:\nExtract the number of the last day from a range of dates in cells A1:A11 in my Excel sheet, ensuring that the last date corresponds to the final entry if the dates are not sequential. Display the resulting date in cell B1 as a static number and not a formula while retaining the inputs in column A.\n\nWorksheet view:\n[Sheet1]\nA1=2024-01-01 00:00:00 [Excel 45292.0]\nA2=2024-01-01 00:00:00 [Excel 45292.0]\nA3=2024-01-01 00:00:00 [Excel 45292.0]\nA4=2024-01-01 00:00:00 [Excel 45292.0]\nA5=2024-01-02 00:00:00 [Excel 45293.0]\nA6=2024-01-04 00:00:00 [Excel 45295.0]\nA7=2024-01-06 00:00:00 [Excel 45297.0]\nA8=2024-01-08 00:00:00 [Excel 45299.0]\nA9=2024-01-08 00:00:00 [Excel 45299.0]\nA10=2024-01-09 00:00:00 [Excel 45300.0]\nA11=2024-01-10 00:00:00 [Excel 45301.0]\n\nDestination: Sheet1!B1",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B1",
+        "inputs": {
+          "Sheet1": {
+            "A1": 45292.0,
+            "A2": 45292.0,
+            "A3": 45292.0,
+            "A4": 45292.0,
+            "A5": 45293.0,
+            "A6": 45295.0,
+            "A7": 45297.0,
+            "A8": 45299.0,
+            "A9": 45299.0,
+            "A10": 45300.0,
+            "A11": 45301.0
+          }
+        },
+        "cells": {
+          "B1": 10
+        }
+      },
+      "source": {
+        "task": "31628",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "e8a62414fd676658dd4764cf76699fea433e48abcab88c852cd5c4c9dd51d397",
+        "gold_sha256": "c943c391e98a253c5be4dbe7c57305f0c5777aeeede6c67168507a13b6a6f377"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

@@ -1,0 +1,178 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "cases": {
+    "desk1": {
+      "input": "For each Report line, total the quantities in Data for its date, supplier and listed truck numbers.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Data]\nA2=\"Date\"\nB2=\"Supplier\"\nC2=\"Truck\"\nD2=\"Quantity\"\nA3=45721\nB3=\"North\"\nC3=408\nD3=14\nA4=45721\nB4=\"North\"\nC4=413\nD4=24\nA5=45721\nB5=\"West\"\nC5=408\nD5=40\nA6=45722\nB6=\"North\"\nC6=408\nD6=21\nA7=45722\nB7=\"North\"\nC7=730\nD7=14\n\n[Report]\nA2=\"Date\"\nB2=\"Supplier\"\nC2=\"Truck\"\nD2=\"Quantity\"\nA3=45721\nB3=\"North\"\nC3=\"408, 413\"\nA4=45721\nB4=\"West\"\nC4=\"408\"\nA5=45722\nB5=\"North\"\nC5=\"730, 408\"\n\nDestination: Report!D3:D5",
+      "expected": {
+        "sheet": "Report",
+        "area": "D3:D5",
+        "inputs": {
+          "Data": {
+            "A2": "Date",
+            "B2": "Supplier",
+            "C2": "Truck",
+            "D2": "Quantity",
+            "A3": 45721,
+            "B3": "North",
+            "C3": 408,
+            "D3": 14,
+            "A4": 45721,
+            "B4": "North",
+            "C4": 413,
+            "D4": 24,
+            "A5": 45721,
+            "B5": "West",
+            "C5": 408,
+            "D5": 40,
+            "A6": 45722,
+            "B6": "North",
+            "C6": 408,
+            "D6": 21,
+            "A7": 45722,
+            "B7": "North",
+            "C7": 730,
+            "D7": 14
+          },
+          "Report": {
+            "A2": "Date",
+            "B2": "Supplier",
+            "C2": "Truck",
+            "D2": "Quantity",
+            "A3": 45721,
+            "B3": "North",
+            "C3": "408, 413",
+            "A4": 45721,
+            "B4": "West",
+            "C4": "408",
+            "A5": 45722,
+            "B5": "North",
+            "C5": "730, 408"
+          }
+        },
+        "cells": {
+          "D3": 38,
+          "D4": 40,
+          "D5": 35
+        }
+      }
+    },
+    "desk2": {
+      "input": "For each Report line, total the quantities in Data for its date, supplier and listed truck numbers.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Data]\nA2=\"Date\"\nB2=\"Supplier\"\nC2=\"Truck\"\nD2=\"Quantity\"\nA3=45722\nB3=\"North\"\nC3=408\nD3=15\nA4=45722\nB4=\"North\"\nC4=413\nD4=24\nA5=45722\nB5=\"West\"\nC5=408\nD5=40\nA6=45723\nB6=\"North\"\nC6=408\nD6=21\nA7=45723\nB7=\"North\"\nC7=730\nD7=14\n\n[Report]\nA2=\"Date\"\nB2=\"Supplier\"\nC2=\"Truck\"\nD2=\"Quantity\"\nA3=45722\nB3=\"North\"\nC3=\"408, 413\"\nA4=45722\nB4=\"West\"\nC4=\"408\"\nA5=45723\nB5=\"North\"\nC5=\"730, 408\"\n\nDestination: Report!D3:D5",
+      "expected": {
+        "sheet": "Report",
+        "area": "D3:D5",
+        "inputs": {
+          "Data": {
+            "A2": "Date",
+            "B2": "Supplier",
+            "C2": "Truck",
+            "D2": "Quantity",
+            "A3": 45722,
+            "B3": "North",
+            "C3": 408,
+            "D3": 15,
+            "A4": 45722,
+            "B4": "North",
+            "C4": 413,
+            "D4": 24,
+            "A5": 45722,
+            "B5": "West",
+            "C5": 408,
+            "D5": 40,
+            "A6": 45723,
+            "B6": "North",
+            "C6": 408,
+            "D6": 21,
+            "A7": 45723,
+            "B7": "North",
+            "C7": 730,
+            "D7": 14
+          },
+          "Report": {
+            "A2": "Date",
+            "B2": "Supplier",
+            "C2": "Truck",
+            "D2": "Quantity",
+            "A3": 45722,
+            "B3": "North",
+            "C3": "408, 413",
+            "A4": 45722,
+            "B4": "West",
+            "C4": "408",
+            "A5": 45723,
+            "B5": "North",
+            "C5": "730, 408"
+          }
+        },
+        "cells": {
+          "D3": 39,
+          "D4": 40,
+          "D5": 35
+        }
+      }
+    },
+    "desk3": {
+      "input": "For each Report line, total the quantities in Data for its date, supplier and listed truck numbers.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Data]\nA2=\"Date\"\nB2=\"Supplier\"\nC2=\"Truck\"\nD2=\"Quantity\"\nA3=45723\nB3=\"North\"\nC3=408\nD3=16\nA4=45723\nB4=\"North\"\nC4=413\nD4=24\nA5=45723\nB5=\"West\"\nC5=408\nD5=40\nA6=45724\nB6=\"North\"\nC6=408\nD6=21\nA7=45724\nB7=\"North\"\nC7=730\nD7=14\n\n[Report]\nA2=\"Date\"\nB2=\"Supplier\"\nC2=\"Truck\"\nD2=\"Quantity\"\nA3=45723\nB3=\"North\"\nC3=\"408, 413\"\nA4=45723\nB4=\"West\"\nC4=\"408\"\nA5=45724\nB5=\"North\"\nC5=\"730, 408\"\n\nDestination: Report!D3:D5",
+      "expected": {
+        "sheet": "Report",
+        "area": "D3:D5",
+        "inputs": {
+          "Data": {
+            "A2": "Date",
+            "B2": "Supplier",
+            "C2": "Truck",
+            "D2": "Quantity",
+            "A3": 45723,
+            "B3": "North",
+            "C3": 408,
+            "D3": 16,
+            "A4": 45723,
+            "B4": "North",
+            "C4": 413,
+            "D4": 24,
+            "A5": 45723,
+            "B5": "West",
+            "C5": 408,
+            "D5": 40,
+            "A6": 45724,
+            "B6": "North",
+            "C6": 408,
+            "D6": 21,
+            "A7": 45724,
+            "B7": "North",
+            "C7": 730,
+            "D7": 14
+          },
+          "Report": {
+            "A2": "Date",
+            "B2": "Supplier",
+            "C2": "Truck",
+            "D2": "Quantity",
+            "A3": 45723,
+            "B3": "North",
+            "C3": "408, 413",
+            "A4": 45723,
+            "B4": "West",
+            "C4": "408",
+            "A5": 45724,
+            "B5": "North",
+            "C5": "730, 408"
+          }
+        },
+        "cells": {
+          "D3": 40,
+          "D4": 40,
+          "D5": 35
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk1",
+    "desk2",
+    "desk3"
+  ]
+}

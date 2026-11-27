@@ -1,0 +1,88 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "cases": {
+    "desk1": {
+      "input": "Mark TRUE when the city name occurs anywhere in the shop's trading name, and FALSE otherwise.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nA1=\"Store\"\nB1=\"City\"\nC1=\"City mentioned\"\nA2=\"Harbour Huddersfield Depot\"\nB2=\"Huddersfield\"\nA3=\"Plain Mill\"\nB3=\"York\"\nA4=\"York Books \"\nB4=\"York\"\n\nDestination: Sheet1!C2:C4",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C4",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Store",
+            "B1": "City",
+            "C1": "City mentioned",
+            "A2": "Harbour Huddersfield Depot",
+            "B2": "Huddersfield",
+            "A3": "Plain Mill",
+            "B3": "York",
+            "A4": "York Books ",
+            "B4": "York"
+          }
+        },
+        "cells": {
+          "C2": true,
+          "C3": false,
+          "C4": true
+        }
+      }
+    },
+    "desk2": {
+      "input": "Mark TRUE when the city name occurs anywhere in the shop's trading name, and FALSE otherwise.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nA1=\"Store\"\nB1=\"City\"\nC1=\"City mentioned\"\nA2=\"South Reading Books\"\nB2=\"Reading\"\nA3=\"Box Shop\"\nB3=\"Bath\"\nA4=\"Bath Arts\"\nB4=\"Bath\"\n\nDestination: Sheet1!C2:C4",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C4",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Store",
+            "B1": "City",
+            "C1": "City mentioned",
+            "A2": "South Reading Books",
+            "B2": "Reading",
+            "A3": "Box Shop",
+            "B3": "Bath",
+            "A4": "Bath Arts",
+            "B4": "Bath"
+          }
+        },
+        "cells": {
+          "C2": true,
+          "C3": false,
+          "C4": true
+        }
+      }
+    },
+    "desk3": {
+      "input": "Mark TRUE when the city name occurs anywhere in the shop's trading name, and FALSE otherwise.\n\nWorksheet view (populated cells only; dates use Excel serial numbers):\n[Sheet1]\nA1=\"Store\"\nB1=\"City\"\nC1=\"City mentioned\"\nA2=\"Central Mall\"\nB2=\"Perth\"\nA3=\"West Bakery Perth\"\nB3=\"Perth\"\nA4=\"Leeds Bikes\"\nB4=\"Leeds\"\n\nDestination: Sheet1!C2:C4",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C4",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Store",
+            "B1": "City",
+            "C1": "City mentioned",
+            "A2": "Central Mall",
+            "B2": "Perth",
+            "A3": "West Bakery Perth",
+            "B3": "Perth",
+            "A4": "Leeds Bikes",
+            "B4": "Leeds"
+          }
+        },
+        "cells": {
+          "C2": false,
+          "C3": true,
+          "C4": true
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk1",
+    "desk2",
+    "desk3"
+  ]
+}

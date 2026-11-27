@@ -1,0 +1,70 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow can I create a formula in Excel to increment track numbers for songs that correspond to their respective album names?\n\nWorksheet view:\n[Sheet1]\nD1=\"Album Name\" | E1=\"Song Title\" | F1=\"Track No\"\nD2=\"Aabaka Sutab\" | E2=\"Aba Ka Satab\" | F2=1\nD3=\"Aabaka Sutab\" | E3=\"Anhar Bhail Jingi\" | F3=2\nD4=\"Aabaka Sutab\" | E4=\"Ho Gelak Bhor\" | F4=3\nD5=\"Aabaka Sutab\" | E5=\"Hum Hain Bir Nepali\" | F5=4\nD6=\"Aabaka Sutab\" | E6=\"Kala Re Badal\" | F6=5\nD7=\"Aabaka Sutab\" | E7=\"Rajyasatta Girata\"\nD8=\"Aafant Ko Manma\" | E8=\"Aafantako Mannma\"\nD9=\"Aafant Ko Manma\" | E9=\"Mayaa Launchhu\"\nD10=\"Aafant Ko Manma\" | E10=\"Sutukka Aai\"\n\nDestination: Sheet1!F2:F10\n\nThe previous analyst supplied this formula:\n{\"formula\":\"=COUNTIF($D$2:D2,D2)\",\"mode\":\"fill\"}\n\nExcel returned these values on the displayed workbook:\n{\"F2\": 1.0, \"F3\": 2.0, \"F4\": 3.0, \"F5\": 4.0, \"F6\": 5.0, \"F7\": 6.0, \"F8\": 1.0, \"F9\": 2.0, \"F10\": 3.0}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "F2:F10",
+        "inputs": {
+          "Sheet1": {
+            "D1": "Album Name",
+            "E1": "Song Title",
+            "F1": "Track No",
+            "D2": "Aabaka Sutab",
+            "E2": "Aba Ka Satab",
+            "F2": 1,
+            "D3": "Aabaka Sutab",
+            "E3": "Anhar Bhail Jingi",
+            "F3": 2,
+            "D4": "Aabaka Sutab",
+            "E4": "Ho Gelak Bhor",
+            "F4": 3,
+            "D5": "Aabaka Sutab",
+            "E5": "Hum Hain Bir Nepali",
+            "F5": 4,
+            "D6": "Aabaka Sutab",
+            "E6": "Kala Re Badal",
+            "F6": 5,
+            "D7": "Aabaka Sutab",
+            "E7": "Rajyasatta Girata",
+            "D8": "Aafant Ko Manma",
+            "E8": "Aafantako Mannma",
+            "D9": "Aafant Ko Manma",
+            "E9": "Mayaa Launchhu",
+            "D10": "Aafant Ko Manma",
+            "E10": "Sutukka Aai"
+          }
+        },
+        "cells": {
+          "F2": 1,
+          "F3": 2,
+          "F4": 3,
+          "F5": 4,
+          "F6": 5,
+          "F7": 6,
+          "F8": 1,
+          "F9": 2,
+          "F10": 3
+        }
+      },
+      "source": {
+        "task": "16511",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "9bbd7130065c4d7a7bb877946e117d2645b53a5f079b0223d18f284a7e82eb07",
+        "gold_sha256": "1b754e7f777d1ded8b23c2a6c3af724bf8cd77ebf15daa40e5e7e379e1c0b8c4"
+      },
+      "candidate": "experiments/1120-album-track-number/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "3f9e18dbd7acb008bc267510f7675539a44bfc50259edee3b05c65368ce0dbe1",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

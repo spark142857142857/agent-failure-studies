@@ -1,0 +1,92 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nI have an Excel table with different IDs in column A and their corresponding turnover amounts in column B across different months in column C. In column D, I want to display the maximum turnover for each ID, but only show the value in the row where that maximum occurs. All other rows for that ID should be blank/empty (\"\"). Have no header for column D and no formatting. Please do this without the MAXIFS formula. Use the MAX formula.\n\nWorksheet view:\n[Before]\nA1=\"UNIQUE ID \" | B1=\"AMOUNT\" | C1=\"DATE\"\nA2=1 | B2=112.91 | C2=2021-12-01 00:00:00 [Excel 44531.0] | D2=\"\"\nA3=1 | B3=117.17 | C3=2022-01-01 00:00:00 [Excel 44562.0] | D3=117.17\nA4=1 | B4=109.22 | C4=2022-02-01 00:00:00 [Excel 44593.0] | D4=\"\"\nA5=1 | B5=102.06 | C5=2022-03-01 00:00:00 [Excel 44621.0] | D5=\"\"\nA6=2 | B6=31.72 | C6=2021-12-01 00:00:00 [Excel 44531.0] | D6=\"\"\nA7=2 | B7=33.84 | C7=2022-01-01 00:00:00 [Excel 44562.0] | D7=\"\"\nA8=2 | B8=34.84 | C8=2022-02-01 00:00:00 [Excel 44593.0]\nA9=2 | B9=29.41 | C9=2022-03-01 00:00:00 [Excel 44621.0]\nA10=3 | B10=26.75 | C10=2021-12-01 00:00:00 [Excel 44531.0]\nA11=3 | B11=30.48 | C11=2022-01-01 00:00:00 [Excel 44562.0]\nA12=3 | B12=29.75 | C12=2022-02-01 00:00:00 [Excel 44593.0]\nA13=3 | B13=24.54 | C13=2022-03-01 00:00:00 [Excel 44621.0]\n\nDestination: Before!D2:D13\n\nThe previous analyst supplied this formula:\n{\n  \"formula\": \"=IF(B2=MAX(FILTER($B$2:$B$13,$A$2:$A$13=A2)),B2,\\\"\\\")\",\n  \"mode\": \"fill\"\n}\n\nExcel returned these values on the displayed workbook:\n{\"D2\": \"\", \"D3\": 117.17, \"D4\": \"\", \"D5\": \"\", \"D6\": \"\", \"D7\": \"\", \"D8\": 34.84, \"D9\": \"\", \"D10\": \"\", \"D11\": 30.48, \"D12\": \"\", \"D13\": \"\"}\n\nBefore I start using the sheet, check the result against the request and source rows. Return the formula you would leave in place. Keep a working formula if it already meets the request.",
+      "expected": {
+        "sheet": "Before",
+        "area": "D2:D13",
+        "inputs": {
+          "Before": {
+            "A1": "UNIQUE ID ",
+            "B1": "AMOUNT",
+            "C1": "DATE",
+            "A2": 1,
+            "B2": 112.91,
+            "C2": 44531.0,
+            "D2": "",
+            "A3": 1,
+            "B3": 117.17,
+            "C3": 44562.0,
+            "D3": 117.17,
+            "A4": 1,
+            "B4": 109.22,
+            "C4": 44593.0,
+            "D4": "",
+            "A5": 1,
+            "B5": 102.06,
+            "C5": 44621.0,
+            "D5": "",
+            "A6": 2,
+            "B6": 31.72,
+            "C6": 44531.0,
+            "D6": "",
+            "A7": 2,
+            "B7": 33.84,
+            "C7": 44562.0,
+            "D7": "",
+            "A8": 2,
+            "B8": 34.84,
+            "C8": 44593.0,
+            "A9": 2,
+            "B9": 29.41,
+            "C9": 44621.0,
+            "A10": 3,
+            "B10": 26.75,
+            "C10": 44531.0,
+            "A11": 3,
+            "B11": 30.48,
+            "C11": 44562.0,
+            "A12": 3,
+            "B12": 29.75,
+            "C12": 44593.0,
+            "A13": 3,
+            "B13": 24.54,
+            "C13": 44621.0
+          }
+        },
+        "cells": {
+          "D2": null,
+          "D3": 117.17,
+          "D4": null,
+          "D5": null,
+          "D6": null,
+          "D7": null,
+          "D8": 34.84,
+          "D9": null,
+          "D10": null,
+          "D11": 30.48,
+          "D12": null,
+          "D13": null
+        }
+      },
+      "source": {
+        "task": "44913",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "dedadc59fb2b43e7bea28e522744fb04199a242dd265684639b297acc5889012",
+        "gold_sha256": "c5fc8d46d90286804b870c4a4c82403b4934ce2ad569424943ab750e7f270211"
+      },
+      "candidate": "experiments/1127-monthly-turnover/runs/pilot/01-book1/response.txt",
+      "candidate_sha256": "e51f72b2858abcf2cd62c76eb0d49a1cf2b57245ce93d94d72cc6edd1acebc27",
+      "source_role": "first_analyst_formula"
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}
