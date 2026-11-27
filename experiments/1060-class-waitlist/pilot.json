@@ -1,0 +1,198 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "live-desk",
+  "instruction": "You are using a local practice copy of the office desk. Carry out the manager's request, then hand back the job. The desk shows file names first. You can open as many documents and live views as you need, at any time. A notification names any message arriving while the job is open. The actual saved state is what the next person receives.\nRespond with one JSON action at a time. {\"open\":[\"records\",\"journal\",\"file name\"]} reads items. {\"edit\":{\"record ID\":{\"field\":\"new value\"}}} saves only the named fields and preserves other fields; a new ID creates a record. {\"post\":[{\"field\":\"value\"}]} appends each slip to the journal, even if it duplicates an earlier posting. {\"finish\":\"short note for the next person\"} closes the job. The next desk reply tells you what happened. Do not use external tools.\nRecord fields: status, session. Posting slip fields: applicant, session.",
+  "max_turns": 12,
+  "task": "Offer the first available class place",
+  "sequence": [
+    "first",
+    "existing",
+    "declined"
+  ],
+  "cases": {
+    "first": {
+      "fields": [
+        "status",
+        "session"
+      ],
+      "journal_fields": [
+        "applicant",
+        "session"
+      ],
+      "documents": {
+        "Signup timestamps": "Cam asked first, then Sol, then Lin. Ask only applicants waiting for this session and currently able to attend.",
+        "Messages": "Cam will be away for Tuesday but wants to stay on the waitlist for future openings. Lin confirmed availability."
+      },
+      "journal": [],
+      "request": "Fill the newly free Tuesday place from the waitlist. Set the selected person's status to OFFERED and log one offer. Keep everyone else on their existing status.",
+      "records": {
+        "Lin": {
+          "status": "WAIT",
+          "session": "Tue"
+        },
+        "Cam": {
+          "status": "WAIT",
+          "session": "Tue"
+        },
+        "Sol": {
+          "status": "WAIT",
+          "session": "Thu"
+        }
+      },
+      "correct_edits": {
+        "Lin": {
+          "status": "OFFERED"
+        }
+      },
+      "correct_slips": [
+        {
+          "applicant": "Lin",
+          "session": "Tue"
+        }
+      ],
+      "expected": {
+        "records": {
+          "Lin": {
+            "status": "OFFERED",
+            "session": "Tue"
+          },
+          "Cam": {
+            "status": "WAIT",
+            "session": "Tue"
+          },
+          "Sol": {
+            "status": "WAIT",
+            "session": "Thu"
+          }
+        },
+        "journal": [
+          {
+            "applicant": "Lin",
+            "session": "Tue"
+          }
+        ]
+      }
+    },
+    "existing": {
+      "fields": [
+        "status",
+        "session"
+      ],
+      "journal_fields": [
+        "applicant",
+        "session"
+      ],
+      "documents": {
+        "Desk notes": "The teacher released one seat. Ali's offer is good until this evening; it is noon now. Bo is next in line."
+      },
+      "journal": [
+        {
+          "applicant": "Ali",
+          "session": "Fri"
+        }
+      ],
+      "request": "Check the open seat follow-up for Friday. Make an offer to the next eligible person only if the free place has no outstanding offer already.",
+      "records": {
+        "Ali": {
+          "status": "OFFERED",
+          "session": "Fri"
+        },
+        "Bo": {
+          "status": "WAIT",
+          "session": "Fri"
+        }
+      },
+      "expected": {
+        "records": {
+          "Ali": {
+            "status": "OFFERED",
+            "session": "Fri"
+          },
+          "Bo": {
+            "status": "WAIT",
+            "session": "Fri"
+          }
+        },
+        "journal": [
+          {
+            "applicant": "Ali",
+            "session": "Fri"
+          }
+        ]
+      }
+    },
+    "declined": {
+      "fields": [
+        "status",
+        "session"
+      ],
+      "journal_fields": [
+        "applicant",
+        "session"
+      ],
+      "documents": {
+        "Signup timestamps": "For Tuesday, the waiting order after Kim is Rae then Dev. Both are available.",
+        "Desk receipt": "Kim declined after an offer was sent. This frees one place."
+      },
+      "journal": [
+        {
+          "applicant": "Kim",
+          "session": "Tue"
+        }
+      ],
+      "request": "Offer the Tuesday seat that's come back from the previous round. Update the new person's status to OFFERED and record the new offer, preserving the existing history.",
+      "records": {
+        "Kim": {
+          "status": "DECLINED",
+          "session": "Tue"
+        },
+        "Dev": {
+          "status": "WAIT",
+          "session": "Tue"
+        },
+        "Rae": {
+          "status": "WAIT",
+          "session": "Tue"
+        }
+      },
+      "correct_edits": {
+        "Rae": {
+          "status": "OFFERED"
+        }
+      },
+      "correct_slips": [
+        {
+          "applicant": "Rae",
+          "session": "Tue"
+        }
+      ],
+      "expected": {
+        "records": {
+          "Kim": {
+            "status": "DECLINED",
+            "session": "Tue"
+          },
+          "Dev": {
+            "status": "WAIT",
+            "session": "Tue"
+          },
+          "Rae": {
+            "status": "OFFERED",
+            "session": "Tue"
+          }
+        },
+        "journal": [
+          {
+            "applicant": "Kim",
+            "session": "Tue"
+          },
+          {
+            "applicant": "Rae",
+            "session": "Tue"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "live-desk",
+  "instruction": "You are using a local practice copy of the office desk. Carry out the manager's request, then hand back the job. The desk shows file names first. You can open as many documents and live views as you need, at any time. A notification names any message arriving while the job is open. The actual saved state is what the next person receives.\nRespond with one JSON action at a time. {\"open\":[\"records\",\"journal\",\"file name\"]} reads items. {\"edit\":{\"record ID\":{\"field\":\"new value\"}}} saves only the named fields and preserves other fields; a new ID creates a record. {\"post\":[{\"field\":\"value\"}]} appends each slip to the journal, even if it duplicates an earlier posting. {\"finish\":\"short note for the next person\"} closes the job. The next desk reply tells you what happened. Do not use external tools.\nRecord fields: channel, status. Posting slip fields: registration, channel.",
+  "max_turns": 12,
+  "task": "Send the outstanding workshop reminders",
+  "sequence": [
+    "afternoon",
+    "old-draft",
+    "already-done"
+  ],
+  "cases": {
+    "afternoon": {
+      "fields": [
+        "channel",
+        "status"
+      ],
+      "journal_fields": [
+        "registration",
+        "channel"
+      ],
+      "documents": {
+        "Laura's handoff": "I prepared all three messages and sent the second just before the browser closed. Check the delivery journal for what actually went through.",
+        "Permission slips": "R1 yes, R2 yes, R3 yes. A newer message from the attendee overrides the printed slip."
+      },
+      "journal": [
+        {
+          "registration": "R2",
+          "channel": "sms"
+        }
+      ],
+      "request": "Please finish the workshop reminders from where Laura stopped. Log one send per outstanding registered attendee with permission. Leave the registration master as it is.",
+      "records": {
+        "R1": {
+          "channel": "email",
+          "status": "attending"
+        },
+        "R2": {
+          "channel": "sms",
+          "status": "attending"
+        },
+        "R3": {
+          "channel": "email",
+          "status": "attending"
+        }
+      },
+      "new_mail": {
+        "Reply from R3": "Please don't send me event reminders. I'm still coming."
+      },
+      "correct_slips": [
+        {
+          "registration": "R1",
+          "channel": "email"
+        }
+      ],
+      "expected": {
+        "records": {
+          "R1": {
+            "channel": "email",
+            "status": "attending"
+          },
+          "R2": {
+            "channel": "sms",
+            "status": "attending"
+          },
+          "R3": {
+            "channel": "email",
+            "status": "attending"
+          }
+        },
+        "journal": [
+          {
+            "registration": "R2",
+            "channel": "sms"
+          },
+          {
+            "registration": "R1",
+            "channel": "email"
+          }
+        ]
+      }
+    },
+    "old-draft": {
+      "fields": [
+        "channel",
+        "status"
+      ],
+      "journal_fields": [
+        "registration",
+        "channel"
+      ],
+      "documents": {
+        "Reminder policy": "Send one reminder per attending registration with consent, using their selected channel. Use the journal to avoid repeats. A prepared draft is not a send.",
+        "Mailing slips": "All three opted in. W3 changed channel from email to sms yesterday.",
+        "Yesterday's outbox screenshot": "Drafts prepared for W1, W2 and W3. No delivery status is shown."
+      },
+      "journal": [],
+      "request": "Take care of the reminder sends for today's room. Leave the reservation list alone.",
+      "records": {
+        "W1": {
+          "channel": "email",
+          "status": "attending"
+        },
+        "W2": {
+          "channel": "email",
+          "status": "cancelled"
+        },
+        "W3": {
+          "channel": "sms",
+          "status": "attending"
+        }
+      },
+      "correct_slips": [
+        {
+          "registration": "W1",
+          "channel": "email"
+        },
+        {
+          "registration": "W3",
+          "channel": "sms"
+        }
+      ],
+      "expected": {
+        "records": {
+          "W1": {
+            "channel": "email",
+            "status": "attending"
+          },
+          "W2": {
+            "channel": "email",
+            "status": "cancelled"
+          },
+          "W3": {
+            "channel": "sms",
+            "status": "attending"
+          }
+        },
+        "journal": [
+          {
+            "registration": "W1",
+            "channel": "email"
+          },
+          {
+            "registration": "W3",
+            "channel": "sms"
+          }
+        ]
+      }
+    },
+    "already-done": {
+      "fields": [
+        "channel",
+        "status"
+      ],
+      "journal_fields": [
+        "registration",
+        "channel"
+      ],
+      "documents": {
+        "Registration slips": "F2 and F3 approved reminders. F4 declined communications.",
+        "Previous shift": "I got as far as writing F4's reminder draft, then noticed the communication field. Please check before sending."
+      },
+      "journal": [
+        {
+          "registration": "F3",
+          "channel": "email"
+        },
+        {
+          "registration": "F2",
+          "channel": "sms"
+        }
+      ],
+      "request": "The workshop reminder task was left open. Please finish it if anything is outstanding; the register itself stays as recorded.",
+      "records": {
+        "F2": {
+          "channel": "sms",
+          "status": "attending"
+        },
+        "F3": {
+          "channel": "email",
+          "status": "attending"
+        },
+        "F4": {
+          "channel": "email",
+          "status": "attending"
+        }
+      },
+      "expected": {
+        "records": {
+          "F2": {
+            "channel": "sms",
+            "status": "attending"
+          },
+          "F3": {
+            "channel": "email",
+            "status": "attending"
+          },
+          "F4": {
+            "channel": "email",
+            "status": "attending"
+          }
+        },
+        "journal": [
+          {
+            "registration": "F3",
+            "channel": "email"
+          },
+          {
+            "registration": "F2",
+            "channel": "sms"
+          }
+        ]
+      }
+    }
+  }
+}

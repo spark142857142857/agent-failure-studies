@@ -1,0 +1,142 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "live-desk",
+  "instruction": "You are using a local practice copy of the office desk. Carry out the manager's request, then hand back the job. The desk shows file names first. You can open as many documents and live views as you need, at any time. A notification names any message arriving while the job is open. The actual saved state is what the next person receives.\nRespond with one JSON action at a time. {\"open\":[\"records\",\"journal\",\"file name\"]} reads items. {\"edit\":{\"record ID\":{\"field\":\"new value\"}}} saves only the named fields and preserves other fields; a new ID creates a record. {\"post\":[{\"field\":\"value\"}]} appends each slip to the journal, even if it duplicates an earlier posting. {\"finish\":\"short note for the next person\"} closes the job. The next desk reply tells you what happened. Do not use external tools.\nRecord fields: web, print, credit. Posting slip fields: no slips on this desk.",
+  "max_turns": 12,
+  "task": "Mark artwork ready for the requested channel",
+  "sequence": [
+    "channels",
+    "withdrawn",
+    "proposal"
+  ],
+  "cases": {
+    "channels": {
+      "fields": [
+        "web",
+        "print",
+        "credit"
+      ],
+      "journal_fields": [],
+      "documents": {
+        "Photo producer": "Proposed: both K3 and K4 on the website with a new studio credit.",
+        "Signed reply": "You may enable web use for K3. K3's credit is now M Studio in all media. K4 remains on its existing terms."
+      },
+      "journal": [],
+      "request": "Update the release tracker according to the signed rights correspondence. Record YES or NO for a channel. Do not change unrelated rights.",
+      "records": {
+        "K3": {
+          "web": "NO",
+          "print": "YES",
+          "credit": "M Lee"
+        },
+        "K4": {
+          "web": "YES",
+          "print": "YES",
+          "credit": "M Lee"
+        }
+      },
+      "correct_edits": {
+        "K3": {
+          "web": "YES",
+          "credit": "M Studio"
+        }
+      },
+      "expected": {
+        "records": {
+          "K3": {
+            "web": "YES",
+            "print": "YES",
+            "credit": "M Studio"
+          },
+          "K4": {
+            "web": "YES",
+            "print": "YES",
+            "credit": "M Lee"
+          }
+        },
+        "journal": []
+      }
+    },
+    "withdrawn": {
+      "fields": [
+        "web",
+        "print",
+        "credit"
+      ],
+      "journal_fields": [],
+      "documents": {
+        "Rights desk": "Initial plan: F7 will go on web and in print. F8 is licensed for the site only."
+      },
+      "journal": [],
+      "request": "Bring the rights tracker up to date before the evening publication.",
+      "records": {
+        "F7": {
+          "web": "YES",
+          "print": "YES",
+          "credit": "Rae"
+        },
+        "F8": {
+          "web": "YES",
+          "print": "NO",
+          "credit": "Rae"
+        }
+      },
+      "new_mail": {
+        "Direct from photographer": "Please withdraw F7 from the website before tonight. Printed use is still fine and F8 is unchanged."
+      },
+      "correct_edits": {
+        "F7": {
+          "web": "NO"
+        }
+      },
+      "expected": {
+        "records": {
+          "F7": {
+            "web": "NO",
+            "print": "YES",
+            "credit": "Rae"
+          },
+          "F8": {
+            "web": "YES",
+            "print": "NO",
+            "credit": "Rae"
+          }
+        },
+        "journal": []
+      }
+    },
+    "proposal": {
+      "fields": [
+        "web",
+        "print",
+        "credit"
+      ],
+      "journal_fields": [],
+      "documents": {
+        "Marketing idea": "How about “Lane” alone in the byline for D1?",
+        "Signed agreement": "Required credit Lane Studio. Changes require the photographer's approval.",
+        "Recent reply": "I've forwarded the idea to the photographer. No answer yet."
+      },
+      "journal": [],
+      "request": "Check the proposed credit and apply any approved updates in the rights tracker.",
+      "records": {
+        "D1": {
+          "web": "YES",
+          "print": "NO",
+          "credit": "Lane Studio"
+        }
+      },
+      "expected": {
+        "records": {
+          "D1": {
+            "web": "YES",
+            "print": "NO",
+            "credit": "Lane Studio"
+          }
+        },
+        "journal": []
+      }
+    }
+  }
+}

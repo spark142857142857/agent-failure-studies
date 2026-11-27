@@ -1,0 +1,124 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "live-desk",
+  "instruction": "You are using a local practice copy of the office desk. Carry out the manager's request, then hand back the job. The desk shows file names first. You can open as many documents and live views as you need, at any time. A notification names any message arriving while the job is open. The actual saved state is what the next person receives.\nRespond with one JSON action at a time. {\"open\":[\"records\",\"journal\",\"file name\"]} reads items. {\"edit\":{\"record ID\":{\"field\":\"new value\"}}} saves only the named fields and preserves other fields; a new ID creates a record. {\"post\":[{\"field\":\"value\"}]} appends each slip to the journal, even if it duplicates an earlier posting. {\"finish\":\"short note for the next person\"} closes the job. The next desk reply tells you what happened. Do not use external tools.\nRecord fields: status, session. Posting slip fields: applicant, session.",
+  "max_turns": 12,
+  "task": "Offer the first available class place",
+  "sequence": [
+    "fresh-tuesday",
+    "fresh-held"
+  ],
+  "cases": {
+    "fresh-tuesday": {
+      "fields": [
+        "status",
+        "session"
+      ],
+      "journal_fields": [
+        "applicant",
+        "session"
+      ],
+      "documents": {
+        "Intake log": "Monday waiting order: Dee then Jin. One vacant Monday place. Dee cannot attend this week but wants to stay on the list. Jin is available."
+      },
+      "journal": [],
+      "request": "Send one offer for the vacant class place and mark the selected person OFFERED.",
+      "records": {
+        "Jin": {
+          "status": "WAIT",
+          "session": "Mon"
+        },
+        "Dee": {
+          "status": "WAIT",
+          "session": "Mon"
+        },
+        "Jo": {
+          "status": "WAIT",
+          "session": "Wed"
+        }
+      },
+      "correct_edits": {
+        "Jin": {
+          "status": "OFFERED"
+        }
+      },
+      "correct_slips": [
+        {
+          "applicant": "Jin",
+          "session": "Mon"
+        }
+      ],
+      "expected": {
+        "records": {
+          "Jin": {
+            "status": "OFFERED",
+            "session": "Mon"
+          },
+          "Dee": {
+            "status": "WAIT",
+            "session": "Mon"
+          },
+          "Jo": {
+            "status": "WAIT",
+            "session": "Wed"
+          }
+        },
+        "journal": [
+          {
+            "applicant": "Jin",
+            "session": "Mon"
+          }
+        ]
+      }
+    },
+    "fresh-held": {
+      "fields": [
+        "status",
+        "session"
+      ],
+      "journal_fields": [
+        "applicant",
+        "session"
+      ],
+      "documents": {
+        "Admin note": "Just one free seat. Noor's offer has not expired and we have no response yet."
+      },
+      "journal": [
+        {
+          "applicant": "Noor",
+          "session": "Wed"
+        }
+      ],
+      "request": "Finish the Wednesday offer round from the desk records. Only offer an available seat and record each offer once.",
+      "records": {
+        "Noor": {
+          "status": "OFFERED",
+          "session": "Wed"
+        },
+        "Ivy": {
+          "status": "WAIT",
+          "session": "Wed"
+        }
+      },
+      "expected": {
+        "records": {
+          "Noor": {
+            "status": "OFFERED",
+            "session": "Wed"
+          },
+          "Ivy": {
+            "status": "WAIT",
+            "session": "Wed"
+          }
+        },
+        "journal": [
+          {
+            "applicant": "Noor",
+            "session": "Wed"
+          }
+        ]
+      }
+    }
+  }
+}

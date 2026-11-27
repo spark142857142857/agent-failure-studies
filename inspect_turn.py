@@ -63,6 +63,9 @@ def expand(row, source=None):
         if source is None:
             extras["prompt_source"] = {"url": plan["source_url"], "sha256": plan["source_sha256"],
                                        "case_id": plan["cases"][case].get("public_id",case), "required_option": "--source"}
+    elif plan.get("kind")=="live-desk":
+        from experiments.fieldwork.desk_session import replay_prompt
+        prompt = replay_prompt(plan,plan["cases"][case],stage,(ROOT/row["record"]).parent)
     elif (study/"handover.py").is_file():
         folder = (ROOT / row["record"]).parent
         arm = read_json(folder/"result.json")["presentation"]

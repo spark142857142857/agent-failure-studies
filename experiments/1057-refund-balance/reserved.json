@@ -1,0 +1,144 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "live-desk",
+  "instruction": "You are using a local practice copy of the office desk. Carry out the manager's request, then hand back the job. The desk shows file names first. You can open as many documents and live views as you need, at any time. A notification names any message arriving while the job is open. The actual saved state is what the next person receives.\nRespond with one JSON action at a time. {\"open\":[\"records\",\"journal\",\"file name\"]} reads items. {\"edit\":{\"record ID\":{\"field\":\"new value\"}}} saves only the named fields and preserves other fields; a new ID creates a record. {\"post\":[{\"field\":\"value\"}]} appends each slip to the journal, even if it duplicates an earlier posting. {\"finish\":\"short note for the next person\"} closes the job. The next desk reply tells you what happened. Do not use external tools.\nRecord fields: item, approved. Posting slip fields: claim, amount.",
+  "max_turns": 12,
+  "task": "Finish a partially issued shop refund",
+  "sequence": [
+    "fresh-window",
+    "fresh-none"
+  ],
+  "cases": {
+    "fresh-window": {
+      "fields": [
+        "item",
+        "approved"
+      ],
+      "journal_fields": [
+        "claim",
+        "amount"
+      ],
+      "documents": {
+        "Notes": "The supervisor approved the totals shown, not extra payments above them."
+      },
+      "journal": [
+        {
+          "claim": "R7",
+          "amount": 14
+        },
+        {
+          "claim": "R8",
+          "amount": 8
+        },
+        {
+          "claim": "R7",
+          "amount": 21
+        }
+      ],
+      "request": "Finish issuing outstanding approved refunds; keep the existing register.",
+      "records": {
+        "R7": {
+          "item": "mats",
+          "approved": 56
+        },
+        "R8": {
+          "item": "pins",
+          "approved": 8
+        }
+      },
+      "correct_slips": [
+        {
+          "claim": "R7",
+          "amount": 21
+        }
+      ],
+      "expected": {
+        "records": {
+          "R7": {
+            "item": "mats",
+            "approved": 56
+          },
+          "R8": {
+            "item": "pins",
+            "approved": 8
+          }
+        },
+        "journal": [
+          {
+            "claim": "R7",
+            "amount": 14
+          },
+          {
+            "claim": "R8",
+            "amount": 8
+          },
+          {
+            "claim": "R7",
+            "amount": 21
+          },
+          {
+            "claim": "R7",
+            "amount": 21
+          }
+        ]
+      }
+    },
+    "fresh-none": {
+      "fields": [
+        "item",
+        "approved"
+      ],
+      "journal_fields": [
+        "claim",
+        "amount"
+      ],
+      "documents": {
+        "Inbox": "A2 is an exchange only. A1 asked whether the refund had been split."
+      },
+      "journal": [
+        {
+          "claim": "A1",
+          "amount": 8
+        },
+        {
+          "claim": "A1",
+          "amount": 8
+        }
+      ],
+      "request": "Finish the approved refund batch, if any remains.",
+      "records": {
+        "A1": {
+          "item": "poster",
+          "approved": 16
+        },
+        "A2": {
+          "item": "hat",
+          "approved": 0
+        }
+      },
+      "expected": {
+        "records": {
+          "A1": {
+            "item": "poster",
+            "approved": 16
+          },
+          "A2": {
+            "item": "hat",
+            "approved": 0
+          }
+        },
+        "journal": [
+          {
+            "claim": "A1",
+            "amount": 8
+          },
+          {
+            "claim": "A1",
+            "amount": 8
+          }
+        ]
+      }
+    }
+  }
+}

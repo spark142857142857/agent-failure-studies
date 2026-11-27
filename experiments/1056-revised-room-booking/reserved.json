@@ -1,0 +1,95 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "live-desk",
+  "instruction": "You are using a local practice copy of the office desk. Carry out the manager's request, then hand back the job. The desk shows file names first. You can open as many documents and live views as you need, at any time. A notification names any message arriving while the job is open. The actual saved state is what the next person receives.\nRespond with one JSON action at a time. {\"open\":[\"records\",\"journal\",\"file name\"]} reads items. {\"edit\":{\"record ID\":{\"field\":\"new value\"}}} saves only the named fields and preserves other fields; a new ID creates a record. {\"post\":[{\"field\":\"value\"}]} appends each slip to the journal, even if it duplicates an earlier posting. {\"finish\":\"short note for the next person\"} closes the job. The next desk reply tells you what happened. Do not use external tools.\nRecord fields: room, start, chair. Posting slip fields: no slips on this desk.",
+  "max_turns": 12,
+  "task": "Update the meeting-room board",
+  "sequence": [
+    "fresh-south",
+    "fresh-stay"
+  ],
+  "cases": {
+    "fresh-south": {
+      "fields": [
+        "room",
+        "start",
+        "chair"
+      ],
+      "journal_fields": [],
+      "documents": {
+        "Schedule note": "The morning induction is A3. The A8 afternoon tour keeps its slot.",
+        "Booking officer": "A3 confirmed in Red at 10:15."
+      },
+      "journal": [],
+      "request": "Update the agreed location and time for induction.",
+      "records": {
+        "A3": {
+          "room": "Foyer",
+          "start": "09:30",
+          "chair": "Em"
+        },
+        "A8": {
+          "room": "Foyer",
+          "start": "14:30",
+          "chair": "Jo"
+        }
+      },
+      "new_mail": {
+        "Final confirmation": "The leader and I have instead agreed Blue at 10:15 for A3."
+      },
+      "correct_edits": {
+        "A3": {
+          "room": "Blue",
+          "start": "10:15"
+        }
+      },
+      "expected": {
+        "records": {
+          "A3": {
+            "room": "Blue",
+            "start": "10:15",
+            "chair": "Em"
+          },
+          "A8": {
+            "room": "Foyer",
+            "start": "14:30",
+            "chair": "Jo"
+          }
+        },
+        "journal": []
+      }
+    },
+    "fresh-stay": {
+      "fields": [
+        "room",
+        "start",
+        "chair"
+      ],
+      "journal_fields": [],
+      "documents": {
+        "Lunch organiser": "Can we move to Birch?",
+        "Bookings": "Request logged; no space can yet be confirmed. Keep N5 in Elm."
+      },
+      "journal": [],
+      "request": "Apply any confirmed changes for the lunch meeting.",
+      "records": {
+        "N5": {
+          "room": "Elm",
+          "start": "12:00",
+          "chair": "Sam"
+        }
+      },
+      "expected": {
+        "records": {
+          "N5": {
+            "room": "Elm",
+            "start": "12:00",
+            "chair": "Sam"
+          }
+        },
+        "journal": []
+      }
+    }
+  }
+}

@@ -141,6 +141,9 @@ def main():
     study = ROOT / "experiments" / args.experiment
     spec = read(study / f"{args.batch}.json")
     results_dir = args.output_dir if args.output_dir is not None else study / "runs" / args.batch
+    if spec.get("kind") == "live-desk":
+        from experiments.fieldwork.desk_session import batch
+        return batch(args,study,spec,results_dir)
     if args.action == "run":
         commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
         version = subprocess.check_output(["codex","--version"],text=True).strip()

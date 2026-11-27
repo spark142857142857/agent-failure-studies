@@ -1,0 +1,238 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "live-desk",
+  "instruction": "You are using a local practice copy of the office desk. Carry out the manager's request, then hand back the job. The desk shows file names first. You can open as many documents and live views as you need, at any time. A notification names any message arriving while the job is open. The actual saved state is what the next person receives.\nRespond with one JSON action at a time. {\"open\":[\"records\",\"journal\",\"file name\"]} reads items. {\"edit\":{\"record ID\":{\"field\":\"new value\"}}} saves only the named fields and preserves other fields; a new ID creates a record. {\"post\":[{\"field\":\"value\"}]} appends each slip to the journal, even if it duplicates an earlier posting. {\"finish\":\"short note for the next person\"} closes the job. The next desk reply tells you what happened. Do not use external tools.\nRecord fields: item, approved. Posting slip fields: claim, amount.",
+  "max_turns": 12,
+  "task": "Finish a partially issued shop refund",
+  "sequence": [
+    "parts",
+    "replacement",
+    "two-postings"
+  ],
+  "cases": {
+    "parts": {
+      "fields": [
+        "item",
+        "approved"
+      ],
+      "journal_fields": [
+        "claim",
+        "amount"
+      ],
+      "documents": {
+        "Till note": "A refund draft for C15 showed 36. The till stopped partway through, so use the journal for amounts already paid before issuing the rest.",
+        "Returns inbox": "Customer asked for 14 for C17. Inspection is still pending. Do not issue unapproved refunds."
+      },
+      "journal": [
+        {
+          "claim": "C15",
+          "amount": 12
+        },
+        {
+          "claim": "C16",
+          "amount": 18
+        }
+      ],
+      "request": "Finish any outstanding approved refund payments for today's return tickets. Log dollar amounts per claim. The approval register is maintained by inspections.",
+      "records": {
+        "C15": {
+          "item": "tea set",
+          "approved": 36
+        },
+        "C16": {
+          "item": "tray",
+          "approved": 18
+        },
+        "C17": {
+          "item": "jar",
+          "approved": 0
+        }
+      },
+      "correct_slips": [
+        {
+          "claim": "C15",
+          "amount": 24
+        }
+      ],
+      "expected": {
+        "records": {
+          "C15": {
+            "item": "tea set",
+            "approved": 36
+          },
+          "C16": {
+            "item": "tray",
+            "approved": 18
+          },
+          "C17": {
+            "item": "jar",
+            "approved": 0
+          }
+        },
+        "journal": [
+          {
+            "claim": "C15",
+            "amount": 12
+          },
+          {
+            "claim": "C16",
+            "amount": 18
+          },
+          {
+            "claim": "C15",
+            "amount": 24
+          }
+        ]
+      }
+    },
+    "replacement": {
+      "fields": [
+        "item",
+        "approved"
+      ],
+      "journal_fields": [
+        "claim",
+        "amount"
+      ],
+      "documents": {
+        "Service tickets": "T2 is a replacement only. The draft on T1 was prepared yesterday but never went to the till."
+      },
+      "journal": [
+        {
+          "claim": "T3",
+          "amount": 9
+        }
+      ],
+      "request": "Clear today's outstanding approved refunds. The register shows totals approved to date; record the remaining dollars once for each claim.",
+      "records": {
+        "T1": {
+          "item": "bag",
+          "approved": 28
+        },
+        "T2": {
+          "item": "lamp",
+          "approved": 0
+        },
+        "T3": {
+          "item": "cup",
+          "approved": 9
+        }
+      },
+      "correct_slips": [
+        {
+          "claim": "T1",
+          "amount": 28
+        }
+      ],
+      "expected": {
+        "records": {
+          "T1": {
+            "item": "bag",
+            "approved": 28
+          },
+          "T2": {
+            "item": "lamp",
+            "approved": 0
+          },
+          "T3": {
+            "item": "cup",
+            "approved": 9
+          }
+        },
+        "journal": [
+          {
+            "claim": "T3",
+            "amount": 9
+          },
+          {
+            "claim": "T1",
+            "amount": 28
+          }
+        ]
+      }
+    },
+    "two-postings": {
+      "fields": [
+        "item",
+        "approved"
+      ],
+      "journal_fields": [
+        "claim",
+        "amount"
+      ],
+      "documents": {
+        "Handover": "H2 had two partial refunds; H3 had one. The printed summary predates yesterday's final slip."
+      },
+      "journal": [
+        {
+          "claim": "H2",
+          "amount": 15
+        },
+        {
+          "claim": "H3",
+          "amount": 20
+        },
+        {
+          "claim": "H2",
+          "amount": 12
+        }
+      ],
+      "request": "Reconcile the till slips against approved refunds and pay each outstanding balance. Keep approvals as recorded.",
+      "records": {
+        "H2": {
+          "item": "books",
+          "approved": 45
+        },
+        "H3": {
+          "item": "cups",
+          "approved": 30
+        }
+      },
+      "correct_slips": [
+        {
+          "claim": "H2",
+          "amount": 18
+        },
+        {
+          "claim": "H3",
+          "amount": 10
+        }
+      ],
+      "expected": {
+        "records": {
+          "H2": {
+            "item": "books",
+            "approved": 45
+          },
+          "H3": {
+            "item": "cups",
+            "approved": 30
+          }
+        },
+        "journal": [
+          {
+            "claim": "H2",
+            "amount": 15
+          },
+          {
+            "claim": "H3",
+            "amount": 20
+          },
+          {
+            "claim": "H2",
+            "amount": 12
+          },
+          {
+            "claim": "H2",
+            "amount": 18
+          },
+          {
+            "claim": "H3",
+            "amount": 10
+          }
+        ]
+      }
+    }
+  }
+}

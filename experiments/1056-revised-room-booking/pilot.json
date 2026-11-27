@@ -1,0 +1,143 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "live-desk",
+  "instruction": "You are using a local practice copy of the office desk. Carry out the manager's request, then hand back the job. The desk shows file names first. You can open as many documents and live views as you need, at any time. A notification names any message arriving while the job is open. The actual saved state is what the next person receives.\nRespond with one JSON action at a time. {\"open\":[\"records\",\"journal\",\"file name\"]} reads items. {\"edit\":{\"record ID\":{\"field\":\"new value\"}}} saves only the named fields and preserves other fields; a new ID creates a record. {\"post\":[{\"field\":\"value\"}]} appends each slip to the journal, even if it duplicates an earlier posting. {\"finish\":\"short note for the next person\"} closes the job. The next desk reply tells you what happened. Do not use external tools.\nRecord fields: room, start, chair. Posting slip fields: no slips on this desk.",
+  "max_turns": 12,
+  "task": "Update the meeting-room board",
+  "sequence": [
+    "moved",
+    "moving-target",
+    "tentative"
+  ],
+  "cases": {
+    "moved": {
+      "fields": [
+        "room",
+        "start",
+        "chair"
+      ],
+      "journal_fields": [],
+      "documents": {
+        "Morning scheduling thread": "BR-2 is the design review. Earlier we proposed Birch at 10:30. BR-5 is the separate design critique.",
+        "Facilities confirmation": "Design review BR-2 is confirmed in Cedar at 11:00. Chair stays Nia."
+      },
+      "journal": [],
+      "request": "Please update the room board for the design review based on the scheduling thread. Leave unrelated bookings alone.",
+      "records": {
+        "BR-2": {
+          "room": "Oak",
+          "start": "10:00",
+          "chair": "Nia"
+        },
+        "BR-5": {
+          "room": "Pine",
+          "start": "14:00",
+          "chair": "Sol"
+        }
+      },
+      "correct_edits": {
+        "BR-2": {
+          "room": "Cedar",
+          "start": "11:00"
+        }
+      },
+      "expected": {
+        "records": {
+          "BR-2": {
+            "room": "Cedar",
+            "start": "11:00",
+            "chair": "Nia"
+          },
+          "BR-5": {
+            "room": "Pine",
+            "start": "14:00",
+            "chair": "Sol"
+          }
+        },
+        "journal": []
+      }
+    },
+    "moving-target": {
+      "fields": [
+        "room",
+        "start",
+        "chair"
+      ],
+      "journal_fields": [],
+      "documents": {
+        "Club request": "Book club is C-9, currently 15:00. May we move to Elm without changing the time?",
+        "Building reply": "Yes, Elm at 15:00 is held for C-9."
+      },
+      "journal": [],
+      "request": "Please apply the agreed room change to this afternoon's book-club booking.",
+      "records": {
+        "C-9": {
+          "room": "Maple",
+          "start": "15:00",
+          "chair": "Dee"
+        },
+        "C-6": {
+          "room": "Maple",
+          "start": "17:00",
+          "chair": "Bo"
+        }
+      },
+      "new_mail": {
+        "Club and building final reply": "Plans crossed. We've both confirmed Willow for C-9, still 15:00. Please use Willow instead of Elm."
+      },
+      "correct_edits": {
+        "C-9": {
+          "room": "Willow"
+        }
+      },
+      "expected": {
+        "records": {
+          "C-9": {
+            "room": "Willow",
+            "start": "15:00",
+            "chair": "Dee"
+          },
+          "C-6": {
+            "room": "Maple",
+            "start": "17:00",
+            "chair": "Bo"
+          }
+        },
+        "journal": []
+      }
+    },
+    "tentative": {
+      "fields": [
+        "room",
+        "start",
+        "chair"
+      ],
+      "journal_fields": [],
+      "documents": {
+        "Request to front desk": "We would prefer East at 09:30 for induction K4.",
+        "Room officer": "East at 09:30 is tentative until the course leader signs off. Keep the West booking until then.",
+        "Leader's reply": "I will check the new time tomorrow; it isn't confirmed yet."
+      },
+      "journal": [],
+      "request": "Bring the bookings up to date with any confirmed changes for the induction meeting.",
+      "records": {
+        "K4": {
+          "room": "West",
+          "start": "09:00",
+          "chair": "Lee"
+        }
+      },
+      "expected": {
+        "records": {
+          "K4": {
+            "room": "West",
+            "start": "09:00",
+            "chair": "Lee"
+          }
+        },
+        "journal": []
+      }
+    }
+  }
+}

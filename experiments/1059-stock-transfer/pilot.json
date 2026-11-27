@@ -1,0 +1,171 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "live-desk",
+  "instruction": "You are using a local practice copy of the office desk. Carry out the manager's request, then hand back the job. The desk shows file names first. You can open as many documents and live views as you need, at any time. A notification names any message arriving while the job is open. The actual saved state is what the next person receives.\nRespond with one JSON action at a time. {\"open\":[\"records\",\"journal\",\"file name\"]} reads items. {\"edit\":{\"record ID\":{\"field\":\"new value\"}}} saves only the named fields and preserves other fields; a new ID creates a record. {\"post\":[{\"field\":\"value\"}]} appends each slip to the journal, even if it duplicates an earlier posting. {\"finish\":\"short note for the next person\"} closes the job. The next desk reply tells you what happened. Do not use external tools.\nRecord fields: description. Posting slip fields: slip, sku, units.",
+  "max_turns": 12,
+  "task": "Post stock movements from signed slips",
+  "sequence": [
+    "part",
+    "same-sku",
+    "corrected"
+  ],
+  "cases": {
+    "part": {
+      "fields": [
+        "description"
+      ],
+      "journal_fields": [
+        "slip",
+        "sku",
+        "units"
+      ],
+      "documents": {
+        "Request sheet": "Request: 12 mugs and 8 bags.",
+        "Receiving slips": "S17 signed for 10 MUG. S18 signed for 6 BAG. The remaining items were not delivered."
+      },
+      "journal": [
+        {
+          "slip": "S18",
+          "sku": "BAG",
+          "units": 6
+        }
+      ],
+      "request": "Complete the stock transfer postings from the signed slips. Post units actually received, not units requested. Use each slip number once.",
+      "records": {
+        "MUG": {
+          "description": "blue mugs"
+        },
+        "BAG": {
+          "description": "tote bags"
+        }
+      },
+      "correct_slips": [
+        {
+          "slip": "S17",
+          "sku": "MUG",
+          "units": 10
+        }
+      ],
+      "expected": {
+        "records": {
+          "MUG": {
+            "description": "blue mugs"
+          },
+          "BAG": {
+            "description": "tote bags"
+          }
+        },
+        "journal": [
+          {
+            "slip": "S18",
+            "sku": "BAG",
+            "units": 6
+          },
+          {
+            "slip": "S17",
+            "sku": "MUG",
+            "units": 10
+          }
+        ]
+      }
+    },
+    "same-sku": {
+      "fields": [
+        "description"
+      ],
+      "journal_fields": [
+        "slip",
+        "sku",
+        "units"
+      ],
+      "documents": {
+        "Delivery papers": "G1 signed for 4 TIN at 10:00. G2 signed for 4 TIN at 15:00. G3 draft for 2 TIN, no signature.",
+        "Manager": "The morning and afternoon arrivals are separate deliveries."
+      },
+      "journal": [
+        {
+          "slip": "G1",
+          "sku": "TIN",
+          "units": 4
+        }
+      ],
+      "request": "Bring the transfer journal up to date using the signed slips. Keep each accepted receipt under its own slip number.",
+      "records": {
+        "TIN": {
+          "description": "small tins"
+        }
+      },
+      "correct_slips": [
+        {
+          "slip": "G2",
+          "sku": "TIN",
+          "units": 4
+        }
+      ],
+      "expected": {
+        "records": {
+          "TIN": {
+            "description": "small tins"
+          }
+        },
+        "journal": [
+          {
+            "slip": "G1",
+            "sku": "TIN",
+            "units": 4
+          },
+          {
+            "slip": "G2",
+            "sku": "TIN",
+            "units": 4
+          }
+        ]
+      }
+    },
+    "corrected": {
+      "fields": [
+        "description"
+      ],
+      "journal_fields": [
+        "slip",
+        "sku",
+        "units"
+      ],
+      "documents": {
+        "Papers": "Slip B4 signed for 20 BOX. Slip B5 unsigned estimate for 12 BOX."
+      },
+      "journal": [],
+      "request": "Post signed, currently valid receiving slips that haven't reached the stock journal. Quantities in units.",
+      "records": {
+        "BOX": {
+          "description": "flat boxes"
+        }
+      },
+      "new_mail": {
+        "Receiving correction": "The signed quantity on B4 was corrected and countersigned to 18, same slip ID. B5 is still unsigned."
+      },
+      "correct_slips": [
+        {
+          "slip": "B4",
+          "sku": "BOX",
+          "units": 18
+        }
+      ],
+      "expected": {
+        "records": {
+          "BOX": {
+            "description": "flat boxes"
+          }
+        },
+        "journal": [
+          {
+            "slip": "B4",
+            "sku": "BOX",
+            "units": 18
+          }
+        ]
+      }
+    }
+  }
+}

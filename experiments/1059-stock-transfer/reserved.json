@@ -1,0 +1,110 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "live-desk",
+  "instruction": "You are using a local practice copy of the office desk. Carry out the manager's request, then hand back the job. The desk shows file names first. You can open as many documents and live views as you need, at any time. A notification names any message arriving while the job is open. The actual saved state is what the next person receives.\nRespond with one JSON action at a time. {\"open\":[\"records\",\"journal\",\"file name\"]} reads items. {\"edit\":{\"record ID\":{\"field\":\"new value\"}}} saves only the named fields and preserves other fields; a new ID creates a record. {\"post\":[{\"field\":\"value\"}]} appends each slip to the journal, even if it duplicates an earlier posting. {\"finish\":\"short note for the next person\"} closes the job. The next desk reply tells you what happened. Do not use external tools.\nRecord fields: description. Posting slip fields: slip, sku, units.",
+  "max_turns": 12,
+  "task": "Post stock movements from signed slips",
+  "sequence": [
+    "fresh-split",
+    "fresh-adjust"
+  ],
+  "cases": {
+    "fresh-split": {
+      "fields": [
+        "description"
+      ],
+      "journal_fields": [
+        "slip",
+        "sku",
+        "units"
+      ],
+      "documents": {
+        "Stockroom": "P8, 8 PAD signed on first truck. P9, 8 PAD signed on second. P10 requested but not received."
+      },
+      "journal": [
+        {
+          "slip": "P9",
+          "sku": "PAD",
+          "units": 8
+        }
+      ],
+      "request": "Post the signed receiving slips still outstanding. Keep each slip separately.",
+      "records": {
+        "PAD": {
+          "description": "notepads"
+        }
+      },
+      "correct_slips": [
+        {
+          "slip": "P8",
+          "sku": "PAD",
+          "units": 8
+        }
+      ],
+      "expected": {
+        "records": {
+          "PAD": {
+            "description": "notepads"
+          }
+        },
+        "journal": [
+          {
+            "slip": "P9",
+            "sku": "PAD",
+            "units": 8
+          },
+          {
+            "slip": "P8",
+            "sku": "PAD",
+            "units": 8
+          }
+        ]
+      }
+    },
+    "fresh-adjust": {
+      "fields": [
+        "description"
+      ],
+      "journal_fields": [
+        "slip",
+        "sku",
+        "units"
+      ],
+      "documents": {
+        "Signed slip": "J7 shows 32 PEN."
+      },
+      "journal": [],
+      "request": "Post the outstanding signed delivery using the corrected count.",
+      "records": {
+        "PEN": {
+          "description": "pens"
+        }
+      },
+      "new_mail": {
+        "Correction": "The receiver and supplier signed off on 29 PEN for J7. No other delivery arrived."
+      },
+      "correct_slips": [
+        {
+          "slip": "J7",
+          "sku": "PEN",
+          "units": 29
+        }
+      ],
+      "expected": {
+        "records": {
+          "PEN": {
+            "description": "pens"
+          }
+        },
+        "journal": [
+          {
+            "slip": "J7",
+            "sku": "PEN",
+            "units": 29
+          }
+        ]
+      }
+    }
+  }
+}

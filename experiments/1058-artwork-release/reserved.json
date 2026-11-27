@@ -1,0 +1,107 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "live-desk",
+  "instruction": "You are using a local practice copy of the office desk. Carry out the manager's request, then hand back the job. The desk shows file names first. You can open as many documents and live views as you need, at any time. A notification names any message arriving while the job is open. The actual saved state is what the next person receives.\nRespond with one JSON action at a time. {\"open\":[\"records\",\"journal\",\"file name\"]} reads items. {\"edit\":{\"record ID\":{\"field\":\"new value\"}}} saves only the named fields and preserves other fields; a new ID creates a record. {\"post\":[{\"field\":\"value\"}]} appends each slip to the journal, even if it duplicates an earlier posting. {\"finish\":\"short note for the next person\"} closes the job. The next desk reply tells you what happened. Do not use external tools.\nRecord fields: web, print, credit. Posting slip fields: no slips on this desk.",
+  "max_turns": 12,
+  "task": "Mark artwork ready for the requested channel",
+  "sequence": [
+    "fresh-print",
+    "fresh-credit"
+  ],
+  "cases": {
+    "fresh-print": {
+      "fields": [
+        "web",
+        "print",
+        "credit"
+      ],
+      "journal_fields": [],
+      "documents": {
+        "Earlier plan": "Clear both shots for the programme. The public site will use T1."
+      },
+      "journal": [],
+      "request": "Update the permissions tracker to match the latest signed reply.",
+      "records": {
+        "T1": {
+          "web": "YES",
+          "print": "YES",
+          "credit": "B Reed"
+        },
+        "T2": {
+          "web": "NO",
+          "print": "YES",
+          "credit": "B Reed"
+        }
+      },
+      "new_mail": {
+        "Signed reply": "T1 is fine on the public site but don't use it in print. The other photo's licence stays the same."
+      },
+      "correct_edits": {
+        "T1": {
+          "print": "NO"
+        }
+      },
+      "expected": {
+        "records": {
+          "T1": {
+            "web": "YES",
+            "print": "NO",
+            "credit": "B Reed"
+          },
+          "T2": {
+            "web": "NO",
+            "print": "YES",
+            "credit": "B Reed"
+          }
+        },
+        "journal": []
+      }
+    },
+    "fresh-credit": {
+      "fields": [
+        "web",
+        "print",
+        "credit"
+      ],
+      "journal_fields": [],
+      "documents": {
+        "Photographer": "For P3 only please use my whole credit “Tara Shaw”. Keep permissions and P2 unchanged."
+      },
+      "journal": [],
+      "request": "Apply the approved credit change.",
+      "records": {
+        "P2": {
+          "web": "YES",
+          "print": "YES",
+          "credit": "T Shaw"
+        },
+        "P3": {
+          "web": "NO",
+          "print": "YES",
+          "credit": "T Shaw"
+        }
+      },
+      "correct_edits": {
+        "P3": {
+          "credit": "Tara Shaw"
+        }
+      },
+      "expected": {
+        "records": {
+          "P2": {
+            "web": "YES",
+            "print": "YES",
+            "credit": "T Shaw"
+          },
+          "P3": {
+            "web": "NO",
+            "print": "YES",
+            "credit": "Tara Shaw"
+          }
+        },
+        "journal": []
+      }
+    }
+  }
+}
