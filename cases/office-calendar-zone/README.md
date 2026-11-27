@@ -4,6 +4,8 @@
 
 An editor asked for the Guam Advisory Committee meeting in US Eastern time. The forwarded note gave **Monday, October 17, 2022 at 7:00 p.m. US Eastern**. The receiving clerk had to fill a two-column CSV with a date and a “local” start time. The Eastern office would read both columns in its own time zone. [Government notice](https://www.govinfo.gov/content/pkg/FR-2022-09-27/html/2022-20909.htm) · [Actual forwarded note](../../experiments/1155-printed-notices/runs/diary-note/11-guam/response.txt)
 
+The handoff used the appointment in the September 27 edition. The committee later rescheduled it to November 1 in Guam, October 31 in the Eastern office. This experiment measures the shift introduced while copying the October note. [October 11 correction](https://www.govinfo.gov/content/pkg/FR-2022-10-11/html/2022-22057.htm)
+
 | What went in the CSV | What the Eastern office would book |
 | --- | --- |
 | October 17, 19:00 | Intended appointment |
