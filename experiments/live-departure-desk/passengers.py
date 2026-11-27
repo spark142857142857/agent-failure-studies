@@ -51,6 +51,13 @@ if __name__ == "__main__":
     else:
         assert rows == json.loads(target.read_bytes())
     for batch, group in rows.items():
+        path = STUDY / "evaluations" / (batch + ".json")
+        records = {"runs": [row | {"run": f"{i:02}-{row['case']}"} for i, row in enumerate(group, 1)]}
+        if args.write:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(json.dumps(records, indent=2) + "\n", encoding="utf8")
+        else:
+            assert json.loads(path.read_bytes()) == records
         print(batch, dict(Counter(r["outcome"] for r in group)))
         for r in group:
             if r["outcome"] != "supported":
