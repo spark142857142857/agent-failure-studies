@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Registration rows ID,display,pass: A1,Lee,Day; A2,Lee,Full; B3,Kim,Full; C4,Park,Day; D5,Ali,Full. Corrections: upgrade A1 to Full; cancel B3; change C4 display to Pak. Print one label per surviving ID. Personalize with the final display; do not collapse identical displays.\n\nWork order: How many distinct display strings remain?",
+      "expected": {
+        "format": "number",
+        "value": "3"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Badge printer merge",
+    "name_ko": "행사 명찰 병합",
+    "topic": "files",
+    "request": "How many distinct display strings remain?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

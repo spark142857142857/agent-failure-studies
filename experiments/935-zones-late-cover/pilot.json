@@ -1,0 +1,27 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested items one per line. Their order does not matter. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Use UTC offsets as fixed: East +9, West -5, Hub +0. On Monday East local shift starts 17:00 and ends Tuesday 01:00. West local shift is Monday 09:00–17:00. Hub covers Monday 07:00–10:00 UTC. Intervals include start and exclude end.\n\nWork order: Which named shifts cover Monday at exactly 16:00 UTC?",
+      "expected": {
+        "format": "set",
+        "value": [
+          "West"
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Cross-zone support cover",
+    "name_ko": "시차가 있는 근무 교대",
+    "topic": "schedules",
+    "request": "Which named shifts cover Monday at exactly 16:00 UTC?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

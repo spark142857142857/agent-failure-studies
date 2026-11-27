@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "At cursor 20 stock is R=7, S=2, T=4. Consume events once in increasing ID; ignore any ID already applied. Page 1: 21 add 3 to R, 22 delete S, 23 set T to 9. Page 2: 23 set T to 9, 24 create U=5, 25 subtract 2 from R. A delete removes the key. Set the acknowledged cursor to the last applied ID only after the page is fully processed.\n\nWork order: Which stock key was removed?",
+      "expected": {
+        "format": "value",
+        "value": "S"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Stock snapshot synchronization",
+    "name_ko": "재고 변경분 동기화",
+    "topic": "handovers",
+    "request": "Which stock key was removed?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "A plan at 100% prints at 1:50, so 1 mm on paper represents 50 mm on site. Print it instead at 80% in both directions. The original sheet has a 40 mm by 30 mm room rectangle. Site dimensions never change. Use 1000 mm per meter and square centimeters for paper area if requested.\n\nWork order: Give the reduced room rectangle area on paper in square centimeters.",
+      "expected": {
+        "format": "number",
+        "value": "7.68"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Print drawing scale check",
+    "name_ko": "도면 출력 배율 확인",
+    "topic": "schedules",
+    "request": "Give the reduced room rectangle area on paper in square centimeters."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

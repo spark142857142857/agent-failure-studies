@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Locale lookups try the exact locale, its language, then en. A present empty string counts as a chosen result. Keys: title has en=Shop, fr=Boutique, fr-CA=Magasin; help has en=Help, fr=Aide; promo has en=Sale, fr-CA is present empty; cart has en=Bag. No other translations exist. Return locale names exactly with the indicated hyphen.\n\nWork order: Give the displayed title for fr-CA.",
+      "expected": {
+        "format": "value",
+        "value": "Magasin"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Localized storefront copy",
+    "name_ko": "언어별 상점 문구",
+    "topic": "handovers",
+    "request": "Give the displayed title for fr-CA."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

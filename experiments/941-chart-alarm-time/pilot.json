@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Logger readings UTC: 08:00 3, 08:10 8, 08:25 4, 08:40 6, 08:50 2 Celsius. Each reading holds until the next; reporting stops at 09:00. The alarm threshold is strictly above 5. For the display, plot only changes in alarm state, including the initial state. Use labels OK and ALARM.\n\nWork order: For how many minutes was the room above threshold?",
+      "expected": {
+        "format": "number",
+        "value": "25"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Cold-room chart readings",
+    "name_ko": "저장실 온도 기록",
+    "topic": "data",
+    "request": "For how many minutes was the room above threshold?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

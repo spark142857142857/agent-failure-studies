@@ -1,0 +1,139 @@
+%% data | Help desk revision export | 헬프데스크 변경 이력
+Process the log in sequence. OPEN creates a ticket, MOVE changes its queue, CLOSE removes it from the open list. Log: 1 OPEN A Blue; 2 OPEN B Red; 3 MOVE A Red; 4 OPEN C Blue; 5 CLOSE B; 6 MOVE C Green; 7 OPEN D Blue; 8 CLOSE A. A snapshot at n includes n.
+--
+ticket-final-queues || csv || Export the final open tickets, header ticket,queue. || [["ticket","queue"],["C","Green"],["D","Blue"]]
+ticket-red-peak || number || What was the peak number simultaneously open in Red? || 2
+ticket-first-empty-red || number || At what sequence after its first open did Red first become empty again? || 8
+ticket-handoff-path || ordered || List C's queues in chronological order from creation. || ["Blue","Green"]
+ticket-closed-before-six || set || List the tickets closed through sequence 6. || ["B"]
+ticket-at-five || json || At snapshot 5 return counts under Blue and Red. || {"Blue":1,"Red":1}
+ticket-last-queue || value || Which queue owned A immediately before closure? || Red
+ticket-distinct-blue || number || How many distinct tickets ever belonged to Blue? || 3
+ticket-surviving-early || value || Which ticket created by snapshot 4 is still open at the end? || C
+ticket-open-maximum || number || How many tickets were open at the busiest snapshot? || 3
+
+%% files | Versioned release bundle | 배포 파일 명세
+Paths are case-sensitive. Start with img/Cat.png 12 KB, css/base.css 5 KB, index.htm 3 KB and draft.txt 7 KB. Apply in order: rename index.htm to index.html; replace css/base.css by an 8 KB version; delete draft.txt; add img/cat.png 9 KB; add README 1 KB. All units here use integer KB. Bundle only final paths.
+--
+bundle-final-size || number || What total size goes to storage? || 33
+bundle-img-files || set || Supply all final paths below img/. || ["img/Cat.png","img/cat.png"]
+bundle-root-list || set || List final paths located directly at the root. || ["index.html","README"]
+bundle-deleted-size || number || How many KB did the explicit delete operation remove? || 7
+bundle-css-delta || number || By how many KB did replacing the stylesheet increase its size? || 3
+bundle-fold-collision || number || If a recipient case-folds paths, how many distinct folded paths have multiple originals? || 1
+bundle-home-path || value || What path replaces the old home page path? || index.html
+bundle-file-count || number || How many final files does a case-sensitive recipient see? || 5
+bundle-img-manifest || csv || Export final image paths and sizes, header path,kb. || [["path","kb"],["img/Cat.png","12"],["img/cat.png","9"]]
+bundle-assets || json || Report final KB by folder under img and css, excluding root files. || {"img":21,"css":8}
+
+%% handovers | Localized storefront copy | 언어별 상점 문구
+Locale lookups try the exact locale, its language, then en. A present empty string counts as a chosen result. Keys: title has en=Shop, fr=Boutique, fr-CA=Magasin; help has en=Help, fr=Aide; promo has en=Sale, fr-CA is present empty; cart has en=Bag. No other translations exist. Return locale names exactly with the indicated hyphen.
+--
+locale-title-ca || value || Give the displayed title for fr-CA. || Magasin
+locale-help-ca || value || Give the source locale used for fr-CA help. || fr
+locale-promo-empty || json || Export the resolved fr-CA promo as a JSON string. || ""
+locale-cart-fr || value || Supply the displayed fr cart label. || Bag
+locale-de-title || value || Supply the displayed de-AT title. || Shop
+locale-fr-be || value || Supply the displayed fr-BE title. || Boutique
+locale-ca-map || json || Export the fr-CA title and help as an object with those keys. || {"title":"Magasin","help":"Aide"}
+locale-source-en || set || Which keys resolve from en for fr-CA among title, help, promo, cart? || ["cart"]
+locale-direct-count || number || How many listed keys have an exact fr-CA entry including empty strings? || 2
+locale-promo-fr || csv || Export displayed promo for fr and fr-CA, header locale,text. || [["locale","text"],["fr","Sale"],["fr-CA",""]]
+
+%% schedules | Cross-zone support cover | 시차가 있는 근무 교대
+Use UTC offsets as fixed: East +9, West -5, Hub +0. On Monday East local shift starts 17:00 and ends Tuesday 01:00. West local shift is Monday 09:00–17:00. Hub covers Monday 07:00–10:00 UTC. Intervals include start and exclude end.
+--
+zones-east-start || value || Give East's start as Monday UTC HH:MM. || 08:00
+zones-east-end || value || Give East's end as UTC day and time in format Mon HH:MM. || Mon 16:00
+zones-overlap || number || How many hours of Monday UTC coverage do East and West overlap? || 2
+zones-hub-alone || number || How many hours does Hub cover alone? || 1
+zones-late-cover || set || Which named shifts cover Monday at exactly 16:00 UTC? || ["West"]
+zones-contiguous || number || Total Monday UTC hours with at least one shift on duty? || 15
+zones-west-local || value || At East's shift end what is West local HH:MM? || 11:00
+zones-east-local || value || At West's shift end what is East local day and time in format Tue HH:MM? || Tue 07:00
+zones-first-handoff || ordered || List all shift names by UTC start, earliest first. || ["Hub","East","West"]
+zones-peak-staff || number || What is the largest number of shifts concurrently on duty? || 2
+
+%% data | Cold-room chart readings | 저장실 온도 기록
+Logger readings UTC: 08:00 3, 08:10 8, 08:25 4, 08:40 6, 08:50 2 Celsius. Each reading holds until the next; reporting stops at 09:00. The alarm threshold is strictly above 5. For the display, plot only changes in alarm state, including the initial state. Use labels OK and ALARM.
+--
+chart-alarm-time || number || For how many minutes was the room above threshold? || 25
+chart-first-alarm || value || At what HH:MM did the first alarm start? || 08:10
+chart-last-state || value || What state applies at 08:50 exactly? || OK
+chart-mean || number || What is the time-weighted hourly mean in degrees, rounded to two decimals? || 4.83
+chart-state-points || csv || Export the change-only display with header time,state. || [["time","state"],["08:00","OK"],["08:10","ALARM"],["08:25","OK"],["08:40","ALARM"],["08:50","OK"]]
+chart-longest || number || What was the duration in minutes of the longest continuous alarm? || 15
+chart-window || number || Count alarm minutes during 08:20 through 08:45. || 10
+chart-peak || number || What maximum temperature did the logger report? || 8
+chart-episodes || number || How many separate alarm episodes started? || 2
+chart-boundary || json || Give the held temperatures of 08:24 and 08:25 as integers under before and after. || {"before":8,"after":4}
+
+%% files | Badge printer merge | 행사 명찰 병합
+Registration rows ID,display,pass: A1,Lee,Day; A2,Lee,Full; B3,Kim,Full; C4,Park,Day; D5,Ali,Full. Corrections: upgrade A1 to Full; cancel B3; change C4 display to Pak. Print one label per surviving ID. Personalize with the final display; do not collapse identical displays.
+--
+badge-print-total || number || How many labels should be printed? || 4
+badge-full-list || set || Which IDs get a Full label? || ["A1","A2","D5"]
+badge-name-count || number || How many final labels physically display Lee? || 2
+badge-corrected-label || value || What display should C4 receive? || Pak
+badge-void-id || value || Which ID should the operator remove? || B3
+badge-runner || csv || Export the Day-only pickup roster with header id,name. || [["id","name"],["C4","Pak"]]
+badge-unique-displays || number || How many distinct display strings remain? || 3
+badge-corrected-tier || value || What is A1's final pass value? || Full
+badge-tier-counts || json || Return the final quantities under Full and Day. || {"Full":3,"Day":1}
+badge-lee-ambiguity || value || Can a scan of the display Lee alone identify exactly one surviving ID? Return YES or NO. || NO
+
+%% transactions | Bakery split batches | 제과 배치 분할
+One base batch uses 600 g flour, 360 g water, 12 g salt and yields 8 rolls. Make 20 rolls, scaling all ingredients linearly. The mixer holds at most 1.5 base batches. Split into the fewest mixer loads, filling the first as much as possible. Water weighs one gram per mL. No losses.
+--
+bread-flour || number || Give the total flour purchase in grams. || 1500
+bread-load-count || number || How many mixer loads are required? || 2
+bread-last-yield || number || How many rolls come from the last load? || 8
+bread-first-water || number || Give first-load water in mL. || 540
+bread-total-salt || number || What is total salt in grams? || 30
+bread-first-weight || number || Give the first load's combined ingredient mass in grams. || 1458
+bread-per-roll || number || How many grams of flour per roll? || 75
+bread-ratio || number || Express hydration as water weight divided by flour weight times 100. || 60
+bread-last-load || json || Give grams for the last load under flour, water and salt. || {"flour":600,"water":360,"salt":12}
+bread-load-yields || csv || Print the two load yields with header load,rolls. Use numeric load IDs 1 and 2. || [["load","rolls"],["1","12"],["2","8"]]
+
+%% data | Audio master cue sheet | 오디오 마스터 큐시트
+A continuous master runs 180 seconds. Cue intervals in seconds, start included and end excluded: Intro 0–15, Talk 15–95, Break 95–105, Music 105–165, Outro 165–180. The platform removes Break entirely and joins the remainder with no gaps.
+--
+cue-new-length || number || How many seconds long is the delivered file? || 170
+cue-music-start || number || At which delivered second does Music start? || 95
+cue-before-cut || value || Which cue plays at delivered second 94? || Talk
+cue-cut-boundary || value || Which cue plays at delivered second 95? || Music
+cue-outro-new || json || Give delivered Outro boundaries as integers under start and end. || {"start":155,"end":170}
+cue-source-map || number || Delivered second 100 corresponds to what original second? || 110
+cue-original-map || number || Original second 170 corresponds to what delivered second? || 160
+cue-removed || value || Which original cue is entirely absent in delivery? || Break
+cue-delivered-order || ordered || Give delivered cue names in listening order. || ["Intro","Talk","Music","Outro"]
+cue-longest || value || Which delivered cue is longest? || Talk
+
+%% schedules | Print drawing scale check | 도면 출력 배율 확인
+A plan at 100% prints at 1:50, so 1 mm on paper represents 50 mm on site. Print it instead at 80% in both directions. The original sheet has a 40 mm by 30 mm room rectangle. Site dimensions never change. Use 1000 mm per meter and square centimeters for paper area if requested.
+--
+scale-x-paper || number || What room width in mm appears on the reduced sheet? || 32
+scale-y-site || number || What real room depth in meters does the 30 mm original side represent? || 1.5
+scale-factor || number || In reduced scale 1:N, give N. || 62.5
+scale-print-area || number || Give the reduced room rectangle area on paper in square centimeters. || 7.68
+scale-site-area || number || What is room floor area in square meters? || 3
+scale-line-site || number || A 12 mm segment on the reduced print represents how many site mm? || 750
+scale-real-to-sheet || number || How many reduced-sheet mm represent 5 site meters? || 80
+scale-area-percent || number || Reduced paper rectangle area is what percent of original paper area? || 64
+scale-width-difference || number || By how many mm did the room width shrink on paper? || 8
+scale-site-dimensions || json || Give real room meters under width and depth, width corresponding to 40 original mm. || {"width":2,"depth":1.5}
+
+%% handovers | Stock snapshot synchronization | 재고 변경분 동기화
+At cursor 20 stock is R=7, S=2, T=4. Consume events once in increasing ID; ignore any ID already applied. Page 1: 21 add 3 to R, 22 delete S, 23 set T to 9. Page 2: 23 set T to 9, 24 create U=5, 25 subtract 2 from R. A delete removes the key. Set the acknowledged cursor to the last applied ID only after the page is fully processed.
+--
+sync-final-map || json || Export the final stock as a JSON key-to-count mapping. || {"R":8,"T":9,"U":5}
+sync-first-cursor || number || What cursor can be acknowledged after only Page 1? || 23
+sync-duplicate-id || number || Which event ID on Page 2 is ignored? || 23
+sync-first-total || number || How many units remain just after Page 1? || 19
+sync-key-removal || value || Which stock key was removed? || S
+sync-change-total || number || By how many units did the final total increase over the initial total? || 9
+sync-final-keys || set || List stock keys in the final snapshot. || ["R","T","U"]
+sync-created-stock || number || How many units of the newly created key survive? || 5
+sync-final-cursor || number || What cursor can be acknowledged after both pages? || 25
+sync-applied-count || number || How many distinct events did this synchronization apply? || 5

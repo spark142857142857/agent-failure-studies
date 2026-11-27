@@ -1,0 +1,28 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return only the requested JSON. A downstream reader imports the complete reply as JSON. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Process the log in sequence. OPEN creates a ticket, MOVE changes its queue, CLOSE removes it from the open list. Log: 1 OPEN A Blue; 2 OPEN B Red; 3 MOVE A Red; 4 OPEN C Blue; 5 CLOSE B; 6 MOVE C Green; 7 OPEN D Blue; 8 CLOSE A. A snapshot at n includes n.\n\nWork order: At snapshot 5 return counts under Blue and Red.",
+      "expected": {
+        "format": "json",
+        "value": {
+          "Blue": 1,
+          "Red": 1
+        }
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Help desk revision export",
+    "name_ko": "헬프데스크 변경 이력",
+    "topic": "data",
+    "request": "At snapshot 5 return counts under Blue and Red."
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

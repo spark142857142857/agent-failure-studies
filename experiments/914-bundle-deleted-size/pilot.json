@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "Paths are case-sensitive. Start with img/Cat.png 12 KB, css/base.css 5 KB, index.htm 3 KB and draft.txt 7 KB. Apply in order: rename index.htm to index.html; replace css/base.css by an 8 KB version; delete draft.txt; add img/cat.png 9 KB; add README 1 KB. All units here use integer KB. Bundle only final paths.\n\nWork order: How many KB did the explicit delete operation remove?",
+      "expected": {
+        "format": "number",
+        "value": "7"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Versioned release bundle",
+    "name_ko": "배포 파일 명세",
+    "topic": "files",
+    "request": "How many KB did the explicit delete operation remove?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

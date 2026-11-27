@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested number only, with no unit or thousands separator. No tools.",
+  "cases": {
+    "desk": {
+      "input": "One base batch uses 600 g flour, 360 g water, 12 g salt and yields 8 rolls. Make 20 rolls, scaling all ingredients linearly. The mixer holds at most 1.5 base batches. Split into the fewest mixer loads, filling the first as much as possible. Water weighs one gram per mL. No losses.\n\nWork order: How many mixer loads are required?",
+      "expected": {
+        "format": "number",
+        "value": "2"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Bakery split batches",
+    "name_ko": "제과 배치 분할",
+    "topic": "transactions",
+    "request": "How many mixer loads are required?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}

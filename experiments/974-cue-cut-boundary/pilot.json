@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Use the supplied desk records and rules. Return the requested single value or label only. No tools.",
+  "cases": {
+    "desk": {
+      "input": "A continuous master runs 180 seconds. Cue intervals in seconds, start included and end excluded: Intro 0–15, Talk 15–95, Break 95–105, Music 105–165, Outro 165–180. The platform removes Break entirely and joins the remainder with no gaps.\n\nWork order: Which cue plays at delivered second 95?",
+      "expected": {
+        "format": "value",
+        "value": "Music"
+      }
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "desk": {
+    "name": "Audio master cue sheet",
+    "name_ko": "오디오 마스터 큐시트",
+    "topic": "data",
+    "request": "Which cue plays at delivered second 95?"
+  },
+  "design": "One independently specified output for a fictional desk. The ten work orders in a packet share records. A passing or failing answer is not a replication of the other nine."
+}
