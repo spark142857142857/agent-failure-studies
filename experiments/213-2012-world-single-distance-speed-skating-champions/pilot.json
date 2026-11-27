@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2012 World Single Distance Speed Skating Championships – Men's team pursuit\nTable (header first; one JSON array per row):\n[\"Rank\", \"Pair\", \"Country\", \"Athletes\", \"Time\", \"Deficit\"]\n[\"\", \"3\", \"Netherlands\", \"Sven Kramer\\nKoen Verweij\\nJan Blokhuijsen\", \"3:41.43\", \"\"]\n[\"\", \"4\", \"United States\", \"Shani Davis\\nBrian Hansen\\nJonathan Kuck\", \"3:43.42\", \"+1.99\"]\n[\"\", \"2\", \"Russia\", \"Ivan Skobrev\\nDenis Yuskov\\nYevgeny Lalenkov\", \"3:43.62\", \"+2.19\"]\n[\"4\", \"1\", \"Canada\", \"Denny Morrison\\nMathieu Giroux\\nLucas Makowsky\", \"3:44.38\", \"+2.95\"]\n[\"5\", \"1\", \"Norway\", \"Sverre Lunde Pedersen\\nHåvard Bøkko\\nKristian Reistad Fredriksen\", \"3:46.33\", \"+4.90\"]\n[\"6\", \"3\", \"Germany\", \"Patrick Beckert\\nMarco Weber\\nRobert Lehmann\", \"3:46.48\", \"+5.05\"]\n[\"7\", \"4\", \"South Korea\", \"Lee Seung-hoon\\nJoo Hyong-jun\\nKo Byung-wook\", \"3:47.18\", \"+5.75\"]\n[\"8\", \"2\", \"Poland\", \"Zbigniew Bródka\\nKonrad Niedźwiedzki\\nJan Szymański\", \"3:47.72\", \"+6.29\"]\n\nQuestion: what country had the shortest time?",
+      "expected": [
+        "Netherlands"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-1457",
+    "table": "csv/204-csv/934.tsv",
+    "lf_table_sha256": "086f3989c74d715f264456e0cff7225e9b9fb964d3ebca920a6b2892aa0f2c8d",
+    "page_title": "2012 World Single Distance Speed Skating Championships – Men's team pursuit",
+    "article_revision": "596966138",
+    "page_id": "35212563"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

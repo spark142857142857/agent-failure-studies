@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2008–09 Iran Pro League\nTable (header first; one JSON array per row):\n[\"Team\", \"City\", \"Venue\", \"Capacity\", \"Head Coach\", \"Team Captain\", \"Past Season\"]\n[\"Aboomoslem\", \"Mashhad\", \"Samen\", \"35,000\", \"Ali Hanteh\", \"Saeed Khani\", \"4th\"]\n[\"Bargh Shiraz\", \"Shiraz\", \"Hafezieh\", \"20,000\", \"Rasoul Korbekandi\", \"Sattar Zare\", \"7th\"]\n[\"Damash Gilan\", \"Rasht\", \"Sardar Jangal\", \"15,000\", \"Stanko Poklepović\", \"Mohammad Reza Mahdavi\", \"15th\"]\n[\"Est. Ahvaz\", \"Ahvaz\", \"Takhti Ahvaz\", \"30,000\", \"Khodadad Azizi\", \"Afshin Komaei\", \"8th\"]\n[\"Esteghlal\", \"Tehran\", \"Azadi\", \"90,000\", \"Amir Ghalenoei\", \"Farhad Majidi\", \"13th\"]\n[\"Foolad\", \"Ahvaz\", \"Takhti Ahvaz\", \"15,000\", \"Majid Jalali\", \"Ali Badavi\", \"Qualifier\"]\n[\"Malavan\", \"Anzali\", \"Takhti Anzali\", \"8,000\", \"Mohammad Ahmadzadeh\", \"Masoud Gholamalizad\", \"16th\"]\n[\"Mes Kerman\", \"Kerman\", \"Shahid Bahonar\", \"15,000\", \"Parviz Mazloomi\", \"Farzad Hosseinkhani\", \"10th\"]\n[\"Moghavemat\", \"Shiraz\", \"Hafezieh\", \"20,000\", \"Gholam Hossein Peyrovani\", \"Mostafa Sabri\", \"14th\"]\n[\"Pas Hamedan\", \"Hamedan\", \"Ghods\", \"5,000\", \"Vinko Begovic\", \"Omid Khouraj\", \"5th\"]\n[\"Paykan\", \"Qazvin\", \"Shahid Rajaei\", \"5,000\", \"Ali Asghar Modir Roosta\", \"Mohammad Reza Tahmasebi\", \"9th\"]\n[\"Payam\", \"Mashhad\", \"Samen\", \"35,000\", \"Kazem Ghiyasiyan\", \"Mehdi Hasheminasab\", \"Qualifier\"]\n[\"Persepolis\", \"Tehran\", \"Azadi\", \"90,000\", \"Nelo Vingada\", \"Karim Bagheri\", \"Champion\"]\n[\"Rah Ahan\", \"Rey, Iran\", \"Rah Ahan\", \"15,000\", \"Mehdi Tartar\", \"Ahmad Taghavi\", \"12th\"]\n[\"Saba Qom\", \"Qom\", \"Yadegar Emam\", \"15,000\", \"Firouz Karimi\", \"Yahya Golmohammadi\", \"3rd\"]\n[\"Saipa\", \"Karaj\", \"Enghelab Karaj\", \"15,000\", \"Mohammad Mayeli Kohan\", \"Ebrahim Sadeghi\", \"11th\"]\n[\"Sepahan\", \"Esfahan\", \"Foolad Shahr\", \"25,000\", \"Farhad Kazemi\", \"Moharram Navidkia\", \"2nd\"]\n[\"Zob Ahan\", \"Esfahan\", \"Foolad Shahr\", \"25,000\", \"Mansour Ebrahimzadeh\", \"Mohammad Salsali\", \"6th\"]\n\nQuestion: how many teams have at least 10000 capacity?",
+      "expected": [
+        "15"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-264",
+    "table": "csv/204-csv/391.tsv",
+    "lf_table_sha256": "7016d2612e5ee01819c28da249cb9b941e920cd2941feb6ccb98c1f659c7a1bc",
+    "page_title": "2008–09 Iran Pro League",
+    "article_revision": "589569565",
+    "page_id": "17702976"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

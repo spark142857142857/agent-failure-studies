@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2005 Asian Athletics Championships – Women's javelin throw\nTable (header first; one JSON array per row):\n[\"Rank\", \"Name\", \"Nationality\", \"Result\", \"Notes\"]\n[\"\", \"Park Ho-Hyun\", \"South Korea\", \"55.58\", \"PB\"]\n[\"\", \"Lee Young-Sun\", \"South Korea\", \"55.29\", \"\"]\n[\"\", \"Anne De Silva\", \"Sri Lanka\", \"54.86\", \"\"]\n[\"4\", \"Liliya Dusmetova\", \"Uzbekistan\", \"54.52\", \"SB\"]\n[\"5\", \"Zhang Li\", \"China\", \"54.11\", \"\"]\n[\"6\", \"Harumi Yamamoto\", \"Japan\", \"52.60\", \"\"]\n[\"7\", \"Suman Devi\", \"India\", \"52.58\", \"\"]\n[\"8\", \"Emika Yoshida\", \"Japan\", \"51.62\", \"\"]\n[\"9\", \"Nadeeka Lakmali\", \"Sri Lanka\", \"48.54\", \"\"]\n[\"10\", \"Jang Ok-Ju\", \"North Korea\", \"41.68\", \"PB\"]\n[\"11\", \"Parveen Akhtar\", \"Pakistan\", \"37.51\", \"\"]\n\nQuestion: who finished directly before lakmali?",
+      "expected": [
+        "Emika Yoshida"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-11989",
+    "table": "csv/204-csv/174.tsv",
+    "lf_table_sha256": "ad42a1ee9810bdb89f8de4a5b8e521e2554dbc2cee844cbcb4251339c2848057",
+    "page_title": "2005 Asian Athletics Championships – Women's javelin throw",
+    "article_revision": "599115300",
+    "page_id": "39279699"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Rimi Natsukawa discography\nTable (header first; one JSON array per row):\n[\"Release\", \"Artist\", \"Title\", \"Notes\", \"Album\"]\n[\"2004\", \"Hiroshi Itsuki feat. Rimi Natsukawa\", \"Deigo to Hanasu (デイゴとはまなす Talking with a Tiger's Claw Flower?)\", \"\", \"Onna no Ehon\"]\n[\"2005\", \"Chikuzen Sato with Rimi Natsukawa\", \"Boku no Mune de Oyasumi (僕の胸でおやすみ Goodbye with My Heart?)\", \"Features on \\\"Rimits: Best Duet Songs\\\" (2006)\", \"The Selection of Cornerstones 1995-2004\"]\n[\"2005\", \"Rimi Natsukawa\", \"'Aa Kōshien' Kimi yo Hachigatsu ni Atsuku Nare (「あゝ甲子園」君よ八月に熱くなれ You Make Me Hot in August (from Ah, Kōshien)?)\", \"\", \"Ningen Manyōka: Yū Aku Kashishū\"]\n[\"2005\", \"Kaoru Kurosawa duet with Rimi Natsukawa\", \"Manten no Hoshi no Yoru (満天の星の夜 Night with a Sky Full of Stars?)\", \"Features on \\\"Rimits: Best Duet Songs\\\" (2006)\", \"Love Anthem\"]\n[\"2006\", \"Andrea Bocelli duet with Rimi Natsukawa\", \"Somos Novios (Ai no Yume) (ソモス・ノビオス～愛の夢 It's Impossible (Dream of Love)?)\", \"Features on \\\"Umui Kaji\\\" (2007)\", \"Amore (Japanese Edition)\"]\n[\"2008\", \"Taiyo Yamazawa presents Rimi Natsukawa\", \"Utabito (歌人 Singer?)\", \"\", \"Music Tree\"]\n[\"2009\", \"Chage with Rimi Natsukawa\", \"Boku wa Dō Kana (僕はどうかな What Should I Do?)\", \"\", \"Many Happy Returns\"]\n[\"2009\", \"Rimi Natsukawa\", \"Tada Sore Dake (ただそれだけ It's Only That?)\", \"\", \"Katsuhisa Hattori\"]\n\nQuestion: which was released earlier, deigo to hanasu or utabito?",
+      "expected": [
+        "Deigo to Hanasu"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-12316",
+    "table": "csv/204-csv/643.tsv",
+    "lf_table_sha256": "3b2103f294e74bee1df735926c18740ce6a60e15e72320bbe8fb55a9668ccb5e",
+    "page_title": "Rimi Natsukawa discography",
+    "article_revision": "560975474",
+    "page_id": "26026019"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

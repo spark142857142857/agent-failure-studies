@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Mr. Football Award (Ohio)\nTable (header first; one JSON array per row):\n[\"Year\", \"Player\", \"Position\", \"High school\", \"College\"]\n[\"1987\", \"Buster Howe\", \"RB-DB-K-P\", \"Zanesville\", \"Ohio State\"]\n[\"1988\", \"Robert Smith\", \"RB\", \"Euclid\", \"Ohio State\"]\n[\"1989\", \"Robert Smith\", \"RB\", \"Euclid\", \"Ohio State\"]\n[\"1990\", \"Bobby Hoying\", \"QB\", \"St. Henry\", \"Ohio State\"]\n[\"1991\", \"Derek Kidwell\", \"QB-DE\", \"Fostoria\", \"Bowling Green\"]\n[\"1992\", \"Marc Edwards\", \"RB-LB\", \"Norwood\", \"Notre Dame\"]\n[\"1993\", \"Curtis Enis\", \"RB-LB\", \"Mississinawa Valley\", \"Penn State\"]\n[\"1994\", \"Charles Woodson\", \"DB-RB\", \"Fremont Ross\", \"Michigan\"]\n[\"1995\", \"Andy Katzenmoyer\", \"LB\", \"Westerville South\", \"Ohio State\"]\n[\"1996\", \"Derek Combs\", \"RB-DB-KR\", \"Grove City\", \"Ohio State\"]\n[\"1997\", \"Tony Fisher\", \"RB\", \"Euclid\", \"Notre Dame\"]\n[\"1998\", \"Ryan Brewer\", \"RB\", \"Troy\", \"South Carolina\"]\n[\"1999\", \"Bam Childress\", \"DB-WR-KR\", \"St. Peter Chanel\", \"Ohio State\"]\n[\"2000\", \"Jeff Backes\", \"RB-DB\", \"Upper Arlington\", \"Northwestern\"]\n[\"2001\", \"Maurice Clarett\", \"RB\", \"Warren G. Harding\", \"Ohio State\"]\n[\"2002\", \"Ben Mauk\", \"QB\", \"Kenton\", \"Wake Forest Cincinnati\"]\n[\"2003\", \"Ray Williams\", \"RB\", \"Cleveland Benedictine\", \"West Virginia\"]\n[\"2004\", \"Tyrell Sutton\", \"RB\", \"Archbishop Hoban\", \"Northwestern\"]\n[\"2005\", \"Delone Carter\", \"RB\", \"Copley\", \"Syracuse\"]\n[\"2006\", \"Brandon Saine\", \"RB\", \"Piqua\", \"Ohio State\"]\n[\"2007\", \"Bart Tanski\", \"QB\", \"Mentor\", \"Bowling Green\"]\n[\"2008\", \"Erick Howard\", \"RB\", \"North Canton Hoover\", \"Akron\"]\n[\"2009\", \"Erick Howard\", \"RB\", \"North Canton Hoover\", \"Akron\"]\n[\"2010\", \"Akise Teague\", \"RB-DB-KR\", \"Youngstown Ursuline\", \"Cincinnati\"]\n[\"2011\", \"Maty Mauk\", \"QB\", \"Kenton\", \"Missouri\"]\n[\"2012\", \"Mitch Trubisky\", \"QB\", \"Mentor\", \"North Carolina\"]\n[\"2013\", \"Dante Booker Jr.\", \"LB\", \"St. Vincent - St. Mary\", \"Ohio State\"]\n\nQuestion: how many wins came out of ohio state?",
+      "expected": [
+        "10"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-10606",
+    "table": "csv/203-csv/805.tsv",
+    "lf_table_sha256": "a1a7c6e6ffa9ecf76773f86472ba8e65b6e207a050b2f3f96378fe6030851054",
+    "page_title": "Mr. Football Award (Ohio)",
+    "article_revision": "584653899",
+    "page_id": "8243206"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

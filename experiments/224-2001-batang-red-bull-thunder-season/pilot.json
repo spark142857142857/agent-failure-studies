@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2001 Batang Red Bull Thunder season\nTable (header first; one JSON array per row):\n[\"DATE\", \"OPPONENT\", \"SCORE\", \"TOP SCORER (Total points)\", \"VENUE\"]\n[\"February 7 All-Filipino Cup\", \"SHELL\", \"76-60\", \"\", \"PHILSPORTS ARENA\"]\n[\"February 11\", \"MOBILINE\", \"80-68\", \"\", \"ARANETA COLISEUM\"]\n[\"February 16\", \"ALASKA\", \"73-72\", \"Davonn Harp (20)\", \"PHILSPORTS ARENA\"]\n[\"February 28\", \"SAN MIGUEL\", \"78-76\", \"Lowell Briones (21)\", \"PHILSPORTS ARENA\"]\n[\"March 3\", \"BRGY.GINEBRA\", \"79-72\", \"\", \"ILOILO CITY\"]\n[\"March 9\", \"SHELL\", \"65-58\", \"\", \"PHILSPORTS ARENA\"]\n[\"April 4\", \"STA.LUCIA\", \"87-84\", \"\", \"PHILSPORTS ARENA\"]\n[\"June 10 Commissioner's Cup\", \"MOBILINE\", \"97-92\", \"Tony Lang (29)\", \"ARANETA COLISEUM\"]\n[\"June 15\", \"BRGY.GINEBRA\", \"111-98\", \"\", \"PHILSPORTS ARENA\"]\n[\"June 24\", \"SHELL\", \"94-82\", \"\", \"ARANETA COLISEUM\"]\n[\"July 1\", \"POP COLA\", \"95-79\", \"\", \"ARANETA COLISEUM\"]\n[\"July 8\", \"STA.LUCIA\", \"95-88\", \"\", \"ARANETA COLISEUM\"]\n[\"July 13\", \"TANDUAY\", \"104-98\", \"\", \"PHILSPORTS ARENA\"]\n[\"September 23 Governor's Cup\", \"TANDUAY\", \"108-93\", \"\", \"PHILSPORTS ARENA\"]\n[\"September 29\", \"TALK 'N TEXT\", \"99-85\", \"\", \"DUMAGUETE CITY\"]\n[\"October 14\", \"SHELL\", \"68-62\", \"\", \"YNARES CENTER\"]\n[\"October 19\", \"STA.LUCIA\", \"101-94\", \"\", \"CUNETA ASTRODOME\"]\n[\"October 24\", \"BRGY.GINEBRA\", \"93-72\", \"\", \"PHILSPORTS ARENA\"]\n[\"November 7\", \"SAN MIGUEL\", \"86-81\", \"\", \"ARANETA COLISEUM\"]\n\nQuestion: what game did the winning team only score 73 points?",
+      "expected": [
+        "February 16"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2631",
+    "table": "csv/204-csv/97.tsv",
+    "lf_table_sha256": "b5812e2a27ecf3eb7f12537468f6635dc70eda1a2d06651601118c15a3a3d645",
+    "page_title": "2001 Batang Red Bull Thunder season",
+    "article_revision": "570750586",
+    "page_id": "32110832"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

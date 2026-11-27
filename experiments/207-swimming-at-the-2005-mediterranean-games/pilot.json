@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Swimming at the 2005 Mediterranean Games\nTable (header first; one JSON array per row):\n[\"Rank\", \"Nation\", \"Gold\", \"Silver\", \"Bronze\", \"Total\"]\n[\"1\", \"France\", \"14\", \"7\", \"7\", \"28\"]\n[\"2\", \"Italy\", \"12\", \"8\", \"10\", \"30\"]\n[\"3\", \"Slovenia\", \"5\", \"4\", \"3\", \"12\"]\n[\"4\", \"Spain\", \"4\", \"14\", \"6\", \"24\"]\n[\"5\", \"Greece\", \"3\", \"4\", \"9\", \"16\"]\n[\"6\", \"Tunisia\", \"3\", \"0\", \"0\", \"3\"]\n[\"7\", \"Algeria\", \"2\", \"0\", \"2\", \"4\"]\n[\"8\", \"Croatia\", \"0\", \"3\", \"3\", \"6\"]\n[\"9\", \"Egypt\", \"0\", \"1\", \"2\", \"3\"]\n[\"Total\", \"Total\", \"43\", \"41\", \"42\", \"126\"]\n\nQuestion: how many silver did greece get?",
+      "expected": [
+        "4"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2802",
+    "table": "csv/204-csv/382.tsv",
+    "lf_table_sha256": "91f631849b1f649dd87e3b9910fd74dc3e480759e76984d6d18051635d605050",
+    "page_title": "Swimming at the 2005 Mediterranean Games",
+    "article_revision": "589760546",
+    "page_id": "19398313"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Olympic Oath\nTable (header first; one JSON array per row):\n[\"Olympics\", \"Athlete\", \"Judge (Official)\", \"Coach\", \"Language\"]\n[\"1920 Summer Olympics\", \"Victor Boin\", \"-\", \"-\", \"-\"]\n[\"1924 Winter Olympics\", \"Camille Mandrillon\", \"-\", \"-\", \"-\"]\n[\"1924 Summer Olympics\", \"Géo André\", \"-\", \"-\", \"French.\"]\n[\"1928 Winter Olympics\", \"Hans Eidenbenz\", \"-\", \"-\", \"-\"]\n[\"1928 Summer Olympics\", \"Harry Dénis\", \"-\", \"-\", \"-\"]\n[\"1932 Winter Olympics\", \"Jack Shea\", \"-\", \"-\", \"-\"]\n[\"1932 Summer Olympics\", \"George Calnan\", \"-\", \"-\", \"English\"]\n[\"1936 Winter Olympics\", \"Willy Bogner, Sr.\", \"-\", \"-\", \"-\"]\n[\"1936 Summer Olympics\", \"Rudolf Ismayr\", \"-\", \"-\", \"-\"]\n[\"1948 Winter Olympics\", \"Bibi Torriani\", \"-\", \"-\", \"-\"]\n[\"1948 Summer Olympics\", \"Donald Finlay\", \"-\", \"-\", \"English\"]\n[\"1952 Winter Olympics\", \"Torbjørn Falkanger\", \"-\", \"-\", \"-\"]\n[\"1952 Summer Olympics\", \"Heikki Savolainen\", \"-\", \"-\", \"-\"]\n[\"1956 Winter Olympics\", \"Giuliana Minuzzo\", \"-\", \"-\", \"-\"]\n[\"1956 Summer Olympics\", \"John Landy (Melbourne)\\nHenri Saint Cyr (Stockholm)\", \"-\", \"-\", \"English/Swedish\"]\n[\"1960 Winter Olympics\", \"Carol Heiss\", \"-\", \"-\", \"-\"]\n[\"1960 Summer Olympics\", \"Adolfo Consolini\", \"-\", \"-\", \"-\"]\n[\"1964 Winter Olympics\", \"Paul Aste\", \"-\", \"-\", \"German\"]\n[\"1964 Summer Olympics\", \"Takashi Ono\", \"-\", \"-\", \"Japanese\"]\n[\"1968 Winter Olympics\", \"Léo Lacroix\", \"-\", \"-\", \"French\"]\n[\"1968 Summer Olympics\", \"Pablo Garrido\", \"-\", \"-\", \"Spanish\"]\n[\"1972 Winter Olympics\", \"Keiichi Suzuki\", \"Fumio Asaki\", \"-\", \"Japanese\"]\n[\"1972 Summer Olympics\", \"Heidi Schüller\", \"Heinz Pollay\", \"-\", \"German\"]\n[\"1976 Winter Olympics\", \"Werner Delle Karth\", \"Willy Köstinger\", \"-\", \"German\"]\n[\"1976 Summer Olympics\", \"Pierre St.-Jean\", \"Maurice Fauget\", \"-\", \"French (St.-Jean)/English (Fauget)\"]\n[\"1980 Winter Olympics\", \"Eric Heiden\", \"Terry McDermott\", \"-\", \"English\"]\n[\"1980 Summer Olympics\", \"Nikolai Andrianov\", \"Alexander Medved\", \"-\", \"Russian\"]\n[\"1984 Winter Olympics\", \"Bojan Križaj\", \"Dragan Perovic\", \"-\", \"Serbo-Croatian\"]\n[\"1984 Summer Olympics\", \"Edwin Moses\", \"Sharon Weber\", \"-\", \"English\"]\n[\"1988 Winter Olympics\", \"Pierre Harvey\", \"Suzanna Morrow-Francis\", \"-\", \"English\"]\n[\"1988 Summer Olympics\", \"Hur Jae\\nShon Mi-Na\", \"Lee Hak-Rae\", \"-\", \"Korean\"]\n[\"1992 Winter Olympics\", \"Surya Bonaly\", \"Pierre Bornat\", \"-\", \"French\"]\n[\"1992 Summer Olympics\", \"Luis Doreste Blanco\", \"Eugeni Asensio\", \"-\", \"Spanish/Catalan\"]\n[\"1994 Winter Olympics\", \"Vegard Ulvang\", \"Kari Kåring\", \"-\", \"English (Ulvang)/Norwegian (Kåring)\"]\n[\"1996 Summer Olympics\", \"Teresa Edwards\", \"Hobie Billingsley\", \"-\", \"English\"]\n[\"1998 Winter Olympics\", \"Kenji Ogiwara\", \"Junko Hiramatsu\", \"-\", \"Japanese\"]\n[\"2000 Summer Olympics\", \"Rechelle Hawkes\", \"Peter Kerr\", \"-\", \"English\"]\n[\"2002 Winter Olympics\", \"Jimmy Shea\", \"Allen Church\", \"-\", \"English\"]\n[\"2004 Summer Olympics\", \"Zoi Dimoschaki\", \"Lazaros Voreadis\", \"-\", \"Greek\"]\n[\"2006 Winter Olympics\", \"Giorgio Rocca\", \"Fabio Bianchetti\", \"-\", \"Italian\"]\n[\"2008 Summer Olympics\", \"Zhang Yining\", \"Huang Liping\", \"-\", \"Chinese\"]\n[\"2010 Winter Olympics\", \"Hayley Wickenheiser\", \"Michel Verrault\", \"-\", \"English/French\"]\n[\"2012 Summer Olympics\", \"Sarah Stevenson\", \"Mik Basi\", \"Eric Farrell\", \"English\"]\n[\"2014 Winter Olympics\", \"Ruslan Zakharov\", \"Vyacheslav Vedenin, Jr\", \"Anastassia Popkova\", \"Russian\"]\n\nQuestion: how many times was french used before the year 1980?",
+      "expected": [
+        "3"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-3967",
+    "table": "csv/203-csv/772.tsv",
+    "lf_table_sha256": "3f37b354d40c790e41a49c0fb88e14bb03560c52d1ca1df38cf1adbd5af528b7",
+    "page_title": "Olympic Oath",
+    "article_revision": "598139358",
+    "page_id": "72319"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

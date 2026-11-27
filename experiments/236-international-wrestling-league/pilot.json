@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: International Wrestling League\nTable (header first; one JSON array per row):\n[\"#\", \"Wrestlers\", \"Reign\", \"Date\", \"Days\\nheld\", \"Location\", \"Event\", \"Notes\"]\n[\"1\", \"Los Perros del Mal\\n(Bestia 666 and X-Fly)\", \"1\", \"November 28, 2010\", \"311\", \"Cuautitlán Izcalli, State of Mexico\", \"IWL House Show\", \"Los Perros del Mal defeated Los Traumas (Trauma I and Trauma II) in the final of an eight team tournament to become the inaugural champions.\"]\n[\"—\", \"Vacated\", \"—\", \"October 5, 2011\", \"—\", \"Tlalnepantla, State of Mexico\", \"Announced on IWL Official's Facebook\", \"After Bestia 666 and X-Fly had on multiple occasions defended the title without IWL's authorization, the promotion announced that they would no longer recognize the title and would have it replaced by the new IWL International Tag Team Championship.\"]\n[\"2\", \"Scorpio, Jr. and Super Crazy\", \"1\", \"October 22, 2011\", \"580\", \"Tlalnepantla, State of Mexico\", \"IWL Oktoberfest\", \"Scorpio, Jr. & Super Crazy defeated the team of Aero Star & Electroshock to win the vacant title.\"]\n[\"—\", \"Vacated\", \"—\", \"May 2011\", \"\", \"\", \"Announced on IWL Official's Facebook\", \"\"]\n[\"3\", \"Ultimo Gladiador and Ultimo Vampiro\", \"1\", \"June 16, 2013\", \"145\", \"Huehuetoca, State of Mexico\", \"IWL Oktoberfest\", \"Defeated Los Piratas (Hijo de Pirata Morgan & Pirata Morgan), Scorpio Jr. & Zumbido and Tony Rivera & Veneno to win the vacant title.\"]\n[\"—\", \"Vacated\", \"—\", \"November 5, 2011\", \"\", \"\", \"The IWL explained that Ultimo Gladiador its share some days earlier gave back to the title, so declared the title vacant.\", \"\"]\n[\"4\", \"Dinamic Black & Fresero Jr.\", \"1\", \"November 5, 2013\", \"231+\", \"Hidalgo, State of Mexico\", \"Live event\", \"Defeated Mascara Jr. & Ultimo Vampiro to win the vacant title.\"]\n\nQuestion: how many days did ultimo gladiador and ultimo vampiro hold the title?",
+      "expected": [
+        "145"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-1333",
+    "table": "csv/204-csv/245.tsv",
+    "lf_table_sha256": "d3204c7ec4229c8324f5eaaf033930cd3a07ef723fa206e71e4d7da098fc45f7",
+    "page_title": "International Wrestling League",
+    "article_revision": "588431321",
+    "page_id": "32287867"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

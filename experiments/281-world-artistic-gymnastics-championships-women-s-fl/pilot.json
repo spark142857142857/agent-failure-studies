@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: World Artistic Gymnastics Championships – Women's floor\nTable (header first; one JSON array per row):\n[\"Year\", \"Location\", \"Gold\", \"Silver\", \"Bronze\"]\n[\"1950\", \"Basel\", \"Helena Rakoczy\", \"Tereza Kočiš\", \"Stefania Reindlova\"]\n[\"1954\", \"Rome\", \"Tamara Manina\", \"Eva Bosáková\", \"Maria Gorokovskaya\"]\n[\"1958\", \"Moscow\", \"Eva Bosáková\", \"Larisa Latynina\", \"Keiko Tanaka\"]\n[\"1962\", \"Prague\", \"Larisa Latynina\", \"Irina Pervuschina\", \"Věra Čáslavská\"]\n[\"1966\", \"Dortmund\", \"Natalia Kutchinskaya\", \"Věra Čáslavská\", \"Zinaida Drougina\"]\n[\"1970\", \"Ljubljana\", \"Ludmila Turicheva\", \"Olga Karaseva\", \"Zinaida Voronina\"]\n[\"1974\", \"Varna\", \"Ludmila Turicheva\", \"Olga Korbut\", \"Elvira Saadi\\n Rusudan Siharulidze\"]\n[\"1978\", \"Strasbourg\", \"Nellie Kim\\n Elena Mukhina\", \"-\", \"Emilia Eberle\\n Kathy Johnson\"]\n[\"1979\", \"Fort Worth\", \"Emilia Eberle\", \"Nellie Kim\", \"Melita Ruhn\"]\n[\"1981\", \"Moscow\", \"Natalia Ilienko\", \"Yelena Davydova\", \"Zoja Grantcharova\"]\n[\"1983\", \"Budapest\", \"Ekaterina Szabo\", \"Olga Mostepanova\", \"Boriana Stoyanova\"]\n[\"1985\", \"Montreal\", \"Oksana Omelianchik\", \"Elena Shushunova\", \"Ulrike Klotz\"]\n[\"1987\", \"Rotterdam\", \"Daniela Silivaş\\n Elena Shushunova\", \"-\", \"Aurelia Dobre\"]\n[\"1989\", \"Stuttgart\", \"Daniela Silivaş\\n Svetlana Boguinskaya\", \"-\", \"Cristina Bontaş\"]\n[\"1991\", \"Indianapolis\", \"Cristina Bontaş\\n Oksana Chusovitina\", \"-\", \"Kim Zmeskal\"]\n[\"1992\", \"Paris\", \"Kim Zmeskal\", \"Henrietta Ónodi\", \"Maria Neculiţă\\n Tatiana Lysenko\"]\n[\"1993\", \"Birmingham\", \"Shannon Miller\", \"Gina Gogean\", \"Natalia Bobrova\"]\n[\"1994\", \"Brisbane\", \"Dina Kochetkova\", \"Lavinia Miloşovici\", \"Gina Gogean\"]\n[\"1995\", \"Sabae\", \"Gina Gogean\", \"Ji Liya\", \"Ludivine Furnon\"]\n[\"1996\", \"San Juan\", \"Kui Yuan-Yuan\\n Gina Gogean\", \"-\", \"Liubov Sheremeta\\n Lavinia Miloşovici\"]\n[\"1997\", \"Lausanne\", \"Gina Gogean\", \"Svetlana Khorkina\", \"Elena Produnova\"]\n[\"1999\", \"Tianjin\", \"Andreea Răducan\", \"Simona Amânar\", \"Svetlana Khorkina\"]\n[\"2001\", \"Ghent\", \"Andreea Răducan\", \"Daniele Hypólito\", \"Svetlana Khorkina\"]\n[\"2002\", \"Debrecen\", \"Elena Gómez\", \"Verona van de Leur\", \"Samantha Sheehan\"]\n[\"2003\", \"Anaheim\", \"Daiane Dos Santos\", \"Cătălina Ponor\", \"Elena Gómez\"]\n[\"2005\", \"Melbourne\", \"Alicia Sacramone\", \"Anastasia Liukin\", \"Suzanne Harmes\"]\n[\"2006\", \"Aarhus\", \"Cheng Fei\", \"Jana Bieger\", \"Vanessa Ferrari\"]\n[\"2007\", \"Stuttgart\", \"Shawn Johnson\", \"Alicia Sacramone\", \"Cassy Vericel\"]\n[\"2009\", \"London\", \"Elizabeth Tweddle\", \"Lauren Mitchell\", \"Sui Lu\"]\n[\"2010\", \"Rotterdam\", \"Lauren Mitchell\", \"Aliya Mustafina\\n Diana Chelaru\", \"-\"]\n[\"2011\", \"Tokyo\", \"Ksenia Afanasyeva\", \"Sui Lu\", \"Aly Raisman\"]\n[\"2013\", \"Antwerp\", \"Simone Biles\", \"Vanessa Ferrari\", \"Larisa Iordache\"]\n[\"2014\", \"Nanning\", \"\", \"\", \"\"]\n[\"2015\", \"Glasgow\", \"\", \"\", \"\"]\n\nQuestion: where did the world artistic gymnastics take place before san juan?",
+      "expected": [
+        "Sabae"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-12816",
+    "table": "csv/203-csv/285.tsv",
+    "lf_table_sha256": "4d8a91e8c7939273cd9d67c5c71783a50d10a5b79130a15d4d86fe3f4894320c",
+    "page_title": "World Artistic Gymnastics Championships – Women's floor",
+    "article_revision": "576001661",
+    "page_id": "19478078"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

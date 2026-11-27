@@ -1,0 +1,30 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1973 Asian Athletics Championships\nTable (header first; one JSON array per row):\n[\"Rank\", \"Nation\", \"Gold\", \"Silver\", \"Bronze\", \"Total\"]\n[\"1\", \"Japan\", \"18\", \"8\", \"8\", \"34\"]\n[\"2\", \"India\", \"4\", \"5\", \"6\", \"15\"]\n[\"3\", \"Philippines\", \"4\", \"3\", \"3\", \"10\"]\n[\"4\", \"Taiwan\", \"2\", \"6\", \"7\", \"15\"]\n[\"5\", \"South Korea\", \"2\", \"3\", \"1\", \"6\"]\n[\"6\", \"Thailand\", \"2\", \"2\", \"0\", \"4\"]\n[\"7\", \"Pakistan\", \"2\", \"1\", \"0\", \"3\"]\n[\"8\", \"Iran\", \"2\", \"0\", \"2\", \"4\"]\n[\"9\", \"Israel\", \"1\", \"0\", \"1\", \"2\"]\n[\"10\", \"Singapore\", \"0\", \"4\", \"4\", \"8\"]\n[\"11\", \"Malaysia\", \"0\", \"3\", \"1\", \"4\"]\n[\"12\", \"Iraq\", \"0\", \"2\", \"0\", \"2\"]\n[\"13\", \"Kampuchea\", \"0\", \"0\", \"2\", \"2\"]\n[\"14\", \"Nepal\", \"0\", \"0\", \"1\", \"1\"]\n\nQuestion: which country/countries has the same number of total metals as thailand?",
+      "expected": [
+        "Iran",
+        "Malaysia"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-5463",
+    "table": "csv/204-csv/183.tsv",
+    "lf_table_sha256": "7e25eb5c042e866cb92f0b777126defa6e53176094ff524e3a25e0fcd0fd585a",
+    "page_title": "1973 Asian Athletics Championships",
+    "article_revision": "597733398",
+    "page_id": "9971939"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

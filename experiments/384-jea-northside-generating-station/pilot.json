@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: JEA Northside Generating Station\nTable (header first; one JSON array per row):\n[\"Pollutant\", \"Units\", \"Emission Standard\", \"Coal-fired\", \"Petroleum Coke-fired\"]\n[\"SO2\", \"lb/MMBTU\", \"≤ 0.15\", \"0.0−0.04\", \"0.03−0.13\"]\n[\"NOx\", \"lb/MMBTU\", \"≤ 0.09\", \"0.04−0.06\", \"0.02\"]\n[\"Solid particulate\", \"lb/MMBTU\", \"≤ 0.011\", \"0.004\", \"0.007\"]\n[\"PM10\", \"lb/MMBTU\", \"≤ 0.011\", \"0.006\", \"0.004\"]\n[\"SO3\", \"lb/hour\", \"≤ 1.1\", \"0.43\", \"0.0\"]\n[\"Fluoride\", \"lb/MMBTU\", \"≤ 1.57×10−4\", \"1.06×10−4\", \"0.95×10−4\"]\n[\"Lead\", \"lb/MMBTU\", \"≤ 2.6×10−5\", \"0.56×10−5\", \"0.59×10−5\"]\n[\"Mercury\", \"lb/MMBTU\", \"≤ 1.05×10−5\", \"0.095×10−5\", \"0.028×10−5\"]\n\nQuestion: what is the only pollutant that has 0.0 petroleum coke-fired?",
+      "expected": [
+        "SO3"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-4508",
+    "table": "csv/204-csv/909.tsv",
+    "lf_table_sha256": "b13b4fc52fddf864583ea5f61bd7ac53baba7fb99faf55ba075005f84ffea292",
+    "page_title": "JEA Northside Generating Station",
+    "article_revision": "595297698",
+    "page_id": "14818511"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

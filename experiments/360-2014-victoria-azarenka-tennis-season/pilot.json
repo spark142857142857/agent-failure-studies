@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2014 Victoria Azarenka tennis season\nTable (header first; one JSON array per row):\n[\"Date\", \"Championship\", \"Location\", \"Category\", \"Surface\", \"Prev. result\", \"Prev. points\", \"New points\", \"Outcome\"]\n[\"29 December 2013–\\n5 January 2014\", \"Brisbane International\", \"Brisbane (AUS)\", \"WTA Premier\", \"Hard\", \"SF\", \"200\", \"305\", \"Final\\nLost to Serena Williams 4–6, 5–7\"]\n[\"14 January 2014–\\n27 January 2014\", \"Australian Open\", \"Melbourne (AUS)\", \"Grand Slam\", \"Hard\", \"W\", \"2000\", \"430\", \"Quarter-finals\\nLost to Agnieszka Radwańska 1–6, 7–5, 0–6\"]\n[\"10 February 2014–\\n16 February 2014\", \"Qatar Total Open\", \"Doha (QAT)\", \"WTA Premier 5\", \"Hard\", \"W\", \"900\", \"0\", \"Withdrew due to left foot injury\"]\n[\"3 March 2014–\\n16 March 2014\", \"Indian Wells\", \"Indian Wells (USA)\", \"WTA Premier Mandatory\", \"Hard\", \"QF\", \"250\", \"45\", \"Second round\\nLost to Lauren Davis 0–6, 6–7(2–7)\"]\n[\"17 March 2013–\\n30 March 2014\", \"Sony Open Tennis\", \"Miami (USA)\", \"WTA Premier Mandatory\", \"Hard\", \"DNP\", \"0\", \"0\", \"Withdrew due to left foot injury\"]\n[\"5 May 2014–\\n11 May 2014\", \"Mutua Madrid Masters\", \"Madrid (ESP)\", \"WTA Premier Mandatory\", \"Clay\", \"2R\", \"60\", \"TBD\", \"Pending\"]\n[\"12 May 2014–\\n18 May 2014\", \"Internazionali BNL d'Italia\", \"Rome (ITA)\", \"WTA Premier 5\", \"Clay\", \"F\", \"700\", \"TBD\", \"Pending\"]\n[\"25 May 2014–\\n8 June 2014\", \"French Open\", \"Paris (FRA)\", \"Grand Slam\", \"Clay\", \"SF\", \"900\", \"TBD\", \"Pending\"]\n[\"23 June 2014–\\n6 July 2014\", \"Wimbledon\", \"London (GBR)\", \"Grand Slam\", \"Grass\", \"2R\", \"100\", \"TBD\", \"Pending\"]\n[\"4 August 2014–\\n10 August 2014\", \"Rogers Cup\", \"Toronto (CAN)\", \"WTA Premier 5\", \"Hard\", \"DNP\", \"0\", \"TBD\", \"Pending\"]\n[\"11 August 2014–\\n17 August 2014\", \"Western and Southern Open\", \"Cincinnati (USA)\", \"WTA Premier 5\", \"Hard\", \"W\", \"900\", \"TBD\", \"Pending\"]\n[\"25 August 2014–\\n8 September 2014\", \"US Open\", \"New York (USA)\", \"Grand Slam\", \"Hard\", \"F\", \"1400\", \"TBD\", \"Pending\"]\n[\"22 September 2014–\\n27 September 2014\", \"Toray Pan Pacific Open\", \"Wuhan (CHN)\", \"WTA Premier 5\", \"Hard\", \"2R\", \"60\", \"TBD\", \"Pending\"]\n[\"27 September 2014–\\n5 October 2014\", \"China Open\", \"Beijing (CHN)\", \"WTA Premier Mandatory\", \"Hard\", \"1R\", \"5\", \"TBD\", \"Pending\"]\n[\"20 October 2013–\\n26 October 2014\", \"WTA Tour Championships\", \"Singapore (SIN)\", \"WTA Tour Championships\", \"Hard (i)\", \"RR\", \"400\", \"TBD\", \"Pending\"]\n\nQuestion: how many games did this player withdraw from due to injuries?",
+      "expected": [
+        "2"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-13456",
+    "table": "csv/204-csv/651.tsv",
+    "lf_table_sha256": "a0cdaf54a382acf119ad4db5020c853f75ebeb11e99fa0d71d50c870ba30191d",
+    "page_title": "2014 Victoria Azarenka tennis season",
+    "article_revision": "601090551",
+    "page_id": "40984220"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Marele câștigător (season 1)\nTable (header first; one JSON array per row):\n[\"Name\", \"Red vs. Blue\", \"Couples team\", \"Status\", \"Weight\", \"Total Votes\"]\n[\"Valerica Marin\\n47, Bucharest\", \"None\", \"\", \"Eliminated Week 1\", \"142 kg\", \"0\"]\n[\"Tatiana Mușat\\n25, Bucharest\", \"None\", \"\", \"Eliminated Week 1\", \"150 kg\", \"0\"]\n[\"Gige State\\n47, Bucharest\", \"None\", \"\", \"Eliminated Week 1\", \"200 kg\", \"0\"]\n[\"Alex Ionescu\\nReturned week 5\", \"None\", \"\", \"Eliminated Week 1\", \"196 kg\", \"0\"]\n[\"Cătălin Chiriac\\n23, Bucharest\", \"Blue Team\", \"\", \"1st Voted Out Week 1\", \"146, 4 kg\", \"6\"]\n[\"Dana Mocanu\\n34, Ploiești\", \"Red Team\", \"\", \"2nd Voted Out Week 2\", \"111, 5 kg\", \"6\"]\n[\"Daniela Gheorghe\\n21, Pitești\", \"Red Team\", \"\", \"3rd Voted Out Week 3\", \"112, 8 kg\", \"5\"]\n[\"Alexandra Pătrașcu\\n37, Bucharest\", \"Red Team\", \"\", \"Eliminated Week 4\", \"118, 4 kg\", \"0\"]\n[\"Mihai Florescu\\n35, Bucharest\", \"Red Team\", \"\", \"4th Voted Out Week 4\", \"175, 8 kg\", \"0\"]\n[\"Alexandru Brișcu\\n26, Bacău\", \"Blue Team\", \"Gray Team\", \"5th Voted Out Week 5\", \"158, 1 kg\", \"0\"]\n[\"Daniel Sulugiu\\n34, Bucharest\", \"Blue Team\", \"Yellow Team\", \"5th Voted Out Week 6\", \"158, 1 kg\", \"0\"]\n[\"Irina Gur\\n39, Bucharest\", \"Blue Team\", \"Lightgreen Team\", \"6th Voted Out Week7\", \"129,4 kg\", \"1\"]\n[\"Dragoș Holeac\\n30, Bucharest\", \"Blue Team\", \"Lightgreen Team\", \"6th Voted Out Week7\", \"129,4 kg\", \"1\"]\n\nQuestion: how many people were eliminated in week 1?",
+      "expected": [
+        "4"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-3448",
+    "table": "csv/204-csv/688.tsv",
+    "lf_table_sha256": "a7f3ceffc30353bbeebc299186d58d84deb65a57d964cd6f31f063d1be1372a7",
+    "page_title": "Marele câștigător (season 1)",
+    "article_revision": "557175890",
+    "page_id": "36424303"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

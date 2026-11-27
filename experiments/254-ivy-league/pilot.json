@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Ivy League\nTable (header first; one JSON array per row):\n[\"Institution\", \"Location\", \"Athletic nickname\", \"Undergraduate enrollment\", \"Graduate enrollment\", \"Total enrollment\", \"2013 Endowment\\n(and US rank)\", \"Academic staff\", \"Motto\"]\n[\"Brown University\", \"Providence,\\nRhode Island\", \"Bears\", \"6,316\", \"2,333\", \"8,649\", \"$2.7 billion (30th)\", \"736\", \"In Deo Speramus\\n(In God We Hope)\"]\n[\"Columbia University\", \"New York,\\nNew York\", \"Lions\", \"7,160\", \"15,760\", \"22,920\", \"$8.2 billion (9th)\", \"3,763\", \"In lumine Tuo videbimus lumen\\n(In Thy light shall we see the light)\"]\n[\"Cornell University\", \"Ithaca,\\nNew York\", \"Big Red\", \"13,931\", \"6,702\", \"20,633\", \"$5.3 billion (18th)\", \"2,908\", \"I would found an institution where any person can find instruction in any study.\"]\n[\"Dartmouth College\", \"Hanover,\\nNew Hampshire\", \"Big Green\", \"4,248\", \"1,893\", \"6,141\", \"$3.7 billion (22nd)\", \"571\", \"Vox clamantis in deserto\\n(The voice of one crying in the wilderness)\"]\n[\"Harvard University\", \"Cambridge,\\nMassachusetts\", \"Crimson\", \"7,181\", \"14,044\", \"21,225\", \"$32.3 billion (1st)\", \"4,671\", \"Veritas\\n(Truth)\"]\n[\"Princeton University\", \"Princeton,\\nNew Jersey\", \"Tigers\", \"5,113\", \"2,479\", \"7,592\", \"$18.2 billion (5th)\", \"1,172\", \"Dei sub numine viget\\n(Under God's power she flourishes)\"]\n[\"University of Pennsylvania\", \"Philadelphia,\\nPennsylvania\", \"Quakers\", \"10,337\", \"10,306\", \"20,643\", \"$7.7 billion (11th)\", \"4,464\", \"Leges sine moribus vanae\\n(Laws without morals are useless)\"]\n[\"Yale University\", \"New Haven,\\nConnecticut\", \"Bulldogs\", \"5,275\", \"6,391\", \"11,666\", \"$20.8 billion (2nd)\", \"4,140\", \"אורים ותומים\\nLux et veritas\\n(Light and truth)\"]\n\nQuestion: how many students are enrolled at harvard university according to this chart?",
+      "expected": [
+        "21,225"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-4955",
+    "table": "csv/203-csv/592.tsv",
+    "lf_table_sha256": "d834849be2624c19475ac72c96f394fd437168ea3bcd715ec4bf8715f9f5b143",
+    "page_title": "Ivy League",
+    "article_revision": "601850727",
+    "page_id": "14975"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

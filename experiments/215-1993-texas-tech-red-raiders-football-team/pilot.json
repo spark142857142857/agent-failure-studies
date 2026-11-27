@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1993 Texas Tech Red Raiders football team\nTable (header first; one JSON array per row):\n[\"Date\", \"Time\", \"Opponent#\", \"Site\", \"TV\", \"Result\", \"Attendance\"]\n[\"September 4\", \"7:00 PM\", \"Pacific*\", \"Jones Stadium • Lubbock, TX\", \"\", \"W 55-7\", \"29,164\"]\n[\"September 11\", \"1:00 PM\", \"at #9 Nebraska*\", \"Memorial Stadium • Lincoln, NE\", \"\", \"L 27-50\", \"75,771\"]\n[\"September 18\", \"12:00 PM\", \"at Georgia*\", \"Sanford Stadium • Athens, GA\", \"\", \"L 11-17\", \"74,511\"]\n[\"September 25\", \"12:00 PM\", \"at Baylor\", \"Floyd Casey Stadium • Waco, TX\", \"Raycom\", \"L 26-28\", \"32,690\"]\n[\"October 2\", \"11:00 AM\", \"#14 Texas A&M\", \"Jones Stadium • Lubbock, TX\", \"ABC\", \"L 6-31\", \"50,748\"]\n[\"October 9\", \"1:00 PM\", \"North Carolina State*\", \"Jones Stadium • Lubbock, TX\", \"\", \"L 34-36\", \"26,943\"]\n[\"October 16\", \"7:00 PM\", \"Rice\", \"Jones Stadium • Lubbock, TX\", \"\", \"W 45-16\", \"27,812\"]\n[\"October 30\", \"12:00 PM\", \"at Texas\", \"Texas Memorial Stadium • Austin, TX (Chancellor's Spurs)\", \"Raycom\", \"W 31-22\", \"63,132\"]\n[\"November 6\", \"12:00 PM\", \"TCU\", \"Jones Stadium • Lubbock, TX\", \"Raycom\", \"W 49-21\", \"31,922\"]\n[\"November 13\", \"2:00 PM\", \"at SMU\", \"Ownby Stadium • University Park, TX\", \"\", \"W 41-24\", \"15,714\"]\n[\"November 20\", \"7:00 PM\", \"vs. Houston\", \"Alamodome • San Antonio, TX\", \"\", \"W 58-7\", \"28,652\"]\n[\"December 31\", \"1:30 PM\", \"vs. #19 Oklahoma*\", \"Sun Bowl Stadium • El Paso, TX (John Hancock Bowl)\", \"CBS\", \"L 10-41\", \"43,848\"]\n\nQuestion: what was the date of the first game played?",
+      "expected": [
+        "September 4"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-4964",
+    "table": "csv/204-csv/197.tsv",
+    "lf_table_sha256": "312909392cbfc00fdf2886143cb51d277597c6868d1403a3a4125a3e8c218f81",
+    "page_title": "1993 Texas Tech Red Raiders football team",
+    "article_revision": "540057547",
+    "page_id": "21123449"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

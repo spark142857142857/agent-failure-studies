@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2008 Asian Cycling Championships\nTable (header first; one JSON array per row):\n[\"Rank\", \"Nation\", \"Gold\", \"Silver\", \"Bronze\", \"Total\"]\n[\"1\", \"China\", \"9\", \"3\", \"2\", \"14\"]\n[\"2\", \"Malaysia\", \"3\", \"3\", \"1\", \"7\"]\n[\"3\", \"Japan\", \"2\", \"3\", \"6\", \"11\"]\n[\"4\", \"South Korea\", \"2\", \"2\", \"5\", \"9\"]\n[\"5\", \"Kazakhstan\", \"1\", \"3\", \"0\", \"4\"]\n[\"6\", \"Chinese Taipei\", \"1\", \"1\", \"3\", \"5\"]\n[\"7\", \"Iran\", \"1\", \"1\", \"0\", \"2\"]\n[\"8\", \"Hong Kong\", \"1\", \"0\", \"2\", \"3\"]\n[\"9\", \"Kyrgyzstan\", \"1\", \"0\", \"0\", \"1\"]\n[\"10\", \"Uzbekistan\", \"0\", \"3\", \"1\", \"4\"]\n[\"11\", \"Thailand\", \"0\", \"1\", \"1\", \"2\"]\n[\"12\", \"Indonesia\", \"0\", \"1\", \"0\", \"1\"]\n[\"Total\", \"Total\", \"21\", \"21\", \"21\", \"63\"]\n\nQuestion: which nation holds first rank?",
+      "expected": [
+        "China"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-13496",
+    "table": "csv/204-csv/383.tsv",
+    "lf_table_sha256": "107f3ddb2145a7f1d0dced4449b998df007d62e3f83488da8c7eedec2514ef65",
+    "page_title": "2008 Asian Cycling Championships",
+    "article_revision": "591214926",
+    "page_id": "26860539"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

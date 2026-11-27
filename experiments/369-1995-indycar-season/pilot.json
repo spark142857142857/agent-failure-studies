@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1995 IndyCar season\nTable (header first; one JSON array per row):\n[\"Rnd\", \"Date\", \"Race Name\", \"Circuit\", \"City/Location\", \"Pole position\", \"Fastest lap\", \"Winning driver\", \"Winning team\", \"Report\"]\n[\"1\", \"March 5\", \"Marlboro Grand Prix of Miami Presented by Toyota\", \"Bicentennial Park\", \"Miami, Florida\", \"Michael Andretti\", \"Scott Pruett\", \"Jacques Villeneuve\", \"Team Green\", \"Report\"]\n[\"2\", \"March 19\", \"Australian IndyCar Grand Prix\", \"Surfers Paradise Street Circuit\", \"Surfers Paradise, Australia\", \"Michael Andretti\", \"Michael Andretti\", \"Paul Tracy\", \"Newman/Haas Racing\", \"Report\"]\n[\"3\", \"April 2\", \"Slick 50 200\", \"Phoenix International Raceway\", \"Phoenix, Arizona\", \"Bryan Herta\", \"Emerson Fittipaldi\", \"Robby Gordon\", \"Walker Racing\", \"Report\"]\n[\"4\", \"April 9\", \"Toyota Grand Prix of Long Beach\", \"Streets of Long Beach\", \"Long Beach, California\", \"Michael Andretti\", \"Michael Andretti\", \"Al Unser, Jr.\", \"Marlboro Team Penske\", \"Report\"]\n[\"5\", \"April 23\", \"Bosch Spark Plug Grand Prix\", \"Nazareth Speedway\", \"Nazareth, Pennsylvania\", \"Robby Gordon\", \"Emerson Fittipaldi\", \"Emerson Fittipaldi\", \"Marlboro Team Penske\", \"Report\"]\n[\"6\", \"May 28\", \"79th Indianapolis 500*\", \"Indianapolis Motor Speedway\", \"Speedway, Indiana\", \"Scott Brayton\", \"Scott Goodyear\", \"Jacques Villeneuve\", \"Team Green\", \"Report\"]\n[\"7\", \"June 4\", \"Miller Genuine Draft 200\", \"Milwaukee Mile\", \"West Allis, Wisconsin\", \"Teo Fabi\", \"Teo Fabi\", \"Paul Tracy\", \"Newman/Haas Racing\", \"Report\"]\n[\"8\", \"June 11\", \"ITT Automotive Grand Prix of Detroit\", \"The Raceway on Belle Isle Park\", \"Detroit, Michigan\", \"Robby Gordon\", \"Michael Andretti\", \"Robby Gordon\", \"Walker Racing\", \"Report\"]\n[\"9\", \"June 25\", \"Budweiser/G. I. Joe's 200\", \"Portland International Raceway\", \"Portland, Oregon\", \"Jacques Villeneuve\", \"Al Unser, Jr.\", \"Al Unser, Jr.\", \"Marlboro Team Penske\", \"Report\"]\n[\"10\", \"July 9\", \"Texaco/Havoline 200\", \"Road America\", \"Elkhart Lake, Wisconsin\", \"Jacques Villeneuve\", \"Jacques Villeneuve\", \"Jacques Villeneuve\", \"Team Green\", \"Report\"]\n[\"11\", \"July 16\", \"Molson Indy Toronto\", \"Exhibition Place\", \"Toronto, Ontario\", \"Jacques Villeneuve\", \"Bobby Rahal\", \"Michael Andretti\", \"Newman/Haas Racing\", \"Report\"]\n[\"12\", \"July 23\", \"Budweiser Grand Prix of Cleveland\", \"Cleveland Burke Lakefront Airport\", \"Cleveland, Ohio\", \"Gil de Ferran\", \"Jacques Villeneuve\", \"Jacques Villeneuve\", \"Team Green\", \"Report\"]\n[\"13\", \"July 30\", \"Marlboro 500\", \"Michigan International Speedway\", \"Brooklyn, Michigan\", \"Parker Johnstone\", \"Parker Johnstone\", \"Scott Pruett\", \"Patrick Racing\", \"Report\"]\n[\"14\", \"August 13\", \"Miller Genuine Draft 200\", \"Mid-Ohio Sports Car Course\", \"Lexington, Ohio\", \"Jacques Villeneuve\", \"Al Unser, Jr.\", \"Al Unser, Jr.\", \"Marlboro Team Penske\", \"Report\"]\n[\"15\", \"August 20\", \"New England 200\", \"New Hampshire Motor Speedway\", \"Loudon, New Hampshire\", \"André Ribeiro\", \"Teo Fabi\", \"André Ribeiro\", \"Tasman Motorsports\", \"Report\"]\n[\"16\", \"September 3\", \"Molson Indy Vancouver\", \"Streets of Vancouver\", \"Vancouver, British Columbia\", \"Jacques Villeneuve\", \"Bobby Rahal\", \"Al Unser, Jr.\", \"Marlboro Team Penske\", \"Report\"]\n[\"17\", \"September 10\", \"Toyota Grand Prix of Monterey\", \"Laguna Seca Raceway\", \"Monterey, California\", \"Jacques Villeneuve\", \"Gil de Ferran\", \"Gil de Ferran\", \"Jim Hall Racing\", \"Report\"]\n\nQuestion: what was the name of the race that took place before the australian indycar grand prix on march 19th?",
+      "expected": [
+        "Marlboro Grand Prix of Miami Presented by Toyota"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-2948",
+    "table": "csv/203-csv/742.tsv",
+    "lf_table_sha256": "28a246c1ca879c758c8ff521aa708febbd5952b4783953c257ab7f70aa70ff56",
+    "page_title": "1995 IndyCar season",
+    "article_revision": "598446515",
+    "page_id": "16732659"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

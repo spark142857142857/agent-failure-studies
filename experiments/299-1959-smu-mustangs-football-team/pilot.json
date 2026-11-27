@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1959 SMU Mustangs football team\nTable (header first; one JSON array per row):\n[\"Date\", \"Opponent#\", \"Rank#\", \"Site\", \"Result\", \"Attendance\"]\n[\"1959-09-26\", \"at #16 Georgia Tech*\", \"#6\", \"Grant Field • Atlanta, GA\", \"L 12-16\", \"43,000\"]\n[\"1959-10-03\", \"#15 Navy*\", \"\", \"Cotton Bowl • Dallas, TX\", \"W 20-7\", \"46,000\"]\n[\"1959-10-09\", \"Missouri*\", \"#15\", \"Cotton Bowl • Dallas, TX\", \"W 23-2\", \"33,000\"]\n[\"1959-10-17\", \"at Rice\", \"#16\", \"Rice Stadium • Houston, TX\", \"T 13-13\", \"65,000\"]\n[\"1959-10-24\", \"Texas Tech\", \"\", \"Cotton Bowl • Dallas, TX\", \"W 21-13\", \"30,000\"]\n[\"1959-10-31\", \"#4 Texas\", \"\", \"Cotton Bowl • Dallas, TX\", \"L 0-21\", \"65,000\"]\n[\"1959-11-07\", \"at Texas A&M\", \"\", \"Kyle Field • College Station, TX\", \"W 14-11\", \"19,000\"]\n[\"1959-11-14\", \"#20 Arkansas\", \"\", \"Cotton Bowl • Dallas, TX\", \"L 14-17\", \"31,000\"]\n[\"1959-11-21\", \"at Baylor\", \"\", \"Floyd Casey Stadium • Waco, TX\", \"W 30-14\", \"25,000\"]\n[\"1959-11-28\", \"at #8 Texas Christian\", \"\", \"Amon G. Carter Stadium • Fort Worth, TX\", \"L 0-19\", \"40,000\"]\n\nQuestion: where was the site of the only game not played in texas?",
+      "expected": [
+        "Grant Field • Atlanta, GA"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-8064",
+    "table": "csv/203-csv/828.tsv",
+    "lf_table_sha256": "b6e03e2fa8a7bc1d331363ad49034298adc018c44b8b0287adfa9a242bff2f46",
+    "page_title": "1959 SMU Mustangs football team",
+    "article_revision": "578793249",
+    "page_id": "21020377"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Super League XVIV\nTable (header first; one JSON array per row):\n[\"Team\", \"Stadium\", \"Capacity\", \"City/Area\"]\n[\"Bradford Bulls (2014 season)\", \"Provident Stadium\", \"27,000\", \"Bradford, West Yorkshire\"]\n[\"Castleford Tigers (2014 season)\", \"The Wish Communications Stadium\", \"11,750\", \"Castleford, West Yorkshire\"]\n[\"Catalans Dragons (2014 season)\", \"Stade Gilbert Brutus\", \"14,000\", \"Perpignan, Pyrénées-Orientales, France\"]\n[\"Huddersfield Giants (2014 season)\", \"John Smith's Stadium\", \"24,544\", \"Huddersfield, West Yorkshire\"]\n[\"Hull (2014 season)\", \"Kingston Communications Stadium\", \"25,404\", \"Kingston upon Hull, East Riding of Yorkshire\"]\n[\"Hull Kingston Rovers (2014 season)\", \"MS3 Craven Park\", \"9,471\", \"Kingston upon Hull, East Riding of Yorkshire\"]\n[\"Leeds Rhinos (2014 season)\", \"Headingley Carnegie Stadium\", \"22,250\", \"Leeds, West Yorkshire\"]\n[\"London Broncos (2014 season)\", \"Twickenham Stoop\", \"12,700\", \"Twickenham, London\"]\n[\"Salford City Reds (2014 season)\", \"Salford City Stadium\", \"12,000\", \"Salford, Greater Manchester\"]\n[\"St Helens RLFC (2014 season)\", \"Langtree Park\", \"18,000\", \"St Helens, Merseyside\"]\n[\"Wakefield Trinity Wildcats (2014 season)\", \"Rapid Solicitors Stadium\", \"11,000\", \"Wakefield, West Yorkshire\"]\n[\"Warrington Wolves (2014 season)\", \"Halliwell Jones Stadium\", \"15,500\", \"Warrington, Cheshire\"]\n[\"Widnes Vikings (2014 season)\", \"The Select Security Stadium\", \"13,500\", \"Widnes, Cheshire, England\"]\n[\"Wigan Warriors (2014 season)\", \"DW Stadium\", \"25,138\", \"Wigan, Greater Manchester\"]\n\nQuestion: how many stadiums are not in west yorkshire?",
+      "expected": [
+        "9"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-1257",
+    "table": "csv/204-csv/440.tsv",
+    "lf_table_sha256": "8fb8ab98c85bd6ce1b17a7eb29bcffe1e4d680e306558a49759d27ec62be95c9",
+    "page_title": "Super League XVIV",
+    "article_revision": "598620331",
+    "page_id": "41578681"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2010–11 UEFA Europa League\nTable (header first; one JSON array per row):\n[\"Team 1\", \"Agg.\", \"Team 2\", \"1st leg\", \"2nd leg\"]\n[\"Benfica\", \"3–2\", \"Paris Saint-Germain\", \"2–1\", \"1–1\"]\n[\"Dynamo Kyiv\", \"2–1\", \"Manchester City\", \"2–0\", \"0–1\"]\n[\"Twente\", \"3–2\", \"Zenit Saint Petersburg\", \"3–0\", \"0–2\"]\n[\"CSKA Moscow\", \"1–3\", \"Porto\", \"0–1\", \"1–2\"]\n[\"PSV Eindhoven\", \"1–0\", \"Rangers\", \"0–0\", \"1–0\"]\n[\"Bayer Leverkusen\", \"3–5\", \"Villarreal\", \"2–3\", \"1–2\"]\n[\"Ajax\", \"0–4\", \"Spartak Moscow\", \"0–1\", \"0–3\"]\n[\"Braga\", \"1–08\", \"Liverpool\", \"1–0\", \"0–0\"]\n\nQuestion: how many total points did the winning teams score in the round of 16?",
+      "expected": [
+        "22"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-9048",
+    "table": "csv/204-csv/510.tsv",
+    "lf_table_sha256": "3861caadbdea2980fefc444fbc1e8deebdd96a50a05c7026738b25649dab2108",
+    "page_title": "2010–11 UEFA Europa League",
+    "article_revision": "586020970",
+    "page_id": "20795986"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

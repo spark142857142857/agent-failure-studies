@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Meek Mill discography\nTable (header first; one JSON array per row):\n[\"Title\", \"Year\", \"Peak chart positions\\nUS\", \"Peak chart positions\\nUS\\nR&B\", \"Peak chart positions\\nUS\\nRap\", \"Album\"]\n[\"\\\"Believe Me\\\"\\n(featuring Dave Patten)\", \"2011\", \"—\", \"—\", \"—\", \"Non-album singles\"]\n[\"\\\"Ima Boss\\\" (Remix)\\n(featuring DJ Khaled, T.I., Rick Ross, Lil Wayne, Birdman and Swizz Beatz)\", \"2011\", \"51\", \"—\", \"—\", \"Non-album singles\"]\n[\"\\\"House Party\\\"\\n(featuring Young Chris)\", \"2011\", \"—\", \"45\", \"24\", \"Dreamchasers\"]\n[\"\\\"Wild Boy\\\" (Remix)\\n(MGK featuring Steve-O, 2 Chainz, Meek Mill, Mystikal, French Montana and Yo Gotti)\", \"2012\", \"—\", \"—\", \"—\", \"Non-album singles\"]\n[\"\\\"My Nigga\\\" (Remix)\\n(YG featuring Lil Wayne, Rich Homie Quan, Meek Mill and Nicki Minaj)\", \"2014\", \"—\", \"—\", \"—\", \"My Krazy Life\"]\n\nQuestion: who is featured in his song \"believe me\"?",
+      "expected": [
+        "Dave Patten"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-11915",
+    "table": "csv/204-csv/613.tsv",
+    "lf_table_sha256": "b70b7df8af176a445ff2aa0cf19acb86ac04562008adc0fbfb2a8be58ec496eb",
+    "page_title": "Meek Mill discography",
+    "article_revision": "598217211",
+    "page_id": "36583092"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: ICW World Heavyweight Championship\nTable (header first; one JSON array per row):\n[\"Wrestler:\", \"Reigns:\", \"Date:\", \"Place:\", \"Notes:\"]\n[\"Lanny Poffo\", \"1\", \"May 10, 1978\", \"San Francisco, California\", \"Defeated Joe Banek to become the first champion\"]\n[\"Randy Savage\", \"1\", \"March 13, 1979\", \"Halifax, Nova Scotia\", \"\"]\n[\"Lanny Poffo\", \"2\", \"July 21, 1979\", \"Lexington, Kentucky\", \"\"]\n[\"Randy Savage\", \"2\", \"1981\", \"Unknown\", \"\"]\n[\"Lanny Poffo\", \"3\", \"1981\", \"Unknown\", \"\"]\n[\"Randy Savage\", \"3\", \"1982\", \"Unknown\", \"\"]\n[\"Paul Christy\", \"1\", \"November 13, 1983\", \"Springfield, Illinois\", \"\"]\n[\"Lanny Poffo\", \"4\", \"January 1, 1984\", \"Springfield, Illinois\", \"\"]\n\nQuestion: how many times was lanny poffo champion?",
+      "expected": [
+        "4"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-254",
+    "table": "csv/203-csv/841.tsv",
+    "lf_table_sha256": "e9ef5f293de25cda68b5e6cd88ad50e7325c925c42619f886de462614a2918d7",
+    "page_title": "ICW World Heavyweight Championship",
+    "article_revision": "564016796",
+    "page_id": "5843068"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

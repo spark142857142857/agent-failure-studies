@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1959 New York Giants season\nTable (header first; one JSON array per row):\n[\"Week\", \"Date\", \"Opponent\", \"Result\", \"Attendance\"]\n[\"1\", \"September 26, 1959\", \"at Los Angeles Rams\", \"W 23–21\", \"71,297\"]\n[\"2\", \"October 4, 1959\", \"at Philadelphia Eagles\", \"L 49–21\", \"27,023\"]\n[\"3\", \"October 11, 1959\", \"at Cleveland Browns\", \"W 10–6\", \"65,534\"]\n[\"4\", \"October 18, 1959\", \"Philadelphia Eagles\", \"W 24–7\", \"68,783\"]\n[\"5\", \"October 25, 1959\", \"at Pittsburgh Steelers\", \"W 21–16\", \"33,596\"]\n[\"6\", \"November 1, 1959\", \"Green Bay Packers\", \"W 20–3\", \"68,837\"]\n[\"7\", \"November 8, 1959\", \"Chicago Cardinals\", \"W 9–3\", \"56,779\"]\n[\"8\", \"November 15, 1959\", \"Pittsburgh Steelers\", \"L 14–9\", \"66,786\"]\n[\"9\", \"November 22, 1959\", \"at Chicago Cardinals (Bloomington, MN)\", \"W 30–20\", \"26,625\"]\n[\"10\", \"November 29, 1959\", \"Washington Redskins\", \"W 45–14\", \"60,982\"]\n[\"11\", \"December 6, 1959\", \"Cleveland Browns\", \"W 48–7\", \"68,436\"]\n[\"12\", \"December 13, 1959\", \"at Washington Redskins\", \"W 24–10\", \"26,198\"]\n\nQuestion: which week saw attendance of at least 70,000?",
+      "expected": [
+        "September 26, 1959"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-12502",
+    "table": "csv/203-csv/790.tsv",
+    "lf_table_sha256": "14d4e66e8e23fb6c8f3601bbfd447cbc4a2cea94f10ea51c35e9dee41655454e",
+    "page_title": "1959 New York Giants season",
+    "article_revision": "583531615",
+    "page_id": "16660896"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

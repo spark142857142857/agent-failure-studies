@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: All-Japan University Rugby Championship\nTable (header first; one JSON array per row):\n[\"University\", \"Winner\", \"Runner-Up\", \"Years Won\", \"Years Runner-up\"]\n[\"Waseda University\", \"15\", \"15\", \"1965,1966,1968,1970,1971,1973,1974,1976,1987,1989,\\n2002,2004,2005,2007,2008\", \"1964,1967,1969,1972,1975,1981,1986,1990,1992,1995,\\n1996,2001,2003,2006,2010\"]\n[\"Meiji University\", \"12\", \"9\", \"1972,1975,1977,1979,1981,1985,1988,1990,1991,1993,\\n1995,1996\", \"1973,1974,1976,1978,1980,1982,1994,1997,1998\"]\n[\"Kanto Gakuin University\", \"6\", \"4\", \"1997,1998,2000,2001,2003,2006\", \"1999,2002,2004,2005\"]\n[\"Doshisha University\", \"4\", \"2\", \"1980,1982,1983,1984\", \"1979,1987\"]\n[\"Hosei University\", \"3\", \"5\", \"1964,1967,1992\", \"1965,1966,1971,1993,2000\"]\n[\"Keio University\", \"3\", \"3\", \"1968,1985,1999\", \"1977,1984,2007\"]\n[\"Daito Bunka University\", \"3\", \"1\", \"1986,1988,1994\", \"1991\"]\n[\"Nippon Sport Science University\", \"2\", \"3\", \"1969,1978\", \"1970,1983,1989\"]\n[\"Teikyo University\", \"3\", \"1\", \"2009,2010,2011,2012\", \"2008\"]\n[\"Tokai University\", \"0\", \"1\", \"\", \"2009\"]\n[\"Tenri University\", \"0\", \"1\", \"\", \"2011\"]\n[\"Tsukuba University\", \"0\", \"1\", \"\", \"2012\"]\n\nQuestion: who won the last championship recorded on this table?",
+      "expected": [
+        "Teikyo University"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-5118",
+    "table": "csv/204-csv/19.tsv",
+    "lf_table_sha256": "c39ed8dcced429911afee194e8ddbe5a19ffd06ad9888ad70290a16be864cc57",
+    "page_title": "All-Japan University Rugby Championship",
+    "article_revision": "585074850",
+    "page_id": "1381359"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

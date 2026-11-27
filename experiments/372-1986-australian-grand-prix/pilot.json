@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1986 Australian Grand Prix\nTable (header first; one JSON array per row):\n[\"Pos\", \"No\", \"Driver\", \"Constructor\", \"Laps\", \"Time/Retired\", \"Grid\", \"Points\"]\n[\"1\", \"1\", \"Alain Prost\", \"McLaren-TAG\", \"82\", \"1:54:20.388\", \"4\", \"9\"]\n[\"2\", \"6\", \"Nelson Piquet\", \"Williams-Honda\", \"82\", \"+ 4.205\", \"2\", \"6\"]\n[\"3\", \"28\", \"Stefan Johansson\", \"Ferrari\", \"81\", \"+ 1 Lap\", \"12\", \"4\"]\n[\"4\", \"3\", \"Martin Brundle\", \"Tyrrell-Renault\", \"81\", \"+ 1 Lap\", \"16\", \"3\"]\n[\"5\", \"4\", \"Philippe Streiff\", \"Tyrrell-Renault\", \"80\", \"Out of Fuel\", \"10\", \"2\"]\n[\"6\", \"11\", \"Johnny Dumfries\", \"Lotus-Renault\", \"80\", \"+ 2 Laps\", \"14\", \"1\"]\n[\"7\", \"25\", \"René Arnoux\", \"Ligier-Renault\", \"79\", \"+ 3 Laps\", \"5\", \"\"]\n[\"8\", \"26\", \"Philippe Alliot\", \"Ligier-Renault\", \"79\", \"+ 3 Laps\", \"8\", \"\"]\n[\"9\", \"14\", \"Jonathan Palmer\", \"Zakspeed\", \"77\", \"+ 5 Laps\", \"21\", \"\"]\n[\"10\", \"19\", \"Teo Fabi\", \"Benetton-BMW\", \"77\", \"+ 5 Laps\", \"13\", \"\"]\n[\"NC\", \"16\", \"Patrick Tambay\", \"Lola-Ford\", \"70\", \"Not Classified\", \"17\", \"\"]\n[\"Ret\", \"5\", \"Nigel Mansell\", \"Williams-Honda\", \"63\", \"Tyre\", \"1\", \"\"]\n[\"Ret\", \"7\", \"Riccardo Patrese\", \"Brabham-BMW\", \"63\", \"Electrical\", \"19\", \"\"]\n[\"Ret\", \"2\", \"Keke Rosberg\", \"McLaren-TAG\", \"62\", \"Tyre\", \"7\", \"\"]\n[\"NC\", \"22\", \"Allen Berg\", \"Osella-Alfa Romeo\", \"61\", \"Not Classified\", \"26\", \"\"]\n[\"Ret\", \"8\", \"Derek Warwick\", \"Brabham-BMW\", \"57\", \"Brakes\", \"20\", \"\"]\n[\"Ret\", \"17\", \"Christian Danner\", \"Arrows-BMW\", \"52\", \"Engine\", \"24\", \"\"]\n[\"Ret\", \"18\", \"Thierry Boutsen\", \"Arrows-BMW\", \"50\", \"Engine\", \"22\", \"\"]\n[\"Ret\", \"12\", \"Ayrton Senna\", \"Lotus-Renault\", \"43\", \"Engine\", \"3\", \"\"]\n[\"Ret\", \"23\", \"Andrea de Cesaris\", \"Minardi-Motori Moderni\", \"40\", \"Mechanical\", \"11\", \"\"]\n[\"Ret\", \"20\", \"Gerhard Berger\", \"Benetton-BMW\", \"40\", \"Engine\", \"6\", \"\"]\n[\"Ret\", \"29\", \"Huub Rothengatter\", \"Zakspeed\", \"29\", \"Suspension\", \"23\", \"\"]\n[\"Ret\", \"15\", \"Alan Jones\", \"Lola-Ford\", \"16\", \"Engine\", \"15\", \"\"]\n[\"Ret\", \"24\", \"Alessandro Nannini\", \"Minardi-Motori Moderni\", \"10\", \"Accident\", \"18\", \"\"]\n[\"Ret\", \"21\", \"Piercarlo Ghinzani\", \"Osella-Alfa Romeo\", \"2\", \"Transmission\", \"25\", \"\"]\n[\"Ret\", \"27\", \"Michele Alboreto\", \"Ferrari\", \"0\", \"Collision\", \"9\", \"\"]\n\nQuestion: how many drivers had the constructor tyrell-renault?",
+      "expected": [
+        "2"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-1542",
+    "table": "csv/203-csv/275.tsv",
+    "lf_table_sha256": "fe9c7963ea2d8e8cc33346277148448a0c324d6ae6cfffecdd7467b38f4395a5",
+    "page_title": "1986 Australian Grand Prix",
+    "article_revision": "599820513",
+    "page_id": "1122976"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

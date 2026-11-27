@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of number-one singles and albums in Sweden\nTable (header first; one JSON array per row):\n[\"Week\", \"Date\", \"Song title\", \"Performer\", \"Album title\", \"Performer\"]\n[\"1\", \"3 January 2014\", \"\\\"Timber\\\"\", \"Pitbull feat. Ke$ha\", \"True\", \"Avicii\"]\n[\"2\", \"10 January 2014\", \"\\\"Timber\\\"\", \"Pitbull feat. Ke$ha\", \"True\", \"Avicii\"]\n[\"3\", \"17 January 2014\", \"\\\"I See Fire\\\"\", \"Ed Sheeran\", \"High Hopes\", \"Bruce Springsteen\"]\n[\"4\", \"24 January 2014\", \"\\\"I See Fire\\\"\", \"Ed Sheeran\", \"High Hopes\", \"Bruce Springsteen\"]\n[\"5\", \"31 January 2014\", \"\\\"I See Fire\\\"\", \"Ed Sheeran\", \"True\", \"Avicii\"]\n[\"6\", \"7 February 2014\", \"\\\"I See Fire\\\"\", \"Ed Sheeran\", \"Sjunger Sinatra\", \"Christer Sjögren\"]\n[\"7\", \"14 February 2014\", \"\\\"I See Fire\\\"\", \"Ed Sheeran\", \"Sjunger Sinatra\", \"Christer Sjögren\"]\n[\"8\", \"21 February 2014\", \"\\\"I See Fire\\\"\", \"Ed Sheeran\", \"True\", \"Avicii\"]\n[\"9\", \"28 February 2014\", \"\\\"I See Fire\\\"\", \"Ed Sheeran\", \"True\", \"Avicii\"]\n[\"10\", \"7 March 2014\", \"\\\"Busy Doin' Nothin'\\\"\", \"Ace Wilder\", \"True\", \"Avicii\"]\n[\"11\", \"14 March 2014\", \"\\\"Busy Doin' Nothin'\\\"\", \"Ace Wilder\", \"True\", \"Avicii\"]\n[\"12\", \"21 March 2014\", \"\\\"Busy Doin' Nothin'\\\"\", \"Ace Wilder\", \"All Turns Red\", \"Takida\"]\n[\"13\", \"28 March 2014\", \"\\\"Busy Doin' Nothin'\\\"\", \"Ace Wilder\", \"Together We Stand Alone\", \"Yohio\"]\n\nQuestion: what is the name of the last album title on this chart?",
+      "expected": [
+        "Together We Stand Alone"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-3557",
+    "table": "csv/204-csv/333.tsv",
+    "lf_table_sha256": "b5d9c433dc19e55d01f83ca362a77b96c6abf1f43cfa1a8be59a38464f4ce204",
+    "page_title": "List of number-one singles and albums in Sweden",
+    "article_revision": "601701307",
+    "page_id": "17988473"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

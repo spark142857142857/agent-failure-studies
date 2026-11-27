@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2002 Pan Pacific Swimming Championships – Women's 100 metre backstroke\nTable (header first; one JSON array per row):\n[\"Rank\", \"Name\", \"Nationality\", \"Time\", \"Notes\"]\n[\"1\", \"Dyana Calub\", \"Australia\", \"1:01.77\", \"Q\"]\n[\"2\", \"Natalie Coughlin\", \"United States\", \"1:01.99\", \"Q\"]\n[\"3\", \"Noriko Inada\", \"Japan\", \"1:02.00\", \"Q\"]\n[\"4\", \"Haley Cope\", \"United States\", \"1:02.09\", \"Q\"]\n[\"5\", \"Diana MacManus\", \"United States\", \"1:02.10\", \"Q\"]\n[\"6\", \"Courtney Shealy\", \"United States\", \"1:02.28\", \"Q\"]\n[\"7\", \"Aya Terakawa\", \"Japan\", \"1:02.39\", \"Q\"]\n[\"8\", \"Giaan Rooney\", \"Australia\", \"1:02.53\", \"Q\"]\n[\"9\", \"Erin Gammel\", \"Canada\", \"1:02.63\", \"\"]\n[\"10\", \"Hannah McLean\", \"New Zealand\", \"1:02.82\", \"\"]\n[\"11\", \"Melissa Morgan\", \"Australia\", \"1:02.86\", \"\"]\n[\"12\", \"Reiko Nakamura\", \"Japan\", \"1:02.91\", \"\"]\n[\"13\", \"Michelle Lischinsky\", \"Canada\", \"1:03.22\", \"\"]\n[\"14\", \"Jennifer Fratesi\", \"Canada\", \"1:03.42\", \"\"]\n[\"15\", \"Kelly Stefanyshyn\", \"Canada\", \"1:03.44\", \"\"]\n[\"16\", \"Clementine Stoney\", \"Australia\", \"1:03.52\", \"\"]\n\nQuestion: in the 2002 pan pacific swimming championships women's 100 metre backstroke, how many competitors took at least 1:02.50 to finish?",
+      "expected": [
+        "9"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-679",
+    "table": "csv/204-csv/544.tsv",
+    "lf_table_sha256": "ef9d8c405cd42735e06f6879c0170c9c85b8047eedf45038bc3e8cf18b93336e",
+    "page_title": "2002 Pan Pacific Swimming Championships – Women's 100 metre backstroke",
+    "article_revision": "597941385",
+    "page_id": "42082198"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

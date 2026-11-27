@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2002–03 Edmonton Oilers season\nTable (header first; one JSON array per row):\n[\"Round\", \"#\", \"Player\", \"Nationality\", \"College/Junior/Club Team (League)\"]\n[\"1\", \"15\", \"Jesse Niinimäki\", \"Finland\", \"Ilves (Finland)\"]\n[\"2\", \"31\", \"Jeff Deslauriers\", \"Canada\", \"Chicoutimi Saguenéens (QMJHL)\"]\n[\"2\", \"36\", \"Jarret Stoll\", \"Canada\", \"Kootenay Ice (WHL)\"]\n[\"2\", \"44\", \"Matt Greene\", \"United States\", \"Green Bay Gamblers (USHL)\"]\n[\"3\", \"79\", \"Brock Radunske\", \"Canada\", \"Michigan State Spartans (NCAA)\"]\n[\"4\", \"106\", \"Ivan Koltsov\", \"Russia\", \"Cherepovets (Russia)\"]\n[\"4\", \"111\", \"Jonas Almtorp\", \"Sweden\", \"Modo Hockey (Sweden)\"]\n[\"4\", \"123\", \"Robin Kovář\", \"Czech Republic\", \"HC Vsetin (Czech.)\"]\n[\"5\", \"148\", \"Glenn Fisher\", \"Canada\", \"Fort Saskatchewan Traders (AJHL)\"]\n[\"6\", \"181\", \"Mikko Luoma\", \"Finland\", \"Tappara (Finland)\"]\n[\"7\", \"205\", \"Jean-Francois Dufort\", \"Canada\", \"Cape Breton Screaming Eagles (QMJHL)\"]\n[\"7\", \"211\", \"Patrick Murphy\", \"Canada\", \"Newmarket Hurricanes (OPJHL)\"]\n[\"8\", \"244\", \"Dwight Helminen\", \"United States\", \"Michigan Wolverines (NCAA)\"]\n[\"8\", \"245\", \"Tomáš Micka\", \"Czech Republic\", \"HC Slavia Praha (Czech.)\"]\n[\"9\", \"274\", \"Fredrik Johansson\", \"Sweden\", \"Frolunda (Sweden)\"]\n\nQuestion: what are the number of times finland is listed as the nationality on this chart?",
+      "expected": [
+        "2"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-5611",
+    "table": "csv/203-csv/455.tsv",
+    "lf_table_sha256": "85e6ce603c50ab59282d8779bc660448ffd4e254448aa643461e2d01d50c7350",
+    "page_title": "2002–03 Edmonton Oilers season",
+    "article_revision": "601074369",
+    "page_id": "14625882"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

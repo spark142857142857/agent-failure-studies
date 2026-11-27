@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1971 Monaco Grand Prix\nTable (header first; one JSON array per row):\n[\"Pos\", \"No\", \"Driver\", \"Constructor\", \"Laps\", \"Time/Retired\", \"Grid\", \"Points\"]\n[\"1\", \"11\", \"Jackie Stewart\", \"Tyrrell-Ford\", \"80\", \"1:52:21.3\", \"1\", \"9\"]\n[\"2\", \"17\", \"Ronnie Peterson\", \"March-Ford\", \"80\", \"+ 25.6\", \"6\", \"6\"]\n[\"3\", \"4\", \"Jacky Ickx\", \"Ferrari\", \"80\", \"+ 53.3\", \"2\", \"4\"]\n[\"4\", \"9\", \"Denny Hulme\", \"McLaren-Ford\", \"80\", \"+ 1:06.7\", \"8\", \"3\"]\n[\"5\", \"1\", \"Emerson Fittipaldi\", \"Lotus-Ford\", \"79\", \"+ 1 Lap\", \"17\", \"2\"]\n[\"6\", \"24\", \"Rolf Stommelen\", \"Surtees-Ford\", \"79\", \"+ 1 Lap\", \"16\", \"1\"]\n[\"7\", \"22\", \"John Surtees\", \"Surtees-Ford\", \"79\", \"+ 1 Lap\", \"10\", \"\"]\n[\"8\", \"27\", \"Henri Pescarolo\", \"March-Ford\", \"77\", \"+ 3 Laps\", \"13\", \"\"]\n[\"9\", \"15\", \"Pedro Rodríguez\", \"BRM\", \"76\", \"+ 4 Laps\", \"5\", \"\"]\n[\"10\", \"8\", \"Tim Schenken\", \"Brabham-Ford\", \"76\", \"+ 4 Laps\", \"18\", \"\"]\n[\"Ret\", \"14\", \"Jo Siffert\", \"BRM\", \"58\", \"Oil Pipe\", \"3\", \"\"]\n[\"Ret\", \"21\", \"Jean-Pierre Beltoise\", \"Matra\", \"47\", \"Differential\", \"7\", \"\"]\n[\"Ret\", \"20\", \"Chris Amon\", \"Matra\", \"45\", \"Differential\", \"4\", \"\"]\n[\"Ret\", \"5\", \"Clay Regazzoni\", \"Ferrari\", \"24\", \"Accident\", \"11\", \"\"]\n[\"Ret\", \"10\", \"Peter Gethin\", \"McLaren-Ford\", \"22\", \"Accident\", \"14\", \"\"]\n[\"Ret\", \"2\", \"Reine Wisell\", \"Lotus-Ford\", \"21\", \"Wheel bearing\", \"12\", \"\"]\n[\"Ret\", \"12\", \"François Cevert\", \"Tyrrell-Ford\", \"5\", \"Accident\", \"15\", \"\"]\n[\"Ret\", \"7\", \"Graham Hill\", \"Brabham-Ford\", \"1\", \"Accident\", \"9\", \"\"]\n[\"DNQ\", \"16\", \"Howden Ganley\", \"BRM\", \"\", \"\", \"\", \"\"]\n[\"DNQ\", \"6\", \"Mario Andretti\", \"Ferrari\", \"\", \"\", \"\", \"\"]\n[\"DNQ\", \"19\", \"Nanni Galli*\", \"March-Alfa-Romeo\", \"\", \"\", \"\", \"\"]\n[\"DNQ\", \"18\", \"Alex Soler-Roig\", \"March-Ford\", \"\", \"\", \"\", \"\"]\n[\"DNQ\", \"28\", \"Skip Barber\", \"March-Ford\", \"\", \"\", \"\", \"\"]\n\nQuestion: how many ferraris were in the race?",
+      "expected": [
+        "3"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-3728",
+    "table": "csv/204-csv/953.tsv",
+    "lf_table_sha256": "eac7f39aa8151b89c09810e95a041d07f78e7adc6db8e159ab06a0f267e97dfb",
+    "page_title": "1971 Monaco Grand Prix",
+    "article_revision": "599222217",
+    "page_id": "1122490"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

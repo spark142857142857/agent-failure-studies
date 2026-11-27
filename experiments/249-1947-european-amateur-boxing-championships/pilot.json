@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1947 European Amateur Boxing Championships\nTable (header first; one JSON array per row):\n[\"Rank\", \"Nation\", \"Gold\", \"Silver\", \"Bronze\", \"Total\"]\n[\"1\", \"France\", \"1\", \"3\", \"0\", \"4\"]\n[\"2\", \"England\", \"1\", \"2\", \"1\", \"4\"]\n[\"3\", \"Ireland\", \"1\", \"1\", \"0\", \"2\"]\n[\"–\", \"Sweden\", \"1\", \"1\", \"0\", \"2\"]\n[\"5\", \"Belgium\", \"1\", \"0\", \"2\", \"3\"]\n[\"6\", \"Hungary\", \"1\", \"0\", \"0\", \"1\"]\n[\"–\", \"Netherlands\", \"1\", \"0\", \"0\", \"1\"]\n[\"–\", \"Spain\", \"1\", \"0\", \"0\", \"1\"]\n[\"9\", \"Scotland\", \"0\", \"1\", \"0\", \"1\"]\n[\"10\", \"Czechoslovakia\", \"0\", \"0\", \"2\", \"2\"]\n[\"–\", \"Italy\", \"0\", \"0\", \"2\", \"2\"]\n[\"12\", \"Denmark\", \"0\", \"0\", \"1\", \"1\"]\n\nQuestion: what is the total number of medals given?",
+      "expected": [
+        "24"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-13067",
+    "table": "csv/203-csv/314.tsv",
+    "lf_table_sha256": "d570044999b93ade243bf81654008fd0a3152a9d2fa1080d16d1b6c28765bc01",
+    "page_title": "1947 European Amateur Boxing Championships",
+    "article_revision": "601550787",
+    "page_id": "14129554"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

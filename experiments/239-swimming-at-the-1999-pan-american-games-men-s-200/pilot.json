@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Swimming at the 1999 Pan American Games – Men's 200 metre freestyle\nTable (header first; one JSON array per row):\n[\"Rank\", \"Name\", \"Nationality\", \"Time\"]\n[\"\", \"Gustavo Borges\", \"Brazil\", \"1:49.41\"]\n[\"\", \"Scott Tucker\", \"United States\", \"1:50.99\"]\n[\"\", \"Leonardo Costa\", \"Brazil\", \"1:51.29\"]\n[\"\", \"Mark Johnston\", \"Canada\", \"1:51.29\"]\n[\"5\", \"Nate Boyle\", \"United States\", \"1:52.83\"]\n[\"6\", \"Yannick Lupien\", \"Canada\", \"1:52.92\"]\n[\"7\", \"Joshua Ilika\", \"Mexico\", \"1:53.73\"]\n[\"8\", \"Javier Díaz\", \"Mexico\", \"1:54.01\"]\n\nQuestion: who finished before nate boyle for the united states?",
+      "expected": [
+        "Mark Johnston"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-9345",
+    "table": "csv/204-csv/433.tsv",
+    "lf_table_sha256": "e20f1bf9e41c6d9b87b1027808c0be3bc9a2fdf7f4b20efba493dfa4a33e93b8",
+    "page_title": "Swimming at the 1999 Pan American Games – Men's 200 metre freestyle",
+    "article_revision": "600673328",
+    "page_id": "41014577"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

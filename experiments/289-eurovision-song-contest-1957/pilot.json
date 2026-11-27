@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Eurovision Song Contest 1957\nTable (header first; one JSON array per row):\n[\"Draw\", \"Country\", \"Language\", \"Artist\", \"Song\", \"English translation\", \"Place\", \"Points\"]\n[\"01\", \"Belgium\", \"Dutch\", \"Bobbejaan Schoepen\", \"\\\"Straatdeuntje\\\"\", \"Street tune\", \"8\", \"5\"]\n[\"02\", \"Luxembourg\", \"French\", \"Danièle Dupré\", \"\\\"Amours mortes (tant de peine)\\\"\", \"Dead love (so much sorrow)\", \"4\", \"8\"]\n[\"03\", \"United Kingdom\", \"English\", \"Patricia Bredin\", \"\\\"All\\\"\", \"-\", \"7\", \"6\"]\n[\"04\", \"Italy\", \"Italian\", \"Nunzio Gallo\", \"\\\"Corde della mia chitarra\\\"\", \"Strings of my guitar\", \"6\", \"7\"]\n[\"05\", \"Austria\", \"German\", \"Bob Martin\", \"\\\"Wohin, kleines Pony?\\\"\", \"Where to, little pony?\", \"10\", \"3\"]\n[\"06\", \"Netherlands\", \"Dutch\", \"Corry Brokken\", \"\\\"Net als toen\\\"\", \"Just like then\", \"1\", \"31\"]\n[\"07\", \"Germany\", \"German\", \"Margot Hielscher\", \"\\\"Telefon, Telefon\\\"\", \"Telephone, telephone\", \"4\", \"8\"]\n[\"08\", \"France\", \"French\", \"Paule Desjardins\", \"\\\"La belle amour\\\"\", \"Beautiful love\", \"2\", \"17\"]\n[\"09\", \"Denmark\", \"Danish\", \"Birthe Wilke & Gustav Winckler\", \"\\\"Skibet skal sejle i nat\\\"\", \"The ship will sail tonight\", \"3\", \"10\"]\n[\"10\", \"Switzerland\", \"French\", \"Lys Assia\", \"\\\"L'enfant que j'étais\\\"\", \"The child I was\", \"8\", \"5\"]\n\nQuestion: did paule desjardins speak german or french?",
+      "expected": [
+        "French"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-4946",
+    "table": "csv/203-csv/252.tsv",
+    "lf_table_sha256": "e273bb7b045017d2cfa1f2e43adaf7e8f97567874261d74ac707d3484564a0c2",
+    "page_title": "Eurovision Song Contest 1957",
+    "article_revision": "582226384",
+    "page_id": "68325"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

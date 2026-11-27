@@ -1,0 +1,30 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2005 Baltimore Ravens season\nTable (header first; one JSON array per row):\n[\"Week\", \"Date\", \"Opponent\", \"Result\", \"Record\", \"Attendance\"]\n[\"1\", \"September 11, 2005\", \"Indianapolis Colts\", \"L 24–7\", \"0–1–0\", \"70,501\"]\n[\"2\", \"September 18, 2005\", \"at Tennessee Titans\", \"L 25–10\", \"0–2–0\", \"69,149\"]\n[\"3\", \"Bye\", \"Bye\", \"Bye\", \"Bye\", \"Bye\"]\n[\"4\", \"October 2, 2005\", \"New York Jets\", \"W 13–3\", \"1–2–0\", \"70,479\"]\n[\"5\", \"October 9, 2005\", \"at Detroit Lions\", \"L 35–17\", \"1–3–0\", \"61,201\"]\n[\"6\", \"October 16, 2005\", \"Cleveland Browns\", \"W 16–3\", \"2–3–0\", \"70,196\"]\n[\"7\", \"October 23, 2005\", \"at Chicago Bears\", \"L 10–6\", \"2–4–0\", \"62,102\"]\n[\"8\", \"October 31, 2005\", \"at Pittsburgh Steelers\", \"L 20–19\", \"2–5–0\", \"64,178\"]\n[\"9\", \"November 6, 2005\", \"Cincinnati Bengals\", \"L 21–9\", \"2–6–0\", \"70,540\"]\n[\"10\", \"November 13, 2005\", \"at Jacksonville Jaguars\", \"L 30–3\", \"2–7–0\", \"66,107\"]\n[\"11\", \"November 20, 2005\", \"Pittsburgh Steelers\", \"W 16–13 OT\", \"3–7–0\", \"70,601\"]\n[\"12\", \"November 27, 2005\", \"at Cincinnati Bengals\", \"L 42–29\", \"3–8–0\", \"65,680\"]\n[\"13\", \"December 4, 2005\", \"Houston Texans\", \"W 16–15\", \"4–8–0\", \"69,909\"]\n[\"14\", \"December 11, 2005\", \"at Denver Broncos\", \"L 12–10\", \"4–9–0\", \"75,651\"]\n[\"15\", \"December 19, 2005\", \"Green Bay Packers\", \"W 48–3\", \"5–9–0\", \"70,604\"]\n[\"16\", \"December 25, 2005\", \"Minnesota Vikings\", \"W 30–23\", \"6–9–0\", \"70,246\"]\n[\"17\", \"January 1, 2006\", \"at Cleveland Browns\", \"L 20–16\", \"6–10–0\", \"69,871\"]\n\nQuestion: which teams were played before the bye week?",
+      "expected": [
+        "Indianapolis Colts",
+        "Tennessee Titans"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-6575",
+    "table": "csv/204-csv/918.tsv",
+    "lf_table_sha256": "62a6384970c98b84e4f3a220a0dfc4e04d38873423a3db1e24c831d7ed8521db",
+    "page_title": "2005 Baltimore Ravens season",
+    "article_revision": "469572831",
+    "page_id": "18695137"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

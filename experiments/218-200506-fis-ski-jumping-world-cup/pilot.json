@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2005–06 FIS Ski Jumping World Cup\nTable (header first; one JSON array per row):\n[\"Rank\", \"Name\", \"Nationality\", \"1st (m)\", \"2nd (m)\", \"Points\"]\n[\"1\", \"Matti Hautamäki\", \"FIN\", \"132.0\", \"131.5\", \"274.3\"]\n[\"2\", \"Tami Kiuru\", \"FIN\", \"128.5\", \"130.5\", \"264.7\"]\n[\"3\", \"Janne Ahonen\", \"FIN\", \"127.0\", \"130.5\", \"264.0\"]\n[\"4\", \"Adam Małysz\", \"POL\", \"127.0\", \"130.5\", \"261.5\"]\n[\"5\", \"Andreas Kofler\", \"AUT\", \"126.5\", \"132.0\", \"261.3\"]\n[\"11\", \"Jakub Janda\", \"CZE\", \"123.5\", \"128.5\", \"252.6\"]\n\nQuestion: which skier had the least points overall?",
+      "expected": [
+        "Jakub Janda"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-1416",
+    "table": "csv/203-csv/503.tsv",
+    "lf_table_sha256": "720cfc11017b087e54418bf3ad5e38a2b01aa6627964609a2607e65e89edc14f",
+    "page_title": "2005–06 FIS Ski Jumping World Cup",
+    "article_revision": "551311260",
+    "page_id": "8128304"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

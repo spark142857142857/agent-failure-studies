@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2010–11 UAB Blazers men's basketball team\nTable (header first; one JSON array per row):\n[\"#\", \"Name\", \"Height\", \"Weight (lbs.)\", \"Position\", \"Class\", \"Hometown\", \"Previous Team(s)\"]\n[\"1\", \"Aaron Johnson\", \"5'8\\\"\", \"185\", \"G\", \"Sr.\", \"Chicago, IL, U.S.\", \"Hubbard HS\"]\n[\"3\", \"Anthony Criswell\", \"6'9\\\"\", \"230\", \"F\", \"Fr.\", \"Oklahoma City, OK, U.S.\", \"Douglass High School\"]\n[\"4\", \"Jamarr Sanders\", \"6'4\\\"\", \"210\", \"G\", \"Sr.\", \"Montgomery, AL, U.S.\", \"Jeff Davis High School\\nNW Florida CC\"]\n[\"5\", \"Robert Williams\", \"6'4\\\"\", \"210\", \"G\", \"Fr.\", \"Greenville, MS, U.S.\", \"Weston High School\"]\n[\"10\", \"Karl Moton\", \"5'11\\\"\", \"195\", \"G\", \"So.\", \"Stone Mountain, GA, U.S.\", \"Chamblee HS\"]\n[\"21\", \"Beas Hamga\", \"6'11\\\"\", \"230\", \"C\", \"Jr.\", \"Douala, Cameroon\", \"Weatherford (Texas) CC\"]\n[\"22\", \"Cameron Moore\", \"6'10\\\"\", \"230\", \"F\", \"Jr.\", \"San Antonio, TX, U.S.\", \"Roosevelt HS\"]\n[\"23\", \"Dexter Fields\", \"6'2\\\"\", \"205\", \"G\", \"So.\", \"Orlando, FL, U.S.\", \"Olympia HS\"]\n[\"24\", \"Preston Purifoy\", \"6'5\\\"\", \"215\", \"G\", \"Fr.\", \"Conway, AR, U.S.\", \"Conway High School\"]\n[\"32\", \"Ovie Soko\", \"6'8\\\"\", \"210\", \"F\", \"So.\", \"London, England, U.K.\", \"Bethel HS\"]\n[\"2\", \"Mike Jones\", \"6'1\\\"\", \"185\", \"G\", \"Sr.\", \"Nashville, TN, U.S.\", \"Hunters Lane High School\"]\n[\"25\", \"Quincy Taylor\", \"6'0\\\"\", \"185\", \"G\", \"Fr.\", \"Wichita, KS, U.S.\", \"Wichita Collegiate High School\"]\n[\"44\", \"Jordan Swing\", \"6'6\\\"\", \"200\", \"F\", \"So.\", \"Birmingham, AL, U.S.\", \"Western Kentucky University\"]\n\nQuestion: who is the tallest player on the team?",
+      "expected": [
+        "Beas Hamga"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-8932",
+    "table": "csv/204-csv/534.tsv",
+    "lf_table_sha256": "1b7036514dd33255e6e657be1d591266dba33041c7317ef26f9ea5ab34fc78b9",
+    "page_title": "2010–11 UAB Blazers men's basketball team",
+    "article_revision": "569753630",
+    "page_id": "30527365"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Genesee County B League\nTable (header first; one JSON array per row):\n[\"High School\", \"Join\\nYear\", \"From\", \"Left\", \"league left to\"]\n[\"Ainsworth\", \"1954\", \"\", \"1961\", \"Big Nine Conference\"]\n[\"Atherton\", \"1960\", \"\", \"1976\", \"Mid-Eastern Eight Conference\"]\n[\"Beecher\", \"1950\", \"\", \"1960\", \"Big Nine Conference\"]\n[\"Bendle\", \"1950\", \"\", \"1975\", \"Mid-Eastern Eight Conference\"]\n[\"Bentley\", \"1960\", \"\", \"1978\", \"Genesee Eight\"]\n[\"Brandon\", \"1977\", \"\", \"1978\", \"Five County 5 League\"]\n[\"Clio\", \"1950\", \"\", \"1960\", \"Big Nine Conference\"]\n[\"Davison\", \"1950\", \"\", \"1960\", \"Big Nine Conference\"]\n[\"Durand\", \"1964\", \"\", \"1978\", \"Flint Metro League\"]\n[\"Fenton\", \"1940\", \"\", \"1968\", \"Flint Metro League\"]\n[\"Flushing\", \"1950\", \"\", \"1960\", \"Big Nine Conference\"]\n[\"Grand Blanc\", \"1950\", \"\", \"1960\", \"Big Nine Conference\"]\n[\"Hartland\", \"1976\", \"\", \"1978\", \"Five County 5\"]\n[\"Kearsley\", \"1950\", \"\", \"1960\", \"Big Nine Conference\"]\n[\"Lake Fenton\", \"1976\", \"\", \"1978\", \"Genesee Eight\"]\n[\"LakeVille\", \"1956\\n2nd: 1964\", \"\", \"1962\\n2nd: 1976\", \"Independent\\n2nd: Flint Metro League\"]\n[\"Linden\", \"1974\", \"\", \"1978\", \"Genesee Eight\"]\n[\"Mt. Morris\", \"1950\", \"\", \"1960\", \"Big Nine Conference\"]\n[\"Swartz Creek\", \"1960\", \"County C League\", \"1968\", \"Flint Metro League\"]\n\nQuestion: which high school left the same year as fenton high school?",
+      "expected": [
+        "Swartz Creek"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-4839",
+    "table": "csv/203-csv/591.tsv",
+    "lf_table_sha256": "3043542c1e2cd942c42abfe83cc297cb0ba999a1bca3de6a4f2ea59f46577963",
+    "page_title": "Genesee County B League",
+    "article_revision": "456061996",
+    "page_id": "19962040"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

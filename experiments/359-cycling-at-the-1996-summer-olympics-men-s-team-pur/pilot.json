@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Cycling at the 1996 Summer Olympics – Men's team pursuit\nTable (header first; one JSON array per row):\n[\"Rank\", \"Team\", \"Names\", \"Time\", \"Qualification\"]\n[\"1\", \"France\", \"Christophe Capelle\\nPhilippe Ermenault\\nJean-Michel Monin\\nFrancis Moreau\", \"4:09.570\", \"q\"]\n[\"2\", \"Italy\", \"Adler Capelli\\nMauro Trentini\\nAndrea Collinelli\\nCristiano Citton\", \"4:09.695\", \"q\"]\n[\"3\", \"Australia\", \"Bradley McGee\\nStuart O'Grady\\nTimothy O'Shannessey Dean Woods\", \"4:09.750\", \"q\"]\n[\"4\", \"Ukraine\", \"Bohdan Bondaryev\\nOleksandr Fedenko\\nAndriy Yatsenko\\nAlexander Simonenko\", \"4:11.545\", \"q\"]\n[\"5\", \"Russia\", \"Eduard Gritsun\\nNikolay Kuznetsov\\nAleksey Markov\\nAnton Chantyr\", \"4:11.665\", \"q\"]\n[\"6\", \"United States\", \"Dirk Copeland\\nMariano Friedick\\nAdam Laurent\\nMichael McCarthy\", \"4:11.950\", \"q\"]\n[\"7\", \"Spain\", \"Juan Martinez\\nJuan Llaneras\\nSantos Gonzalez\\nAdolfo Alperi\", \"4:12.780\", \"q\"]\n[\"8\", \"New Zealand\", \"Gregory Henderson\\nBrendon Cameron\\nTimothy Carswell\\nJulian Dean\", \"4:15.140\", \"q\"]\n[\"9\", \"Germany\", \"Robert Bartko\\nGuido Fulst\\nDanilo Hondo\\nHeiko Szonn\", \"4:15.140\", \"\"]\n[\"10\", \"Great Britain\", \"Robert Hayes\\nMatthew Illingsworth\\nBryan Steel\\nChris Newton\", \"4:16.510\", \"\"]\n[\"11\", \"Lithuania\", \"Arturas Kasputis\\nRemigijus Lupeikis\\nMindaugus Umaris\\nArturas Trumpauskas\", \"4:16.050\", \"\"]\n[\"12\", \"Netherlands\", \"Jarich Bakker\\nRobertus Michie Slippens\\nRichard Rozendaal\\nPeter Schep\", \"4:16.175\", \"\"]\n[\"13\", \"Denmark\", \"Frederik Bertelsen\\nJimmi Madsen\\nMichael Nielsen\\nJacob Piil\", \"4:16.175\", \"\"]\n[\"14\", \"Argentina\", \"Walter Perez\\nEdgardo Simon\\nGonzalo Garcia\\nGabriel Curuchet\", \"4:20.840\", \"\"]\n[\"15\", \"South Korea\", \"Dae-Hong Chun\\nYoung Chung\\nJong-Mo Kim\\nYounk-Sik Noh\", \"4:25.215\", \"\"]\n[\"16\", \"Chile\", \"Jose Medina\\nLuis Sepulveda\\nMarco Arriagada\\nMarcelo Arriagada\", \"4:25.960\", \"\"]\n[\"17\", \"Colombia\", \"John Garcia\\nMarlon Perez\\nYovani Lopez\\nJos Velasquez de la Cuesta\", \"4:26.400\", \"\"]\n\nQuestion: how many teams had at least five players?",
+      "expected": [
+        "1"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-9927",
+    "table": "csv/204-csv/735.tsv",
+    "lf_table_sha256": "34e89223355c3eb800c14fe2c94857a4d57be6bab23f1b94fb54a55e23736172",
+    "page_title": "Cycling at the 1996 Summer Olympics – Men's team pursuit",
+    "article_revision": "592542888",
+    "page_id": "41291848"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

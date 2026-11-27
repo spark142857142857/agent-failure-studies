@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Athletics at the 2002 Asian Games\nTable (header first; one JSON array per row):\n[\"Rank\", \"Nation\", \"Gold\", \"Silver\", \"Bronze\", \"Total\"]\n[\"1\", \"China (CHN)\", \"14\", \"14\", \"13\", \"41\"]\n[\"2\", \"India (IND)\", \"7\", \"6\", \"4\", \"17\"]\n[\"3\", \"Saudi Arabia (KSA)\", \"7\", \"1\", \"0\", \"8\"]\n[\"4\", \"Kazakhstan (KAZ)\", \"3\", \"4\", \"5\", \"12\"]\n[\"5\", \"South Korea (KOR)\", \"3\", \"2\", \"1\", \"6\"]\n[\"6\", \"Japan (JPN)\", \"2\", \"13\", \"8\", \"23\"]\n[\"7\", \"Bahrain (BRN)\", \"2\", \"1\", \"1\", \"4\"]\n[\"8\", \"Sri Lanka (SRI)\", \"2\", \"0\", \"2\", \"4\"]\n[\"9\", \"Qatar (QAT)\", \"1\", \"4\", \"3\", \"8\"]\n[\"10\", \"Thailand (THA)\", \"1\", \"1\", \"2\", \"4\"]\n[\"11\", \"Kyrgyzstan (KGZ)\", \"1\", \"1\", \"0\", \"2\"]\n[\"12\", \"Kuwait (KUW)\", \"1\", \"0\", \"0\", \"1\"]\n[\"12\", \"North Korea (PRK)\", \"1\", \"0\", \"0\", \"1\"]\n[\"14\", \"Uzbekistan (UZB)\", \"0\", \"1\", \"3\", \"4\"]\n[\"15\", \"Iran (IRI)\", \"0\", \"1\", \"0\", \"1\"]\n[\"Total\", \"Total\", \"45\", \"49\", \"42\", \"136\"]\n\nQuestion: which country won the most silver medals?",
+      "expected": [
+        "China"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2387",
+    "table": "csv/204-csv/347.tsv",
+    "lf_table_sha256": "3b2f57f2ef8d42f45ee87fc24641287590e697b0c1611352bdf72530f3919ac3",
+    "page_title": "Athletics at the 2002 Asian Games",
+    "article_revision": "589132864",
+    "page_id": "9423147"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

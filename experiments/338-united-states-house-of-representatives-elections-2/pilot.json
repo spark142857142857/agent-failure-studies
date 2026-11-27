@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: United States House of Representatives elections, 2002\nTable (header first; one JSON array per row):\n[\"District\", \"Incumbent\", \"Party\", \"First\\nelected\", \"Result\", \"Candidates\"]\n[\"Maryland 1\", \"Wayne Gilchrest\", \"Republican\", \"1990\", \"Re-elected\", \"Wayne Gilchrest (R) 76.67%\\nAnn Tamlyn (D) 23.16%\"]\n[\"Maryland 2\", \"Robert Ehrlich\", \"Republican\", \"1994\", \"Retired to run for Governor\\nDemocratic gain\", \"Dutch Ruppersberger (D) 54.16%\\nHelen Bentley (R) 45.57%\"]\n[\"Maryland 3\", \"Ben Cardin\", \"Democratic\", \"1986\", \"Re-elected\", \"Ben Cardin (D) 65.72%\\nScott Conwell (R) 34.18%\"]\n[\"Maryland 4\", \"Albert Wynn\", \"Democratic\", \"1992\", \"Re-elected\", \"Albert Wynn (D) 78.57%\\nJohn Kimble (R) 20.82%\"]\n[\"Maryland 5\", \"Steny Hoyer\", \"Democratic\", \"1981\", \"Re-elected\", \"Steny Hoyer (D) 69.27%\\nJoseph Crawford (R) 30.52%\"]\n[\"Maryland 6\", \"Roscoe Bartlett\", \"Republican\", \"1992\", \"Re-elected\", \"Roscoe Bartlett (R) 66.11%\\nDonald DeArmon (D) 33.80%\"]\n[\"Maryland 7\", \"Elijah Cummings\", \"Democratic\", \"1996\", \"Re-elected\", \"Elijah Cummings (D) 73.53%\\nJoseph Ward (R) 26.38%\"]\n[\"Maryland 8\", \"Connie Morella\", \"Republican\", \"1986\", \"Lost re-election\\nDemocratic gain\", \"Chris Van Hollen (D) 51.71%\\nConnie Morella (R) 47.49%\\nStephen Bassett (UN) 0.73%\"]\n\nQuestion: who was the first candidate to be re-elected?",
+      "expected": [
+        "Steny Hoyer"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-1445",
+    "table": "csv/203-csv/423.tsv",
+    "lf_table_sha256": "0cda8aab8556546ab3be07c8cc0439c6fd44a177515abe5039182c595b4e650c",
+    "page_title": "United States House of Representatives elections, 2002",
+    "article_revision": "600675449",
+    "page_id": "1341395"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

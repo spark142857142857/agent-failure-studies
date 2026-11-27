@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2010 Formula BMW Europe season\nTable (header first; one JSON array per row):\n[\"Team\", \"No\", \"Driver\", \"Class\", \"Rounds\"]\n[\"Josef Kaufmann Racing\", \"4\", \"Robin Frijns\", \"\", \"All\"]\n[\"Josef Kaufmann Racing\", \"5\", \"Hannes van Asseldonk\", \"R\", \"All\"]\n[\"Josef Kaufmann Racing\", \"6\", \"Petri Suvanto\", \"R\", \"All\"]\n[\"Mücke Motorsport\", \"7\", \"Maciej Bernacik\", \"R\", \"All\"]\n[\"Mücke Motorsport\", \"8\", \"Timmy Hansen\", \"\", \"All\"]\n[\"EuroInternational\", \"11\", \"Daniil Kvyat\", \"R\", \"All\"]\n[\"EuroInternational\", \"12\", \"Carlos Sainz, Jr.\", \"R\", \"All\"]\n[\"EuroInternational\", \"14\", \"Michael Lewis\", \"\", \"All\"]\n[\"DAMS\", \"15\", \"Javier Tarancón\", \"\", \"All\"]\n[\"DAMS\", \"16\", \"Dustin Sofyan\", \"\", \"5\"]\n[\"DAMS\", \"16\", \"Luciano Bacheta\", \"\", \"7–8\"]\n[\"DAMS\", \"17\", \"Fahmi Ilyas\", \"\", \"1–6\"]\n[\"DAMS\", \"17\", \"Dustin Sofyan\", \"\", \"8\"]\n[\"Eifelland Racing\", \"18\", \"Facundo Regalia\", \"\", \"All\"]\n[\"Eifelland Racing\", \"19\", \"Côme Ledogar\", \"\", \"All\"]\n[\"Eifelland Racing\", \"20\", \"Marc Coleselli\", \"R\", \"All\"]\n[\"Fortec Motorsport\", \"24\", \"Jack Harvey\", \"\", \"All\"]\n[\"Fortec Motorsport\", \"25\", \"George Katsinis\", \"\", \"All\"]\n[\"Fortec Motorsport\", \"26\", \"Christof von Grünigen\", \"\", \"All\"]\n\nQuestion: what are the number of times r appears under the class column?",
+      "expected": [
+        "6"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2486",
+    "table": "csv/204-csv/305.tsv",
+    "lf_table_sha256": "adf4c35d12b5eaf330c44f3af55735dd60b4205bf4c7dc1527ebe3e1903de6cc",
+    "page_title": "2010 Formula BMW Europe season",
+    "article_revision": "562235447",
+    "page_id": "24779173"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

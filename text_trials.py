@@ -28,6 +28,14 @@ def save(path, data):
 
 
 def grade(response, answer, kind):
+    if kind == "reference-values":
+        def normalize(value):
+            value = " ".join(value.split()).casefold()
+            if re.fullmatch(r"[+-]?\d{1,3}(,\d{3})+(\.\d+)?", value):
+                value = value.replace(",", "")
+            return value
+        return {"published_values": Counter(normalize(v) for v in response.strip().splitlines())
+                == Counter(normalize(v) for v in answer)}
     if kind in READERS:
         return compare_file(response, answer, kind)
     if kind == "ranges":

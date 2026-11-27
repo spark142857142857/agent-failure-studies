@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: The Games (UK TV series)\nTable (header first; one JSON array per row):\n[\"Discipline\", \"Amanda\", \"Bernie\", \"Javine H\", \"Julia\", \"Michelle\"]\n[\"Whitewater kayak\", \"0\", \"2\", \"4\", \"3\", \"6\"]\n[\"Hurdles\", \"3\", \"1\", \"6\", \"5\", \"3\"]\n[\"Cycling\", \"4\", \"2\", \"4\", \"6\", \"0\"]\n[\"Gym floor\", \"0\", \"3\", \"6\", \"5\", \"2\"]\n[\"Swimming\", \"4\", \"3\", \"6\", \"5\", \"0\"]\n[\"Curling\", \"0\", \"2\", \"4\", \"3\", \"5\"]\n[\"Archery\", \"4\", \"0\", \"5\", \"2\", \"3\"]\n[\"Hammer\", \"2\", \"3\", \"5\", \"4\", \"2\"]\n[\"100m sprint\", \"2\", \"0\", \"5\", \"3\", \"4\"]\n[\"Total\", \"19\", \"16\", \"45\", \"36\", \"25\"]\n\nQuestion: who had her best score in cycling?",
+      "expected": [
+        "Julia"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-14038",
+    "table": "csv/204-csv/345.tsv",
+    "lf_table_sha256": "eeee3f25f8c63f1bd063fc7b0a7b78fbde44398240a0a70572658ab0e9f8b391",
+    "page_title": "The Games (UK TV series)",
+    "article_revision": "593528847",
+    "page_id": "1402013"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

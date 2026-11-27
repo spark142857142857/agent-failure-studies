@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of U.S. cities with significant Korean-American populations\nTable (header first; one JSON array per row):\n[\"Rank\", \"City\", \"County\", \"State\", \"Percentage\"]\n[\"1\", \"Palisades Park\", \"Bergen County\", \"New Jersey\", \"36.38% (52% in 2010)\"]\n[\"2\", \"Cerritos\", \"Los Angeles County\", \"California\", \"17.69%\"]\n[\"3\", \"La Palma\", \"Orange County\", \"California\", \"17.43%\"]\n[\"4\", \"Leonia\", \"Bergen County\", \"New Jersey\", \"17.24%\"]\n[\"5\", \"Fort Lee\", \"Bergen County\", \"New Jersey\", \"17.18%\"]\n[\"6\", \"Ridgefield\", \"Bergen County\", \"New Jersey\", \"14.31%\"]\n[\"7\", \"Closter\", \"Bergen County\", \"New Jersey\", \"12.75%\"]\n[\"8\", \"Norwood\", \"Bergen County\", \"New Jersey\", \"12.69%\"]\n[\"9\", \"Edgewater\", \"Bergen County\", \"New Jersey\", \"11.83%\"]\n[\"10\", \"Englewood Cliffs\", \"Bergen County\", \"New Jersey\", \"11.76%\"]\n\nQuestion: name a city that does not have at least 12% of the population being korean-american",
+      "expected": [
+        "Edgewater"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-8513",
+    "table": "csv/204-csv/190.tsv",
+    "lf_table_sha256": "c89c123e8171b8948fbc989ad5590adc308b6fb0c4d354c93488b6fb19790df5",
+    "page_title": "List of U.S. cities with significant Korean-American populations",
+    "article_revision": "594735214",
+    "page_id": "31771531"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

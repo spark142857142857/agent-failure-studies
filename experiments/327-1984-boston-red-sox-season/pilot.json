@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1984 Boston Red Sox season\nTable (header first; one JSON array per row):\n[\"Team\", \"Wins\", \"Losses\", \"Win %\", \"GB\"]\n[\"Detroit Tigers\", \"104\", \"58\", \".642\", \"0\"]\n[\"Toronto Blue Jays\", \"89\", \"73\", \".549\", \"15.0\"]\n[\"New York Yankees\", \"87\", \"75\", \".537\", \"17.0\"]\n[\"Boston Red Sox\", \"86\", \"76\", \".531\", \"18.0\"]\n[\"Baltimore Orioles\", \"85\", \"77\", \".525\", \"19.0\"]\n[\"Cleveland Indians\", \"75\", \"87\", \".463\", \"29.0\"]\n[\"Milwaukee Brewers\", \"67\", \"94\", \".416\", \"36.5\"]\n\nQuestion: which team came in first?",
+      "expected": [
+        "Detroit Tigers"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-10192",
+    "table": "csv/204-csv/905.tsv",
+    "lf_table_sha256": "bf130fced3d4e0072537057c33fd1e93a0193e54564e38b9e3689a8ab563312d",
+    "page_title": "1984 Boston Red Sox season",
+    "article_revision": "586800591",
+    "page_id": "12202677"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

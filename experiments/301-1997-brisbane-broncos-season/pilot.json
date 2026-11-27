@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1997 Brisbane Broncos season\nTable (header first; one JSON array per row):\n[\"Round\", \"Opponent\", \"Result\", \"Bro.\", \"Opp.\", \"Date\", \"Venue\", \"Crowd\", \"Position\"]\n[\"1\", \"Auckland Warriors\", \"Win\", \"14\", \"2\", \"1 Mar\", \"ANZ Stadium\", \"42,361\", \"2/10\"]\n[\"2\", \"Adelaide Rams\", \"Win\", \"28\", \"12\", \"9 Mar\", \"ANZ Stadium\", \"16,279\", \"1/10\"]\n[\"3\", \"Perth Reds\", \"Win\", \"26\", \"16\", \"16 Mar\", \"WACA Ground\", \"11,109\", \"2/10\"]\n[\"4\", \"Canberra Raiders\", \"Win\", \"24\", \"8\", \"24 Mar\", \"ANZ Stadium\", \"26,103\", \"2/10\"]\n[\"5\", \"Cronulla Sharks\", \"Win\", \"14\", \"12\", \"31 Mar\", \"ANZ Stadium\", \"17,294\", \"1/10\"]\n[\"6\", \"North Queensland Cowboys\", \"Win\", \"42\", \"16\", \"5 Apr\", \"Stockland Stadium\", \"30,122\", \"1/10\"]\n[\"7\", \"Adelaide Rams\", \"Win\", \"20\", \"10\", \"13 Apr\", \"Adelaide Oval\", \"17,633\", \"1/10\"]\n[\"8\", \"Penrith Panthers\", \"Loss\", \"26\", \"27\", \"21 Apr\", \"Penrith Football Stadium\", \"12,648\", \"1/10\"]\n[\"9\", \"Canterbury Bulldogs\", \"Win\", \"34\", \"16\", \"28 Apr\", \"ANZ Stadium\", \"17,921\", \"1/10\"]\n[\"10\", \"Auckland Warriors\", \"Win\", \"34\", \"18\", \"4 May\", \"Mt Smart Stadium\", \"16,471\", \"1/10\"]\n[\"11\", \"North Queensland Cowboys\", \"Draw\", \"20\", \"20\", \"25 May\", \"ANZ Stadium\", \"14,167\", \"1/10\"]\n[\"12\", \"Hunter Mariners\", \"Loss\", \"6\", \"24\", \"30 May\", \"Topper Stadium\", \"7,124\", \"1/10\"]\n[\"13\", \"Cronulla Sharks\", \"Loss\", \"4\", \"32\", \"30 Jun\", \"Endeavour Field\", \"12,240\", \"1/10\"]\n[\"14\", \"Perth Reds\", \"Win\", \"50\", \"14\", \"6 Jul\", \"ANZ Stadium\", \"11,806\", \"1/10\"]\n[\"15\", \"Canberra Raiders\", \"Win\", \"19\", \"4\", \"14 Jul\", \"Bruce Stadium\", \"13,067\", \"1/10\"]\n[\"16\", \"Penrith Panthers\", \"Win\", \"54\", \"12\", \"10 Aug\", \"ANZ Stadium\", \"13,921\", \"1/10\"]\n[\"17\", \"Hunter Mariners\", \"Win\", \"34\", \"16\", \"18 Aug\", \"ANZ Stadium\", \"13,830\", \"1/10\"]\n[\"18\", \"Canterbury Bulldogs\", \"Win\", \"32\", \"24\", \"25 Aug\", \"Belmore Oval\", \"9,781\", \"1/10\"]\n[\"Semi Final\", \"Cronulla Sharks\", \"Win\", \"34\", \"2\", \"6 Sep\", \"Stockland Stadium\", \"26,256\", \"\"]\n[\"GRAND FINAL\", \"Cronulla Sharks\", \"Win\", \"26\", \"8\", \"20 Sep\", \"ANZ Stadium\", \"58,912\", \"\"]\n\nQuestion: at least how many wins did they have?",
+      "expected": [
+        "16"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-10509",
+    "table": "csv/203-csv/371.tsv",
+    "lf_table_sha256": "09fcbf9fdd610681ab021252e4a833aded3b55a53563dd658c74ac8a0807eb10",
+    "page_title": "1997 Brisbane Broncos season",
+    "article_revision": "594569678",
+    "page_id": "7232353"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

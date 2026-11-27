@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2003 Asian Athletics Championships – Women's triple jump\nTable (header first; one JSON array per row):\n[\"Rank\", \"Name\", \"Nationality\", \"Result\", \"Notes\"]\n[\"\", \"Huang Qiuyan\", \"China\", \"14.39\", \"SB\"]\n[\"\", \"Anastasiya Juravleva\", \"Uzbekistan\", \"14.21\", \"=SB\"]\n[\"\", \"Zhang Hao\", \"China\", \"13.63\", \"\"]\n[\"4\", \"Wacharee Ritthiwat\", \"Thailand\", \"13.54\", \"SB\"]\n[\"5\", \"Tatyana Bocharova\", \"Kazakhstan\", \"13.50\", \"\"]\n[\"6\", \"Wang Kuo-Huei\", \"Chinese Taipei\", \"13.25\", \"SB\"]\n[\"7\", \"Fumiyo Yoshida\", \"Japan\", \"13.09\", \"\"]\n[\"8\", \"Ngew Sin Mei\", \"Malaysia\", \"12.93\", \"\"]\n[\"9\", \"Manisha Dey\", \"India\", \"12.83\", \"\"]\n[\"10\", \"Thitima Muangjan\", \"Thailand\", \"12.79\", \"\"]\n[\"11\", \"Phan Thi Thu Lan\", \"Vietnam\", \"12.75\", \"\"]\n[\"12\", \"Lo Yu-Hsin\", \"Chinese Taipei\", \"12.69\", \"\"]\n[\"\", \"Elena Bobrovskaya\", \"Kyrgyzstan\", \"DNS\", \"\"]\n\nQuestion: how many athletes were from china?",
+      "expected": [
+        "2"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-7692",
+    "table": "csv/204-csv/910.tsv",
+    "lf_table_sha256": "c296041a99311a9fa940f982da44652370afc7423ae802174e4aaaf03dc47c5d",
+    "page_title": "2003 Asian Athletics Championships – Women's triple jump",
+    "article_revision": "599116347",
+    "page_id": "40740638"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

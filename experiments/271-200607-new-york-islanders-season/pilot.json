@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2006–07 New York Islanders season\nTable (header first; one JSON array per row):\n[\"Round\", \"#\", \"Player\", \"Position\", \"Nationality\", \"College/Junior/Club Team (League)\"]\n[\"1\", \"7\", \"Kyle Okposo\", \"Right Wing\", \"United States\", \"Des Moines Buccaneers (USHL)\"]\n[\"2\", \"60\", \"Jesse Joensuu\", \"Wing\", \"Finland\", \"Ässät (SM-liiga)\"]\n[\"3\", \"70\", \"Robin Figren\", \"Wing\", \"Sweden\", \"Frölunda HC (Elitserien)\"]\n[\"4\", \"100\", \"Rhett Rakhshani\", \"Right Wing\", \"United States\", \"University of Denver(NCAA) /US National Team Development Program (USHL)\"]\n[\"4\", \"108\", \"Jase Weslosky\", \"Goalie\", \"Canada\", \"Sherwood Park Crusaders (AJHL)\"]\n[\"4\", \"115\", \"Tomas Marcinko\", \"Center\", \"Slovakia\", \"HC Košice (Slovak Extraliga)\"]\n[\"4\", \"119\", \"Doug Rogers\", \"Center\", \"United States\", \"Saint Sebastian's School (Independent School League)\"]\n[\"5\", \"141\", \"Kim Johansson\", \"Wing\", \"Sweden\", \"Malmö Jr.\"]\n[\"6\", \"160\", \"Andrew MacDonald\", \"Defenceman\", \"Canada\", \"Moncton Wildcats (QMJHL)\"]\n[\"6\", \"171\", \"Brian Day\", \"Right Wing\", \"United States\", \"Governor Dummer (Independent School League)\"]\n[\"6\", \"173\", \"Stefan Ridderwall\", \"Goalie\", \"Sweden\", \"Djurgården Jr. (J20)\"]\n[\"7\", \"190\", \"Troy Mattila\", \"Left Wing\", \"United States\", \"Springfield Jr. Blues (NAHL)\"]\n\nQuestion: how many picks were between jesse joensuu and kim johansson?",
+      "expected": [
+        "5"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-1524",
+    "table": "csv/204-csv/140.tsv",
+    "lf_table_sha256": "23e4292f0ad561d6890a46373248ea098c5fea16e5e7a67e9885a379b6ea8967",
+    "page_title": "2006–07 New York Islanders season",
+    "article_revision": "601475916",
+    "page_id": "8505925"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1998 Marlboro Grand Prix of Miami\nTable (header first; one JSON array per row):\n[\"Pos\", \"No\", \"Driver\", \"Team\", \"Laps\", \"Time/Retired\", \"Grid\", \"Points\"]\n[\"1\", \"6\", \"Michael Andretti\", \"Newman-Haas Racing\", \"150\", \"1:33:39.268\", \"8\", \"20+1\"]\n[\"2\", \"99\", \"Greg Moore\", \"Forsythe Racing\", \"150\", \"+0.075\", \"1\", \"16+1\"]\n[\"3\", \"1\", \"Alex Zanardi\", \"Chip Ganassi Racing\", \"150\", \"+0.918\", \"6\", \"14\"]\n[\"4\", \"11\", \"Christian Fittipaldi\", \"Newman-Haas Racing\", \"150\", \"+3.359\", \"4\", \"12\"]\n[\"5\", \"20\", \"Scott Pruett\", \"Patrick Racing\", \"150\", \"+5.257\", \"12\", \"10\"]\n[\"6\", \"40\", \"Adrián Fernández\", \"Patrick Racing\", \"150\", \"+5.926\", \"5\", \"8\"]\n[\"7\", \"5\", \"Gil de Ferran\", \"Walker Racing\", \"150\", \"+6.810\", \"11\", \"6\"]\n[\"8\", \"8\", \"Bryan Herta\", \"Team Rahal\", \"150\", \"+9.866\", \"16\", \"5\"]\n[\"9\", \"27\", \"Dario Franchitti\", \"Team KOOL Green\", \"150\", \"+10.275\", \"13\", \"4\"]\n[\"10\", \"17\", \"Maurício Gugelmin\", \"PacWest Racing Group\", \"150\", \"+10.855\", \"10\", \"3\"]\n[\"11\", \"33\", \"Patrick Carpentier\", \"Forsythe Racing\", \"150\", \"+11.382\", \"9\", \"2\"]\n[\"12\", \"18\", \"Mark Blundell\", \"PacWest Racing Group\", \"150\", \"+29.029\", \"7\", \"1\"]\n[\"13\", \"10\", \"Richie Hearn\", \"Della Penna Motorsports\", \"149\", \"+1 Lap\", \"15\", \"\"]\n[\"14\", \"9\", \"JJ Lehto\", \"Hogan Racing\", \"149\", \"+1 Lap\", \"29\", \"\"]\n[\"15\", \"15\", \"Roberto Moreno\", \"Project Indy\", \"149\", \"+1 Lap\", \"23\", \"\"]\n[\"16\", \"12\", \"Jimmy Vasser\", \"Chip Ganassi Racing\", \"148\", \"+2 Laps\", \"3\", \"\"]\n[\"17\", \"3\", \"André Ribeiro\", \"Marlboro Team Penske\", \"148\", \"+2 Laps\", \"2\", \"\"]\n[\"18\", \"36\", \"Alex Barron\", \"All American Racing\", \"148\", \"+2 Laps\", \"27\", \"\"]\n[\"19\", \"7\", \"Bobby Rahal\", \"Team Rahal\", \"147\", \"+3 Laps\", \"17\", \"\"]\n[\"20\", \"98\", \"P. J. Jones\", \"All American Racing\", \"146\", \"+4 Laps\", \"26\", \"\"]\n[\"21\", \"77\", \"Arnd Meier\", \"Davis Racing\", \"136\", \"+14 Laps\", \"28\", \"\"]\n[\"22\", \"2\", \"Al Unser, Jr.\", \"Marlboro Team Penske\", \"122\", \"Transmission\", \"14\", \"\"]\n[\"23\", \"24\", \"Hiro Matsushita\", \"Arciero-Wells Racing\", \"121\", \"Contact\", \"24\", \"\"]\n[\"24\", \"16\", \"Hélio Castro-Neves\", \"Bettenhausen Racing\", \"97\", \"Contact\", \"22\", \"\"]\n[\"25\", \"34\", \"Dennis Vitolo\", \"Payton/Coyne Racing\", \"90\", \"Withdrew\", \"25\", \"\"]\n[\"26\", \"25\", \"Max Papis\", \"Arciero-Wells Racing\", \"83\", \"Wheel Bearing\", \"20\", \"\"]\n[\"27\", \"26\", \"Paul Tracy\", \"Team KOOL Green\", \"79\", \"Suspension\", \"21\", \"\"]\n[\"28\", \"19\", \"Michel Jourdain Jr.\", \"Payton/Coyne Racing\", \"78\", \"Handling\", \"19\", \"\"]\n[\"29\", \"21\", \"Tony Kanaan\", \"Tasman Motorsports Group\", \"32\", \"Contact\", \"18\", \"\"]\n\nQuestion: which driver had the least number of laps?",
+      "expected": [
+        "Tony Kanaan"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-5327",
+    "table": "csv/204-csv/477.tsv",
+    "lf_table_sha256": "1b2e261a485502b5e99482b7fda574ab40ba07b2072fe9363614b34af6014c79",
+    "page_title": "1998 Marlboro Grand Prix of Miami",
+    "article_revision": "564132136",
+    "page_id": "29011005"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

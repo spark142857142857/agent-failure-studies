@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Athletics at the 1959 Mediterranean Games\nTable (header first; one JSON array per row):\n[\"Rank\", \"Nation\", \"Gold\", \"Silver\", \"Bronze\", \"Total\"]\n[\"1\", \"France\", \"11\", \"5\", \"3\", \"19\"]\n[\"2\", \"Greece\", \"6\", \"7\", \"6\", \"19\"]\n[\"3\", \"Yugoslavia\", \"3\", \"2\", \"1\", \"6\"]\n[\"4\", \"Spain\", \"1\", \"5\", \"5\", \"11\"]\n[\"5\", \"Morocco\", \"1\", \"1\", \"0\", \"2\"]\n[\"5\", \"Turkey\", \"1\", \"1\", \"0\", \"2\"]\n[\"7\", \"Egypt\", \"0\", \"1\", \"7\", \"8\"]\n[\"8\", \"Tunisia\", \"0\", \"1\", \"0\", \"1\"]\n[\"Totaal\", \"Totaal\", \"23\", \"23\", \"22\", \"68\"]\n\nQuestion: which country placed first the most?",
+      "expected": [
+        "France"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-121",
+    "table": "csv/204-csv/165.tsv",
+    "lf_table_sha256": "b5c5366772e39c07c6b58d982188ce07b489a583007866f39227e8a736c73824",
+    "page_title": "Athletics at the 1959 Mediterranean Games",
+    "article_revision": "597733310",
+    "page_id": "37975774"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

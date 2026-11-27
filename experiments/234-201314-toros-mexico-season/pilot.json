@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2013–14 Toros Mexico season\nTable (header first; one JSON array per row):\n[\"Game\", \"Day\", \"Date\", \"Kickoff\", \"Opponent\", \"Results\\nScore\", \"Results\\nRecord\", \"Location\", \"Attendance\"]\n[\"1\", \"Sunday\", \"November 10\", \"3:05pm\", \"at Las Vegas Legends\", \"L 3–7\", \"0–1\", \"Orleans Arena\", \"1,836\"]\n[\"2\", \"Sunday\", \"November 17\", \"1:05pm\", \"Monterrey Flash\", \"L 6–10\", \"0–2\", \"UniSantos Park\", \"363\"]\n[\"3\", \"Saturday\", \"November 23\", \"7:05pm\", \"at Bay Area Rosal\", \"W 10–7\", \"1–2\", \"Cabernet Indoor Sports\", \"652\"]\n[\"4\", \"Sunday\", \"December 1\", \"1:05pm\", \"Ontario Fury\", \"W 18–4\", \"2–2\", \"UniSantos Park\", \"207\"]\n[\"5\", \"Saturday\", \"December 14\", \"7:05pm\", \"at Sacramento Surge\", \"W 7–6 (OT)\", \"3–2\", \"Estadio Azteca Soccer Arena\", \"215\"]\n[\"6\", \"Sunday\", \"December 15\", \"6:00pm\", \"at Bay Area Rosal\", \"L 8–9 (OT)\", \"3–3\", \"Cabernet Indoor Sports\", \"480\"]\n[\"7\", \"Sunday\", \"December 22\", \"1:05pm\", \"Turlock Express\", \"W 16–8\", \"4–3\", \"UniSantos Park\", \"218\"]\n[\"8\", \"Saturday\", \"January 4\", \"7:05pm\", \"at Ontario Fury\", \"L 5–12\", \"4–4\", \"Citizens Business Bank Arena\", \"2,653\"]\n[\"9\", \"Sunday\", \"January 5\", \"1:05pm\", \"San Diego Sockers\", \"L 7–12\", \"4–5\", \"UniSantos Park\", \"388\"]\n[\"10\", \"Sunday\", \"January 12\", \"1:05pm\", \"Las Vegas Legends\", \"W 10–7\", \"5–5\", \"UniSantos Park\", \"343\"]\n[\"11\", \"Sunday\", \"January 19\", \"1:05pm\", \"Bay Area Rosal\", \"W 17–7\", \"6–5\", \"UniSantos Park\", \"219\"]\n[\"12\", \"Sunday\", \"January 26\", \"1:05pm\", \"Sacramento Surge\", \"W 20–6\", \"7–5\", \"UniSantos Park\", \"224\"]\n[\"13\", \"Saturday\", \"February 1\", \"7:05pm\", \"at San Diego Sockers\", \"L 5–6\", \"7–6\", \"Valley View Casino Center\", \"4,954\"]\n[\"14\", \"Friday\", \"February 7\", \"7:05pm\", \"at Turlock Express\", \"L 6–9\", \"7–7\", \"Turlock Soccer Complex\", \"673\"]\n[\"15\", \"Saturday\", \"February 8\", \"7:05pm\", \"at Sacramento Surge\", \"W 10–6\", \"8–7\", \"Estadio Azteca Soccer Arena\", \"323\"]\n[\"16\", \"Saturday\", \"February 15♥\", \"5:05pm\", \"Bay Area Rosal\", \"W 27–2\", \"9–7\", \"UniSantos Park\", \"118\"]\n\nQuestion: how many points did the team score in november?",
+      "expected": [
+        "19"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2117",
+    "table": "csv/204-csv/875.tsv",
+    "lf_table_sha256": "f1fb16bfdf76b64b483722439332572584bcdee7dee5ada2e695202c9c440b8f",
+    "page_title": "2013–14 Toros Mexico season",
+    "article_revision": "598770099",
+    "page_id": "41540747"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

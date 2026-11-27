@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of Baldwin Wallace University buildings\nTable (header first; one JSON array per row):\n[\"Name\", \"Current Use\", \"Completed\", \"Namesake\", \"Info\"]\n[\"Ritter Library\", \"Library\", \"1958\", \"George Ritter (alumnus)\", \"Ritter Library is one of three libraries on campus.\"]\n[\"Health Center\", \"Health Center\", \"1986\", \"N/A\", \"Built at the same time as the Lou Higgens Center\"]\n[\"Lindsay-Crossman Chapel\", \"Chapel\", \"1870\", \"Lindsay-Crossman (Trustee)\", \"Originally called the Emmanuel Methodist Episcopal Church, the church was turned over to BW in the 1950s after a renovation the church was renamed.\"]\n[\"Historian's House\", \"Office\", \"Unknown\", \"N/A\", \"House dedicated by the university to hold historical records and artifacts from the university.\"]\n[\"Presidents House\", \"Home\", \"1935\", \"N/A\", \"The president's house went through renovations in 1982 and 2006. Between 1992 and 2006 president Neil Malicky built a home off campus so the building became the Alumni House which held offices. Currently the house is once again occupied by the president.\"]\n[\"Alumni House\", \"Offices\", \"Unknown\", \"N/A\", \"The building was formally called Victoria house and used as a residence hall before coming the Alumni House in 2006.\"]\n[\"Newman Center\", \"Newman Center\", \"Unknown\", \"N/A\", \"The building is used by the Newman student organization. Newman Centers are Catholic ministry centers at non-Catholic universities found throughout the world.\"]\n[\"Tudor House\", \"Campus security\", \"Unknown\", \"N/A\", \"The building is used by BW Safety & Security.\"]\n[\"Student Activities Center (SAC)\", \"Student Activity Center\", \"1913-14\", \"N/A\", \"Originally built to be a women's gymnasium the building has been converted into a performance hall. The building was converted to be a nonalcoholic party center and was featured in the New York Times.\"]\n[\"Black Cultural Center\", \"Cultural center\", \"Unknown\", \"Unknown\", \"The building is used as meeting space for student organizations.\"]\n[\"Strosacker Hall (Union)\", \"Student Activities Center\", \"1965\", \"Charles Strosacker (Alumnus and professor)\", \"The building is home to administrative offices, student organizations and a dining facility.\"]\n[\"Bonds Hall\", \"Administrative Building\", \"Unknown\", \"Alfred Bonds (President)\", \"Former home of the admissions offices the building houses many student services and the president's office.\"]\n[\"Durst Welcome Center\", \"Administrative Building\", \"2011\", \"Richard Durst (President)\", \"Home to the university's admissions offices.\"]\n\nQuestion: which building is the oldest on the bw campus.",
+      "expected": [
+        "Lindsay-Crossman Chapel"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-6006",
+    "table": "csv/204-csv/240.tsv",
+    "lf_table_sha256": "3e7f58c873a3e426805ffb60dd373326c566cfeab806f80ebd608c4ce864c86d",
+    "page_title": "List of Baldwin Wallace University buildings",
+    "article_revision": "587721581",
+    "page_id": "38620594"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: World Golf Championships\nTable (header first; one JSON array per row):\n[\"Golfer\", \"Country\", \"Wins\", \"Match Play\", \"Championship\", \"Invitational\", \"Champions\"]\n[\"Tiger Woods\", \"United States\", \"18\", \"3: 2003, 2004, 2008\", \"7: 1999, 2002, 2003,\\n2005, 2006, 2007, 2013\", \"8: 1999, 2000, 2001, 2005,\\n2006, 2007, 2009, 2013\", \"—\"]\n[\"Geoff Ogilvy\", \"Australia\", \"3\", \"2: 2006, 2009\", \"1: 2008\", \"—\", \"—\"]\n[\"Darren Clarke\", \"Northern Ireland\", \"2\", \"1: 2000\", \"—\", \"1: 2003\", \"—\"]\n[\"Ernie Els\", \"South Africa\", \"2\", \"—\", \"2: 2004, 2010\", \"—\", \"—\"]\n[\"Hunter Mahan\", \"United States\", \"2\", \"1: 2012\", \"—\", \"1: 2010\", \"—\"]\n[\"Phil Mickelson\", \"United States\", \"2\", \"—\", \"1: 2009\", \"—\", \"1: 2009\"]\n[\"Ian Poulter\", \"England\", \"2\", \"1: 2010\", \"—\", \"—\", \"1: 2012\"]\n\nQuestion: which was the first year in which ernie els won a championship?",
+      "expected": [
+        "2004"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-1956",
+    "table": "csv/204-csv/369.tsv",
+    "lf_table_sha256": "ca477bd47103bc3919947d0da2c82403022b6f025b57622ba4e76ad057dece01",
+    "page_title": "World Golf Championships",
+    "article_revision": "598903472",
+    "page_id": "1458666"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

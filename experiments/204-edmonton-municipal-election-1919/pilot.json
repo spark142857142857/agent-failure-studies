@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Edmonton municipal election, 1919\nTable (header first; one JSON array per row):\n[\"Party\", \"Candidate\", \"Votes\"]\n[\"Labour\", \"James Kinney\", \"5,513\"]\n[\"Labour\", \"James East\", \"4,847\"]\n[\"Labour\", \"Rice Sheppard\", \"4,644\"]\n[\"Citizens' Committee\", \"Percy Abbott\", \"4,233\"]\n[\"Citizens' Committee\", \"John Bowen\", \"4,093\"]\n[\"Citizens' Committee\", \"George H. Scott\", \"3,835\"]\n[\"Labour\", \"James Findlay\", \"3,775\"]\n[\"Labour\", \"J. J. Murray\", \"3,696\"]\n[\"Citizens' Committee\", \"Valentine Richards\", \"3,524\"]\n[\"Citizens' Committee\", \"Charles Grant\", \"3,230\"]\n[\"Independent\", \"Charles G. Davidson\", \"2,982\"]\n[\"Independent\", \"Joseph Adair\", \"2,356\"]\n\nQuestion: which candidate had the most votes?",
+      "expected": [
+        "James Kinney"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-13036",
+    "table": "csv/204-csv/736.tsv",
+    "lf_table_sha256": "73279bab2ac4df5e1ef31b893b0f7898efefa3298bf97b21aa89ca6f61da3ad8",
+    "page_title": "Edmonton municipal election, 1919",
+    "article_revision": "547129752",
+    "page_id": "11806666"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

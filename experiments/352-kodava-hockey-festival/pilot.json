@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Kodava Hockey Festival\nTable (header first; one JSON array per row):\n[\"No.\", \"Year\", \"Name\", \"Held at\", \"Number of teams\", \"Winner\", \"Runners Up\"]\n[\"1\", \"1997\", \"Pandanda Cup\", \"Karada\", \"60\", \"Kaliyanda\", \"Anjaparavanda\"]\n[\"2\", \"1998\", \"Kodira Cup\", \"Kadanga\", \"116\", \"Kullettira\", \"Koothanda\"]\n[\"3\", \"1999\", \"Ballachanda Cup\", \"Kakotparambu\", \"140\", \"Koothanda and Kullettira\", \"-\"]\n[\"4\", \"2000\", \"Cheppudira Cup\", \"Ponnampet\", \"170\", \"Koothanda\", \"Nellamakkada\"]\n[\"5\", \"2001\", \"Nellamakkada Cup\", \"Ammathi\", \"220\", \"Koothanda\", \"Cheppudira\"]\n[\"6\", \"2002\", \"Chekkera Cup\", \"Hudikeri\", \"252\", \"Kullettira\", \"Nellamakkada\"]\n[\"7\", \"2003\", \"Kaliyanda Cup\", \"Napoklu\", \"280\", \"Nellamakkada\", \"Konerira\"]\n[\"8\", \"2004\", \"Maleyanda Cup\", \"Madapur\", \"235\", \"Koothanda\", \"Nellamakkada\"]\n[\"9\", \"2005\", \"Biddanda Cup\", \"Madikeri\", \"222\", \"Nellamakkada\", \"Koothanda\"]\n[\"10\", \"2006\", \"Kallichanda Cup\", \"Ponnampet\", \"217\", \"Palanganda\", \"Machamada\"]\n[\"11\", \"2007\", \"Mandettira Cup\", \"Kakotparambu\", \"186\", \"Mandepanda\", \"Anjaparavanda\"]\n[\"12\", \"2008\", \"Alamengada Cup\", \"Ponnampet\", \"216\", \"Anjaparavanda\", \"Koothanda\"]\n[\"13\", \"2009\", \"Mandepanda Cup\", \"Ammathi\", \"231\", \"Nellamakkada\", \"Koothanda\"]\n[\"14\", \"2010\", \"Maneyapanda Cup\", \"Ponnampet\", \"214\", \"Palanganda\", \"Mukkatira(Bonda)\"]\n[\"15\", \"2011\", \"Machamada Cup\", \"Ponnampet\", \"228\", \"Palanganda\", \"Kaliyanda\"]\n[\"16\", \"2012\", \"Iychetira Cup\", \"Ammathi\", \"217\", \"Palanganda\", \"Kaliyanda\"]\n[\"17\", \"2013\", \"Madanda Cup\", \"Balugodu\", \"225\", \"Anjaparavanda\", \"Palanganda\"]\n[\"18\", \"2014\", \"Thathanda Cup\", \"Virajpet\", \"\", \"\", \"\"]\n\nQuestion: who won the tournament after the palangandas' last victory?",
+      "expected": [
+        "Anjaparavanda"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2935",
+    "table": "csv/203-csv/225.tsv",
+    "lf_table_sha256": "c85aa5d32d25372f4cfacd0d93b160e1aff197923f733915e02ca56ba9bb8cbf",
+    "page_title": "Kodava Hockey Festival",
+    "article_revision": "600589391",
+    "page_id": "11702283"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

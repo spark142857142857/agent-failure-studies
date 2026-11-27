@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of TVB series (1996)\nTable (header first; one JSON array per row):\n[\"Airing\\ndate\", \"English title\\n(Chinese title)\", \"Number of episodes\", \"Main cast\", \"Theme song (T)\\nSub-theme song (ST)\", \"Genre\", \"Notes\", \"Official website\"]\n[\"19 Feb-\\n15 Mar\", \"Mutual Affection\\n河東獅吼\", \"20\", \"Esther Kwan, Gordon Lam, Natalie Wong\", \"T: \\\"怕老婆會發達\\\"\\n(David Lui)\", \"Costume drama\", \"\", \"\"]\n[\"18 Mar-\\n3 May\", \"Dark Tales\\n聊齋\", \"35\", \"Gallen Lo, Grace Yu, Jamie Wang, Cynthia Khan\", \"T: \\\"隔世情\\\"\\n(Cass Phang)\", \"Costume drama\", \"Prequel to 1998's Dark Tales II.\", \"\"]\n[\"6 May-\\n31 May\", \"Money Just Can't Buy\\n天降財神\", \"20\", \"Bobby Au Yeung, Mariane Chan, Roger Kwok, Hilary Tsui\", \"T: \\\"運財有福星\\\"\\n(Natalis Chan)\", \"Modern drama\", \"\", \"\"]\n[\"3 Jun-\\n21 Jun\", \"Crossing Boundaries\\n盞鬼老豆\", \"15\", \"Mini Kung, Benz Hui\", \"T: \\\"覺悟\\\"\\n(Vivian Lai)\", \"Modern drama\", \"Released overseas on April 3, 1995.\", \"\"]\n[\"24 Jun-\\n16 Aug\", \"State of Divinity\\n笑傲江湖\", \"40\", \"Jackie Lui, Fiona Leung, Cherie Chan, Timmy Ho, He Meitian\", \"T: \\\"活得瀟灑\\\"\\n(Alan Tam & Priscilla Chan)\", \"Costume drama\", \"\", \"Official website\"]\n[\"19 Aug-\\n6 Sep\", \"The Price to Pay\\n五個醒覺的少年\", \"20\", \"John Kwan, May Kwong, Ng Ka Lok\", \"T: \\\"改改改\\\"\\n(Hacken Lee)\", \"Modern drama\", \"Released overseas on December 7, 1995.\", \"\"]\n[\"9 Sep-\\n4 Oct\", \"Night Journey\\n殭屍福星\", \"20\", \"Yuen Wah, Daniel Chan, Louisa So, Cheung Kwok Keung, Halina Tam\", \"T: \\\"今天開始\\\"\\n(Daniel Chan)\\nST: \\\"天生一對\\\"\\n(Daniel Chan)\", \"Costume drama\", \"\", \"\"]\n[\"7 Oct-\\n15 Nov\", \"Food of Love\\n闔府統請\", \"30\", \"Wong He, Kenix Kwok, Marco Ngai, Gabriel Harrison\", \"T: \\\"闔府統請\\\"\\n(Gabriel Harrison)\", \"Modern drama\", \"\", \"\"]\n[\"10 Nov-\\n20 Dec\", \"Journey to the West\\n西遊記\", \"30\", \"Dicky Cheung, Kwong Wah, Wayne Lai, Evergreen Mak\", \"T: \\\"西遊記\\\"\\n(Dicky Cheung)\", \"Costume drama\", \"Prequel to 1998's Journey to the West II.\", \"Official website\"]\n[\"30 Dec 1996-\\n27 Jan 1998\", \"In the Name of Love\\n有肥人終成眷屬\", \"20\", \"Kent Cheng, Sunny Chan, Gigi Fu, Theresa Lee\", \"T: \\\"但願有情人\\\"\\n(Mo Kai Yin)\", \"Modern drama\", \"\", \"\"]\n\nQuestion: how many shows were modern dramas?",
+      "expected": [
+        "5"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-11140",
+    "table": "csv/204-csv/671.tsv",
+    "lf_table_sha256": "3c4192bb0f8e71065decf50d534648bfec4554a7188fad75ccafd2da67aa2c85",
+    "page_title": "List of TVB series (1996)",
+    "article_revision": "545374173",
+    "page_id": "18506921"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of number-one albums of 2012 (Finland)\nTable (header first; one JSON array per row):\n[\"\", \"Album\", \"Artist(s)\", \"Sales\"]\n[\"1\", \"Vain elämää\", \"various artists\", \"164,119\"]\n[\"2\", \"Koodi\", \"Robin\", \"117,126\"]\n[\"3\", \"Vain elämää\", \"various artists\", \"81,725\"]\n[\"4\", \"Chillaa\", \"Robin\", \"73,439\"]\n[\"5\", \"21\", \"Adele\", \"44,297\"]\n[\"6\", \"Yhdestä puusta\", \"Jukka Poika\", \"42,429\"]\n[\"7\", \"Vie mut kotiin\", \"Jesse Kaikuranta\", \"38,985\"]\n[\"8\", \"Kun valaistun\", \"Chisu\", \"31,541\"]\n[\"9\", \"Joululauluja\", \"Juha Tapio\", \"29,080\"]\n[\"10\", \"Hunningolla\", \"Erin\", \"27,655\"]\n\nQuestion: what was the top selling album in this year?",
+      "expected": [
+        "Vain elämää"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-13233",
+    "table": "csv/204-csv/949.tsv",
+    "lf_table_sha256": "cfc53d2a6667c3a31c28deb0ff6b1663c20e9fa7fd30440b4d633248047bf11c",
+    "page_title": "List of number-one albums of 2012 (Finland)",
+    "article_revision": "552471600",
+    "page_id": "34290984"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of Washington, D.C., railroads\nTable (header first; one JSON array per row):\n[\"Name\", \"Mark\", \"System\", \"From\", \"To\", \"Successor\", \"Notes\"]\n[\"Alexandria and Fredericksburg Railway\", \"\", \"RF&P\", \"1872\", \"1890\", \"Baltimore and Potomac Railroad\", \"\"]\n[\"Alexandria and Washington Railroad\", \"\", \"RF&P\", \"1854\", \"1872\", \"Alexandria and Fredericksburg Railway\", \"\"]\n[\"Baltimore and Ohio Railroad\", \"B&O, BO\", \"B&O\", \"1831\", \"1987\", \"Chesapeake and Ohio Railway\", \"\"]\n[\"Baltimore and Potomac Railroad\", \"\", \"PRR\", \"1867\", \"1902\", \"Philadelphia, Baltimore and Washington Railroad\", \"\"]\n[\"Chesapeake Beach Railway\", \"\", \"\", \"1896\", \"1935\", \"East Washington Railway\", \"\"]\n[\"Chesapeake and Ohio Railway\", \"C&O, CO\", \"C&O\", \"1891\", \"1987\", \"CSX Transportation\", \"\"]\n[\"Consolidated Rail Corporation\", \"CR\", \"\", \"1976\", \"1999\", \"CSX Transportation/Norfolk Southern Railway\", \"\"]\n[\"East Washington Railway\", \"\", \"\", \"1935\", \"1976\", \"N/A\", \"\"]\n[\"Georgetown Barge, Dock, Elevator and Railway Company\", \"\", \"B&O\", \"1888\", \"1972\", \"Baltimore and Ohio Railroad\", \"\"]\n[\"Orange, Alexandria and Manassas Railroad\", \"\", \"SOU\", \"1872\", \"1872\", \"Virginia and North Carolina Railroad\", \"\"]\n[\"Penn Central Transportation Company\", \"PC\", \"\", \"1968\", \"1976\", \"Consolidated Rail Corporation\", \"\"]\n[\"Pennsylvania Railroad\", \"PRR\", \"PRR\", \"1918\", \"1968\", \"Penn Central Transportation Company\", \"\"]\n[\"Philadelphia, Baltimore and Washington Railroad\", \"\", \"PRR\", \"1902\", \"1976\", \"Consolidated Rail Corporation\", \"\"]\n[\"Philadelphia, Wilmington and Baltimore Railroad\", \"\", \"PRR\", \"1891\", \"1902\", \"Philadelphia, Baltimore and Washington Railroad\", \"\"]\n[\"Richmond and Danville Railroad\", \"\", \"SOU\", \"1886\", \"1894\", \"Southern Railway\", \"\"]\n[\"Richmond, Fredericksburg and Potomac Railroad\", \"RF&P, RFP\", \"RF&P\", \"1920\", \"1991\", \"Richmond, Fredericksburg and Potomac Railway\", \"\"]\n[\"Richmond, Fredericksburg and Potomac Railway\", \"RFP\", \"\", \"1991\", \"\", \"\", \"Still exists as a subsidiary of CSX Transportation\"]\n[\"Southern Railway\", \"SOU\", \"SOU\", \"1894\", \"1990\", \"Norfolk Southern Railway\", \"\"]\n[\"Southern Maryland Railroad\", \"\", \"\", \"1882\", \"1886\", \"Washington and Potomac Railroad\", \"\"]\n[\"Virginia Midland Railway\", \"\", \"SOU\", \"1880\", \"1886\", \"Richmond and Danville Railroad\", \"\"]\n[\"Virginia and North Carolina Railroad\", \"\", \"SOU\", \"1872\", \"1873\", \"Washington City, Virginia Midland and Great Southern Railway\", \"\"]\n[\"Washington, Alexandria and Georgetown Railroad\", \"\", \"RF&P\", \"1862\", \"1868\", \"Alexandria and Washington Railroad\", \"\"]\n[\"Washington City and Point Lookout Railroad\", \"\", \"B&O\", \"1873\", \"1874\", \"Baltimore and Ohio Railroad\", \"\"]\n[\"Washington City, Virginia Midland and Great Southern Railway\", \"\", \"SOU\", \"1873\", \"1880\", \"Virginia Midland Railway\", \"\"]\n[\"Washington and Potomac Railroad\", \"\", \"\", \"1886\", \"1900\", \"Washington, Potomac and Chesapeake Railroad\", \"\"]\n[\"Washington, Potomac and Chesapeake Railroad\", \"\", \"\", \"1901\", \"1910\", \"Washington, Potomac and Chesapeake Railway\", \"\"]\n[\"Washington, Potomac and Chesapeake Railway\", \"\", \"\", \"1910\", \"1918\", \"Chesapeake Beach Railway\", \"\"]\n[\"Washington Southern Railway\", \"WSN\", \"RF&P\", \"1901\", \"1920\", \"Richmond, Fredericksburg and Potomac Railroad\", \"\"]\n[\"Washington Terminal Company\", \"WATC\", \"B&O/ PRR\", \"1901\", \"\", \"\", \"Still exists as a subsidiary of the National Railroad Passenger Corporation (Amtrak)\"]\n[\"Washington and Western Maryland Railroad\", \"\", \"B&O\", \"1889\", \"1985\", \"N/A\", \"\"]\n\nQuestion: what now defunct railroad existed for the shortest time?",
+      "expected": [
+        "Orange, Alexandria and Manassas Railroad"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-1557",
+    "table": "csv/203-csv/674.tsv",
+    "lf_table_sha256": "d15fe7d6df326789b23de0c463cfd443160b21e12da926b97465013640bcf521",
+    "page_title": "List of Washington, D.C., railroads",
+    "article_revision": "592387520",
+    "page_id": "1285697"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

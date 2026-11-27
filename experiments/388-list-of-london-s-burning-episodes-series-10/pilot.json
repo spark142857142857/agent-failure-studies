@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of London's Burning episodes (series 10)\nTable (header first; one JSON array per row):\n[\"#\", \"Directed By\", \"Written By\", \"Original Air Date\"]\n[\"1\", \"Frank W. Smith\", \"Simon J. Sharkey\", \"September 14, 1997\"]\n[\"2\", \"Frank W. Smith\", \"Simon J. Sharkey\", \"September 28, 1997\"]\n[\"3\", \"Gerry Poulson\", \"David Humphries\", \"October 5, 1997\"]\n[\"4\", \"Gerry Poulson\", \"David Humphries\", \"October 12, 1997\"]\n[\"5\", \"John Reardon\", \"Neil McKay\", \"October 26, 1997\"]\n[\"6\", \"John Reardon\", \"Neil McKay\", \"November 2, 1997\"]\n[\"7\", \"Frank W. Smith\", \"Fran Carroll\", \"November 9, 1997\"]\n[\"8\", \"Douglas Mackinnon\", \"Neil McKay\", \"November 16, 1997\"]\n[\"9\", \"Douglas Mackinnon\", \"Neil McKay\", \"November 23, 1997\"]\n[\"10\", \"John Reardon\", \"Simon J. Sharkey\", \"November 30, 1997\"]\n[\"11\", \"John Reardon\", \"Simon J. Sharkey\", \"January 4, 1998\"]\n[\"12\", \"Ken Horn\", \"David Humphries\", \"January 11, 1998\"]\n[\"13\", \"John Reardon\", \"Simon J. Sharkey\", \"January 18, 1998\"]\n[\"14\", \"Ken Horn\", \"Neil McKay\", \"January 25, 1998\"]\n[\"15\", \"Frank W. Smith\", \"Dave Humphries\", \"February 1, 1998\"]\n[\"16\", \"Douglas MacKinnon\", \"Neil McKay\", \"February 8, 1998\"]\n[\"17\", \"Graham Moore\", \"Simon J. Sharkey\", \"February 15, 1998\"]\n[\"18\", \"John Reardon\", \"Simon J. Sharkey\", \"February 22, 1998\"]\n\nQuestion: john reardon and simon j. sharkey respectively directed and wrote how many episodes in the series?",
+      "expected": [
+        "4"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-1268",
+    "table": "csv/204-csv/233.tsv",
+    "lf_table_sha256": "f936ce74446ef5f1bf76300592c8b6f15f13dd0a467abefd3bdda5d8bcac52b2",
+    "page_title": "List of London's Burning episodes (series 10)",
+    "article_revision": "551488617",
+    "page_id": "26748418"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Bolivian general election, 2014\nTable (header first; one JSON array per row):\n[\"Department\", \"Total Deputies\", \"Uninominal Deputies\", \"Plurinominal Deputies\", \"Special Indigenous\\nor Campesino Deputies\", \"Senators\"]\n[\"La Paz\", \"29\", \"14\", \"14\", \"1\", \"4\"]\n[\"Santa Cruz\", \"28\", \"14\", \"13\", \"1\", \"4\"]\n[\"Cochabamba\", \"19\", \"9\", \"9\", \"1\", \"4\"]\n[\"Potosí\", \"13\", \"7\", \"6\", \"0\", \"4\"]\n[\"Chuquisaca\", \"10\", \"5\", \"5\", \"0\", \"4\"]\n[\"Oruro\", \"9\", \"4\", \"4\", \"1\", \"4\"]\n[\"Tarija\", \"9\", \"4\", \"4\", \"1\", \"4\"]\n[\"Beni\", \"8\", \"4\", \"3\", \"1\", \"4\"]\n[\"Pando\", \"5\", \"2\", \"2\", \"1\", \"4\"]\n[\"Total\", \"130\", \"63\", \"60\", \"7\", \"36\"]\n\nQuestion: which department of bolivia's legislature has the least number of deputies?",
+      "expected": [
+        "Pando"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-3198",
+    "table": "csv/204-csv/246.tsv",
+    "lf_table_sha256": "bada5f4457665d11da803b6fdc99ad55a9ced6053a2084776572f912f3b7c6aa",
+    "page_title": "Bolivian general election, 2014",
+    "article_revision": "601374074",
+    "page_id": "39445965"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

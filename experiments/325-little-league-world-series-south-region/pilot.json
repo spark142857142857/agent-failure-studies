@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Little League World Series (South Region)\nTable (header first; one JSON array per row):\n[\"Year\", \"Champion\", \"City\", \"LLWS\", \"Record\"]\n[\"1957\", \"Industrial LL\", \"Monterrey, Nuevo León\", \"Champions\", \"2–0\"]\n[\"1958\", \"National League of Gadsden LL\", \"Gadsden, Alabama\", \"Third Place\", \"2–1\"]\n[\"1959\", \"National League of Gadsden LL\", \"Gadsden, Alabama\", \"First Round\", \"0–1\"]\n[\"1960\", \"North East Optimist Club LL\", \"Fort Worth, Texas\", \"Runner-Up\", \"2–1\"]\n[\"1961\", \"El Campo LL\", \"El Campo, Texas\", \"Runner-Up\", \"2–1\"]\n[\"1962\", \"Val Verde County LL\", \"Del Rio, Texas\", \"Fifth Place\", \"2–1\"]\n[\"1963\", \"North Houston LL\", \"North Houston, Texas\", \"Fifth Place\", \"1–1\"]\n[\"1964\", \"South Brookley LL\", \"Mobile, Alabama\", \"Third Place\", \"2–1\"]\n[\"1965\", \"North Waco LL\", \"Waco, Texas\", \"Third Place\", \"2–1\"]\n[\"1966\", \"Westbury American LL\", \"Houston, Texas\", \"Champions\", \"3–0\"]\n[\"1967\", \"West Tampa LL\", \"Tampa, Florida\", \"Fifth Place (tie)\", \"1–1\"]\n[\"1968\", \"Tuckahoe LL\", \"Richmond, Virginia\", \"Runner-Up\", \"2–1\"]\n[\"1969\", \"West Tampa LL\", \"Tampa, Florida\", \"Third Place (tie)\", \"1–1\"]\n[\"1970\", \"National Optimist LL\", \"Nashville, Tennessee\", \"Seventh Place\", \"1–2\"]\n[\"1971\", \"Gardenside LL\", \"Lexington, Kentucky\", \"Eighth Place\", \"0–3\"]\n[\"1972\", \"National LL\", \"Vienna, Virginia\", \"Seventh Place\", \"1–2\"]\n[\"1973\", \"Belmont Heights LL\", \"Tampa, Florida\", \"Third Place\", \"2–1\"]\n[\"1974\", \"American LL\", \"Jackson, Tennessee\", \"Fifth Place\", \"2–1\"]\n[\"1975\", \"Belmont Heights LL\", \"Tampa, Florida\", \"Runner-Up\", \"1–1\"]\n[\"1976\", \"Tuckahoe American LL\", \"Richmond, Virginia\", \"Third Place (tie)\", \"1–1\"]\n[\"1977\", \"Hub City LL\", \"Hattiesburg, Mississippi\", \"Fifth Place\", \"2–1\"]\n[\"1978\", \"South Lexington LL\", \"Lexington, Kentucky\", \"Third Place\", \"2–1\"]\n[\"1979\", \"Burns Park LL\", \"North Little Rock, Arkansas\", \"Third Place\", \"2–1\"]\n[\"1980\", \"Belmont Heights LL\", \"Tampa, Florida\", \"Runner-Up\", \"2–1\"]\n[\"1981\", \"Belmont Heights LL\", \"Tampa, Florida\", \"Runner-Up\", \"2–1\"]\n[\"1982\", \"American LL\", \"Sarasota, Florida\", \"Seventh Place\", \"1–2\"]\n[\"1983\", \"East Marietta National LL\", \"Marietta, Georgia\", \"Champions\", \"3–0\"]\n[\"1984\", \"National LL\", \"Altamonte, Florida\", \"Runner-Up\", \"2–1\"]\n[\"1985\", \"American LL\", \"Morristown, Tennessee\", \"Third Place\", \"2–1\"]\n[\"1986\", \"American LL\", \"Sarasota, Florida\", \"Third Place\", \"2–1\"]\n[\"1987\", \"American LL\", \"Morristown, Tennessee\", \"Seventh Place (tie)\", \"0–2\"]\n[\"1988\", \"Northwest 45 LL\", \"Spring, Texas\", \"Third Place\", \"2–1\"]\n[\"1989\", \"Northside LL\", \"Tampa, Florida\", \"Fifth Place\", \"2–1\"]\n[\"1990\", \"Cottage Hill LL\", \"Mobile, Alabama\", \"Fifth Place (tie)\", \"1–1\"]\n[\"1991\", \"National LL\", \"Dunedin, Florida\", \"Sixth Place\", \"1–2\"]\n[\"1992\", \"South Lake Charles LL\", \"Lake Charles, Louisiana\", \"Group Stage\", \"1–2\"]\n[\"1993\", \"Tuckahoe American LL\", \"Richmond, Virginia\", \"Group Stage\", \"0–3\"]\n[\"1994\", \"Central Springfield LL\", \"Springfield, Virginia\", \"Third Place (tie)\", \"2–2\"]\n[\"1995\", \"Northwest 45 LL\", \"Spring, Texas\", \"Runner-Up\", \"3–2\"]\n[\"1996\", \"R.L. Turner LL\", \"Panama City, Florida\", \"Third Place (tie)\", \"3–1\"]\n[\"1997\", \"Manatee G.T. Bray East LL\", \"Bradenton, Florida\", \"Third Place (tie)\", \"2–2\"]\n[\"1998\", \"Greenville LL\", \"Greenville, North Carolina\", \"Third Place (tie)\", \"2–2\"]\n[\"1999\", \"National LL\", \"Phenix City, Alabama\", \"Runner-Up\", \"3–2\"]\n[\"2000\", \"Bellaire LL\", \"Bellaire, Texas\", \"Runner-Up\", \"3–2\"]\n\nQuestion: in what year did the eighth place team have no wins?",
+      "expected": [
+        "1971"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-7092",
+    "table": "csv/204-csv/110.tsv",
+    "lf_table_sha256": "7a41eb8020698bfd42f877d60c9425c78b042a9eba6f0ba89a5ccbd57559b8d7",
+    "page_title": "Little League World Series (South Region)",
+    "article_revision": "551572026",
+    "page_id": "28634571"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

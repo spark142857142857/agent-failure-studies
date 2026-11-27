@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Dutch general election, 1905\nTable (header first; one JSON array per row):\n[\"Party\", \"Votes\", \"%\", \"Seats\", \"+/–\"]\n[\"Liberal Democratic League\", \"164,376\", \"28.2\", \"34\", \"+8\"]\n[\"Anti Revolutionary Party\", \"143,843\", \"24.7\", \"15\", \"–7\"]\n[\"General League of Roman Catholic Caucuses\", \"76,605\", \"13.1\", \"25\", \"0\"]\n[\"Social Democratic Workers' Party\", \"65,561\", \"11.2\", \"7\", \"0\"]\n[\"Christian Historicals\", \"62,770\", \"10.8\", \"8\", \"–2\"]\n[\"Free-thinking Democratic League\", \"51,595\", \"8.8\", \"11\", \"+2\"]\n[\"Other parties\", \"18,638\", \"3.2\", \"0\", \"–1\"]\n[\"Invalid/blank votes\", \"\", \"–\", \"–\", \"–\"]\n[\"Total\", \"583,388\", \"100\", \"100\", \"0\"]\n[\"Registered voters/turnout\", \"752,692\", \"\", \"–\", \"–\"]\n\nQuestion: how many more votes did the liberal democratic league win over the free-thinking democratic league?",
+      "expected": [
+        "112,781"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-4461",
+    "table": "csv/202-csv/191.tsv",
+    "lf_table_sha256": "61a120cd1288792d6dc1e01cda16285f8b1ed1e033097477ffffe766c0ab931e",
+    "page_title": "Dutch general election, 1905",
+    "article_revision": "542590637",
+    "page_id": "803966"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

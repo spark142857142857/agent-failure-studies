@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Appalachian Athletic Conference\nTable (header first; one JSON array per row):\n[\"Institution\", \"Location\", \"Founded\", \"Type\", \"Enrollment\", \"Joined\", \"Nickname\"]\n[\"Bryan College\", \"Dayton, Tennessee\", \"1930\", \"Private (non-denominational)\", \"1,044\", \"2001\", \"Lions\"]\n[\"Columbia College†\", \"Columbia, South Carolina\", \"1854\", \"Private (Methodist)\", \"1,200\", \"2011\", \"Fighting Koalas\"]\n[\"Milligan College\", \"Elizabethton, Tennessee\", \"1866\", \"Private (Disciples of Christ)\", \"1,006\", \"2001\", \"Buffaloes\"]\n[\"Montreat College\", \"Montreat, North Carolina\", \"1916\", \"Private (Presbyterian)\", \"1,145\", \"2001\", \"Cavaliers\"]\n[\"Point University\", \"West Point, Georgia\", \"1937\", \"Private (Christian churches and churches of Christ)\", \"1,000\", \"2011\", \"Skyhawks\"]\n[\"Reinhardt University\", \"Waleska, Georgia\", \"1883\", \"Private (Methodist)\", \"1,057\", \"2009\", \"Eagles\"]\n[\"St. Andrews University\", \"Laurinburg, North Carolina\", \"1958\", \"Private\", \"800\", \"2012\", \"Knights\"]\n[\"Savannah College of Art and Design at Atlanta\", \"Atlanta, Georgia\", \"2005\", \"Private\", \"2,000\", \"2012\", \"Bees\"]\n[\"Tennessee Wesleyan College\", \"Athens, Tennessee\", \"1857\", \"Private (Methodist)\", \"1,103\", \"2001\", \"Bulldogs\"]\n[\"Truett-McConnell College\", \"Cleveland, Georgia\", \"1946\", \"Private/Christian (Baptist)\", \"550\", \"2013\", \"Bears\"]\n[\"Union College\", \"Barbourville, Kentucky\", \"1879\", \"Private/Christian (Methodist)\", \"1,368\", \"2001\", \"Bulldogs\"]\n[\"Virginia Intermont College\", \"Bristol, Virginia\", \"1884\", \"Private/Christian (Baptist)\", \"916\", \"2001\", \"Cobras\"]\n\nQuestion: what is the only conference school located in kentucky?",
+      "expected": [
+        "Union College"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-2266",
+    "table": "csv/203-csv/135.tsv",
+    "lf_table_sha256": "00cb5465f7c78dbac8045b8004b77eddf3ab1da86adc548b31e482f6f4eb41aa",
+    "page_title": "Appalachian Athletic Conference",
+    "article_revision": "600453477",
+    "page_id": "3472832"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

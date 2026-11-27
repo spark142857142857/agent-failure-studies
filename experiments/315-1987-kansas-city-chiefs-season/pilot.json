@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1987 Kansas City Chiefs season\nTable (header first; one JSON array per row):\n[\"Week\", \"Date\", \"Opponent\", \"Result\", \"Attendance\"]\n[\"1\", \"September 13, 1987\", \"San Diego Chargers\", \"W 20–13\", \"56,940\"]\n[\"2\", \"September 20, 1987\", \"at Seattle Seahawks\", \"L 43–14\", \"61,667\"]\n[\"–\", \"September 27, 1987\", \"Minnesota Vikings\", \"canceled\", \"\"]\n[\"3\", \"October 4, 1987\", \"at Los Angeles Raiders\", \"L 35–17\", \"10,708\"]\n[\"4\", \"October 11, 1987\", \"at Miami Dolphins\", \"L 42–0\", \"25,867\"]\n[\"5\", \"October 18, 1987\", \"Denver Broncos\", \"L 26–17\", \"20,296\"]\n[\"6\", \"October 25, 1987\", \"at San Diego Chargers\", \"L 42–21\", \"47,972\"]\n[\"7\", \"November 1, 1987\", \"at Chicago Bears\", \"L 31–28\", \"63,498\"]\n[\"8\", \"November 8, 1987\", \"Pittsburgh Steelers\", \"L 17–16\", \"45,249\"]\n[\"9\", \"November 15, 1987\", \"New York Jets\", \"L 16–9\", \"40,718\"]\n[\"10\", \"November 22, 1987\", \"Green Bay Packers\", \"L 23–3\", \"34,611\"]\n[\"11\", \"November 26, 1987\", \"at Detroit Lions\", \"W 27–20\", \"43,820\"]\n[\"12\", \"December 6, 1987\", \"at Cincinnati Bengals\", \"L 30–27\", \"46,489\"]\n[\"13\", \"December 13, 1987\", \"Los Angeles Raiders\", \"W 16–10\", \"63,834\"]\n[\"14\", \"December 19, 1987\", \"at Denver Broncos\", \"L 20–17\", \"75,053\"]\n[\"15\", \"December 27, 1987\", \"Seattle Seahawks\", \"W 41–20\", \"20,370\"]\n\nQuestion: what is the total number wins for the season ?",
+      "expected": [
+        "4"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2227",
+    "table": "csv/204-csv/80.tsv",
+    "lf_table_sha256": "0aa81d45c30f84b7e620a2db6ee6e9f2d922d65cc293088235c05da20c365eef",
+    "page_title": "1987 Kansas City Chiefs season",
+    "article_revision": "584051279",
+    "page_id": "12536810"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

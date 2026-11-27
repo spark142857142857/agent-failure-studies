@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of awards and nominations received by Charlie Sheen\nTable (header first; one JSON array per row):\n[\"Year\", \"Result\", \"Award\", \"Film\"]\n[\"1989\", \"Won\", \"Bronze Wrangler Theatrical Motion Picture\", \"Young Guns\"]\n[\"1999\", \"Nominated\", \"SAG Award Outstanding Performance by a Cast in a Theatrical Motion Picture\", \"Being John Malkovich\"]\n[\"1999\", \"Nominated\", \"Online Film Critics Society Award for Best Cast\", \"Being John Malkovich\"]\n[\"2001\", \"Nominated\", \"ALMA Award Outstanding Actor in a Television Series\", \"Spin City\"]\n[\"2002\", \"Nominated\", \"ALMA Award Outstanding Actor in a Television Series\", \"Spin City\"]\n[\"2002\", \"Won\", \"Golden Globe Award Best Performance by an Actor in a Television Series - Musical or Comedy\", \"Spin City\"]\n[\"2002\", \"Nominated\", \"Kids' Choice Awards Favorite Television Actor\", \"Two and a Half Men\"]\n[\"2005\", \"Nominated\", \"SAG Award Outstanding Performance by a Male Actor in a Comedy Series\", \"Two and a Half Men\"]\n[\"2005\", \"Nominated\", \"Golden Globe Award for Best Actor – Television Series Musical or Comedy\", \"Two and a Half Men\"]\n[\"2006\", \"Won\", \"Golden Icon Award Best Actor - Comedy Series\", \"Two and a Half Men\"]\n[\"2006\", \"Nominated\", \"Emmy Award for Outstanding Lead Actor - Comedy Series\", \"Two and a Half Men\"]\n[\"2006\", \"Nominated\", \"Golden Globe Award for Best Actor – Television Series Musical or Comedy\", \"Two and a Half Men\"]\n[\"2007\", \"Nominated\", \"People's Choice Award Favorite Male TV Star\", \"\"]\n[\"2007\", \"Nominated\", \"Teen Choice Award Choice TV Actor: Comedy\", \"Two and a Half Men\"]\n[\"2007\", \"Nominated\", \"Emmy Award for Outstanding Lead Actor - Comedy Series\", \"Two and a Half Men\"]\n[\"2008\", \"Nominated\", \"People's Choice Award Favorite Male TV Star\", \"\"]\n[\"2008\", \"Nominated\", \"Teen Choice Awards Choice TV Actor: Comedy\", \"Two and a Half Men\"]\n[\"2008\", \"Nominated\", \"Outstanding Lead Actor - Comedy Series\", \"Two and a Half Men\"]\n[\"2008\", \"Won\", \"ALMA Award Outstanding Actor in a Comedy Television Series\", \"Two and a Half Men\"]\n[\"2010\", \"Nominated\", \"SAG Award Outstanding Performance by a Male Actor in a Comedy Series\", \"Two and a Half Men\"]\n[\"2012\", \"Won\", \"WWE Slammy Award Top Social Media Ambassador\", \"WWE Raw\"]\n\nQuestion: how many awards that charlie sheen was nominated for did he actually win between 1989 and 2012?",
+      "expected": [
+        "5"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2062",
+    "table": "csv/203-csv/709.tsv",
+    "lf_table_sha256": "03e94952dddd5fcf70dd10e4850726e7ac6c0279f28de5f5d896a1ba58fdeffe",
+    "page_title": "List of awards and nominations received by Charlie Sheen",
+    "article_revision": "587246251",
+    "page_id": "18603359"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

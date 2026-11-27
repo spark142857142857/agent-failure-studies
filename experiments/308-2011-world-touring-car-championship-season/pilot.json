@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2011 World Touring Car Championship season\nTable (header first; one JSON array per row):\n[\"Race\", \"Race Name\", \"Pole Position\", \"Fastest lap\", \"Winning driver\", \"Winning team\", \"Yokohama winner\", \"Jay-Ten Winner\", \"Report\"]\n[\"1\", \"Race of Brazil\", \"Robert Huff\", \"Robert Huff\", \"Robert Huff\", \"Chevrolet\", \"Kristian Poulsen\", \"Michel Nykjær\", \"Report\"]\n[\"2\", \"Race of Brazil\", \"\", \"Robert Huff\", \"Alain Menu\", \"Chevrolet\", \"Javier Villa\", \"Pepe Oriola\", \"Report\"]\n[\"3\", \"Race of Belgium\", \"Robert Huff\", \"Robert Huff\", \"Robert Huff\", \"Chevrolet\", \"Kristian Poulsen\", \"Michel Nykjær\", \"Report\"]\n[\"4\", \"Race of Belgium\", \"\", \"Javier Villa\", \"Gabriele Tarquini\", \"Lukoil – SUNRED\", \"Darryl O'Young\", \"Michel Nykjær\", \"Report\"]\n[\"5\", \"Race of Italy\", \"Robert Huff\", \"Yvan Muller\", \"Robert Huff\", \"Chevrolet\", \"Norbert Michelisz\", \"Fredy Barth\", \"Report\"]\n[\"6\", \"Race of Italy\", \"\", \"Yvan Muller\", \"Robert Huff\", \"Chevrolet\", \"Kristian Poulsen\", \"Pepe Oriola\", \"Report\"]\n[\"7\", \"Race of Hungary\", \"Alain Menu\", \"Norbert Michelisz\", \"Alain Menu\", \"Chevrolet\", \"Norbert Michelisz\", \"Aleksei Dudukalo\", \"Report\"]\n[\"8\", \"Race of Hungary\", \"\", \"Norbert Michelisz\", \"Yvan Muller\", \"Chevrolet\", \"Franz Engstler\", \"Aleksei Dudukalo\", \"Report\"]\n[\"9\", \"Race of the Czech Republic\", \"Yvan Muller\", \"Robert Huff\", \"Robert Huff\", \"Chevrolet\", \"Kristian Poulsen\", \"Aleksei Dudukalo\", \"Report\"]\n[\"10\", \"Race of the Czech Republic\", \"\", \"Yvan Muller\", \"Yvan Muller\", \"Chevrolet\", \"Michel Nykjær\", \"Aleksei Dudukalo\", \"Report\"]\n[\"11\", \"Race of Portugal\", \"Alain Menu\", \"Alain Menu\", \"Alain Menu\", \"Chevrolet\", \"Norbert Michelisz\", \"no finishers\", \"Report\"]\n[\"12\", \"Race of Portugal\", \"\", \"Robert Huff\", \"Robert Huff\", \"Chevrolet\", \"Norbert Michelisz\", \"Aleksei Dudukalo\", \"Report\"]\n[\"13\", \"Race of UK\", \"Yvan Muller\", \"Robert Huff\", \"Yvan Muller\", \"Chevrolet\", \"Franz Engstler\", \"no finishers\", \"Report\"]\n[\"14\", \"Race of UK\", \"\", \"Yvan Muller\", \"Yvan Muller\", \"Chevrolet\", \"Franz Engstler\", \"no finishers\", \"Report\"]\n[\"15\", \"Race of Germany\", \"Yvan Muller\", \"Robert Huff\", \"Yvan Muller\", \"Chevrolet\", \"Stefano D'Aste\", \"Ibrahim Okyay\", \"Report\"]\n[\"16\", \"Race of Germany\", \"\", \"Tom Coronel\", \"Franz Engstler\", \"Liqui Moly Team Engstler\", \"Franz Engstler\", \"Ibrahim Okyay\", \"Report\"]\n[\"17\", \"Race of Spain\", \"Yvan Muller\", \"Yvan Muller\", \"Yvan Muller\", \"Chevrolet\", \"Kristian Poulsen\", \"Fabio Fabiani\", \"Report\"]\n[\"18\", \"Race of Spain\", \"\", \"Yvan Muller\", \"Yvan Muller\", \"Chevrolet\", \"Kristian Poulsen\", \"Fabio Fabiani\", \"Report\"]\n[\"19\", \"Race of Japan\", \"Alain Menu\", \"Alain Menu\", \"Alain Menu\", \"Chevrolet\", \"Michel Nykjær\", \"Charles Ng\", \"Report\"]\n[\"20\", \"Race of Japan\", \"\", \"Robert Dahlgren\", \"Tom Coronel\", \"ROAL Motorsport\", \"Michel Nykjær\", \"Charles Ng\", \"Report\"]\n[\"21\", \"Race of China\", \"Alain Menu\", \"Robert Huff\", \"Alain Menu\", \"Chevrolet\", \"Colin Turkington\", \"Fabio Fabiani\", \"Report\"]\n[\"22\", \"Race of China\", \"\", \"Yvan Muller\", \"Yvan Muller\", \"Chevrolet\", \"Colin Turkington\", \"Fabio Fabiani\", \"Report\"]\n[\"23\", \"Guia Race of Macau\", \"Robert Huff\", \"Yvan Muller\", \"Robert Huff\", \"Chevrolet\", \"Michel Nykjær\", \"Jo Merszei\", \"Report\"]\n[\"24\", \"Guia Race of Macau\", \"\", \"Robert Huff\", \"Robert Huff\", \"Chevrolet\", \"Michel Nykjær\", \"Jo Merszei\", \"Report\"]\n\nQuestion: what was the name of the last race?",
+      "expected": [
+        "Guia Race of Macau"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-4924",
+    "table": "csv/204-csv/137.tsv",
+    "lf_table_sha256": "79ed9a5871ecf53e31cf59c3041f0613e022db0d0238d57abfe25f72c2d5765b",
+    "page_title": "2011 World Touring Car Championship season",
+    "article_revision": "591298664",
+    "page_id": "28750604"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

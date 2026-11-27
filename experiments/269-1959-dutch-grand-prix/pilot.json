@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1959 Dutch Grand Prix\nTable (header first; one JSON array per row):\n[\"Pos\", \"No\", \"Driver\", \"Constructor\", \"Laps\", \"Time/Retired\", \"Grid\", \"Points\"]\n[\"1\", \"7\", \"Jo Bonnier\", \"BRM\", \"75\", \"2:05:26.8\", \"1\", \"8\"]\n[\"2\", \"8\", \"Jack Brabham\", \"Cooper-Climax\", \"75\", \"+ 14.2\", \"2\", \"6\"]\n[\"3\", \"9\", \"Masten Gregory\", \"Cooper-Climax\", \"75\", \"+ 1:23.0\", \"7\", \"4\"]\n[\"4\", \"12\", \"Innes Ireland\", \"Lotus-Climax\", \"74\", \"+ 1 Lap\", \"9\", \"3\"]\n[\"5\", \"1\", \"Jean Behra\", \"Ferrari\", \"74\", \"+ 1 Lap\", \"4\", \"2\"]\n[\"6\", \"3\", \"Phil Hill\", \"Ferrari\", \"73\", \"+ 2 Laps\", \"12\", \"\"]\n[\"7\", \"14\", \"Graham Hill\", \"Lotus-Climax\", \"73\", \"+ 2 Laps\", \"5\", \"\"]\n[\"8\", \"10\", \"Maurice Trintignant\", \"Cooper-Climax\", \"73\", \"+ 2 Laps\", \"11\", \"\"]\n[\"9\", \"16\", \"Cliff Allison\", \"Ferrari\", \"71\", \"+ 4 Laps\", \"15\", \"\"]\n[\"10\", \"15\", \"Carel Godin de Beaufort\", \"Porsche\", \"68\", \"+ 7 Laps\", \"14\", \"\"]\n[\"Ret\", \"11\", \"Stirling Moss\", \"Cooper-Climax\", \"62\", \"Gearbox\", \"3\", \"1\"]\n[\"Ret\", \"6\", \"Harry Schell\", \"BRM\", \"46\", \"Gearbox\", \"6\", \"\"]\n[\"Ret\", \"2\", \"Tony Brooks\", \"Ferrari\", \"42\", \"Oil Leak\", \"8\", \"\"]\n[\"Ret\", \"5\", \"Carroll Shelby\", \"Aston Martin\", \"25\", \"Engine\", \"10\", \"\"]\n[\"Ret\", \"4\", \"Roy Salvadori\", \"Aston Martin\", \"3\", \"Engine\", \"13\", \"\"]\n\nQuestion: how many drivers are from the united states?",
+      "expected": [
+        "4"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-8818",
+    "table": "csv/204-csv/473.tsv",
+    "lf_table_sha256": "ca3df9a90b073cd8e5655a15711cedbf91f3702df557ffcd5d513d975afdb55b",
+    "page_title": "1959 Dutch Grand Prix",
+    "article_revision": "573883709",
+    "page_id": "1122188"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

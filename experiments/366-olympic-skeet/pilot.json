@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Olympic skeet\nTable (header first; one JSON array per row):\n[\"Year\", \"Place\", \"Gold\", \"Silver\", \"Bronze\"]\n[\"1962\", \"Cairo\", \"Mercedes Mata (VEN)\", \"Marjorie Annan (USA)\", \"Elena Shebashova (URS)\"]\n[\"1966\", \"Wiesbaden\", \"Claudia Smirnova (URS)\", \"Mercedes Garcia (VEN)\", \"Michele Valery (FRA)\"]\n[\"1967\", \"Bologna\", \"Larisa Gurvich (URS)\", \"Claudia Smirnova (URS)\", \"Mirella Lenzini (ITA)\"]\n[\"1969\", \"San Sebastian\", \"Nuria Ortiz (MEX)\", \"Larisa Gurvich (URS)\", \"Elena Shebashova (URS)\"]\n[\"1970\", \"Phoenix\", \"Larissa Korchinskaya (URS)\", \"Nuria Ortiz (MEX)\", \"Kari Linden (NOR)\"]\n[\"1971\", \"Bologna\", \"Nuria Ortiz (MEX)\", \"Larissa Korchinskaya (URS)\", \"Kari Linden (NOR)\"]\n[\"1974\", \"Bern\", \"Larissa Korchinskaya (URS)\", \"Saskia Brixner (FRG)\", \"Evior Melander (SWE)\"]\n[\"1975\", \"Munich\", \"Larisa Gurvich (URS)\", \"Pinky Le Grelle (BEL)\", \"Ruth Jordan (FRG)\"]\n[\"1977\", \"Antibes\", \"Ruth Jordan (FRG)\", \"Ila Hill (USA)\", \"Bianca Rosa Hansberg (ITA)\"]\n[\"1978\", \"Seoul\", \"Bianca Rosa Hansberg (ITA)\", \"Terry Bankey (USA)\", \"Ruth Jordan (FRG)\"]\n[\"1979\", \"Montecatini Terme\", \"Bianca Rosa Hansberg (ITA)\", \"Larisa Gurvich (URS)\", \"Svetlana Yakimova (URS)\"]\n[\"1981\", \"Tucuman\", \"Lanying Wu (CHN)\", \"Ila Hill (USA)\", \"Bianca Rosa Hansberg (ITA)\"]\n[\"1982\", \"Caracas\", \"Svetlana Yakimova (URS)\", \"Meimei Feng (CHN)\", \"Weiping Shao (CHN)\"]\n[\"1983\", \"Edmonton\", \"Svetlana Yakimova (URS)\", \"Nuria Ortiz (MEX)\", \"Terry Carlisle (USA)\"]\n[\"1985\", \"Montecatini Terme\", \"Terry Carlisle (USA)\", \"Ling Liu (CHN)\", \"Weiping Shao (CHN)\"]\n[\"1986\", \"Suhl\", \"Svetlana Demina (URS)\", \"Michaela Rink (FRG)\", \"Connie Schiller (USA)\"]\n[\"1987\", \"Valencia\", \"Meimei Feng (CHN)\", \"Bonnie Mc Laurin (USA)\", \"Nuria Ortiz (MEX)\"]\n[\"1989\", \"Montecatini Terme\", \"Shan Zhang (CHN)\", \"Antonella Parrini (ITA)\", \"Erzsebet Vasvari (HUN)\"]\n[\"1990\", \"Moscow\", \"Svetlana Demina (URS)\", \"Erzsebet Vasvari (HUN)\", \"Shan Zhang (CHN)\"]\n[\"1991\", \"Perth\", \"Jong Ran Pak (PRK)\", \"Svetlana Demina (URS)\", \"Erzsebet Vasvari (HUN)\"]\n[\"1994\", \"Fagnano\", \"Erdzhanik Avetisyan (ARM)\", \"Diána Igaly (HUN)\", \"Daniela Bolis (ITA)\"]\n[\"1995\", \"Nicosia\", \"Zemfira Meftakhetdinova (AZE)\", \"Connie Schiller (USA)\", \"Diána Igaly (HUN)\"]\n[\"1997\", \"Lima\", \"Antonella Parrini (ITA)\", \"Diana Valk (NED)\", \"Jaana Pitkanen (FIN)\"]\n[\"1998\", \"Barcelona\", \"Diána Igaly (HUN)\", \"Shan Zhang (CHN)\", \"Andrea Stranovska (SVK)\"]\n[\"1999\", \"Tampere\", \"Erdzhanik Avetisyan (RUS)\", \"Cristina Vitali (ITA)\", \"Svetlana Demina (RUS)\"]\n[\"2001\", \"Cairo\", \"Zemfira Meftakhetdinova (AZE)\", \"Olga Panarina (RUS)\", \"Cristina Vitali (ITA)\"]\n[\"2002\", \"Lahti\", \"Diána Igaly (HUN)\", \"Andrea Stranovska (SVK)\", \"Elena Little (GBR)\"]\n[\"2003\", \"Nicosia\", \"Ning Wei (CHN)\", \"Katiuscia Spada (ITA)\", \"Diána Igaly (HUN)\"]\n[\"2005\", \"Lonato\", \"Veronique Girardet-Allard (FRA)\", \"Cristina Vitali (ITA)\", \"Danka Bartekova (SVK)\"]\n[\"2006\", \"Zagreb\", \"Erdzhanik Avetisyan (RUS)\", \"Chiara Cainero (ITA)\", \"Danka Bartekova (SVK)\"]\n[\"2007\", \"Nicosia\", \"Christine Brinker (GER)\", \"Ning Wei (CHN)\", \"Chiara Cainero (ITA)\"]\n[\"2009\", \"Maribor\", \"Christine Brinker (GER)\", \"Sutiya Jiewchaloemmit (THA)\", \"Katiuscia Spada (ITA)\"]\n\nQuestion: what is the total of silver for cairo",
+      "expected": [
+        "0"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-13808",
+    "table": "csv/204-csv/75.tsv",
+    "lf_table_sha256": "0fc8ca81bca64f6aabcefa868e9dc6d874cdb90c89ce3f202824828bd1fa37ba",
+    "page_title": "Olympic skeet",
+    "article_revision": "552852982",
+    "page_id": "3919664"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

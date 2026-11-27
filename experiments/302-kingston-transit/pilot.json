@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Kingston Transit\nTable (header first; one JSON array per row):\n[\"Route\", \"Destinations\", \"Via\", \"Frequency\\n(minutes)\", \"Peak Hours Only\", \"Former\"]\n[\"1\", \"Montreal Street\\nSt. Lawrence College\", \"Downtown\", \"30\", \"\", \"Cataraqui Town Centre-Woods\"]\n[\"2\", \"Kingston Centre\\nDivision Street\", \"St. Lawrence College\\nDowntown\", \"30\", \"\", \"\"]\n[\"3\", \"Kingston Centre\\nDowntown\", \"Queen Mary Road\\nSt. Lawrence College\\nKing Street\", \"30\", \"\", \"\"]\n[\"4\", \"Princess Street\", \"Cataraqui Town Centre\\nDowntown\", \"30\", \"\", \"\"]\n[\"6\", \"Cataraqui Town Centre\\nSt. Lawrence College\", \"Gardiners Town Centre\", \"30\", \"\", \"Downtown\"]\n[\"7\", \"Dalton/Division\\nMidland/Gardiners\", \"Cataraqui Town Centre\\nTrain Station\\nBus Terminal\", \"30\", \"\", \"\"]\n[\"9\", \"Downtown\\nCataraqui Town Centre\", \"Brock St. / Barrie St.\\nGardiners Town Centre\", \"20\", \"\", \"\"]\n[\"10\", \"Amherstview\\nCataraqui Town Centre\", \"Collins Bay Road\", \"30\", \"\", \"Kingston Centre\"]\n[\"11\", \"Kingston Centre\\nCataraqui Town Centre\", \"Bath Road\\nGardiners Town Centre\", \"30\", \"\", \"(formerly Route 71)\"]\n[\"12\", \"Kingston Centre\\nHighway 15\", \"Downtown\\nCFB Kingston (off-peak only)\", \"30\", \"\", \"-\"]\n[\"12A\", \"CFB Kingston\\nDowntown\", \"\", \"30\", \"X\", \"\"]\n[\"18\", \"Train Station\\nBus Terminal\", \"Downtown\\nQueen's University\\nSt. Lawrence College\", \"*\", \"\", \"Student Circuit\"]\n[\"19\", \"Montreal Street\\nQueen's University\", \"Downtown\", \"30\", \"X\", \"\"]\n[\"14\", \"Train Station\\nCataraqui Town Centre / Midland Avenue\", \"Waterloo-Davis\\nMultiplex\", \"30\", \"\", \"(formerly Route A)\"]\n[\"15\", \"Reddendale\\nCataraqui Town Centre - Woods\", \"Gardiners Town Centre\", \"30\", \"\", \"(formerly Route B)\"]\n[\"16\", \"Train Station\\nBus Terminal\", \"Kingston Centre\", \"30\", \"\", \"(formerly Route C)\"]\n\nQuestion: what is the last stop on route 10?",
+      "expected": [
+        "Cataraqui Town Centre"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-3898",
+    "table": "csv/203-csv/335.tsv",
+    "lf_table_sha256": "e1553f303e3e2f4a3f3e6b40059d1943c31caa2041f5e4463b74f44c00c2d8dc",
+    "page_title": "Kingston Transit",
+    "article_revision": "600940696",
+    "page_id": "10504573"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2006 Alpine Skiing World Cup\nTable (header first; one JSON array per row):\n[\"Date\", \"Place\", \"Disc.\", \"Winner\", \"Second\", \"Third\"]\n[\"22 October 2005\", \"Sölden, Austria\", \"GS\", \"Tina Maze\", \"Janica Kostelić\", \"Anja Pärson\"]\n[\"2 December 2005\", \"Lake Louise, Canada\", \"DH\", \"Elena Fanchini\", \"Michaela Dorfmeister\", \"Alexandra Meissnitzer\"]\n[\"3 December 2005\", \"Lake Louise, Canada\", \"DH\", \"Lindsey Kildow\", \"Sylviane Berthod\", \"Michaela Dorfmeister\"]\n[\"4 December 2005\", \"Lake Louise, Canada\", \"SG\", \"Alexandra Meissnitzer\", \"Andrea Fischbacher\", \"Michaela Dorfmeister\"]\n[\"9 December 2005\", \"Aspen, USA\", \"SG\", \"Nadia Styger\", \"Michaela Dorfmeister\", \"Andrea Fischbacher\"]\n[\"10 December 2005\", \"Aspen, USA\", \"GS\", \"María J. Rienda\", \"Anja Pärson\", \"Kathrin Zettel\"]\n[\"11 December 2005\", \"Aspen, USA\", \"SL\", \"Anja Pärson\", \"Janica Kostelić\", \"Kathrin Zettel\"]\n[\"17 December 2005\", \"Val-d'Isère, France\", \"DH\", \"Lindsey Kildow\", \"Caroline Lalive\", \"Alexandra Meissnitzer\"]\n[\"18 December 2005\", \"Val-d'Isère, France\", \"SG\", \"Michaela Dorfmeister\", \"Alexandra Meissnitzer\", \"Emily Brydon\"]\n[\"21 December 2005\", \"Spindleruv Mlyn, Czech Rep.\", \"GS\", \"Janica Kostelić\", \"Kathrin Zettel\", \"Marlies Schild\"]\n[\"22 December 2005\", \"Spindleruv Mlyn, Czech Rep.\", \"SL\", \"Anja Pärson\", \"Janica Kostelić\", \"Marlies Schild\"]\n[\"28 December 2005\", \"Lienz, Austria\", \"GS\", \"Anja Pärson\", \"Nicole Hosp\", \"Tina Maze\"]\n[\"28 December 2005\", \"Lienz, Austria\", \"SL\", \"Marlies Schild\", \"Nicole Hosp\", \"Janica Kostelić\"]\n[\"5 January 2006\", \"Zagreb, Croatia\", \"SL\", \"Marlies Schild\", \"Kathrin Zettel\", \"Janica Kostelić\"]\n[\"7 January 2006\", \"Maribor, Slovenia\", \"GS\", \"cancelled\", \"\", \"\"]\n[\"8 January 2006\", \"Maribor, Slovenia\", \"SL\", \"Marlies Schild\", \"Janica Kostelić\", \"Therese Borssén\"]\n[\"13 January 2006\", \"Bad Kleinkirchheim, Austria\", \"DH\", \"Anja Pärson\", \"Michaela Dorfmeister\", \"Fränzi Aufdenblatten\"]\n[\"14 January 2006\", \"Bad Kleinkirchheim, Austria\", \"DH\", \"Janica Kostelić\", \"Nike Bent\", \"Michaela Dorfmeister\"]\n[\"15 January 2006\", \"Bad Kleinkirchheim, Austria\", \"SG\", \"Janica Kostelić\", \"Michaela Dorfmeister\\n Alexandra Meissnitzer\", \"\"]\n[\"20 January 2006\", \"St. Moritz, Switzerland\", \"SG\", \"Michaela Dorfmeister\", \"Tina Maze\", \"Nicole Hosp\"]\n[\"20 January 2006\", \"St. Moritz, Switzerland\", \"DH\", \"Michaela Dorfmeister\", \"Renate Götschl\", \"Janica Kostelić\"]\n[\"22 January 2006\", \"St. Moritz, Switzerland\", \"SC\", \"Janica Kostelić\", \"Anja Pärson\", \"Lindsey Kildow\"]\n[\"27 January 2006\", \"Cortina d'Ampezzo, Italy\", \"SG\", \"Anja Pärson\", \"Julia Mancuso\", \"Lindsey Kildow\"]\n[\"28 January 2006\", \"Cortina d'Ampezzo, Italy\", \"DH\", \"Renate Götschl\", \"Julia Mancuso\", \"Elisabeth Görgl\"]\n[\"29 January 2006\", \"Cortina d'Ampezzo, Italy\", \"GS\", \"Nicole Hosp\", \"Geneviève Simard\", \"Elisabeth Görgl\"]\n[\"3 February 2006\", \"Ofterschwang, Germany\", \"GS\", \"María J. Rienda\", \"Anja Pärson\", \"Kathrin Zettel\"]\n[\"4 February 2006\", \"Ofterschwang, Germany\", \"GS\", \"María J. Rienda\\n Anja Pärson\", \"\", \"Julia Mancuso\"]\n[\"5 February 2006\", \"Ofterschwang, Germany\", \"SL\", \"Janica Kostelić\", \"Kathrin Zettel\", \"Marlies Schild\"]\n[\"15-24 Feb.\", \"Torino, Italy\", \"2006 Winter Olympics\", \"2006 Winter Olympics\", \"\", \"\"]\n[\"3 March 2006\", \"Kvitfjell & Hafjell, Norway\", \"SG\", \"Michaela Dorfmeister\\n Lindsey Kildow\\n Nadia Styger\", \"\", \"\"]\n[\"4 March 2006\", \"Kvitfjell & Hafjell, Norway\", \"SC\", \"Janica Kostelić\", \"Anja Pärson\", \"Marlies Schild\"]\n[\"5 March 2006\", \"Kvitfjell & Hafjell, Norway\", \"GS\", \"María J. Rienda\", \"Nicole Hosp\", \"Tanja Poutiainen\"]\n[\"10 March 2006\", \"Levi, Finland\", \"SL\", \"Janica Kostelić\", \"Anja Pärson\", \"Kathrin Zettel\"]\n[\"11 March 2006\", \"Levi, Finland\", \"SL\", \"Anja Pärson\", \"Janica Kostelić\", \"Nicole Hosp\"]\n[\"15 March 2006\", \"Åre, Sweden\", \"DH\", \"Anja Pärson\", \"Lindsey Kildow\", \"Elisabeth Görgl\"]\n[\"16 March 2006\", \"Åre, Sweden\", \"SG\", \"Nicole Hosp\", \"Michaela Dorfmeister\", \"Martina Ertl-Renz\"]\n[\"17 March 2006,\", \"Åre, Sweden\", \"SL\", \"Janica Kostelić\", \"Marlies Schild\", \"Anja Pärson\"]\n[\"18 March 2006\", \"Åre, Sweden\", \"GS\", \"Janica Kostelić\", \"Geneviève Simard\", \"Nicole Hosp\\n Tanja Poutiainen\"]\n\nQuestion: who was the top competitor at the december 9, 2005 games in aspen?",
+      "expected": [
+        "Nadia Styger"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-5434",
+    "table": "csv/204-csv/730.tsv",
+    "lf_table_sha256": "40055544b4a47845749236794ddc5948eddf5208dbe506823f184fe93f23d662",
+    "page_title": "2006 Alpine Skiing World Cup",
+    "article_revision": "595362691",
+    "page_id": "3772242"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

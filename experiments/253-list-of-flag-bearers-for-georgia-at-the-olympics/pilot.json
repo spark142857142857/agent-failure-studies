@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of flag bearers for Georgia at the Olympics\nTable (header first; one JSON array per row):\n[\"#\", \"Event Year\", \"Season\", \"Flag bearer\"]\n[\"10\", \"2012\", \"Summer\", \"Nino Salukvadze\"]\n[\"9\", \"2010\", \"Winter\", \"Iason Abramashvili\"]\n[\"8\", \"2008\", \"Summer\", \"Ramaz Nozadze\"]\n[\"7\", \"2006\", \"Winter\", \"Vakhtang Murvanidze\"]\n[\"6\", \"2004\", \"Summer\", \"Zurab Zviadauri\"]\n[\"5\", \"2002\", \"Winter\", \"Sofia Akhmeteli\"]\n[\"4\", \"2000\", \"Summer\", \"Giorgi Asanidze\"]\n[\"3\", \"1998\", \"Winter\", \"Sofia Akhmeteli\"]\n[\"2\", \"1996\", \"Summer\", \"Giorgi K'andelak'i\"]\n[\"1\", \"1994\", \"Winter\", \"Zurab Dzhidzhishvili\"]\n\nQuestion: after 1994 how may individuals with the first name giorgi bear the flag for georgia in the olympics?",
+      "expected": [
+        "2"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-3623",
+    "table": "csv/204-csv/266.tsv",
+    "lf_table_sha256": "27f3f0573038ab7fca714381b8f1cec36b408ad94a7f51fc3474bdad92c1ff1e",
+    "page_title": "List of flag bearers for Georgia at the Olympics",
+    "article_revision": "504574996",
+    "page_id": "33528012"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

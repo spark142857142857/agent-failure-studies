@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of cinema and movie theater chains\nTable (header first; one JSON array per row):\n[\"Rank\", \"Circuit\", \"Headquarters\", \"Screens\", \"Sites\"]\n[\"1\", \"Regal Entertainment Group\", \"Knoxville,TN\", \"7,318\", \"574\"]\n[\"2\", \"AMC Entertainment Inc\", \"Kansas City, MO\", \"4,988\", \"344\"]\n[\"3\", \"Cinemark Theatres\", \"Plano, TX\", \"4,434\", \"332\"]\n[\"4\", \"Carmike Cinemas, Inc.\", \"Columbus, GA\", \"2,476\", \"249\"]\n[\"5\", \"Cineplex Entertainment\", \"Toronto, ON\", \"1,672\", \"136\"]\n[\"6\", \"Marcus Theatres\", \"Milwaukee, WI\", \"687\", \"55\"]\n[\"7\", \"Harkins Theatres\", \"Phoenix, AZ\", \"440\", \"31\"]\n[\"8\", \"National Amusements\", \"Dedham, MA\", \"423\", \"32\"]\n[\"9\", \"Bow Tie Cinemas\", \"Ridgefield, CT\", \"388\", \"63\"]\n[\"10\", \"Georgia Theatre Company\", \"St. Simon's Island, GA\", \"326\", \"32\"]\n\nQuestion: which circuit has the most screens?",
+      "expected": [
+        "Regal Entertainment Group"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-3716",
+    "table": "csv/203-csv/752.tsv",
+    "lf_table_sha256": "07e00fc7292ce85b58917cabc30d2d53033967fd6ee44e7faa25d6cedb561206",
+    "page_title": "List of cinema and movie theater chains",
+    "article_revision": "601812355",
+    "page_id": "13274048"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

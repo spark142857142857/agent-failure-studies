@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2011 World Youth Championships in Athletics – Girls' high jump\nTable (header first; one JSON array per row):\n[\"Rank\", \"Name\", \"Nationality\", \"1,62\", \"1,67\", \"1,72\", \"1,75\", \"Notes\"]\n[\"1\", \"Dior Delophont\", \"France\", \"–\", \"o\", \"o\", \"o\", \"q\"]\n[\"1\", \"Ligia Grozav\", \"Romania\", \"–\", \"o\", \"o\", \"o\", \"q\"]\n[\"3\", \"Iryna Herashchenko\", \"Ukraine\", \"–\", \"o\", \"xo\", \"o\", \"q\"]\n[\"4\", \"Lucija Zupžic\", \"Croatia\", \"o\", \"o\", \"o\", \"xo\", \"q\"]\n[\"4\", \"Chanice Porter\", \"Jamaica\", \"–\", \"–\", \"–\", \"xo\", \"q\"]\n[\"6\", \"Alexandra Plaza\", \"Germany\", \"o\", \"xo\", \"o\", \"xxo\", \"q\"]\n[\"7\", \"Nikola Parilová\", \"Czech Republic\", \"o\", \"o\", \"o\", \"xxx\", \"q\"]\n[\"7\", \"Ioánna Koltsídou\", \"Greece\", \"o\", \"o\", \"o\", \"xxx\", \"q\"]\n[\"9\", \"Leontia Kallenou\", \"Cyprus\", \"–\", \"xo\", \"xo\", \"xxx\", \"\"]\n[\"10\", \"Anna Pau\", \"Italy\", \"xxo\", \"o\", \"xxo\", \"xxx\", \"\"]\n[\"11\", \"Emily Crutcher\", \"Australia\", \"o\", \"o\", \"xxx\", \"\", \"\"]\n[\"11\", \"Keeley O'Hagan\", \"New Zealand\", \"o\", \"o\", \"xxx\", \"\", \"\"]\n[\"13\", \"Dace Dreimane\", \"Latvia\", \"xo\", \"o\", \"xxx\", \"\", \"\"]\n[\"14\", \"Vivien Baglyos\", \"Hungary\", \"o\", \"xo\", \"xxx\", \"\", \"\"]\n[\"15\", \"Thea Lafond\", \"Dominica\", \"xo\", \"xxx\", \"\", \"\", \"\"]\n\nQuestion: who was the next ranked competitor after dior delophont and ligia grozav?",
+      "expected": [
+        "Iryna Herashchenko"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-115",
+    "table": "csv/204-csv/741.tsv",
+    "lf_table_sha256": "751e5c52110fff3849a4da8c04cb06e6d0377c50d4e431c79d3e0200c6f55a8b",
+    "page_title": "2011 World Youth Championships in Athletics – Girls' high jump",
+    "article_revision": "569294648",
+    "page_id": "32323886"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

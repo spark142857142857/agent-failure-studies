@@ -1,0 +1,30 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2003 World Aquatics Championships\nTable (header first; one JSON array per row):\n[\"Rank\", \"Nation\", \"Gold\", \"Silver\", \"Bronze\", \"Total\"]\n[\"1\", \"United States\", \"12\", \"13\", \"6\", \"31\"]\n[\"2\", \"Russia\", \"10\", \"5\", \"6\", \"21\"]\n[\"3\", \"Australia\", \"8\", \"12\", \"6\", \"26\"]\n[\"4\", \"China\", \"7\", \"4\", \"8\", \"19\"]\n[\"5\", \"Germany\", \"5\", \"6\", \"5\", \"16\"]\n[\"6\", \"Japan\", \"3\", \"3\", \"3\", \"9\"]\n[\"7\", \"Netherlands\", \"3\", \"2\", \"2\", \"7\"]\n[\"8\", \"Great Britain\", \"2\", \"3\", \"3\", \"8\"]\n[\"9\", \"Ukraine\", \"2\", \"3\", \"2\", \"7\"]\n[\"10\", \"Italy\", \"2\", \"2\", \"1\", \"5\"]\n[\"11\", \"Canada\", \"2\", \"0\", \"1\", \"3\"]\n[\"12\", \"Hungary\", \"1\", \"4\", \"1\", \"6\"]\n[\"13\", \"Spain\", \"1\", \"2\", \"3\", \"6\"]\n[\"14\", \"Poland\", \"1\", \"1\", \"0\", \"2\"]\n[\"15\", \"France\", \"1\", \"0\", \"2\", \"3\"]\n[\"16\", \"Finland\", \"1\", \"0\", \"1\", \"2\"]\n[\"17\", \"Belarus\", \"1\", \"0\", \"0\", \"1\"]\n[\"18\", \"Czech Republic\", \"0\", \"2\", \"0\", \"2\"]\n[\"19\", \"Slovakia\", \"0\", \"1\", \"1\", \"2\"]\n[\"20\", \"Denmark\", \"0\", \"1\", \"0\", \"1\"]\n[\"20\", \"Croatia\", \"0\", \"1\", \"0\", \"1\"]\n[\"22\", \"Romania\", \"0\", \"0\", \"2\", \"2\"]\n[\"23\", \"Bulgaria\", \"0\", \"0\", \"1\", \"1\"]\n[\"23\", \"Mexico\", \"0\", \"0\", \"1\", \"1\"]\n[\"23\", \"Serbia and Montenegro\", \"0\", \"0\", \"1\", \"1\"]\n[\"23\", \"South Africa\", \"0\", \"0\", \"1\", \"1\"]\n[\"23\", \"Sweden\", \"0\", \"0\", \"1\", \"1\"]\n[\"23\", \"Tunisia\", \"0\", \"0\", \"1\", \"1\"]\n[\"Total\", \"Total\", \"62\", \"65\", \"59\", \"186\"]\n\nQuestion: which countries each won 3 gold medals?",
+      "expected": [
+        "Japan",
+        "Netherlands"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-7556",
+    "table": "csv/203-csv/653.tsv",
+    "lf_table_sha256": "0cf5a21de82455905eadd96c515b594d22e002bed0a7791bb37bfe50c017f6fb",
+    "page_title": "2003 World Aquatics Championships",
+    "article_revision": "593192360",
+    "page_id": "2301552"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

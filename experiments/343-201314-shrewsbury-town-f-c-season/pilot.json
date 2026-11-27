@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2013–14 Shrewsbury Town F.C. season\nTable (header first; one JSON array per row):\n[\"Place\", \"Position\", \"Number\", \"Name\", \"League One\", \"FA Cup\", \"League Cup\", \"Football League Trophy\", \"Total\"]\n[\"1\", \"MF\", \"4\", \"Luke Summerfield\", \"5\", \"0\", \"0\", \"0\", \"5\"]\n[\"2\", \"MF\", \"17\", \"Paul Parry\", \"3\", \"0\", \"1\", \"0\", \"4\"]\n[\"3\", \"FW\", \"24\", \"Tom Eaves\", \"3\", \"0\", \"0\", \"0\", \"3\"]\n[\"=4\", \"MF\", \"11\", \"Jon Taylor\", \"1\", \"0\", \"0\", \"1\", \"2\"]\n[\"=4\", \"DF\", \"5\", \"Darren Jones *\", \"2\", \"0\", \"0\", \"0\", \"2\"]\n[\"=4\", \"MF\", \"23\", \"Adam Reach *\", \"2\", \"0\", \"0\", \"0\", \"2\"]\n[\"=4\", \"MF\", \"22\", \"Ryan Woods\", \"2\", \"0\", \"0\", \"0\", \"2\"]\n[\"=4\", \"FW\", \"26\", \"Curtis Main *\", \"2\", \"0\", \"0\", \"0\", \"2\"]\n[\"=5\", \"MF\", \"2\", \"Jermaine Grandison\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"=5\", \"MF\", \"8\", \"Dave McAllister\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"=5\", \"FW\", \"15\", \"Aaron Wildig\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"=5\", \"FW\", \"29\", \"Asa Hall\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"=5\", \"FW\", \"7\", \"Gozie Ugwu*\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"=5\", \"DF\", \"18\", \"Connor Goldson\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"=5\", \"MF\", \"10\", \"Nicky Wroe*\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"=5\", \"FW\", \"9\", \"Tom Bradshaw\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n\nQuestion: who had the most assists after paul parry?",
+      "expected": [
+        "Tom Eaves"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-997",
+    "table": "csv/204-csv/575.tsv",
+    "lf_table_sha256": "aca310fefad3dc6673eacbbdef30215b109f71390d6c1c2576321f7620807546",
+    "page_title": "2013–14 Shrewsbury Town F.C. season",
+    "article_revision": "601264573",
+    "page_id": "40313451"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

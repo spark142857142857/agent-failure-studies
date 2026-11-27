@@ -1,0 +1,30 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1949–50 Huddersfield Town F.C. season\nTable (header first; one JSON array per row):\n[\"Name\", \"Nation\", \"Position\", \"League Apps\", \"League Goals\", \"FA Cup Apps\", \"FA Cup Goals\", \"Total Apps\", \"Total Goals\"]\n[\"John Battye\", \"England\", \"DF\", \"22\", \"0\", \"0\", \"0\", \"22\", \"0\"]\n[\"Eddie Boot\", \"England\", \"DF\", \"38\", \"0\", \"1\", \"0\", \"39\", \"0\"]\n[\"Tom Briggs\", \"England\", \"DF\", \"4\", \"0\", \"0\", \"0\", \"4\", \"0\"]\n[\"Ronnie Burke\", \"England\", \"FW\", \"12\", \"5\", \"0\", \"0\", \"12\", \"5\"]\n[\"Ian Duthie\", \"Scotland\", \"MF\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\"]\n[\"Charlie Gallogly\", \"Northern Ireland\", \"DF\", \"15\", \"0\", \"0\", \"0\", \"15\", \"0\"]\n[\"Jimmy Glazzard\", \"England\", \"FW\", \"21\", \"5\", \"1\", \"0\", \"22\", \"5\"]\n[\"Harold Hassall\", \"England\", \"FW\", \"10\", \"4\", \"1\", \"0\", \"11\", \"4\"]\n[\"Bill Hayes\", \"Republic of Ireland\", \"DF\", \"17\", \"0\", \"1\", \"0\", \"18\", \"0\"]\n[\"George Hepplewhite\", \"England\", \"DF\", \"36\", \"0\", \"1\", \"0\", \"37\", \"0\"]\n[\"Bob Hesford\", \"England\", \"GK\", \"6\", \"0\", \"0\", \"0\", \"6\", \"0\"]\n[\"George Howe\", \"England\", \"DF\", \"5\", \"0\", \"0\", \"0\", \"5\", \"0\"]\n[\"Jack Howe\", \"England\", \"DF\", \"20\", \"1\", \"1\", \"0\", \"21\", \"1\"]\n[\"Donald Hunter\", \"England\", \"DF\", \"7\", \"0\", \"0\", \"0\", \"7\", \"0\"]\n[\"Joe Lynn\", \"England\", \"MF\", \"5\", \"0\", \"0\", \"0\", \"5\", \"0\"]\n[\"Don McEvoy\", \"England\", \"DF\", \"5\", \"2\", \"0\", \"0\", \"5\", \"2\"]\n[\"Johnny McKenna\", \"Northern Ireland\", \"MF\", \"40\", \"3\", \"1\", \"0\", \"41\", \"3\"]\n[\"Vic Metcalfe\", \"England\", \"MF\", \"41\", \"11\", \"1\", \"0\", \"42\", \"11\"]\n[\"Harry Mills\", \"England\", \"GK\", \"34\", \"0\", \"1\", \"0\", \"35\", \"0\"]\n[\"Lol Morgan\", \"England\", \"DF\", \"6\", \"0\", \"0\", \"0\", \"6\", \"0\"]\n[\"Albert Nightingale\", \"England\", \"MF\", \"39\", \"7\", \"1\", \"0\", \"40\", \"7\"]\n[\"Jack Percival\", \"England\", \"DF\", \"7\", \"0\", \"0\", \"0\", \"7\", \"0\"]\n[\"Arnold Rodgers\", \"England\", \"FW\", \"4\", \"2\", \"0\", \"0\", \"4\", \"2\"]\n[\"Conway Smith\", \"England\", \"MF\", \"10\", \"0\", \"0\", \"0\", \"10\", \"0\"]\n[\"Henry Stewart\", \"England\", \"DF\", \"15\", \"0\", \"0\", \"0\", \"15\", \"0\"]\n[\"Jeff Taylor\", \"England\", \"FW\", \"21\", \"11\", \"0\", \"0\", \"21\", \"11\"]\n[\"Ray Taylor\", \"England\", \"MF\", \"2\", \"0\", \"0\", \"0\", \"2\", \"0\"]\n[\"Jack Wheeler\", \"England\", \"GK\", \"2\", \"0\", \"0\", \"0\", \"2\", \"0\"]\n[\"Bill Whittaker\", \"England\", \"DF\", \"16\", \"0\", \"0\", \"0\", \"16\", \"0\"]\n[\"Harry Yates\", \"England\", \"MF\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\"]\n\nQuestion: who is last for total league appearances? list all if there is more then one.",
+      "expected": [
+        "Ian Duthie",
+        "Harry Yates"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-1774",
+    "table": "csv/203-csv/602.tsv",
+    "lf_table_sha256": "67df27ef617d9ce90972727e3bcea85075edb5891fdde15e05b585086caa90ca",
+    "page_title": "1949–50 Huddersfield Town F.C. season",
+    "article_revision": "551474876",
+    "page_id": "19638311"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

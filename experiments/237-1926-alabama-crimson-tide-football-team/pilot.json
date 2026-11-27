@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1926 Alabama Crimson Tide football team\nTable (header first; one JSON array per row):\n[\"Date\", \"Opponent\", \"Site\", \"Result\"]\n[\"September 24\", \"Millsaps*\", \"Denny Field • Tuscaloosa, AL\", \"W 54–0\"]\n[\"October 2\", \"at Vanderbilt\", \"Dudley Field • Nashville, TN\", \"W 19–7\"]\n[\"October 9\", \"at Mississippi A&M\", \"Meridian Fairgrounds • Meridian, MS (Rivalry)\", \"W 26–7\"]\n[\"October 16\", \"at Georgia Tech\", \"Grant Field • Atlanta, GA\", \"W 21–0\"]\n[\"October 23\", \"Sewanee\", \"Rickwood Field • Birmingham, AL\", \"W 2–0\"]\n[\"October 30\", \"LSU\", \"Denny Field • Tuscaloosa, AL (Rivalry)\", \"W 24–0\"]\n[\"November 6\", \"Kentucky\", \"Rickwood Field • Birmingham, AL\", \"W 14–0\"]\n[\"November 13\", \"Florida\", \"Cramton Bowl • Montgomery, AL\", \"W 49–0\"]\n[\"November 25\", \"Georgia\", \"Rickwood Field • Birmingham, AL\", \"W 33–6\"]\n[\"January 1, 1927\", \"vs. Stanford*\", \"Rose Bowl • Pasadena, CA (Rose Bowl)\", \"T 7–7\"]\n\nQuestion: what is the difference between their score at vanderbilt and georgia tech?",
+      "expected": [
+        "2"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-1996",
+    "table": "csv/204-csv/412.tsv",
+    "lf_table_sha256": "9f6823ef5958dd395d9831893bdfdcb647f815810ab40cd74a247b3ed970771a",
+    "page_title": "1926 Alabama Crimson Tide football team",
+    "article_revision": "575240753",
+    "page_id": "24697517"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

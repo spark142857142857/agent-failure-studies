@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2003 Grand Prix of Monterey\nTable (header first; one JSON array per row):\n[\"Pos\", \"No\", \"Driver\", \"Team\", \"Laps\", \"Time/Retired\", \"Grid\", \"Points\"]\n[\"1\", \"32\", \"Patrick Carpentier\", \"Team Player's\", \"87\", \"1:48:11.023\", \"1\", \"22\"]\n[\"2\", \"1\", \"Bruno Junqueira\", \"Newman/Haas Racing\", \"87\", \"+0.8 secs\", \"2\", \"17\"]\n[\"3\", \"3\", \"Paul Tracy\", \"Team Player's\", \"87\", \"+28.6 secs\", \"3\", \"14\"]\n[\"4\", \"9\", \"Michel Jourdain, Jr.\", \"Team Rahal\", \"87\", \"+40.8 secs\", \"13\", \"12\"]\n[\"5\", \"34\", \"Mario Haberfeld\", \"Mi-Jack Conquest Racing\", \"87\", \"+42.1 secs\", \"6\", \"10\"]\n[\"6\", \"20\", \"Oriol Servià\", \"Patrick Racing\", \"87\", \"+1:00.2\", \"10\", \"8\"]\n[\"7\", \"51\", \"Adrian Fernández\", \"Fernández Racing\", \"87\", \"+1:01.4\", \"5\", \"6\"]\n[\"8\", \"12\", \"Jimmy Vasser\", \"American Spirit Team Johansson\", \"87\", \"+1:01.8\", \"8\", \"5\"]\n[\"9\", \"7\", \"Tiago Monteiro\", \"Fittipaldi-Dingman Racing\", \"86\", \"+ 1 Lap\", \"15\", \"4\"]\n[\"10\", \"55\", \"Mario Domínguez\", \"Herdez Competition\", \"86\", \"+ 1 Lap\", \"11\", \"3\"]\n[\"11\", \"27\", \"Bryan Herta\", \"PK Racing\", \"86\", \"+ 1 Lap\", \"12\", \"2\"]\n[\"12\", \"31\", \"Ryan Hunter-Reay\", \"American Spirit Team Johansson\", \"86\", \"+ 1 Lap\", \"17\", \"1\"]\n[\"13\", \"19\", \"Joël Camathias\", \"Dale Coyne Racing\", \"85\", \"+ 2 Laps\", \"18\", \"0\"]\n[\"14\", \"33\", \"Alex Tagliani\", \"Rocketsports Racing\", \"85\", \"+ 2 Laps\", \"14\", \"0\"]\n[\"15\", \"4\", \"Roberto Moreno\", \"Herdez Competition\", \"85\", \"+ 2 Laps\", \"9\", \"0\"]\n[\"16\", \"11\", \"Geoff Boss\", \"Dale Coyne Racing\", \"83\", \"Mechanical\", \"19\", \"0\"]\n[\"17\", \"2\", \"Sébastien Bourdais\", \"Newman/Haas Racing\", \"77\", \"Mechanical\", \"4\", \"0\"]\n[\"18\", \"15\", \"Darren Manning\", \"Walker Racing\", \"12\", \"Mechanical\", \"7\", \"0\"]\n[\"19\", \"5\", \"Rodolfo Lavín\", \"Walker Racing\", \"10\", \"Mechanical\", \"16\", \"0\"]\n\nQuestion: how many drivers drove at least 86 laps?",
+      "expected": [
+        "12"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-1879",
+    "table": "csv/203-csv/659.tsv",
+    "lf_table_sha256": "5f6a17f9cdfc1203f2e5ab7408505a0ce0ac2a404966a6720ee404b725e2aeed",
+    "page_title": "2003 Grand Prix of Monterey",
+    "article_revision": "589352391",
+    "page_id": "18805166"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

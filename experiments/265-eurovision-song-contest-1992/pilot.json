@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Eurovision Song Contest 1992\nTable (header first; one JSON array per row):\n[\"Draw\", \"Country\", \"Language\", \"Artist\", \"Song\", \"English translation\", \"Place\", \"Points\"]\n[\"01\", \"Spain\", \"Spanish\", \"Serafín Zubiri\", \"\\\"Todo esto es la música\\\"\", \"All this is music\", \"14\", \"37\"]\n[\"02\", \"Belgium\", \"French\", \"Morgane\", \"\\\"Nous, on veut des violons\\\"\", \"We want violins\", \"20\", \"11\"]\n[\"03\", \"Israel\", \"Hebrew\", \"Dafna Dekel\", \"\\\"Ze Rak Sport\\\" (זה רק ספורט)\", \"It's just sport\", \"6\", \"85\"]\n[\"04\", \"Turkey\", \"Turkish\", \"Aylin Vatankoş\", \"\\\"Yaz Bitti\\\"\", \"Summer is over\", \"19\", \"17\"]\n[\"05\", \"Greece\", \"Greek\", \"Cleopatra\", \"\\\"Olou Tou Kosmou I Elpida\\\"\\n(Όλου του κόσμου η Ελπίδα)\", \"The whole world's hope\", \"5\", \"94\"]\n[\"06\", \"France\", \"French, Antillean Creole\", \"Kali\", \"\\\"Monté la riviè\\\"\", \"Go up the river\", \"8\", \"73\"]\n[\"07\", \"Sweden\", \"Swedish\", \"Christer Björkman\", \"\\\"I morgon är en annan dag\\\"\", \"Tomorrow is another day\", \"22\", \"9\"]\n[\"08\", \"Portugal\", \"Portuguese\", \"Dina\", \"\\\"Amor d'água fresca\\\"\", \"Fresh water love\", \"17\", \"26\"]\n[\"09\", \"Cyprus\", \"Greek\", \"Evridiki\", \"\\\"Teriazoume\\\" (Ταιριάζουμε)\", \"We hit it off\", \"11\", \"57\"]\n[\"10\", \"Malta\", \"English\", \"Mary Spiteri\", \"\\\"Little Child\\\"\", \"–\", \"3\", \"123\"]\n[\"11\", \"Iceland\", \"Icelandic\", \"Heart 2 Heart\", \"\\\"Nei eða já\\\"\", \"No or yes?\", \"7\", \"80\"]\n[\"12\", \"Finland\", \"Finnish\", \"Pave Maijanen\", \"\\\"Yamma, yamma\\\"\", \"–\", \"23\", \"4\"]\n[\"13\", \"Switzerland\", \"French\", \"Daisy Auvray\", \"\\\"Mister Music Man\\\"\", \"–\", \"15\", \"32\"]\n[\"14\", \"Luxembourg\", \"Luxembourgish\", \"Marion Welter & Kontinent\", \"\\\"Sou fräi\\\"\", \"So free\", \"21\", \"10\"]\n[\"15\", \"Austria\", \"German\", \"Tony Wegas\", \"\\\"Zusammen geh'n\\\"\", \"Go together\", \"10\", \"63\"]\n[\"16\", \"United Kingdom\", \"English\", \"Michael Ball\", \"\\\"One Step Out of Time\\\"\", \"–\", \"2\", \"139\"]\n[\"17\", \"Ireland\", \"English\", \"Linda Martin\", \"\\\"Why Me?\\\"\", \"–\", \"1\", \"155\"]\n[\"18\", \"Denmark\", \"Danish\", \"Kenny Lübcke & Lotte Nilsson\", \"\\\"Alt det som ingen ser\\\"\", \"All the things that nobody sees\", \"12\", \"47\"]\n[\"19\", \"Italy\", \"Italian\", \"Mia Martini\", \"\\\"Rapsodia\\\"\", \"Rhapsody\", \"4\", \"111\"]\n[\"20\", \"FR Yugoslavia\", \"Serbian\", \"Extra Nena\", \"\\\"Ljubim te pesmama\\\"\\n(Љубим те песмама)\", \"I'm kissing you with songs\", \"13\", \"44\"]\n[\"21\", \"Norway\", \"Norwegian\", \"Merethe Trøan\", \"\\\"Visjoner\\\"\", \"Visions\", \"18\", \"23\"]\n[\"22\", \"Germany\", \"German\", \"Wind\", \"\\\"Träume sind für alle da\\\"\", \"Dreams are there for everyone\", \"16\", \"27\"]\n[\"23\", \"Netherlands\", \"Dutch\", \"Humphrey Campbell\", \"\\\"Wijs me de weg\\\"\", \"Show me the way\", \"9\", \"67\"]\n\nQuestion: what was the country previous to belgium on the table?",
+      "expected": [
+        "Spain"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-12405",
+    "table": "csv/203-csv/803.tsv",
+    "lf_table_sha256": "2cf5c2afc044a91f4eeec8305ac56835f9fee86794faac819dad1d6a9033272e",
+    "page_title": "Eurovision Song Contest 1992",
+    "article_revision": "601578757",
+    "page_id": "185191"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1981 PGA Championship\nTable (header first; one JSON array per row):\n[\"Place\", \"Player\", \"Country\", \"Score\", \"To par\", \"Money ($)\"]\n[\"1\", \"Larry Nelson\", \"United States\", \"70-66-66-71=273\", \"−7\", \"60,000\"]\n[\"2\", \"Fuzzy Zoeller\", \"United States\", \"70-68-68-71=277\", \"−3\", \"40,000\"]\n[\"3\", \"Dan Pohl\", \"United States\", \"69-67-73-69=278\", \"−2\", \"25,000\"]\n[\"T4\", \"Isao Aoki\", \"Japan\", \"75-68-66-70=279\", \"−1\", \"13,146\"]\n[\"T4\", \"Keith Fergus\", \"United States\", \"71-71-69-68=279\", \"−1\", \"13,146\"]\n[\"T4\", \"Bob Gilder\", \"United States\", \"74-69-70-66=279\", \"−1\", \"13,146\"]\n[\"T4\", \"Tom Kite\", \"United States\", \"71-67-69-72=279\", \"−1\", \"13,146\"]\n[\"T4\", \"Bruce Lietzke\", \"United States\", \"70-70-71-68=279\", \"−1\", \"13,146\"]\n[\"T4\", \"Jack Nicklaus\", \"United States\", \"71-68-71-69=279\", \"−1\", \"13,146\"]\n[\"T4\", \"Greg Norman\", \"Australia\", \"73-67-68-71=279\", \"−1\", \"13,146\"]\n\nQuestion: what were the total number of players?",
+      "expected": [
+        "10"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-10696",
+    "table": "csv/203-csv/555.tsv",
+    "lf_table_sha256": "2eec44d56a07115ba76fba701f5e25fb6688c18a09d293fac934a9d1bc715bf0",
+    "page_title": "1981 PGA Championship",
+    "article_revision": "588326368",
+    "page_id": "18168735"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

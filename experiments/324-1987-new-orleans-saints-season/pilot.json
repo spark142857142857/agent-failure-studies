@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1987 New Orleans Saints season\nTable (header first; one JSON array per row):\n[\"Week\", \"Date\", \"Opponent\", \"Result\", \"Attendance\"]\n[\"1\", \"September 13, 1987\", \"Cleveland Browns\", \"W 28–21\", \"59,900\"]\n[\"2\", \"September 20, 1987\", \"at Philadelphia Eagles\", \"L 27–21\", \"57,485\"]\n[\"–\", \"September 27, 1987\", \"Atlanta Falcons\", \"canceled\", \"\"]\n[\"3\", \"October 4, 1987\", \"Los Angeles Rams\", \"W 37–10\", \"29,745\"]\n[\"4\", \"October 11, 1987\", \"at St. Louis Cardinals\", \"L 24–19\", \"11,795\"]\n[\"5\", \"October 18, 1987\", \"at Chicago Bears\", \"W 19–17\", \"46,813\"]\n[\"6\", \"October 25, 1987\", \"San Francisco 49ers\", \"L 24–22\", \"60,497\"]\n[\"7\", \"November 1, 1987\", \"at Atlanta Falcons\", \"W 38–0\", \"42,196\"]\n[\"8\", \"November 8, 1987\", \"at Los Angeles Rams\", \"W 31–14\", \"43,379\"]\n[\"9\", \"November 15, 1987\", \"at San Francisco 49ers\", \"W 26–24\", \"60,436\"]\n[\"10\", \"November 22, 1987\", \"New York Giants\", \"W 23–14\", \"67,639\"]\n[\"11\", \"November 29, 1987\", \"at Pittsburgh Steelers\", \"W 20–16\", \"47,896\"]\n[\"12\", \"December 6, 1987\", \"Tampa Bay Buccaneers\", \"W 44–34\", \"66,471\"]\n[\"13\", \"December 13, 1987\", \"Houston Oilers\", \"W 24–10\", \"68,257\"]\n[\"14\", \"December 20, 1987\", \"at Cincinnati Bengals\", \"W 41–24\", \"43,424\"]\n[\"15\", \"December 27, 1987\", \"Green Bay Packers\", \"W 33–24\", \"68,364\"]\n\nQuestion: how much higher was the attendance in week 15 as compared to in week 14?",
+      "expected": [
+        "24,940"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-11144",
+    "table": "csv/203-csv/691.tsv",
+    "lf_table_sha256": "0ae9271ae8d321bbbe31066a362b322eadbc2085103392ad3fa70bd499846b2e",
+    "page_title": "1987 New Orleans Saints season",
+    "article_revision": "589030424",
+    "page_id": "16713026"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

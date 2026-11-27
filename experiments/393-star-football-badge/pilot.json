@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Star (football badge)\nTable (header first; one JSON array per row):\n[\"National Team\", \"Title(s)\\nrepresented\", \"First\\nworn\", \"Number\\nof stars\", \"Notes\"]\n[\"Brazil\", \"World Cup\", \"1971\", \"5\", \"Third win was in 1970; fourth and fifth stars added after 1994 and 2002 wins. Briefly wore 2 stars on a tour of Europe in 1968.\"]\n[\"Italy\", \"World Cup\", \"1982\", \"4\", \"Added after third win; fourth star added after the 2006 win. Incorporated into the badge since 2006.\"]\n[\"Germany\", \"World Cup\", \"1996\", \"3\", \"1954, 1974, Third win was in 1990.\"]\n[\"Uruguay\", \"World Cup and Olympics\", \"1930\", \"4\", \"Represent 2 World Cups (1930 & 1950) and 2 Olympic football titles (1924 & 1928) recognized as FIFA World Championships.\"]\n[\"Argentina\", \"World Cup\", \"2003\", \"2\", \"1978, Second win was in 1986.\"]\n[\"England\", \"World Cup\", \"2003\", \"1\", \"Title won in 1966. Star added after a campaign on Sky Sports' Soccer AM programme, first worn on the sleeve.\"]\n[\"France\", \"World Cup\", \"1998\", \"1\", \"Title won in 1998. Star added above their badge which was unveiled at their opening qualifying game for Euro 2000\"]\n[\"Spain\", \"World Cup\", \"2010\", \"1\", \"Title won in 2010. Spain played in their away kit for the final, but upon winning the World Cup they changed into their home kit, complete with a star above the badge, for the presentation ceremony.\"]\n\nQuestion: what is the number of stars italy has?",
+      "expected": [
+        "4"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-12524",
+    "table": "csv/204-csv/543.tsv",
+    "lf_table_sha256": "3aad65809c8d0f27f7e2b1633536d9a4a503c9441798f058cb05ae5b0c765cbb",
+    "page_title": "Star (football badge)",
+    "article_revision": "601735977",
+    "page_id": "3750798"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

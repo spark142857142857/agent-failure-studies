@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2005–06 Top 14 season\nTable (header first; one JSON array per row):\n[\"Club\", \"Played\", \"Won\", \"Drawn\", \"Lost\", \"Points for\", \"Points against\", \"Bonus points\", \"Points\"]\n[\"Biarritz Olympique\", \"26\", \"19\", \"\", \"7\", \"694\", \"350\", \"14\", \"90\"]\n[\"Stade Français\", \"26\", \"19\", \"\", \"7\", \"633\", \"437\", \"13\", \"89\"]\n[\"Stade Toulousain\", \"26\", \"19\", \"\", \"7\", \"713\", \"427\", \"12\", \"88\"]\n[\"USA Perpignan\", \"26\", \"18\", \"\", \"8\", \"671\", \"398\", \"12\", \"84\"]\n[\"SU Agen\", \"26\", \"15\", \"\", \"11\", \"655\", \"540\", \"10\", \"70\"]\n[\"CS Bourgoin-Jallieu\", \"26\", \"14\", \"\", \"12\", \"591\", \"516\", \"11\", \"67\"]\n[\"Castres Olympique\", \"26\", \"13\", \"\", \"13\", \"685\", \"559\", \"14\", \"66\"]\n[\"ASM Clermont\", \"26\", \"14\", \"\", \"12\", \"577\", \"569\", \"7\", \"63\"]\n[\"CA Brive\", \"26\", \"10\", \"1\", \"15\", \"431\", \"553\", \"9\", \"51\"]\n[\"RC Narbonne\", \"26\", \"11\", \"\", \"15\", \"533\", \"775\", \"3\", \"47\"]\n[\"Montpellier RC\", \"26\", \"9\", \"0\", \"17\", \"574\", \"659\", \"10\", \"46\"]\n[\"Aviron Bayonnais\", \"26\", \"8\", \"1\", \"17\", \"514\", \"669\", \"9\", \"43\"]\n[\"Section Paloise\", \"26\", \"9\", \"0\", \"17\", \"476\", \"790\", \"4\", \"40\"]\n[\"RC Toulonnais\", \"26\", \"3\", \"0\", \"23\", \"332\", \"837\", \"7\", \"19\"]\n\nQuestion: who had more losses, su agen or rc toulonnais?",
+      "expected": [
+        "RC Toulonnais"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-9089",
+    "table": "csv/203-csv/322.tsv",
+    "lf_table_sha256": "37a71b788620fd839efa697bbf51a7dd17f8c031a636e3d7325bd1548ddd188d",
+    "page_title": "2005–06 Top 14 season",
+    "article_revision": "551298233",
+    "page_id": "5324256"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

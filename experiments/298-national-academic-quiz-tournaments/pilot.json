@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: National Academic Quiz Tournaments\nTable (header first; one JSON array per row):\n[\"Year\", \"Host / Location\", \"Division I Overall\", \"Division I Undergraduate\", \"Division II Overall\", \"Division II Community College\"]\n[\"1997\", \"Penn\", \"Chicago\", \"N/A\", \"N/A\", \"N/A\"]\n[\"1998\", \"Vanderbilt\", \"Stanford\", \"Swarthmore\", \"Harvard\", \"N/A\"]\n[\"1999\", \"Michigan\", \"Chicago\", \"Carleton\", \"Princeton\", \"N/A\"]\n[\"2000\", \"Boston U\", \"Illinois\", \"Princeton\", \"Harvard\", \"N/A\"]\n[\"2001\", \"Washington, St. Louis\", \"Chicago\", \"Princeton\", \"Pittsburgh\", \"N/A\"]\n[\"2002\", \"North Carolina\", \"Michigan\", \"Princeton\", \"Yale\", \"Valencia CC\"]\n[\"2003\", \"UCLA and Caltech\", \"Chicago\", \"Harvard\", \"Berkeley\", \"Valencia CC\"]\n[\"2004\", \"Washington, St. Louis\", \"Cal-Berkeley\", \"Illinois\", \"UCLA\", \"Valencia CC\"]\n[\"2005\", \"Tulane\", \"Michigan\", \"VA Commonwealth\", \"Chicago\", \"Faulkner St CC\"]\n[\"2006\", \"Maryland\", \"Cal-Berkeley\", \"Williams College\", \"Stanford\", \"Broward CC\"]\n[\"2007\", \"Minnesota\", \"Chicago\", \"Carleton\", \"Maryland\", \"Valencia CC\"]\n[\"2008\", \"Washington, St. Louis\", \"Maryland\", \"Harvard\", \"Carleton\", \"Valencia CC\"]\n[\"2009\", \"Dallas, Texas\", \"Chicago\", \"Minnesota\", \"Chicago\", \"Northeast Alabama CC\"]\n[\"2010\", \"Chicago, Illinois\", \"Chicago\", \"Minnesota\", \"Brown\", \"St. Charles CC\"]\n[\"2011\", \"Chicago, Illinois\", \"Minnesota\", \"VCU\", \"Yale\", \"Chipola\"]\n[\"2012\", \"Chicago, Illinois\", \"Virginia\", \"Ohio State\", \"Harvard\", \"Chipola\"]\n[\"2013\", \"Chicago, Illinois\", \"Yale\", \"Ohio State\", \"Stanford\", \"Chipola\"]\n[\"2014\", \"Chicago, Illinois\", \"Virginia\", \"Yale\", \"Harvard\", \"Valencia\"]\n\nQuestion: who is listed the most in division ii community college?",
+      "expected": [
+        "Valencia CC"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-1491",
+    "table": "csv/204-csv/879.tsv",
+    "lf_table_sha256": "d165c68cd18f827a264101c7843f04b02da3584663c08990028e8cea483c2a31",
+    "page_title": "National Academic Quiz Tournaments",
+    "article_revision": "602112840",
+    "page_id": "213480"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Israel in the Eurovision Song Contest 1986\nTable (header first; one JSON array per row):\n[\"Draw\", \"Artist\", \"Song\", \"Points\", \"Place\"]\n[\"1\", \"Yehuda Tamir\", \"\\\"Na'ara\\\"\", \"43\", \"4th (tie)\"]\n[\"2\", \"Shlishiyat Adama\", \"\\\"La ve'li\\\"\", \"17\", \"10th (tie)\"]\n[\"3\", \"Miri Aloni\", \"\\\"Kmo ha'emuna\\\"\", \"26\", \"8th\"]\n[\"4\", \"Moti Giladi and Sarai Tzuriel\", \"\\\"Yavo Yom\\\"\", \"66\", \"1st\"]\n[\"5\", \"Boaz Sharabi\", \"\\\"Halevai\\\"\", \"1\", \"12th\"]\n[\"6\", \"Doron Mazar\", \"\\\"Nagni li balalaika\\\"\", \"56\", \"2nd\"]\n[\"7\", \"Rita\", \"\\\"Shvil ha'bricha\\\"\", \"43\", \"4th (tie)\"]\n[\"8\", \"Shula Chen\", \"\\\"Gitara\\\"\", \"17\", \"10th (tie)\"]\n[\"9\", \"Arba Lev Adom\", \"\\\"Yesh\\\"\", \"24\", \"9th\"]\n[\"10\", \"Isolir Band\", \"\\\"Kafe o te\\\"\", \"40\", \"6th\"]\n[\"11\", \"Tzvika Pick\", \"\\\"Layla layla\\\"\", \"27\", \"7th\"]\n[\"12\", \"Chaim Moshe\", \"\\\"Le'chaim\\\"\", \"46\", \"3rd\"]\n\nQuestion: what is the name of the song listed before the song \"yesh\"?",
+      "expected": [
+        "\"Gitara\""
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-3122",
+    "table": "csv/203-csv/862.tsv",
+    "lf_table_sha256": "fdaf75951f77ec78a97e5a4d02e44c8434f367fb36aa196b386e2b98f846e211",
+    "page_title": "Israel in the Eurovision Song Contest 1986",
+    "article_revision": "572833791",
+    "page_id": "20165480"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Swimming at the 2012 European Aquatics Championships – Women's 50 metre breaststroke\nTable (header first; one JSON array per row):\n[\"Rank\", \"Lane\", \"Name\", \"Nationality\", \"Time\", \"Notes\"]\n[\"1\", \"4\", \"Petra Chocová\", \"Czech Republic\", \"31.44\", \"Q\"]\n[\"2\", \"5\", \"Sycerika McMahon\", \"Ireland\", \"31.51\", \"Q\"]\n[\"3\", \"6\", \"Concepcion Badillo Diaz\", \"Spain\", \"31.66\", \"Q\"]\n[\"4\", \"1\", \"Katharina Stiberg\", \"Norway\", \"31.84\", \"Q\"]\n[\"5\", \"3\", \"Hrafnhildur Lúthersdóttir\", \"Iceland\", \"31.95\", \"Q\"]\n[\"6\", \"8\", \"Anastasia Christoforou\", \"Cyprus\", \"31.98\", \"\"]\n[\"7\", \"2\", \"Ivana Ninković\", \"Bosnia and Herzegovina\", \"32.26\", \"\"]\n[\"8\", \"7\", \"Jenna Laukkanen\", \"Finland\", \"32.26\", \"\"]\n\nQuestion: who was the fastest, iceland or finland?",
+      "expected": [
+        "Iceland"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-8001",
+    "table": "csv/204-csv/547.tsv",
+    "lf_table_sha256": "58b46757576272525019a11443a324be256f42bee63a20e6d82316e85580ec34",
+    "page_title": "Swimming at the 2012 European Aquatics Championships – Women's 50 metre breaststroke",
+    "article_revision": "573369175",
+    "page_id": "35941118"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

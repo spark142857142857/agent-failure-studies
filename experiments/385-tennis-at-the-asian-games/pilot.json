@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Tennis at the Asian Games\nTable (header first; one JSON array per row):\n[\"Year\", \"Location\", \"Gold\", \"Silver\", \"Bronze\"]\n[\"1958\", \"Tokyo\", \"Sachika Kamo\", \"Desideria Ampon\", \"Liu Shang-Ku\"]\n[\"1962\", \"Jakarta\", \"Akiko Fukui\", \"Reiko Miyagi\", \"Desideria Ampon\\n Patricia Yngayo\"]\n[\"1966\", \"Bangkok\", \"Lany Kaligis\", \"Kazuko Kuromatsu\", \"Lita Liem Sugiarto\\n Phanow Sudsawasdi\"]\n[\"1974\", \"Tehran\", \"Lita Liem Sugiarto\", \"Paulina Pesahov\", \"Lany Kaligis\"]\n[\"1978\", \"Bangkok\", \"Lee Duk-Hee\", \"Chen Chuan\", \"Kiyoko Nomura\\n Sonoe Yonezawa\"]\n[\"1982\", \"New Delhi\", \"Etsuko Inoue\", \"Kim Soo-Ok\", \"Yu Liqiao\"]\n[\"1986\", \"Seoul\", \"Li Xinyi\", \"Lee Jeong-Soon\", \"Kim Soo-Ok\"]\n[\"1990\", \"Beijing\", \"Akiko Kijimuta\", \"Chen Li\", \"Park Mal-Sim\\n Kim Il-Soon\"]\n[\"1994\", \"Hiroshima\", \"Kimiko Date\", \"Naoko Sawamatsu\", \"Yayuk Basuki\\n Chen Li\"]\n[\"1998\", \"Bangkok\", \"Yayuk Basuki\", \"Tamarine Tanasugarn\", \"Li Fang\\n Yi Jingqian\"]\n[\"2002\", \"Busan\", \"Iroda Tulyaganova\", \"Tamarine Tanasugarn\", \"Shinobu Asagoe\\n Cho Yoon-Jeong\"]\n[\"2006\", \"Doha\", \"Zheng Jie\", \"Sania Mirza\", \"Li Na\\n Aiko Nakamura\"]\n[\"2010\", \"Guangzhou\", \"Peng Shuai\", \"Akgul Amanmuradova\", \"Kimiko Date-Krumm\\n Sania Mirza\"]\n\nQuestion: what nation had the most gold medals?",
+      "expected": [
+        "Japan"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-11863",
+    "table": "csv/204-csv/765.tsv",
+    "lf_table_sha256": "9455a5437657b22247a450b762a829d63a8cf862e3084e05a37c415372f258ae",
+    "page_title": "Tennis at the Asian Games",
+    "article_revision": "595822047",
+    "page_id": "8425381"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

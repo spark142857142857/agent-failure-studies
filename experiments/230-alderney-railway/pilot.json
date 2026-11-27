@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Alderney Railway\nTable (header first; one JSON array per row):\n[\"Name\", \"Date built\", \"Builder\", \"Works No.\", \"Wheels\", \"Cylinders\", \"Notes\", \"Withdrawn\"]\n[\"Veteran\", \"1847\", \"?\", \"?\", \"0-6-0\", \"Inside\", \"arr. 1847\", \"?\"]\n[\"Fairfield\", \"1847\", \"?\", \"?\", \"0-6-0\", \"Inside\", \"arr. 1847\", \"?\"]\n[\"Waverley\", \"?\", \"Henry Hughes of Loughborough\", \"?\", \"0-4-0ST\", \"Outside\", \"-\", \"1889\"]\n[\"Bee\", \"?\", \"?\", \"?\", \"0-6-0T\", \"?\", \"-\", \"?\"]\n[\"Spider\", \"?\", \"?\", \"?\", \"0-6-0T\", \"?\", \"-\", \"?\"]\n[\"Gillingham\", \"?\", \"Aveling and Porter\", \"?\", \"0-6-0TG\", \"?\", \"arr. 1893\", \"1893\"]\n[\"No.1\", \"1880\", \"Hunslet\", \"231\", \"0-6-0ST\", \"Inside\", \"arr. 1893\", \"1923\"]\n[\"No.2\", \"1898\", \"Peckett\", \"696\", \"0-4-0ST\", \"Outside\", \"arr. 1904\", \"1923\"]\n\nQuestion: did fairfield or waverley have inside cylinders?",
+      "expected": [
+        "Fairfield"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-7422",
+    "table": "csv/204-csv/476.tsv",
+    "lf_table_sha256": "8d19856ee3cfe340bcccd6ca4c11c2acc27b096b62f57fbcd4ba7310697f5794",
+    "page_title": "Alderney Railway",
+    "article_revision": "591865553",
+    "page_id": "1180129"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

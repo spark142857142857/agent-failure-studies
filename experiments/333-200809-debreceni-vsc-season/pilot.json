@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2008–09 Debreceni VSC season\nTable (header first; one JSON array per row):\n[\"Position\", \"Nation\", \"Number\", \"Name\", \"Soproni Liga\", \"UEFA Cup\", \"Hungarian Cup\", \"League Cup\", \"Total\"]\n[\"1\", \"\", \"14\", \"Gergely Rudolf\", \"16\", \"3\", \"0\", \"0\", \"19\"]\n[\"2\", \"\", \"41\", \"Lóránt Oláh\", \"12\", \"1\", \"0\", \"0\", \"13\"]\n[\"3\", \"\", \"99\", \"Omagbemi Dudu\", \"4\", \"1\", \"5\", \"0\", \"10\"]\n[\"4\", \"\", \"55\", \"Péter Szakály\", \"9\", \"0\", \"0\", \"0\", \"9\"]\n[\"5\", \"\", \"77\", \"Péter Czvitkovics\", \"7\", \"0\", \"0\", \"0\", \"7\"]\n[\"6\", \"\", \"4\", \"Leandro de Almeida\", \"5\", \"0\", \"1\", \"0\", \"6\"]\n[\"7\", \"\", \"17\", \"Norbert Mészáros\", \"3\", \"0\", \"0\", \"0\", \"3\"]\n[\"8\", \"\", \"8\", \"Zsombor Kerekes\", \"1\", \"0\", \"2\", \"0\", \"3\"]\n[\"9\", \"\", \"10\", \"Igor Bogdanović\", \"0\", \"0\", \"3\", \"0\", \"3\"]\n[\"10\", \"\", \"2\", \"István Szűcs\", \"2\", \"0\", \"0\", \"0\", \"2\"]\n[\"11\", \"\", \"30\", \"Zoltán Kiss\", \"2\", \"0\", \"0\", \"0\", \"2\"]\n[\"12\", \"\", \"23\", \"Péter Szilágyi\", \"2\", \"0\", \"0\", \"0\", \"2\"]\n[\"13\", \"\", \"7\", \"Tibor Dombi\", \"2\", \"0\", \"0\", \"0\", \"2\"]\n[\"14\", \"\", \"13\", \"Péter Bíró\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"15\", \"\", \"27\", \"Gábor Demjén\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"16\", \"\", \"19\", \"Vinicius Galvão Leal\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"17\", \"\", \"1\", \"Vukašin Poleksić\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"18\", \"\", \"83\", \"Zoltán Varga\", \"0\", \"0\", \"1\", \"0\", \"1\"]\n[\"19\", \"\", \"16\", \"Ádám Komlósi\", \"0\", \"0\", \"1\", \"0\", \"1\"]\n[\"/\", \"/\", \"/\", \"Own Goals\", \"1\", \"0\", \"0\", \"0\", \"1\"]\n[\"\", \"\", \"\", \"TOTALS\", \"70\", \"5\", \"13\", \"0\", \"88\"]\n\nQuestion: how many more total goals does leandro de almeida has than zsombor kerekes?",
+      "expected": [
+        "3"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-8768",
+    "table": "csv/204-csv/978.tsv",
+    "lf_table_sha256": "ca05b984ca57e4300a1d3db140718e9e853a88ac19683d9f3ba1522042e4d6bf",
+    "page_title": "2008–09 Debreceni VSC season",
+    "article_revision": "569268722",
+    "page_id": "24018343"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Ireland in the Eurovision Song Contest 1990\nTable (header first; one JSON array per row):\n[\"Draw\", \"Artist\", \"Song\", \"Points\", \"Place\"]\n[\"1\", \"The Memories\", \"\\\"If It Means Losing You\\\"\", \"57\", \"8th\"]\n[\"2\", \"Ann Breen\", \"\\\"Oh, Darling\\\"\", \"80\", \"4th\"]\n[\"3\", \"Fran Meen\", \"\\\"Say That You Love Me\\\"\", \"66\", \"6th\"]\n[\"4\", \"Dreams\", \"\\\"Sin Sin (\\\"That's That\\\")\\\"\", \"73\", \"5th\"]\n[\"5\", \"Connor Stevens\", \"\\\"Count On Me\\\"\", \"88\", \"3rd\"]\n[\"6\", \"Linda Martin and Friends\", \"\\\"All The People In The World\\\"\", \"105\", \"2nd\"]\n[\"7\", \"Maggie Toal\", \"\\\"Feed Him With Love\\\"\", \"61\", \"7th\"]\n[\"8\", \"Liam Reilly\", \"\\\"Somewhere In Europe\\\"\", \"130\", \"1st\"]\n\nQuestion: which artist came in last place in the national final?",
+      "expected": [
+        "The Memories"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-8490",
+    "table": "csv/203-csv/695.tsv",
+    "lf_table_sha256": "15a0a32a2a9a95d3a1b9ea20a6dbe1b6113feabd63cdf5282ebadb0d3695423c",
+    "page_title": "Ireland in the Eurovision Song Contest 1990",
+    "article_revision": "545294865",
+    "page_id": "16729685"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

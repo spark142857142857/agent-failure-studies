@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1956 Winter Olympics\nTable (header first; one JSON array per row):\n[\"Rank\", \"Nation\", \"Gold\", \"Silver\", \"Bronze\", \"Total\"]\n[\"1\", \"Soviet Union\", \"*7*\", \"3\", \"6\", \"16\"]\n[\"2\", \"Austria\", \"4\", \"3\", \"4\", \"11\"]\n[\"3\", \"Finland\", \"3\", \"3\", \"1\", \"7\"]\n[\"4\", \"Switzerland\", \"3\", \"2\", \"1\", \"6\"]\n[\"5\", \"Sweden\", \"2\", \"4\", \"4\", \"10\"]\n[\"6\", \"United States\", \"2\", \"3\", \"2\", \"7\"]\n[\"7\", \"Norway\", \"2\", \"1\", \"1\", \"4\"]\n[\"8\", \"Italy\", \"1\", \"2\", \"0\", \"3\"]\n[\"9\", \"Germany\", \"1\", \"0\", \"1\", \"2\"]\n[\"10\", \"Canada\", \"0\", \"1\", \"2\", \"3\"]\n\nQuestion: which nation earned the least amount of total medals?",
+      "expected": [
+        "Canada"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-1410",
+    "table": "csv/203-csv/585.tsv",
+    "lf_table_sha256": "637b54ff8fe4460db1f629a5c51aaab6fbee8c898e771472937230c0cdba2e5e",
+    "page_title": "1956 Winter Olympics",
+    "article_revision": "599831265",
+    "page_id": "211869"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

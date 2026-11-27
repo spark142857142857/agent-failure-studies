@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of quarries served by the Ffestiniog Railway\nTable (header first; one JSON array per row):\n[\"Name\", \"Mineral\", \"Opened\", \"Closed\", \"Years connected\", \"Notes\"]\n[\"Blaen y Cwm\", \"Slate\", \"1820\", \"1911\", \"1876–1911\", \"Connected to the FfR via the Rhiwbach Tramway\"]\n[\"Bowydd\", \"Slate\", \"1800\", \"1870\", \"1854–1870\", \"Merged with Votty to form Votty & Bowydd quarry\"]\n[\"Brooke's\", \"Granite\", \"1919\", \"?\", \"?\", \"Connected by a tramway branching off at the north portal of Moelwyn Tunnel\"]\n[\"Bwlch-y-Slater\", \"Slate\", \"1824\", \"1960\", \"1866–1956\", \"Connected via the Rhiwbach Tramway\"]\n[\"Cesail\", \"Slate\", \"1827\", \"1877\", \"1836–1877\", \"Became part of the Oakeley Quarry\"]\n[\"Conglog\", \"Slate\", \"1872\", \"1920?\", \"1874–1920\", \"Remote quarry connected by the Cwmorthin Tramway\"]\n[\"Cwmorthin\", \"Slate\", \"1810\", \"1937\", \"1850–1937\", \"Connected via the Cwmorthin Tramway; became part of the Oakeley quarry in 1900, the two quarries were connected underground\"]\n[\"Cwt-y-Bugail\", \"Slate\", \"1835\", \"1972\", \"1867–1961\", \"Last quarry using the (by then partly lifted) Rhiwbach Tramway\"]\n[\"Diphwys Casson\", \"Slate\", \"1760\", \"1972\", \"1860–1955\", \"Last of the major quarries to be connected to the Ffestiniog Railway\"]\n[\"Graig Ddu\", \"Slate\", \"1840\", \"1946\", \"\", \"Connected via the Festiniog and Blaenau Railway\"]\n[\"Groby Granite\", \"Granite\", \"1901\", \"Circa 1932\", \"1914-c.1932\", \"Connected by a short, steeply graded branch worked by FfR locomotives.\"]\n[\"Hafodty (Votty)\", \"Slate\", \"1801\", \"1870\", \"1851–1870\", \"Joined with Bowydd quarry to form Votty & Bowydd\"]\n[\"Llechwedd\", \"Slate\", \"1846\", \"Present\", \"1848-1980s\", \"Currently worked on a small scale and the site of the Llechwedd Slate Caverns tourist attraction\"]\n[\"Maenofferen\", \"Slate\", \"1848\", \"1999\", \"1848–1975\", \"Became the major owner of quarries connected via inclines at Duffws station, continued to use the stub of the FfR through Blaenau into the mid 1970s. Untopping operations continue in 2007.\"]\n[\"Nyth-y-Gigfran\", \"Slate\", \"1840s\", \"1882\", \"1867–1882\", \"Sometimes known as Glan-y-Pwll quarry. Became part of the Oakeley Quarry\"]\n[\"Matthews (Rhiwbryfdir)\", \"Slate\", \"1825\", \"1871\", \"1842–1871\", \"Became part of the Oakeley quarry\"]\n[\"Manod\", \"Slate\", \"c1850\", \"Present\", \"1866-1930s\", \"Sometimes known as Bwlch y Slaters and now given the name Cwt y Bugail. Connected to the Festiniog by the Rhiwbach Tramway\"]\n[\"Moelwyn Slate\", \"Slate\", \"1826\", \"c 1900\", \"1867–c 1900\", \"Remote quarry connected to the FfR by a series of seven inclines; worked intermittently and never successfully.\"]\n[\"Moelwyn Zinc\", \"Zinc, Manganese and Silver\", \"c1892\", \"by 1919\", \"1892-by 1919\", \"Zinc mine just west of the north portal of the old Moelwyn Tunnel.\"]\n[\"Oakeley\", \"Slate\", \"1878\", \"2010\", \"1878-1950s\", \"Formed by the amalgamation of the Cesail, Matthews and Glan-y-Pwll quarries. Was the largest single quarry in Blaenau Ffestiniog. Was the home of the Gloddfa Ganol tourist attraction in the 1980s and 1990s. Now worked as an open pit by Alfred McAlpine Ltd.\"]\n[\"Rhiwbach\", \"Slate\", \"1812\", \"1953\", \"1860–1953\", \"Remote quarry situated 4 miles (6.4 km) east of Duffws station and connected via the Rhiwbach Tramway\"]\n[\"Syenite Setts\", \"Granite\", \"1874\", \"1916\", \"?\", \"Quarry later worked as Brooke's\"]\n[\"Votty & Bowydd\", \"Slate\", \"1870\", \"1964\", \"1870–1962\", \"Formed by the amalgamation of the Hafodty and Bowydd quarries.\"]\n[\"Wrysgan\", \"Slate\", \"1830s\", \"1946\", \"1844–1946\", \"Connected to the railway near Tanygrisiau via a single long incline ending in a tunnel.\"]\n\nQuestion: how many quarries was slate mined at?",
+      "expected": [
+        "20"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-5394",
+    "table": "csv/203-csv/2.tsv",
+    "lf_table_sha256": "7a3134d73fda8397ac32371404c9b953859c9a9769f3a88ad2ad139f752d2cc2",
+    "page_title": "List of quarries served by the Ffestiniog Railway",
+    "article_revision": "577058464",
+    "page_id": "20080366"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

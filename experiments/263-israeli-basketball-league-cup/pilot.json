@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Israeli Basketball League Cup\nTable (header first; one JSON array per row):\n[\"Place\", \"Team\", \"Titles\", \"Runners-up\", \"Winning Years\"]\n[\"1\", \"Maccabi Tel Aviv\", \"5\", \"1\", \"2007, 2010, 2011, 2012, 2013\"]\n[\"2\", \"Hapoel Jerusalem\", \"2\", \"3\", \"2008, 2009\"]\n[\"3\", \"Ironi Ashkelon\", \"1\", \"0\", \"2006\"]\n[\"4\", \"Maccabi Rishon LeZion\", \"0\", \"1\", \"\"]\n[\"4\", \"Ironi Nahariya\", \"0\", \"1\", \"\"]\n[\"4\", \"Hapoel Holon\", \"0\", \"1\", \"\"]\n[\"4\", \"Maccabi Ashdod\", \"0\", \"1\", \"\"]\n\nQuestion: which team has the most titles?",
+      "expected": [
+        "Maccabi Tel Aviv"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-7357",
+    "table": "csv/204-csv/129.tsv",
+    "lf_table_sha256": "474e6108a86221ef3961908073a7b63ceb860483292da3358f50e98d9b8501b1",
+    "page_title": "Israeli Basketball League Cup",
+    "article_revision": "588339078",
+    "page_id": "21283005"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

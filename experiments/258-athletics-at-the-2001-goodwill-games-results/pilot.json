@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Athletics at the 2001 Goodwill Games – Results\nTable (header first; one JSON array per row):\n[\"Rank\", \"Name\", \"Nationality\", \"Time\"]\n[\"\", \"Brahim Boulami\", \"Morocco\", \"8:17.73\"]\n[\"\", \"Reuben Kosgei\", \"Kenya\", \"8:18.63\"]\n[\"\", \"Stephen Cherono\", \"Kenya\", \"8:19.98\"]\n[\"4\", \"Bouabdellah Tahri\", \"France\", \"8:20.25\"]\n[\"5\", \"Tim Broe\", \"United States\", \"8:20.75\"]\n[\"6\", \"Luis Miguel Martín\", \"Spain\", \"8:24.03\"]\n[\"7\", \"Raymond Yator\", \"Kenya\", \"8:27.19\"]\n[\"8\", \"Thomas Chorny\", \"United States\", \"9:24.26\"]\n\nQuestion: who was the first runner to place from kenya?",
+      "expected": [
+        "Reuben Kosgei"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-12081",
+    "table": "csv/204-csv/849.tsv",
+    "lf_table_sha256": "bdb431cfcd9d66f290cef499624b2fc7fee395333c7b699d1e372ad8dc342be9",
+    "page_title": "Athletics at the 2001 Goodwill Games – Results",
+    "article_revision": "585164734",
+    "page_id": "41270744"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2007 Weber Cup\nTable (header first; one JSON array per row):\n[\"Match no.\", \"Match Type\", \"Team Europe\", \"Score\", \"Team USA\", \"Progressive Total\"]\n[\"25\", \"Singles\", \"Mika Koivuniemi\", \"217 - 279\", \"Chris Barnes\", \"14 - 11\"]\n[\"26\", \"Singles\", \"Osku Palermaa\", \"217 - 244\", \"Tommy Jones\", \"14 - 12\"]\n[\"27\", \"Singles\", \"Paul Moor\", \"210 - 199\", \"Tim Mack\", \"15 - 12\"]\n[\"28\", \"Singles\", \"Tore Torgersen\", \"206 - 275\", \"Doug Kent\", \"15 - 13\"]\n[\"29\", \"Singles\", \"Tomas Leandersson\", \"176 - 258\", \"Bill Hoffman\", \"15 - 14\"]\n[\"30\", \"Baker\", \"Team Europe\", \"202 - 203\", \"Team USA\", \"15 - 15\"]\n[\"31\", \"Singles\", \"Tore Torgersen\", \"202 - 264\", \"Chris Barnes\", \"15 - 16\"]\n[\"32\", \"Singles\", \"Osku Palermaa\", \"196 - 235\", \"Tommy Jones\", \"15 - 17\"]\n\nQuestion: was paul moor in a singles match after team europe?",
+      "expected": [
+        "no"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2474",
+    "table": "csv/203-csv/380.tsv",
+    "lf_table_sha256": "4a3d5b9e9a1609357308c5b1e3a150fb8cdc5ef49f6f12def6630458bb0e1167",
+    "page_title": "2007 Weber Cup",
+    "article_revision": "557808551",
+    "page_id": "19072602"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

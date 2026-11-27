@@ -1,0 +1,30 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: DFL-Supercup\nTable (header first; one JSON array per row):\n[\"Team\", \"Winners\", \"Runners-Up\", \"Years Won\", \"Years Lost\"]\n[\"Bayern Munich\", \"5\", \"4\", \"1982, 1987, 1990, 2010, 2012\", \"1989, 1994, 2008, 2013\"]\n[\"Borussia Dortmund\", \"5\", \"2\", \"1989, 1995, 1996, 2008, 2013\", \"2011, 2012\"]\n[\"Werder Bremen\", \"4\", \"1\", \"1988, 1993, 1994, 2009\", \"1991\"]\n[\"Kaiserslautern\", \"1\", \"2\", \"1991\", \"1990, 1996\"]\n[\"Schalke 04\", \"1\", \"2\", \"2011\", \"1940, 2010\"]\n[\"Borussia Mönchengladbach\", \"1\", \"1\", \"1977\", \"1995\"]\n[\"Stuttgart\", \"1\", \"0\", \"1992\", \"–\"]\n[\"Dresdner SC\", \"1\", \"0\", \"1940\", \"–\"]\n[\"Hamburg\", \"0\", \"3\", \"–\", \"1977, 1982, 1987\"]\n[\"Eintracht Frankfurt\", \"0\", \"1\", \"–\", \"1988\"]\n[\"Hannover 96\", \"0\", \"1\", \"–\", \"1992\"]\n[\"Bayer Leverkusen\", \"0\", \"1\", \"–\", \"1993\"]\n[\"Wolfsburg\", \"0\", \"1\", \"–\", \"2009\"]\n\nQuestion: which teams have more wins that werder bremen?",
+      "expected": [
+        "Borussia Dortmund",
+        "Bayern Munich"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-335",
+    "table": "csv/203-csv/309.tsv",
+    "lf_table_sha256": "0227ba1694b71fd2d3fbec1e0a5d9b8c9764b51daad1f858fd05f03c83fdc3c4",
+    "page_title": "DFL-Supercup",
+    "article_revision": "589102035",
+    "page_id": "5791477"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

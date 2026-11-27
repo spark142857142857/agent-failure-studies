@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1956 Titleholders Championship\nTable (header first; one JSON array per row):\n[\"#\", \"Player\", \"Country\", \"Score\", \"To par\", \"Money ($)\"]\n[\"1\", \"Louise Suggs\", \"United States\", \"78-75-75-74=302\", \"+14\", \"900\"]\n[\"2\", \"Patty Berg\", \"United States\", \"79-77-73-74=303\", \"+15\", \"675\"]\n[\"T3\", \"Betsy Rawls\", \"United States\", \"79-75-72-80=306\", \"+18\", \"445\"]\n[\"T3\", \"Mickey Wright\", \"United States\", \"80-79-74-73=306\", \"+18\", \"445\"]\n[\"5\", \"Betty Jameson\", \"United States\", \"80-74-77-78=309\", \"+21\", \"405\"]\n[\"T6\", \"Mary Lena Faulk\", \"United States\", \"82-79-74-76=311\", \"+23\", \"338\"]\n[\"T6\", \"Beverly Hanson\", \"United States\", \"84-75-75-77=311\", \"+23\", \"338\"]\n[\"T8\", \"Fay Crocker\", \"Uruguay\", \"92-70-76-75=313\", \"+25\", \"248\"]\n[\"T8\", \"Marlene Hagge\", \"United States\", \"78-80-79-76=313\", \"+25\", \"248\"]\n[\"T10\", \"Vonnie Colby\", \"United States\", \"80-79-78-78=315\", \"+27\", \"113\"]\n[\"T10\", \"Joyce Ziske\", \"United States\", \"83-82-77-73=315\", \"+27\", \"113\"]\n\nQuestion: who was the only player listed from outside the u.s.?",
+      "expected": [
+        "Fay Crocker"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-662",
+    "table": "csv/204-csv/355.tsv",
+    "lf_table_sha256": "b577d4891a902d1eb4d5c2961ab2b9459d615af2b5243b2e8408a7a98fa8e109",
+    "page_title": "1956 Titleholders Championship",
+    "article_revision": "461302656",
+    "page_id": "32500383"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

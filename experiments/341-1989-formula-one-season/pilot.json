@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1989 Formula One season\nTable (header first; one JSON array per row):\n[\"Rd.\", \"Grand Prix\", \"Date\", \"Location\", \"Pole Position\", \"Fastest Lap\", \"Winning Driver\", \"Constructor\", \"Report\"]\n[\"1\", \"Brazilian Grand Prix\", \"26 March\", \"Jacarepaguá\", \"Ayrton Senna\", \"Riccardo Patrese\", \"Nigel Mansell\", \"Ferrari\", \"Report\"]\n[\"2\", \"San Marino Grand Prix\", \"23 April\", \"Imola\", \"Ayrton Senna\", \"Alain Prost\", \"Ayrton Senna\", \"McLaren-Honda\", \"Report\"]\n[\"3\", \"Monaco Grand Prix\", \"7 May\", \"Monaco\", \"Ayrton Senna\", \"Alain Prost\", \"Ayrton Senna\", \"McLaren-Honda\", \"Report\"]\n[\"4\", \"Mexican Grand Prix\", \"28 May\", \"Hermanos Rodríguez\", \"Ayrton Senna\", \"Nigel Mansell\", \"Ayrton Senna\", \"McLaren-Honda\", \"Report\"]\n[\"5\", \"United States Grand Prix\", \"4 June\", \"Phoenix\", \"Ayrton Senna\", \"Ayrton Senna\", \"Alain Prost\", \"McLaren-Honda\", \"Report\"]\n[\"6\", \"Canadian Grand Prix\", \"18 June\", \"Circuit Gilles Villeneuve\", \"Alain Prost\", \"Jonathan Palmer\", \"Thierry Boutsen\", \"Williams-Renault\", \"Report\"]\n[\"7\", \"French Grand Prix\", \"9 July\", \"Paul Ricard\", \"Alain Prost\", \"Maurício Gugelmin\", \"Alain Prost\", \"McLaren-Honda\", \"Report\"]\n[\"8\", \"British Grand Prix\", \"16 July\", \"Silverstone\", \"Ayrton Senna\", \"Nigel Mansell\", \"Alain Prost\", \"McLaren-Honda\", \"Report\"]\n[\"9\", \"German Grand Prix\", \"30 July\", \"Hockenheimring\", \"Ayrton Senna\", \"Ayrton Senna\", \"Ayrton Senna\", \"McLaren-Honda\", \"Report\"]\n[\"10\", \"Hungarian Grand Prix\", \"13 August\", \"Hungaroring\", \"Riccardo Patrese\", \"Nigel Mansell\", \"Nigel Mansell\", \"Ferrari\", \"Report\"]\n[\"11\", \"Belgian Grand Prix\", \"27 August\", \"Spa-Francorchamps\", \"Ayrton Senna\", \"Alain Prost\", \"Ayrton Senna\", \"McLaren-Honda\", \"Report\"]\n[\"12\", \"Italian Grand Prix\", \"10 September\", \"Monza\", \"Ayrton Senna\", \"Alain Prost\", \"Alain Prost\", \"McLaren-Honda\", \"Report\"]\n[\"13\", \"Portuguese Grand Prix\", \"24 September\", \"Estoril\", \"Ayrton Senna\", \"Gerhard Berger\", \"Gerhard Berger\", \"Ferrari\", \"Report\"]\n[\"14\", \"Spanish Grand Prix\", \"1 October\", \"Jerez\", \"Ayrton Senna\", \"Ayrton Senna\", \"Ayrton Senna\", \"McLaren-Honda\", \"Report\"]\n[\"15\", \"Japanese Grand Prix\", \"22 October\", \"Suzuka\", \"Ayrton Senna\", \"Alain Prost\", \"Alessandro Nannini\", \"Benetton-Ford\", \"Report\"]\n[\"16\", \"Australian Grand Prix\", \"5 November\", \"Adelaide\", \"Ayrton Senna\", \"Satoru Nakajima\", \"Thierry Boutsen\", \"Williams-Renault\", \"Report\"]\n\nQuestion: prost won the drivers title, who was his teammate?",
+      "expected": [
+        "Ayrton Senna"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-1085",
+    "table": "csv/204-csv/455.tsv",
+    "lf_table_sha256": "c0d5daa168e7f235fe46abb11a310098ba8b670576c0030c556de3abf2bbd63d",
+    "page_title": "1989 Formula One season",
+    "article_revision": "601524759",
+    "page_id": "1137718"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2007 Steelback Grand Prix\nTable (header first; one JSON array per row):\n[\"Pos\", \"No\", \"Driver\", \"Team\", \"Laps\", \"Time/Retired\", \"Grid\", \"Points\"]\n[\"1\", \"5\", \"Will Power\", \"Team Australia\", \"73\", \"1:45:58.568\", \"7\", \"31\"]\n[\"2\", \"21\", \"Neel Jani\", \"PKV Racing\", \"73\", \"+2.972\", \"9\", \"28\"]\n[\"3\", \"9\", \"Justin Wilson\", \"RSPORTS\", \"73\", \"+3.480\", \"2\", \"25\"]\n[\"4\", \"15\", \"Simon Pagenaud\", \"Team Australia\", \"73\", \"+5.643\", \"4\", \"23\"]\n[\"5\", \"19\", \"Bruno Junqueira\", \"Dale Coyne Racing\", \"73\", \"+20.738\", \"5\", \"21\"]\n[\"6\", \"14\", \"Robert Doornbos\", \"Minardi Team USA\", \"72\", \"+ 1 Lap\", \"12\", \"19\"]\n[\"7\", \"28\", \"Ryan Dalziel\", \"Pacific Coast Motorsports\", \"72\", \"+ 1 Lap\", \"11\", \"17\"]\n[\"8\", \"8\", \"Alex Tagliani\", \"RSPORTS\", \"71\", \"+ 2 Laps\", \"6\", \"15\"]\n[\"9\", \"1\", \"Sébastien Bourdais\", \"N/H/L Racing\", \"67\", \"Contact\", \"1\", \"16\"]\n[\"10\", \"7\", \"Oriol Servia\", \"Forsythe Racing\", \"56\", \"Contact\", \"3\", \"11\"]\n[\"11\", \"2\", \"Graham Rahal\", \"N/H/L Racing\", \"52\", \"Contact\", \"15\", \"10\"]\n[\"12\", \"4\", \"Dan Clarke\", \"Minardi Team USA\", \"43\", \"Contact\", \"13\", \"9\"]\n[\"13\", \"34\", \"Jan Heylen\", \"Conquest Racing\", \"1\", \"Contact\", \"8\", \"8\"]\n[\"14\", \"3\", \"Paul Tracy\", \"Forsythe Racing\", \"0\", \"Contact\", \"10\", \"7\"]\n[\"15\", \"22\", \"Tristan Gommendy\", \"PKV Racing\", \"0\", \"Contact\", \"14\", \"6\"]\n[\"16\", \"11\", \"Katherine Legge\", \"Dale Coyne Racing\", \"0\", \"Contact\", \"16\", \"5\"]\n[\"17\", \"29\", \"Alex Figge\", \"Pacific Coast Motorsports\", \"0\", \"Contact\", \"17\", \"4\"]\n\nQuestion: how many total laps did alex figge complete?",
+      "expected": [
+        "0"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-2722",
+    "table": "csv/203-csv/761.tsv",
+    "lf_table_sha256": "9f4d4c48c3bb5a767fbd40af6d1ddb749234bf864ba1d40b3eaacd7369e9c97f",
+    "page_title": "2007 Steelback Grand Prix",
+    "article_revision": "564133873",
+    "page_id": "12126919"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

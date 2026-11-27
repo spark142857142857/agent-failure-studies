@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1919 in Brazilian football\nTable (header first; one JSON array per row):\n[\"Position\", \"Team\", \"Points\", \"Played\", \"Won\", \"Drawn\", \"Lost\", \"For\", \"Against\", \"Difference\"]\n[\"1\", \"Paulistano\", \"30\", \"18\", \"14\", \"2\", \"2\", \"62\", \"19\", \"43\"]\n[\"2\", \"Palestra Itália-SP\", \"29\", \"18\", \"14\", \"1\", \"3\", \"59\", \"21\", \"38\"]\n[\"3\", \"Corinthians\", \"26\", \"18\", \"12\", \"2\", \"4\", \"51\", \"16\", \"35\"]\n[\"4\", \"Ypiranga-SP\", \"25\", \"18\", \"11\", \"3\", \"4\", \"56\", \"34\", \"22\"]\n[\"5\", \"AA São Bento\", \"16\", \"18\", \"7\", \"2\", \"9\", \"38\", \"44\", \"-6\"]\n[\"6\", \"Santos\", \"13\", \"18\", \"6\", \"1\", \"11\", \"36\", \"43\", \"-7\"]\n[\"7\", \"SC Internacional de São Paulo\", \"11\", \"15\", \"3\", \"5\", \"7\", \"26\", \"44\", \"-18\"]\n[\"8\", \"Minas Gerais\", \"10\", \"15\", \"4\", \"2\", \"9\", \"18\", \"49\", \"-31\"]\n[\"9\", \"AA das Palmeiras\", \"6\", \"15\", \"3\", \"0\", \"12\", \"27\", \"57\", \"-30\"]\n[\"10\", \"Mackenzie\", \"2\", \"15\", \"1\", \"0\", \"14\", \"11\", \"57\", \"-46\"]\n\nQuestion: what is the total number of teams that played 1919 brazilian football?",
+      "expected": [
+        "10"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-1031",
+    "table": "csv/203-csv/254.tsv",
+    "lf_table_sha256": "ce3e9a1191879ab86eba0b671060353e980b74ba2aeb0af45f8dee088478acb1",
+    "page_title": "1919 in Brazilian football",
+    "article_revision": "547591857",
+    "page_id": "15401676"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

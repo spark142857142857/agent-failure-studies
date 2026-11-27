@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of association football stadiums in Northern Ireland\nTable (header first; one JSON array per row):\n[\"#\", \"Stadium\", \"Capacity\", \"City\", \"Home team\"]\n[\"1\", \"Windsor Park\", \"24,734\", \"Belfast\", \"Linfield, Northern Ireland national team\"]\n[\"2\", \"The Oval\", \"15,000\", \"Belfast\", \"Glentoran\"]\n[\"3=\", \"Ballymena Showgrounds\", \"8,000\", \"Ballymena\", \"Ballymena United\"]\n[\"3=\", \"New Grosvenor Stadium\", \"8,000\", \"Ballyskeagh\", \"Lisburn Distillery\"]\n[\"3=\", \"Shamrock Park\", \"8,000\", \"Portadown\", \"Portadown\"]\n[\"6\", \"Brandywell Stadium\", \"7,700\", \"Derry\", \"Derry City\"]\n[\"7=\", \"Seaview\", \"6,500\", \"Belfast\", \"Crusaders\"]\n[\"7=\", \"The Showgrounds\", \"6,500\", \"Coleraine\", \"Coleraine\"]\n[\"7=\", \"The Showgrounds\", \"6,500\", \"Newry\", \"Newry City\"]\n[\"10=\", \"Inver Park\", \"6,000\", \"Larne\", \"Larne\"]\n[\"10=\", \"Solitude\", \"6,000\", \"Belfast\", \"Cliftonville\"]\n[\"10=\", \"Taylors Avenue\", \"6,000\", \"Carrickfergus\", \"Carrick Rangers\"]\n[\"13\", \"Dixon Park\", \"5,333\", \"Ballyclare\", \"Ballyclare Comrades\"]\n[\"14\", \"Mourneview Park\", \"5,000\", \"Lurgan\", \"Glenavon\"]\n[\"15\", \"Donegal Celtic Park\", \"4,200\", \"Belfast\", \"Donegal Celtic\"]\n[\"16=\", \"Holm Park\", \"3,000\", \"Armagh\", \"Armagh City\"]\n[\"16=\", \"Lakeview Park\", \"3,000\", \"Loughgall\", \"Loughgall\"]\n[\"16=\", \"YMCA Grounds\", \"3,000\", \"Drumahoe\", \"Institute\"]\n[\"16=\", \"Stangmore Park\", \"3,000\", \"Dungannon\", \"Dungannon Swifts\"]\n[\"16=\", \"Tillysburn Park\", \"3,000\", \"Belfast\", \"Harland & Wolff Welders\"]\n[\"21\", \"Clandeboye Park\", \"2,850\", \"Bangor\", \"Bangor, Ards\"]\n[\"22\", \"Wilgar Park\", \"2,500\", \"Belfast\", \"Dundela\"]\n[\"23=\", \"Allen Park\", \"2,000\", \"Antrim\", \"Chimney Corner\"]\n[\"23=\", \"Ferney Park\", \"2,000\", \"Ballinamallard\", \"Ballinamallard United\"]\n[\"23=\", \"Hagan Park\", \"2,000\", \"Coagh\", \"Coagh United\"]\n[\"23=\", \"Mill Meadow\", \"2,000\", \"Castledawson\", \"Wakehurst, Moyola Park\"]\n[\"23=\", \"Riada Stadium\", \"2,000\", \"Ballymoney\", \"Glebe Rangers, Ballymoney United\"]\n[\"28=\", \"Crystal Park\", \"1,500\", \"Banbridge\", \"Banbridge Town\"]\n[\"28=\", \"Fortwilliam Park\", \"1,500\", \"Tobermore\", \"Tobermore United\"]\n[\"28=\", \"Newforge Lane\", \"1,500\", \"Belfast\", \"PSNI\"]\n[\"28=\", \"The Showgrounds (Limavady)\", \"1,500\", \"Limavady\", \"Limavady United\"]\n[\"32\", \"Tandragee Road\", \"1,250\", \"Portadown\", \"Annagh United\"]\n[\"33\", \"Darragh Park\", \"1,200\", \"Castlederg\", \"Dergview\"]\n[\"34=\", \"Knockrammer Park\", \"1,000\", \"Lurgan\", \"Lurgan Celtic\"]\n[\"34=\", \"Mid Ulster Sports Arena\", \"1,000\", \"Cookstown\", \"Killymoon Rangers\"]\n[\"36\", \"Seahaven\", \"500\", \"Portstewart\", \"Portstewart\"]\n[\"37\", \"Glen Road Heights\", \"400\", \"Belfast\", \"Sport & Leisure Swifts\"]\n[\"38\", \"Upper Braniel\", \"300\", \"Belfast\", \"Knockbreda\"]\n[\"39\", \"Milltown Playing Fields\", \"280\", \"Warrenpoint\", \"Warrenpoint Town\"]\n[\"?\", \"Upper Malone\", \"?\", \"Belfast\", \"Queen's University\"]\n\nQuestion: what is the difference between the stadium capacity at taylor's avenue and the stadium capacity at dixon park?",
+      "expected": [
+        "667"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-9172",
+    "table": "csv/203-csv/420.tsv",
+    "lf_table_sha256": "919114ca7a16b86172a57e18c7f7be2e0b44abaf66b66ead4ddcb577fcc3b615",
+    "page_title": "List of association football stadiums in Northern Ireland",
+    "article_revision": "554262564",
+    "page_id": "18684267"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

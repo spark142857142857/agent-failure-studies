@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Toledo Express Airport\nTable (header first; one JSON array per row):\n[\"Airline\", \"Destination(s)\", \"Aircraft Scheduled\", \"Service Date(s)\", \"Comments\"]\n[\"Air Florida\", \"New York JFK, Tampa, Washington National\", \"Boeing 737-200, DC-9-10\", \"JFK: 6/14/79-9/5/79, DCA: 10/26/79-9/30/1982, TPA: 02/1980-9/30/1982\", \"\"]\n[\"AirTran Airways\", \"Atlanta, Dayton, Orlando\", \"Boeing 737-200, DC-9-30, Boeing 717-200\", \"11/14/1996-2/28/1998, 10/3/2000-4/29/2002\", \"\"]\n[\"Air Wisconsin\", \"Akron-Canton, Chicago O'Hare, Cleveland, Columbus, Flint, Fort Wayne, Kalamazoo, Pittsburgh, South Bend\", \"BAe 146, BAe ATP, Dash 8-300, Dash 7, Metro III\", \"?-02/03/1993\", \"Original and operating as United Express.\"]\n[\"Allegiant Air*\", \"Las Vegas\", \"MD-80\", \"12/15/2005-4/24/2006\", \"\"]\n[\"America West Express\", \"Columbus, Flint\", \"Beech 1900\", \"\", \"Operated by Mesa dba Superior Airlines\"]\n[\"American Eagle Airlines*\", \"Dallas/Fort Worth\", \"ERJ-145\", \"\", \"Operated by Simmons Airlines (now American Eagle Airlines) and Chautauqua Airlines (dba AmericanConnection until name change to American Eagle)\"]\n[\"Atlantic Coast Airlines\", \"Cincinnati\", \"Dornier 328JET\", \"\", \"dba Delta Connection\"]\n[\"Atlantic Southeast Airlines\", \"Atlanta, Cincinnati\", \"ATR 72, CRJ-200, CRJ-700\", \"\", \"dba Delta Connection\"]\n[\"Beaver Aviation / BAS Airlines\", \"Beaver Falls (PA), Detroit City, Youngstown\", \"Piper Navajo\", \"Early 1980s\", \"\"]\n[\"Capital Airlines\", \"Akron, Chicago, Cleveland, Detroit, Flint, Grand Rapids, Lansing, Muskegon, Pittsburgh, Philadelphia\", \"Viscount, DC-3, DC-4\", \"1/8/1948-05-31-1961\", \"* Merged with United. * At the time, 14 flights at startup was the most ever for a new city.\"]\n[\"Chicago Express Airlines\", \"Chicago Midway, South Bend\", \"Jetstream 31, Saab 340\", \"1993-1995, 6/28/2002-1/4/2005\", \"Original and returned as ATA Connection\"]\n[\"Chicago and Southern Airlines\", \"Deroit, Fort Wayne\", \"\", \"\", \"Merged with Delta\"]\n[\"Comair\", \"Atlanta, Cincinnati, Columbus, Indianapolis\", \"Piper Chieftain, Piper Navajo, EMB-110, Saab 340, EMB-120, Metro III, CRJ-100, CRJ-200, CRJ-700\", \"1979, 01/03/1981-?\", \"Original and as Delta Connection\"]\n[\"Continental Express\", \"Cleveland\", \"EMB-120, Beech 1900, Dash-8-200\", \"\", \"\"]\n[\"Delta Air Lines\", \"Atlanta, Cincinnati, Dayton, Detroit, Fort Wayne\", \"Convair 440, Boeing 727-200, Boeing 737-300, MD-88, DC-9-30\", \"\", \"\"]\n[\"Eastern Airlines\", \"Columbus\", \"Constellation L-1049G, Locheed Electra, Boeing 727-100, Boeing 727-200, DC-9-30, DC-9-50\", \"\", \"\"]\n[\"Frontier Airlines mk 1\", \"Denver, Detroit\", \"Boeing 737-200, MD-80\", \"\", \"\"]\n[\"Liberty Airlines\", \"Chicago Midway & O'Hare\", \"Convair 440\", \"02/1982-5/16/1983\", \"Plans for CMH, CLE, STL, BUF, & EWR scrapped. Also flew CAK-ORD\"]\n[\"Midway Connection\", \"Chicago Midway\", \"EMB-120, Dornier 228\", \"\", \"\"]\n[\"Mesaba Aviation\", \"Detroit, Youngstown\", \"Dash 8-200, Fokker 27, Metro III, Saab 340\", \"\", \"Original and dba Northwest Airlink\"]\n[\"Piedmont Airlines\", \"Dayton\", \"Boeing 727-200, Boeing 737-200\", \"\", \"Merged with USAir\"]\n[\"TransMeridian Airlines\", \"Las Vegas, Sanford/Orlando\", \"Boeing 757-200, Boeing 727-200, MD-80\", \"\", \"Filed for Bankruptcy\"]\n[\"Trans Midwest Airlines\", \"Columbus, Dayton, Detroit Metro, Lima\", \"Piper Navajo\", \"1983-1985\", \"\"]\n[\"Trans World Airlines\", \"St. Louis\", \"Boeing 727-100, DC-9, Martin 404\", \"\", \"\"]\n[\"United Airlines\", \"Chicago O'Hare, Cleveland, Denver, Fort Wayne, Peoria, Saginaw\", \"DC-8 series 21, Boeing 727-122, 727-222, Boeing 737-222,Caravelle, Boeing 720, Convair 340, DC-6B\", \"\", \"\"]\n[\"US Airways (USAir/Allegheny)\", \"Pittsburgh\", \"Convair 580, Boeing 727-200, MD-80, Boeing 737-200/300/400, DC-9-30, BAe 1-11, Fokker 100, Fokker 28\", \"\", \"\"]\n[\"US Airways Express\", \"Dayton, Indianapolis, Pittsburgh\", \"Metro III, Jetstream 31, Saab 340, Dash 8-100/200, ERJ 145, Dornier 328\", \"\", \"Operated by Trans States Airlines, Jetstream Int'l / PSA Airlines, Allegheny Airlines, Chautauqua Airlines, Shuttle America\"]\n[\"Vision Airlines\", \"Myrtle Beach\", \"Boeing 737-400\", \"6/1 - 6/29/2012\", \"\"]\n\nQuestion: which airline has more listed destinations, continental express or america west express?",
+      "expected": [
+        "America West Express"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-9407",
+    "table": "csv/204-csv/215.tsv",
+    "lf_table_sha256": "5c7fe3071aaff545cac80101c9c3619ccce3595d748e26711af300733d8beeea",
+    "page_title": "Toledo Express Airport",
+    "article_revision": "601403917",
+    "page_id": "2154751"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

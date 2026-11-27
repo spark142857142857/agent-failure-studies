@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2000 Chicago Bears season\nTable (header first; one JSON array per row):\n[\"Round\", \"Pick\", \"Name\", \"Position\", \"College\"]\n[\"1\", \"9\", \"Brian Urlacher\", \"S\", \"New Mexico\"]\n[\"2\", \"39\", \"Mike Brown\", \"S\", \"Nebraska\"]\n[\"3\", \"69\", \"Dez White\", \"WR\", \"Georgia Tech\"]\n[\"3\", \"87\", \"Dustin Lyman\", \"TE\", \"Wake Forest\"]\n[\"4\", \"125\", \"Reggie Austin\", \"DB\", \"Wake Forest\"]\n[\"6\", \"170\", \"Frank Murphy\", \"WR\", \"Kansas State\"]\n[\"6\", \"174\", \"Paul Edinger\", \"K\", \"Michigan State\"]\n[\"7\", \"223\", \"James Cotton\", \"DE\", \"Ohio State\"]\n[\"7\", \"254\", \"Michael Green\", \"S\", \"Northwestern State\"]\n\nQuestion: dez white and frank murphy play what position?",
+      "expected": [
+        "WR"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2625",
+    "table": "csv/203-csv/544.tsv",
+    "lf_table_sha256": "ac3bd1b976783d582519381c6fc6c98018223e3383407ab0978a25cbc7d83f15",
+    "page_title": "2000 Chicago Bears season",
+    "article_revision": "598727778",
+    "page_id": "8777493"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

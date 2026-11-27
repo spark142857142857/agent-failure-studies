@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2010–11 Cornish Pirates season\nTable (header first; one JSON array per row):\n[\"\", \"Date\", \"Opponents\", \"H / A\", \"Result\", \"Score\", \"Attendance\"]\n[\"1\", \"29 August\", \"Doncaster Knights\", \"H\", \"W\", \"30 – 14\", \"2232\"]\n[\"2\", \"5 September\", \"London Welsh\", \"H\", \"W\", \"22 – 3\", \"2047\"]\n[\"3\", \"11 September\", \"Moseley\", \"A\", \"D\", \"26 – 26\", \"751\"]\n[\"4\", \"19 September\", \"Birmingham & Solihull\", \"H\", \"W\", \"32 – 15\", \"1672\"]\n[\"5\", \"26 September\", \"Bristol\", \"A\", \"L\", \"7 – 21\", \"4379\"]\n[\"6\", \"3 October\", \"Plymouth Albion\", \"H\", \"W\", \"46 – 13\", \"2439\"]\n[\"7\", \"9 October\", \"Bedford\", \"A\", \"L\", \"25 – 32\", \"3243\"]\n[\"8\", \"17 October\", \"Rotherham Titans\", \"H\", \"W\", \"40 – 15\", \"1982\"]\n[\"9\", \"22 October\", \"Worcester Warriors\", \"A\", \"W\", \"23 – 21\", \"6928\"]\n[\"10\", \"31 October\", \"Esher\", \"H\", \"W\", \"54 – 6\", \"1767\"]\n[\"11\", \"7 November\", \"Nottingham\", \"A\", \"W\", \"36 – 10\", \"1637\"]\n[\"12\", \"14 November\", \"London Welsh\", \"A\", \"L\", \"16 – 23\", \"1250\"]\n[\"13\", \"21 November\", \"Moseley\", \"H\", \"W\", \"50 – 7\", \"1854\"]\n[\"\", \"28 November\", \"Birmingham & Solihull\", \"A\", \"\", \"P – P\", \"\"]\n[\"14\", \"5 December\", \"Bristol\", \"H\", \"W\", \"16 – 6\", \"2253\"]\n[\"15\", \"15 December\", \"Birmingham & Solihull\", \"A\", \"W\", \"61 – 28\", \"407\"]\n[\"\", \"26 December\", \"Plymouth Albion\", \"A\", \"\", \"P – P\", \"\"]\n[\"16\", \"2 January\", \"Bedford Blues\", \"H\", \"W\", \"23 – 13\", \"3051\"]\n[\"17\", \"8 January\", \"Rotherham Titans\", \"A\", \"L\", \"18 – 19\", \"1067\"]\n[\"18\", \"12 January\", \"Plymouth Albion\", \"A\", \"W\", \"10 – 6\", \"2512\"]\n[\"19\", \"30 January\", \"Worcester Warriors\", \"H\", \"L\", \"30 – 33\", \"1976\"]\n[\"20\", \"5 February\", \"Esher\", \"A\", \"L\", \"12 – 13\", \"1338\"]\n[\"21\", \"13 February\", \"Nottingham\", \"H\", \"W\", \"40 – 0\", \"2486\"]\n[\"22\", \"19 February\", \"Doncaster Knights\", \"A\", \"W\", \"16 – 13\", \"1091\"]\n\nQuestion: how many games were played in the season?",
+      "expected": [
+        "22"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-2473",
+    "table": "csv/204-csv/746.tsv",
+    "lf_table_sha256": "a045b481fa78648d735d024505a8dd7b9feb6ed11fc22c4fb268a8e2637a3aec",
+    "page_title": "2010–11 Cornish Pirates season",
+    "article_revision": "569255406",
+    "page_id": "36309491"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

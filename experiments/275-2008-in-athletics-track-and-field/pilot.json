@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2008 in athletics (track and field)\nTable (header first; one JSON array per row):\n[\"Event\", \"Performance\", \"Athlete\", \"Nation\", \"Place\", \"Date\"]\n[\"100 m\", \"9.72\", \"Usain Bolt\", \"Jamaica\", \"New York City NY, USA\", \"May 31\"]\n[\"100 m\", \"9.69\", \"Usain Bolt\", \"Jamaica\", \"Beijing, China\", \"August 16\"]\n[\"200 m\", \"19.30\", \"Usain Bolt\", \"Jamaica\", \"Beijing, China\", \"August 20\"]\n[\"4 x 100 m relay\", \"37.10\", \"Nesta Carter\\nMichael Frater\\nUsain Bolt\\nAsafa Powell\", \"Jamaica\", \"Beijing, China\", \"August 22\"]\n[\"110 m hurdles\", \"12.87\", \"Dayron Robles\", \"Cuba\", \"Ostrava, Czech Republic\", \"June 12\"]\n[\"50 km race walk\", \"3:34:14\", \"Denis Nizhegorodov\", \"Russia\", \"Cheboksary, Russia\", \"May 11\"]\n[\"Marathon\", \"2:03:59\", \"Haile Gebrselassie\", \"Ethiopia\", \"Berlin, Germany\", \"September 28\"]\n\nQuestion: what is the number of countries listed in the table",
+      "expected": [
+        "4"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-7577",
+    "table": "csv/203-csv/102.tsv",
+    "lf_table_sha256": "70a8c1e4fa2fb89c479f798a594b57133583fcb4c917afdde39e52a45ca41fb0",
+    "page_title": "2008 in athletics (track and field)",
+    "article_revision": "575899515",
+    "page_id": "18942275"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

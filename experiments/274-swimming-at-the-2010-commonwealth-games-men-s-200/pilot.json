@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Swimming at the 2010 Commonwealth Games – Men's 200 metre backstroke\nTable (header first; one JSON array per row):\n[\"Rank\", \"Lane\", \"Name\", \"Nationality\", \"Time\", \"Notes\"]\n[\"\", \"4\", \"James Goddard\", \"England\", \"1:55:58\", \"CGR\"]\n[\"\", \"8\", \"Gareth Kean\", \"New Zealand\", \"1:57:37\", \"NR\"]\n[\"\", \"7\", \"Ashley Delaney\", \"Australia\", \"1:58:18\", \"\"]\n[\"4\", \"1\", \"Christopher Walker-Hebborn\", \"England\", \"1:59:00\", \"\"]\n[\"5\", \"5\", \"Charles Francis\", \"Canada\", \"2:00:07\", \"\"]\n[\"6\", \"6\", \"Marco Loughran\", \"Wales\", \"2:00:11\", \"\"]\n[\"7\", \"3\", \"Tobias Oriwol\", \"Canada\", \"2:00:24\", \"\"]\n[\"8\", \"2\", \"Ryan Bennett\", \"England\", \"2:01:86\", \"\"]\n\nQuestion: who is the only swimmer from australia to compete?",
+      "expected": [
+        "Ashley Delaney"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-10643",
+    "table": "csv/204-csv/29.tsv",
+    "lf_table_sha256": "b1542487945d79fe9e4b1428615c5248de9801bc1c4f85e8e2c442f498506ae5",
+    "page_title": "Swimming at the 2010 Commonwealth Games – Men's 200 metre backstroke",
+    "article_revision": "573363796",
+    "page_id": "29078504"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

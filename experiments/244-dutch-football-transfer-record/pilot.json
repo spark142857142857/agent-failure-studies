@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Dutch football transfer record\nTable (header first; one JSON array per row):\n[\"Rank\", \"Player\", \"From\", \"To\", \"Transfer fee\\n(€ million)\", \"Year\"]\n[\"1\", \"Miralem Sulejmani\", \"Heerenveen\", \"Ajax\", \"16.25\", \"2008\"]\n[\"2\", \"Strootman & Mertens\", \"Utrecht\", \"PSV\", \"13\", \"2011\"]\n[\"3\", \"Mateja Kežman\", \"Partizan\", \"PSV\", \"11.3\", \"2000\"]\n[\"4\", \"Klaas-Jan Huntelaar\", \"Heerenveen\", \"Ajax\", \"9\", \"2006\"]\n[\"5\", \"Nikos Machlas\", \"Vitesse\", \"Ajax\", \"8.6\", \"1999\"]\n[\"6\", \"Zlatan Ibrahimović\", \"Malmö FF\", \"Ajax\", \"8.4\", \"2001\"]\n[\"7\", \"Jan Vennegoor of Hesselink\", \"Twente\", \"PSV\", \"8.2\", \"2001\"]\n[\"8\", \"Luis Suárez\", \"Groningen\", \"Ajax\", \"7.5\", \"2007\"]\n[\"9\", \"Darío Cvitanich\", \"Banfield\", \"Ajax\", \"7.5\", \"2008\"]\n[\"10\", \"Ferdi Vierklau\", \"Tenerife\", \"Ajax\", \"7.3\", \"1998\"]\n[\"11\", \"Adam Maher\", \"AZ\", \"PSV\", \"6.5\", \"2013\"]\n\nQuestion: how many players transferred after 2010?",
+      "expected": [
+        "2"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-3993",
+    "table": "csv/203-csv/440.tsv",
+    "lf_table_sha256": "494c296768607942aafa0f12ac8542d19ed6f2b3c5359a0c07e40c7c9567aa9e",
+    "page_title": "Dutch football transfer record",
+    "article_revision": "570918301",
+    "page_id": "12742744"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

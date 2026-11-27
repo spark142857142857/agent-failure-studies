@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Speed skating at the 1976 Winter Olympics – Men's 500 metres\nTable (header first; one JSON array per row):\n[\"Rank\", \"Athlete\", \"Country\", \"Time\", \"Notes\"]\n[\"\", \"Yevgeny Kulikov\", \"Soviet Union\", \"39.17\", \"OR\"]\n[\"\", \"Valery Muratov\", \"Soviet Union\", \"39.25\", \"\"]\n[\"\", \"Dan Immerfall\", \"United States\", \"39.54\", \"\"]\n[\"4\", \"Mats Wallberg\", \"Sweden\", \"39.56\", \"\"]\n[\"5\", \"Peter Mueller\", \"United States\", \"39.57\", \"\"]\n[\"6\", \"Jan Bazen\", \"Netherlands\", \"39.78\", \"\"]\n[\"6\", \"Arnulf Sunde\", \"Norway\", \"39.78\", \"\"]\n[\"8\", \"Andrey Malikov\", \"Soviet Union\", \"39.85\", \"\"]\n[\"9\", \"Oloph Granath\", \"Sweden\", \"39.93\", \"\"]\n[\"10\", \"Jim Chapin\", \"United States\", \"40.09\", \"\"]\n[\"11\", \"Tom Overend\", \"Canada\", \"40.22\", \"\"]\n[\"11\", \"Masaki Suzuki\", \"Japan\", \"40.22\", \"\"]\n[\"13\", \"Johan Granath\", \"Sweden\", \"40.25\", \"\"]\n[\"14\", \"Gaétan Boucher\", \"Canada\", \"40.53\", \"\"]\n[\"15\", \"Pertti Niittylä\", \"Finland\", \"40.65\", \"\"]\n[\"16\", \"Norio Hirate\", \"Japan\", \"40.85\", \"\"]\n[\"16\", \"Archie Marshall\", \"Great Britain\", \"40.85\", \"\"]\n[\"18\", \"Mikio Oyama\", \"Japan\", \"40.90\", \"\"]\n[\"19\", \"Hans van Helden\", \"Netherlands\", \"40.91\", \"\"]\n[\"19\", \"Emmanuel Michon\", \"France\", \"40.91\", \"\"]\n[\"21\", \"Kay Arne Stenshjemmet\", \"Norway\", \"40.94\", \"\"]\n[\"22\", \"Lee Yeong-Ha\", \"South Korea\", \"41.08\", \"\"]\n[\"23\", \"Bruno Toniolli\", \"Italy\", \"41.44\", \"\"]\n[\"24\", \"Harald Oehme\", \"East Germany\", \"41.54\", \"\"]\n[\"25\", \"Colin Coates\", \"Australia\", \"41.77\", \"\"]\n[\"26\", \"Berend Schabus\", \"Austria\", \"42.33\", \"\"]\n[\"27\", \"Heinz Steinberger\", \"Austria\", \"43.28\", \"\"]\n[\"28\", \"Jan Egil Storholt\", \"Norway\", \"18.00\", \"\"]\n[\"-\", \"Horst Freese\", \"West Germany\", \"DNF\", \"\"]\n\nQuestion: how long did it take jim chapin to finish?",
+      "expected": [
+        "40.09"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-3370",
+    "table": "csv/204-csv/912.tsv",
+    "lf_table_sha256": "8453f49b64d147d4cc1a278e5e55500c65dd1de6650f20175c3644f1dcfacc9d",
+    "page_title": "Speed skating at the 1976 Winter Olympics – Men's 500 metres",
+    "article_revision": "594499653",
+    "page_id": "41835867"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

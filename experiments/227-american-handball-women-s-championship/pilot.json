@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: American Handball Women's Championship\nTable (header first; one JSON array per row):\n[\"Nation\", \"1986\", \"1989\", \"1991\", \"1997\", \"1999\", \"2000\", \"2003\", \"2005\", \"2007\", \"2009\", \"2011\", \"Years\"]\n[\"Argentina\", \"4th\", \"-\", \"4th\", \"4th\", \"3rd\", \"4th\", \"2nd\", \"2nd\", \"2nd\", \"1st\", \"2nd\", \"10\"]\n[\"Brazil\", \"3rd\", \"3rd\", \"3rd\", \"1st\", \"1st\", \"1st\", \"1st\", \"1st\", \"1st\", \"2nd\", \"1st\", \"11\"]\n[\"Canada\", \"2nd\", \"1st\", \"2nd\", \"2nd\", \"-\", \"-\", \"5th\", \"4th\", \"6th\", \"-\", \"-\", \"7\"]\n[\"Chile\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"3rd\", \"5th\", \"2\"]\n[\"Colombia\", \"-\", \"-\", \"-\", \"-\", \"6th\", \"6th\", \"-\", \"-\", \"-\", \"-\", \"-\", \"2\"]\n[\"Costa Rica\", \"-\", \"-\", \"-\", \"5th\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"1\"]\n[\"Cuba\", \"-\", \"-\", \"-\", \"-\", \"2nd\", \"-\", \"-\", \"-\", \"-\", \"-\", \"3rd\", \"2\"]\n[\"Dominican Republic\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"6th\", \"5th\", \"3rd\", \"4th\", \"6th\", \"5\"]\n[\"Greenland\", \"-\", \"-\", \"-\", \"-\", \"5th\", \"3rd\", \"-\", \"-\", \"-\", \"-\", \"-\", \"2\"]\n[\"Guatemala\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"7th\", \"-\", \"-\", \"-\", \"-\", \"1\"]\n[\"Mexico\", \"-\", \"4th\", \"-\", \"6th\", \"-\", \"5th\", \"-\", \"-\", \"8th\", \"5th\", \"7th\", \"6\"]\n[\"Paraguay\", \"-\", \"-\", \"6th\", \"-\", \"-\", \"-\", \"-\", \"-\", \"4th\", \"7th\", \"-\", \"3\"]\n[\"Puerto Rico\", \"-\", \"-\", \"7th\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"1\"]\n[\"Uruguay\", \"-\", \"-\", \"5th\", \"3rd\", \"4th\", \"2nd\", \"3rd\", \"3rd\", \"5th\", \"6th\", \"4th\", \"9\"]\n[\"United States\", \"1st\", \"2nd\", \"1st\", \"-\", \"-\", \"-\", \"4th\", \"6th\", \"7th\", \"-\", \"-\", \"6\"]\n[\"Venezuela\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"-\", \"8th\", \"1\"]\n\nQuestion: greenland came in fifth place in 1999, how did they do the year after?",
+      "expected": [
+        "3rd"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-6319",
+    "table": "csv/204-csv/408.tsv",
+    "lf_table_sha256": "a55b9c8c923db29c74852155f114e7fd697f3011f1ef94b3e4193a377c0fdcd8",
+    "page_title": "American Handball Women's Championship",
+    "article_revision": "582370208",
+    "page_id": "30660756"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

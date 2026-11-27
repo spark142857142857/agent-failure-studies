@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Swimming at the 2006 Central American and Caribbean Games – Women's 100 metre freestyle\nTable (header first; one JSON array per row):\n[\"Rank\", \"Swimmer\", \"Country\", \"Time\", \"Note\"]\n[\"1\", \"Claudia Poll\", \"Costa Rica\", \"57.43\", \"Q\"]\n[\"2\", \"Vanessa García\", \"Puerto Rico\", \"57.95\", \"Q\"]\n[\"3\", \"Arlene Semeco\", \"Venezuela\", \"58.11\", \"Q\"]\n[\"4\", \"Heysi Villarreal\", \"Cuba\", \"58.67\", \"Q\"]\n[\"5\", \"Maríana Álvarado\", \"Mexico\", \"58.69\", \"Q\"]\n[\"6\", \"Carolina Moreno\", \"Mexico\", \"59.11\", \"Q\"]\n[\"7\", \"Isabella Tafur\", \"Colombia\", \"59.70\", \"Q\"]\n[\"8\", \"Ximena Maria Vilár\", \"Venezuela\", \"59.79\", \"Q\"]\n[\"9\", \"Nikia Hillarie\", \"Bahamas\", \"59.92\", \"\"]\n[\"10\", \"Sharon Fajardo\", \"Honduras\", \"1:00.45\", \"\"]\n[\"11\", \"Maria Álvarez\", \"Colombia\", \"1:00.76\", \"\"]\n[\"12\", \"Alia Atkinson\", \"Jamaica\", \"1:01.17\", \"\"]\n[\"13\", \"Alexis Jordan\", \"Barbados\", \"1:01.79\", \"\"]\n[\"14\", \"Sharntelle McLean\", \"Trinidad and Tobago\", \"1:03.26\", \"\"]\n[\"15\", \"Jennifer Powell\", \"Cayman Islands\", \"1:03.41\", \"\"]\n[\"16\", \"Nishani Cicilson\", \"Suriname\", \"1:03.88\", \"\"]\n[\"17\", \"Sade Daal\", \"Suriname\", \"1:04.70\", \"\"]\n[\"18\", \"Dalia Tórrez\", \"Nicaragua\", \"1:05.69\", \"\"]\n[\"--\", \"Gisela Morales\", \"Guatemala\", \"DNS\", \"\"]\n[\"--\", \"Alana Dillette\", \"Bahamas\", \"DNS\", \"\"]\n[\"--\", \"Pamela Benítez\", \"El Salvador\", \"DNS\", \"\"]\n[\"--\", \"Nilshaira Isenia\", \"Netherlands Antilles\", \"DNS\", \"\"]\n\nQuestion: how many swimmers are from mexico?",
+      "expected": [
+        "2"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-6608",
+    "table": "csv/204-csv/886.tsv",
+    "lf_table_sha256": "39e812879154963e9ff5bb4e7b6a2999f396c743f804f31b69c6a58a1d39978d",
+    "page_title": "Swimming at the 2006 Central American and Caribbean Games – Women's 100 metre freestyle",
+    "article_revision": "573357311",
+    "page_id": "23494933"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

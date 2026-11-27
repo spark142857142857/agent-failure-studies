@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: FINA Diving World Series\nTable (header first; one JSON array per row):\n[\"Year\", \"1st Venue\", \"2nd Venue\", \"3rd Venue\", \"4th Venue\", \"5th Venue\", \"6th Venue\"]\n[\"2007\", \"Sheffield\", \"Mexico City\", \"Nanjing\", \"NA\", \"NA\", \"NA\"]\n[\"2008\", \"Tijuana\", \"Sheffield\", \"Nanjing\", \"NA\", \"NA\", \"NA\"]\n[\"2009\", \"Doha\", \"Changzhou\", \"Sheffield\", \"Tijuana\", \"NA\", \"NA\"]\n[\"2010\", \"Qingdao\", \"Veracruz\", \"Veracruz\", \"NA\", \"NA\", \"NA\"]\n[\"2011\", \"Moscow\", \"Beijing\", \"Sheffield\", \"Guanajuato\", \"NA\", \"NA\"]\n[\"2012\", \"Dubai\", \"Beijing\", \"Moscow\", \"Tijuana\", \"NA\", \"NA\"]\n[\"2013\", \"Beijing\", \"Dubai\", \"Edinburgh\", \"Moscow\", \"Guadalajara\", \"Guadalajara\"]\n[\"2014\", \"Beijing\", \"Dubai\", \"London\", \"Moscow\", \"Windsor\", \"Monterrey\"]\n\nQuestion: which year had more venues, 2007 or 2012?",
+      "expected": [
+        "2012"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-8353",
+    "table": "csv/204-csv/983.tsv",
+    "lf_table_sha256": "6c2378c3be56596b48e5b1851b58c9233857535f251cc6ac994ea835be31e6f4",
+    "page_title": "FINA Diving World Series",
+    "article_revision": "599849517",
+    "page_id": "22482077"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

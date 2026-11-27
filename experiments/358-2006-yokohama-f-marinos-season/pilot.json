@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2006 Yokohama F. Marinos season\nTable (header first; one JSON array per row):\n[\"Match\", \"Date\", \"Venue\", \"Opponents\", \"Score\"]\n[\"GL-A-1\", \"2006..\", \"[[]]\", \"[[]]\", \"-\"]\n[\"GL-A-2\", \"2006..\", \"[[]]\", \"[[]]\", \"-\"]\n[\"GL-A-3\", \"2006..\", \"[[]]\", \"[[]]\", \"-\"]\n[\"GL-A-4\", \"2006..\", \"[[]]\", \"[[]]\", \"-\"]\n[\"GL-A-5\", \"2006..\", \"[[]]\", \"[[]]\", \"-\"]\n[\"GL-A-6\", \"2006..\", \"[[]]\", \"[[]]\", \"-\"]\n[\"Quarterfinals-1\", \"2006..\", \"[[]]\", \"[[]]\", \"-\"]\n[\"Quarterfinals-2\", \"2006..\", \"[[]]\", \"[[]]\", \"-\"]\n[\"Semifinals-1\", \"2006..\", \"[[]]\", \"[[]]\", \"-\"]\n[\"Semifinals-2\", \"2006..\", \"[[]]\", \"[[]]\", \"-\"]\n\nQuestion: how many matches are from 2006?",
+      "expected": [
+        "10"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2083",
+    "table": "csv/204-csv/254.tsv",
+    "lf_table_sha256": "0577b4a5ac32518464dc1336f5b666020e427a25b04f64e6feb127459ed7691e",
+    "page_title": "2006 Yokohama F. Marinos season",
+    "article_revision": "582307130",
+    "page_id": "31617412"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 1921–22 Huddersfield Town F.C. season\nTable (header first; one JSON array per row):\n[\"Name\", \"Nation\", \"Position\", \"League Apps\", \"League Goals\", \"FA Cup Apps\", \"FA Cup Goals\", \"Total Apps\", \"Total Goals\"]\n[\"Ned Barkas\", \"England\", \"DF\", \"4\", \"0\", \"0\", \"0\", \"4\", \"0\"]\n[\"Harry Brough\", \"England\", \"DF\", \"9\", \"0\", \"0\", \"0\", \"9\", \"0\"]\n[\"George Brown\", \"England\", \"FW\", \"6\", \"4\", \"0\", \"0\", \"6\", \"4\"]\n[\"Jack Byers\", \"England\", \"MF\", \"5\", \"1\", \"0\", \"0\", \"5\", \"1\"]\n[\"Harry Cawthorne\", \"England\", \"DF\", \"5\", \"0\", \"0\", \"0\", \"5\", \"0\"]\n[\"Ted Davis\", \"England\", \"GK\", \"27\", \"0\", \"7\", \"0\", \"34\", \"0\"]\n[\"Ernie Islip\", \"England\", \"FW\", \"34\", \"11\", \"9\", \"4\", \"43\", \"15\"]\n[\"Billy Johnston\", \"England\", \"FW\", \"21\", \"2\", \"2\", \"0\", \"23\", \"2\"]\n[\"Robert Jones\", \"England\", \"MF\", \"2\", \"1\", \"0\", \"0\", \"2\", \"1\"]\n[\"Frank Mann\", \"England\", \"FW\", \"40\", \"5\", \"8\", \"4\", \"48\", \"9\"]\n[\"Len Marlow\", \"England\", \"FW\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\"]\n[\"Colin McKay\", \"Scotland\", \"DF\", \"14\", \"2\", \"0\", \"0\", \"14\", \"2\"]\n[\"Sandy Mutch\", \"Scotland\", \"GK\", \"15\", \"0\", \"2\", \"0\", \"17\", \"0\"]\n[\"Stan Pearson\", \"England\", \"MF\", \"1\", \"0\", \"1\", \"0\", \"2\", \"0\"]\n[\"George Richardson\", \"England\", \"MF\", \"14\", \"1\", \"8\", \"1\", \"22\", \"2\"]\n[\"Charlie Slade\", \"England\", \"DF\", \"25\", \"0\", \"9\", \"0\", \"34\", \"0\"]\n[\"Billy E. Smith\", \"England\", \"FW\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\"]\n[\"Billy H. Smith\", \"England\", \"MF\", \"40\", \"8\", \"9\", \"4\", \"49\", \"12\"]\n[\"Clem Stephenson\", \"England\", \"FW\", \"39\", \"9\", \"9\", \"6\", \"48\", \"15\"]\n[\"Jack Swann\", \"England\", \"FW\", \"9\", \"3\", \"0\", \"0\", \"9\", \"3\"]\n[\"Sam Wadsworth\", \"England\", \"DF\", \"39\", \"1\", \"9\", \"0\", \"48\", \"1\"]\n[\"Billy Watson\", \"England\", \"DF\", \"36\", \"0\", \"9\", \"1\", \"45\", \"1\"]\n[\"Tom Wilson\", \"England\", \"DF\", \"39\", \"1\", \"9\", \"0\", \"48\", \"1\"]\n[\"James Wood\", \"England\", \"DF\", \"36\", \"0\", \"9\", \"0\", \"45\", \"0\"]\n\nQuestion: name the nation with the most appearances.",
+      "expected": [
+        "England"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-4512",
+    "table": "csv/204-csv/159.tsv",
+    "lf_table_sha256": "063e3effd727b9212cd76ac8e8add35b0c7665eb51d28304275f6aeddf53119d",
+    "page_title": "1921–22 Huddersfield Town F.C. season",
+    "article_revision": "569681639",
+    "page_id": "20521023"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

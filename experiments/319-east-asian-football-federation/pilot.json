@@ -1,0 +1,38 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: East Asian Football Federation\nTable (header first; one JSON array per row):\n[\"Association\", \"Joining year\", \"Men's team\", \"Women's team\", \"League\"]\n[\"China PR\", \"2002\", \"China\", \"China\", \"Chinese Super League\"]\n[\"Guam\", \"2002\", \"Guam\", \"Guam\", \"Guam League\"]\n[\"Hong Kong\", \"2002\", \"Hong Kong\", \"Hong Kong\", \"Hong Kong First Division League\"]\n[\"Japan\", \"2002\", \"Japan\", \"Japan\", \"J. League\"]\n[\"Korea DPR\", \"2002\", \"Korea DPR\", \"Korea DPR\", \"DPR Korea League\"]\n[\"Korea Republic\", \"2002\", \"Korea Republic\", \"Korea Republic\", \"K-League\"]\n[\"Macau\", \"2002\", \"Macau\", \"Macau\", \"Campeonato da 1ª Divisão do Futebol\"]\n[\"Mongolia\", \"2002\", \"Mongolia\", \"Mongolia\", \"Mongolia Premier League\"]\n[\"Northern Mariana Islands\", \"2008 1\", \"Northern Mariana Islands\", \"Northern Mariana Islands\", \"Northern Mariana Championship\"]\n[\"Chinese Taipei\", \"2002\", \"Chinese Taipei\", \"Chinese Taipei\", \"Intercity Football League\"]\n\nQuestion: which associations have both a women's and men's team?",
+      "expected": [
+        "China PR",
+        "Guam",
+        "Hong Kong",
+        "Japan",
+        "Korea DPR",
+        "Korea Republic",
+        "Macau",
+        "Mongolia",
+        "Northern Mariana Islands",
+        "Chinese Taipei"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-2502",
+    "table": "csv/203-csv/495.tsv",
+    "lf_table_sha256": "b40c4c2a8f4fa6b4751cfd45b903307f97758f5b922ca36a93e3aacb0a85e78f",
+    "page_title": "East Asian Football Federation",
+    "article_revision": "599193826",
+    "page_id": "2970099"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of Top 25 singles for 1977 in Australia\nTable (header first; one JSON array per row):\n[\"#\", \"Title\", \"Artist\", \"Highest pos. reached\", \"weeks at No. 1\"]\n[\"1.\", \"\\\"Don't Cry for Me Argentina\\\"\", \"Julie Covington\", \"1\", \"7\"]\n[\"2.\", \"\\\"The Way You That You Do It\\\"\", \"Pussyfoot\", \"1\", \"7\"]\n[\"3.\", \"\\\"I Just Want to Be Your Everything\\\"\", \"Andy Gibb\", \"1\", \"7\"]\n[\"4.\", \"\\\"That's Rock and Roll\\\"\", \"Shaun Cassidy\", \"2\", \"\"]\n[\"5.\", \"\\\"Living Next Door to Alice\\\"\", \"Smokie\", \"2\", \"\"]\n[\"6.\", \"\\\"I Go To Rio\\\"\", \"Peter Allen\", \"1\", \"5\"]\n[\"7.\", \"\\\"Torn Between Two Lovers\\\"\", \"Mary McGregor\", \"1\", \"4\"]\n[\"8.\", \"\\\"Walk Right In\\\"\", \"Dr Hook\", \"1\", \"5\"]\n[\"9.\", \"\\\"You're Moving Out Today\\\"\", \"Carole Bayer Sager\", \"1\", \"4\"]\n[\"10.\", \"\\\"If You Leave Me Now\\\"\", \"Chicago\", \"1\", \"5 (pkd #1 in 76 & 77)\"]\n[\"11.\", \"\\\"Don't Give Up on Us\\\"\", \"David Soul\", \"1\", \"3\"]\n[\"12.\", \"\\\"Lido Shuffle\\\" / \\\"What Can I Say\\\"\", \"Boz Scaggs\", \"2\", \"\"]\n[\"13.\", \"\\\"You and Me\\\"\", \"Alice Cooper\", \"2\", \"\"]\n[\"14.\", \"\\\"Dance Little Lady Dance\\\"\", \"Tina Charles\", \"4\", \"\"]\n[\"15.\", \"\\\"When I Need You\\\"\", \"Leo Sayer\", \"8\", \"\"]\n[\"16.\", \"\\\"Don't Fall in Love\\\"\", \"Ferrets\", \"2\", \"\"]\n[\"17.\", \"\\\"I Feel Love\\\"\", \"Donna Summer\", \"1\", \"1\"]\n[\"18.\", \"\\\"Help is on its Way\\\"\", \"Little River Band\", \"1\", \"1\"]\n[\"19.\", \"\\\"You Gotta Get Up and Dance\\\"\", \"Supercharge\", \"3\", \"\"]\n[\"20.\", \"\\\"Mull of Kintyre\\\"\", \"Wings\", \"1\", \"11 (pkd #1 in 77 & 78)\"]\n[\"21.\", \"\\\"Don't Leave Me This Way\\\"\", \"Thelma Houston\", \"6\", \"\"]\n[\"22.\", \"\\\"Ain't Gonna Bump No More with No Big Fat Woman\\\"\", \"Joe Tex\", \"2\", \"\"]\n[\"23.\", \"\\\"You're in My Heart\\\"\", \"Rod Stewart\", \"1\", \"1\"]\n[\"24.\", \"\\\"Ma Baker\\\"\", \"Boney M\", \"5\", \"\"]\n[\"25.\", \"\\\"Lucille\\\"\", \"Kenny Rogers\", \"7\", \"\"]\n\nQuestion: how many weeks did julie covington's \"don't cry for me argentina\" spend at the top of australia's singles chart?",
+      "expected": [
+        "7"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-957",
+    "table": "csv/203-csv/197.tsv",
+    "lf_table_sha256": "fb0528d4cf60319387fa928d98e758596d409a9626dc1c2ab1ffd24d9d2e4b04",
+    "page_title": "List of Top 25 singles for 1977 in Australia",
+    "article_revision": "570362607",
+    "page_id": "19091266"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

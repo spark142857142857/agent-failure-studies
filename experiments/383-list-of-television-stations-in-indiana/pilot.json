@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of television stations in Indiana\nTable (header first; one JSON array per row):\n[\"Area served\", \"City of license\", \"VC\", \"RF\", \"Callsign\", \"Network\", \"Notes\"]\n[\"Evansville\", \"Evansville\", \"7\", \"28\", \"WTVW\", \"CW\", \"\"]\n[\"Evansville\", \"Evansville\", \"9\", \"9\", \"WNIN\", \"PBS\", \"\"]\n[\"Evansville\", \"Evansville\", \"14\", \"46\", \"WFIE\", \"NBC\", \"\"]\n[\"Evansville\", \"Evansville\", \"25\", \"25\", \"WEHT\", \"ABC\", \"\"]\n[\"Evansville\", \"Evansville\", \"44\", \"45\", \"WEVV-TV\", \"CBS\", \"FOX on 44.2\"]\n[\"Fort Wayne\", \"Fort Wayne\", \"15\", \"31\", \"WANE-TV\", \"CBS\", \"\"]\n[\"Fort Wayne\", \"Fort Wayne\", \"21\", \"24\", \"WPTA\", \"ABC\", \"CW on 21.2\"]\n[\"Fort Wayne\", \"Fort Wayne\", \"33\", \"19\", \"WISE-TV\", \"NBC\", \"MNT on 33.2\"]\n[\"Fort Wayne\", \"Fort Wayne\", \"39\", \"40\", \"WFWA\", \"PBS\", \"\"]\n[\"Fort Wayne\", \"Fort Wayne\", \"55\", \"36\", \"WFFT-TV\", \"FOX\", \"\"]\n[\"Fort Wayne\", \"Angola\", \"63\", \"12\", \"WINM\", \"TCT\", \"\"]\n[\"Gary\", \"Gary\", \"56\", \"17\", \"WYIN\", \"PBS\", \"\"]\n[\"Indianapolis\", \"Bloomington\", \"4\", \"48\", \"WTTV\", \"CW\", \"\"]\n[\"Indianapolis\", \"Indianapolis\", \"6\", \"25\", \"WRTV\", \"ABC\", \"\"]\n[\"Indianapolis\", \"Indianapolis\", \"8\", \"9\", \"WISH-TV\", \"CBS\", \"\"]\n[\"Indianapolis\", \"Indianapolis\", \"13\", \"13\", \"WTHR\", \"NBC\", \"\"]\n[\"Indianapolis\", \"Indianapolis\", \"20\", \"21\", \"WFYI\", \"PBS\", \"\"]\n[\"Indianapolis\", \"Marion\", \"23\", \"32\", \"WNDY-TV\", \"MNT\", \"\"]\n[\"Indianapolis\", \"Bloomington\", \"30\", \"14\", \"WTIU\", \"PBS\", \"\"]\n[\"Indianapolis\", \"Indianapolis\", \"40\", \"16\", \"WHMB-TV\", \"LeSea\", \"\"]\n[\"Indianapolis\", \"Bloomington\", \"42\", \"42\", \"WCLJ-TV\", \"TBN\", \"\"]\n[\"Indianapolis\", \"Indianapolis\", \"59\", \"45\", \"WXIN\", \"Fox\", \"\"]\n[\"Indianapolis\", \"Bloomington\", \"63\", \"27\", \"WIPX-TV\", \"ION\", \"\"]\n[\"Indianapolis\", \"Indianapolis\", \"69\", \"44\", \"WDTI\", \"Daystar\", \"\"]\n[\"Kokomo\", \"Kokomo\", \"29\", \"29\", \"WTTK\", \"CW\", \"satellite of WTTV ch. 4 Indianapolis\"]\n[\"Lafayette\", \"Lafayette\", \"18\", \"11\", \"WLFI-TV\", \"CBS\", \"\"]\n[\"Muncie\", \"Muncie\", \"49\", \"23\", \"WIPB\", \"PBS\", \"\"]\n[\"South Bend\", \"South Bend\", \"16\", \"42\", \"WNDU-TV\", \"NBC\", \"\"]\n[\"South Bend\", \"South Bend\", \"22\", \"22\", \"WSBT-TV\", \"CBS\", \"\"]\n[\"South Bend\", \"Elkhart\", \"28\", \"28\", \"WSJV\", \"Fox\", \"\"]\n[\"South Bend\", \"South Bend\", \"34\", \"35\", \"WNIT\", \"PBS\", \"\"]\n[\"South Bend\", \"South Bend\", \"46\", \"48\", \"WHME-TV\", \"LeSea\", \"\"]\n[\"Terre Haute\", \"Terre Haute\", \"2\", \"36\", \"WTWO\", \"NBC\", \"\"]\n[\"Terre Haute\", \"Terre Haute\", \"10\", \"10\", \"WTHI-TV\", \"CBS\", \"FOX on 10.2\"]\n[\"Terre Haute\", \"Terre Haute\", \"38\", \"39\", \"WAWV-TV\", \"ABC\", \"\"]\n[\"Vincennes\", \"Vincennes\", \"22\", \"22\", \"WVUT\", \"PBS\", \"\"]\n[\"~Chicago IL\", \"Gary\", \"50\", \"51\", \"WPWR-TV\", \"MNT\", \"\"]\n[\"~Chicago IL\", \"Hammond\", \"62\", \"36\", \"WJYS\", \"Ind.\", \"\"]\n[\"~Dayton OH\", \"Richmond\", \"43\", \"39\", \"WKOI-TV\", \"TBN\", \"\"]\n[\"~Louisville KY\", \"Salem\", \"58\", \"51\", \"WMYO\", \"MNT\", \"\"]\n\nQuestion: which area has the largest number of stations serving it?",
+      "expected": [
+        "Indianapolis"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-7141",
+    "table": "csv/204-csv/12.tsv",
+    "lf_table_sha256": "3f7583bf1fabbc37ac6329a55ff3bdbe76bbe70f4db7a8590ffd96aa5f62a866",
+    "page_title": "List of television stations in Indiana",
+    "article_revision": "578007196",
+    "page_id": "2114042"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

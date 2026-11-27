@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: 2005 British Grand Prix\nTable (header first; one JSON array per row):\n[\"Pos\", \"No\", \"Driver\", \"Constructor\", \"Laps\", \"Time/Retired\", \"Grid\", \"Points\"]\n[\"1\", \"10\", \"Juan Pablo Montoya\", \"McLaren-Mercedes\", \"60\", \"1:24:29.588\", \"3\", \"10\"]\n[\"2\", \"5\", \"Fernando Alonso\", \"Renault\", \"60\", \"+2.739\", \"1\", \"8\"]\n[\"3\", \"9\", \"Kimi Räikkönen\", \"McLaren-Mercedes\", \"60\", \"+14.436\", \"12 †\", \"6\"]\n[\"4\", \"6\", \"Giancarlo Fisichella\", \"Renault\", \"60\", \"+17.914\", \"6\", \"5\"]\n[\"5\", \"3\", \"Jenson Button\", \"BAR-Honda\", \"60\", \"+40.264\", \"2\", \"4\"]\n[\"6\", \"1\", \"Michael Schumacher\", \"Ferrari\", \"60\", \"+1:15.322\", \"9\", \"3\"]\n[\"7\", \"2\", \"Rubens Barrichello\", \"Ferrari\", \"60\", \"+1:16.567\", \"5\", \"2\"]\n[\"8\", \"17\", \"Ralf Schumacher\", \"Toyota\", \"60\", \"+1:19.212\", \"8\", \"1\"]\n[\"9\", \"16\", \"Jarno Trulli\", \"Toyota\", \"60\", \"+1:20.851\", \"4\", \"\"]\n[\"10\", \"12\", \"Felipe Massa\", \"Sauber-Petronas\", \"59\", \"+1 Lap\", \"16\", \"\"]\n[\"11\", \"7\", \"Mark Webber\", \"Williams-BMW\", \"59\", \"+1 Lap\", \"11\", \"\"]\n[\"12\", \"8\", \"Nick Heidfeld\", \"Williams-BMW\", \"59\", \"+1 Lap\", \"14\", \"\"]\n[\"13\", \"14\", \"David Coulthard\", \"Red Bull-Cosworth\", \"59\", \"+1 Lap\", \"13\", \"\"]\n[\"14\", \"11\", \"Jacques Villeneuve\", \"Sauber-Petronas\", \"59\", \"+1 Lap\", \"10\", \"\"]\n[\"15\", \"15\", \"Christian Klien\", \"Red Bull-Cosworth\", \"59\", \"+1 Lap\", \"15\", \"\"]\n[\"16\", \"4\", \"Takuma Sato\", \"BAR-Honda\", \"58\", \"+2 Laps\", \"7\", \"\"]\n[\"17\", \"18\", \"Tiago Monteiro\", \"Jordan-Toyota\", \"58\", \"+2 Laps\", \"20 ‡\", \"\"]\n[\"18\", \"21\", \"Christijan Albers\", \"Minardi-Cosworth\", \"57\", \"+3 Laps\", \"18\", \"\"]\n[\"19\", \"20\", \"Patrick Friesacher\", \"Minardi-Cosworth\", \"56\", \"+4 Laps\", \"19\", \"\"]\n[\"Ret\", \"19\", \"Narain Karthikeyan\", \"Jordan-Toyota\", \"10\", \"Electrical\", \"17\", \"\"]\n\nQuestion: what is the number of toyota's on the list?",
+      "expected": [
+        "4"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-6176",
+    "table": "csv/203-csv/76.tsv",
+    "lf_table_sha256": "9fd87120b93e09bdb7fa3de32022d995826e2d2158670f14405fd9707f014011",
+    "page_title": "2005 British Grand Prix",
+    "article_revision": "598740642",
+    "page_id": "2163765"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Heartbeat (UK TV series)\nTable (header first; one JSON array per row):\n[\"Series\", \"Year\", \"Rank\", \"Average audience share\"]\n[\"1\", \"1992\", \"Unknown\", \"14.50m\"]\n[\"2\", \"1993\", \"Unknown\", \"Unknown\"]\n[\"3\", \"1993\", \"Unknown\", \"Unknown\"]\n[\"4\", \"1994\", \"Unknown\", \"Unknown\"]\n[\"5\", \"1995\", \"Unknown\", \"Unknown\"]\n[\"6\", \"1996\", \"Unknown\", \"14.60m\"]\n[\"7\", \"1997–1998\", \"Unknown\", \"15.82m\"]\n[\"8\", \"1998–1999\", \"5th\", \"14.35m\"]\n[\"9\", \"1999–2000\", \"6th\", \"13.71m\"]\n[\"10\", \"2000–2001\", \"5th\", \"13.21m\"]\n[\"11\", \"2001–2002\", \"6th\", \"10.77m\"]\n[\"12\", \"2002–2003\", \"7th\", \"11.29m\"]\n[\"13\", \"2003–2004\", \"8th\", \"13.11m\"]\n[\"14\", \"2004–2005\", \"10th\", \"8.77m\"]\n[\"15\", \"2005–2006\", \"10th\", \"8.42m\"]\n[\"16\", \"2006–2007\", \"8th\", \"7.80m\"]\n[\"17\", \"2007–2008\", \"11th\", \"6.90m\"]\n[\"18\", \"2008–2010\", \"15th\", \"5.44m (Incl. ITV HD)\"]\n\nQuestion: how many years did heartbeat series run in total?",
+      "expected": [
+        "18"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-3896",
+    "table": "csv/202-csv/135.tsv",
+    "lf_table_sha256": "dcbe0aff7890c7c1ecdd2d1295dd0650cdf939bc650b4f27e4f55124063911b8",
+    "page_title": "Heartbeat (UK TV series)",
+    "article_revision": "591855337",
+    "page_id": "868125"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

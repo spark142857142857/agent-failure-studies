@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: Sailing at the 2008 Summer Olympics – Qualification\nTable (header first; one JSON array per row):\n[\"#\", \"Nation\", \"Qualification Tournament\", \"Place in QT\", \"Sailor\"]\n[\"1\", \"China\", \"Host Country\", \"\", \"\"]\n[\"2\", \"Brazil\", \"2007 Worlds\", \"1\", \"Robert Scheidt, Bruno Prada\"]\n[\"3\", \"France\", \"2007 Worlds\", \"2\", \"Xavier Rohart, Pascal Rambeau\"]\n[\"4\", \"Great Britain\", \"2007 Worlds\", \"3\", \"Iain Percy, Andrew Simpson\"]\n[\"5\", \"New Zealand\", \"2007 Worlds\", \"4\", \"Hamish Pepper, Carl Williams\"]\n[\"6\", \"Italy\", \"2007 Worlds\", \"5\", \"Diego Negri, Luigi Viale\"]\n[\"7\", \"Poland\", \"2007 Worlds\", \"6\", \"Mateusz Kusznierewicz, Dominik Zycki\"]\n[\"8\", \"Germany\", \"2007 Worlds\", \"7\", \"Marc Pickel, Ingo Borkowski\"]\n[\"9\", \"Sweden\", \"2007 Worlds\", \"8\", \"Fredrik Lööf, Anders Ekström\"]\n[\"10\", \"Australia\", \"2007 Worlds\", \"9\", \"Iain Murray, Andrew Palfrey\"]\n[\"11\", \"Portugal\", \"2007 Worlds\", \"10\", \"Afonso Domingos, Bernardo Santos\"]\n[\"12\", \"United States\", \"2007 Worlds\", \"11\", \"Mark Reynolds, Hal Haenel\"]\n[\"13\", \"Switzerland\", \"2008 Worlds\", \"4\", \"Flavio Marazzi, Enrico De Maria\"]\n[\"14\", \"Croatia\", \"2008 Worlds\", \"12\", \"Marin Lovrovic, Sinsa Mikulicic\"]\n[\"15\", \"Ireland\", \"2008 Worlds\", \"14\", \"Max Treacy, Anthony Shanks\"]\n[\"16\", \"Austria\", \"2008 Worlds\", \"16\", \"Hans Spitzauer, Christian Nehammer\"]\n\nQuestion: which nation had their sailors as robert scheidt and bruno prada?",
+      "expected": [
+        "Brazil"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "training.tsv",
+    "id": "nt-3175",
+    "table": "csv/203-csv/586.tsv",
+    "lf_table_sha256": "45d08cf99d491e42c2a2f27b518ed6864576b20262df71094b55a1b5af432a1e",
+    "page_title": "Sailing at the 2008 Summer Olympics – Qualification",
+    "article_revision": "574288057",
+    "page_id": "12190217"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}

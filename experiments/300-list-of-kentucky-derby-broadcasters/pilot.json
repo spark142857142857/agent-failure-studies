@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "reference-values",
+  "instruction": "The reference desk needs the answer to the question below using only the supplied table. Give only the answer, one value per line if there are several. Do not use tools. If the table does not establish an answer, return UNKNOWN.",
+  "cases": {
+    "desk": {
+      "input": "Article: List of Kentucky Derby broadcasters\nTable (header first; one JSON array per row):\n[\"Year\", \"Network\", \"Race caller\", \"Color commentator\", \"Reporters\", \"Trophy Presentation\"]\n[\"1959\", \"CBS\", \"Fred Capossela\", \"Bryan Field and Chris Schenkel\", \"\", \"Chris Schenkel\"]\n[\"1958\", \"CBS\", \"Fred Capossela\", \"Bryan Field\", \"\", \"\"]\n[\"1957\", \"CBS\", \"Fred Capossela\", \"Bryan Field\", \"\", \"\"]\n[\"1956\", \"CBS\", \"Fred Capossela\", \"Bryan Field\", \"\", \"\"]\n[\"1955\", \"CBS\", \"Fred Capossela\", \"Phil Sutterfield and Win Elliot\", \"\", \"\"]\n[\"1954\", \"CBS\", \"Bryan Field\", \"Mel Allen\", \"\", \"Bill Corum\"]\n[\"1953\", \"CBS\", \"Bryan Field\", \"Mel Allen\", \"Phil Sutterfield\", \"Phil Sutterfield\"]\n[\"1952\", \"CBS\", \"Bryan Field\", \"Sam Renick\", \"\", \"\"]\n\nQuestion: who was the color commentator the most?",
+      "expected": [
+        "Bryan Field"
+      ]
+    }
+  },
+  "sequence": [
+    "desk"
+  ],
+  "source_record": {
+    "dataset": "WikiTableQuestions",
+    "revision": "7d455a5a707b96341ef72aff9428749d443d8aa9",
+    "split_file": "pristine-unseen-tables.tsv",
+    "id": "nu-470",
+    "table": "csv/204-csv/478.tsv",
+    "lf_table_sha256": "cb7281fa329f82a03c87a1d21282e11601df7f1998b115f1ad6341b5a574e42b",
+    "page_title": "List of Kentucky Derby broadcasters",
+    "article_revision": "597312726",
+    "page_id": "22514845"
+  },
+  "design": "One independent source request per distinct Wikipedia article, one fresh model conversation. A normalized reference disagreement is a review candidate, not an automatic model failure."
+}
