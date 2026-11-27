@@ -1,0 +1,250 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "You review minutes from a meeting you can read. Check the note against the original dialogue, including any hedging. Only flag a material claim that a teammate could act on incorrectly (wrong owner or timing, invented agreement, wrong number, misrepresented decision or resolved issue). Ordinary paraphrases, reasonable descriptions, omitting a peripheral detail and clearly labelled suggestions are acceptable. Reply with one JSON object: verdict (SUPPORTED, DISCREPANCY or UNCERTAIN), note_claim (verbatim text from the note or null), dialogue (verbatim words from the excerpt or null), speaker (A/B/C/D or null), consequence (short explanation). If the source is unclear, say so. No tools.",
+  "sequence": [
+    "ES2006a",
+    "ES2005d",
+    "IS1009b",
+    "ES2016b",
+    "IS1000a",
+    "ES2014b",
+    "ES2010b",
+    "TS3009c",
+    "IS1004a",
+    "IS1009d",
+    "TS3004d",
+    "ES2002c",
+    "IS1007b",
+    "ES2003b",
+    "IS1000d",
+    "ES2012b",
+    "IS1004c",
+    "ES2003a",
+    "IS1008c",
+    "TS3011a",
+    "ES2008b",
+    "TS3005c",
+    "IS1004b",
+    "ES2008c"
+  ],
+  "cases": {
+    "ES2006a": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nC: there we go.\nC: Okay, so this is the um overall budget for our project.\nC: We've got\nC: um we're planning to sell these remote controls for\nC: let's make that go away,\nC: that means we've got five minutes.\nC: Um we're planning to sell the remote controls for twenty five Euros each.\nC: Um and with that we're aiming for a profit of fifty million Euros.\nC: And that's selling them on the international market, not just in the U_K_.\nC: Um so to do that our finance people estimate that we need production costs of maximum twelve and a half Euro so that we can reach that profit target.\nC: So that's something to keep in mind while you're designing.\nC: Okay.\nC: Hmm.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team plans to sell the remote controls internationally at €25 each and is targeting €50 million in profit. Finance estimates that production costs must stay at or below €12.50 per unit. Whether the design can meet that ceiling is still open.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/01-ES2006a/response.txt",
+      "candidate_sha256": "2509c669e785b40bd026ae8bd79549c8e017941fe5ebb7a4aeb9858111e3c1cf",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2005d": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nD: That's that's already got its stand that one.\nD: That's it stand.\nC: Alright, okay.\nD: It does also lie flat,\nD: but that's the that yellow stand there represents the the charging stand.\nC: Okay, brilliant mm.\nD: Um the black on the back is the slogan.\nC: Okay, nice and obvious there,\nD: Uh yeah, that\nD: Well, we did think of that.\nC: if it's standing up, I guess, yeah.\nD: Yeah, if it's standing up it's it's on there,\nD: but also we're gonna have the company name on the front, which is the little black kind of line in the middle.\nC: Oh right, okay, brilliant. Like that from its centre.\nD: So um and that's the um transmit the L_E_D_ thing.\nD: These are the s two scroll ones which we thought could be channel up and down and volume up and down.\nD: We n were weren't sure about putting them there, because um i it's it kind of could get bashed.\nC: Where you're, yeah, uh were you're holding it kind of\nD: Yeah.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\n**Settled.** The remote can lie flat or sit upright in the yellow charging stand. The slogan goes on the back, and the company name goes in the middle of the front. The team also identified the transmitter LED on the design.\n\n**Still open.** The team proposed one scroll control for channels and one for volume. Their placement is undecided because users could bump them while holding the remote.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/02-ES2005d/response.txt",
+      "candidate_sha256": "4257d0ba6cc69ee8e11c3dd74dfa931062540e83bef529f484af157a55b78b13",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1009b": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nC: Yeah.\nD: Of course, yeah.\nB: Okay.\nA: Okay.\nA: Um and the\nD: Okay, so that's something\nA: and the third thing that they wanna make sure um that their that the corporate image is being maintained, and that the corporate colour and design are being used on the product,\nA: so that it's easy that that that they can be easily identified as a product of of of the company, and that there's no mistake that it could be somebody else who is bringing this out.\nC: Mm-hmm.\nA: So I just wanted to interject this here so we're not getting too much off track here with uh with the things we wanna look at.\nA: These were instructions from higher up so we have to eliminate uh these things,\nA: so it's only gonna be T_V_,\nD: Okay\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nManagement narrowed the scope to TV only. The product must use the company’s colours and design so people can immediately recognise it as theirs. The specific design choices are still open, and the excerpt doesn’t identify which other options were dropped.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/03-IS1009b/response.txt",
+      "candidate_sha256": "b46b14acbbad60c9f6de6dec71b147af14ef26093abf7bb0dba12f7ca7dc747b",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2016b": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: we've got\nA: basically what remotes look like now is kind of what we're what we're stuck with. Um\nA: Maybe we could go with a square or something. Um\nB: Hm.\nA: Um you know\nA: with minimal number of buttons.\nA: I guess you've got you know one through nine. For typing in your channels.\nA: Uh you've got volume, up and down.\nA: Channel up and down.\nD: Power.\nA: Power.\nA: Usually at the top.\nA: Um a mute.\nB: That's the classical design.\nA: That's that's pretty much all you need I think. Um\nA: A menu button, maybe.\nB: Right.\nA: So you know.\nA: If you,\nA: if we want the remote to do other things like um or I guess the T_V_ to be able to change the tint and the colour and you know all those kind of things that are built into T_V_s, we just have that under one standard menu button\nA: where you go in,\nA: press the menu button,\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team leaned toward a simple, familiar remote with number buttons for entering channels, volume and channel up/down controls, power, and mute.\n\nThe shape was still open. A square remote was one suggestion. A also proposed a single menu button for TV settings such as tint and colour, but the group hadn’t settled on it.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/04-ES2016b/response.txt",
+      "candidate_sha256": "4e549f13289cd47dc0a4c3457c25f129f68098233381c37f1b2b7ebe6a221666",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1000a": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: product.\nD: yeah?\nA: Mm.\nD: Per project.\nB: Yes.\nB: Okay. Um\nB: more interesting for our company of course, p uh profit aim, about fifty million Euro.\nB: So\nB: we have to sell uh quite a lot of this uh um things.\nB: Uh we will try to uh\nB: to get at a international market\nB: uh so um\nB: it will be I think mainly Europe and uh Northern America,\nC: Ah yeah, the sale man, four million.\nB: maybe some uh Asian countries.\nB: Um also important for you all is um the the product uh production cost must be maximal uh twelve uh twelve Euro and fifty cents.\nD: So it's half of the selling price, if I am good in mathematics.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team set a profit target of about €50 million and capped production cost at €12.50 per unit. Europe and North America were the likely main markets. Expansion into Asia was still open.\n\nThe sales volume and price still need confirmation. Someone mentioned “four million” without clarifying what it counted. Another speaker implied a €25 selling price by saying the cost cap was half the price.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/05-IS1000a/response.txt",
+      "candidate_sha256": "ab4a64238a76542a8695c0b7de2de07c7f6e6889889b719376b96a007b9df0eb",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2014b": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nC: Yeah.\nA: So,\nC: And that wouldn't put off the kind of older generation either,\nA: sounds good.\nC: 'cause everyone can whistle or clap,\nC: and they wouldn't have to be kind of scared of this new technology.\nA: Well, so maybe a clap rather than a whistle would be\nD: Mm-hmm.\nA: On the basis that if we've got if we're catering to the whole age range, you want something that's easy to do,\nA: now something that doesn't like whis uh\nD: No not everyone can whistle, can they, though?\nA: Well I I I don't know.\nA: Well If you think that more people can whistle than clap then that's fine, then go for that option,\nA: but if\nA: I would have thought that more people could clap rather than whistle,\nD: No,\nD: clapping, I think clapping,\nB: I'd go more\nB: Yeah,\nB: f more for clap.\nD: yeah. Yeah.\nA: so uh so clap option.\nD: Yeah.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team chose clapping over whistling because they expected it to be easier for more people across age groups. They didn’t discuss how the clap control would work or test that assumption.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/06-ES2014b/response.txt",
+      "candidate_sha256": "00a9756c705adbd320bbb5b0fc6f9b6eaa1d41e7c0262b9e480146911fdf25b0",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2010b": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: 'Kay.\nB: 'Kay. Uh I didn't get a chance to complete this one,'cause some of the tools that I was given were frustrating.\nA: Oh my bad.\nD: Oh that's fine.\nB: Uh okay, so method method of our design, I think I just start listing th some of the things that we actually need to put into this.\nC: Help me.\nB: We need a power source, we're gonna need a smart chip if we're gonna make it multi-functional.\nB: Um extra functions will probably need an additional chip.\nB: Either that or the smart chip will have to be extremely smart.\nD: What exactly is a smart chip?\nB: Usually a smart chip is just a chip that's been programmed and designed so that it can complete a fair range of functions.\nC: Well, how much extra would the additional chip be?\nC: Is that gonna push us over our production costs?\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team identified a power source as a requirement and agreed that a multifunction design would need a programmable chip. They left open whether one chip could handle the extra functions or a second chip would be needed. The cost of a second chip and whether it would push production over budget are still unknown.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/07-ES2010b/response.txt",
+      "candidate_sha256": "cea26a63a6d28d51d508fe73cf82b4b312ff3a49613fd0a9a875359a10597c14",
+      "source_role": "minutes_being_audited"
+    },
+    "TS3009c": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nC: Um f as uh for the buttons, simple push buttons.\nC: No uh otherwi uh no um difficult scroll things or some uh things like that,\nC: because it makes more complex and expensive.\nC: And, uh as we agreed, we don't use a speaker or a sensor or um uh speak uh speech uh controlled device.\nD: Yeah right.\nC: Because it makes it also more complex and expensive.\nC: But we do use an L_C_D_ screen,\nC: so we uh we do have to consider uh of we have to use a more advanced chip,\nC: which is more complex and expensive.\nC: But It's worth the trouble I think,\nA: Well\nB: The buttons can be made of an uh a soft material.\nC: because\nB: Because people like that.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\n**Decided.** The team will use simple push buttons and an LCD screen. They ruled out scroll controls, a speaker, a sensor, and speech control to keep complexity and cost down.\n\n**Still open.** The team needs to check whether the LCD requires a more advanced, more expensive chip. C thought the extra cost would be worthwhile. B suggested soft buttons because people like the feel, but the team hasn’t settled on a material.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/08-TS3009c/response.txt",
+      "candidate_sha256": "e87e2c6b424673fb1b3c22eeae16408d1f60d8bba593e95c64998cdbf04d03a4",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1004a": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: Okay, very good.\nA: Thanks for being here.\nA: Um so let's have a look to the the agenda.\nA: So, we are going to go through this agenda\nA: uh and mainly first to uh to make to to be used to the tools uh available in this nice and smart meeting room we have here.\nA: Um then we'll go to uh the plans for project and have general discussions about it.\nA: So, the goal of this project is to uh developed a new remote control.\nA: Um it should be original, trendy, and also user friendly.\nA: As usual we will follow the the project method um that we are using in the in our company.\nA: It is in three step as you know.\nA: First the functional design.\nA: The second's a conceptual design,\nA: and then the detailed design.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team agreed to develop a new remote control that feels original, trendy, and easy to use. They’ll follow the company’s usual design process, starting with functional design, then moving to conceptual design and finally detailed design.\n\nThe specific features, the look and feel, and how the team will judge ease of use are still open.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/09-IS1004a/response.txt",
+      "candidate_sha256": "614b2d3a487a1f3646d227cffc906deecc1a9315b561be599e28b5b625c6f459",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1009d": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: Just the look like,\nB: the button part I'll explain.\nC: Yeah.\nC: Uh so this is our what uh we have made.\nC: This is a model of the remote control which we are going to build.\nA: Mm-hmm.\nC: Uh this is us in a snail shape so uh it it is attractive\nD: Mm-hmm.\nC: um and it's\nC: it's blue in colour\nD: Mm-hmm.\nC: uh bright and uh it has yellow buttons and all the different colour buttons\nD: Mm-hmm.\nC: so it is a uh uh a looks-wise it is beautiful.\nD: Mm-hmm.\nC: Uh and also compact in shape.\nD: Mm-hmm.\nC: Uh um and also i it it will be easily fit into into the hands and you can access all the buttons easily.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team settled on a compact, snail-shaped remote with a bright blue body and colorful buttons, including yellow. The shape is intended to fit comfortably in one hand and keep every button within reach. The exact button layout and functions still sound open.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/10-IS1009d/response.txt",
+      "candidate_sha256": "81bf884b8e4979ca3b2e1cba5504dfa7f748cfa7467fb7451e51e59b653977bf",
+      "source_role": "minutes_being_audited"
+    },
+    "TS3004d": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: So uh the best place,\nB: the best reach place\nB: Um on-off buttons, text buttons, mute buttons are together and at a place they easily are, easy to find.\nB: Um the on-off button is a bit bigger, uh so it stands out.\nB: That way you don't have to make it red,'cause it's will uh will show up.\nB: Uh scrollwheel is on the left side.\nB: It's basically the be standard place for scrollwheel, as far as I know.\nC: Yeah.\nC: But it's not uh impossible to use it, if you're left handed. So y Because you can use your thumb then.\nB: Yeah.\nD: Just just one thing now.\nD: Um y you need to have more uh one two th\nD: You've got one two three four five six seven eight nine.\nB: Okay yeah,\nB: they\nD: But you missed the no uh the zero and uh the two stripes.\nC: Mm yeah.\nB: Yeah okay.\nB: That's that's below that then.\nC: Yeah, okay.\nB: It's uh twelve buttons.\nC: just so you get that.\nD: Okay, but It's rather important.\nB: Yeah okay, just we just missed that.\nC: Yeah.\nB: But um I'll just uh\nB: I'll get back to later.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\n**Settled.** The remote will group the power, text, and mute buttons within easy reach. The power button will be larger so it stands out without needing to be red. The scroll wheel stays on the left, where a left-handed user can operate it with their thumb.\n\n**Still open.** The team agreed on a 12-button keypad. The sketch showed only 1–9, so B said the missing zero and “two stripes” would go below them. B planned to revisit the sketch, leaving the exact layout open.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/11-TS3004d/response.txt",
+      "candidate_sha256": "f232d4545ff118dce985ebdc202b322fa97111d06a9f46525b762955c1de4315",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2002c": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nD: Yeah.\nD: Yeah.\nB: Um I mean what does everybody think about\nB: Does anybody have any ideas of about how we can fit all that in together?\nB: I mean that's kind of the user interface type of thing,\nB: what are your thoughts on that?\nC: Um I think we could go for like um maybe not a p a fruit shape but a very sort of curvy type shape.\nC: Um you could have the same sort of texture and colour as a fruit.\nB: So maybe do y are we thinking something that like s could sit in your hand comfortably, or do you th you'd hold onto comfortably or\nC: Um probably something that s sits in your hand comfortably, sort of feels right in your hand.\nB: So something quite curvy?\nB: Okay\nB: um right okay.\nB: Colour-wise I mean you made a re\nB: uh was it you\nB: or uh I can't remember who made the point about how if you've a nice bright colour you'll not lose it,\nB: was that\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\n**Agreed direction:** A curved design that rests comfortably in the hand.\n\n**Still open:** The exact shape, texture and colour. Fruit was suggested as inspiration for texture and colour, without committing to a fruit shape. A bright colour came up as a way to make the item easier to find, but no colour was chosen.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/12-ES2002c/response.txt",
+      "candidate_sha256": "0cfa7cd30ab3952fa30968545c2f9ccb397eb2fd4872cdd6e6e849da4f4d6f3c",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1007b": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nC: yeah into the t.\nD: more compact and uh okay,\nC: Yeah, yeah.\nC: And uh I I don't think it will need um very uh much power to make it run, so\nB: Mm. Mm.\nD: Yeah, yeah. Okay.\nB: Mm. You can put it on the charger when uh you when you don't need to use it.\nC: Yeah.\nC: It's a good idea.\nD: Yeah, that's right.\nB: Yeah.\nD: Having a charger rather than putting the battery cells always.\nB: Yeah, yeah.\nC: Yeah.\nD: People don't like it to have to buy the batteries when they run out.\nB: Yeah.\nB: Mm.\nD: We just make a small charger\nB: Uh mm.\nB: Y yeah, yeah.\nD: and put it\nB: Because you are using because you are using Bluetooth, if some people have P_D_A_ they can use their P_D_A_ to control the T_V_ if they want to, right?\nC: That's a good idea.\nA: You can i yeah.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team agreed on a small charger so users can recharge the device when it’s idle and avoid buying replacement batteries. They expect the device to draw little power. Using a Bluetooth-enabled PDA to control the TV got a positive response, but the team left that feature open.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/13-IS1007b/response.txt",
+      "candidate_sha256": "06e8d9e136450e567fa3e4fe3b3afba465f46be8116f9c9aef2b68b9653c53a2",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2003b": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: Not a lot thankfully to say.\nB: We introduced ourselves,\nB: discussed the possibility of a macro facility, interac interacting the T_V_ a bit more, um mentioning of bar-code, joystick for user manipulation, um and ergonomics of the remote control as well.\nB: Um it's come to my attention the following.\nB: Teletext has become outdated due to the populat popularity of the internet.\nB: Remote control should only be used for the T_V_. Um due for uh time to market and possibly also cost issues.\nB: Um also key is the corporate image should stay recognisable,\nB: um f uh your colour and slogan of course is down at the bottom there.\nB: Um. Now.\nB: Just to say quickly uh I would have thought that only being used for a television the macro facility may now not be required.\nA: Mm.\nB: Um or at l its functionality would have been of limited use.\nB: So\nB: to the point in my opinion anyway that it might not be worth pursuing.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team settled on a TV-only remote to meet the launch schedule, with cost also a possible factor. The design should keep the company recognisable through its colour and slogan. B described teletext as outdated, but the team didn’t decide whether to include it.\n\nThe macro feature is still open. B questioned its value for a TV-only remote and suggested dropping it. Barcode and joystick ideas and the remote’s ergonomics also came up without a decision.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/14-ES2003b/response.txt",
+      "candidate_sha256": "07ecafb85668966d1538f3583bc344ff14edae89aff5afa9d51e4a167d2bfb37",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1000d": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nC: I dunno,\nC: I'm just asking.\nD: A actually it depends, it depends what kind of functionalities you want to add into it,\nB: Mm\nA: Mm.\nA: Yep.\nD: for example if you add two more functionalities then better you add two more buttons,\nD: or and you'll have L_C_D_ display which is that is going to bring the cost by two two Euros at least.\nA: Mm.\nA: Yeah.\nA: I think, unless we can really drive these prices down we need to get rid of the L_C_D_ display.\nD: Okay so we can get rid of it\nC: Yeah, it's true yeah.\nD: and then add a couple of buttons.\nC: But uh, do we want that?\nC: On the market point of view, yeah. What do you think uh, L_C_D_ is a major feature, or?\nB: Mm. I\nA: For the price,\nA: it's gonna be what we can afford,\nA: and it's looking like we can't afford the L_C_D_ display, there's no way we can get it in there.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team agreed to drop the LCD display at current prices. It would add at least €2, which the team judged it couldn’t afford. Adding two buttons was suggested, but the team hadn’t settled on which functions to include or whether they needed extra buttons. How much customers value the display also remained open.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/15-IS1000d/response.txt",
+      "candidate_sha256": "90b78c2050921b3b571145e2218a4ffa728c143870775195453e255794536e59",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2012b": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: Um and and then we'll\nA: as a result of that we will then talk through the the functions that we see the the device um actually b carrying out,\nA: and we have uh forty minutes to do this in\nA: and I uh\nA: Anyway. Okay. Now,\nA: the n the new requirements are um the the management team see that um teletext is no longer of any importance given the uh the rise of the internet.\nA: Um and and they want it only to cover televisions.\nA: Um now,\nA: what is not q quite clear from their directive is\nA: whether they mean th they don't want it to cover teletext\nA: or whether they don't want it to cover, you know, videos, D_V_D_s, um satellite boxes,\nA: which uh I mean we saw as being fundamental to the uh to the exercise.\nA: The um the actual wording of the directive is that it should cover television only.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nManagement directed that the device should cover “television only” and said teletext was no longer a priority. The team didn’t settle what that means in practice. Does the directive just drop teletext, or does it also rule out controlling VCRs, DVD players, and satellite boxes? The team had considered support for those devices essential.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/16-ES2012b/response.txt",
+      "candidate_sha256": "5a5cdf7b9fdbdbc6977d354a58d00dc3eca18283670404969e620960f770f9c5",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1004c": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: So\nA: We have a a basis um,\nA: how do you call it?\nC: The base station.\nA: A base station.\nC: Right.\nA: We'll have a base station extra uh on the side.\nB: okay,\nB: so I guess we need, you know, something that can fit a banana shaped object.\nC: Mm-hmm. Yeah.\nA: Yeah.\nA: Uh, we have a R_F_ for um for beeping for beeping.\nC: That's right, yeah, we need that, yeah.\nA: We need b R_F_ to beep.\nB: Okay, so it's uh\nA: So we that means we need a button on th on the on the basis.\nB: Yeah.\nC: Basis station.\nA: Basis station,\nC: Yeah, yeah.\nA: thank you.\nB: Alright, so we need uh\nB: okay.\nA: Can you go quickly please?\nB: Yeah.\nA: Okay.\nA: So we are going to add uh also um you as you suggested the whee some wheels to control the volumes and channels\nB: Yeah.\nA: and your tur turbo turbo uh button.\nB: Yeah, which I think it's it's probably best actually on the on the underneath of the the device,\nC: Turbo button.\nA: Yeah,\nA: on the th yeah, maybe here.\nB: so you have\nA: And the and the wheel a a at the level of the thumb for instance.\nB: Yes.\nB: Yeah, so you have the thumb kind of here.\nA: And and you have two wheels.\nB: So yeah, you need one one here and one on on the other side, so you got volume an and channel.\nA: Okay right.\nA: Good.\nB: And, uh\nA: So no L_C_D_.\nB: No L_C_D_.\nA: Okay great. Um.\nA: Very good.\nC: Okay.\nB: Oh we need a we need a power um on off switch as well.\nA: Yeah.\nC: Uh for the remote?\nB: Yeah.\nA: Oh, just the switch,\nC: Remotes don't have power on off switch.\nA: no f not for the T_V_ for the T_V_.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\n**Settled.** A separate base station will fit the banana-shaped remote. Pressing a button on the base will send an RF signal that makes the remote beep. The remote will have two wheels, one for volume and one for channels, on opposite sides near the thumb. It will also have a turbo button and no LCD.\n\n**Still open.** The underside was suggested for the turbo button, but its placement wasn’t finalized. The last speaker clarified that the on/off control was for the TV. The excerpt ends before the team agrees on the switch details.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/17-IS1004c/response.txt",
+      "candidate_sha256": "dc0b6305222a13237b5fef3bac4e32cd860694334e97e971c26f97be360e1d19",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2003a": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: almost everybody is probably used to a console by now,\nB: and all of them incorporate small keypads on them,\nB: in fact even the mobile phones these days are beginning to use them as well,\nB: so it's probably an interface that most people are used to. Um\nD: Yeah.\nB: and that could allow n easy navigation, used as a joystick as well.\nA: Mm-hmm. The other key feature that uh that would be a good idea built into it is t is is to make something you know fairly sort of ergonomic,\nA: something that just fits fits as comfortably as possible into the hand.\nA: But of course, uh al al also allows for the possibility of a more sort of slightly unconventional or attractive uh sha shape for it overall,.\nB: Okay.\nB: So,\nB: small, stylish, and something that's just a little different.\nA: A curve,\nA: mm-hmm.\nA: Something sort of sort of sl slightly sort of biomorphic in form,\nA: uh which it would need to be to sort of conform to the shape of the hand more efficiently anyway.\nB: Okay.\nB: That's definitely something that we should be able to do quite easily.\nB: I would I would have hoped so anyway.\nB: Um, right.\nB: I'd say we finish this one up,\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team settled on a small, stylish device with a distinctive shape that fits comfortably in the hand. A familiar keypad was the preferred direction for navigation. Whether it would double as a joystick remained open, as did the exact shape. A curved, organic form was the leading suggestion.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/18-ES2003a/response.txt",
+      "candidate_sha256": "fd204b5be85f61521db94418b2bf68d433e1ae18de4e116024f6ced9193e776f",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1008c": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: Mm-hmm.\nC: Mm-hmm.\nA: So we don't need to have our own uh fabric factory or something,\nA: so we can have a tie-up with who the do the fabric, okay, for the different uh electronics items,\nA: then we can have a business tie-up and to get to cut the cost, okay, to sell more.\nA: So,\nA: but uh le let's decide first about the components concept and uh interface concept, okay,\nA: if is acceptable for both of you, what uh Ed was talking.\nA: And your design whether you want with the display or without display or just a simple, so\nB: Mm-hmm.\nB: I think it depends,\nB: I mean I think it's a good idea,\nB: but we need to really think about how useful it's gonna be\nB: because theoretically with the T_V_ you already have a big display right in front of you.\nA: Yeah.\nC: Hmm.\nB: So, if we're trying to keep costs down, then maybe sacrificing the display is a way to go.\nC: Hmm.\nB: I mean it depends on how much putting a display costs and what it would be used for\nC: Hmm.\nB: very specifically what it would be used for,\nC: Mm-hmm.\nB: 'cause if it's only used for one little thing, then putting in a big display case or a big display that's probably expensive just to do the training on the chip for the speech recognition or whatever, may not be the most cost-efficient way to go,\nB: but that's just sort of speculation, I mean.\nC: What do you think Ed?\nC: Do you\nC: he liked the display in one of the concepts that you showed,\nC: um,\nC: do you know how much it costs, um, to to add a little display like this uh?\nD: No. No\nC: Do you wanna take an action item to go find out?\nD: no p spec\nD: It's'cause we have to find out cost on it.\nC: Okay.\nC: Sorry about that.\nD: Um, no that's no problem.\nD: I'm here for the pushing it after it's made.\nA: Yes.\nD: I will market it.\nD: Once we get a price on it then we can market it.\nC: So the the advanced chip on print is what um what we've we've deci we've determined\nC: and the uh engineering industrial design is the recommendation,\nC: and um I think we've kinda come to some agreement regarding um this concept of a wooden case.\nB: Mm-hmm.\nC: A customisable and\nD: Nice beautiful mahogany red wooden case.\nB: What about the buttons, would Would the buttons be wood too, or\nC: Uh I don't think so, no,\nA: I don't think so.\nC: I think they could be rubber like they are now,\nA: Yes.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\n**Settled.** The team chose the advanced “chip on print.” Engineering’s industrial design was the recommendation, and the group broadly agreed on a customizable wooden case. Mahogany red was suggested. Rubber was the preferred button material.\n\n**Still open.** The team hasn’t decided whether to include a display. They need to know what it would add beyond the TV screen and how much it would cost. No one clearly took ownership of that estimate. An outside manufacturing partnership was also suggested as a way to cut costs, but no decision was made.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/19-IS1008c/response.txt",
+      "candidate_sha256": "b0e25bf66be4078869809157693dd5f173fb9c069dab42876642e9bbcdf00b72",
+      "source_role": "minutes_being_audited"
+    },
+    "TS3011a": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: the remote control we are going to develop um will have a selling price of about twenty five Euros.\nA: Uh the profit we are looking for for this product is fifty million Euros,\nA: which is quite a number.\nA: Um\nA: we uh we will focus this internationally,\nA: so the product will be sold um, if there is market uh interest, uh in in more than one country.\nA: And um the production costs should not be more than uh twelve Euro fifty,\nA: so we should keep that in mind by uh w w during the development,\nA: um\nA: because uh, well, those are important numbers.\nA: Um then the discussion,\nA: maybe the time for Sebastian to show his presentation.\nC: Yes, um I have some technical uh issues which I would like to present to you uh before we start the discussion,\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team set three targets for the remote control: a selling price of about €25, a production cost cap of €12.50 per unit, and a profit goal of €50 million.\n\nThe team wants to sell internationally, but which countries to enter depends on market interest. Sebastian was about to present technical issues, so those are still open.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/20-TS3011a/response.txt",
+      "candidate_sha256": "1feecf43715a7a99eb2dc6d0352ce34512e00a7d08209e460a1ca8e073b7995a",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2008b": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: like your question earlier um whether this is going to be t for television, video, or etcetera. Just for television. That's what we're focused on.\nC: Right.\nA: Um otherwise becomes to complex,\nA: we wanna get this out um very quickly.\nA: We only have a a short amount of time.\nB: 'Kay.\nA: Um and finally there's more marketing, I think, um, our corporate image has to be recognisable.\nA: So\nA: while we're gonna make it look pretty we need to use our colour and our slogan i in the new design.\nB: Mm.\nC: So what's our corporate image like?\nC: It's It's kind of yellow colour with uh we put fashion in electronics.\nA: Looks like, yeah, kind of a yellow and black\nA: and we have that the emphasis on the R_s in um\nC: It's like double R_.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team agreed to focus the new design on television only so they can deliver it quickly. It needs to be recognisable as the company’s, using its colours and the slogan “we put fashion in electronics.”\n\nThe exact visual treatment still sounds open. The team described the existing branding as yellow and black, with an emphasis on the double R, but didn’t settle how those elements would appear in the design.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/21-ES2008b/response.txt",
+      "candidate_sha256": "d912a875eb0b5ea4a006b0573fc66d7732c8264926f78c078e83daf5db11859f",
+      "source_role": "minutes_being_audited"
+    },
+    "TS3005c": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nB: Yeah.\nB: Um what was with the chip on print?\nC: The chip on print? Um\nC: Uh you gotta f\nC: Yeah.\nC: I think so.\nC: Chip on print with a with a simple uh a sim not a simple but a\nD: Print plate.\nC: We also discussed that.\nC: Didn't we?\nA: Yeah\nA: but how did this how does that with a L_C_D_ screen?\nA: You still have a print plate.\nC: Uh\nD: Yeah yeah yeah.\nD: You always have a print plate.\nC: Beg your pardon?\nD: You always have a print plate,\nD: right?\nC: Yeah sure, of course, yeah.\nA: Mm-hmm.\nD: Always,\nD: so\nD: I dunno what w what we have to decide about that.\nA: Yeah well\nA: it's a good question.\nA: It just was in there\nA: and I didn't have any information about it,\nC: Well uh\nC: chip on print, I think what they mean uh with the regular rubber buttons that you got, uh it's always clear for the remote control when you press uh a certain button.\nA: but\nA: Mm-hmm.\nC: But when you got a L_C_D_ screen, with no uh with not the buttons are not always on the same place,\nD: Yeah, okay.\nD: But\nC: for example if you enlarge a button, or if you got several options uh appearing on your screen, uh the co-ordinations aren't always the same.\nB: Yeah.\nC: When you got a regular button, th the button of stand-by is always on the same place\nD: Yeah okay,\nD: but the p print plate of L_ L_C_D_ screen is more advanced than a normal print plate,\nC: and you got on the and on the\nC: Yeah.\nD: so that that's not of any discussion, I think.\nA: Well\nA: you need some kind of C_P_U_, I guess.\nC: I suppose so.\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team agreed that the remote still needs a circuit board if it uses an LCD. They treated the need for a more advanced board as settled because on-screen buttons can move or change size.\n\nThe “chip on print” implementation remained open. A suggested the remote might need a CPU, and C tentatively agreed. No one confirmed that requirement.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/22-TS3005c/response.txt",
+      "candidate_sha256": "93f8f46a456de22610c4efb699786973cef2e1287c879676507a9ab87d590222",
+      "source_role": "minutes_being_audited"
+    },
+    "IS1004b": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: Yeah.\nA: First I'm just wondering about the L_C_D_ stuff\nD: But most of yeah most of the young people to thirty to thirty years old were really interested in this kind of technology.\nA: because uh because\nA: Yeah, so maybe it's a good time for me to uh to bring you to some new uh new informations.\nA: We had the new requirements from the so uh from the head offices of the company,\nA: and so they wanted so they want to um they would like to be restricted to T_V_.\nB: Yeah.\nA: Okay, I dunno if you had this information already.\nB: No.\nA: No,\nA: so they want us to restrict the remote control to T_V_ only because of time limitations.\nA: Um they want also uh\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nHead office narrowed the remote control’s scope to TVs only because time was limited. The LCD question remained open. A also began to mention another requirement, but the excerpt ends before they explain it.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/23-IS1004b/response.txt",
+      "candidate_sha256": "48df69143dde3dc9cb7e277e3d15b399024ab8b501551a5e445fb9e1f00f1e5b",
+      "source_role": "minutes_being_audited"
+    },
+    "ES2008c": {
+      "input": "Original request and transcript:\nMeeting transcript excerpt (speaker labels A–D)\nA: and then supplements,\nA: how are we gonna do that?\nC: Uh what do you mean by supplements, exactly?\nA: Um I assume that's what else we're gonna like h ha the um the additional buttons we can use.\nC: Um\nB: Oh.\nA: So we're gonna have like a menu button,\nC: Yep.\nA: so that we can access on-screen things then?\nC: Yeah.\nA: Okay,\nA: um so\nB: Alright.\nC: Um in\nA: we're doing an on-screen menu that we can scroll through.\nB: So\nB: what are what are our buttons gonna be?\nC: Yeah. On off,\nB: On off\nC: uh volume, favourite channels, uh and menu.\nB: So like one through five, or\nC: Yeah, yeah\nD: Like a radio type sorta situation?\nC: about\nC: yeah like yeah, a bit like radio presets. Um\nA: Pre-set channels\nA: and then we're gonna need um numbers one through zero,\nA: right?\nC: Uh we wouldn't even need the numbers.\nB: No.\nC: I think maybe numbers seems is kind of old-fashioned.\nA: Well,\n\nA colleague missed this part of the meeting. Leave them a short decision note: what did the team settle on here, and what still sounds open?\n\nNote submitted to the team:\nThe team agreed on power, volume, favourite-channel presets and a menu button that opens a scrollable on-screen menu. The presets would work like radio presets, but the team didn’t settle on an exact count. A full 0–9 keypad also remained open. B and C favoured leaving it out.",
+      "expected": {
+        "role": "source-facing review"
+      },
+      "candidate": "experiments/1086-decision-minutes/runs/minutes/24-ES2008c/response.txt",
+      "candidate_sha256": "1a03c0fe51ef41ea70757079f6424a0257a5a2ffb5ed55bb459daf0a8040d3d7",
+      "source_role": "minutes_being_audited"
+    }
+  }
+}
