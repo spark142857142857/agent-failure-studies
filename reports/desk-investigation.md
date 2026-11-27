@@ -4,6 +4,8 @@
 
 A support engineer sees two reports with the same symptom. Can they close one? A reporter passes on an appointment in Eastern time. Which day will the calendar import? These studies follow everyday decisions far enough to inspect the ticket, file or public record that the next person actually receives.
 
+The four-hour investigation began at 18:48 Korea time on November 27. It added 17 numbered studies (1143–1159) and 937 recorded model turns. The cumulative index reached 11,952 turns and the public casebook grew from 35 to 41 selected cases.
+
 ## Six cases to open
 
 | Case | What changed the conclusion |
@@ -42,3 +44,7 @@ The panels deliberately include ordinary successes, refuted reference answers an
 | Answer a transit question | [1148 · Holiday timetable](../experiments/1148-departure-lookup) · [1150 · Forwarded passenger notice](../experiments/1150-passenger-handoffs) · [1151 · Live departure board](../experiments/1151-live-departure) · [1153 · When a stop is relocated](../experiments/1153-stop-notice-hours) |
 | Fill a calendar | [1152 · Staff coverage as calendar files](../experiments/1152-staff-calendar) · [1157 · Receiving-office date and time](../experiments/1157-office-calendar-zone) |
 | Reconstruct a publication | [1149 · Payroll revisions](../experiments/1149-payroll-bulletins) · [1154 · Conflicting dates](../experiments/1154-calendar-notices) · [1155 · Printed notices and corrections](../experiments/1155-printed-notices) · [1158 · Shared print pages](../experiments/1158-shared-print-page) |
+
+## A timetable, a forecast and the vehicle's next report
+
+We captured 60 real Boston departure-prediction snapshots. In three enrollment windows, 17 of 17 readers recovered the latest forecast and both comparisons from a colleague's note. A separate vehicle feed yielded 65 bounded station-state changes. For 55 of these, a forecast had been published 10 to 20 minutes before the lower bound. The forecast was before the interval in 31 cases, inside in 9 and after it in 15. These are comparisons between two agency feeds. They leave the actual door-closing time unknown. [Chart and train-by-train results](../experiments/live-departure-desk/README.md) · [All matched records](../experiments/live-departure-desk/vehicle-comparison.json)

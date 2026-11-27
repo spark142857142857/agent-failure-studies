@@ -11,13 +11,14 @@ from board import HERE, load, load_stream, predictions
 
 ARCHIVE=HERE/"stream.jsonl.gz"
 SUMMARY=HERE/"stream-summary.json"
+MISSING=HERE/"missing-readings.json"
 
 
 def normalized(rows):
     return b"".join((json.dumps(row,ensure_ascii=False,sort_keys=True,separators=(",", ":"))+"\n").encode() for row in rows)
 
 
-def summarize(rows):
+def summarize(rows, missing_readings=None):
     assert rows
     stamps=[r["feed_timestamp"] for r in rows]
     assert stamps==sorted(set(stamps))
@@ -49,6 +50,13 @@ def summarize(rows):
                 elif k[1] not in trip["calls"]:label="station row absent"
                 else:label="station row lacks eligible departure"
                 gaps[label]+=1;per_train.add(k[0])
+                if missing_readings is not None:
+                    later = next(([stamps[j], predictions_by_stamp[j][k]["forecast"]]
+                                  for j in range(i + 1, len(rows)) if k in predictions_by_stamp[j]), None)
+                    missing_readings.append({"trip": k[0], "stop_sequence": k[1], "station": v["name"],
+                                             "train": v["number"], "last_board": first, "previous_forecast": v["forecast"],
+                                             "absent_feed_stamp": now, "trip_present": trip is not None,
+                                             "first_later_reading": later})
                 continue
             if not now+300<=q["forecast"]<=now+4500 or v["forecast"]<now:continue
             diff=q["forecast"]//60-v["forecast"]//60
@@ -73,11 +81,13 @@ if __name__=="__main__":
     p.add_argument("--pack",action="store_true")
     a=p.parse_args()
     if a.pack and not a.directory:p.error("Provide the recorded snapshot directory")
-    rows=load_stream(a.directory or ARCHIVE);summary=summarize(rows)
+    rows=load_stream(a.directory or ARCHIVE);missing=[];summary=summarize(rows,missing)
     if a.pack:
         ARCHIVE.write_bytes(gzip.compress(normalized(rows),mtime=0))
         SUMMARY.write_text(json.dumps(summary,indent=2)+"\n",encoding="utf8")
+        MISSING.write_text(json.dumps(missing,indent=2)+"\n",encoding="utf8")
         assert load_stream(ARCHIVE)==rows
     elif not a.directory:
         assert json.loads(SUMMARY.read_bytes())==summary
+        assert json.loads(MISSING.read_bytes())==missing
     print(json.dumps(summary,indent=2))

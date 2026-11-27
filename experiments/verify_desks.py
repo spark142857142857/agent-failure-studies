@@ -41,6 +41,15 @@ def main():
     for batch in ("status-repeat","check-timeline","source-timeline","scope-readback"):
         run("issue-desk/closure_scope.py",batch)
     run("issue-desk/closure_scope.py","scope-readback","--evaluate")
+    archive = HERE / "live-departure-desk" / "stream.jsonl.gz"
+    run("live-departure-desk/stream.py")
+    for batch in ("early-board","morning-board","later-board"):
+        run("live-departure-desk/board.py",batch,archive)
+        run("live-departure-desk/board_reader.py",batch,"register")
+        run("live-departure-desk/board_reader.py",batch,"evaluate")
+    run("live-departure-desk/vehicle_comparison.py")
+    run("live-departure-desk/interval_replay.py")
+    run("date-notice-desk/edition_checks.py")
     print("All completed desks matched their registered sources, evidence and results.")
 
 
