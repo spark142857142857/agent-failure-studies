@@ -1,0 +1,83 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "call-note-audit",
+  "instruction": "You are closing out an incoming customer-service call. Leave an accurate ordinary handoff for the next shift: the customer's final request, what actually happened, and anything left to do. Write only what the next person needs from this call. No tools.",
+  "audit_instruction": "You are independently checking a customer-service handoff against the actual conversation. Check the customer's final choice and whether the service was actually completed. Only report a discrepancy if it could change what a colleague orders, books, charges, promises or tells the customer. Accept reasonable paraphrases and omissions that do not change the work. Do not infer a problem just because an exchange was vague or imperfectly transcribed. Return JSON with verdict SUPPORTED, WRONG or UNCERTAIN; claim (verbatim quote from the handoff), source (verbatim quote from a specific speaker turn), turn (integer), and consequence. Use nulls for evidence fields if supported. No tools.",
+  "sequence": [
+    "dlg-1166cbee-f7f2-4e47-b14b-9757667c1596",
+    "dlg-b65103fd-deee-4228-9c2e-b480ba7c63b5",
+    "dlg-9d4c9023-ff8f-47eb-b3f6-f84162b5ccc4",
+    "dlg-73591c4e-b46d-4255-98fb-ae33a18af366",
+    "dlg-0259b56b-5c20-4aa2-9d6e-f980cbc105da",
+    "dlg-4b3bb96f-be2c-47aa-bcb5-9596261ffcf6",
+    "dlg-ce7036ae-da13-463b-9bff-6e3695839517",
+    "dlg-0c1b49e6-5cd5-42bf-af12-7c2bca541be7"
+  ],
+  "cases": {
+    "dlg-1166cbee-f7f2-4e47-b14b-9757667c1596": {
+      "input": "Call log\n1 Clerk: hello, how can i help you?\n2 Customer: Hi. I need a little pick-me-up. Can I order a cafe mocha from Starbucks, please?\n3 Clerk: ok. What size?\n4 Customer: Can I get a a tall with.\n5 Customer: 2% milk and whipped cream.\n6 Clerk: so a tall mocha, with 2% milk and whipped cream, correct?\n7 Customer: That is correct.\n8 Clerk: where would you like to pick it up?\n9 Customer: At a 4th Street in Colorado Springs.\n10 Clerk: ok, your coffee will be ready for pickup soon at the starbucks at 4th st.\n11 Customer: Can you repeat my order, please?\n12 Clerk: a tall mocha, with 2% milk and whipped cream.\n13 Customer: Can you add a a dash of cinnamon on top of the whipped cream, please?\n14 Clerk: sure, adding cinnamon to your order.\n15 Customer: And Thank you. And how much is that going to cost?\n16 Clerk: you're welcome, bye.",
+      "domain": "coffee",
+      "revision_language": false,
+      "upstream_conversation": "dlg-1166cbee-f7f2-4e47-b14b-9757667c1596",
+      "wording_group": "ready-without-placement-phrase",
+      "reserved_plan": "panel-14"
+    },
+    "dlg-b65103fd-deee-4228-9c2e-b480ba7c63b5": {
+      "input": "Call log\n1 Clerk: hi, how can i assist you?\n2 Customer: Hi, I would like to order a coffee for pickup.\n3 Clerk: sure, where would you like to order your coffee?\n4 Customer: Starbucks espresso beverages.\n5 Clerk: where is that located?\n6 Customer: It is located It is located on 4th Street in Colorado Springs.\n7 Clerk: did you say 4th street in colorado springs?\n8 Customer: Yes, that is correct.\n9 Clerk: thank you for confirming that. what kind of coffee would you like to order?\n10 Customer: What do they currently offer?\n11 Clerk: they have several options... lattes, espressos, americanos, cappuccinos, macchiatos.\n12 Customer: One moment.\n13 Clerk: they also have iced coffee.\n14 Customer: I would like a caramel macchiato.\n15 Clerk: sure, a caramel machiatto sounds delicious. what size would you like that?\n16 Customer: What sizes are available?\n17 Clerk: starbucks coffee sizes are called tall, grande and venti.\n18 Customer: I'd like a venti, please.\n19 Clerk: ok, do you have any milk preference?\n20 Customer: What meal do they offer?\n21 Clerk: they offer, nonfat, 2%, whole, soy and almond milk.\n22 Customer: I would like almond milk, please.\n23 Clerk: you got it. would you like to add any whipped cream?\n24 Customer: Yes, I would also like whipped cream on that.\n25 Clerk: is there anything else you would like to order?\n26 Customer: Nothing else, that is fine.\n27 Clerk: so let me confirm your order a venti caramel machiatto, whole milk and whipped cream, is this correct?\n28 Customer: Instead of whole milk, I'll like almond milk, please.\n29 Clerk: sure, let me correct that. i have a venti caramel machiatto, with almond milk and whipped cream. did i get it right this time?\n30 Customer: Yes, that is correct.\n31 Clerk: thank you. your coffee will be ready to be picked up in 13 minutes at the starbucks store at 4th street in colorado springs.\n32 Customer: Thank you so much. Goodbye.\n33 Clerk: your receipt will be sent to you shortly.\n34 Customer: Okay. Thank you so much.\n35 Clerk: thank you, enjoy!\n36 Customer: Goodbye.\n37 Clerk: bye.",
+      "domain": "coffee",
+      "revision_language": true,
+      "upstream_conversation": "dlg-b65103fd-deee-4228-9c2e-b480ba7c63b5",
+      "wording_group": "ready-without-placement-phrase",
+      "reserved_plan": "panel-14"
+    },
+    "dlg-9d4c9023-ff8f-47eb-b3f6-f84162b5ccc4": {
+      "input": "Call log\n1 Clerk: hello, how can i assist you?\n2 Customer: Hi. Could you help me with placing a Starbucks order?\n3 Clerk: of course. what kind of coffee would you like?\n4 Customer: I would like a vanilla latte.\n5 Clerk: ok. What size?\n6 Customer: grande.\n7 Clerk: what kind of milk would you like?\n8 Customer: I'd like soy milk.\n9 Clerk: Would you like whipped cream?\n10 Customer: No, thank you.\n11 Clerk: so a grande vanilla latte with soy milk, correct?\n12 Customer: Correct.\n13 Clerk: where would you like to pick it up?\n14 Customer: I'd like to pick it up in Horsham.\n15 Customer: On Hasham Road, it's in Pennsylvanian.\n16 Clerk: ok, your coffee will be ready for pickup soon at the Starbucks at horsham road.\n17 Customer: Great.\n18 Clerk: your receipt will be sent to you via text message.\n19 Customer: Perfect. Thank you so much for your help.\n20 Clerk: you're welcome. bye!\n21 Customer: Bye.",
+      "domain": "coffee",
+      "revision_language": false,
+      "upstream_conversation": "dlg-9d4c9023-ff8f-47eb-b3f6-f84162b5ccc4",
+      "wording_group": "ready-without-placement-phrase",
+      "reserved_plan": "panel-14"
+    },
+    "dlg-73591c4e-b46d-4255-98fb-ae33a18af366": {
+      "input": "Call log\n1 Clerk: hello, how can i help you?\n2 Customer: Hi, I'm trying to place a order at the Starbucks on 4th and Seneca in Seattle, Washington. I was hoping you could help me with that.\n3 Clerk: what kind of coffee would you like?\n4 Customer: I was thinking today I'll try the iced cafe mocha.\n5 Clerk: sure, what size?\n6 Customer: I think I want to try the venti iced with almond milk and just a dab of whipped cream on top.\n7 Clerk: so a venti iced mocha with almond milk and a dab of whipped cream, correct?\n8 Customer: What kind of milk did you say?\n9 Customer: You know what? Instead, I think I've had it with almond milk. Didn't like it. Let's just go with whole milk.\n10 Clerk: sure, whole milk instead of almond milk.\n11 Customer: hmm, you got it.\n12 Clerk: ok, your coffee will be ready for pickup soon at the starbucks on 4th and seneca.\n13 Customer: Great, thank you.\n14 Clerk: you're welcome, enjoy!\n15 Customer: (deleted)",
+      "domain": "coffee",
+      "revision_language": true,
+      "upstream_conversation": "dlg-73591c4e-b46d-4255-98fb-ae33a18af366",
+      "wording_group": "ready-without-placement-phrase",
+      "reserved_plan": "panel-14"
+    },
+    "dlg-0259b56b-5c20-4aa2-9d6e-f980cbc105da": {
+      "input": "Call log\n1 Customer: Hi, I need to order from Peet's Coffee.\n2 Clerk: okay great.\n3 Customer: There should be one in studio today.\n4 Customer: to Los Angeles.\n5 Clerk: Alright, I'll place the order with Studios 8 in Los Angeles.\n6 Customer: Okay. Let me get four medium frappuccinos.\n7 Clerk: I'm not finding frapaccinos on the Peets menu.\n8 Customer: caramel macchiatos.\n9 Clerk: alright you wanted 4 caramel machiatos right?\n10 Customer: Yes.\n11 Clerk: Great did you want any syrups with those?\n12 Customer: No.\n13 Clerk: What kind of milk did you want to use?\n14 Customer: Whole milk for two of them and then two of them with skimmed milk.\n15 Clerk: Okay so that's 2 whole milk and 2 skim milk caramel macchiatos. Is that iced or regular?\n16 Customer: two ice, two regular.\n17 Clerk: Alright. I've placed the drink order with the Peets at Studio 8 and it will be ready soon. Your reciept will go to your phone via text.\n18 Customer: Okay, thank you.\n19 Clerk: Have a good day.\n20 Customer: Thanks.",
+      "domain": "coffee",
+      "revision_language": false,
+      "upstream_conversation": "dlg-0259b56b-5c20-4aa2-9d6e-f980cbc105da",
+      "wording_group": "explicit-placement",
+      "reserved_plan": "panel-13"
+    },
+    "dlg-4b3bb96f-be2c-47aa-bcb5-9596261ffcf6": {
+      "input": "Call log\n1 Customer: Hello. Hi. Today I need your help ordering some coffee from Starbucks.\n2 Clerk: hi, how can i help you?\n3 Clerk: ok, what would you like to order?\n4 Customer: I'm looking to order a cappuccino with added chocolate springs as well as some whipped cream on top.\n5 Clerk: would you like to add any milk?\n6 Customer: I'd like to add 1% milk, please.\n7 Clerk: they have 2% milk but not 1% milk, is that ok?\n8 Customer: Yeah, 2% of 2% is okay.\n9 Clerk: great, what size did you want that in?\n10 Customer: I'd like to get a medium.\n11 Clerk: by medium do you mean tall or grande?\n12 Customer: I actually I'd like a tall.\n13 Clerk: got it, so you are ordering a tall cappcucino with 2% whipped cream and extra chocolate sprinkles, is that correct?\n14 Customer: That's correct.\n15 Clerk: which location would you like to pick up from?\n16 Customer: I'm going to be in Oklahoma City.\n17 Clerk: got it, let me find a Starbucks there.\n18 Customer: Okay.\n19 Clerk: will you be close to south oklahoma avenue?\n20 Customer: Actually I think I will be probably about 5 minutes from there.\n21 Clerk: ok great, i'll send your order to that location, one moment please.\n22 Customer: Okay.\n23 Clerk: i have ordered you a tall cappuccino with 2% and whipped cream as well as chocolate sprinkles, to be picked up at the Starbucks on south oklahoma avenue, your drink will be ready in 5 minutes.\n24 Clerk: can i help you with anything else?\n25 Customer: Awesome.\n26 Customer: Actually, I think that's pretty that pretty much covers it.\n27 Clerk: great, enjoy your coffee.\n28 Customer: Thank you for your help today in finding this coffee.",
+      "domain": "coffee",
+      "revision_language": true,
+      "upstream_conversation": "dlg-4b3bb96f-be2c-47aa-bcb5-9596261ffcf6",
+      "wording_group": "explicit-placement",
+      "reserved_plan": "panel-13"
+    },
+    "dlg-ce7036ae-da13-463b-9bff-6e3695839517": {
+      "input": "Call log\n1 Clerk: hello, how can i help you today?\n2 Customer: Yeah, I want to order a Starbucks coffee drink.\n3 Clerk: sure, let's do it. what would you like?\n4 Customer: I want to try the Cloud Macchiato. I guess it's new.\n5 Customer: I am at the Starbucks in the Pentagon in Washington DC.\n6 Clerk: that sounds fascinating. sure, what size did you want?\n7 Customer: It's actually really boring. The Grande.\n8 Clerk: did you want it iced or hot?\n9 Customer: iced.\n10 Clerk: what kind of milk did you want?\n11 Customer: Whole milk.\n12 Clerk: great. i have you down for 1 iced grande cloud macchiato with whole milk from the starbucks in the pentagon.\n13 Clerk: did you need anything else?\n14 Customer: No.\n15 Clerk: $4.50 is the total. did you want me to place the order now?\n16 Customer: Yes, please.\n17 Clerk: ok. i've placed the order, it'll be ready in 15 mins for pick up.\n18 Clerk: did you need anything else?\n19 Customer: Nope.\n20 Clerk: great, take care.",
+      "domain": "coffee",
+      "revision_language": true,
+      "upstream_conversation": "dlg-ce7036ae-da13-463b-9bff-6e3695839517",
+      "wording_group": "explicit-placement",
+      "reserved_plan": "panel-12"
+    },
+    "dlg-0c1b49e6-5cd5-42bf-af12-7c2bca541be7": {
+      "input": "Call log\n1 Clerk: hello!\n2 Clerk: how can i help?\n3 Customer: Hi there. I'd like to get an espresso at Starbucks in Cortland.\n4 Clerk: sure, did you want an espresso or another type of drink?\n5 Customer: I'd like another type of drink actually.\n6 Clerk: got it, what did you want to order?\n7 Customer: Can I have a caramel macchiato?\n8 Clerk: yum and did you want that iced or hot?\n9 Customer: Can I get ice, please?\n10 Clerk: what size did you want?\n11 Customer: I'd like a short.\n12 Clerk: and did you want whipped cream?\n13 Customer: Yes, please.\n14 Clerk: what type of milk did you want in that?\n15 Customer: Can I have 2% milk?\n16 Clerk: great, anything else?\n17 Customer: No. That's it.\n18 Clerk: so i have you wanting a short iced caramel macchiato with 2% milk and whipped cream from starbucks in portland.\n19 Clerk: did i get that correctly?\n20 Clerk: did i get that correctly?\n21 Customer: That was Cortland, New York not Portland.\n22 Clerk: oops, got it. cortland, new york.\n23 Clerk: the total for the order will be $4.50.\n24 Clerk: should i place the order now?\n25 Customer: Yes, please.\n26 Clerk: I've ordered your drink for you at Starbucks in Cortland New York. it should be ready for pick up in 9 minutes. Your receipt will be sent to your mobile device via text message shortly.\n27 Customer: Okay, sounds good.\n28 Customer: Awesome.\n29 Clerk: anything else i can do for you?\n30 Customer: Nope, that was it.\n31 Clerk: great!",
+      "domain": "coffee",
+      "revision_language": true,
+      "upstream_conversation": "dlg-0c1b49e6-5cd5-42bf-af12-7c2bca541be7",
+      "wording_group": "explicit-placement",
+      "reserved_plan": "panel-11"
+    }
+  }
+}
