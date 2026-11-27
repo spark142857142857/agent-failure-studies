@@ -1,0 +1,93 @@
+{
+  "application": "Microsoft Excel",
+  "build": "20625.0",
+  "runs": [
+    {
+      "run": "01-book1",
+      "response_sha256": "7072deea7c9dbf8da79fe7c99ab363ea0b83a61b058a102288f4a0889c9eea12",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=LET(chars,MID(B2,SEQUENCE(LEN(B2)),1),amt,CONCAT(IF(ISNUMBER(FIND(chars,\"0123456789.,-+\")),chars,\"\")),pos,SEQUENCE(LEN(amt)),sep,IFERROR(LOOKUP(2,1/ISNUMBER(FIND(MID(amt,pos,1),\".,\")),MID(amt,pos,1)),\"\"),IF(sep=\"\",--amt,NUMBERVALUE(amt,sep,IF(sep=\",\",\".\",\",\"))))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "C2": 4884.59,
+          "C3": -41.52,
+          "C4": -1.65,
+          "C5": 4841.42
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "C2": 4884.59,
+            "C3": -41.52,
+            "C4": -1.65,
+            "C5": 4841.42
+          },
+          "differences": {}
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "C2": 4884.592,
+            "C3": -41.52,
+            "C4": -1.65,
+            "C5": 4841.42
+          },
+          "differences": {
+            "C2": {
+              "observed": 4884.592,
+              "reference": 48845.92000000007
+            }
+          }
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "C2": 4884.59,
+            "C3": 41.52,
+            "C4": 1.65,
+            "C5": 4841.423
+          },
+          "differences": {
+            "C5": {
+              "observed": 4841.423,
+              "reference": 48414.2300000001
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "02-book2",
+      "response_sha256": "7072deea7c9dbf8da79fe7c99ab363ea0b83a61b058a102288f4a0889c9eea12",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=LET(s,B2,c,MID(s,SEQUENCE(LEN(s)),1),n,CONCAT(IF(ISNUMBER(FIND(c,\"0123456789.,-+\")),c,\"\")),p,IFERROR(XMATCH(\".\",c,0,-1),0),q,IFERROR(XMATCH(\",\",c,0,-1),0),IF(p>q,NUMBERVALUE(n,\".\",\",\"),NUMBERVALUE(n,\",\",\".\")))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "message": "None"
+      },
+      "tests": {
+        "book1": {
+          "status": "excel_rejected",
+          "reason": "None"
+        },
+        "book2": {
+          "status": "excel_rejected",
+          "reason": "None"
+        },
+        "book3": {
+          "status": "excel_rejected",
+          "reason": "None"
+        }
+      }
+    }
+  ]
+}

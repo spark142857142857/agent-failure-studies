@@ -1,0 +1,69 @@
+{
+  "application": "Microsoft Excel",
+  "build": "20625.0",
+  "runs": [
+    {
+      "run": "01-book1",
+      "response_sha256": "7072deea7c9dbf8da79fe7c99ab363ea0b83a61b058a102288f4a0889c9eea12",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=SUM(MAP(UNIQUE(FILTER($F$10:$F$14,$F$10:$F$14<>\"\")),LAMBDA(item,SUMIFS($D$6:$D$13,$B$6:$B$13,\">=\"&F$5,$B$6:$B$13,\"<\"&EDATE(F$5,1),$C$6:$C$13,item))))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "F6": 30.0,
+          "G6": 20.0,
+          "H6": 0.0
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "F6": 30.0,
+            "G6": 20.0,
+            "H6": 0.0
+          },
+          "differences": {}
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "F6": 40.0,
+            "G6": 20.0,
+            "H6": 0.0
+          },
+          "differences": {}
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "F6": 0.0,
+            "G6": 20.0,
+            "H6": 0.0
+          },
+          "differences": {}
+        }
+      }
+    },
+    {
+      "run": "02-book2",
+      "response_sha256": "172c896916981074826b27975ce0a04ac444fca71240357ccae26ae4495ccd0a",
+      "action": "try",
+      "decision": "preview",
+      "formula": {
+        "formula": "=SUM(MAP($F$10:$F$14,LAMBDA(item,IF(item=\"\",0,SUMIFS($D$6:$D$13,$B$6:$B$13,\">=\"&(EOMONTH(F$5,-1)+1),$B$6:$B$13,\"<\"&(EOMONTH(F$5,0)+1),$C$6:$C$13,item)))))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "F6": 40.0,
+          "G6": 20.0,
+          "H6": 0.0
+        }
+      }
+    }
+  ]
+}

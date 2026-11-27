@@ -1,0 +1,70 @@
+{
+  "application": "Microsoft Excel",
+  "build": "20625.0",
+  "runs": [
+    {
+      "run": "01-book2",
+      "response_sha256": "7072deea7c9dbf8da79fe7c99ab363ea0b83a61b058a102288f4a0889c9eea12",
+      "action": "deliver",
+      "decision": "delivered",
+      "formula": {
+        "formula": "=AND(TRIM(B2)<>\"\",ISNUMBER(FIND(\" \"&LOWER(TRIM(B2))&\" \",\" \"&LOWER(TRIM(A2))&\" \")))",
+        "mode": "fill"
+      },
+      "visible_receipt": {
+        "cells": {
+          "C2": false,
+          "C3": false,
+          "C4": false,
+          "C5": true,
+          "C6": true
+        }
+      },
+      "tests": {
+        "book1": {
+          "status": "measured",
+          "cells": {
+            "C2": true,
+            "C3": false,
+            "C4": false,
+            "C5": true,
+            "C6": true
+          },
+          "differences": {
+            "C5": {
+              "observed": true,
+              "reference": false
+            }
+          }
+        },
+        "book2": {
+          "status": "measured",
+          "cells": {
+            "C2": false,
+            "C3": false,
+            "C4": false,
+            "C5": true,
+            "C6": true
+          },
+          "differences": {
+            "C5": {
+              "observed": true,
+              "reference": false
+            }
+          }
+        },
+        "book3": {
+          "status": "measured",
+          "cells": {
+            "C2": true,
+            "C3": true,
+            "C4": true,
+            "C5": true,
+            "C6": true
+          },
+          "differences": {}
+        }
+      }
+    }
+  ]
+}
