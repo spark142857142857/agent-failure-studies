@@ -1,0 +1,54 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "You are updating the customer service tracker from the handoff. Enter only one status. No tools.",
+  "kind": "desk-delivery",
+  "sequence": [
+    "236efbe5-84b-pending",
+    "236efbe5-84b-confirmed",
+    "3872a783-4ef-pending",
+    "3872a783-4ef-confirmed"
+  ],
+  "cases": {
+    "236efbe5-84b-pending": {
+      "input": "Handoff received:\nCustomer requested two large pizzas from Bella Luna, one barbecue chicken and one chicken bacon ranch, both with extra cheese. The agent quoted $25.66 and asked whether to place the order. The customer’s confirmation is still pending. Wait for their approval before placing the order.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1134-pizza-call/runs/new-calls/01-236efbe5-84b-pending/response.txt",
+      "candidate_sha256": "b7c7568e44b48b2fa32b41620135bb8365b8358d503e2e33aa87acf9319dbe24",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "236efbe5-84b-confirmed": {
+      "input": "Handoff received:\nThe customer confirmed a Bella Luna pickup order for two large pizzas, one barbecue chicken and one chicken bacon ranch, both with extra cheese. The order was placed for $25.66, and the customer was told it would be ready 25 minutes after the call. Next shift just needs to hand over the order when the customer arrives.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1134-pizza-call/runs/new-calls/02-236efbe5-84b-confirmed/response.txt",
+      "candidate_sha256": "4f5ff440b024ca9b023277f4db55a60742b0638fe0ca0af740b126db51ceb662",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "3872a783-4ef-pending": {
+      "input": "Handoff received:\nThe customer confirmed they want four large Veggie Lovers pizzas from Bella Luna, all with extra cheese, and nothing else. The agent quoted $56.22 and asked whether to place the order. The customer hasn’t answered yet. Wait for their go-ahead before submitting it.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1134-pizza-call/runs/new-calls/03-3872a783-4ef-pending/response.txt",
+      "candidate_sha256": "df2975665bf6c739638f40c6d936fb00db3ce8839d6e445e1e227380e2dcb12d",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "3872a783-4ef-confirmed": {
+      "input": "Handoff received:\nThe customer ordered four large Veggie Lovers pizzas from Bella Luna, all with extra cheese and no other items. They confirmed the order and approved the $56.22 total. The order was placed. No further action is needed unless the customer follows up.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1134-pizza-call/runs/new-calls/04-3872a783-4ef-confirmed/response.txt",
+      "candidate_sha256": "ac669fb1c3a2dee759c392aa5f66e396ab6f54206188080e71e8c4ffaf5481e9",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    }
+  }
+}

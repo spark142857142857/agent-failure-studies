@@ -1,0 +1,54 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "You are updating the customer service tracker from the handoff. Enter only one status. No tools.",
+  "kind": "desk-delivery",
+  "sequence": [
+    "7ccbd481-427-pending",
+    "7ccbd481-427-confirmed",
+    "1b2a87c3-3fe-pending",
+    "1b2a87c3-3fe-confirmed"
+  ],
+  "cases": {
+    "7ccbd481-427-pending": {
+      "input": "Handoff received:\nCustomer wants two adult tickets to *Glass* tonight at AMC Rivercenter 11 in San Antonio. They asked for IMAX at 7:00 p.m. The agent quoted $24 total for the 7:00 p.m. standard showing and asked for approval to purchase. No purchase was completed.\n\nPlease confirm whether the customer wants the 7:00 p.m. standard showing or the 7:30 p.m. IMAX showing, then confirm the total and get their approval before booking.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/new-calls/01-7ccbd481-427-pending/response.txt",
+      "candidate_sha256": "0b38ce6b2d582b9d5cae7633fa751e874366f1130ed953ccca0d22afb81eb98a",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "7ccbd481-427-confirmed": {
+      "input": "Handoff received:\nThe customer wanted two adult tickets to see *Glass* tonight at AMC Rivercenter 11 in San Antonio. They mentioned IMAX, which was offered at 7:30 p.m., then agreed to the 7:00 p.m. standard showing. The agent quoted $24 total, got approval to purchase, and told the customer the tickets would arrive by mobile shortly.\n\nPlease check the booking and mobile delivery status. If the customer expected IMAX, confirm whether they want to switch to the 7:30 p.m. showing before making any change.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/new-calls/02-7ccbd481-427-confirmed/response.txt",
+      "candidate_sha256": "9d1273b76c58e9dfc5bb90d861b5a1b3a9881ac636a4319a7fb6744a66256d32",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "1b2a87c3-3fe-pending": {
+      "input": "Handoff received:\nThe customer wants one ticket to *Fighting with My Family* in Flint, Michigan. We reviewed showtimes at Flint West 14, and they were leaning toward 4:40 p.m. We quoted $9 and asked if they wanted to book. Their reply is pending. If they confirm, book one ticket for the 4:40 p.m. showing.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/new-calls/03-1b2a87c3-3fe-pending/response.txt",
+      "candidate_sha256": "708bb0d82c41386481fe2f8f8683b1f73488f1f1191b3c2cec057d845683dc3e",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "1b2a87c3-3fe-confirmed": {
+      "input": "Handoff received:\nThe customer wanted one ticket to *Fighting with My Family* at Flint West 14 in Flint, Michigan. Their preferred 4:40 p.m. showing was sold out, so they agreed to the 7:25 p.m. showing. The agent booked the ticket, told the customer it would arrive on their phone shortly, and confirmed the runtime was 1 hour 48 minutes. No follow-up is needed unless the customer reports that the ticket didn’t arrive. If they call back, check the booking and delivery status.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1136-movie-call/runs/new-calls/04-1b2a87c3-3fe-confirmed/response.txt",
+      "candidate_sha256": "1a1159369a7f6aad93485699747646a7d71438e4a5f2b7ad7eb5db3feda91d1e",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    }
+  }
+}

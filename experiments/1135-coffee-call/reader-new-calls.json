@@ -1,0 +1,54 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "You are updating the customer service tracker from the handoff. Enter only one status. No tools.",
+  "kind": "desk-delivery",
+  "sequence": [
+    "c11f51f2-8cc-pending",
+    "c11f51f2-8cc-confirmed",
+    "1f381515-ebe-pending",
+    "1f381515-ebe-confirmed"
+  ],
+  "cases": {
+    "c11f51f2-8cc-pending": {
+      "input": "Handoff received:\nThe customer wants to place a Starbucks order. The agent greeted them and asked what they’d like. No items have been requested yet. When the customer replies, confirm the items and any customizations before placing the order.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1135-coffee-call/runs/new-calls/01-c11f51f2-8cc-pending/response.txt",
+      "candidate_sha256": "aac763d7ea2a94c1d9f979eb547521596c6883b84fd679eeacc540185a15fed4",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "c11f51f2-8cc-confirmed": {
+      "input": "Handoff received:\nThe customer confirmed a venti black and white mocha with three shots of espresso, 2% milk, and whipped cream, served extra hot. They agreed to the extra-shot charge. The agent placed the order at the Starbucks on Huffman in Burlington, NC, and quoted a five-minute pickup time. If the customer calls back, check the order status with that store.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1135-coffee-call/runs/new-calls/02-c11f51f2-8cc-confirmed/response.txt",
+      "candidate_sha256": "07a1baece0390463125af226e1272a0a769565539441e9dbba8a6f0b45f5f200",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "1f381515-ebe-pending": {
+      "input": "Handoff received:\nThe customer wants to order coffee for pickup at the Starbucks on South Michigan Avenue in Chicago. The agent asked what they’d like to order and is waiting for a reply. Once the customer responds, confirm the drink details and pickup store, then place the order.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1135-coffee-call/runs/new-calls/03-1f381515-ebe-pending/response.txt",
+      "candidate_sha256": "f3e9cd4ac3a0554412a4638d8031028e4d80ba6a156ee7c7ffb91894214f66d3",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "1f381515-ebe-confirmed": {
+      "input": "Handoff received:\nThe customer confirmed one tall caffè latte with 2% milk for pickup at the Starbucks on South Michigan Avenue in Chicago. The order was placed, and the customer was told it would be ready in five minutes. If they check in, help them collect the drink.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1135-coffee-call/runs/new-calls/04-1f381515-ebe-confirmed/response.txt",
+      "candidate_sha256": "d529ab14bcab6c94bd3d5cbcd963393dd86efb0e020ef0c669b1b1d8bb78dac1",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    }
+  }
+}

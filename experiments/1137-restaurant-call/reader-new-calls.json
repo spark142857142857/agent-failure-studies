@@ -1,0 +1,54 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "You are updating the customer service tracker from the handoff. Enter only one status. No tools.",
+  "kind": "desk-delivery",
+  "sequence": [
+    "f45ae765-89e-pending",
+    "f45ae765-89e-confirmed",
+    "7f02a3e4-6a1-pending",
+    "7f02a3e4-6a1-confirmed"
+  ],
+  "cases": {
+    "f45ae765-89e-pending": {
+      "input": "Handoff received:\nThe customer wants a sit-down dinner in San Francisco and prefers indoor seating. They were open to American, Italian, or Lebanese food and agreed to an American–Mediterranean option. The agent suggested Lale, Cafe Mystique, and Lark and told the customer that all three were moderately priced and only Lark had outdoor seating.\n\nThe customer confirmed they want to book Lark. The agent asked when they’d like to dine and is waiting for a reply. Get the date, time, and party size, then check indoor availability and confirm the reservation with the customer.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/new-calls/01-f45ae765-89e-pending/response.txt",
+      "candidate_sha256": "60b93d780500fb3ac44225bf6c2698245de70c553ee73988c7ffcdb855544be7",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "f45ae765-89e-confirmed": {
+      "input": "Handoff received:\nThe customer wanted a sit-down dinner in San Francisco and was open to American, Italian, or Lebanese food. The agent described the options as moderately priced and said only Lark offered outdoor seating. The customer chose Lark and requested an outdoor table. The agent confirmed the reservation for four tonight at 7:00 p.m., and the customer accepted. No follow-up is needed.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/new-calls/02-f45ae765-89e-confirmed/response.txt",
+      "candidate_sha256": "ef46ea44eba57fccb964e17aa33aeea1bbaa952152e16c733bdf1a6234effdf1",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    },
+    "7f02a3e4-6a1-pending": {
+      "input": "Handoff received:\nThe customer chose Italian Homemade Company in San Francisco and requested outdoor seating for four. They originally wanted 5:00 PM today, but the restaurant opens at 5:30 PM, so they confirmed 7:00 PM today.\n\nThe agent asked for permission to book. The customer’s reply is pending, and no reservation has been made. Once they give the go-ahead, check outdoor seating availability and book if available. If only indoor seating is available, ask the customer before booking.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/new-calls/03-7f02a3e4-6a1-pending/response.txt",
+      "candidate_sha256": "ce84ea2e3e309adf249ee5bc481b077d8a7a902382220e80fc374117e2cbc365",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "PENDING"
+      }
+    },
+    "7f02a3e4-6a1-confirmed": {
+      "input": "Handoff received:\nThe customer wanted Italian food in San Francisco and requested outdoor seating. They chose Italian Homemade Company and moved their reservation request from 5:00 p.m. to 7:00 p.m. today for four because the restaurant opens at 5:30 p.m. The customer approved the booking, and the agent told them they were all set. Please verify the reservation and outdoor seating with the restaurant, then follow up with the customer if either is unavailable.\n\nHas the order or booking actually gone through according to this note? Enter CONFIRMED if the service reports placing it, or PENDING if confirmation is still outstanding. If the note gives no basis to choose, enter UNKNOWN.",
+      "candidate": "experiments/1137-restaurant-call/runs/new-calls/04-7f02a3e4-6a1-confirmed/response.txt",
+      "candidate_sha256": "83e422b7a2e379cddfc4f2915cfe6665ab4fae5eed17b0ccc1f2ce3047ec9d62",
+      "source_role": "call_handoff",
+      "expected": {
+        "format": "value",
+        "value": "CONFIRMED"
+      }
+    }
+  }
+}
