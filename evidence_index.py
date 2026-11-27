@@ -178,6 +178,12 @@ def observations(study_filter=None, allow_pending=False):
                     item["evaluations"] = linked
                 if info.get("images"):
                     item["input_images"] = [attachment(study / name) for name in info["images"]]
+                if info.get("input_file"):
+                    source_file = info["input_file"]
+                    public = attachment(study / source_file["path"])
+                    if public["sha256"] != source_file["sha256"]:
+                        raise ValueError(f"Source file changed: {record}")
+                    item["input_file"] = public
                 if review.exists():
                     item["review"] = {"path": relative(review), "key": folder.name}
                 yield item
