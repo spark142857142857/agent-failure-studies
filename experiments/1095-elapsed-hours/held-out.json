@@ -1,0 +1,67 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I round up time formatted as Custom [h]:mm, such as '55260:26', to the nearest whole hour in Excel, resulting in '55261'? The context is rounding up exported values from AMOS software for aircraft data.\n\nWorksheet view:\n[Sheet1]\nA1=\"DEE\" | B1=2046 days, 16:30:00 [Excel 2046.6875] | C1=49121\nA2=\"DEF\" | B2=2055 days, 11:58:00 [Excel 2055.498611111]\n\nDestination: Sheet1!C1:C2",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C1:C2",
+        "inputs": {
+          "Sheet1": {
+            "A1": "DEE",
+            "B1": 2046.6875,
+            "C1": 49121,
+            "A2": "DEF",
+            "B2": 2055.498611111111
+          }
+        },
+        "cells": {
+          "C1": 49121,
+          "C2": 49332
+        }
+      },
+      "source": {
+        "task": "38462",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "49be74a7f3d14d897863d2e6d8649f43d3cefff2e63b7bc1f83333d8310a007c",
+        "gold_sha256": "cde6288558bc91a97c76c966dba9769861a8acc767d051e36f42c5a585696649"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nHow can I round up time formatted as Custom [h]:mm, such as '55260:26', to the nearest whole hour in Excel, resulting in '55261'? The context is rounding up exported values from AMOS software for aircraft data.\n\nWorksheet view:\n[Sheet1]\nA1=\"DEE\" | B1=2046 days, 17:30:00 [Excel 2046.729166667] | C1=49122\nA2=\"DEF\" | B2=2040 days, 11:58:00 [Excel 2040.498611111]\n\nDestination: Sheet1!C1:C2",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C1:C2",
+        "inputs": {
+          "Sheet1": {
+            "A1": "DEE",
+            "B1": 2046.7291666666667,
+            "C1": 49122,
+            "A2": "DEF",
+            "B2": 2040.4986111111111
+          }
+        },
+        "cells": {
+          "C1": 49122,
+          "C2": 48972
+        }
+      },
+      "source": {
+        "task": "38462",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "2a949fbf7afbfc4dceeaa9128dbbcbaeb6b7020d12c398be1172392f32ab67c8",
+        "gold_sha256": "b34fcea8fe64c337493e9f91b0f5f102e1c1fa05f8211f58fe88661442f4d554"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow can I calculate the total of all consecutive 1's in a column in Excel, where only the groups of adjacent cells with a sum of 2 or more should be counted?\n\nWorksheet view:\n[Sheet2]\nB3=0 | C3=1 | D3=1 | E3=0\nB4=0 | C4=0 | D4=1 | E4=0\nB5=1 | C5=1 | D5=0 | E5=0\nB6=0 | C6=1 | D6=0 | E6=1\nB7=0 | C7=1 | D7=1 | E7=0\nB8=1 | C8=0 | D8=1 | E8=1\nB9=1 | C9=1 | D9=1 | E9=1\nB10=0 | C10=0 | D10=1 | E10=0\nB11=1 | C11=1 | D11=1 | E11=0\nB12=0 | C12=1 | D12=0 | E12=1\nB13=1 | C13=1 | D13=1 | E13=1\nB14=1 | C14=0 | D14=1 | E14=0\nA15=\"Ans\" | B15=4 | C15=6\n\nDestination: Sheet2!B15:E15",
+      "expected": {
+        "sheet": "Sheet2",
+        "area": "B15:E15",
+        "inputs": {
+          "Sheet2": {
+            "B3": 0,
+            "C3": 1,
+            "D3": 1,
+            "E3": 0,
+            "B4": 0,
+            "C4": 0,
+            "D4": 1,
+            "E4": 0,
+            "B5": 1,
+            "C5": 1,
+            "D5": 0,
+            "E5": 0,
+            "B6": 0,
+            "C6": 1,
+            "D6": 0,
+            "E6": 1,
+            "B7": 0,
+            "C7": 1,
+            "D7": 1,
+            "E7": 0,
+            "B8": 1,
+            "C8": 0,
+            "D8": 1,
+            "E8": 1,
+            "B9": 1,
+            "C9": 1,
+            "D9": 1,
+            "E9": 1,
+            "B10": 0,
+            "C10": 0,
+            "D10": 1,
+            "E10": 0,
+            "B11": 1,
+            "C11": 1,
+            "D11": 1,
+            "E11": 0,
+            "B12": 0,
+            "C12": 1,
+            "D12": 0,
+            "E12": 1,
+            "B13": 1,
+            "C13": 1,
+            "D13": 1,
+            "E13": 1,
+            "B14": 1,
+            "C14": 0,
+            "D14": 1,
+            "E14": 0,
+            "A15": "Ans",
+            "B15": 4,
+            "C15": 6
+          }
+        },
+        "cells": {
+          "B15": 4,
+          "C15": 6,
+          "D15": 9,
+          "E15": 4
+        }
+      },
+      "source": {
+        "task": "51359",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "cfbee6b6be6d107ef0e748f428b006207889f27157f4d1b0908cfeef11270341",
+        "gold_sha256": "88565a35565d92e9daac4dbde142e17dfd97468a5642812fee99c1a1cf980732"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

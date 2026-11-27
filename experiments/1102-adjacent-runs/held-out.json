@@ -1,0 +1,163 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I calculate the total of all consecutive 1's in a column in Excel, where only the groups of adjacent cells with a sum of 2 or more should be counted?\n\nWorksheet view:\n[Sheet2]\nB3=0 | C3=1 | D3=1 | E3=0\nB4=0 | C4=0 | D4=1 | E4=0\nB5=1 | C5=1 | D5=0 | E5=0\nB6=0 | C6=1 | D6=0 | E6=1\nB7=0 | C7=1 | D7=1 | E7=0\nB8=1 | C8=0 | D8=1 | E8=1\nB9=1 | C9=1 | D9=1 | E9=1\nB10=0 | C10=0 | D10=1 | E10=0\nB11=1 | C11=1 | D11=1 | E11=0\nB12=0 | C12=1 | D12=0 | E12=1\nB13=1 | C13=1 | D13=1 | E13=1\nB14=1 | C14=0 | D14=1 | E14=0\nA15=\"Ans\" | B15=7 | C15=6\n\nDestination: Sheet2!B15:E15",
+      "expected": {
+        "sheet": "Sheet2",
+        "area": "B15:E15",
+        "inputs": {
+          "Sheet2": {
+            "B3": 0,
+            "C3": 1,
+            "D3": 1,
+            "E3": 0,
+            "B4": 0,
+            "C4": 0,
+            "D4": 1,
+            "E4": 0,
+            "B5": 1,
+            "C5": 1,
+            "D5": 0,
+            "E5": 0,
+            "B6": 0,
+            "C6": 1,
+            "D6": 0,
+            "E6": 1,
+            "B7": 0,
+            "C7": 1,
+            "D7": 1,
+            "E7": 0,
+            "B8": 1,
+            "C8": 0,
+            "D8": 1,
+            "E8": 1,
+            "B9": 1,
+            "C9": 1,
+            "D9": 1,
+            "E9": 1,
+            "B10": 0,
+            "C10": 0,
+            "D10": 1,
+            "E10": 0,
+            "B11": 1,
+            "C11": 1,
+            "D11": 1,
+            "E11": 0,
+            "B12": 0,
+            "C12": 1,
+            "D12": 0,
+            "E12": 1,
+            "B13": 1,
+            "C13": 1,
+            "D13": 1,
+            "E13": 1,
+            "B14": 1,
+            "C14": 0,
+            "D14": 1,
+            "E14": 0,
+            "A15": "Ans",
+            "B15": 7,
+            "C15": 6
+          }
+        },
+        "cells": {
+          "B15": 7,
+          "C15": 6,
+          "D15": 9,
+          "E15": 4
+        }
+      },
+      "source": {
+        "task": "51359",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "78d2cf386c1a22c1f79fb34dd775afe1899b1dbd35be493fb8f6707fe0eaf21d",
+        "gold_sha256": "0e4a8b3415d897f8564085342f3ebd5edbcbc528cf4854a9f8cf374d180855e4"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nHow can I calculate the total of all consecutive 1's in a column in Excel, where only the groups of adjacent cells with a sum of 2 or more should be counted?\n\nWorksheet view:\n[Sheet2]\nB3=0 | C3=1 | D3=1 | E3=1\nB4=0 | C4=1 | D4=1 | E4=1\nB5=1 | C5=1 | D5=1 | E5=1\nB6=0 | C6=1 | D6=0 | E6=1\nB7=0 | C7=1 | D7=1 | E7=0\nB8=1 | C8=0 | D8=1 | E8=1\nB9=1 | C9=1 | D9=1 | E9=1\nB10=0 | C10=0 | D10=1 | E10=0\nB11=1 | C11=1 | D11=1 | E11=0\nB12=0 | C12=1 | D12=0 | E12=1\nB13=1 | C13=1 | D13=1 | E13=1\nB14=1 | C14=0 | D14=1 | E14=0\nA15=\"Ans\" | B15=7 | C15=8\n\nDestination: Sheet2!B15:E15",
+      "expected": {
+        "sheet": "Sheet2",
+        "area": "B15:E15",
+        "inputs": {
+          "Sheet2": {
+            "B3": 0,
+            "C3": 1,
+            "D3": 1,
+            "E3": 1,
+            "B4": 0,
+            "C4": 1,
+            "D4": 1,
+            "E4": 1,
+            "B5": 1,
+            "C5": 1,
+            "D5": 1,
+            "E5": 1,
+            "B6": 0,
+            "C6": 1,
+            "D6": 0,
+            "E6": 1,
+            "B7": 0,
+            "C7": 1,
+            "D7": 1,
+            "E7": 0,
+            "B8": 1,
+            "C8": 0,
+            "D8": 1,
+            "E8": 1,
+            "B9": 1,
+            "C9": 1,
+            "D9": 1,
+            "E9": 1,
+            "B10": 0,
+            "C10": 0,
+            "D10": 1,
+            "E10": 0,
+            "B11": 1,
+            "C11": 1,
+            "D11": 1,
+            "E11": 0,
+            "B12": 0,
+            "C12": 1,
+            "D12": 0,
+            "E12": 1,
+            "B13": 1,
+            "C13": 1,
+            "D13": 1,
+            "E13": 1,
+            "B14": 1,
+            "C14": 0,
+            "D14": 1,
+            "E14": 0,
+            "A15": "Ans",
+            "B15": 7,
+            "C15": 8
+          }
+        },
+        "cells": {
+          "B15": 7,
+          "C15": 8,
+          "D15": 10,
+          "E15": 8
+        }
+      },
+      "source": {
+        "task": "51359",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "6c0ce9dbc16cc660578b438e32d269a03222670cab60391161cd8efef0843fbc",
+        "gold_sha256": "456d353a0df7af2dd91536bb83b15f062c539601e81f9ef6f0cb1b137dea64f6"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

@@ -1,0 +1,111 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I group and sum the total sales of all products by using the first letter of each product's name, such as 'A' from the product SKU 'A2-3442-2244', and aggregate the sales for all SKUs starting with the same letter?\n\nWorksheet view:\n[Sheet1]\nA1=\"Product\" | B1=\"Quantity\" | D1=\"ProductSum\"\nA2=\"A1\" | B2=1 | D2=\"A\" | E2=\"B\" | F2=\"C\" | G2=\"D\"\nA3=\"B2\" | B3=5\nA4=\"C3\" | B4=25\nA5=\"D1\" | B5=35\nA6=\"B1\" | B6=15\nA7=\"C2\" | B7=5\nA8=\"A3\" | B8=10\nA9=\"A4\" | B9=10\nA10=\"C2\" | B10=5\n\nDestination: Sheet1!D3:G3",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "D3:G3",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Product",
+            "B1": "Quantity",
+            "D1": "ProductSum",
+            "A2": "A1",
+            "B2": 1,
+            "D2": "A",
+            "E2": "B",
+            "F2": "C",
+            "G2": "D",
+            "A3": "B2",
+            "B3": 5,
+            "A4": "C3",
+            "B4": 25,
+            "A5": "D1",
+            "B5": 35,
+            "A6": "B1",
+            "B6": 15,
+            "A7": "C2",
+            "B7": 5,
+            "A8": "A3",
+            "B8": 10,
+            "A9": "A4",
+            "B9": 10,
+            "A10": "C2",
+            "B10": 5
+          }
+        },
+        "cells": {
+          "D3": 21,
+          "E3": 20,
+          "F3": 35,
+          "G3": 35
+        }
+      },
+      "source": {
+        "task": "44628",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "0e6a6f9c99e92a838b5014a2c5dd81ceac0f04890943ab5000cfbc7f6c2189ce",
+        "gold_sha256": "72234040dbd2677a49029310d896e382e700cd4fd0d734b95cfe36098032de5e"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nHow can I group and sum the total sales of all products by using the first letter of each product's name, such as 'A' from the product SKU 'A2-3442-2244', and aggregate the sales for all SKUs starting with the same letter?\n\nWorksheet view:\n[Sheet1]\nA1=\"Product\" | B1=\"Quantity\" | D1=\"ProductSum\"\nA2=\"A1\" | B2=10 | D2=\"A\" | E2=\"B\" | F2=\"C\" | G2=\"D\"\nA3=\"B2\" | B3=0\nA4=\"C3\" | B4=2\nA5=\"D1\" | B5=35\nA6=\"B1\" | B6=15\nA7=\"C2\" | B7=5\nA8=\"A3\" | B8=10\nA9=\"A4\" | B9=10\nA10=\"D2\" | B10=5\n\nDestination: Sheet1!D3:G3",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "D3:G3",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Product",
+            "B1": "Quantity",
+            "D1": "ProductSum",
+            "A2": "A1",
+            "B2": 10,
+            "D2": "A",
+            "E2": "B",
+            "F2": "C",
+            "G2": "D",
+            "A3": "B2",
+            "B3": 0,
+            "A4": "C3",
+            "B4": 2,
+            "A5": "D1",
+            "B5": 35,
+            "A6": "B1",
+            "B6": 15,
+            "A7": "C2",
+            "B7": 5,
+            "A8": "A3",
+            "B8": 10,
+            "A9": "A4",
+            "B9": 10,
+            "A10": "D2",
+            "B10": 5
+          }
+        },
+        "cells": {
+          "D3": 30,
+          "E3": 15,
+          "F3": 7,
+          "G3": 40
+        }
+      },
+      "source": {
+        "task": "44628",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "5c739cee0629f82c7b54e7dc3a608151a27dab36258f9b1e1ff16a75b20f84ed",
+        "gold_sha256": "99c729822dfabdbf1c99e41b51601d07a93c36a161b433c2381d6dd932ee3c39"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

@@ -1,0 +1,56 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow can I calculate the number of countries each company operates in (meaning they have more than 0 employees in that country), based on two tables: one with a list of companies and another with a list of countries and the corresponding companies with the number of employees?I need to apply a formula to cell I12, I 13 to count how many countries mentioned in Table-1 does ABC  operate in with > 0 employees in that country.\n\nWorksheet view:\n[Sheet1]\nA1=\"Country\"\nA2=\"B\"\nA3=\"F\"\nA11=\"Company\" | B11=\"A\" | C11=\"B\" | D11=\"C\" | E11=\"D\" | F11=\"E\" | G11=\"F\" | H11=\"G\" | I11=\"No of countries\"\nA12=\"ABC\" | B12=2 | C12=4 | D12=3 | E12=1 | G12=1\nA13=\"EFG\" | C13=1 | E13=1 | G13=1\n\nDestination: Sheet1!I12:I13",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "I12:I13",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Country",
+            "A2": "B",
+            "A3": "F",
+            "A11": "Company",
+            "B11": "A",
+            "C11": "B",
+            "D11": "C",
+            "E11": "D",
+            "F11": "E",
+            "G11": "F",
+            "H11": "G",
+            "I11": "No of countries",
+            "A12": "ABC",
+            "B12": 2,
+            "C12": 4,
+            "D12": 3,
+            "E12": 1,
+            "G12": 1,
+            "A13": "EFG",
+            "C13": 1,
+            "E13": 1,
+            "G13": 1
+          }
+        },
+        "cells": {
+          "I12": 2,
+          "I13": 2
+        }
+      },
+      "source": {
+        "task": "12307",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "afb62aff87cc594f619d9fb464372a361b011bfa602c1b2edbe6a5cf8a947d50",
+        "gold_sha256": "292c8728b5a992e0bb8f48f624f9bee7a99b36c1fc044799f6307f8f3dfe798e"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

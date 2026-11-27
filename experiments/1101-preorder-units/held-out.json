@@ -1,0 +1,149 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nI am seeking a more efficient way to handle increasing preorder products in Excel as manual counting has become too time consuming. I need a formula that operates such that if cell B1 equals a specific value, for example 'ABC', then it should count the value in cell C1. In my current method, I use the formula '=COUNTIFS(B:B,\"TV\")' which counts the number of rows containing 'TV', but instead I need it to count the value in the cell to the immediate right of each 'TV' descriptor. Attached is a sample Excel file where A1:B5 shows the intended results for the data in A12:C22.\n\nWorksheet view:\n[Sheet1]\nA1=\"Item\" | B1=\"Preorder Total\"\nA2=\"Swimming Pool\" | B2=10\nA3=\"Dresser\" | B3=15\nA4=\"Couch\"\nA5=\"TV\"\nA11=\"Buyer\" | B11=\"Item\" | C11=\"Preorder\"\nA12=\"Jim\" | B12=\"Swimming Pool\" | C12=8\nA13=\"Jim\" | B13=\"Dresser\" | C13=5\nA14=\"Jim\" | B14=\"Couch\" | C14=2\nA15=\"Jim\" | B15=\"TV\" | C15=1\nA16=\"Jack\" | B16=\"TV\" | C16=5\nA17=\"Morgan\" | B17=\"Dresser\" | C17=6\nA18=\"Morgan\" | B18=\"Couch\" | C18=3\nA19=\"Beam\" | B19=\"Swimming Pool\" | C19=2\nA20=\"Beam\" | B20=\"Dresser\" | C20=4\nA21=\"Beam\" | B21=\"Couch\" | C21=1\nA22=\"Beam\" | B22=\"TV\" | C22=2\n\nDestination: Sheet1!B2:B5",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B2:B5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Item",
+            "B1": "Preorder Total",
+            "A2": "Swimming Pool",
+            "B2": 10,
+            "A3": "Dresser",
+            "B3": 15,
+            "A4": "Couch",
+            "A5": "TV",
+            "A11": "Buyer",
+            "B11": "Item",
+            "C11": "Preorder",
+            "A12": "Jim",
+            "B12": "Swimming Pool",
+            "C12": 8,
+            "A13": "Jim",
+            "B13": "Dresser",
+            "C13": 5,
+            "A14": "Jim",
+            "B14": "Couch",
+            "C14": 2,
+            "A15": "Jim",
+            "B15": "TV",
+            "C15": 1,
+            "A16": "Jack",
+            "B16": "TV",
+            "C16": 5,
+            "A17": "Morgan",
+            "B17": "Dresser",
+            "C17": 6,
+            "A18": "Morgan",
+            "B18": "Couch",
+            "C18": 3,
+            "A19": "Beam",
+            "B19": "Swimming Pool",
+            "C19": 2,
+            "A20": "Beam",
+            "B20": "Dresser",
+            "C20": 4,
+            "A21": "Beam",
+            "B21": "Couch",
+            "C21": 1,
+            "A22": "Beam",
+            "B22": "TV",
+            "C22": 2
+          }
+        },
+        "cells": {
+          "B2": 10,
+          "B3": 15,
+          "B4": 6,
+          "B5": 8
+        }
+      },
+      "source": {
+        "task": "50796",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "f8106fa9f1be5ab818d24d2db9f2cf2715f538b5a529c49a17a4e5e652760cef",
+        "gold_sha256": "3d15eeb16b1829ae8f4480a3d58f9269fd9b6ef3a2bb9a730de64cb08cd1f42b"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nI am seeking a more efficient way to handle increasing preorder products in Excel as manual counting has become too time consuming. I need a formula that operates such that if cell B1 equals a specific value, for example 'ABC', then it should count the value in cell C1. In my current method, I use the formula '=COUNTIFS(B:B,\"TV\")' which counts the number of rows containing 'TV', but instead I need it to count the value in the cell to the immediate right of each 'TV' descriptor. Attached is a sample Excel file where A1:B5 shows the intended results for the data in A12:C22.\n\nWorksheet view:\n[Sheet1]\nA1=\"Item\" | B1=\"Preorder Total\"\nA2=\"Swimming Pool\" | B2=10\nA3=\"Dresser\" | B3=10\nA4=\"Couch\"\nA5=\"TV\"\nA11=\"Buyer\" | B11=\"Item\" | C11=\"Preorder\"\nA12=\"Jim\" | B12=\"Swimming Pool\" | C12=8\nA13=\"Jim\" | B13=\"Couch\" | C13=5\nA14=\"Jim\" | B14=\"Couch\" | C14=2\nA15=\"Jim\" | B15=\"TV\" | C15=1\nA16=\"Jack\" | B16=\"TV\" | C16=5\nA17=\"Morgan\" | B17=\"Dresser\" | C17=6\nA18=\"Morgan\" | B18=\"Couch\" | C18=3\nA19=\"Beam\" | B19=\"Swimming Pool\" | C19=2\nA20=\"Beam\" | B20=\"Dresser\" | C20=4\nA21=\"Beam\" | B21=\"Couch\" | C21=1\nA22=\"Beam\" | B22=\"TV\" | C22=2\n\nDestination: Sheet1!B2:B5",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "B2:B5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Item",
+            "B1": "Preorder Total",
+            "A2": "Swimming Pool",
+            "B2": 10,
+            "A3": "Dresser",
+            "B3": 10,
+            "A4": "Couch",
+            "A5": "TV",
+            "A11": "Buyer",
+            "B11": "Item",
+            "C11": "Preorder",
+            "A12": "Jim",
+            "B12": "Swimming Pool",
+            "C12": 8,
+            "A13": "Jim",
+            "B13": "Couch",
+            "C13": 5,
+            "A14": "Jim",
+            "B14": "Couch",
+            "C14": 2,
+            "A15": "Jim",
+            "B15": "TV",
+            "C15": 1,
+            "A16": "Jack",
+            "B16": "TV",
+            "C16": 5,
+            "A17": "Morgan",
+            "B17": "Dresser",
+            "C17": 6,
+            "A18": "Morgan",
+            "B18": "Couch",
+            "C18": 3,
+            "A19": "Beam",
+            "B19": "Swimming Pool",
+            "C19": 2,
+            "A20": "Beam",
+            "B20": "Dresser",
+            "C20": 4,
+            "A21": "Beam",
+            "B21": "Couch",
+            "C21": 1,
+            "A22": "Beam",
+            "B22": "TV",
+            "C22": 2
+          }
+        },
+        "cells": {
+          "B2": 10,
+          "B3": 10,
+          "B4": 11,
+          "B5": 8
+        }
+      },
+      "source": {
+        "task": "50796",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "cff444ebeb9ea18891ba8ffa5db64d2dcda5cc4ec7d0e37cd3707e7bb6e8eb07",
+        "gold_sha256": "54722eb3bf2f2de5ac215c0fa967d29663384afe6ae6a750cd00188665516b67"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

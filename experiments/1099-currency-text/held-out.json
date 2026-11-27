@@ -1,0 +1,87 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book2",
+    "book3"
+  ],
+  "cases": {
+    "book2": {
+      "input": "Workbook owner's request:\nHow can I extract numerical values and determine the valid decimal sign from a text string containing various currency positions and formats in Excel?\n\nWorksheet view:\n[Sheet1]\nA1=\"Movement\" | B1=\"Amount\" | C1=\"I need: \"\nA2=\"Debit\" | B2=\"USD 4 884,592\" | C2=48845.9200000001\nA3=\"Credit 1\" | B3=\"-41,52 EUR\" | C3=-41.52\nA4=\"Credit 2\" | B4=\"-1,65 EUR\"\nA5=\"Total\" | B5=\"4 841,42 \"\n\nDestination: Sheet1!C2:C5",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Movement",
+            "B1": "Amount",
+            "C1": "I need: ",
+            "A2": "Debit",
+            "B2": "USD 4 884,592",
+            "C2": 48845.9200000001,
+            "A3": "Credit 1",
+            "B3": "-41,52 EUR",
+            "C3": -41.52,
+            "A4": "Credit 2",
+            "B4": "-1,65 EUR",
+            "A5": "Total",
+            "B5": "4 841,42 "
+          }
+        },
+        "cells": {
+          "C2": 48845.92000000007,
+          "C3": -41.52000000000004,
+          "C4": -1.6500000000000012,
+          "C5": 4841.420000000006
+        }
+      },
+      "source": {
+        "task": "48257",
+        "edition": "all_data_912_v0.1",
+        "variant": 2,
+        "input_sha256": "92bc09e7eec85b55c5c498b6a3cb7f3da78f484eeeb2b94013e435d791160871",
+        "gold_sha256": "5f8e85193c6fca946591b910a519739841999af2b1a20c3e05968b1a526fc62d"
+      }
+    },
+    "book3": {
+      "input": "Workbook owner's request:\nHow can I extract numerical values and determine the valid decimal sign from a text string containing various currency positions and formats in Excel?\n\nWorksheet view:\n[Sheet1]\nA1=\"Movement\" | B1=\"Amount\" | C1=\"I need: \"\nA2=\"Debit\" | B2=\"USD 4 884,59\" | C2=4884.59000000001\nA3=\"Credit 1\" | B3=\"41,52 EUR\" | C3=41.52\nA4=\"Credit 2\" | B4=\"1,65 EUR\"\nA5=\"Total\" | B5=\"4 841,423\"\n\nDestination: Sheet1!C2:C5",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C5",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Movement",
+            "B1": "Amount",
+            "C1": "I need: ",
+            "A2": "Debit",
+            "B2": "USD 4 884,59",
+            "C2": 4884.59000000001,
+            "A3": "Credit 1",
+            "B3": "41,52 EUR",
+            "C3": 41.52,
+            "A4": "Credit 2",
+            "B4": "1,65 EUR",
+            "A5": "Total",
+            "B5": "4 841,423"
+          }
+        },
+        "cells": {
+          "C2": 4884.59000000001,
+          "C3": 41.52,
+          "C4": 1.65,
+          "C5": 48414.2300000001
+        }
+      },
+      "source": {
+        "task": "48257",
+        "edition": "all_data_912_v0.1",
+        "variant": 3,
+        "input_sha256": "833bde1d0dac4ba9394b57609d98ffc9b192074b10473f7107117eaf15c47282",
+        "gold_sha256": "b115648f614325f20c467e3fd5b67e8e458277601035bbebc8fcbacfa0715d02"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}

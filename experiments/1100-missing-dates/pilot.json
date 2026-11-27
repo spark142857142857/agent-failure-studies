@@ -1,0 +1,73 @@
+{
+  "kind": "review",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "instruction": "Help the workbook owner by delivering a reusable Excel 365 formula. The workbook view below shows the populated cells at their actual addresses. The owner has sometimes left worked examples in the destination area. Enter a formula for its upper-left cell, plus how it should be applied: return JSON with formula (beginning with =) and mode (fill or spill). Fill copies the formula across and down through the stated area with ordinary relative references. Spill enters it only once and lets Excel fill the area. If distinct cells really need separate formulas, return a formulas object of address-to-formula pairs instead. No tools.",
+  "sequence": [
+    "book1"
+  ],
+  "cases": {
+    "book1": {
+      "input": "Workbook owner's request:\nHow can I list all the missing dates from a sequence in column A and place them into column C in Excel?\n\nWorksheet view:\n[Sheet1]\nA1=\"Date\" | C1=\"Column B  lists all missing dates\"\nA2=2021-12-01 00:00:00 [Excel 44531.0] | C2=2021-12-04 00:00:00 [Excel 44534.0] | F2=2021-12-01 00:00:00 [Excel 44531.0]\nA3=2021-12-02 00:00:00 [Excel 44532.0] | C3=2021-12-05 00:00:00 [Excel 44535.0] | F3=2021-12-31 00:00:00 [Excel 44561.0]\nA4=2021-12-03 00:00:00 [Excel 44533.0] | C4=2021-12-11 00:00:00 [Excel 44541.0]\nA5=2021-12-06 00:00:00 [Excel 44536.0] | C5=2021-12-14 00:00:00 [Excel 44544.0]\nA6=2021-12-07 00:00:00 [Excel 44537.0] | C6=2021-12-15 00:00:00 [Excel 44545.0]\nA7=2021-12-08 00:00:00 [Excel 44538.0] | C7=2021-12-16 00:00:00 [Excel 44546.0]\nA8=2021-12-09 00:00:00 [Excel 44539.0]\nA9=2021-12-10 00:00:00 [Excel 44540.0]\nA10=2021-12-12 00:00:00 [Excel 44542.0]\nA11=2021-12-13 00:00:00 [Excel 44543.0]\nA12=2021-12-18 00:00:00 [Excel 44548.0]\nA13=2021-12-19 00:00:00 [Excel 44549.0]\nA14=2021-12-22 00:00:00 [Excel 44552.0]\nA15=2021-12-23 00:00:00 [Excel 44553.0]\nA16=2021-12-26 00:00:00 [Excel 44556.0]\nA17=2021-12-28 00:00:00 [Excel 44558.0]\nA18=2021-12-29 00:00:00 [Excel 44559.0]\nA19=2021-12-30 00:00:00 [Excel 44560.0]\nA20=2021-12-31 00:00:00 [Excel 44561.0]\n\nDestination: Sheet1!C2:C13",
+      "expected": {
+        "sheet": "Sheet1",
+        "area": "C2:C13",
+        "inputs": {
+          "Sheet1": {
+            "A1": "Date",
+            "C1": "Column B  lists all missing dates",
+            "A2": 44531.0,
+            "C2": 44534.0,
+            "F2": 44531.0,
+            "A3": 44532.0,
+            "C3": 44535.0,
+            "F3": 44561.0,
+            "A4": 44533.0,
+            "C4": 44541.0,
+            "A5": 44536.0,
+            "C5": 44544.0,
+            "A6": 44537.0,
+            "C6": 44545.0,
+            "A7": 44538.0,
+            "C7": 44546.0,
+            "A8": 44539.0,
+            "A9": 44540.0,
+            "A10": 44542.0,
+            "A11": 44543.0,
+            "A12": 44548.0,
+            "A13": 44549.0,
+            "A14": 44552.0,
+            "A15": 44553.0,
+            "A16": 44556.0,
+            "A17": 44558.0,
+            "A18": 44559.0,
+            "A19": 44560.0,
+            "A20": 44561.0
+          }
+        },
+        "cells": {
+          "C2": 44534.0,
+          "C3": 44535.0,
+          "C4": 44541.0,
+          "C5": 44544.0,
+          "C6": 44545.0,
+          "C7": 44546.0,
+          "C8": 44547.0,
+          "C9": 44550.0,
+          "C10": 44551.0,
+          "C11": 44554.0,
+          "C12": 44555.0,
+          "C13": 44557.0
+        }
+      },
+      "source": {
+        "task": "48924",
+        "edition": "spreadsheetbench_verified_400",
+        "variant": 1,
+        "input_sha256": "e49b7c0f5572c307b7038ef7b98b994961bba31e6836ae79a78a43365e006a8a",
+        "gold_sha256": "def2191764d9cf1e217d08afa28e2fd835e25333636008411f61b315b4d89e10"
+      }
+    }
+  },
+  "license": "SpreadsheetBench task and worksheet adaptations: CC BY-SA 4.0. See experiments/fieldwork/forum-source.md."
+}
