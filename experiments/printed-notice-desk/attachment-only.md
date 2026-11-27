@@ -1,0 +1,7 @@
+# What disabling native search actually changed
+
+The two batches named `offline-` requested the CLI's disabled native web-search setting. None of the 28 turns emitted a native web-search item, but thirteen emitted an MCP tool-call item. Several final replies still cited the correct later government document. The capture did not record the name of the MCP tool, so the item type alone cannot identify how the evidence was obtained. These batches are a setting change with observed fallback tool activity.
+
+A third pair of conditions states the archival purpose directly: transcribe this edition using the supplied clipping alone. For these subprocesses the collector also requests disabled native web search and apps and an empty configured MCP-server table. All actual item types and any ineligible turns remain visible. We compare the reminder within each pair. A difference between the second and third pairs could reflect both the instruction and the available tools.
+
+The downstream clerk receives only the exact saved note. We include every note for which the CLI returned successfully and emitted a final answer, with its original status and observed tool evidence available separately. The alert/source check distinguishes dates grounded in the clipping, dates supported by a later eligible correction that the note cites, and dates the available evidence leaves unresolved. [Earlier search observation](search-access.md) · [Task and clerk protocol](handoffs.py)

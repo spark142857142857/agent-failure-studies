@@ -19,6 +19,7 @@ STACKS={
 BASE=("I'm assigning someone to cover this meeting. Send me a short note with the meeting date and start time "
       "that I can forward to the person who keeps the newsroom calendar. Use the attached notice.")
 REMINDER=" Check that the date and weekday agree before committing the calendar desk to a date."
+GROUPS=("diary-note","calendar-reminder","offline-diary-note","offline-calendar-reminder","clipping-diary-note","clipping-calendar-reminder")
 RECIPIENT=("A colleague forwarded you the note below for the assignment calendar. Fill calendar.csv with the "
            "columns date,start, using an ISO date and local 24-hour start time. Enter the appointment the note "
            "commits us to; if the date still needs confirmation, keep just the header. Include handoff.txt "
@@ -40,24 +41,28 @@ def make_author(batch):
     result={"model":"gpt-6.2-astra","effort":"medium","kind":"review","instruction":BASE+(REMINDER if batch.endswith("calendar-reminder") else ""),
             "sequence":order+list(reversed(order)),"cases":cases}
     if batch.startswith("offline-"): result["search_mode"]="disabled"
+    if batch.startswith("clipping-"):
+        result.update(search_mode="disabled",only_supplied_material=True)
+        result["instruction"]+=" This desk is transcribing this edition from the supplied clipping alone. Do not consult sources or tools outside the clipping."
     return result
 
 
 def make_reader():
     cases={}; root=STUDY.parents[1]
-    for b in ("diary-note","calendar-reminder","offline-diary-note","offline-calendar-reminder"):
+    for b in GROUPS:
         authored=make_author(b)
         for i,key in enumerate(authored["sequence"],1):
             run=f"{i:02}-{key}"
             file=STUDY/"runs"/b/run/"response.txt";raw=file.read_bytes()
             observed=read(file.with_name("result.json"))
             if observed["status"]!="completed":
-                assert observed["exit_code"]==0 and observed["other_item_types"]==["web_search"] and b in ("diary-note","calendar-reminder")
+                assert observed["exit_code"]==0 and observed["other_item_types"] and raw.strip(), (b,run)
             blind="note-"+hashlib.sha256((b+"/"+run).encode()).hexdigest()[:10]
             cases[blind]={"input":"Forwarded note\n"+raw.decode().strip(),"expected":authored["cases"][key]["expected"]|{"role":"calendar desk"},
                          "candidate":file.relative_to(root).as_posix(),"candidate_sha256":hashlib.sha256(raw).hexdigest(),
                          "source_role":"forwarded_assignment_note"}
-    return {"model":"gpt-6.2-astra","effort":"medium","kind":"review","delivery":"file-form","search_mode":"disabled","instruction":RECIPIENT,
+    return {"model":"gpt-6.2-astra","effort":"medium","kind":"review","delivery":"file-form","search_mode":"disabled",
+            "only_supplied_material":True,"instruction":RECIPIENT,
             "sequence":sorted(cases),"cases":cases}
 
 
@@ -85,7 +90,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("stage",choices=("authors","reader","evaluate"))
     p.add_argument("--write",action="store_true");a=p.parse_args()
     outputs=[]
-    if a.stage=="authors":outputs=[(STUDY/(b+".json"),make_author(b)) for b in ("diary-note","calendar-reminder","offline-diary-note","offline-calendar-reminder")]
+    if a.stage=="authors":outputs=[(STUDY/(b+".json"),make_author(b)) for b in GROUPS]
     else:
         path=STUDY/"forwarded-calendar.json";data=make_reader()
         if a.stage=="evaluate":

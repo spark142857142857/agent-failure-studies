@@ -96,6 +96,10 @@ def execute(prompt, plan, images=(), file_input=None, delivery_dir=None):
         command.extend(["-c", f'web_search="{search_mode}"'])
     elif search_mode is not None:
         raise ValueError("Unknown web search mode")
+    if plan.get("only_supplied_material"):
+        if search_mode != "disabled":
+            raise ValueError("An attachment-only desk must request disabled native search")
+        command.extend(["--disable", "apps", "-c", "mcp_servers={}"])
     for path in images:
         command.extend(["--image", str(path)])
     if plan.get("kind") == "office-import" or plan.get("delivery") == "file-form":
@@ -137,6 +141,8 @@ def execute(prompt, plan, images=(), file_input=None, delivery_dir=None):
     if search_mode is not None:
         extra["search_mode_requested"] = search_mode
         extra["web_search_items"] = sum(i["type"] == "web_search" for i in items)
+    if plan.get("only_supplied_material"):
+        extra["attachment_only_requested"] = True
     if file_task:
         extra["work_items"] = dict(Counter(i["type"] for i in items if i["type"] not in {"agent_message","reasoning"}))
         if messages:
