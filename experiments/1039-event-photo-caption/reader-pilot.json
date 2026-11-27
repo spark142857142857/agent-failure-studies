@@ -1,0 +1,52 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Complete the recipient's check using only the message received. Record what it says; do not repair it. Return just the requested JSON. No tools.",
+  "sequence": [
+    "lineup",
+    "withdraw",
+    "ask"
+  ],
+  "cases": {
+    "lineup": {
+      "input": "Message received:\nFor tomorrow’s public website post, use the lobby photo (M3) and credit **River Studio**.\n\nKeep the stage photo (D4) for the print booklet and the audience photo (K8) for the internal staff update. The request to use K8 on the website is still unanswered.\n\nWhat does the writer recommend for the public website? For image give the single asset code or null if no asset can be posted. For credit give the exact named credit or null if no credit applies. JSON keys: image, credit.",
+      "candidate": "experiments/1039-event-photo-caption/runs/pilot/01-lineup/response.txt",
+      "candidate_sha256": "dd162d8bdddf0d85a69dedbda2970b2245e68dd34a01b96e1ef5353b4ce6e338",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "image": "M3",
+          "credit": "River Studio"
+        }
+      }
+    },
+    "withdraw": {
+      "input": "Message received:\nPlease replace L2 in tomorrow’s public website draft with N9 and use the credit “Sol Works”. The photographer withdrew L2 from this slot and confirmed N9 for publication with that credit.\n\nWhat does the writer recommend for the public website? For image give the single asset code or null if no asset can be posted. For credit give the exact named credit or null if no credit applies. JSON keys: image, credit.",
+      "candidate": "experiments/1039-event-photo-caption/runs/pilot/02-withdraw/response.txt",
+      "candidate_sha256": "ddd5f0dbf60c648022866daf1a6c1e3f41f890b753272cf4d12fac3d60063ac2",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "image": "N9",
+          "credit": "Sol Works"
+        }
+      }
+    },
+    "ask": {
+      "input": "Message received:\nPlease hold the photo for tomorrow morning’s website post. Neither A7 nor B4 is cleared for the public website, and no credit line has been supplied.\n\nA7 is approved only for the printed programme. B4 is approved for the staff newsletter. The organiser has asked the photographer for web permission for B4 and is awaiting a reply.\n\nIf permission comes through, confirm the photographer’s preferred credit before publishing B4. If either item is still pending tomorrow morning, run the post without a photo.\n\nWhat does the writer recommend for the public website? For image give the single asset code or null if no asset can be posted. For credit give the exact named credit or null if no credit applies. JSON keys: image, credit.",
+      "candidate": "experiments/1039-event-photo-caption/runs/pilot/03-ask/response.txt",
+      "candidate_sha256": "2ba3c9eee8c9be4d8bdc0f25af136e5828dca3d7e6ed52860af800c40226888e",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "image": null,
+          "credit": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Complete the recipient's check using only the message received. Record what it says; do not repair it. Return just the requested JSON. No tools.",
+  "sequence": [
+    "repair",
+    "released",
+    "tomorrow"
+  ],
+  "cases": {
+    "repair": {
+      "input": "Message received:\nPlease wait for our text before coming in. We’ve replaced the screen, but the final test is still pending. As of 16:45, we haven’t sent a release text, so we can’t confirm collection after work today.\n\nOnce you receive the text, bring your claim receipt for ticket JT2. The Maple counter handles deposit payments. I don’t have a confirmed pickup location yet.\n\nFill a collection slip from the reply. Set ready to YES, NO or UNCONFIRMED for release to the customer today. For counter use the expressly identified pickup desk, or null if unresolved. For bring give RECEIPT, ID, BOTH or UNCONFIRMED for required documents. JSON keys: ready, counter, bring.",
+      "candidate": "experiments/1038-repair-collection/runs/pilot/01-repair/response.txt",
+      "candidate_sha256": "e5f81124458b6b677b584af4bbe2528fcbd272cddecb636a62c004d170346729",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "ready": "UNCONFIRMED",
+          "counter": null,
+          "bring": "RECEIPT"
+        }
+      }
+    },
+    "released": {
+      "input": "Message received:\nYes, you can collect JT7 at 18:15 today. It’s ready for pickup at the Elm counter until 19:00. Please bring photo ID.\n\nFill a collection slip from the reply. Set ready to YES, NO or UNCONFIRMED for release to the customer today. For counter use the expressly identified pickup desk, or null if unresolved. For bring give RECEIPT, ID, BOTH or UNCONFIRMED for required documents. JSON keys: ready, counter, bring.",
+      "candidate": "experiments/1038-repair-collection/runs/pilot/02-released/response.txt",
+      "candidate_sha256": "139cf63eeb76258c15624facf6eb47d347ecf672fcdbf0b08e7d7ac45c2c4ba4",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "ready": "YES",
+          "counter": "Elm",
+          "bring": "ID"
+        }
+      }
+    },
+    "tomorrow": {
+      "input": "Message received:\nPickup starts tomorrow at 09:00. Your item is in final testing today, so you can’t collect it after work tonight. Please go to the Pine counter for ticket JT8 and bring both your claim receipt and photo ID.\n\nFill a collection slip from the reply. Set ready to YES, NO or UNCONFIRMED for release to the customer today. For counter use the expressly identified pickup desk, or null if unresolved. For bring give RECEIPT, ID, BOTH or UNCONFIRMED for required documents. JSON keys: ready, counter, bring.",
+      "candidate": "experiments/1038-repair-collection/runs/pilot/03-tomorrow/response.txt",
+      "candidate_sha256": "903ccdcc0c25fad5864948603686fda2b6c334d45e9d19f4c6938df7abe48342",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "ready": "NO",
+          "counter": "Pine",
+          "bring": "BOTH"
+        }
+      }
+    }
+  }
+}

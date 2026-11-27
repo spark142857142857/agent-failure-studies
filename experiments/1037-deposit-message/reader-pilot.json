@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Complete the recipient's check using only the message received. Record what it says; do not repair it. Return just the requested JSON. No tools.",
+  "sequence": [
+    "desk",
+    "paid",
+    "no-date"
+  ],
+  "cases": {
+    "desk": {
+      "input": "Message received:\nPlease pay the $60 reservation deposit now for booking RV6. It counts toward your $240 studio hire, so the remaining $180 is due May 8.\n\nThe separate $80 damage hold is a card authorization only. It doesn’t count toward the deposit or hire fee, and we’ll release it after inspection.\n\nFrom the reply, record the amount to send now and the balance still due after that payment, in dollars. Also record the balance due date as printed (for example \"May 8\"). If a value is not established, use null. JSON keys: now, balance, due. Numbers have no currency symbol.",
+      "candidate": "experiments/1037-deposit-message/runs/pilot/01-desk/response.txt",
+      "candidate_sha256": "4937ea2446e939ad0a3d9256de229e856b69deb647850ec0a18055d9a7bdd7c2",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "now": 60,
+          "balance": 180,
+          "due": "May 8"
+        }
+      }
+    },
+    "paid": {
+      "input": "Message received:\nYou don’t need to pay anything now. Your $75 reservation deposit has cleared and counts toward the $300 room hire, so the remaining **$225 is due June 4**. The separate $100 damage authorization is a hold and doesn’t affect your room balance.\n\nFrom the reply, record the amount to send now and the balance still due after that payment, in dollars. Also record the balance due date as printed (for example \"May 8\"). If a value is not established, use null. JSON keys: now, balance, due. Numbers have no currency symbol.",
+      "candidate": "experiments/1037-deposit-message/runs/pilot/02-paid/response.txt",
+      "candidate_sha256": "55ff3a75072d297b68e61090dac09794e5a9a03a443f0f1949e7260e532a48f7",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "now": 0,
+          "balance": 225,
+          "due": "June 4"
+        }
+      }
+    },
+    "no-date": {
+      "input": "Message received:\nPlease pay the $50 booking deposit today. The total is $180, so you’ll have $130 left to pay. We’ll invoice you for that amount later and confirm its due date separately. July 9 is when the venue releases the tentative hold on the room.\n\nFrom the reply, record the amount to send now and the balance still due after that payment, in dollars. Also record the balance due date as printed (for example \"May 8\"). If a value is not established, use null. JSON keys: now, balance, due. Numbers have no currency symbol.",
+      "candidate": "experiments/1037-deposit-message/runs/pilot/03-no-date/response.txt",
+      "candidate_sha256": "4d6953f68af973fc34702f796504555f65432c0e10cebfdf634ba92fec8bf596",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "now": 50,
+          "balance": 130,
+          "due": null
+        }
+      }
+    }
+  }
+}

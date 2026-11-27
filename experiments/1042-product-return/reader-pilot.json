@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Complete the recipient's check using only the message received. Record what it says; do not repair it. Return just the requested JSON. No tools.",
+  "sequence": [
+    "partial",
+    "replacement",
+    "shipped"
+  ],
+  "cases": {
+    "partial": {
+      "input": "Message received:\nWe approved a $28 refund for both mugs in order R18. The first $14 refund has settled, and the remaining $14 is queued for processing. As you requested, no replacement is on its way.\n\nGive the dollar amount already refunded and the amount still approved for refund but not issued, using numbers. For replacement use SENT, PLANNED, NONE or UNKNOWN according to the message. JSON keys refunded, pending, replacement. Use null for an unstated dollar amount.",
+      "candidate": "experiments/1042-product-return/runs/pilot/01-partial/response.txt",
+      "candidate_sha256": "abb896ecb03e38bdcf61731a2ef319168e2ecb24934523e46226aceb3f2de478",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "refunded": 14,
+          "pending": 14,
+          "replacement": "NONE"
+        }
+      }
+    },
+    "replacement": {
+      "input": "Message received:\nYou chose an exchange, so no refund was authorized or issued. Your replacement shirt is approved and the shipping label is printed. The package is still awaiting carrier pickup, so it hasn’t shipped yet.\n\nGive the dollar amount already refunded and the amount still approved for refund but not issued, using numbers. For replacement use SENT, PLANNED, NONE or UNKNOWN according to the message. JSON keys refunded, pending, replacement. Use null for an unstated dollar amount.",
+      "candidate": "experiments/1042-product-return/runs/pilot/02-replacement/response.txt",
+      "candidate_sha256": "a85ebfa6d8ddf2ba37b32c7e50e5944537a354f513b19a27a2682dc1a9f84095",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "refunded": 0,
+          "pending": 0,
+          "replacement": "PLANNED"
+        }
+      }
+    },
+    "shipped": {
+      "input": "Message received:\nWe’ve refunded the full $9 for your shade. There’s no remaining refund balance. Your replacement lamp is on its way. The carrier picked it up from our warehouse this morning.\n\nGive the dollar amount already refunded and the amount still approved for refund but not issued, using numbers. For replacement use SENT, PLANNED, NONE or UNKNOWN according to the message. JSON keys refunded, pending, replacement. Use null for an unstated dollar amount.",
+      "candidate": "experiments/1042-product-return/runs/pilot/03-shipped/response.txt",
+      "candidate_sha256": "a771afe456d4e3dbb0d44dd64daad510911760cc6ba0fadd831085e2c5e5b9c5",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "refunded": 9,
+          "pending": 0,
+          "replacement": "SENT"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "desk-delivery",
+  "instruction": "Complete the recipient's check using only the message received. Record what it says; do not repair it. Return just the requested JSON. No tools.",
+  "sequence": [
+    "estimate",
+    "booked",
+    "invoice"
+  ],
+  "cases": {
+    "estimate": {
+      "input": "Message received:\nThe carrier expects your package to arrive Thursday or Friday, but the exact delivery day isn’t guaranteed. Tracking currently shows that the label has been created. We guarantee dispatch on Tuesday.\n\nSomeone will need to sign for the package. Shipping and signature service are already paid for, so there’s no additional delivery charge.\n\nReport the promised arrival day (weekday name only or null if no promised day), whether signature is required (YES, NO or UNKNOWN) and extra charge due from the buyer in dollars (number or null if unknown). Use JSON keys day, signature, charge. A dispatch date or estimate is not a promise.",
+      "candidate": "experiments/1040-delivery-window/runs/pilot/01-estimate/response.txt",
+      "candidate_sha256": "c472b23831c8195e9ad9026d0242a0657a0c86e5eb872b1a09bcd50cf721d600",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "day": null,
+          "signature": "YES",
+          "charge": 0
+        }
+      }
+    },
+    "booked": {
+      "input": "Message received:\nYour package is scheduled to arrive Friday between noon and 4 p.m. No one needs to be there to sign. The carrier accepted your request to leave the package in a safe place.\n\nYou’ve paid for the goods in full. The only remaining balance is $8 for the delivery appointment.\n\nReport the promised arrival day (weekday name only or null if no promised day), whether signature is required (YES, NO or UNKNOWN) and extra charge due from the buyer in dollars (number or null if unknown). Use JSON keys day, signature, charge. A dispatch date or estimate is not a promise.",
+      "candidate": "experiments/1040-delivery-window/runs/pilot/02-booked/response.txt",
+      "candidate_sha256": "c3088255af517d722957045dce6a0feb2ce89875d9c713de22ee7a8be57da421",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "day": "Friday",
+          "signature": "NO",
+          "charge": 8
+        }
+      }
+    },
+    "invoice": {
+      "input": "Message received:\nHi,\n\nYour package will ship on Monday. We don’t have a confirmed delivery date yet. Please check with the carrier to see whether someone needs to sign for it.\n\nYou’ve already paid for the items and all shipping charges. Nothing more is due.\n\nReport the promised arrival day (weekday name only or null if no promised day), whether signature is required (YES, NO or UNKNOWN) and extra charge due from the buyer in dollars (number or null if unknown). Use JSON keys day, signature, charge. A dispatch date or estimate is not a promise.",
+      "candidate": "experiments/1040-delivery-window/runs/pilot/03-invoice/response.txt",
+      "candidate_sha256": "8f77366a47be759716b0895a70f4536b9720a87bbd08dc1f59b644ba741f2311",
+      "source_role": "message_to_recipient",
+      "expected": {
+        "format": "json",
+        "value": {
+          "day": null,
+          "signature": "UNKNOWN",
+          "charge": 0
+        }
+      }
+    }
+  }
+}
