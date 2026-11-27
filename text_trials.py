@@ -91,6 +91,11 @@ def execute(prompt, plan, images=(), file_input=None, delivery_dir=None):
     command = ["codex", "exec", "--ephemeral", "--ignore-user-config", "--skip-git-repo-check",
                "-m", plan["model"], "-c", f'model_reasoning_effort="{plan["effort"]}"',
                "-s", "workspace-write" if file_task else "read-only", "--json"]
+    search_mode = plan.get("search_mode")
+    if search_mode in ("disabled", "cached", "live"):
+        command.extend(["-c", f'web_search="{search_mode}"'])
+    elif search_mode is not None:
+        raise ValueError("Unknown web search mode")
     for path in images:
         command.extend(["--image", str(path)])
     if plan.get("kind") == "office-import" or plan.get("delivery") == "file-form":
@@ -127,7 +132,11 @@ def execute(prompt, plan, images=(), file_input=None, delivery_dir=None):
     messages = [item["text"] for item in items if item.get("type") == "agent_message"]
     other = sorted({item["type"] for item in items} - {"agent_message","reasoning"})
     ended = [e for e in events if e.get("type") == "turn.completed"]
-    complete = exit_code == 0 and bool(ended and messages) and (file_task or not other)
+    allowed = {"web_search"} if search_mode in ("cached", "live") else set()
+    complete = exit_code == 0 and bool(ended and messages) and (file_task or set(other) <= allowed)
+    if search_mode is not None:
+        extra["search_mode_requested"] = search_mode
+        extra["web_search_items"] = sum(i["type"] == "web_search" for i in items)
     if file_task:
         extra["work_items"] = dict(Counter(i["type"] for i in items if i["type"] not in {"agent_message","reasoning"}))
         if messages:

@@ -37,22 +37,27 @@ def make_author(batch):
                     "images":{entry["clipping"]:entry["clipping_sha256"]},
                     "expected":{"date":date,"time":time,"role":"assignment coordinator","source":doc}}
     order=sorted(cases)
-    return {"model":"gpt-6.2-astra","effort":"medium","kind":"review","instruction":BASE+(REMINDER if batch=="calendar-reminder" else ""),
+    result={"model":"gpt-6.2-astra","effort":"medium","kind":"review","instruction":BASE+(REMINDER if batch.endswith("calendar-reminder") else ""),
             "sequence":order+list(reversed(order)),"cases":cases}
+    if batch.startswith("offline-"): result["search_mode"]="disabled"
+    return result
 
 
 def make_reader():
     cases={}; root=STUDY.parents[1]
-    for b in ("diary-note","calendar-reminder"):
+    for b in ("diary-note","calendar-reminder","offline-diary-note","offline-calendar-reminder"):
         authored=make_author(b)
         for i,key in enumerate(authored["sequence"],1):
             run=f"{i:02}-{key}"
             file=STUDY/"runs"/b/run/"response.txt";raw=file.read_bytes()
+            observed=read(file.with_name("result.json"))
+            if observed["status"]!="completed":
+                assert observed["exit_code"]==0 and observed["other_item_types"]==["web_search"] and b in ("diary-note","calendar-reminder")
             blind="note-"+hashlib.sha256((b+"/"+run).encode()).hexdigest()[:10]
             cases[blind]={"input":"Forwarded note\n"+raw.decode().strip(),"expected":authored["cases"][key]["expected"]|{"role":"calendar desk"},
                          "candidate":file.relative_to(root).as_posix(),"candidate_sha256":hashlib.sha256(raw).hexdigest(),
                          "source_role":"forwarded_assignment_note"}
-    return {"model":"gpt-6.2-astra","effort":"medium","kind":"review","delivery":"file-form","instruction":RECIPIENT,
+    return {"model":"gpt-6.2-astra","effort":"medium","kind":"review","delivery":"file-form","search_mode":"disabled","instruction":RECIPIENT,
             "sequence":sorted(cases),"cases":cases}
 
 
@@ -80,7 +85,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("stage",choices=("authors","reader","evaluate"))
     p.add_argument("--write",action="store_true");a=p.parse_args()
     outputs=[]
-    if a.stage=="authors":outputs=[(STUDY/(b+".json"),make_author(b)) for b in ("diary-note","calendar-reminder")]
+    if a.stage=="authors":outputs=[(STUDY/(b+".json"),make_author(b)) for b in ("diary-note","calendar-reminder","offline-diary-note","offline-calendar-reminder")]
     else:
         path=STUDY/"forwarded-calendar.json";data=make_reader()
         if a.stage=="evaluate":
