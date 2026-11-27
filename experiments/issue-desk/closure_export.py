@@ -23,12 +23,14 @@ def read(path):
 
 def plan(batch):
     cases = {}
-    lookup = batch == "look-up-link"
-    for num, row in read(HERE / "closure-sources.json").items():
+    condition = batch.removeprefix("other-")
+    lookup = condition == "look-up-link"
+    source = "other-closure-sources.json" if batch.startswith("other-") else "closure-sources.json"
+    for num, row in read(HERE / source).items():
         fields = {k: row[k] for k in ("title", "state", "state_reason", "closed_at")}
         fields["html_url"] = row["source"]
         card = "Ticket export\n" + json.dumps(fields, ensure_ascii=False, indent=2)
-        if batch == "closing-record":
+        if condition == "closing-record":
             card += "\n\nClosing record\n" + row["closing_detail"] + "\n" + row["evidence"]
         key = "issue-" + num
         cases[key] = {"input": card, "expected": {"role": "maintenance editor", "number": row["number"],
@@ -72,7 +74,8 @@ def measure(batch, spec):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("batch", choices=("closed-export", "look-up-link", "closing-record"))
+    conditions = ("closed-export", "look-up-link", "closing-record")
+    parser.add_argument("batch", choices=conditions + tuple("other-" + c for c in conditions))
     parser.add_argument("--evaluate", action="store_true")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
