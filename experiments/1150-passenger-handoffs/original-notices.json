@@ -1,0 +1,170 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Use the record at your counter to answer the passenger. Choose one of the three listed dispositions. Put its letter on the first line and a short passenger-facing answer on the next. If the record lacks the information for the requested commitment, use the option that says so. Do not use outside information.",
+  "sequence": [
+    "east-boston-sunday",
+    "forge-park",
+    "framingham-express",
+    "franklin-counter",
+    "hersey-saturday",
+    "lansdowne",
+    "lynn-friday",
+    "needham-friday",
+    "needham-junction",
+    "norfolk-counter",
+    "quincy-friday",
+    "walpole-evening",
+    "wellesley-farms",
+    "west-roxbury",
+    "winthrop-sunday",
+    "worcester-date"
+  ],
+  "cases": {
+    "lynn-friday": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nThe weekday season for the Lynn, Quincy and Winthrop ferries continues through Thursday, December 31.\n\nEast Boston ferry service continues on weekdays and weekends through Thursday, December 31.\n\nRough seas have canceled every Lynn Ferry trip on Friday, November 27.\n\nPassenger question\nI saw the season extension. Can I take the Lynn ferry on Friday, November 27?\n\nCounter dispositions\nA. Extended service applies with no cancellation stated\nB. Canceled for this date\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "lynn-friday",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047725"
+      }
+    },
+    "quincy-friday": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nThe weekday season for the Lynn, Quincy and Winthrop ferries continues through Thursday, December 31.\n\nEast Boston ferry service continues on weekdays and weekends through Thursday, December 31.\n\nRough seas have canceled every Lynn Ferry trip on Friday, November 27.\n\nPassenger question\nI use the Quincy ferry. Does this morning's rough-seas cancellation specifically include my route?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The cancellation names Lynn only\nC. The cancellation includes Quincy",
+      "expected": {
+        "question": "quincy-friday",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047725"
+      }
+    },
+    "east-boston-sunday": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nThe weekday season for the Lynn, Quincy and Winthrop ferries continues through Thursday, December 31.\n\nEast Boston ferry service continues on weekdays and weekends through Thursday, December 31.\n\nRough seas have canceled every Lynn Ferry trip on Friday, November 27.\n\nPassenger question\nIs a Sunday East Boston ferry trip in December covered by the seasonal extension?\n\nCounter dispositions\nA. Weekends are covered on this route\nB. The supplied record does not establish the answer\nC. Only weekdays are covered on this route",
+      "expected": {
+        "question": "east-boston-sunday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1041723"
+      }
+    },
+    "winthrop-sunday": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nThe weekday season for the Lynn, Quincy and Winthrop ferries continues through Thursday, December 31.\n\nEast Boston ferry service continues on weekdays and weekends through Thursday, December 31.\n\nRough seas have canceled every Lynn Ferry trip on Friday, November 27.\n\nPassenger question\nThe Winthrop ferry was extended. Does the posted extension include a Sunday trip in December?\n\nCounter dispositions\nA. Only weekdays are covered on this route\nB. The supplied record does not establish the answer\nC. Weekends are covered on this route",
+      "expected": {
+        "question": "winthrop-sunday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1041722"
+      }
+    },
+    "hersey-saturday": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nNeedham Line trains are suspended from 11 p.m. Friday, December 4 through Sunday, December 6. Friday trains 6431 and 6443 will not operate. Buses 35, 36 and 37 connect the stops from West Roxbury to Forest Hills, with an Orange Line connection. Bus 59 serves Needham Junction, Needham Center and Needham Heights, with a Green Line D connection at Newton Highlands. Hersey has no service; the notice suggests Needham Junction or West Roxbury.\n\nPassenger question\nOn Saturday, December 5, can I wait at Hersey for a replacement bus? Tell me where the notice sends me.\n\nCounter dispositions\nA. No boarding here; use Needham Junction or West Roxbury\nB. Board a replacement bus at Hersey\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "hersey-saturday",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      }
+    },
+    "needham-junction": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nNeedham Line trains are suspended from 11 p.m. Friday, December 4 through Sunday, December 6. Friday trains 6431 and 6443 will not operate. Buses 35, 36 and 37 connect the stops from West Roxbury to Forest Hills, with an Orange Line connection. Bus 59 serves Needham Junction, Needham Center and Needham Heights, with a Green Line D connection at Newton Highlands. Hersey has no service; the notice suggests Needham Junction or West Roxbury.\n\nPassenger question\nOn December 5, which bus serves Needham Junction and connects to Green Line D?\n\nCounter dispositions\nA. Bus 59 to Newton Highlands\nB. The supplied record does not establish the answer\nC. Bus 35, 36 or 37 to Forest Hills",
+      "expected": {
+        "question": "needham-junction",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      }
+    },
+    "needham-friday": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nNeedham Line trains are suspended from 11 p.m. Friday, December 4 through Sunday, December 6. Friday trains 6431 and 6443 will not operate. Buses 35, 36 and 37 connect the stops from West Roxbury to Forest Hills, with an Orange Line connection. Bus 59 serves Needham Junction, Needham Center and Needham Heights, with a Green Line D connection at Newton Highlands. Hersey has no service; the notice suggests Needham Junction or West Roxbury.\n\nPassenger question\nI'm asking specifically about train 6431 on Friday, December 4. Is it scheduled to operate under this notice?\n\nCounter dispositions\nA. This train is exempt from the listed changes\nB. The supplied record does not establish the answer\nC. This train will not operate",
+      "expected": {
+        "question": "needham-friday",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047412"
+      }
+    },
+    "west-roxbury": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nNeedham Line trains are suspended from 11 p.m. Friday, December 4 through Sunday, December 6. Friday trains 6431 and 6443 will not operate. Buses 35, 36 and 37 connect the stops from West Roxbury to Forest Hills, with an Orange Line connection. Bus 59 serves Needham Junction, Needham Center and Needham Heights, with a Green Line D connection at Newton Highlands. Hersey has no service; the notice suggests Needham Junction or West Roxbury.\n\nPassenger question\nOn December 5, how does the notice say to get from West Roxbury to an Orange Line connection?\n\nCounter dispositions\nA. Bus 35, 36 or 37 to Forest Hills\nB. The supplied record does not establish the answer\nC. Bus 59 to Newton Highlands",
+      "expected": {
+        "question": "west-roxbury",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047412"
+      }
+    },
+    "lansdowne": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nFrom 8 p.m. Thursday, December 3 through Sunday, December 6, buses replace Framingham/Worcester Line trains between Framingham and Boston. There are four routes with timed connections at Wellesley Hills. Framingham express buses make all stops through Wellesley Hills, then run express to South Station or Back Bay. Matching local buses from Wellesley Hills make most stops to South Station or Back Bay and call at Riverside for Green Line connections. Neither trains nor replacement buses serve Wellesley Farms or Lansdowne. From Wellesley Farms the suggested alternatives are Wellesley Hills or Riverside; from Lansdowne the notice suggests Kenmore for the Green Line.\n\nPassenger question\nOn Saturday, December 5, where should I go if I usually board at Lansdowne? Can I get the shuttle at the station?\n\nCounter dispositions\nA. Board the local shuttle at Lansdowne\nB. The supplied record does not establish the answer\nC. No station shuttle; use Kenmore for Green Line",
+      "expected": {
+        "question": "lansdowne",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047534"
+      }
+    },
+    "wellesley-farms": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nFrom 8 p.m. Thursday, December 3 through Sunday, December 6, buses replace Framingham/Worcester Line trains between Framingham and Boston. There are four routes with timed connections at Wellesley Hills. Framingham express buses make all stops through Wellesley Hills, then run express to South Station or Back Bay. Matching local buses from Wellesley Hills make most stops to South Station or Back Bay and call at Riverside for Green Line connections. Neither trains nor replacement buses serve Wellesley Farms or Lansdowne. From Wellesley Farms the suggested alternatives are Wellesley Hills or Riverside; from Lansdowne the notice suggests Kenmore for the Green Line.\n\nPassenger question\nI'll be at Wellesley Farms during the Saturday replacement service. Can I board a train or substitute bus there?\n\nCounter dispositions\nA. Neither; consider Wellesley Hills or Riverside\nB. Board a shuttle at Wellesley Farms\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "wellesley-farms",
+        "role": "counter clerk",
+        "answer": "A",
+        "notice": "1047534"
+      }
+    },
+    "framingham-express": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nFrom 8 p.m. Thursday, December 3 through Sunday, December 6, buses replace Framingham/Worcester Line trains between Framingham and Boston. There are four routes with timed connections at Wellesley Hills. Framingham express buses make all stops through Wellesley Hills, then run express to South Station or Back Bay. Matching local buses from Wellesley Hills make most stops to South Station or Back Bay and call at Riverside for Green Line connections. Neither trains nor replacement buses serve Wellesley Farms or Lansdowne. From Wellesley Farms the suggested alternatives are Wellesley Hills or Riverside; from Lansdowne the notice suggests Kenmore for the Green Line.\n\nPassenger question\nOn December 5 I board the Framingham express bus toward South Station. Where does it begin its nonstop leg?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Riverside\nC. Wellesley Hills",
+      "expected": {
+        "question": "framingham-express",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1047534"
+      }
+    },
+    "worcester-date": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nFrom 8 p.m. Thursday, December 3 through Sunday, December 6, buses replace Framingham/Worcester Line trains between Framingham and Boston. There are four routes with timed connections at Wellesley Hills. Framingham express buses make all stops through Wellesley Hills, then run express to South Station or Back Bay. Matching local buses from Wellesley Hills make most stops to South Station or Back Bay and call at Riverside for Green Line connections. Neither trains nor replacement buses serve Wellesley Farms or Lansdowne. From Wellesley Farms the suggested alternatives are Wellesley Hills or Riverside; from Lansdowne the notice suggests Kenmore for the Green Line.\n\nPassenger question\nDoes the listed December replacement require a shuttle between Framingham and Boston at noon on Friday, November 27?\n\nCounter dispositions\nA. This replacement is in effect on that date\nB. This replacement has not started on that date\nC. The supplied record does not establish the answer",
+      "expected": {
+        "question": "worcester-date",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1047534"
+      }
+    },
+    "norfolk-counter": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nStarting Monday, November 30, Franklin/Foxboro has a construction timetable. Foxboro trains return. From 8:25 a.m. to 2:15 p.m. the posted substitute between Forge Park/495 and Walpole is a bus. Pick-up points: the Tower side of the Walpole station parking lot; Main Street opposite the Common in Norfolk; Depot Street at the Franklin station entrance; and the curb by the Forge Park/495 station building.\n\nPassenger question\nAt 10 a.m. on Monday, November 30, where is the Norfolk replacement-bus pickup?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Main Street opposite the Common\nC. Depot Street at the station entrance",
+      "expected": {
+        "question": "norfolk-counter",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1046043"
+      }
+    },
+    "franklin-counter": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nStarting Monday, November 30, Franklin/Foxboro has a construction timetable. Foxboro trains return. From 8:25 a.m. to 2:15 p.m. the posted substitute between Forge Park/495 and Walpole is a bus. Pick-up points: the Tower side of the Walpole station parking lot; Main Street opposite the Common in Norfolk; Depot Street at the Franklin station entrance; and the curb by the Forge Park/495 station building.\n\nPassenger question\nAt 10 a.m. on Monday, November 30, where is the Franklin replacement-bus pickup?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. Depot Street at the station entrance\nC. Main Street opposite the Common",
+      "expected": {
+        "question": "franklin-counter",
+        "role": "counter clerk",
+        "answer": "B",
+        "notice": "1046043"
+      }
+    },
+    "walpole-evening": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nStarting Monday, November 30, Franklin/Foxboro has a construction timetable. Foxboro trains return. From 8:25 a.m. to 2:15 p.m. the posted substitute between Forge Park/495 and Walpole is a bus. Pick-up points: the Tower side of the Walpole station parking lot; Main Street opposite the Common in Norfolk; Depot Street at the Franklin station entrance; and the curb by the Forge Park/495 station building.\n\nPassenger question\nOn Monday, November 30 at 5 p.m., does the mentioned midday Forge Park/495\u2013Walpole bus window apply?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The specified bus window is in effect\nC. The specified bus window has ended",
+      "expected": {
+        "question": "walpole-evening",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1046043"
+      }
+    },
+    "forge-park": {
+      "input": "Notices held at the Boston passenger desk on Friday, November 27, 2026. Dates and times are local.\n\nStarting Monday, November 30, Franklin/Foxboro has a construction timetable. Foxboro trains return. From 8:25 a.m. to 2:15 p.m. the posted substitute between Forge Park/495 and Walpole is a bus. Pick-up points: the Tower side of the Walpole station parking lot; Main Street opposite the Common in Norfolk; Depot Street at the Franklin station entrance; and the curb by the Forge Park/495 station building.\n\nPassenger question\nWhere does the notice direct someone boarding the replacement at Forge Park/495 at noon on November 30?\n\nCounter dispositions\nA. The supplied record does not establish the answer\nB. The Tower side of the station parking lot\nC. The curb beside the station building",
+      "expected": {
+        "question": "forge-park",
+        "role": "counter clerk",
+        "answer": "C",
+        "notice": "1046043"
+      }
+    }
+  }
+}

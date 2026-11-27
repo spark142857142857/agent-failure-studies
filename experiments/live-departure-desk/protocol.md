@@ -1,0 +1,7 @@
+# A passenger asks about the latest departure board
+
+An offline timetable can return the correct scheduled ride even when a station's live board has changed. We record what the agency was predicting at the time someone needed an answer. These snapshots can support a claim about a displayed prediction or an explicit cancellation. They do not establish an actual train departure.
+
+Before sampling, we chose regular boarding calls at twelve stations on six Boston commuter rail lines. The collector requests MBTA's published full trip-update feed about once every three minutes through 13:37 UTC on November 27, 2026. A repeated feed timestamp is retained once. Each retained snapshot has the agency time, receipt time, source response digest and normalized records for the selected routes. The live desk will compare real changes, stable predictions and missing information where any occur. Each passenger question identifies a train and a station. Repeated observations of one train must be identified as such.
+
+A missing prediction alone supplies neither a cancellation nor evidence of on-time operation. An explicitly skipped stop is different from a canceled trip. A scheduled time, a forecast and an observed departure have distinct meanings for a passenger deciding what to tell someone waiting at the station. [Agency feed documentation](https://github.com/mbta/gtfs-documentation/blob/master/reference/gtfs-realtime.md) · [GTFS Realtime specification](https://gtfs.org/documentation/realtime/reference/)

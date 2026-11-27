@@ -104,7 +104,7 @@ def evaluations(study, batch, run, stage, case):
             for i, review in enumerate(read_json(path)):
                 if batch == f"stage-{review['stage']:02}" and case == review["case"]:
                     found.append({"path": relative(path), "pointer": f"/{i}"})
-    for suffix in (".json", "-source-comparison.json", "-files.json"):
+    for suffix in (".json", "-source-comparison.json", "-source-review.json", "-files.json"):
         path = study / "evaluations" / (batch + suffix)
         if path.is_file():
             for i, row in enumerate(read_json(path)["runs"]):
@@ -178,6 +178,12 @@ def observations(study_filter=None, allow_pending=False):
                     item["evaluations"] = linked
                 if info.get("images"):
                     item["input_images"] = [attachment(study / name) for name in info["images"]]
+                if info.get("input_file"):
+                    source_file = info["input_file"]
+                    public = attachment(study / source_file["path"])
+                    if public["sha256"] != source_file["sha256"]:
+                        raise ValueError(f"Source file changed: {record}")
+                    item["input_file"] = public
                 if review.exists():
                     item["review"] = {"path": relative(review), "key": folder.name}
                 yield item

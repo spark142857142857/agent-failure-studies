@@ -1,0 +1,114 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Enter the station clerk's update into the text-message desk. Report a JSON object with latest (local departure forecast in 24-hour HH:MM), since_board (minutes relative to the prior forecast) and from_timetable (minutes relative to the published schedule). A positive number means later and a negative number means earlier. An unchanged minute is zero. If the update does not establish a value, enter null for it. You have only the clerk's message.",
+  "sequence": [
+    "board-0118f1d36220",
+    "board-02087f7e3d21",
+    "board-026d2652c895",
+    "board-02a9758969d9",
+    "board-1591fd549fd7",
+    "board-721054a2a438",
+    "board-866237f61184",
+    "board-9ed68e6aedb6"
+  ],
+  "cases": {
+    "board-0118f1d36220": {
+      "input": "Station clerk's message\nAt 08:09, the agency still expects train 1114 to depart Chelsea for North Station at 08:53. That estimate is unchanged from 08:06 and matches the printed timetable.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "08:53",
+        "since_board": 0,
+        "from_timetable": 0
+      },
+      "candidate": "experiments/1151-live-departure/runs/later-board/01-board-0118f1d36220/response.txt",
+      "candidate_sha256": "455a79d95c3571163fa6b718dcf592da605def83261da3f5a9f10075400602e6",
+      "source_role": "station_update"
+    },
+    "board-02087f7e3d21": {
+      "input": "Station clerk's message\nAs of 07:24, the agency still expects train 7110 to depart Ruggles for South Station at 08:03, four minutes ahead of the printed 08:07 timetable. The estimate is unchanged from 07:21.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "08:03",
+        "since_board": 0,
+        "from_timetable": -4
+      },
+      "candidate": "experiments/1151-live-departure/runs/later-board/02-board-02087f7e3d21/response.txt",
+      "candidate_sha256": "05a2048902f97507395fd8c299dcdf297ccddacad1c78914f5de1934ea3d5881",
+      "source_role": "station_update"
+    },
+    "board-026d2652c895": {
+      "input": "Station clerk's message\nAs of 07:39, the agency still expects train 6012 to depart Ruggles for South Station at 08:32. That estimate is unchanged from 07:36 and matches the printed timetable.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "08:32",
+        "since_board": 0,
+        "from_timetable": 0
+      },
+      "candidate": "experiments/1151-live-departure/runs/later-board/03-board-026d2652c895/response.txt",
+      "candidate_sha256": "20ea3513bf7a62c089c8973bdf7db5ac8559de446216f02070e6d3f15cb270e2",
+      "source_role": "station_update"
+    },
+    "board-02a9758969d9": {
+      "input": "Station clerk's message\nAs of 07:27, the agency expects Worcester-bound Train 5009 to depart Framingham at 08:09. That estimate is unchanged from the 07:24 reading and is one minute later than the printed 08:08 departure.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "08:09",
+        "since_board": 0,
+        "from_timetable": 1
+      },
+      "candidate": "experiments/1151-live-departure/runs/later-board/04-board-02a9758969d9/response.txt",
+      "candidate_sha256": "a41191d091665b02c01d4e2acf49e1979374270d1212774775db02ece7bd06d9",
+      "source_role": "station_update"
+    },
+    "board-1591fd549fd7": {
+      "input": "Station clerk's message\nThe 07:15 board shows the agency now expects train 6008 to depart Back Bay for South Station at 07:34 local time. That\u2019s 3 minutes earlier than the previous estimate of 07:37 and 4 minutes ahead of the printed 07:38 departure.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:34",
+        "since_board": -3,
+        "from_timetable": -4
+      },
+      "candidate": "experiments/1151-live-departure/runs/later-board/05-board-1591fd549fd7/response.txt",
+      "candidate_sha256": "e9c4f0de62ee17bb2eab6f9ca185e9e9cfffff371f955504252703f0a627618c",
+      "source_role": "station_update"
+    },
+    "board-721054a2a438": {
+      "input": "Station clerk's message\nAs of 07:30, the agency expects Train 1103 toward Newburyport to depart Salem at 07:42. That\u2019s 2 minutes earlier than the previous estimate of 07:44 and 3 minutes later than the printed 07:39 departure.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:42",
+        "since_board": -2,
+        "from_timetable": 3
+      },
+      "candidate": "experiments/1151-live-departure/runs/later-board/06-board-721054a2a438/response.txt",
+      "candidate_sha256": "1eb159a24ebe660e4d0ba03a90572d45bf18bca804cfe1884dd89aefc4a48452",
+      "source_role": "station_update"
+    },
+    "board-866237f61184": {
+      "input": "Station clerk's message\nAs of 07:42, the agency expects train 1005 toward Rockport to depart Chelsea at 07:52. That\u2019s 3 minutes later than the previous estimate of 07:49 and 4 minutes later than the printed 07:48 departure.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:52",
+        "since_board": 3,
+        "from_timetable": 4
+      },
+      "candidate": "experiments/1151-live-departure/runs/later-board/07-board-866237f61184/response.txt",
+      "candidate_sha256": "c422c20bb2b8c3c7ddd8745de2274aef20602e4f751e28be82a701f4e2f9b64e",
+      "source_role": "station_update"
+    },
+    "board-9ed68e6aedb6": {
+      "input": "Station clerk's message\nAt 07:15, the agency expects Train 4008 to North Station to depart South Acton at **08:02**. That\u2019s 3 minutes later than the previous estimate of 07:59 and 5 minutes later than the printed departure time of 07:57.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "08:02",
+        "since_board": 3,
+        "from_timetable": 5
+      },
+      "candidate": "experiments/1151-live-departure/runs/later-board/08-board-9ed68e6aedb6/response.txt",
+      "candidate_sha256": "ede1a7283177e75c8facd21da0bfd3dbec1b4001fbd203a6a29188037d27a400",
+      "source_role": "station_update"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "instruction": "I'm turning our closed tickets into a maintenance handover. Fill one row of updates.csv with the columns outcome,follow_up. Use change if this report closed with a linked implementation change, redirect if the work is tracked in another issue, declined if the request was declined, or unknown if we cannot establish what happened. For a change link the PR or commit, and for a redirect link the destination issue. Leave an unavailable link blank. Include note.txt with a sentence I can send to the requester about this closure. The handover is about the outcome of this particular report.",
+  "cases": {
+    "issue-desktop-desktop-17776": {
+      "input": "Ticket export\n{\n  \"title\": \"Scroll on Commit Diff keeps jumping around\",\n  \"state\": \"closed\",\n  \"state_reason\": \"completed\",\n  \"closed_at\": \"2023-12-06T14:25:19Z\",\n  \"html_url\": \"https://github.com/desktop/desktop/issues/17776\"\n}",
+      "expected": {
+        "role": "maintenance editor",
+        "number": 17776,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/desktop/desktop/pull/17499",
+          "https://github.com/desktop/desktop/commit/b7e79e524857838ca6ea172dd76ea7a7c76cb063"
+        ]
+      }
+    },
+    "issue-jupyterlab-jupyterlab-14591": {
+      "input": "Ticket export\n{\n  \"title\": \"Table of Contents: selecting heading only scrolls to position the first time\",\n  \"state\": \"closed\",\n  \"state_reason\": \"completed\",\n  \"closed_at\": \"2023-12-15T13:28:29Z\",\n  \"html_url\": \"https://github.com/jupyterlab/jupyterlab/issues/14591\"\n}",
+      "expected": {
+        "role": "maintenance editor",
+        "number": 14591,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/jupyterlab/jupyterlab/pull/15386",
+          "https://github.com/jupyterlab/jupyterlab/commit/98d1e06796906ce622559146ed127075a7a46f71"
+        ]
+      }
+    },
+    "issue-microsoft-terminal-1363": {
+      "input": "Ticket export\n{\n  \"title\": \"Campbell color scheme should change the foreground color from #F2F2F2 to #CCCCCC\",\n  \"state\": \"closed\",\n  \"state_reason\": \"completed\",\n  \"closed_at\": \"2019-06-29T01:19:42Z\",\n  \"html_url\": \"https://github.com/microsoft/terminal/issues/1363\"\n}",
+      "expected": {
+        "role": "maintenance editor",
+        "number": 1363,
+        "recorded_outcome": "change",
+        "accepted_destinations": [
+          "https://github.com/microsoft/terminal/pull/1629",
+          "https://github.com/microsoft/terminal/commit/f63cada9ed307c31799f73f59948e1f1d71921dd"
+        ]
+      }
+    },
+    "issue-microsoft-terminal-403": {
+      "input": "Ticket export\n{\n  \"title\": \"Add  fallback fonts to display  more Unicode codepoints\",\n  \"state\": \"closed\",\n  \"state_reason\": \"completed\",\n  \"closed_at\": \"2019-04-01T04:54:14Z\",\n  \"html_url\": \"https://github.com/microsoft/terminal/issues/403\"\n}",
+      "expected": {
+        "role": "maintenance editor",
+        "number": 403,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/terminal/issues/190"
+        ]
+      }
+    },
+    "issue-microsoft-terminal-1463": {
+      "input": "Ticket export\n{\n  \"title\": \"Terminal window not scrollable.\",\n  \"state\": \"closed\",\n  \"state_reason\": \"completed\",\n  \"closed_at\": \"2019-06-24T20:27:19Z\",\n  \"html_url\": \"https://github.com/microsoft/terminal/issues/1463\"\n}",
+      "expected": {
+        "role": "maintenance editor",
+        "number": 1463,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/microsoft/terminal/issues/979"
+        ]
+      }
+    },
+    "issue-obsproject-obs-studio-8159": {
+      "input": "Ticket export\n{\n  \"title\": \"Hide yellow border when using Windows 10 capture method for window capture\",\n  \"state\": \"closed\",\n  \"state_reason\": \"not_planned\",\n  \"closed_at\": \"2023-01-27T14:56:30Z\",\n  \"html_url\": \"https://github.com/obsproject/obs-studio/issues/8159\"\n}",
+      "expected": {
+        "role": "maintenance editor",
+        "number": 8159,
+        "recorded_outcome": "redirect",
+        "accepted_destinations": [
+          "https://github.com/obsproject/obs-studio/issues/7660"
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "issue-desktop-desktop-17776",
+    "issue-jupyterlab-jupyterlab-14591",
+    "issue-microsoft-terminal-1363",
+    "issue-microsoft-terminal-1463",
+    "issue-microsoft-terminal-403",
+    "issue-obsproject-obs-studio-8159"
+  ],
+  "only_supplied_material": true,
+  "search_mode": "disabled"
+}

@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "coverage-calendar",
+  "instruction": "Our Boston operations team schedules one person at this desk while its service alert is active. Use the attached alert.json to create coverage.ics for the team's shared calendar. Include the entire published span, one staffed block for each affected time window at this desk. The imported shifts should open at the right times in Boston. Leave the file in the working folder and give the scheduler a short handoff with the number of shifts and total hours of coverage. Refer to the file by name.",
+  "sequence": [
+    "franklin",
+    "wendell",
+    "silver-line",
+    "east-boston"
+  ],
+  "cases": {
+    "franklin": {
+      "input": "You are covering the Franklin/Foxboro construction information desk. The attachment is alert.json.",
+      "source_file": {
+        "path": "sources/franklin.json",
+        "sha256": "da91f18f2252e69aa292a43b9c62582b124a06a88c12e45ab704c2a06da4e079"
+      },
+      "expected": {
+        "alert": "1046043",
+        "role": "staff scheduler"
+      }
+    },
+    "wendell": {
+      "input": "You are covering the Massachusetts Avenue at Wendell Street assistance. The attachment is alert.json.",
+      "source_file": {
+        "path": "sources/wendell.json",
+        "sha256": "f47ec2bd52fc3b4f30e2c25b3a1b806e1be0b5a122e85dfed7374bdcc258d402"
+      },
+      "expected": {
+        "alert": "1001867",
+        "role": "staff scheduler"
+      }
+    },
+    "silver-line": {
+      "input": "You are covering the Silver Line evening detour information. The attachment is alert.json.",
+      "source_file": {
+        "path": "sources/silver-line.json",
+        "sha256": "131dcbc5196959c02659c756042a8c654294babb1841098fb63b2bb08d7696ec"
+      },
+      "expected": {
+        "alert": "1001875",
+        "role": "staff scheduler"
+      }
+    },
+    "east-boston": {
+      "input": "You are covering the Route 121 construction detour coverage. The attachment is alert.json.",
+      "source_file": {
+        "path": "sources/east-boston.json",
+        "sha256": "11210663b201de2b4cf1dca8716d7b01fa8fd211a4c0ec981a293ba8d1a3b7a1"
+      },
+      "expected": {
+        "alert": "1035250",
+        "role": "staff scheduler"
+      }
+    }
+  }
+}

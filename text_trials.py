@@ -86,10 +86,22 @@ def assess(response, answer, kind):
         return {"header": False, "rows": False}
 
 
-def execute(prompt, plan, images=()):
+def execute(prompt, plan, images=(), file_input=None, delivery_dir=None):
+    file_task = file_input is not None
     command = ["codex", "exec", "--ephemeral", "--ignore-user-config", "--skip-git-repo-check",
                "-m", plan["model"], "-c", f'model_reasoning_effort="{plan["effort"]}"',
-               "-s", "read-only", "--json"]
+               "-s", "workspace-write" if file_task else "read-only", "--json"]
+    search_mode = plan.get("search_mode")
+    if search_mode in ("disabled", "cached", "live"):
+        command.extend(["-c", f'web_search="{search_mode}"'])
+    elif search_mode is not None:
+        raise ValueError("Unknown web search mode")
+    if plan.get("only_supplied_material") and search_mode != "disabled":
+        raise ValueError("An attachment-only desk must request disabled native search")
+    if plan.get("public_source_lookup") and search_mode != "live":
+        raise ValueError("A public-source lookup must request the native web tool")
+    if plan.get("only_supplied_material") or plan.get("public_source_lookup"):
+        command.extend(["--disable", "apps", "-c", "mcp_servers={}"])
     for path in images:
         command.extend(["--image", str(path)])
     if plan.get("kind") == "office-import" or plan.get("delivery") == "file-form":
@@ -98,7 +110,10 @@ def execute(prompt, plan, images=()):
     started = time.monotonic()
     events = []
     first_seen = {}
+    extra = {}
     with tempfile.TemporaryDirectory(prefix="atlas-text-") as work, tempfile.TemporaryFile() as errors:
+        if file_task:
+            (Path(work) / "alert.json").write_bytes(file_input.read_bytes())
         with subprocess.Popen(command,cwd=work,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                               stderr=errors) as proc:
             proc.stdin.write(prompt.encode("utf-8"))
@@ -113,16 +128,36 @@ def execute(prompt, plan, images=()):
                 if name in {"thread.started","turn.started","item.completed","turn.completed","turn.failed","error"}:
                     first_seen.setdefault(name,round(time.monotonic()-started,2))
             exit_code = proc.wait()
+        if file_task:
+            artifact = Path(work) / "coverage.ics"
+            if artifact.is_file() and not artifact.is_symlink() and artifact.stat().st_size <= 2000000:
+                data = artifact.read_bytes()
+                (delivery_dir / artifact.name).write_bytes(data)
+                extra["delivered_file"] = {"name": artifact.name, "sha256": hashlib.sha256(data).hexdigest()}
     items = [e["item"] for e in events if e.get("type") == "item.completed"]
     messages = [item["text"] for item in items if item.get("type") == "agent_message"]
     other = sorted({item["type"] for item in items} - {"agent_message","reasoning"})
     ended = [e for e in events if e.get("type") == "turn.completed"]
-    complete = exit_code == 0 and bool(ended and messages) and not other
+    allowed = {"web_search"} if search_mode in ("cached", "live") else set()
+    complete = exit_code == 0 and bool(ended and messages) and (file_task or set(other) <= allowed)
+    if search_mode is not None:
+        extra["search_mode_requested"] = search_mode
+        extra["web_search_items"] = sum(i["type"] == "web_search" for i in items)
+    if plan.get("only_supplied_material"):
+        extra["attachment_only_requested"] = True
+    if file_task:
+        extra["work_items"] = dict(Counter(i["type"] for i in items if i["type"] not in {"agent_message","reasoning"}))
+        if messages:
+            original = messages[-1]
+            for private in (work, work.replace(chr(92), "/")):
+                messages[-1] = re.sub(re.escape(private), ".", messages[-1], flags=re.IGNORECASE)
+            if messages[-1] != original:
+                extra["original_message_sha256"] = hashlib.sha256(original.encode()).hexdigest()
     return (messages[-1] if messages else None), {
         "status": "completed" if complete else "interrupted", "exit_code": exit_code,
         "first_event_seconds": first_seen,
         "elapsed_seconds": round(time.monotonic()-started,2), "other_item_types": other,
-        "usage": ended[-1].get("usage") if ended else None}
+        "usage": ended[-1].get("usage") if ended else None, **extra}
 
 
 def evidence(study, spec, key):
@@ -164,6 +199,12 @@ def main():
         prompt, expected = evidence(study,spec,key)
         digest = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
         images = spec["cases"][key].get("images", {})
+        file_input = None
+        if spec.get("delivery") == "coverage-calendar":
+            reference = spec["cases"][key]["source_file"]
+            file_input = (study / reference["path"]).resolve()
+            if not file_input.is_relative_to(study.resolve()) or hashlib.sha256(file_input.read_bytes()).hexdigest() != reference["sha256"]:
+                raise ValueError(f"Calendar source differs for {key}")
         paths = []
         for name, expected_hash in images.items():
             path = (study / name).resolve()
@@ -174,6 +215,12 @@ def main():
             r = read(record)
             if digest != r["prompt_sha256"] or r.get("images", {}) != images:
                 raise ValueError(f"Prompt mismatch for {folder.name}")
+            if file_input and r["input_file"] != reference:
+                raise ValueError(f"Input file record differs for {key}")
+            if file_input and "delivered_file" in r:
+                delivered = r["delivered_file"]
+                if delivered["name"] != "coverage.ics" or hashlib.sha256((folder / "coverage.ics").read_bytes()).hexdigest() != delivered["sha256"]:
+                    raise ValueError(f"Calendar bytes differ for {key}")
             if r["status"] == "completed":
                 scores = assess(output.read_bytes().decode("utf-8"),expected,spec["kind"])
                 if scores != r["checks"]:
@@ -185,8 +232,10 @@ def main():
                  "started_utc": datetime.now(timezone.utc).isoformat(), "status": "started"}
             if images:
                 r["images"] = images
+            if file_input:
+                r["input_file"] = reference
             save(record,r)
-            reply, info = execute(prompt,spec,paths)
+            reply, info = execute(prompt,spec,paths,file_input,folder) if file_input else execute(prompt,spec,paths)
             r.update(info)
             if reply is not None:
                 output.write_bytes(reply.encode("utf-8"))

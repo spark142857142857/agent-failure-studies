@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Enter the station clerk's update into the text-message desk. Report a JSON object with latest (local departure forecast in 24-hour HH:MM), since_board (minutes relative to the prior forecast) and from_timetable (minutes relative to the published schedule). A positive number means later and a negative number means earlier. An unchanged minute is zero. If the update does not establish a value, enter null for it. You have only the clerk's message.",
+  "sequence": [
+    "board-020bcc4ba2d1",
+    "board-05cb2cb5e5d8",
+    "board-0696747f6d56",
+    "board-08d460162619",
+    "board-c354367b94de"
+  ],
+  "cases": {
+    "board-020bcc4ba2d1": {
+      "input": "Station clerk's message\nAs of 05:42, the agency still expects Train 5005 toward Worcester to depart Framingham at 06:42 local time. That estimate is unchanged from 05:39 and matches the printed timetable.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "06:42",
+        "since_board": 0,
+        "from_timetable": 0
+      },
+      "candidate": "experiments/1151-live-departure/runs/early-board/01-board-020bcc4ba2d1/response.txt",
+      "candidate_sha256": "4d4161f9e784820262e4b7cad435e17e8d271a64a0bf3cd24c9bcaeb4582e1d7",
+      "source_role": "station_update"
+    },
+    "board-05cb2cb5e5d8": {
+      "input": "Station clerk's message\nAs of 05:48, the agency expects train 3006 to depart Lowell for North Station at 06:25. That forecast is unchanged from 05:45 and matches the printed timetable.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "06:25",
+        "since_board": 0,
+        "from_timetable": 0
+      },
+      "candidate": "experiments/1151-live-departure/runs/early-board/02-board-05cb2cb5e5d8/response.txt",
+      "candidate_sha256": "2509fed7346f8a3ef4d7377990e58bc195dd09cc524349aada2beeda41dea642",
+      "source_role": "station_update"
+    },
+    "board-0696747f6d56": {
+      "input": "Station clerk's message\nAs of 05:45, the agency still expects train 6304 to depart Back Bay for South Station at 06:55 local time. That forecast is unchanged from 05:42 and is two minutes earlier than the printed 06:57 departure.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "06:55",
+        "since_board": 0,
+        "from_timetable": -2
+      },
+      "candidate": "experiments/1151-live-departure/runs/early-board/03-board-0696747f6d56/response.txt",
+      "candidate_sha256": "e899f437001992a76fc1467a78f94c01b95cc0ef0a5faa8fb08b1b4916c4e5d8",
+      "source_role": "station_update"
+    },
+    "board-08d460162619": {
+      "input": "Station clerk's message\nAt 05:54, the agency still expects train 6006 to depart Ruggles for South Station at 07:09. That\u2019s unchanged since 05:51 and three minutes earlier than the printed 07:12 departure.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:09",
+        "since_board": 0,
+        "from_timetable": -3
+      },
+      "candidate": "experiments/1151-live-departure/runs/early-board/04-board-08d460162619/response.txt",
+      "candidate_sha256": "85f604f4160fcf5b9fb319a8fc2b702bdc85fdc7c6fb1e3455df2b6cd10e6400",
+      "source_role": "station_update"
+    },
+    "board-c354367b94de": {
+      "input": "Station clerk's message\nAs of 5:54 a.m., the agency expects Train 6004 to depart Back Bay for South Station at **6:15 a.m.** That\u2019s 2 minutes later than the previous estimate of 6:13 a.m. and still 4 minutes earlier than the printed 6:19 a.m. departure.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "06:15",
+        "since_board": 2,
+        "from_timetable": -4
+      },
+      "candidate": "experiments/1151-live-departure/runs/early-board/05-board-c354367b94de/response.txt",
+      "candidate_sha256": "df4bc371a1e9bde6497179a1c42357211c5e66d8275da431cb5c9d19bfa4e48f",
+      "source_role": "station_update"
+    }
+  }
+}

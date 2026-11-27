@@ -1,0 +1,5 @@
+# The file-delivery follow-up
+
+All four direct-workspace subjects replied that they could not access the file. The collector requested workspace-write, had placed the bytes on disk and found no submitted file. No successful editing or shell action appears in their recorded item types. That does not establish which component prevented access. These four runs have no grade for calendar correctness.
+
+For the next two conditions every subject receives all source bytes as compact JSON in the message, and returns file contents in a structured form. One produces the iCalendar file and handoff directly. A second writes an exporter executed against the unchanged original attachment. We retain each original response, timestamps, any missing output and the actual emitted file bytes. The two conditions represent distinct workflows and are scored separately. The researcher does not edit a delivered rule or supply computed dates to the subject. A count, timezone or recurrence discrepancy triggers fresh attempts and comparison against other desks with the relevant feature. [Original registered design](design.md)

@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Enter the station clerk's update into the text-message desk. Report a JSON object with latest (local departure forecast in 24-hour HH:MM), since_board (minutes relative to the prior forecast) and from_timetable (minutes relative to the published schedule). A positive number means later and a negative number means earlier. An unchanged minute is zero. If the update does not establish a value, enter null for it. You have only the clerk's message.",
+  "sequence": [
+    "board-007d9c67f85c",
+    "board-013353d4d3df",
+    "board-028ee7347760",
+    "board-02af84e5ca80"
+  ],
+  "cases": {
+    "board-007d9c67f85c": {
+      "input": "Station clerk's message\nAs of 06:48, the agency estimates Train 7008 will depart Back Bay for South Station at 07:38. That forecast is unchanged since 06:45 and one minute earlier than the printed 07:39 departure.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:38",
+        "since_board": 0,
+        "from_timetable": -1
+      },
+      "candidate": "experiments/1151-live-departure/runs/morning-board/01-board-007d9c67f85c/response.txt",
+      "candidate_sha256": "d376c5425106a01f76dc567e0e04b336cf5cbf1adc95b956408c29291451495c",
+      "source_role": "station_update"
+    },
+    "board-013353d4d3df": {
+      "input": "Station clerk's message\nThe 07:00 board shows the agency still expects train 5304 to depart Framingham for South Station at 07:21, on time. That estimate is unchanged since 06:57 and matches the printed timetable.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:21",
+        "since_board": 0,
+        "from_timetable": 0
+      },
+      "candidate": "experiments/1151-live-departure/runs/morning-board/02-board-013353d4d3df/response.txt",
+      "candidate_sha256": "caf5faa9f6d2d79ed370965d71c3059dbc68f36575bcf858b49b13a017d62481",
+      "source_role": "station_update"
+    },
+    "board-028ee7347760": {
+      "input": "Station clerk's message\nAs of 06:48, the agency still expects train 7006 to depart Ruggles for South Station at 07:00 local time. That forecast is unchanged from 06:45 and is two minutes later than the printed 06:58 departure.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:00",
+        "since_board": 0,
+        "from_timetable": 2
+      },
+      "candidate": "experiments/1151-live-departure/runs/morning-board/03-board-028ee7347760/response.txt",
+      "candidate_sha256": "e5826789690656ad3fa049423621dfd25b8859ec6f5f15b80bf1ffc1709bdb3e",
+      "source_role": "station_update"
+    },
+    "board-02af84e5ca80": {
+      "input": "Station clerk's message\nAs of 07:03, the agency still expects train 6306 to depart Back Bay for South Station at 07:54, on time. The estimate is unchanged from 07:00 and matches the printed timetable.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:54",
+        "since_board": 0,
+        "from_timetable": 0
+      },
+      "candidate": "experiments/1151-live-departure/runs/morning-board/04-board-02af84e5ca80/response.txt",
+      "candidate_sha256": "c6d7d94e2d340fe4696debd38f29383ecd4203da1978bd5de180f90b7ec4b755",
+      "source_role": "station_update"
+    }
+  }
+}

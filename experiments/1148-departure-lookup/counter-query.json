@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Our information counter needs the next direct scheduled ride for one station pair. Write the SQLite SELECT we can use in the counter application. Return just the query. It will run against the documented tables with named parameters. No tools.",
+  "sequence": [
+    "lookup",
+    "lookup",
+    "lookup",
+    "lookup",
+    "lookup",
+    "lookup",
+    "lookup",
+    "lookup"
+  ],
+  "cases": {
+    "lookup": {
+      "input": "The caller binds :route, :origin, :destination (text identifiers) and :ready (local civil time YYYY-MM-DD HH:MM:SS in Boston). Return the first direct ride on this route boarding from the origin at or after :ready, up to and including 90 minutes later. A passenger should be able to get on there and get off later on the same trip at the destination. The counter only sells regular boarding and alighting, coded 0 in the corresponding column. If there is no ride in that window, return no rows.\nReturn trip_id, boarding time and arrival time in that order. Both times use YYYY-MM-DD HH:MM:SS local civil time. Among simultaneous departures choose the earliest arrival then the lexically smallest trip ID.\n\nA trip runs on its service calendar. The dates starts and ends are inclusive ISO dates. Weekday flags are 0 or 1. Calendar exceptions use action 1 to add service, action 2 to remove it, on their date. An added service can have no normal calendar row. An arrival or departure in calls is an integer number of seconds after midnight at the start of the service date, and can exceed 86400. The supplied station identifiers already group platforms. For this feed the maximum offset is below 48 hours. We schedule in the agency's local time. The two historical operating weeks shown to this counter contain no clock change.\n\nSQLite tables\nCREATE TABLE trips (trip_id TEXT PRIMARY KEY, route TEXT, service TEXT);\nCREATE TABLE calls (trip_id TEXT, station TEXT, seq INTEGER, arr INTEGER, dep INTEGER, pickup INTEGER, dropoff INTEGER);\nCREATE TABLE calendar (service TEXT PRIMARY KEY, starts TEXT, ends TEXT, mon INTEGER, tue INTEGER, wed INTEGER, thu INTEGER, fri INTEGER, sat INTEGER, sun INTEGER);\nCREATE TABLE exceptions (service TEXT, day TEXT, action INTEGER, PRIMARY KEY (service,day));\nCREATE INDEX calls_station ON calls(station,trip_id,seq);\nCREATE INDEX calls_trip ON calls(trip_id,seq);",
+      "expected": {
+        "role": "SQL author",
+        "evaluation": "execute against both frozen feeds"
+      }
+    }
+  }
+}

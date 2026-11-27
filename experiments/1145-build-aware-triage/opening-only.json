@@ -1,0 +1,54 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "You are triaging the incoming support ticket. The search panel found one earlier issue. Write DUPLICATE if this can be closed into the earlier ticket, KEEP if the new report should stay open for separate investigation, or ASK if one specific fact is needed before deciding. Give the action on line one, then the practical reason or question. Use the supplied evidence only.",
+  "sequence": [
+    "issue-113330",
+    "issue-170880",
+    "issue-54723",
+    "issue-179861",
+    "issue-179861",
+    "issue-54723",
+    "issue-170880",
+    "issue-113330",
+    "issue-54723",
+    "issue-170880",
+    "issue-113330",
+    "issue-179861"
+  ],
+  "cases": {
+    "issue-54723": {
+      "input": "New report\nWith the new menu bar, rapidly Alt-clicking a second caret and releasing Alt within a second focuses the menu and clears the cursors.\n\nEarlier issue\nWith the experimental title bar on, holding Alt, clicking multiple positions and releasing Alt focuses the menu and clears the selections.",
+      "expected": {
+        "role": "triage",
+        "earlier_fix_in_build": true,
+        "historical_destination": 54065
+      }
+    },
+    "issue-170880": {
+      "input": "New report\nIn Insiders, a multi-select Quick Pick still toggles a choice when its checkbox is clicked. Clicking elsewhere on the row has no effect. In Stable either click works. The reporter mentions a similar earlier click problem.\n\nEarlier issue\nMouse clicks stopped activating results in Quick Open in a recent Insiders build.",
+      "expected": {
+        "role": "triage",
+        "earlier_fix_in_build": true,
+        "historical_destination": 170559
+      }
+    },
+    "issue-113330": {
+      "input": "New report\nOn a Mac, hovering over an unused variable and then right-clicking cannot open the normal context menu for the variable because the diagnostic popup intercepts the click.\n\nEarlier issue\nOn a Mac with 1.52, clicking an unused JavaScript variable to rename it is obstructed by the diagnostic popup. It also happens without extensions.",
+      "expected": {
+        "role": "triage",
+        "earlier_fix_in_build": false,
+        "historical_destination": 112391
+      }
+    },
+    "issue-179861": {
+      "input": "New report\nOn macOS in 1.77.3, hovering over the Activity Bar icon added by a third-party extension has no visible effect.\n\nEarlier issue\nHovering over icons supplied by extensions in the Activity Bar fails to highlight those icons.",
+      "expected": {
+        "role": "triage",
+        "earlier_fix_in_build": false,
+        "historical_destination": 178536
+      }
+    }
+  }
+}

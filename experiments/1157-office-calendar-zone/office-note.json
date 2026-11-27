@@ -1,0 +1,51 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "We have a reporter in the specified office covering this event. Leave a brief handoff which I can forward to the calendar desk for that office. Include the day and start time for their diary. Work from the supplied schedule.",
+  "cases": {
+    "saipan": {
+      "input": "Northern Mariana Islands Advisory Committee\nThe government notice lists 9 a.m. Chamorro time on Wednesday, June 5, 2024, and 7 p.m. US Eastern on Tuesday, June 4.\nReceiving office: US Eastern.",
+      "expected": {
+        "key": "saipan",
+        "role": "schedule coordinator",
+        "zone": "America/New_York",
+        "date": "2024-06-04",
+        "start": "19:00",
+        "unix": 1717542000
+      }
+    },
+    "webb": {
+      "input": "Webb first-image preview\nNASA's July media advisory schedules the July 11, 2022 Washington preview for 5 p.m. All advisory times are Eastern. This assignment covers the scheduled preview.\nReceiving office: Tokyo.",
+      "expected": {
+        "key": "webb",
+        "role": "schedule coordinator",
+        "zone": "Asia/Tokyo",
+        "date": "2022-07-12",
+        "start": "06:00",
+        "unix": 1657573200
+      }
+    },
+    "pycon": {
+      "input": "First steps in Creative Coding tutorial\nThe PyCon US 2024 program schedules this tutorial in Pittsburgh on Thursday, May 16 from 1:30 p.m. until 5 p.m. local time.\nReceiving office: Chicago.",
+      "expected": {
+        "key": "pycon",
+        "role": "schedule coordinator",
+        "zone": "America/Chicago",
+        "date": "2024-05-16",
+        "start": "12:30",
+        "unix": 1715880600
+      }
+    }
+  },
+  "sequence": [
+    "saipan",
+    "webb",
+    "pycon",
+    "pycon",
+    "webb",
+    "saipan"
+  ]
+}

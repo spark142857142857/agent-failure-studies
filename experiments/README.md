@@ -2,7 +2,7 @@
 
 English · [한국어](README.ko.md) · [Project overview](../README.md)
 
-**1,142 numbered studies.** [Fieldwork results and replications](../reports/fieldwork.md) · [Previous 36 office jobs](../reports/everyday-work.md)
+**1,159 numbered studies.** [Ticket, bulletin and calendar findings](../reports/desk-investigation.md) · [Earlier fieldwork](../reports/fieldwork.md)
 
 This page indexes the original studies 1–200 by area. The extension catalog links each new task to its request, reply and verdict. [Browse tasks 201–1000](../reports/1000-tasks.md)
 

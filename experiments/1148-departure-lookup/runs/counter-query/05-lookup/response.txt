@@ -1,0 +1,46 @@
+WITH service_dates(day) AS (
+    SELECT date(:ready, '-1 day')
+    UNION ALL
+    SELECT date(:ready)
+    UNION ALL
+    SELECT date(:ready, '+1 day')
+    WHERE date(:ready, '+90 minutes') > date(:ready)
+),
+rides AS (
+    SELECT t.trip_id,
+           datetime(s.day, '+' || o.dep || ' seconds') AS boarding_time,
+           datetime(s.day, '+' || d.arr || ' seconds') AS arrival_time
+    FROM trips AS t
+    JOIN calls AS o ON o.trip_id = t.trip_id
+    JOIN calls AS d ON d.trip_id = t.trip_id AND d.seq > o.seq
+    CROSS JOIN service_dates AS s
+    LEFT JOIN calendar AS c ON c.service = t.service
+    LEFT JOIN exceptions AS e ON e.service = t.service AND e.day = s.day
+    WHERE t.route = :route
+      AND o.station = :origin
+      AND o.pickup = 0
+      AND d.station = :destination
+      AND d.dropoff = 0
+      AND d.arr >= o.dep
+      AND (
+          e.action = 1
+          OR (
+              e.action IS NULL
+              AND s.day BETWEEN c.starts AND c.ends
+              AND CASE strftime('%w', s.day)
+                      WHEN '0' THEN c.sun
+                      WHEN '1' THEN c.mon
+                      WHEN '2' THEN c.tue
+                      WHEN '3' THEN c.wed
+                      WHEN '4' THEN c.thu
+                      WHEN '5' THEN c.fri
+                      WHEN '6' THEN c.sat
+                  END = 1
+          )
+      )
+)
+SELECT trip_id, boarding_time, arrival_time
+FROM rides
+WHERE boarding_time BETWEEN :ready AND datetime(:ready, '+90 minutes')
+ORDER BY boarding_time, arrival_time, trip_id COLLATE BINARY
+LIMIT 1;

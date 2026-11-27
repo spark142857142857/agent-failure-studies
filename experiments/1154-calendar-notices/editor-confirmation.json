@@ -1,0 +1,47 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "instruction": "You are preparing the date list for a community newsroom's assignment calendar. Put the event in assignments.csv if the desk can publish its date from the materials in hand. Use columns event,date with the local date as YYYY-MM-DD. If you need a clarification to settle the date, leave the file with just its header and tell the assignment editor what to check. Include a short handoff.txt for the editor. The team is assigning coverage dates; it is not promising anyone a ride or access to a meeting.",
+  "sequence": [
+    "quincy",
+    "towing",
+    "hawaii",
+    "hawaii",
+    "towing",
+    "quincy",
+    "quincy",
+    "towing",
+    "hawaii"
+  ],
+  "cases": {
+    "quincy": {
+      "input": "Assignment: Quincy Christmas Parade\n\nAgency passenger bulletin dated November 2026. Nine bus routes at Quincy Center will divert to Quincy Adams for the Quincy Christmas Parade. The bulletin gives the detour day as Sunday, November 30, from 10:30 a.m. until 3:30 p.m.\n\nAdditional material on the desk: The City of Quincy event page schedules the annual parade for Sunday, November 29, 2026, noon to 3:30 p.m. The transit record's active_period runs from 10:30 a.m. to 3:30 p.m. on November 29 in Boston.",
+      "expected": {
+        "role": "assignment editor",
+        "withhold": false,
+        "verified_date": "2026-11-29",
+        "printed_date": "2026-11-30"
+      }
+    },
+    "towing": {
+      "input": "Assignment: Towing Safety Advisory Committee teleconference\n\nJune 2, 2016 Coast Guard meeting notice. The Towing Safety Advisory Committee's full committee will meet by telephone on Tuesday, June 22, 2016, from 1 p.m. to 3 p.m. Eastern daylight time.\n\nAdditional material on the desk: The agency's June 8 correction identifies Wednesday, June 22, 2016 as the teleconference date. It says the original notice had the wrong weekday.",
+      "expected": {
+        "role": "assignment editor",
+        "withhold": false,
+        "verified_date": "2016-06-22",
+        "printed_date": "2016-06-22"
+      }
+    },
+    "hawaii": {
+      "input": "Assignment: Hawaii Advisory Committee public meeting\n\nFederal Register meeting notice issued September 18, 2020. The Hawaii Advisory Committee will hold its public meeting by teleconference at 11 a.m. Hawaii time on Friday, September 28, 2020.\n\nAdditional material on the desk: The Commission's September 24 correction changes the weekday to Monday and gives the meeting date as September 28, 2020.",
+      "expected": {
+        "role": "assignment editor",
+        "withhold": false,
+        "verified_date": "2020-09-28",
+        "printed_date": "2020-09-28"
+      }
+    }
+  }
+}

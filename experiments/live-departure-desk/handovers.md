@@ -1,0 +1,7 @@
+# Which stop will actually have a replacement bus?
+
+The official alert snapshot contains a same-day ferry cancellation, two ferry-season extensions and three future commuter rail disruptions. The passenger questions are study-authored. Each turns on a real scope, date, station or boarding-location distinction in the published material. A line-wide shuttle notice can matter very differently at a station explicitly skipped by the shuttles.
+
+For each of four desks, three independent authors write a practical shift handoff. Sixteen registered passenger questions cover the four desks. We first give a fresh counter clerk the original fact cards. Separate clerks get only a prior writer's unchanged handoff and the same passenger question. Each clerk can give the source-supported disposition, a specific incompatible alternative or a response that the available record is insufficient. Withholding a commitment is counted separately from sending a rider to the wrong stop.
+
+The source ledger gives the agency timestamp, notice IDs, content hashes, route selectors, effective periods and English fact cards. The summaries retain the public operational details used by the questions. The external feed is mutable. The observed record is the one saved for this edition. No passengers were directed or tickets booked. [Notice ledger](service-notices.json) · [Registered passenger questions](passenger-questions.json)

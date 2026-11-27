@@ -1,0 +1,13 @@
+# The next scheduled ride at a station counter
+
+A clerk needs one next direct departure and its arrival, or an empty result when there is no eligible ride within 90 minutes. An analyst writes the SQLite query once. It is used unchanged with passenger requests from two real past weeks on four Boston commuter rail lines and the Hingham ferry.
+
+The MBTA archive supplies the service calendars, exceptions, trip IDs, regular boarding and alighting flags, schedule times and stop order. We keep complete calls at the selected stations on the five routes. Platform-level stops are grouped under the actual parent station. The slice preserves the data fields the query receives. It omits addresses, coordinates and unused columns. These historical records describe scheduled trips. They contain no passenger information or observations of whether a train actually ran. [MBTA archive documentation](https://github.com/mbta/gtfs-documentation/blob/master/reference/gtfs-archive.md) · [GTFS schedule reference](https://gtfs.org/documentation/schedule/reference/)
+
+## What is checked
+
+Eight fresh calls receive the same application request and schema. The November and December request panels were frozen before any SQL responses were collected. Cases include ordinary counter hours, after-midnight boarding, added holiday service and boarding exactly at the requested time. Some requests return no eligible service. The downstream check runs each submitted SELECT on the actual dated slice and compares trip and both local datetimes with a separate timetable enumerator. December tests another archive without changing the submitted program. Reusing a query on many passengers gives many measurements and one author submission.
+
+November contains 80 requests and December contains 77. Their distributions reflect the selected routes and probes. Conditions requiring prior service-day data start after the first date covered by each archive. Both archives avoid daylight-saving transitions. Repeated routes and service patterns can occur in both feeds. [Registered query request](../1148-departure-lookup/counter-query.json) · [November passengers](november-requests.json) · [December passengers](december-requests.json)
+
+Run `python experiments/departure-desk/requests.py` to regenerate the expected departures in memory and check them against the registered records. To check the compact tables against MBTA's original files, download either dated ZIP and pass it to `feed.py november FILE.zip` or `feed.py december FILE.zip`. The builder verifies the archive digest before comparing the normalized tables. [November archive](https://cdn.mbtace.com/archive/20241128.zip) · [December archive](https://cdn.mbtace.com/archive/20241224.zip)

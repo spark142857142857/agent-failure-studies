@@ -154,6 +154,7 @@ def main():
     run(ROOT/"experiments/remaining-cases/verify.py")
     run(ROOT/"experiments/extension/catalog.py")
     run(ROOT/"experiments/everyday-work/prepare.py")
+    run(ROOT/"experiments/verify_desks.py")
     for action in ("controls","verify"):
         run(ROOT/"experiments/everyday-work/panel.py",action)
     for script,script_args in (("field_counts.py",()),("recipient_review.py",("verify",)),
@@ -168,6 +169,7 @@ def main():
         run(examples)
     run("verify_reviews.py")
     run("evidence_index.py", "--check")
+    run(ROOT/"experiments/desk_counts.py")
     run("inspect_turn.py", "--audit")
     verify_links()
     verify_model_settings()
