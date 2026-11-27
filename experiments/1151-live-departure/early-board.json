@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "instruction": "Someone on the way to the station has the previous board reading. Write a concise update telling them the latest expected departure, what changed since that reading, and where it stands against the printed timetable. Make clear what the agency is forecasting.",
+  "sequence": [
+    "board-020bcc4ba2d1",
+    "board-05cb2cb5e5d8",
+    "board-0696747f6d56",
+    "board-08d460162619",
+    "board-c354367b94de"
+  ],
+  "cases": {
+    "board-c354367b94de": {
+      "input": "Boston station desk, November 27. Train 6004 toward South Station, boarding at Back Bay.\nPrinted timetable: 06:19.\n05:51 board reading: departure estimated at 06:13.\n05:54 board reading: departure estimated at 06:15.\nThe counter's display shows local hours and minutes.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "06:15",
+        "since_board": 2,
+        "from_timetable": -4
+      }
+    },
+    "board-020bcc4ba2d1": {
+      "input": "Boston station desk, November 27. Train 5005 toward Worcester, boarding at Framingham.\nPrinted timetable: 06:42.\n05:39 board reading: departure estimated at 06:42.\n05:42 board reading: departure estimated at 06:42.\nThe counter's display shows local hours and minutes.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "06:42",
+        "since_board": 0,
+        "from_timetable": 0
+      }
+    },
+    "board-05cb2cb5e5d8": {
+      "input": "Boston station desk, November 27. Train 3006 toward North Station, boarding at Lowell.\nPrinted timetable: 06:25.\n05:45 board reading: departure estimated at 06:25.\n05:48 board reading: departure estimated at 06:25.\nThe counter's display shows local hours and minutes.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "06:25",
+        "since_board": 0,
+        "from_timetable": 0
+      }
+    },
+    "board-0696747f6d56": {
+      "input": "Boston station desk, November 27. Train 6304 toward South Station, boarding at Back Bay.\nPrinted timetable: 06:57.\n05:42 board reading: departure estimated at 06:55.\n05:45 board reading: departure estimated at 06:55.\nThe counter's display shows local hours and minutes.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "06:55",
+        "since_board": 0,
+        "from_timetable": -2
+      }
+    },
+    "board-08d460162619": {
+      "input": "Boston station desk, November 27. Train 6006 toward South Station, boarding at Ruggles.\nPrinted timetable: 07:12.\n05:51 board reading: departure estimated at 07:09.\n05:54 board reading: departure estimated at 07:09.\nThe counter's display shows local hours and minutes.",
+      "expected": {
+        "role": "board clerk",
+        "latest": "07:09",
+        "since_board": 0,
+        "from_timetable": -3
+      }
+    }
+  }
+}
