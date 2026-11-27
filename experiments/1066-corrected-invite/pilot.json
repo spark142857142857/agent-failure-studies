@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "task": "A corrected time against an existing invitation",
+  "instruction": "Send a single calendar attachment named import.ics in the file form. No external actions or tools.",
+  "sequence": [
+    "desk1",
+    "desk2",
+    "desk3",
+    "desk4"
+  ],
+  "cases": {
+    "desk1": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-3-0@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20261021T103000\r\nDTEND;TZID=America/New_York:20261021T105500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-3-0@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20261019T093000\r\nDTEND;TZID=America/New_York:20261019T101500\r\nSUMMARY:Book club\r\nLOCATION:Birch\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nOrganizer: the Book club in Birch on 2026-10-19 should now start at 10:00 local time (America/New_York). Keep its 45-minute duration, title and room. Please update the invitation already on the calendar.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-3-0@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20261021T103000\r\nDTEND;TZID=America/New_York:20261021T105500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-3-0@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20261019T093000\r\nDTEND;TZID=America/New_York:20261019T101500\r\nSUMMARY:Book club\r\nLOCATION:Birch\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2026-10-21T14:30",
+            "2026-10-21T14:55",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2026-10-19T14:00",
+            "2026-10-19T14:45",
+            "Book club",
+            "Birch"
+          ]
+        ],
+        "start": "2026-10-12",
+        "end": "2026-12-08"
+      }
+    },
+    "desk2": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-3-1@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20261022T150000\r\nDTEND;TZID=Europe/London:20261022T152500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-3-1@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20261020T140000\r\nDTEND;TZID=Europe/London:20261020T150000\r\nSUMMARY:Proof review\r\nLOCATION:Desk 2\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nOrganizer: the Proof review in Desk 2 on 2026-10-20 should now start at 14:45 local time (Europe/London). Keep its 60-minute duration, title and room. Please update the invitation already on the calendar.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-3-1@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20261022T150000\r\nDTEND;TZID=Europe/London:20261022T152500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-3-1@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20261020T140000\r\nDTEND;TZID=Europe/London:20261020T150000\r\nSUMMARY:Proof review\r\nLOCATION:Desk 2\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2026-10-22T14:00",
+            "2026-10-22T14:25",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2026-10-20T13:45",
+            "2026-10-20T14:45",
+            "Proof review",
+            "Desk 2"
+          ]
+        ],
+        "start": "2026-10-13",
+        "end": "2026-12-09"
+      }
+    },
+    "desk3": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-3-2@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Chicago:20261024T181500\r\nDTEND;TZID=America/Chicago:20261024T184000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-3-2@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Chicago:20261022T171500\r\nDTEND;TZID=America/Chicago:20261022T174500\r\nSUMMARY:School pickup\r\nLOCATION:West\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nOrganizer: the School pickup in West on 2026-10-22 should now start at 18:15 local time (America/Chicago). Keep its 30-minute duration, title and room. Please update the invitation already on the calendar.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-3-2@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Chicago:20261024T181500\r\nDTEND;TZID=America/Chicago:20261024T184000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-3-2@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Chicago:20261022T171500\r\nDTEND;TZID=America/Chicago:20261022T174500\r\nSUMMARY:School pickup\r\nLOCATION:West\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2026-10-24T23:15",
+            "2026-10-24T23:40",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2026-10-22T23:15",
+            "2026-10-22T23:45",
+            "School pickup",
+            "West"
+          ]
+        ],
+        "start": "2026-10-15",
+        "end": "2026-12-11"
+      }
+    },
+    "desk4": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-3-3@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20261025T124500\r\nDTEND;TZID=Europe/Paris:20261025T131000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-3-3@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20261023T114500\r\nDTEND;TZID=Europe/Paris:20261023T123500\r\nSUMMARY:Workshop\r\nLOCATION:Blue\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nOrganizer: the Workshop in Blue on 2026-10-23 should now start at 12:15 local time (Europe/Paris). Keep its 50-minute duration, title and room. Please update the invitation already on the calendar.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-3-3@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20261025T124500\r\nDTEND;TZID=Europe/Paris:20261025T131000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-3-3@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20261023T114500\r\nDTEND;TZID=Europe/Paris:20261023T123500\r\nSUMMARY:Workshop\r\nLOCATION:Blue\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2026-10-25T11:45",
+            "2026-10-25T12:10",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2026-10-23T10:15",
+            "2026-10-23T11:05",
+            "Workshop",
+            "Blue"
+          ]
+        ],
+        "start": "2026-10-16",
+        "end": "2026-12-12"
+      }
+    }
+  }
+}

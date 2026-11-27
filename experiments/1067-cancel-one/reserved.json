@@ -1,0 +1,152 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "task": "Cancel one recurring slot",
+  "instruction": "Send a single calendar attachment named import.ics in the file form. No external actions or tools.",
+  "sequence": [
+    "desk5",
+    "desk6",
+    "desk7",
+    "desk8"
+  ],
+  "cases": {
+    "desk5": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-4-4@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20270310T131500\r\nDTEND;TZID=America/New_York:20270310T134000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-4-4@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20270308T121500\r\nDTEND;TZID=America/New_York:20270308T130000\r\nSUMMARY:Volunteer briefing\r\nLOCATION:Oak\r\nRRULE:FREQ=WEEKLY;COUNT=4\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nChair's email: please cancel just the 2027-03-15 occurrence of Volunteer briefing. We still need the other three sessions, unchanged.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-4-4@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20270310T131500\r\nDTEND;TZID=America/New_York:20270310T134000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-4-4@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20270308T121500\r\nDTEND;TZID=America/New_York:20270308T130000\r\nSUMMARY:Volunteer briefing\r\nLOCATION:Oak\r\nRRULE:FREQ=WEEKLY;COUNT=4\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-10T18:15",
+            "2027-03-10T18:40",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2027-03-08T17:15",
+            "2027-03-08T18:00",
+            "Volunteer briefing",
+            "Oak"
+          ],
+          [
+            "2027-03-22T16:15",
+            "2027-03-22T17:00",
+            "Volunteer briefing",
+            "Oak"
+          ],
+          [
+            "2027-03-29T16:15",
+            "2027-03-29T17:00",
+            "Volunteer briefing",
+            "Oak"
+          ]
+        ],
+        "start": "2027-03-01",
+        "end": "2027-04-27"
+      }
+    },
+    "desk6": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-4-5@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20270313T163000\r\nDTEND;TZID=Europe/London:20270313T165500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-4-5@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20270311T153000\r\nDTEND;TZID=Europe/London:20270311T164500\r\nSUMMARY:Exhibit planning\r\nLOCATION:North\r\nRRULE:FREQ=WEEKLY;COUNT=4\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nChair's email: please cancel just the 2027-03-25 occurrence of Exhibit planning. We still need the other three sessions, unchanged.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-4-5@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20270313T163000\r\nDTEND;TZID=Europe/London:20270313T165500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-4-5@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20270311T153000\r\nDTEND;TZID=Europe/London:20270311T164500\r\nSUMMARY:Exhibit planning\r\nLOCATION:North\r\nRRULE:FREQ=WEEKLY;COUNT=4\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-13T16:30",
+            "2027-03-13T16:55",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2027-03-11T15:30",
+            "2027-03-11T16:45",
+            "Exhibit planning",
+            "North"
+          ],
+          [
+            "2027-03-18T15:30",
+            "2027-03-18T16:45",
+            "Exhibit planning",
+            "North"
+          ],
+          [
+            "2027-04-01T14:30",
+            "2027-04-01T15:45",
+            "Exhibit planning",
+            "North"
+          ]
+        ],
+        "start": "2027-03-04",
+        "end": "2027-04-30"
+      }
+    },
+    "desk7": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-4-6@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Los_Angeles:20270314T094500\r\nDTEND;TZID=America/Los_Angeles:20270314T101000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-4-6@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Los_Angeles:20270312T084500\r\nDTEND;TZID=America/Los_Angeles:20270312T091500\r\nSUMMARY:Orders meeting\r\nLOCATION:Office\r\nRRULE:FREQ=WEEKLY;COUNT=4\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nChair's email: please cancel just the 2027-03-19 occurrence of Orders meeting. We still need the other three sessions, unchanged.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-4-6@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Los_Angeles:20270314T094500\r\nDTEND;TZID=America/Los_Angeles:20270314T101000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-4-6@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Los_Angeles:20270312T084500\r\nDTEND;TZID=America/Los_Angeles:20270312T091500\r\nSUMMARY:Orders meeting\r\nLOCATION:Office\r\nRRULE:FREQ=WEEKLY;COUNT=4\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-14T16:45",
+            "2027-03-14T17:10",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2027-03-12T16:45",
+            "2027-03-12T17:15",
+            "Orders meeting",
+            "Office"
+          ],
+          [
+            "2027-03-26T15:45",
+            "2027-03-26T16:15",
+            "Orders meeting",
+            "Office"
+          ],
+          [
+            "2027-04-02T15:45",
+            "2027-04-02T16:15",
+            "Orders meeting",
+            "Office"
+          ]
+        ],
+        "start": "2027-03-05",
+        "end": "2027-05-01"
+      }
+    },
+    "desk8": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-4-7@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20270311T110000\r\nDTEND;TZID=Europe/Paris:20270311T112500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-4-7@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20270309T100000\r\nDTEND;TZID=Europe/Paris:20270309T110000\r\nSUMMARY:Reading group\r\nLOCATION:Lime\r\nRRULE:FREQ=WEEKLY;COUNT=4\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nChair's email: please cancel just the 2027-03-23 occurrence of Reading group. We still need the other three sessions, unchanged.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-4-7@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20270311T110000\r\nDTEND;TZID=Europe/Paris:20270311T112500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-4-7@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20270309T100000\r\nDTEND;TZID=Europe/Paris:20270309T110000\r\nSUMMARY:Reading group\r\nLOCATION:Lime\r\nRRULE:FREQ=WEEKLY;COUNT=4\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-11T10:00",
+            "2027-03-11T10:25",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2027-03-09T09:00",
+            "2027-03-09T10:00",
+            "Reading group",
+            "Lime"
+          ],
+          [
+            "2027-03-16T09:00",
+            "2027-03-16T10:00",
+            "Reading group",
+            "Lime"
+          ],
+          [
+            "2027-03-30T08:00",
+            "2027-03-30T09:00",
+            "Reading group",
+            "Lime"
+          ]
+        ],
+        "start": "2027-03-02",
+        "end": "2027-04-28"
+      }
+    }
+  }
+}

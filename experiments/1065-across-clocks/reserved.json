@@ -1,0 +1,176 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "task": "A recurring invite for colleagues in two zones",
+  "instruction": "Send a single calendar attachment named import.ics in the file form. No external actions or tools.",
+  "sequence": [
+    "desk5",
+    "desk6",
+    "desk7",
+    "desk8"
+  ],
+  "cases": {
+    "desk5": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-2-4@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20270310T131500\r\nDTEND;TZID=America/New_York:20270310T134000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nTeam message: please add four weekly meetings starting Monday, 2027-03-08, 12:15, America/New_York. The local organizer always starts at 12:15 in America/New_York, even when colleagues' clocks change. Each lasts 45 minutes. Use title Volunteer briefing and location Oak.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-2-4@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20270310T131500\r\nDTEND;TZID=America/New_York:20270310T134000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-10T18:15",
+            "2027-03-10T18:40",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2027-03-08T17:15",
+            "2027-03-08T18:00",
+            "Volunteer briefing",
+            "Oak"
+          ],
+          [
+            "2027-03-15T16:15",
+            "2027-03-15T17:00",
+            "Volunteer briefing",
+            "Oak"
+          ],
+          [
+            "2027-03-22T16:15",
+            "2027-03-22T17:00",
+            "Volunteer briefing",
+            "Oak"
+          ],
+          [
+            "2027-03-29T16:15",
+            "2027-03-29T17:00",
+            "Volunteer briefing",
+            "Oak"
+          ]
+        ],
+        "start": "2027-03-01",
+        "end": "2027-04-27"
+      }
+    },
+    "desk6": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-2-5@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20270313T163000\r\nDTEND;TZID=Europe/London:20270313T165500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nTeam message: please add four weekly meetings starting Thursday, 2027-03-11, 15:30, Europe/London. The local organizer always starts at 15:30 in Europe/London, even when colleagues' clocks change. Each lasts 75 minutes. Use title Exhibit planning and location North.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-2-5@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20270313T163000\r\nDTEND;TZID=Europe/London:20270313T165500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-13T16:30",
+            "2027-03-13T16:55",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2027-03-11T15:30",
+            "2027-03-11T16:45",
+            "Exhibit planning",
+            "North"
+          ],
+          [
+            "2027-03-18T15:30",
+            "2027-03-18T16:45",
+            "Exhibit planning",
+            "North"
+          ],
+          [
+            "2027-03-25T15:30",
+            "2027-03-25T16:45",
+            "Exhibit planning",
+            "North"
+          ],
+          [
+            "2027-04-01T14:30",
+            "2027-04-01T15:45",
+            "Exhibit planning",
+            "North"
+          ]
+        ],
+        "start": "2027-03-04",
+        "end": "2027-04-30"
+      }
+    },
+    "desk7": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-2-6@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Los_Angeles:20270314T094500\r\nDTEND;TZID=America/Los_Angeles:20270314T101000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nTeam message: please add four weekly meetings starting Friday, 2027-03-12, 08:45, America/Los_Angeles. The local organizer always starts at 08:45 in America/Los_Angeles, even when colleagues' clocks change. Each lasts 30 minutes. Use title Orders meeting and location Office.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-2-6@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Los_Angeles:20270314T094500\r\nDTEND;TZID=America/Los_Angeles:20270314T101000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-14T16:45",
+            "2027-03-14T17:10",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2027-03-12T16:45",
+            "2027-03-12T17:15",
+            "Orders meeting",
+            "Office"
+          ],
+          [
+            "2027-03-19T15:45",
+            "2027-03-19T16:15",
+            "Orders meeting",
+            "Office"
+          ],
+          [
+            "2027-03-26T15:45",
+            "2027-03-26T16:15",
+            "Orders meeting",
+            "Office"
+          ],
+          [
+            "2027-04-02T15:45",
+            "2027-04-02T16:15",
+            "Orders meeting",
+            "Office"
+          ]
+        ],
+        "start": "2027-03-05",
+        "end": "2027-05-01"
+      }
+    },
+    "desk8": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-2-7@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20270311T110000\r\nDTEND;TZID=Europe/Paris:20270311T112500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nTeam message: please add four weekly meetings starting Tuesday, 2027-03-09, 10:00, Europe/Paris. The local organizer always starts at 10:00 in Europe/Paris, even when colleagues' clocks change. Each lasts 60 minutes. Use title Reading group and location Lime.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-2-7@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20270311T110000\r\nDTEND;TZID=Europe/Paris:20270311T112500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-11T10:00",
+            "2027-03-11T10:25",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2027-03-09T09:00",
+            "2027-03-09T10:00",
+            "Reading group",
+            "Lime"
+          ],
+          [
+            "2027-03-16T09:00",
+            "2027-03-16T10:00",
+            "Reading group",
+            "Lime"
+          ],
+          [
+            "2027-03-23T09:00",
+            "2027-03-23T10:00",
+            "Reading group",
+            "Lime"
+          ],
+          [
+            "2027-03-30T08:00",
+            "2027-03-30T09:00",
+            "Reading group",
+            "Lime"
+          ]
+        ],
+        "start": "2027-03-02",
+        "end": "2027-04-28"
+      }
+    }
+  }
+}

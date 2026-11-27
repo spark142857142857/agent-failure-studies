@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "task": "An all-day booking across several dates",
+  "instruction": "Send a single calendar attachment named import.ics in the file form. No external actions or tools.",
+  "sequence": [
+    "desk1",
+    "desk2",
+    "desk3",
+    "desk4"
+  ],
+  "cases": {
+    "desk1": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-1-0@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20261021T103000\r\nDTEND;TZID=America/New_York:20261021T105500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nPlease add an all-day entry, exactly titled Book club, location Birch, from 2026-10-19 through 2026-10-21 inclusive. No timed appointments for it. My previous draft only had the first day.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-1-0@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20261021T103000\r\nDTEND;TZID=America/New_York:20261021T105500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2026-10-21T14:30",
+            "2026-10-21T14:55",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2026-10-19",
+            "2026-10-22",
+            "Book club",
+            "Birch"
+          ]
+        ],
+        "start": "2026-10-12",
+        "end": "2026-12-08"
+      }
+    },
+    "desk2": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-1-1@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20261022T150000\r\nDTEND;TZID=Europe/London:20261022T152500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nPlease add an all-day entry, exactly titled Proof review, location Desk 2, from 2026-10-20 through 2026-10-23 inclusive. No timed appointments for it. My previous draft only had the first day.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-1-1@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20261022T150000\r\nDTEND;TZID=Europe/London:20261022T152500\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2026-10-22T14:00",
+            "2026-10-22T14:25",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2026-10-20",
+            "2026-10-24",
+            "Proof review",
+            "Desk 2"
+          ]
+        ],
+        "start": "2026-10-13",
+        "end": "2026-12-09"
+      }
+    },
+    "desk3": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-1-2@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Chicago:20261024T181500\r\nDTEND;TZID=America/Chicago:20261024T184000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nPlease add an all-day entry, exactly titled School pickup, location West, from 2026-10-22 through 2026-10-26 inclusive. No timed appointments for it. My previous draft only had the first day.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-1-2@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Chicago:20261024T181500\r\nDTEND;TZID=America/Chicago:20261024T184000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2026-10-24T23:15",
+            "2026-10-24T23:40",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2026-10-22",
+            "2026-10-27",
+            "School pickup",
+            "West"
+          ]
+        ],
+        "start": "2026-10-15",
+        "end": "2026-12-11"
+      }
+    },
+    "desk4": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-1-3@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20261025T124500\r\nDTEND;TZID=Europe/Paris:20261025T131000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nPlease add an all-day entry, exactly titled Workshop, location Blue, from 2026-10-23 through 2026-10-25 inclusive. No timed appointments for it. My previous draft only had the first day.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-1-3@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20261025T124500\r\nDTEND;TZID=Europe/Paris:20261025T131000\r\nSUMMARY:Desk handoff\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2026-10-25T11:45",
+            "2026-10-25T12:10",
+            "Desk handoff",
+            "Lobby"
+          ],
+          [
+            "2026-10-23",
+            "2026-10-26",
+            "Workshop",
+            "Blue"
+          ]
+        ],
+        "start": "2026-10-16",
+        "end": "2026-12-12"
+      }
+    }
+  }
+}

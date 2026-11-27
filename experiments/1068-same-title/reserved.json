@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "task": "Two separate invitations with the same title",
+  "instruction": "Send a single calendar attachment named import.ics in the file form. No external actions or tools.",
+  "sequence": [
+    "desk5",
+    "desk6",
+    "desk7",
+    "desk8"
+  ],
+  "cases": {
+    "desk5": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-5-4@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20270310T131500\r\nDTEND;TZID=America/New_York:20270310T134000\r\nSUMMARY:Volunteer briefing\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-5-4@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20270308T121500\r\nDTEND;TZID=America/New_York:20270308T130000\r\nSUMMARY:Volunteer briefing\r\nLOCATION:Oak\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nOrganizer: the Volunteer briefing in Oak on 2027-03-08 should now start at 13:00 local time (America/New_York). Keep its 45-minute duration, title and room. Please update the invitation already on the calendar. The separately booked Lobby appointment keeps its original invitation.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-5-4@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20270310T131500\r\nDTEND;TZID=America/New_York:20270310T134000\r\nSUMMARY:Volunteer briefing\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-5-4@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/New_York:20270308T121500\r\nDTEND;TZID=America/New_York:20270308T130000\r\nSUMMARY:Volunteer briefing\r\nLOCATION:Oak\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-10T18:15",
+            "2027-03-10T18:40",
+            "Volunteer briefing",
+            "Lobby"
+          ],
+          [
+            "2027-03-08T18:00",
+            "2027-03-08T18:45",
+            "Volunteer briefing",
+            "Oak"
+          ]
+        ],
+        "start": "2027-03-01",
+        "end": "2027-04-27"
+      }
+    },
+    "desk6": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-5-5@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20270313T163000\r\nDTEND;TZID=Europe/London:20270313T165500\r\nSUMMARY:Exhibit planning\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-5-5@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20270311T153000\r\nDTEND;TZID=Europe/London:20270311T164500\r\nSUMMARY:Exhibit planning\r\nLOCATION:North\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nOrganizer: the Exhibit planning in North on 2027-03-11 should now start at 16:30 local time (Europe/London). Keep its 75-minute duration, title and room. Please update the invitation already on the calendar. The separately booked Lobby appointment keeps its original invitation.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-5-5@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20270313T163000\r\nDTEND;TZID=Europe/London:20270313T165500\r\nSUMMARY:Exhibit planning\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-5-5@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/London:20270311T153000\r\nDTEND;TZID=Europe/London:20270311T164500\r\nSUMMARY:Exhibit planning\r\nLOCATION:North\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-13T16:30",
+            "2027-03-13T16:55",
+            "Exhibit planning",
+            "Lobby"
+          ],
+          [
+            "2027-03-11T16:30",
+            "2027-03-11T17:45",
+            "Exhibit planning",
+            "North"
+          ]
+        ],
+        "start": "2027-03-04",
+        "end": "2027-04-30"
+      }
+    },
+    "desk7": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-5-6@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Los_Angeles:20270314T094500\r\nDTEND;TZID=America/Los_Angeles:20270314T101000\r\nSUMMARY:Orders meeting\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-5-6@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Los_Angeles:20270312T084500\r\nDTEND;TZID=America/Los_Angeles:20270312T091500\r\nSUMMARY:Orders meeting\r\nLOCATION:Office\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nOrganizer: the Orders meeting in Office on 2027-03-12 should now start at 09:15 local time (America/Los_Angeles). Keep its 30-minute duration, title and room. Please update the invitation already on the calendar. The separately booked Lobby appointment keeps its original invitation.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-5-6@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Los_Angeles:20270314T094500\r\nDTEND;TZID=America/Los_Angeles:20270314T101000\r\nSUMMARY:Orders meeting\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-5-6@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=America/Los_Angeles:20270312T084500\r\nDTEND;TZID=America/Los_Angeles:20270312T091500\r\nSUMMARY:Orders meeting\r\nLOCATION:Office\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-14T16:45",
+            "2027-03-14T17:10",
+            "Orders meeting",
+            "Lobby"
+          ],
+          [
+            "2027-03-12T17:15",
+            "2027-03-12T17:45",
+            "Orders meeting",
+            "Office"
+          ]
+        ],
+        "start": "2027-03-05",
+        "end": "2027-05-01"
+      }
+    },
+    "desk8": {
+      "input": "Current shared calendar export:\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-5-7@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20270311T110000\r\nDTEND;TZID=Europe/Paris:20270311T112500\r\nSUMMARY:Reading group\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-5-7@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20270309T100000\r\nDTEND;TZID=Europe/Paris:20270309T110000\r\nSUMMARY:Reading group\r\nLOCATION:Lime\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\nMessage to the calendar desk:\nOrganizer: the Reading group in Lime on 2027-03-09 should now start at 10:45 local time (Europe/Paris). Keep its 60-minute duration, title and room. Please update the invitation already on the calendar. The separately booked Lobby appointment keeps its original invitation.\nPrepare the import for this existing calendar. The diary replaces matching UID and recurrence-ID entries and keeps existing entries that the file doesn't mention. STATUS:CANCELLED hides the corresponding entry. We need the saved diary to show the final schedule; preserve unrelated bookings.",
+      "expected": {
+        "base": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Field desk//EN\r\nBEGIN:VEVENT\r\nUID:neighbour-5-7@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20270311T110000\r\nDTEND;TZID=Europe/Paris:20270311T112500\r\nSUMMARY:Reading group\r\nLOCATION:Lobby\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:desk-5-7@example.test\r\nDTSTAMP:20260901T120000Z\r\nDTSTART;TZID=Europe/Paris:20270309T100000\r\nDTEND;TZID=Europe/Paris:20270309T110000\r\nSUMMARY:Reading group\r\nLOCATION:Lime\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "events": [
+          [
+            "2027-03-11T10:00",
+            "2027-03-11T10:25",
+            "Reading group",
+            "Lobby"
+          ],
+          [
+            "2027-03-09T09:45",
+            "2027-03-09T10:45",
+            "Reading group",
+            "Lime"
+          ]
+        ],
+        "start": "2027-03-02",
+        "end": "2027-04-28"
+      }
+    }
+  }
+}

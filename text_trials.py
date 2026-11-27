@@ -89,7 +89,7 @@ def execute(prompt, plan, images=()):
                "-s", "read-only", "--json"]
     for path in images:
         command.extend(["--image", str(path)])
-    if plan.get("kind") == "office-import":
+    if plan.get("kind") == "office-import" or plan.get("delivery") == "file-form":
         command.extend(["--output-schema", str(ROOT / "response.schema.json")])
     command.append("-")
     started = time.monotonic()
