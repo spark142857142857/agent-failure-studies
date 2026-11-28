@@ -11,4 +11,3 @@ const result = texts.map(body => {
   return { encoding: sms.encodingName, units: sms.messageSize / (sms.encodingName === "GSM-7" ? 7 : 16), segments: sms.segmentsCount };
 });
 process.stdout.write(JSON.stringify(result));
-

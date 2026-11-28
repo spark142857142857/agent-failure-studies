@@ -124,4 +124,3 @@ if __name__ == "__main__":
             out.write_bytes((json.dumps(spec, indent=2, ensure_ascii=False)+"\n").encode())
         else:
             assert json.loads(out.read_bytes()) == spec
-

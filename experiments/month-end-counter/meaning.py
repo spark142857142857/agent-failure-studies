@@ -80,4 +80,3 @@ if __name__ == "__main__":
     finally:
         if excel:
             excel.Quit()
-

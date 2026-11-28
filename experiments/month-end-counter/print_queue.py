@@ -113,4 +113,3 @@ if __name__=="__main__":
                 assert json.loads(path.read_bytes())==spec
     finally:
         if excel:excel.Quit()
-

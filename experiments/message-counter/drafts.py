@@ -76,4 +76,3 @@ if __name__=="__main__":
                 assert got==[r["exact"] for r in spec["runs"]]
         if a.write:path.write_bytes((json.dumps(spec,indent=2,ensure_ascii=False)+"\n").encode())
         else:assert json.loads(path.read_bytes())==json.loads(json.dumps(spec))
-
