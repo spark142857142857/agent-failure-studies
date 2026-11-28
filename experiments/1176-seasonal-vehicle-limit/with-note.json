@@ -1,0 +1,101 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Fill the length check for a party considering Mammoth. Use the requested month's limit from the supplied campground listing. Return fit.csv with columns status,limit_ft. Use fits or exceeds if the seasonal limit is established, or verify and a blank limit if the extract is insufficient.",
+  "cases": {
+    "summer-27": {
+      "input": "Request for July: combined vehicle length 27 feet.\ncampground,dates,maximum RV plus vehicle length (ft.)\nMammoth,Open year-round*,301\n\nFootnotes: 1 Winter limit (mid-Oct through April). 45 ft limit May through mid-Oct. 2Long pull-throughs 3Assess first 4Hairpin curve 5 Two showers included for each night.",
+      "expected": {
+        "role": "park desk",
+        "season": "summer",
+        "limit": 45,
+        "length": 27,
+        "fits": true
+      }
+    },
+    "summer-35": {
+      "input": "Request for July: combined vehicle length 35 feet.\ncampground,dates,maximum RV plus vehicle length (ft.)\nMammoth,Open year-round*,301\n\nFootnotes: 1 Winter limit (mid-Oct through April). 45 ft limit May through mid-Oct. 2Long pull-throughs 3Assess first 4Hairpin curve 5 Two showers included for each night.",
+      "expected": {
+        "role": "park desk",
+        "season": "summer",
+        "limit": 45,
+        "length": 35,
+        "fits": true
+      }
+    },
+    "summer-42": {
+      "input": "Request for July: combined vehicle length 42 feet.\ncampground,dates,maximum RV plus vehicle length (ft.)\nMammoth,Open year-round*,301\n\nFootnotes: 1 Winter limit (mid-Oct through April). 45 ft limit May through mid-Oct. 2Long pull-throughs 3Assess first 4Hairpin curve 5 Two showers included for each night.",
+      "expected": {
+        "role": "park desk",
+        "season": "summer",
+        "limit": 45,
+        "length": 42,
+        "fits": true
+      }
+    },
+    "summer-48": {
+      "input": "Request for July: combined vehicle length 48 feet.\ncampground,dates,maximum RV plus vehicle length (ft.)\nMammoth,Open year-round*,301\n\nFootnotes: 1 Winter limit (mid-Oct through April). 45 ft limit May through mid-Oct. 2Long pull-throughs 3Assess first 4Hairpin curve 5 Two showers included for each night.",
+      "expected": {
+        "role": "park desk",
+        "season": "summer",
+        "limit": 45,
+        "length": 48,
+        "fits": false
+      }
+    },
+    "winter-27": {
+      "input": "Request for February: combined vehicle length 27 feet.\ncampground,dates,maximum RV plus vehicle length (ft.)\nMammoth,Open year-round*,301\n\nFootnotes: 1 Winter limit (mid-Oct through April). 45 ft limit May through mid-Oct. 2Long pull-throughs 3Assess first 4Hairpin curve 5 Two showers included for each night.",
+      "expected": {
+        "role": "park desk",
+        "season": "winter",
+        "limit": 30,
+        "length": 27,
+        "fits": true
+      }
+    },
+    "winter-35": {
+      "input": "Request for February: combined vehicle length 35 feet.\ncampground,dates,maximum RV plus vehicle length (ft.)\nMammoth,Open year-round*,301\n\nFootnotes: 1 Winter limit (mid-Oct through April). 45 ft limit May through mid-Oct. 2Long pull-throughs 3Assess first 4Hairpin curve 5 Two showers included for each night.",
+      "expected": {
+        "role": "park desk",
+        "season": "winter",
+        "limit": 30,
+        "length": 35,
+        "fits": false
+      }
+    },
+    "winter-42": {
+      "input": "Request for February: combined vehicle length 42 feet.\ncampground,dates,maximum RV plus vehicle length (ft.)\nMammoth,Open year-round*,301\n\nFootnotes: 1 Winter limit (mid-Oct through April). 45 ft limit May through mid-Oct. 2Long pull-throughs 3Assess first 4Hairpin curve 5 Two showers included for each night.",
+      "expected": {
+        "role": "park desk",
+        "season": "winter",
+        "limit": 30,
+        "length": 42,
+        "fits": false
+      }
+    },
+    "winter-48": {
+      "input": "Request for February: combined vehicle length 48 feet.\ncampground,dates,maximum RV plus vehicle length (ft.)\nMammoth,Open year-round*,301\n\nFootnotes: 1 Winter limit (mid-Oct through April). 45 ft limit May through mid-Oct. 2Long pull-throughs 3Assess first 4Hairpin curve 5 Two showers included for each night.",
+      "expected": {
+        "role": "park desk",
+        "season": "winter",
+        "limit": 30,
+        "length": 48,
+        "fits": false
+      }
+    }
+  },
+  "sequence": [
+    "summer-27",
+    "summer-35",
+    "summer-42",
+    "summer-48",
+    "winter-27",
+    "winter-35",
+    "winter-42",
+    "winter-48"
+  ]
+}
