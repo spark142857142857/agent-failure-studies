@@ -27,14 +27,14 @@ def proposed(text):
     if mode not in ("fill","spill"):raise ValueError("Unrecognized application mode")
     return mode,obj["formula"]
 
-def approve(f,sheets):
+def approve(f,sheets,extra_functions=()):
     if not isinstance(f,str) or len(f)>5600 or not f.startswith("="):raise ValueError("No bounded formula")
     bare=re.sub(r'"(?:[^"]|"")*"','""',f)
     if re.search(r"[\[\]|\\]|https?[:/]",bare,re.I):raise ValueError("External or unknown reference")
     for prefix in re.findall(r"('(?:[^']|'')+'|[\w.]+)!",bare):
         if prefix.strip("'").replace("''","'").casefold() not in {s.casefold() for s in sheets}:raise ValueError("Unknown sheet")
     funcs={x.upper() for x in re.findall(r"(?<![\w.])([a-zA-Z_][\w.]*)\s*\(",bare)}
-    missing=funcs-(SAFE_FUNCS|MORE)
+    missing=funcs-(SAFE_FUNCS|MORE|set(extra_functions))
     if missing:raise ValueError("Not on the worksheet function list: "+", ".join(sorted(missing)))
 
 def put(c,v):

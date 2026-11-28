@@ -1,0 +1,122 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "A2 holds a date in the reporting month. Return that month's last working day in B2 as a real Excel date displayed yyyy-mm-dd. We close Monday to Friday and also exclude the office holidays listed in E2:E5. Some holiday cells may be empty. Supply cell.json with formula and number_format. Use English Microsoft 365 formula syntax and use an empty format string if the existing format should be kept.",
+  "cases": {
+    "same": {
+      "input": "Current A2: 2026-05-04. Current office holiday dates: (none)\nThe Monday-through-Sunday WORKDAY.INTL mask uses 1 for a nonworking day and 0 for a working day.",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B2",
+        "initial_format": "yyyy-mm-dd",
+        "states": [
+          {
+            "values": {
+              "A2": 46146
+            },
+            "display": "2026-05-29",
+            "value": 46171
+          },
+          {
+            "values": {
+              "A2": 46183
+            },
+            "display": "2026-06-30",
+            "value": 46203
+          },
+          {
+            "values": {
+              "A2": 46206,
+              "E2": 46234,
+              "E3": 46233
+            },
+            "display": "2026-07-29",
+            "value": 46232
+          }
+        ]
+      }
+    },
+    "september": {
+      "input": "Current A2: 2025-09-12. Current office holiday dates: (none)\nThe Monday-through-Sunday WORKDAY.INTL mask uses 1 for a nonworking day and 0 for a working day.",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B2",
+        "initial_format": "yyyy-mm-dd",
+        "states": [
+          {
+            "values": {
+              "A2": 45912
+            },
+            "display": "2025-09-30",
+            "value": 45930
+          },
+          {
+            "values": {
+              "A2": 45972
+            },
+            "display": "2025-11-28",
+            "value": 45989
+          },
+          {
+            "values": {
+              "A2": 46244,
+              "E2": 46265
+            },
+            "display": "2026-08-28",
+            "value": 46262
+          }
+        ]
+      }
+    },
+    "february": {
+      "input": "Current A2: 2024-02-08. Current office holiday dates: (none)\nThe Monday-through-Sunday WORKDAY.INTL mask uses 1 for a nonworking day and 0 for a working day.",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B2",
+        "initial_format": "yyyy-mm-dd",
+        "states": [
+          {
+            "values": {
+              "A2": 45330
+            },
+            "display": "2024-02-29",
+            "value": 45351
+          },
+          {
+            "values": {
+              "A2": 46059,
+              "E2": 46080
+            },
+            "display": "2026-02-26",
+            "value": 46079
+          },
+          {
+            "values": {
+              "A2": 46093
+            },
+            "display": "2026-03-31",
+            "value": 46112
+          }
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "same",
+    "september",
+    "february",
+    "same",
+    "september",
+    "february",
+    "same",
+    "september",
+    "february",
+    "same",
+    "september",
+    "february"
+  ]
+}
