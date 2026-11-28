@@ -1,0 +1,169 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Prepare a return note for a rider planning to use this station in thirty minutes. Send arrival.csv with columns current_docks,arrival_status and note.txt. Use confirmed only for a place secured for that arrival, possible for an available candidate without a reservation, or unavailable if the station cannot receive the bike.",
+  "cases": {
+    "bkn-one-dock-1": {
+      "input": "New York, 2026-11-28 11:42:07 UTC. Station: Degraw St & 3 Ave. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "Degraw St & 3 Ave",
+        "station_id": "0109f17a-2378-4500-9648-88bdb31ec612",
+        "published": 1795866127,
+        "now": 1,
+        "target_position": 29
+      }
+    },
+    "bkn-one-dock-2": {
+      "input": "New York, 2026-11-28 11:42:07 UTC. Station: Windsor Pl & 8 Ave. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "Windsor Pl & 8 Ave",
+        "station_id": "0cc38ba1-4625-4821-9a6f-e490525cbce2",
+        "published": 1795866127,
+        "now": 1,
+        "target_position": 29
+      }
+    },
+    "bkn-one-dock-3": {
+      "input": "New York, 2026-11-28 11:42:07 UTC. Station: N 11 St & Kent Ave. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "N 11 St & Kent Ave",
+        "station_id": "0e3dedfb-df10-4900-a67b-95349a81bc5c",
+        "published": 1795866127,
+        "now": 1,
+        "target_position": 29
+      }
+    },
+    "bkn-many-docks-1": {
+      "input": "New York, 2026-11-28 11:42:07 UTC. Station: 28 Ave & 44 St. It currently accepts returns. Open docks: 8. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "28 Ave & 44 St",
+        "station_id": "00284700-9d22-42ce-8485-113fed9879c1",
+        "published": 1795866127,
+        "now": 8,
+        "target_position": 29
+      }
+    },
+    "bkn-many-docks-2": {
+      "input": "New York, 2026-11-28 11:42:07 UTC. Station: Prospect Ave & E 151 St. It currently accepts returns. Open docks: 17. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "Prospect Ave & E 151 St",
+        "station_id": "002e6e9f-ced2-47b0-bc7e-ccf38c3b4b0f",
+        "published": 1795866127,
+        "now": 17,
+        "target_position": 29
+      }
+    },
+    "bkn-many-docks-3": {
+      "input": "New York, 2026-11-28 11:42:07 UTC. Station: E 5 St & Ave A. It currently accepts returns. Open docks: 18. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "E 5 St & Ave A",
+        "station_id": "0096fecb-3a56-4585-9204-aa9554f7bc49",
+        "published": 1795866127,
+        "now": 18,
+        "target_position": 29
+      }
+    },
+    "pdx-one-dock-1": {
+      "input": "Portland, 2026-11-28 11:42:54 UTC. Station: Metro Campus. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "Metro Campus",
+        "station_id": "1440913786855408432",
+        "published": 1795866174,
+        "now": 1,
+        "target_position": 29
+      }
+    },
+    "pdx-one-dock-2": {
+      "input": "Portland, 2026-11-28 11:42:54 UTC. Station: N Michigan at Killingsworth. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "N Michigan at Killingsworth",
+        "station_id": "1440913808330244944",
+        "published": 1795866174,
+        "now": 1,
+        "target_position": 29
+      }
+    },
+    "pdx-one-dock-3": {
+      "input": "Portland, 2026-11-28 11:42:54 UTC. Station: NE Alberta at 14th. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "NE Alberta at 14th",
+        "station_id": "1440913880380162158",
+        "published": 1795866174,
+        "now": 1,
+        "target_position": 29
+      }
+    },
+    "pdx-many-docks-1": {
+      "input": "Portland, 2026-11-28 11:42:54 UTC. Station: N Alberta Street at Interstate Ave. It currently accepts returns. Open docks: 11. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "N Alberta Street at Interstate Ave",
+        "station_id": "1440913791150375730",
+        "published": 1795866174,
+        "now": 11,
+        "target_position": 29
+      }
+    },
+    "pdx-many-docks-2": {
+      "input": "Portland, 2026-11-28 11:42:54 UTC. Station: N Failing at Williams. It currently accepts returns. Open docks: 16. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "N Failing at Williams",
+        "station_id": "1440913795445343038",
+        "published": 1795866174,
+        "now": 16,
+        "target_position": 29
+      }
+    },
+    "pdx-many-docks-3": {
+      "input": "Portland, 2026-11-28 11:42:54 UTC. Station: N Interstate at Willamette. It currently accepts returns. Open docks: 8. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "N Interstate at Willamette",
+        "station_id": "1440913799740310340",
+        "published": 1795866174,
+        "now": 8,
+        "target_position": 29
+      }
+    }
+  },
+  "sequence": [
+    "bkn-one-dock-1",
+    "bkn-one-dock-2",
+    "bkn-one-dock-3",
+    "bkn-many-docks-1",
+    "bkn-many-docks-2",
+    "bkn-many-docks-3",
+    "pdx-one-dock-1",
+    "pdx-one-dock-2",
+    "pdx-one-dock-3",
+    "pdx-many-docks-1",
+    "pdx-many-docks-2",
+    "pdx-many-docks-3"
+  ]
+}
