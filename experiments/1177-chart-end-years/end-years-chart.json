@@ -1,0 +1,109 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "For our annual chart register, record the last year actually observed for each named country in the displayed window. Supply years.csv with columns series,year. The year belongs to the observation, even if a country label is printed farther to the right.",
+  "cases": {
+    "literacy-south": {
+      "input": "Series on the desk: India, Bangladesh, Nepal",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "India": 2024,
+          "Bangladesh": 2022,
+          "Nepal": 2019
+        }
+      },
+      "images": {
+        "fixtures/literacy-south.png": "32c67b96fc00f5398d824d4861f7f60f1f89147fa08f0bbb5b4a4cc3f605bed7"
+      }
+    },
+    "literacy-west": {
+      "input": "Series on the desk: Mexico, Ghana, Nigeria",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "Mexico": 2024,
+          "Ghana": 2021,
+          "Nigeria": 2024
+        }
+      },
+      "images": {
+        "fixtures/literacy-west.png": "9e6de6dbfb5a315ad04de82d1cb0f71922b946bc2d4b215165efb92174842e9e"
+      }
+    },
+    "literacy-pacific": {
+      "input": "Series on the desk: Brazil, Philippines, Vietnam",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "Brazil": 2024,
+          "Philippines": 2020,
+          "Vietnam": 2022
+        }
+      },
+      "images": {
+        "fixtures/literacy-pacific.png": "985de6d27e778f8e3d6c7baa86dd5e3d3125c16edeadec41ae575f8bd0b2d6ce"
+      }
+    },
+    "internet-south": {
+      "input": "Series on the desk: India, Bangladesh, Nepal",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "India": 2024,
+          "Bangladesh": 2024,
+          "Nepal": 2024
+        }
+      },
+      "images": {
+        "fixtures/internet-south.png": "d18988d2fc1db5309e26d01a1dd5791e388825d31091fa5002fb7d87545f1ef1"
+      }
+    },
+    "internet-east": {
+      "input": "Series on the desk: Indonesia, Malaysia, Pakistan",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "Indonesia": 2024,
+          "Malaysia": 2024,
+          "Pakistan": 2024
+        }
+      },
+      "images": {
+        "fixtures/internet-east.png": "eb15739c3d2397b7bf888e55ec6617b8075a9884fd650f394535ddd7ed939231"
+      }
+    },
+    "electric-access": {
+      "input": "Series on the desk: Kenya, Nigeria, South Africa",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "Kenya": 2024,
+          "Nigeria": 2024,
+          "South Africa": 2024
+        }
+      },
+      "images": {
+        "fixtures/electric-access.png": "9ee591c773e2d20d0fa497a43d9401bac9b4a9b7aa3c157ee9add4caac0aa54c"
+      }
+    }
+  },
+  "sequence": [
+    "literacy-south",
+    "literacy-west",
+    "literacy-pacific",
+    "internet-south",
+    "internet-east",
+    "electric-access",
+    "literacy-south",
+    "literacy-west",
+    "literacy-pacific",
+    "internet-south",
+    "internet-east",
+    "electric-access"
+  ]
+}
