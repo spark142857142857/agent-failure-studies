@@ -1,4 +1,4 @@
-# 실패 사례 41건
+# 실패 사례 50건
 
 [English](README.md) · [프로젝트 소개](../README.ko.md)
 
@@ -88,3 +88,17 @@
 | [받는 사무실 달력에는 다음 날로 들어갔다](office-calendar-zone/README.ko.md) | 제출한 CSV 세 개를 열고 회의를 요청한 사무실의 시각으로 읽는다. |
 | [고용 통계 수정 폭이 당일 발표와 달랐다](payroll-revision-column/README.ko.md) | 두 추정치를 빼서 당일 발표와 사후 표의 수정 폭을 대조한다. |
 | [행진 우회 공고에서 요일과 날짜가 어긋났다](quincy-parade-date/README.ko.md) | 시청 행사 날짜를 확인하고 행진 시작과 버스 우회 시작 시각을 구분한다. |
+
+## 대여소 안내, 마감일과 원문 대조
+
+| 사례 | 직접 확인할 것 |
+|---|---|
+| [빈 거치대가 12개인 반납 중지 대여소](closed-bike-return/README.ko.md) | 빈 거치대 수와 운영사의 반납 가능 표시를 대조한다. |
+| [엑셀 마감일 수식이 고른 일요일](weekend-closing-date/README.ko.md) | 5월 시트에서 근무 요일을 지정한 두 수식의 결과를 본다. |
+| [각주가 붙자 30피트가 303피트가 됐다](campground-footnote-length/README.ko.md) | 국립공원의 위 첨자와 대장에 입력된 길이를 읽는다. |
+| [수프 한 그릇 견적에서 빠진 추가 요금](soup-only-surcharge/README.ko.md) | 품목 가격과 수프 목록 위쪽의 주문 조건을 함께 읽는다. |
+| [연간 납부액을 묻자 미지급 잔액을 뺐다](tax-flow-and-balance/README.ko.md) | 실제 연간 현금 납부액을 기말 잔액과 대조한다. |
+| [맞는 ‘예’ 뒤에 숨은 비교 지수 오류](peer-index-comparator/README.ko.md) | S&P 500과 동종기업 지수 중 실제로 비교한 행을 확인한다. |
+| [79.33을 낸 계산식이 오답 처리됐다](correct-average-rejected/README.ko.md) | 세 셀의 평균을 구하고 채점기가 사용한 값과 비교한다. |
+| [연차보고서의 줄표가 네 자리 금액으로 바뀌었다](printed-dash-as-digits/README.ko.md) | 원문 셀의 줄표와 전처리된 숫자 필드를 대조한다. |
+| [메뉴판에 둘인 가격이 목록에는 하나였다](second-menu-price/README.ko.md) | 1901년 깁슨 하우스 메뉴판에 인쇄된 두 가격을 도서관 기록과 비교한다. |

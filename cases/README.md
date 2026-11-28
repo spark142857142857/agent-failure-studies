@@ -1,4 +1,4 @@
-# 41 selected cases
+# 50 selected cases
 
 [한국어](README.ko.md) · [Project overview](../README.md)
 
@@ -88,3 +88,17 @@
 | [The receiving calendar booked the following day](office-calendar-zone/README.md) | Open three actual CSV rows and read them in the office that requested the meeting. |
 | [One payroll revision disagreed with the dated bulletin](payroll-revision-column/README.md) | Subtract the two estimates and compare the contemporary release with the retrospective column. |
 | [The weekday and date on a parade detour disagreed](quincy-parade-date/README.md) | Check the city's event date and distinguish the parade start from the detour start. |
+
+## Station advice, month-end dates and source records
+
+| Case | What to inspect |
+|---|---|
+| [The map offered 12 docks at a station that had paused returns](closed-bike-return/README.md) | Compare the station’s dock count with its return-service flag. |
+| [A month-end formula picked Sunday](weekend-closing-date/README.md) | Open the May workbook and compare the two working-week masks. |
+| [A 30-foot limit became 303 feet](campground-footnote-length/README.md) | Compare the printed superscript with the digits in the imported register. |
+| [The soup-only quote missed a surcharge](soup-only-surcharge/README.md) | Read the instruction above the soup list before quoting one bowl. |
+| [Tax balances answered a question about annual payments](tax-flow-and-balance/README.md) | Find the annual cash payments and the outstanding year-end balances. |
+| [The right yes came from the wrong index](peer-index-comparator/README.md) | Trace the S&P 500 and peer-index rows through the comparison. |
+| [The grader rejected an average of 79.33](correct-average-rejected/README.md) | Calculate the mean of three cells and inspect the executable target. |
+| [A dash in a filing became a four-digit amount](printed-dash-as-digits/README.md) | Compare the original table’s dash with the preprocessed numeric field. |
+| [The catalog kept one of two printed soup prices](second-menu-price/README.md) | Compare both price columns in the 1901 Gibson House menu with the library entry. |
