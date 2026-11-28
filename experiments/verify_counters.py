@@ -103,6 +103,7 @@ def main():
         replay("bike-counter/routes.py",position,label,"--evaluate")
     replay("bike-counter/other_networks.py","--evaluate")
     replay("bike-counter/classic.py","--evaluate")
+    replay("bike-counter/desk_fallback.py","--evaluate")
     replay("bike-counter/movement.py","0","12","morning")
     replay("month-end-counter/meaning.py")
     replay("month-end-counter/print_queue.py")

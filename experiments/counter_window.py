@@ -9,6 +9,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 STUDIES = range(1160, 1199)
 CITIES = ("bkn", "pdx")
+CASES = {
+    "calendar instruction": ["weekend-closing-date"],
+    "handoff or extraction": ["closed-bike-return", "campground-footnote-length", "soup-only-surcharge"],
+    "published source or grading key": ["tax-flow-and-balance", "peer-index-comparator", "correct-average-rejected",
+                                       "printed-dash-as-digits", "second-menu-price"],
+}
 
 
 def read(path):
@@ -98,7 +104,24 @@ def trial_counts():
 
 def measure():
     result = trial_counts()
+    for slugs in CASES.values():
+        for slug in slugs:
+            assert all((ROOT / "cases" / slug / name).is_file() for name in ("README.md", "README.ko.md"))
+    result["selected_cases_by_origin"] = CASES
     result["stations"] = {city: station_observations(city) for city in CITIES}
+    study, = HERE.glob("1196-*")
+    readbacks = []
+    for name in ("first-arrival", "second-arrival"):
+        readbacks.extend(read(study / "evaluations" / (name + ".json"))["runs"])
+    result["half_hour_readbacks"] = {
+        "recommendations": len(readbacks),
+        "correct_current_count": sum(r["submitted_current"] == str(r["source_count"]) for r in readbacks),
+        "arrival_status": dict(Counter(r["arrival_status"] for r in readbacks)),
+        "changed_dock_count": sum(r["later_count"] is not None and r["source_count"] != r["later_count"] for r in readbacks),
+        "later_station_missing": sum(r["later_count"] is None for r in readbacks),
+        "later_flagged_open_with_space": sum(r["later_acceptable"] is True for r in readbacks),
+        "shortest_seconds_between_answer_and_future_publication": min(r["answer_before_later_publication_seconds"] for r in readbacks),
+    }
     return result
 
 

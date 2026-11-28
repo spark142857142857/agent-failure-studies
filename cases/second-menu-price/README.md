@@ -1,6 +1,6 @@
 # The menu printed two soup prices. The catalog kept one.
 
-[한국어](README.ko.md) · [Open the September 1901 menu](../../experiments/1193-menu-price-register/fixtures/5653.jpg)
+[한국어](README.ko.md) · [Open the September 1901 menu](../../experiments/1193-menu-price-register/fixtures/5653.jpg) · [NYPL image service](https://iiif.nypl.org/iiif/2/4000015178/full/1600,/0/default.jpg)
 
 The Gibson House menu lists “Consomme, Italian” with 30 and 15 cents on the same line. The New York Public Library's data export records 30 cents and leaves the upper-price field blank. For a desk entering the lowest and highest printed prices, the two readers of the scan both returned $0.15 and $0.30. The catalog-only readers both returned $0.30 in both fields. This is a discrepancy in the catalog record. The scan does not label the two serving sizes. [NYPL catalog item](https://digitalcollections.nypl.org/items/510d47db-6dc8-a3d9-e040-e00a18064a99) · [Six-page scan comparison](../../experiments/1193-menu-price-register/evaluations/menu-scan.json)
 

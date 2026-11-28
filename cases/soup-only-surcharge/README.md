@@ -1,6 +1,6 @@
 # A ten-cent soup became a fifteen-cent order
 
-[한국어](README.ko.md) · [Open the Vogelsang’s luncheon menu](../../experiments/1195-soup-only-quote/fixtures/7616.jpg)
+[한국어](README.ko.md) · [Open the Vogelsang’s luncheon menu](../../experiments/1195-soup-only-quote/fixtures/7616.jpg) · [NYPL image service](https://iiif.nypl.org/iiif/2/466684/full/1600,/0/default.jpg)
 
 A visitor orders only the bouillon at Vogelsang’s on March 17, 1900. The dish line says ten cents. Below the soup section, the menu adds five cents when no meat is ordered. The exhibition calculator received a ten-cent quote from the agent that saw just the dish card. Restoring the section note produced fifteen cents. The base price itself was correctly transcribed. [Dish-only quote](../../experiments/1195-soup-only-quote/runs/dish-row/03-page-7616-alone/response.txt) · [Source page at NYPL](https://digitalcollections.nypl.org/items/510d47db-46b7-a3d9-e040-e00a18064a99)
 

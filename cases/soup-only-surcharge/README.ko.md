@@ -1,6 +1,6 @@
 # 10센트짜리 수프만 주문하면 실제 금액은 15센트였다
 
-[English](README.md) · [1900년 3월 17일 점심 메뉴판](../../experiments/1195-soup-only-quote/fixtures/7616.jpg)
+[English](README.md) · [1900년 3월 17일 점심 메뉴판](../../experiments/1195-soup-only-quote/fixtures/7616.jpg) · [도서관 원본 이미지](https://iiif.nypl.org/iiif/2/466684/full/1600,/0/default.jpg)
 
 포겔상 식당의 부용 수프 가격은 10센트다. 그런데 수프 목록 아래에는 고기 요리를 주문하지 않으면 5센트를 더 받는다는 문구가 있다. 역사 전시의 주문 계산기를 채우는 실험에서 개별 가격 행만 받은 에이전트는 수프 단품에 10센트를 제시했다. 목록 아래의 문구까지 전달하자 15센트를 적었다. 개별 품목의 기본 가격은 처음부터 정확했다. [가격 행만 보고 낸 견적](../../experiments/1195-soup-only-quote/runs/dish-row/03-page-7616-alone/response.txt) · [도서관 소장 원본](https://digitalcollections.nypl.org/items/510d47db-46b7-a3d9-e040-e00a18064a99)
 

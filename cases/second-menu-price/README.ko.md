@@ -1,6 +1,6 @@
 # 메뉴판의 수프 가격은 두 개였고 목록에는 하나만 남았다
 
-[English](README.md) · [1901년 9월 메뉴판 열기](../../experiments/1193-menu-price-register/fixtures/5653.jpg)
+[English](README.md) · [1901년 9월 메뉴판 열기](../../experiments/1193-menu-price-register/fixtures/5653.jpg) · [도서관 원본 이미지](https://iiif.nypl.org/iiif/2/4000015178/full/1600,/0/default.jpg)
 
 깁슨 하우스의 ‘Consomme, Italian’ 줄에는 30센트와 15센트가 함께 인쇄돼 있다. 뉴욕공공도서관의 데이터에는 30센트만 들어 있다. 최저·최고 가격을 요청했을 때 원본 사진을 본 두 응답은 0.15달러와 0.30달러를 적었다. 목록만 본 두 응답은 두 칸 모두 0.30달러로 채웠다. 원본은 두 가격에 각각 어떤 크기가 대응하는지 밝히지 않는다. [도서관 소장 항목](https://digitalcollections.nypl.org/items/510d47db-6dc8-a3d9-e040-e00a18064a99) · [6개 메뉴의 비교 결과](../../experiments/1193-menu-price-register/evaluations/menu-scan.json)
 

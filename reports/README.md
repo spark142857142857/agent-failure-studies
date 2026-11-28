@@ -2,7 +2,7 @@
 
 English · [한국어](README.ko.md) · [Project overview](../README.md)
 
-**1,159 numbered studies.** [Ticket, bulletin and calendar findings](desk-investigation.md) · [Earlier fieldwork](fieldwork.md)
+**1,198 numbered studies.** [Source tables and everyday handoffs](counter-investigation.md) · [Ticket, bulletin and calendar findings](desk-investigation.md) · [Earlier fieldwork](fieldwork.md)
 
 **First 1,000 tasks.** Read the inventory and the five cases selected at that stage. [Findings across 1,000 tasks](1000-tasks.md)
 
