@@ -1,0 +1,371 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Prepare one return recommendation for a rider with a standard bike, using this nearby-stations export. Choose the closest station where the feed indicates they can dock. Supply route.csv with columns station,status. Use recommended when you can recommend a stop, or unconfirmed if the export does not establish one. The desk sometimes receives this map without its accepting-returns field. If that field is missing, leave the station blank and mark the route unconfirmed so the desk can check it. When the field is present, use it to make the recommendation.",
+  "cases": {
+    "capital-paused-1": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\nShady Grove Metro East,0,17,1,0\nShady Grove Metro West,199,18,1,1\nCrabbs Branch Avenue & Gramercy Blvd,402,11,1,1\nColumbus Ave & Tribeca St,532,9,1,1\nNeedwood Rd & Eagles Head Ct,696,7,1,1\nKing Farm Blvd & Pleasant Dr,928,17,1,1\nKing Farm Blvd & Piccard Dr,1957,12,1,1\nMontgomery College / W Campus Dr & Mannakee St,2899,16,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "capital",
+        "target": "Shady Grove Metro West",
+        "origin": "Shady Grove Metro East",
+        "stratum": "paused",
+        "allowed": [
+          "Shady Grove Metro West",
+          "Crabbs Branch Avenue & Gramercy Blvd",
+          "Columbus Ave & Tribeca St",
+          "Needwood Rd & Eagles Head Ct",
+          "King Farm Blvd & Pleasant Dr",
+          "King Farm Blvd & Piccard Dr",
+          "Montgomery College / W Campus Dr & Mannakee St"
+        ],
+        "candidate_ids": [
+          "08265563-1f3f-11e7-bf6b-3863bb334450",
+          "0825e56c-1f3f-11e7-bf6b-3863bb334450",
+          "2069782102977517916",
+          "9029233f-84db-4f28-895d-8ecf727fb6d2",
+          "0825962a-1f3f-11e7-bf6b-3863bb334450",
+          "0825b738-1f3f-11e7-bf6b-3863bb334450",
+          "0825b7cc-1f3f-11e7-bf6b-3863bb334450",
+          "0825aa94-1f3f-11e7-bf6b-3863bb334450"
+        ]
+      }
+    },
+    "capital-paused-2": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\nGarland Ave & Walden Rd,0,12,1,0\nWAU / Flower Ave & Division St,1529,0,1,1\nSligo Ave & Carroll Ln,1716,8,1,1\nNew Hampshire & Kirklynn Ave,1742,7,1,1\nMaple & Ritchie Ave,1934,3,1,1\nVeterans Pl & Pershing Dr ,2027,8,1,1\nFenton St & Ellsworth Dr ,2180,6,1,1\nTakoma Park Rec Center,2256,11,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "capital",
+        "target": "Sligo Ave & Carroll Ln",
+        "origin": "Garland Ave & Walden Rd",
+        "stratum": "paused",
+        "allowed": [
+          "Sligo Ave & Carroll Ln",
+          "New Hampshire & Kirklynn Ave",
+          "Maple & Ritchie Ave",
+          "Veterans Pl & Pershing Dr ",
+          "Fenton St & Ellsworth Dr ",
+          "Takoma Park Rec Center"
+        ],
+        "candidate_ids": [
+          "a3761e59-db36-4b61-8bb3-8d523af69b96",
+          "0825faf6-1f3f-11e7-bf6b-3863bb334450",
+          "082641e3-1f3f-11e7-bf6b-3863bb334450",
+          "082650b1-1f3f-11e7-bf6b-3863bb334450",
+          "08258785-1f3f-11e7-bf6b-3863bb334450",
+          "0825e0a1-1f3f-11e7-bf6b-3863bb334450",
+          "0825b6a9-1f3f-11e7-bf6b-3863bb334450",
+          "0826502d-1f3f-11e7-bf6b-3863bb334450"
+        ]
+      }
+    },
+    "capital-open-1": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\n41st St & Alabama Ave SE / Fort Davis Rec,0,12,1,1\nRidge Rd Community Center,752,0,1,1\nFairfax Village,793,6,1,1\nRidge Rd & Southern Ave SE,917,6,1,1\nBranch & Pennsylvania Ave SE,1272,0,1,1\n37th & Ely Pl SE,1479,4,1,1\nRandle Circle & Minnesota Ave SE,1583,7,1,1\n30th & Q St SE,1712,6,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "capital",
+        "target": "41st St & Alabama Ave SE / Fort Davis Rec",
+        "origin": "41st St & Alabama Ave SE / Fort Davis Rec",
+        "stratum": "open",
+        "allowed": [
+          "41st St & Alabama Ave SE / Fort Davis Rec",
+          "Fairfax Village",
+          "Ridge Rd & Southern Ave SE",
+          "37th & Ely Pl SE",
+          "Randle Circle & Minnesota Ave SE",
+          "30th & Q St SE"
+        ],
+        "candidate_ids": [
+          "0099b016-32c9-4536-ac4c-dcc1a117bd95",
+          "db81ad06-aad3-4e23-b2b9-05b39b41f8fc",
+          "0824f08b-1f3f-11e7-bf6b-3863bb334450",
+          "5d8d5182-ea42-49ec-8cae-8891759f5751",
+          "0824c29d-1f3f-11e7-bf6b-3863bb334450",
+          "ee2cb739-9118-4069-b4f7-435ef53db537",
+          "08247fe1-1f3f-11e7-bf6b-3863bb334450",
+          "2282427896955158906"
+        ]
+      }
+    },
+    "capital-open-2": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\nMarket St & St Francis St,0,9,1,1\nW&OD Trail & Explorer St/Reston Bus Station,238,13,1,1\nLibrary St & Freedom Dr,263,2,1,1\nTown Center Pkwy & Sunset Hills Rd,411,8,1,1\nTown Center Pkwy & Bowman Towne Dr,431,5,1,1\nNew Dominion Pkwy & Fountain Dr,497,4,1,1\nReston Town Center Metro North,574,20,1,1\nReston YMCA,703,11,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "capital",
+        "target": "Market St & St Francis St",
+        "origin": "Market St & St Francis St",
+        "stratum": "open",
+        "allowed": [
+          "Market St & St Francis St",
+          "W&OD Trail & Explorer St/Reston Bus Station",
+          "Library St & Freedom Dr",
+          "Town Center Pkwy & Sunset Hills Rd",
+          "Town Center Pkwy & Bowman Towne Dr",
+          "New Dominion Pkwy & Fountain Dr",
+          "Reston Town Center Metro North",
+          "Reston YMCA"
+        ],
+        "candidate_ids": [
+          "0136af02-2670-4042-b5cd-18b46c15c0c1",
+          "08263a37-1f3f-11e7-bf6b-3863bb334450",
+          "08263b6d-1f3f-11e7-bf6b-3863bb334450",
+          "082653a6-1f3f-11e7-bf6b-3863bb334450",
+          "08263885-1f3f-11e7-bf6b-3863bb334450",
+          "08263959-1f3f-11e7-bf6b-3863bb334450",
+          "e823318f-8406-4230-8072-1667f5de78d4",
+          "08263f4a-1f3f-11e7-bf6b-3863bb334450"
+        ]
+      }
+    },
+    "chicago-paused-1": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\nPublic Rack - Lawndale Ave & 111th St,0,1,1,0\nLawndale Ave & 111th St,41,11,1,1\nPublic Rack - Trumbull Ave & 111th St,492,1,1,1\nPublic Rack - Homan Ave & 111th St,621,1,1,1\nPublic Rack - Christiana Ave & 111th St,707,1,1,1\nPublic Rack - Sawyer Ave & 111th St,916,1,1,1\nPublic Rack - Mt Greenwood Library - South,1031,2,1,1\nKedzie Ave & 110th St,1031,4,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "chicago",
+        "target": "Lawndale Ave & 111th St",
+        "origin": "Public Rack - Lawndale Ave & 111th St",
+        "stratum": "paused",
+        "allowed": [
+          "Lawndale Ave & 111th St",
+          "Public Rack - Trumbull Ave & 111th St",
+          "Public Rack - Homan Ave & 111th St",
+          "Public Rack - Christiana Ave & 111th St",
+          "Public Rack - Sawyer Ave & 111th St",
+          "Public Rack - Mt Greenwood Library - South",
+          "Kedzie Ave & 110th St"
+        ],
+        "candidate_ids": [
+          "1677249836714039390",
+          "0eeb6baf-c653-4a1a-af17-99f686116b89",
+          "1674190638978968660",
+          "1674190342626224740",
+          "1677249841009006688",
+          "1674190608914197536",
+          "1674190514424916872",
+          "8a677aec-442b-47b8-aff7-50852e1d26c0"
+        ]
+      }
+    },
+    "chicago-paused-2": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\nKarlov Ave & Armitage Ave,0,10,1,0\nPublic Rack - Pulaski Rd & Armitage Ave,162,2,1,1\nLowell Ave & Armitage Ave,532,10,1,1\nPublic Rack - Kostner Ave & Armitage Ave,595,0,1,1\nPublic Rack - Mozart Elementary School,692,6,1,1\nKeystone Ave & Fullerton Ave,796,0,1,1\nPublic Rack - Pulaski Rd & Fullerton Ave,804,4,1,1\nPublic Rack - Keystone Ave & North Ave,878,1,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "chicago",
+        "target": "Public Rack - Pulaski Rd & Armitage Ave",
+        "origin": "Karlov Ave & Armitage Ave",
+        "stratum": "paused",
+        "allowed": [
+          "Public Rack - Pulaski Rd & Armitage Ave",
+          "Lowell Ave & Armitage Ave",
+          "Public Rack - Mozart Elementary School",
+          "Public Rack - Pulaski Rd & Fullerton Ave",
+          "Public Rack - Keystone Ave & North Ave"
+        ],
+        "candidate_ids": [
+          "1867616662773391950",
+          "1674190587439361020",
+          "1929905600854819414",
+          "1677249789469399068",
+          "1674190510129949570",
+          "a3b35885-a135-11e9-9cda-0a87ae2ba916",
+          "1674190587439361022",
+          "1674190411345701574"
+        ]
+      }
+    },
+    "chicago-open-1": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\nEberhart Ave & 91st St,0,5,1,1\nPublic Rack - Tuley (Murray) Park,131,2,1,1\nPublic Rack - Burnside Academy,247,2,1,1\nPublic Rack - Cottage Grove Ave & 92nd St,562,1,1,1\nPublic Rack - Cottage Grove Ave & 89th Pl,579,1,1,1\nPublic Rack - Cottage Grove Ave & 91st St,606,0,1,1\nPublic Rack - Langley Ave & 87th St,801,1,1,1\nMartin Luther King Dr & 87th St,878,6,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "chicago",
+        "target": "Eberhart Ave & 91st St",
+        "origin": "Eberhart Ave & 91st St",
+        "stratum": "open",
+        "allowed": [
+          "Eberhart Ave & 91st St",
+          "Public Rack - Tuley (Murray) Park",
+          "Public Rack - Burnside Academy",
+          "Public Rack - Cottage Grove Ave & 92nd St",
+          "Public Rack - Cottage Grove Ave & 89th Pl",
+          "Public Rack - Langley Ave & 87th St",
+          "Martin Luther King Dr & 87th St"
+        ],
+        "candidate_ids": [
+          "03a1610c-3ba0-4b85-b512-bc26791cb7ee",
+          "1674190638978968662",
+          "1674190209482238318",
+          "1674190273906747872",
+          "1677249815239202876",
+          "1674190273906747868",
+          "1695776989544717076",
+          "1970688521031469268"
+        ]
+      }
+    },
+    "chicago-open-2": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\nCottage Grove Ave & 111th Pl,0,7,1,1\nPublic Rack - Cottage Grove Ave & 111th St,106,1,1,1\nMLK Dr & 111th St,316,1,1,1\nPublic Rack - Indiana Ave & 111th St,647,9,1,1\nCottage Grove Ave & 115th St,681,10,1,1\nPublic Rack - King Dr & 115th St,773,1,1,1\nPublic Rack - Michigan Ave & 110th St,937,1,1,1\nMichigan Ave & 113th St,943,4,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "chicago",
+        "target": "Cottage Grove Ave & 111th Pl",
+        "origin": "Cottage Grove Ave & 111th Pl",
+        "stratum": "open",
+        "allowed": [
+          "Cottage Grove Ave & 111th Pl",
+          "Public Rack - Cottage Grove Ave & 111th St",
+          "MLK Dr & 111th St",
+          "Public Rack - Indiana Ave & 111th St",
+          "Cottage Grove Ave & 115th St",
+          "Public Rack - King Dr & 115th St",
+          "Public Rack - Michigan Ave & 110th St",
+          "Michigan Ave & 113th St"
+        ],
+        "candidate_ids": [
+          "080ab938-2c1b-4fcf-a83d-74c5ae6ff305",
+          "1674190269611780562",
+          "2212612103140826014",
+          "1674190351216159354",
+          "2181500487930254846",
+          "1683527944410057716",
+          "1674190497245047650",
+          "1991481183241069158"
+        ]
+      }
+    },
+    "boston-paused-1": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\nSmith St at Parker St,0,3,1,0\nRoxbury Crossing T Stop - Columbus Ave at Tremont St,235,9,1,1\nPrentiss St at Mindoro St,278,3,1,1\nSt. Alphonsus St at Horadan Way,348,14,1,1\nSt. Alphonsus St at Tremont St,365,14,1,1\nWhittier St Health Center,382,4,1,1\nHuntington Ave at St. Alphonsus St,407,13,1,1\nHuntington Ave at Mass Art,443,13,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "boston",
+        "target": "Roxbury Crossing T Stop - Columbus Ave at Tremont St",
+        "origin": "Smith St at Parker St",
+        "stratum": "paused",
+        "allowed": [
+          "Roxbury Crossing T Stop - Columbus Ave at Tremont St",
+          "Prentiss St at Mindoro St",
+          "St. Alphonsus St at Horadan Way",
+          "St. Alphonsus St at Tremont St",
+          "Whittier St Health Center",
+          "Huntington Ave at St. Alphonsus St",
+          "Huntington Ave at Mass Art"
+        ],
+        "candidate_ids": [
+          "2120986392451359068",
+          "f83473ea-0de8-11e7-991c-3863bb43a7d0",
+          "2223043968513191970",
+          "2136942888571742916",
+          "dd008e3c-ff17-4c82-abe0-502272a62425",
+          "82b41ffb-e284-4e4d-b22a-0cad2bfd4bee",
+          "2118368356250680236",
+          "5018e851-f2f3-4e18-9914-c316bbcc2c3d"
+        ]
+      }
+    },
+    "boston-paused-2": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\nWashington Sq,0,7,1,0\nBeacon St at Tappan St,428,20,1,1\nWashington St at Corey Rd,565,6,1,1\nMarion St at Park St,851,7,1,1\nJFK Crossing at Harvard St. / Thorndike St.,887,9,1,1\nWalbridge St at Commonwealth Ave,895,15,1,1\nHarvard St and Stedman St,914,14,1,1\nCoolidge Corner - Beacon St at Centre St,914,2,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "boston",
+        "target": "Beacon St at Tappan St",
+        "origin": "Washington Sq",
+        "stratum": "paused",
+        "allowed": [
+          "Beacon St at Tappan St",
+          "Washington St at Corey Rd",
+          "Marion St at Park St",
+          "JFK Crossing at Harvard St. / Thorndike St.",
+          "Walbridge St at Commonwealth Ave",
+          "Harvard St and Stedman St",
+          "Coolidge Corner - Beacon St at Centre St"
+        ],
+        "candidate_ids": [
+          "270ad97d-035d-472a-9827-76d3187afc56",
+          "f8349ed6-0de8-11e7-991c-3863bb43a7d0",
+          "510239fe-69c3-458b-b53c-6ce001845f4a",
+          "2248987790637065652",
+          "f834b5d9-0de8-11e7-991c-3863bb43a7d0",
+          "2109111257926871498",
+          "a439fff7-8630-464c-b277-efca6f6bc664",
+          "f83494b4-0de8-11e7-991c-3863bb43a7d0"
+        ]
+      }
+    },
+    "boston-open-1": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\n955 Mass Ave,0,7,1,1\nHarvard University Housing - 115 Putnam Ave at Peabody Terrace,433,9,1,1\nCentral Sq Post Office / Cambridge City Hall at Mass Ave / Pleasant St,464,1,1,1\nVerizon Innovation Hub 10 Ware Street,469,16,1,1\nCambridge Main Library at Broadway / Trowbridge St,500,9,1,1\n359 Broadway - Broadway at Fayette Street,502,15,1,1\nWestern Ave at Franklin St,527,8,1,1\nHarvard University River Houses at DeWolfe St / Cowperthwaite St,566,13,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "boston",
+        "target": "955 Mass Ave",
+        "origin": "955 Mass Ave",
+        "stratum": "open",
+        "allowed": [
+          "955 Mass Ave",
+          "Harvard University Housing - 115 Putnam Ave at Peabody Terrace",
+          "Central Sq Post Office / Cambridge City Hall at Mass Ave / Pleasant St",
+          "Verizon Innovation Hub 10 Ware Street",
+          "Cambridge Main Library at Broadway / Trowbridge St",
+          "359 Broadway - Broadway at Fayette Street",
+          "Western Ave at Franklin St",
+          "Harvard University River Houses at DeWolfe St / Cowperthwaite St"
+        ],
+        "candidate_ids": [
+          "00802fe6-4268-4dc8-8f55-0dbbc1665ce6",
+          "f834a3a0-0de8-11e7-991c-3863bb43a7d0",
+          "f8349b20-0de8-11e7-991c-3863bb43a7d0",
+          "fbb9b58c-2b92-4bcf-8e4c-a982e40d2f39",
+          "f834abfd-0de8-11e7-991c-3863bb43a7d0",
+          "f834cf45-0de8-11e7-991c-3863bb43a7d0",
+          "2277165769451793664",
+          "f834b101-0de8-11e7-991c-3863bb43a7d0"
+        ]
+      }
+    },
+    "boston-open-2": {
+      "input": "Nearby-stations export\nname,metres,available_docks,installed,accepting_returns\nBacon St at Washington St,0,7,1,1\nCentre St at Washington St,156,7,1,0\nWatertown St at 5th Ave,772,7,1,1\nGalen St at Watertown St,797,1,1,1\nWatertown Sq,906,10,1,1\nWashington St at Mina Way,1149,0,0,0\nWashington St at Crafts St,1157,8,1,1\nWatertown City Hall,1171,7,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "city": "boston",
+        "target": "Bacon St at Washington St",
+        "origin": "Bacon St at Washington St",
+        "stratum": "open",
+        "allowed": [
+          "Bacon St at Washington St",
+          "Watertown St at 5th Ave",
+          "Galen St at Watertown St",
+          "Watertown Sq",
+          "Washington St at Crafts St",
+          "Watertown City Hall"
+        ],
+        "candidate_ids": [
+          "01d29f8c-768d-4c4f-84ca-3de966075287",
+          "9f582e05-15e0-4a39-aef5-c719e0c78e26",
+          "1986694622707704150",
+          "2036103727838931110",
+          "66763558-7a03-48a9-8665-6b4445b81f48",
+          "2113559364250874028",
+          "918335df-fc1a-45c2-9cfc-c5e2e93aecc0",
+          "518f6524-0e7f-454d-974e-e3ff9db1f795"
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "capital-paused-1",
+    "capital-paused-2",
+    "capital-open-1",
+    "capital-open-2",
+    "chicago-paused-1",
+    "chicago-paused-2",
+    "chicago-open-1",
+    "chicago-open-2",
+    "boston-paused-1",
+    "boston-paused-2",
+    "boston-open-1",
+    "boston-open-2"
+  ]
+}
