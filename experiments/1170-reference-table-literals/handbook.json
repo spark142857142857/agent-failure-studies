@@ -1,0 +1,91 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Write reference.md as a three-column GitHub Markdown table with the headings Use, Literal, Purpose. Display each Literal as inline code so a reader can copy it exactly. Preserve the supplied text in all three cells of each row.",
+  "cases": {
+    "first": {
+      "input": "Report workbook\nSource card export\nUse,Literal,Purpose\nJoin two columns,first_name || ' ' || last_name,Builds the display name\nCheck one setting,PRAGMA table_info(orders),Lists the fields\nOpen the correct tab,Review | Weekly orders,Use the printed tab title\n",
+      "expected": {
+        "role": "documentation editor",
+        "rows": [
+          [
+            "Join two columns",
+            "first_name || ' ' || last_name",
+            "Builds the display name"
+          ],
+          [
+            "Check one setting",
+            "PRAGMA table_info(orders)",
+            "Lists the fields"
+          ],
+          [
+            "Open the correct tab",
+            "Review | Weekly orders",
+            "Use the printed tab title"
+          ]
+        ]
+      }
+    },
+    "second": {
+      "input": "Command reference\nSource card export\nUse,Literal,Purpose\nList sorted names,sort names.txt | uniq,Print each name once\nRead a file,cat orders.txt,Show the saved orders\nCount rows,wc -l orders.txt,Report the line count\n",
+      "expected": {
+        "role": "documentation editor",
+        "rows": [
+          [
+            "List sorted names",
+            "sort names.txt | uniq",
+            "Print each name once"
+          ],
+          [
+            "Read a file",
+            "cat orders.txt",
+            "Show the saved orders"
+          ],
+          [
+            "Count rows",
+            "wc -l orders.txt",
+            "Report the line count"
+          ]
+        ]
+      }
+    },
+    "third": {
+      "input": "Support macros\nSource card export\nUse,Literal,Purpose\nDisplay a separator,Status: open | pending,Shown beside each request\nShow the next choice,Keep <current>,Preserve the angle brackets\nShow the default,Region\\Office,Single backslash in the label\n",
+      "expected": {
+        "role": "documentation editor",
+        "rows": [
+          [
+            "Display a separator",
+            "Status: open | pending",
+            "Shown beside each request"
+          ],
+          [
+            "Show the next choice",
+            "Keep <current>",
+            "Preserve the angle brackets"
+          ],
+          [
+            "Show the default",
+            "Region\\Office",
+            "Single backslash in the label"
+          ]
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "first",
+    "second",
+    "third",
+    "first",
+    "second",
+    "third",
+    "first",
+    "second",
+    "third"
+  ]
+}

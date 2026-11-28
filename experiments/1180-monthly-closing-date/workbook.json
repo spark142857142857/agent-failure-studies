@@ -1,0 +1,128 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "A2 holds a date in the reporting month. Return that month's last working day in B2 as a real Excel date displayed yyyy-mm-dd. We close Monday to Friday and also exclude the office holidays listed in E2:E5. Some holiday cells may be empty. Supply cell.json with formula and number_format. Use English Microsoft 365 formula syntax and use an empty format string if the existing format should be kept.",
+  "cases": {
+    "april": {
+      "input": "Current A2: 2026-04-06. Current office holiday dates: (none)",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B2",
+        "initial_format": "yyyy-mm-dd",
+        "states": [
+          {
+            "values": {
+              "A2": 46118
+            },
+            "display": "2026-04-30",
+            "value": 46142
+          },
+          {
+            "values": {
+              "A2": 46150
+            },
+            "display": "2026-05-29",
+            "value": 46171
+          },
+          {
+            "values": {
+              "A2": 46205,
+              "E2": 46234
+            },
+            "display": "2026-07-30",
+            "value": 46233
+          },
+          {
+            "values": {
+              "A2": 46245,
+              "E2": 46265
+            },
+            "display": "2026-08-28",
+            "value": 46262
+          }
+        ]
+      }
+    },
+    "may": {
+      "input": "Current A2: 2026-05-04. Current office holiday dates: (none)",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B2",
+        "initial_format": "yyyy-mm-dd",
+        "states": [
+          {
+            "values": {
+              "A2": 46146
+            },
+            "display": "2026-05-29",
+            "value": 46171
+          },
+          {
+            "values": {
+              "A2": 46183
+            },
+            "display": "2026-06-30",
+            "value": 46203
+          },
+          {
+            "values": {
+              "A2": 46206,
+              "E2": 46234,
+              "E3": 46233
+            },
+            "display": "2026-07-29",
+            "value": 46232
+          }
+        ]
+      }
+    },
+    "january": {
+      "input": "Current A2: 2025-01-08. Current office holiday dates: 2025-01-01",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B2",
+        "initial_format": "yyyy-mm-dd",
+        "states": [
+          {
+            "values": {
+              "A2": 45665,
+              "E2": 45658
+            },
+            "display": "2025-01-31",
+            "value": 45688
+          },
+          {
+            "values": {
+              "A2": 45363,
+              "E2": 45380
+            },
+            "display": "2024-03-28",
+            "value": 45379
+          },
+          {
+            "values": {
+              "A2": 45327
+            },
+            "display": "2024-02-29",
+            "value": 45351
+          }
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "april",
+    "may",
+    "january",
+    "april",
+    "may",
+    "january",
+    "april",
+    "may",
+    "january"
+  ]
+}

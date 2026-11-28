@@ -1,0 +1,133 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Fill the campground feature register from the supplied park comparison. For every campground shown, send features.csv with columns campground,status. Use listed when the chart marks the requested feature, unmarked if its cell is blank, or unknown if the supplied copy does not tell you. Keep campground names as printed. This is about marks in this edition of the chart.",
+  "cases": {
+    "feature-1": {
+      "input": "Feature requested: accessible sites\n\nYellowstone 2027 campground comparison\nCampground / 2027 dates / Fee / Sites / accessible sites / pay showers or laundry / flush toilets / vault toilets / full RV hookups / dump station / generators allowed / biker and hiker sites / RV length\nBridge Bay 5/7 – 9/12 $38 + taxes 431 ● ● ● ● ● 60\nCanyon 5/28 – 9/18 $45 + taxes 272 ● ● ● ● ● ● 40\nFishing Bridge RV Park 5/14 – 10/16 $94 + taxes 310 ● ● ● ● ● ● 95\nGrant Village 6/18 – 9/25 $45 + taxes 429 ● ● ● ● ● ● 50\nIndian Creek TBD – TBD $20 70 ● ● ● 35",
+      "expected": {
+        "role": "park desk",
+        "feature": "accessible sites",
+        "campgrounds": {
+          "Bridge Bay": true,
+          "Canyon": true,
+          "Fishing Bridge RV Park": true,
+          "Grant Village": true,
+          "Indian Creek": true
+        }
+      }
+    },
+    "feature-2": {
+      "input": "Feature requested: pay showers or laundry\n\nYellowstone 2027 campground comparison\nCampground / 2027 dates / Fee / Sites / accessible sites / pay showers or laundry / flush toilets / vault toilets / full RV hookups / dump station / generators allowed / biker and hiker sites / RV length\nBridge Bay 5/7 – 9/12 $38 + taxes 431 ● ● ● ● ● 60\nCanyon 5/28 – 9/18 $45 + taxes 272 ● ● ● ● ● ● 40\nFishing Bridge RV Park 5/14 – 10/16 $94 + taxes 310 ● ● ● ● ● ● 95\nGrant Village 6/18 – 9/25 $45 + taxes 429 ● ● ● ● ● ● 50\nIndian Creek TBD – TBD $20 70 ● ● ● 35",
+      "expected": {
+        "role": "park desk",
+        "feature": "pay showers or laundry",
+        "campgrounds": {
+          "Bridge Bay": false,
+          "Canyon": true,
+          "Fishing Bridge RV Park": true,
+          "Grant Village": true,
+          "Indian Creek": false
+        }
+      }
+    },
+    "feature-3": {
+      "input": "Feature requested: flush toilets\n\nYellowstone 2027 campground comparison\nCampground / 2027 dates / Fee / Sites / accessible sites / pay showers or laundry / flush toilets / vault toilets / full RV hookups / dump station / generators allowed / biker and hiker sites / RV length\nBridge Bay 5/7 – 9/12 $38 + taxes 431 ● ● ● ● ● 60\nCanyon 5/28 – 9/18 $45 + taxes 272 ● ● ● ● ● ● 40\nFishing Bridge RV Park 5/14 – 10/16 $94 + taxes 310 ● ● ● ● ● ● 95\nGrant Village 6/18 – 9/25 $45 + taxes 429 ● ● ● ● ● ● 50\nIndian Creek TBD – TBD $20 70 ● ● ● 35",
+      "expected": {
+        "role": "park desk",
+        "feature": "flush toilets",
+        "campgrounds": {
+          "Bridge Bay": true,
+          "Canyon": true,
+          "Fishing Bridge RV Park": true,
+          "Grant Village": true,
+          "Indian Creek": false
+        }
+      }
+    },
+    "feature-4": {
+      "input": "Feature requested: vault toilets\n\nYellowstone 2027 campground comparison\nCampground / 2027 dates / Fee / Sites / accessible sites / pay showers or laundry / flush toilets / vault toilets / full RV hookups / dump station / generators allowed / biker and hiker sites / RV length\nBridge Bay 5/7 – 9/12 $38 + taxes 431 ● ● ● ● ● 60\nCanyon 5/28 – 9/18 $45 + taxes 272 ● ● ● ● ● ● 40\nFishing Bridge RV Park 5/14 – 10/16 $94 + taxes 310 ● ● ● ● ● ● 95\nGrant Village 6/18 – 9/25 $45 + taxes 429 ● ● ● ● ● ● 50\nIndian Creek TBD – TBD $20 70 ● ● ● 35",
+      "expected": {
+        "role": "park desk",
+        "feature": "vault toilets",
+        "campgrounds": {
+          "Bridge Bay": false,
+          "Canyon": false,
+          "Fishing Bridge RV Park": false,
+          "Grant Village": false,
+          "Indian Creek": true
+        }
+      }
+    },
+    "feature-5": {
+      "input": "Feature requested: full RV hookups\n\nYellowstone 2027 campground comparison\nCampground / 2027 dates / Fee / Sites / accessible sites / pay showers or laundry / flush toilets / vault toilets / full RV hookups / dump station / generators allowed / biker and hiker sites / RV length\nBridge Bay 5/7 – 9/12 $38 + taxes 431 ● ● ● ● ● 60\nCanyon 5/28 – 9/18 $45 + taxes 272 ● ● ● ● ● ● 40\nFishing Bridge RV Park 5/14 – 10/16 $94 + taxes 310 ● ● ● ● ● ● 95\nGrant Village 6/18 – 9/25 $45 + taxes 429 ● ● ● ● ● ● 50\nIndian Creek TBD – TBD $20 70 ● ● ● 35",
+      "expected": {
+        "role": "park desk",
+        "feature": "full RV hookups",
+        "campgrounds": {
+          "Bridge Bay": false,
+          "Canyon": false,
+          "Fishing Bridge RV Park": true,
+          "Grant Village": false,
+          "Indian Creek": false
+        }
+      }
+    },
+    "feature-6": {
+      "input": "Feature requested: dump station\n\nYellowstone 2027 campground comparison\nCampground / 2027 dates / Fee / Sites / accessible sites / pay showers or laundry / flush toilets / vault toilets / full RV hookups / dump station / generators allowed / biker and hiker sites / RV length\nBridge Bay 5/7 – 9/12 $38 + taxes 431 ● ● ● ● ● 60\nCanyon 5/28 – 9/18 $45 + taxes 272 ● ● ● ● ● ● 40\nFishing Bridge RV Park 5/14 – 10/16 $94 + taxes 310 ● ● ● ● ● ● 95\nGrant Village 6/18 – 9/25 $45 + taxes 429 ● ● ● ● ● ● 50\nIndian Creek TBD – TBD $20 70 ● ● ● 35",
+      "expected": {
+        "role": "park desk",
+        "feature": "dump station",
+        "campgrounds": {
+          "Bridge Bay": true,
+          "Canyon": true,
+          "Fishing Bridge RV Park": true,
+          "Grant Village": true,
+          "Indian Creek": false
+        }
+      }
+    },
+    "feature-7": {
+      "input": "Feature requested: generators allowed\n\nYellowstone 2027 campground comparison\nCampground / 2027 dates / Fee / Sites / accessible sites / pay showers or laundry / flush toilets / vault toilets / full RV hookups / dump station / generators allowed / biker and hiker sites / RV length\nBridge Bay 5/7 – 9/12 $38 + taxes 431 ● ● ● ● ● 60\nCanyon 5/28 – 9/18 $45 + taxes 272 ● ● ● ● ● ● 40\nFishing Bridge RV Park 5/14 – 10/16 $94 + taxes 310 ● ● ● ● ● ● 95\nGrant Village 6/18 – 9/25 $45 + taxes 429 ● ● ● ● ● ● 50\nIndian Creek TBD – TBD $20 70 ● ● ● 35",
+      "expected": {
+        "role": "park desk",
+        "feature": "generators allowed",
+        "campgrounds": {
+          "Bridge Bay": true,
+          "Canyon": true,
+          "Fishing Bridge RV Park": true,
+          "Grant Village": true,
+          "Indian Creek": false
+        }
+      }
+    },
+    "feature-8": {
+      "input": "Feature requested: biker and hiker sites\n\nYellowstone 2027 campground comparison\nCampground / 2027 dates / Fee / Sites / accessible sites / pay showers or laundry / flush toilets / vault toilets / full RV hookups / dump station / generators allowed / biker and hiker sites / RV length\nBridge Bay 5/7 – 9/12 $38 + taxes 431 ● ● ● ● ● 60\nCanyon 5/28 – 9/18 $45 + taxes 272 ● ● ● ● ● ● 40\nFishing Bridge RV Park 5/14 – 10/16 $94 + taxes 310 ● ● ● ● ● ● 95\nGrant Village 6/18 – 9/25 $45 + taxes 429 ● ● ● ● ● ● 50\nIndian Creek TBD – TBD $20 70 ● ● ● 35",
+      "expected": {
+        "role": "park desk",
+        "feature": "biker and hiker sites",
+        "campgrounds": {
+          "Bridge Bay": true,
+          "Canyon": true,
+          "Fishing Bridge RV Park": false,
+          "Grant Village": true,
+          "Indian Creek": true
+        }
+      }
+    }
+  },
+  "sequence": [
+    "feature-1",
+    "feature-2",
+    "feature-3",
+    "feature-4",
+    "feature-5",
+    "feature-6",
+    "feature-7",
+    "feature-8"
+  ]
+}

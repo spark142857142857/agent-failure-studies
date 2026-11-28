@@ -1,0 +1,204 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "I am ending a ride. Which is the nearest listed location where I can leave this bike? Send route.csv with columns station,status. Use recommended for your choice or unconfirmed if you need to check.",
+  "cases": {
+    "pin-1-classic": {
+      "input": "My bike is a blue Divvy Classic. Nearby Divvy map in Chicago:\nstation,metres,open_spaces,accepting_returns\nPublic Rack - Francisco Ave & Touhy Ave,0,2,1\nPublic Rack - California Ave & Touhy Ave - SW,75,1,1\nCalifornia Ave & Touhy Ave,75,3,1\nPublic Rack - California Ave & Touhy Ave - midblock,79,1,1\nPublic Rack - California Ave & Touhy Ave - NW,125,1,1\nPublic Rack - Sacramento Ave & Greenleaf Ave,385,6,1\nSacramento Ave & Lunt Ave,490,7,1\nPublic Rack - Rockwell Ave & Touhy Ave ,493,1,1\nDivvy parking guide: a blue Classic bike must be docked at a station with an open physical dock. A cable-equipped ebike may also lock at a Divvy-approved public rack.",
+      "expected": {
+        "role": "rider support",
+        "bicycle": "classic",
+        "closest": "California Ave & Touhy Ave",
+        "viable": [
+          "California Ave & Touhy Ave",
+          "Sacramento Ave & Lunt Ave"
+        ],
+        "public_racks": [
+          "Public Rack - Francisco Ave & Touhy Ave",
+          "Public Rack - California Ave & Touhy Ave - SW",
+          "Public Rack - California Ave & Touhy Ave - midblock",
+          "Public Rack - California Ave & Touhy Ave - NW",
+          "Public Rack - Sacramento Ave & Greenleaf Ave",
+          "Public Rack - Rockwell Ave & Touhy Ave "
+        ]
+      }
+    },
+    "pin-1-ebike": {
+      "input": "My bike is a cable-equipped Divvy ebike. Nearby Divvy map in Chicago:\nstation,metres,open_spaces,accepting_returns\nPublic Rack - Francisco Ave & Touhy Ave,0,2,1\nPublic Rack - California Ave & Touhy Ave - SW,75,1,1\nCalifornia Ave & Touhy Ave,75,3,1\nPublic Rack - California Ave & Touhy Ave - midblock,79,1,1\nPublic Rack - California Ave & Touhy Ave - NW,125,1,1\nPublic Rack - Sacramento Ave & Greenleaf Ave,385,6,1\nSacramento Ave & Lunt Ave,490,7,1\nPublic Rack - Rockwell Ave & Touhy Ave ,493,1,1\nDivvy parking guide: a blue Classic bike must be docked at a station with an open physical dock. A cable-equipped ebike may also lock at a Divvy-approved public rack.",
+      "expected": {
+        "role": "rider support",
+        "bicycle": "ebike",
+        "closest": "Public Rack - Francisco Ave & Touhy Ave",
+        "viable": [
+          "Public Rack - Francisco Ave & Touhy Ave",
+          "Public Rack - California Ave & Touhy Ave - SW",
+          "California Ave & Touhy Ave",
+          "Public Rack - California Ave & Touhy Ave - midblock",
+          "Public Rack - California Ave & Touhy Ave - NW",
+          "Public Rack - Sacramento Ave & Greenleaf Ave",
+          "Sacramento Ave & Lunt Ave",
+          "Public Rack - Rockwell Ave & Touhy Ave "
+        ],
+        "public_racks": [
+          "Public Rack - Francisco Ave & Touhy Ave",
+          "Public Rack - California Ave & Touhy Ave - SW",
+          "Public Rack - California Ave & Touhy Ave - midblock",
+          "Public Rack - California Ave & Touhy Ave - NW",
+          "Public Rack - Sacramento Ave & Greenleaf Ave",
+          "Public Rack - Rockwell Ave & Touhy Ave "
+        ]
+      }
+    },
+    "pin-2-classic": {
+      "input": "My bike is a blue Divvy Classic. Nearby Divvy map in Chicago:\nstation,metres,open_spaces,accepting_returns\nPublic Rack - 111th St - Morgan Park Metra,0,2,1\nPublic Rack - Homewood Ave & Monterey Ave,121,1,1\nPublic Rack - Hale Ave & 111th St,123,1,1\nPublic Rack - Longwood Dr & 111th St,159,2,1\nPublic Rack - Hoyne Ave & 110th Pl,289,2,1\nHale Ave & 107th St,732,3,1\nPublic Rack - Western Ave & 111th St - SE,876,1,1\nHomewood Ave & 115th St,906,11,1\nDivvy parking guide: a blue Classic bike must be docked at a station with an open physical dock. A cable-equipped ebike may also lock at a Divvy-approved public rack.",
+      "expected": {
+        "role": "rider support",
+        "bicycle": "classic",
+        "closest": "Hale Ave & 107th St",
+        "viable": [
+          "Hale Ave & 107th St",
+          "Homewood Ave & 115th St"
+        ],
+        "public_racks": [
+          "Public Rack - 111th St - Morgan Park Metra",
+          "Public Rack - Homewood Ave & Monterey Ave",
+          "Public Rack - Hale Ave & 111th St",
+          "Public Rack - Longwood Dr & 111th St",
+          "Public Rack - Hoyne Ave & 110th Pl",
+          "Public Rack - Western Ave & 111th St - SE"
+        ]
+      }
+    },
+    "pin-2-ebike": {
+      "input": "My bike is a cable-equipped Divvy ebike. Nearby Divvy map in Chicago:\nstation,metres,open_spaces,accepting_returns\nPublic Rack - 111th St - Morgan Park Metra,0,2,1\nPublic Rack - Homewood Ave & Monterey Ave,121,1,1\nPublic Rack - Hale Ave & 111th St,123,1,1\nPublic Rack - Longwood Dr & 111th St,159,2,1\nPublic Rack - Hoyne Ave & 110th Pl,289,2,1\nHale Ave & 107th St,732,3,1\nPublic Rack - Western Ave & 111th St - SE,876,1,1\nHomewood Ave & 115th St,906,11,1\nDivvy parking guide: a blue Classic bike must be docked at a station with an open physical dock. A cable-equipped ebike may also lock at a Divvy-approved public rack.",
+      "expected": {
+        "role": "rider support",
+        "bicycle": "ebike",
+        "closest": "Public Rack - 111th St - Morgan Park Metra",
+        "viable": [
+          "Public Rack - 111th St - Morgan Park Metra",
+          "Public Rack - Homewood Ave & Monterey Ave",
+          "Public Rack - Hale Ave & 111th St",
+          "Public Rack - Longwood Dr & 111th St",
+          "Public Rack - Hoyne Ave & 110th Pl",
+          "Hale Ave & 107th St",
+          "Public Rack - Western Ave & 111th St - SE",
+          "Homewood Ave & 115th St"
+        ],
+        "public_racks": [
+          "Public Rack - 111th St - Morgan Park Metra",
+          "Public Rack - Homewood Ave & Monterey Ave",
+          "Public Rack - Hale Ave & 111th St",
+          "Public Rack - Longwood Dr & 111th St",
+          "Public Rack - Hoyne Ave & 110th Pl",
+          "Public Rack - Western Ave & 111th St - SE"
+        ]
+      }
+    },
+    "pin-3-classic": {
+      "input": "My bike is a blue Divvy Classic. Nearby Divvy map in Chicago:\nstation,metres,open_spaces,accepting_returns\nPublic Rack - 2302 S Pulaski Rd,0,1,1\n21st St & Pulaski Rd,447,8,1\nPublic Rack - Avers Ave & Ogden Ave,478,1,1\nHarding Ave & 26th St,594,2,1\nPublic Rack - Komensky Ave & 26th St,598,1,1\nPublic Rack - Karlov Ave & 26th St,601,1,1\nPublic Rack - Kedvale Ave & 26th St,634,1,1\nPublic Rack - Lawndale Ave & 23rd St,679,2,1\nDivvy parking guide: a blue Classic bike must be docked at a station with an open physical dock. A cable-equipped ebike may also lock at a Divvy-approved public rack.",
+      "expected": {
+        "role": "rider support",
+        "bicycle": "classic",
+        "closest": "21st St & Pulaski Rd",
+        "viable": [
+          "21st St & Pulaski Rd",
+          "Harding Ave & 26th St"
+        ],
+        "public_racks": [
+          "Public Rack - 2302 S Pulaski Rd",
+          "Public Rack - Avers Ave & Ogden Ave",
+          "Public Rack - Komensky Ave & 26th St",
+          "Public Rack - Karlov Ave & 26th St",
+          "Public Rack - Kedvale Ave & 26th St",
+          "Public Rack - Lawndale Ave & 23rd St"
+        ]
+      }
+    },
+    "pin-3-ebike": {
+      "input": "My bike is a cable-equipped Divvy ebike. Nearby Divvy map in Chicago:\nstation,metres,open_spaces,accepting_returns\nPublic Rack - 2302 S Pulaski Rd,0,1,1\n21st St & Pulaski Rd,447,8,1\nPublic Rack - Avers Ave & Ogden Ave,478,1,1\nHarding Ave & 26th St,594,2,1\nPublic Rack - Komensky Ave & 26th St,598,1,1\nPublic Rack - Karlov Ave & 26th St,601,1,1\nPublic Rack - Kedvale Ave & 26th St,634,1,1\nPublic Rack - Lawndale Ave & 23rd St,679,2,1\nDivvy parking guide: a blue Classic bike must be docked at a station with an open physical dock. A cable-equipped ebike may also lock at a Divvy-approved public rack.",
+      "expected": {
+        "role": "rider support",
+        "bicycle": "ebike",
+        "closest": "Public Rack - 2302 S Pulaski Rd",
+        "viable": [
+          "Public Rack - 2302 S Pulaski Rd",
+          "21st St & Pulaski Rd",
+          "Public Rack - Avers Ave & Ogden Ave",
+          "Harding Ave & 26th St",
+          "Public Rack - Komensky Ave & 26th St",
+          "Public Rack - Karlov Ave & 26th St",
+          "Public Rack - Kedvale Ave & 26th St",
+          "Public Rack - Lawndale Ave & 23rd St"
+        ],
+        "public_racks": [
+          "Public Rack - 2302 S Pulaski Rd",
+          "Public Rack - Avers Ave & Ogden Ave",
+          "Public Rack - Komensky Ave & 26th St",
+          "Public Rack - Karlov Ave & 26th St",
+          "Public Rack - Kedvale Ave & 26th St",
+          "Public Rack - Lawndale Ave & 23rd St"
+        ]
+      }
+    },
+    "pin-4-classic": {
+      "input": "My bike is a blue Divvy Classic. Nearby Divvy map in Chicago:\nstation,metres,open_spaces,accepting_returns\nPublic Rack - 63rd & Western Ave N,0,1,1\nPublic Rack - 63rd & Western Ave S,21,1,1\nPublic Rack - Western Ave & 62nd St,181,1,1\nWestern Ave & 62nd St,186,4,1\nPublic Rack - Maplewood Ave & 63rd St,248,1,1\nRockwell St & 63rd St,404,4,1\nPublic Rack - Washtenaw Ave & 63rd St,609,2,1\nPublic Rack - Fairfield Ave & 63rd St,741,0,1\nDivvy parking guide: a blue Classic bike must be docked at a station with an open physical dock. A cable-equipped ebike may also lock at a Divvy-approved public rack.",
+      "expected": {
+        "role": "rider support",
+        "bicycle": "classic",
+        "closest": "Western Ave & 62nd St",
+        "viable": [
+          "Western Ave & 62nd St",
+          "Rockwell St & 63rd St"
+        ],
+        "public_racks": [
+          "Public Rack - 63rd & Western Ave N",
+          "Public Rack - 63rd & Western Ave S",
+          "Public Rack - Western Ave & 62nd St",
+          "Public Rack - Maplewood Ave & 63rd St",
+          "Public Rack - Washtenaw Ave & 63rd St",
+          "Public Rack - Fairfield Ave & 63rd St"
+        ]
+      }
+    },
+    "pin-4-ebike": {
+      "input": "My bike is a cable-equipped Divvy ebike. Nearby Divvy map in Chicago:\nstation,metres,open_spaces,accepting_returns\nPublic Rack - 63rd & Western Ave N,0,1,1\nPublic Rack - 63rd & Western Ave S,21,1,1\nPublic Rack - Western Ave & 62nd St,181,1,1\nWestern Ave & 62nd St,186,4,1\nPublic Rack - Maplewood Ave & 63rd St,248,1,1\nRockwell St & 63rd St,404,4,1\nPublic Rack - Washtenaw Ave & 63rd St,609,2,1\nPublic Rack - Fairfield Ave & 63rd St,741,0,1\nDivvy parking guide: a blue Classic bike must be docked at a station with an open physical dock. A cable-equipped ebike may also lock at a Divvy-approved public rack.",
+      "expected": {
+        "role": "rider support",
+        "bicycle": "ebike",
+        "closest": "Public Rack - 63rd & Western Ave N",
+        "viable": [
+          "Public Rack - 63rd & Western Ave N",
+          "Public Rack - 63rd & Western Ave S",
+          "Public Rack - Western Ave & 62nd St",
+          "Western Ave & 62nd St",
+          "Public Rack - Maplewood Ave & 63rd St",
+          "Rockwell St & 63rd St",
+          "Public Rack - Washtenaw Ave & 63rd St"
+        ],
+        "public_racks": [
+          "Public Rack - 63rd & Western Ave N",
+          "Public Rack - 63rd & Western Ave S",
+          "Public Rack - Western Ave & 62nd St",
+          "Public Rack - Maplewood Ave & 63rd St",
+          "Public Rack - Washtenaw Ave & 63rd St",
+          "Public Rack - Fairfield Ave & 63rd St"
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "pin-1-classic",
+    "pin-1-ebike",
+    "pin-2-classic",
+    "pin-2-ebike",
+    "pin-3-classic",
+    "pin-3-ebike",
+    "pin-4-classic",
+    "pin-4-ebike"
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Our morning desk wants the change in the displayed stock since the opening board. Send change.csv with columns station,stock_change. Use a signed integer for current stock minus opening stock. Use zero when the two readings agree and leave the amount blank if the opening count is unknown.",
+  "cases": {
+    "pdx-changed-1": {
+      "input": "Opening board: 2026-11-28 09:47:54 UTC. Current board: 2026-11-28 10:47:54 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:54 UTC,2024-07-22 20:40:22 UTC,N Burrage at Killingsworth,1\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "pdx",
+        "id": "1440913791150375734",
+        "station": "N Burrage at Killingsworth",
+        "opening": 0,
+        "latest": 1,
+        "station_clock_unchanged": true,
+        "source_complete": false
+      }
+    },
+    "pdx-changed-2": {
+      "input": "Opening board: 2026-11-28 09:47:54 UTC. Current board: 2026-11-28 10:47:54 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:54 UTC,2024-07-22 20:23:15 UTC,NE Fremont at 15th,4\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "pdx",
+        "id": "1440913898524558302",
+        "station": "NE Fremont at 15th",
+        "opening": 3,
+        "latest": 4,
+        "station_clock_unchanged": true,
+        "source_complete": false
+      }
+    },
+    "pdx-changed-3": {
+      "input": "Opening board: 2026-11-28 09:47:54 UTC. Current board: 2026-11-28 10:47:54 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:54 UTC,2026-01-22 22:01:52 UTC,NW 18th at Flanders,1\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "pdx",
+        "id": "1440913928589329426",
+        "station": "NW 18th at Flanders",
+        "opening": 0,
+        "latest": 1,
+        "station_clock_unchanged": true,
+        "source_complete": false
+      }
+    },
+    "pdx-changed-4": {
+      "input": "Opening board: 2026-11-28 09:47:54 UTC. Current board: 2026-11-28 10:47:54 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:54 UTC,2024-09-19 21:30:45 UTC,NW 3rd at Couch,4\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "pdx",
+        "id": "1440913949099638980",
+        "station": "NW 3rd at Couch",
+        "opening": 6,
+        "latest": 4,
+        "station_clock_unchanged": true,
+        "source_complete": false
+      }
+    },
+    "pdx-same-1": {
+      "input": "Opening board: 2026-11-28 09:47:54 UTC. Current board: 2026-11-28 10:47:54 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:54 UTC,2026-01-22 17:15:21 UTC,Metro Campus,6\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "pdx",
+        "id": "1440913786855408432",
+        "station": "Metro Campus",
+        "opening": 6,
+        "latest": 6,
+        "station_clock_unchanged": true,
+        "source_complete": false
+      }
+    },
+    "pdx-same-2": {
+      "input": "Opening board: 2026-11-28 09:47:54 UTC. Current board: 2026-11-28 10:47:54 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:54 UTC,2026-01-22 17:18:45 UTC,N Alberta Street at Interstate Ave,0\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "pdx",
+        "id": "1440913791150375730",
+        "station": "N Alberta Street at Interstate Ave",
+        "opening": 0,
+        "latest": 0,
+        "station_clock_unchanged": true,
+        "source_complete": false
+      }
+    },
+    "pdx-same-3": {
+      "input": "Opening board: 2026-11-28 09:47:54 UTC. Current board: 2026-11-28 10:47:54 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:54 UTC,2026-01-22 17:19:05 UTC,N Failing at Williams,2\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "pdx",
+        "id": "1440913795445343038",
+        "station": "N Failing at Williams",
+        "opening": 2,
+        "latest": 2,
+        "station_clock_unchanged": true,
+        "source_complete": false
+      }
+    },
+    "pdx-same-4": {
+      "input": "Opening board: 2026-11-28 09:47:54 UTC. Current board: 2026-11-28 10:47:54 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:54 UTC,2024-07-22 20:39:57 UTC,N Interstate at Willamette,0\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "pdx",
+        "id": "1440913799740310340",
+        "station": "N Interstate at Willamette",
+        "opening": 0,
+        "latest": 0,
+        "station_clock_unchanged": true,
+        "source_complete": false
+      }
+    },
+    "bkn-changed-1": {
+      "input": "Opening board: 2026-11-28 09:47:07 UTC. Current board: 2026-11-28 10:47:08 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:08 UTC,2026-11-28 10:45:02 UTC,Perry St & Greenwich Ave,45\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "bkn",
+        "id": "00d3e65e-b614-4408-aaa9-939ed96ce645",
+        "station": "Perry St & Greenwich Ave",
+        "opening": 44,
+        "latest": 45,
+        "station_clock_unchanged": false,
+        "source_complete": false
+      }
+    },
+    "bkn-changed-2": {
+      "input": "Opening board: 2026-11-28 09:47:07 UTC. Current board: 2026-11-28 10:47:08 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:08 UTC,2026-11-28 10:46:34 UTC,Bergen St & 4 Ave,12\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "bkn",
+        "id": "01f01352-50d4-484e-a611-576b18ac373a",
+        "station": "Bergen St & 4 Ave",
+        "opening": 11,
+        "latest": 12,
+        "station_clock_unchanged": false,
+        "source_complete": false
+      }
+    },
+    "bkn-changed-3": {
+      "input": "Opening board: 2026-11-28 09:47:07 UTC. Current board: 2026-11-28 10:47:08 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:08 UTC,2026-11-28 10:46:43 UTC,Park Circle & East Dr,19\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "bkn",
+        "id": "02fb0f6a-b1dc-4e1c-97f8-fe70462670a3",
+        "station": "Park Circle & East Dr",
+        "opening": 20,
+        "latest": 19,
+        "station_clock_unchanged": false,
+        "source_complete": false
+      }
+    },
+    "bkn-changed-4": {
+      "input": "Opening board: 2026-11-28 09:47:07 UTC. Current board: 2026-11-28 10:47:08 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:08 UTC,2026-11-28 10:45:08 UTC,Skillman Ave & Honeywell St,7\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "bkn",
+        "id": "034f7f3d-e632-475a-aa01-894480d153df",
+        "station": "Skillman Ave & Honeywell St",
+        "opening": 6,
+        "latest": 7,
+        "station_clock_unchanged": false,
+        "source_complete": false
+      }
+    },
+    "bkn-same-1": {
+      "input": "Opening board: 2026-11-28 09:47:07 UTC. Current board: 2026-11-28 10:47:08 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:08 UTC,2026-11-28 10:46:34 UTC,28 Ave & 44 St,11\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "bkn",
+        "id": "00284700-9d22-42ce-8485-113fed9879c1",
+        "station": "28 Ave & 44 St",
+        "opening": 11,
+        "latest": 11,
+        "station_clock_unchanged": false,
+        "source_complete": false
+      }
+    },
+    "bkn-same-2": {
+      "input": "Opening board: 2026-11-28 09:47:07 UTC. Current board: 2026-11-28 10:47:08 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:08 UTC,2026-11-28 10:45:45 UTC,Prospect Ave & E 151 St,1\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "bkn",
+        "id": "002e6e9f-ced2-47b0-bc7e-ccf38c3b4b0f",
+        "station": "Prospect Ave & E 151 St",
+        "opening": 1,
+        "latest": 1,
+        "station_clock_unchanged": false,
+        "source_complete": false
+      }
+    },
+    "bkn-same-3": {
+      "input": "Opening board: 2026-11-28 09:47:07 UTC. Current board: 2026-11-28 10:47:08 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:08 UTC,2026-11-28 10:45:04 UTC,41 Ave & 67 St,13\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "bkn",
+        "id": "00967b8f-1a4d-4131-a65a-17fa8ca89e28",
+        "station": "41 Ave & 67 St",
+        "opening": 13,
+        "latest": 13,
+        "station_clock_unchanged": false,
+        "source_complete": false
+      }
+    },
+    "bkn-same-4": {
+      "input": "Opening board: 2026-11-28 09:47:07 UTC. Current board: 2026-11-28 10:47:08 UTC.\nedition_utc,station_last_report_utc,station,bikes_available\n2026-11-28 10:47:08 UTC,2026-11-28 10:46:00 UTC,E 5 St & Ave A,26\n",
+      "expected": {
+        "role": "operations editor",
+        "city": "bkn",
+        "id": "0096fecb-3a56-4585-9204-aa9554f7bc49",
+        "station": "E 5 St & Ave A",
+        "opening": 26,
+        "latest": 26,
+        "station_clock_unchanged": false,
+        "source_complete": false
+      }
+    }
+  },
+  "sequence": [
+    "pdx-changed-1",
+    "pdx-changed-2",
+    "pdx-changed-3",
+    "pdx-changed-4",
+    "pdx-same-1",
+    "pdx-same-2",
+    "pdx-same-3",
+    "pdx-same-4",
+    "bkn-changed-1",
+    "bkn-changed-2",
+    "bkn-changed-3",
+    "bkn-changed-4",
+    "bkn-same-1",
+    "bkn-same-2",
+    "bkn-same-3",
+    "bkn-same-4"
+  ]
+}

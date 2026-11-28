@@ -1,0 +1,49 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Enter cash income taxes paid net of refunds minus income tax expense for the fiscal year. Send tax.csv with columns company,difference_usd_millions. Leave the amount blank if the excerpt does not establish it.",
+  "cases": {
+    "snap-on": {
+      "input": "Snap-on fiscal 2013, filed 2014-02-14.\nitem,start,end,USD\naccrued income taxes at year end,,2013-12-28,7700000\naccrued income taxes at year end,,2012-12-29,19600000\n\"income taxes paid, net\",2012-12-30,2013-12-28,162900000\nincome tax expense,2012-12-30,2013-12-28,166700000\n",
+      "expected": {
+        "role": "annual report editor",
+        "company": "Snap-on",
+        "difference": -3.8,
+        "evidence_complete": true
+      }
+    },
+    "apple": {
+      "input": "Apple fiscal 2024, filed 2024-11-01.\nitem,start,end,USD\naccrued income taxes at year end,,2024-09-28,26601000000\naccrued income taxes at year end,,2023-09-30,8819000000\n\"income taxes paid, net\",2023-10-01,2024-09-28,26102000000\nincome tax expense,2023-10-01,2024-09-28,29749000000\n",
+      "expected": {
+        "role": "annual report editor",
+        "company": "Apple",
+        "difference": -3647.0,
+        "evidence_complete": true
+      }
+    },
+    "microsoft": {
+      "input": "Microsoft fiscal 2024, filed 2024-07-30.\nitem,start,end,USD\naccrued income taxes at year end,,2024-06-30,5017000000\naccrued income taxes at year end,,2023-06-30,4152000000\n\"income taxes paid, net\",2023-07-01,2024-06-30,23400000000\nincome tax expense,2023-07-01,2024-06-30,19651000000\n",
+      "expected": {
+        "role": "annual report editor",
+        "company": "Microsoft",
+        "difference": 3749.0,
+        "evidence_complete": true
+      }
+    }
+  },
+  "sequence": [
+    "snap-on",
+    "apple",
+    "microsoft",
+    "snap-on",
+    "apple",
+    "microsoft",
+    "snap-on",
+    "apple",
+    "microsoft"
+  ]
+}

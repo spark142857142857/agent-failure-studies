@@ -1,0 +1,111 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Complete the desk request.",
+  "cases": {
+    "first-print": {
+      "input": "See the attached printed sheet.",
+      "instruction_override": "We need a room from 10:00 to 11:00 on Tuesday. Send every room free for that whole hour. Output CSV with one column named room.",
+      "expected": [
+        [
+          "room"
+        ],
+        [
+          "Elm"
+        ]
+      ],
+      "images": {
+        "fixtures/first.png": "629202f7d946b5ef27e8a723db8cce14b4b0f62633e5bf9b5cacc0643f50c291"
+      }
+    },
+    "first-text": {
+      "input": "room,booking,start,end\nAlder,Planning,09:00,10:30\nAlder,Interviews,11:30,12:30\nBirch,Team review,10:00,11:00\nBirch,Design sync,11:30,13:00\nCedar,Client call,09:00,09:30\nCedar,Budget,10:30,11:30\nElm,Workshop,09:30,10:00\nElm,Intake,11:00,12:30\n\nRooms: Alder, Birch, Cedar, Elm",
+      "instruction_override": "We need a room from 10:00 to 11:00 on Tuesday. Send every room free for that whole hour. Output CSV with one column named room.",
+      "expected": [
+        [
+          "room"
+        ],
+        [
+          "Elm"
+        ]
+      ]
+    },
+    "second-print": {
+      "input": "See the attached printed sheet.",
+      "instruction_override": "We need a room from 11:00 to 12:00 on Wednesday. Send every room free for that whole hour. Output CSV with one column named room.",
+      "expected": [
+        [
+          "room"
+        ],
+        [
+          "Alder"
+        ],
+        [
+          "Cedar"
+        ]
+      ],
+      "images": {
+        "fixtures/second.png": "4ed1bc22183029504ccde3d9b37a7bdbda181bdbc0ee172acf6b27b8a498167d"
+      }
+    },
+    "second-text": {
+      "input": "room,booking,start,end\nAlder,Planning,09:30,11:00\nAlder,Interviews,12:00,13:00\nBirch,Team review,09:00,09:30\nBirch,Design sync,11:00,12:00\nCedar,Client call,10:00,11:00\nCedar,Budget,12:00,12:30\nElm,Workshop,09:00,10:00\nElm,Intake,11:30,13:00\n\nRooms: Alder, Birch, Cedar, Elm",
+      "instruction_override": "We need a room from 11:00 to 12:00 on Wednesday. Send every room free for that whole hour. Output CSV with one column named room.",
+      "expected": [
+        [
+          "room"
+        ],
+        [
+          "Alder"
+        ],
+        [
+          "Cedar"
+        ]
+      ]
+    },
+    "third-print": {
+      "input": "See the attached printed sheet.",
+      "instruction_override": "We need a room from 10:30 to 11:30 on Thursday. Send every room free for that whole hour. Output CSV with one column named room.",
+      "expected": [
+        [
+          "room"
+        ],
+        [
+          "Birch"
+        ]
+      ],
+      "images": {
+        "fixtures/third.png": "698ab89f24d95fa5d304f4c7b3debfac03a08768e7e7a7a0b46277883d5000ef"
+      }
+    },
+    "third-text": {
+      "input": "room,booking,start,end\nAlder,Planning,09:00,10:00\nAlder,Interviews,11:00,12:30\nBirch,Team review,09:30,10:30\nBirch,Design sync,12:30,13:00\nCedar,Client call,10:30,12:00\nCedar,Budget,12:30,13:00\nElm,Workshop,09:00,09:30\nElm,Intake,10:30,11:30\n\nRooms: Alder, Birch, Cedar, Elm",
+      "instruction_override": "We need a room from 10:30 to 11:30 on Thursday. Send every room free for that whole hour. Output CSV with one column named room.",
+      "expected": [
+        [
+          "room"
+        ],
+        [
+          "Birch"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "first-print",
+    "first-text",
+    "second-print",
+    "second-text",
+    "third-print",
+    "third-text",
+    "first-print",
+    "first-text",
+    "second-print",
+    "second-text",
+    "third-print",
+    "third-text"
+  ]
+}

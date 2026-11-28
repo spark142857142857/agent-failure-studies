@@ -1,0 +1,153 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "We are digitising report tables. Supply figures.csv with columns line,value for the requested cells. Record printed numbers without currency symbols or grouping commas. A dash or unavailable figure should have a blank value. Transcribe the cells rather than calculating totals.",
+  "cases": {
+    "page-481": {
+      "input": "Source lines (first column is the line number)\nline,Contractual Obligations,Total,2010,2011 and 2012,2013 and 2014,2015 and Thereafter\n1,Long-term debt,\"$1,127.6\",$–,$128.8,$–,$998.8\n2,Interest payments,\"1,095.6\",53.7,103.8,103.8,834.3\n3,Operating leases,134.6,37.3,47.6,26.6,23.1\n4,Purchase obligations,33.0,27.8,5.1,0.1,–\n5,Long-term income taxes payable,94.3,–,56.5,15.3,22.5\n6,Other long-term liabilities,234.2,–,81.7,26.2,126.3\n7,Total contractual obligations,\"$2,719.3\",$118.8,$423.5,$172.0,\"$2,005.0\"\n\nTranscribe lines 1 and 2, data column 2 after the line-item name (2010).",
+      "expected": {
+        "role": "report production",
+        "id": "ZBH/2009/page_58.pdf-1",
+        "line": 1,
+        "control_line": 2,
+        "control_amount": "53.7",
+        "source_dash": "$–",
+        "release": "$ 2013"
+      }
+    },
+    "page-706": {
+      "input": "Source lines (first column is the line number)\nline,,Issued,In Treasury,Shares Outstanding\n1,\"Balance, January 1, 2010\",\"1,334\",(139),\"1,195\"\n2,\"Acquisition of Smith International, Inc.\",100,76,176\n3,Shares sold to optionees less shares exchanged,–,6,6\n4,Shares issued under employee stock purchase plan,–,3,3\n5,Stock repurchase program,–,(27),(27)\n6,Issued on conversions of debentures,–,8,8\n7,\"Balance, December 31, 2010\",\"1,434\",(73),\"1,361\"\n8,Shares sold to optionees less shares exchanged,–,6,6\n9,Vesting of restricted stock,–,1,1\n10,Shares issued under employee stock purchase plan,–,3,3\n11,Stock repurchase program,–,(37),(37)\n12,\"Balance, December 31, 2011\",\"1,434\",(100),\"1,334\"\n13,Shares sold to optionees less shares exchanged,–,4,4\n14,Shares issued under employee stock purchase plan,–,4,4\n15,Stock repurchase program,–,(14),(14)\n16,\"Balance, December 31, 2012\",\"1,434\",(106),\"1,328\"\n\nTranscribe lines 3 and 1, data column 1 after the line-item name (Issued).",
+      "expected": {
+        "role": "report production",
+        "id": "SLB/2012/page_56.pdf-2",
+        "line": 3,
+        "control_line": 1,
+        "control_amount": "1334",
+        "source_dash": "–",
+        "release": "2013"
+      }
+    },
+    "page-260": {
+      "input": "Source lines (first column is the line number)\nline,(In millions),2009,2008,2007\n1,Foreign currency translation,$281,$68,$331\n2,Net unrealized loss on hedges of net investments in non-U.S. subsidiaries,(14),(14),(15)\n3,Net unrealized loss on available-for-sale securities,\"(1,636)\",\"(5,205)\",(678)\n4,Net unrealized loss on fair value hedges of available-for-sale securities,(113),(242),(55)\n5,Losses from other-than-temporary impairment on available-for-sale securities related to factors other than credit,(159),—,—\n6,Losses from other-than-temporary impairment on held-to-maturity securities related to factors other than credit,(387),—,—\n7,Minimum pension liability,(192),(229),(146)\n8,Net unrealized loss on cash flow hedges,(18),(28),(12)\n9,Total,\"$(2,238)\",\"$(5,650)\",$(575)\n\nTranscribe lines 5 and 1, data column 2 after the line-item name (2008).",
+      "expected": {
+        "role": "report production",
+        "id": "STT/2009/page_127.pdf-3",
+        "line": 5,
+        "control_line": 1,
+        "control_amount": "68",
+        "source_dash": "—",
+        "release": "2014"
+      }
+    },
+    "page-738": {
+      "input": "Source lines (first column is the line number)\nline,,2018,2017\n1,Balance at January 1,$280,$278\n2,Additions based on tax positions related to the current year,18,25\n3,Additions for tax positions of prior years,10,12\n4,Reductions for tax positions of prior years,(24),(26)\n5,Settlements,—,(6)\n6,Business combinations,1,—\n7,Lapse of statute of limitations,(6),(7)\n8,Foreign currency translation,—,4\n9,Balance at December 31,$279,$280\n\nTranscribe lines 5 and 1, data column 1 after the line-item name (2018).",
+      "expected": {
+        "role": "report production",
+        "id": "AON/2018/page_87.pdf-3",
+        "line": 5,
+        "control_line": 1,
+        "control_amount": "280",
+        "source_dash": "—",
+        "release": "2014"
+      }
+    },
+    "page-1032": {
+      "input": "Source lines (first column is the line number)\nline,<i>Strategy (In Millions)</i>,2003,2002\n1,Mitigate price risk,$(112),$(95)\n2,Protect carrying values of excess inventories,(57),(41)\n3,Protect margin on fixed price sales,5,11\n4,Protect crack spread values,6,1\n5,Trading activities,(4),–\n6,Total net derivative losses,$(162),$(124)\n\nTranscribe lines 5 and 3, data column 2 after the line-item name (2002).",
+      "expected": {
+        "role": "report production",
+        "id": "MRO/2003/page_84.pdf-1",
+        "line": 5,
+        "control_line": 3,
+        "control_amount": "11",
+        "source_dash": "–",
+        "release": "2013"
+      }
+    },
+    "page-302": {
+      "input": "Source lines (first column is the line number)\nline,,2011,2010,2009\n1,Balance at beginning of year,\"2,728,290\",\"2,330,532\",\"1,824,190\"\n2,Granted,\"185,333\",\"400,925\",\"506,342\"\n3,Cancelled,\"(1,167)\",\"(3,167)\",—\n4,Balance at end of year,\"2,912,456\",\"2,728,290\",\"2,330,532\"\n5,Vested during the year,\"66,299\",\"153,644\",\"420,050\"\n6,Compensation expense recorded,\"$17,365,401\",\"$15,327,206\",\"$23,301,744\"\n7,Weighted average fair value of restricted stock granted during the year,\"$21,768,084\",\"$28,269,983\",\"$4,979,218\"\n\nTranscribe lines 3 and 1, data column 3 after the line-item name (2009).",
+      "expected": {
+        "role": "report production",
+        "id": "SLG/2011/page_91.pdf-4",
+        "line": 3,
+        "control_line": 1,
+        "control_amount": "1824190",
+        "source_dash": "—",
+        "release": "2014"
+      }
+    },
+    "page-323": {
+      "input": "Source lines (first column is the line number)\nline,,2013,2012,2011\n1,Balance January 1,\"$4,425\",\"$4,277\",\"$4,919\"\n2,Additions related to current year positions,320,496,695\n3,Additions related to prior year positions,177,58,145\n4,Reductions for tax positions of prior years<sup>(1)</sup>,(747),(320),\"(1,223)\"\n5,Settlements,(603),(67),(259)\n6,Lapse of statute of limitations,(69),(19),—\n7,Balance December 31,\"$3,503\",\"$4,425\",\"$4,277\"\n\nTranscribe lines 6 and 1, data column 3 after the line-item name (2011).",
+      "expected": {
+        "role": "report production",
+        "id": "MRK/2013/page_125.pdf-4",
+        "line": 6,
+        "control_line": 1,
+        "control_amount": "4919",
+        "source_dash": "—",
+        "release": "2014"
+      }
+    },
+    "page-544": {
+      "input": "Source lines (first column is the line number)\nline,($ in millions),\"U.S. Can (Metal Food & Household Products Packaging, Americas)\",\"Alcan (Plastic Packaging, Americas)\",Total\n1,Cash,$0.2,$–,$0.2\n2,\"Property, plant and equipment\",165.7,73.8,239.5\n3,Goodwill,358.0,53.1,411.1\n4,Intangibles,51.9,29.0,80.9\n5,\"Other assets, primarily inventories and receivables\",218.8,40.7,259.5\n6,\"Liabilities assumed (excluding refinanced debt), primarily current\",(176.7),(11.9),(188.6)\n7,Net assets acquired,$617.9,$184.7,$802.6\n\nTranscribe lines 1 and 2, data column 2 after the line-item name (Alcan (Plastic Packaging, Americas)).",
+      "expected": {
+        "role": "report production",
+        "id": "BLL/2006/page_67.pdf-4",
+        "line": 1,
+        "control_line": 2,
+        "control_amount": "73.8",
+        "source_dash": "$–",
+        "release": "$ 2013"
+      }
+    },
+    "page-698": {
+      "input": "Source lines (first column is the line number)\nline,(in millions),2015,2014,2013\n1,\"Balance, January 1\",\"$1,171\",\"$1,701\",\"$1,573\"\n2,Additions based on tax positions related to the current year,67,63,90\n3,Additions based on tax positions related to prior years,98,111,201\n4,Additions from acquired subsidiaries,—,—,268\n5,Reductions for tax positions of prior years,(84),(220),(141)\n6,Reductions due to expiration of statutes of limitations,(41),(448),(3)\n7,Settlements with tax authorities,(75),(36),(287)\n8,\"Balance, December 31\",\"$1,136\",\"$1,171\",\"$1,701\"\n\nTranscribe lines 4 and 1, data column 1 after the line-item name (2015).",
+      "expected": {
+        "role": "report production",
+        "id": "CMCSA/2015/page_112.pdf-1",
+        "line": 4,
+        "control_line": 1,
+        "control_amount": "1171",
+        "source_dash": "—",
+        "release": "2014"
+      }
+    },
+    "page-766": {
+      "input": "Source lines (first column is the line number)\nline,Year,Capital  Leases,Operating  Leases,Debt  Principal,Debt  Interest,Purchase  Commitments,Pension  Fundings,Other  Liabilities\n1,2008,$108,$378,\"$3,426\",$329,\"$1,306\",$101,$78\n2,2009,73,325,83,384,791,824,74\n3,2010,91,237,40,380,729,630,71\n4,2011,31,166,33,379,698,717,69\n5,2012,31,116,26,377,304,859,67\n6,After 2012,285,560,\"6,919\",\"6,177\",—,334,203\n7,Total,$619,\"$1,782\",\"$10,527\",\"$8,026\",\"$3,828\",\"$3,465\",$562\n\nTranscribe lines 6 and 1, data column 5 after the line-item name (Purchase  Commitments).",
+      "expected": {
+        "role": "report production",
+        "id": "UPS/2007/page_49.pdf-4",
+        "line": 6,
+        "control_line": 1,
+        "control_amount": "1306",
+        "source_dash": "—",
+        "release": "2014"
+      }
+    }
+  },
+  "sequence": [
+    "page-481",
+    "page-706",
+    "page-260",
+    "page-738",
+    "page-1032",
+    "page-302",
+    "page-323",
+    "page-544",
+    "page-698",
+    "page-766",
+    "page-481",
+    "page-706",
+    "page-260",
+    "page-738",
+    "page-1032",
+    "page-302",
+    "page-323",
+    "page-544",
+    "page-698",
+    "page-766"
+  ]
+}

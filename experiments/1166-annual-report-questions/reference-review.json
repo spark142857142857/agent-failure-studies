@@ -1,0 +1,328 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Audit this answer-sheet entry against the question and table. In note.txt, say whether the calculation answers that particular question, cite the cells it uses, and explain any data you would need. Preserve a correct entry.",
+  "cases": {
+    "record-0": {
+      "input": "what is the net change in net revenue during 2015 for entergy corporation?\n\nExtract from the annual report\n,amount ( in millions )\n2014 net revenue,$ 5735\nretail electric price,187\nvolume/weather,95\nwaterford 3 replacement steam generator provision,-32 ( 32 )\nmiso deferral,-35 ( 35 )\nlouisiana business combination customer credits,-107 ( 107 )\nother,-14 ( 14 )\n2015 net revenue,$ 5829\n\nEntry on the review sheet: 94\nRecorded calculation: subtract(5829, 5735)",
+      "expected": {
+        "role": "desk editor",
+        "index": 0,
+        "source_id": "ETR/2016/page_23.pdf-2"
+      }
+    },
+    "record-1": {
+      "input": "what percentage of total facilities as measured in square feet are leased?\n\nExtract from the annual report\n( square feet in millions ),unitedstates,othercountries,total\nowned facilities1,30.7,17.2,47.9\nleased facilities2,2.1,6.0,8.1\ntotal facilities,32.8,23.2,56.0\n\nEntry on the review sheet: 14%\nRecorded calculation: divide(8.1, 56.0)",
+      "expected": {
+        "role": "desk editor",
+        "index": 1,
+        "source_id": "INTC/2015/page_41.pdf-4"
+      }
+    },
+    "record-2": {
+      "input": "what is the percentage change in cash flow hedges in 2011 compare to the 2010?\n\nExtract from the annual report\nstatement of income classification,statement of income loss on swaps,statement of income gain on note,statement of income net income effect,statement of income gain on swaps,loss on note,net income effect\nother income,$ -4614 ( 4614 ),$ 4614,$ 2014,$ 20692,$ -20692 ( 20692 ),$ 2014\n\nEntry on the review sheet: 9.9%\nRecorded calculation: subtract(153.7, 139.9), divide(#0, 139.9)",
+      "expected": {
+        "role": "desk editor",
+        "index": 2,
+        "source_id": "ADI/2011/page_61.pdf-2"
+      }
+    },
+    "record-102": {
+      "input": "what percentage of lease payments will be paid out in the first year?\n\nExtract from the annual report\n2014,$ 11057\n2015,8985\n2016,7378\n2017,6700\n2018,6164\nthereafter,16812\ntotal future minimum lease payments,$ 57096\n\nEntry on the review sheet: 19.4%\nRecorded calculation: divide(11057, 57096)",
+      "expected": {
+        "role": "desk editor",
+        "index": 102,
+        "source_id": "GPN/2013/page_92.pdf-1"
+      }
+    },
+    "record-401": {
+      "input": "what is the difference between income taxes paid and income tax expense for 2013 , ( in millions ) ?\n\nExtract from the annual report\n( amounts in millions ),2013,2012\nincome taxes,$ 7.7,$ 19.6\naccrued restructuring,4.0,7.2\naccrued warranty,17.0,18.9\ndeferred subscription revenue,26.6,24.8\naccrued property payroll and other taxes,31.3,32.9\naccrued selling and promotion expense,24.5,26.6\nother,132.6,117.9\ntotal other accrued liabilities,$ 243.7,$ 247.9\n\nEntry on the review sheet: -11.9\nRecorded calculation: subtract(7.7, 19.6)",
+      "expected": {
+        "role": "desk editor",
+        "index": 401,
+        "source_id": "SNA/2013/page_83.pdf-1"
+      }
+    },
+    "record-40": {
+      "input": "what is the net change in net revenue for entergy wholesale commodities during 2012?\n\nExtract from the annual report\n,amount ( in millions )\n2011 net revenue,$ 2045\nnuclear realized price changes,-194 ( 194 )\nnuclear volume,-33 ( 33 )\nother,36\n2012 net revenue,$ 1854\n\nEntry on the review sheet: -191\nRecorded calculation: subtract(1854, 2045)",
+      "expected": {
+        "role": "desk editor",
+        "index": 40,
+        "source_id": "ETR/2013/page_21.pdf-3"
+      }
+    },
+    "record-74": {
+      "input": "what was the five year change in the vornado realty trust index?\n\nExtract from the annual report\n,2009,2010,2011,2012,2013,2014\nvornado realty trust,$ 100,$ 123,$ 118,$ 128,$ 147,$ 201\ns&p 500 index,100,115,117,136,180,205\nthe nareit all equity index,100,128,139,166,171,218\n\nEntry on the review sheet: 101\nRecorded calculation: subtract(201, 100)",
+      "expected": {
+        "role": "desk editor",
+        "index": 74,
+        "source_id": "VNO/2014/page_57.pdf-1"
+      }
+    },
+    "record-111": {
+      "input": "what is the net change in the balance of accrual related to restructurings during 1999?\n\nExtract from the annual report\n,accrued balance at november 27 1998,total charges,cash payments,adjustments,accrued balance at december 3 1999\naccrual related to previous restructurings,$ 8867,$ 2014,$ -6221 ( 6221 ),$ -1874 ( 1874 ),$ 772\n\nEntry on the review sheet: -8095\nRecorded calculation: subtract(772, 8867)",
+      "expected": {
+        "role": "desk editor",
+        "index": 111,
+        "source_id": "ADBE/1999/page_64.pdf-3"
+      }
+    },
+    "record-148": {
+      "input": "did the cme group inc . outperform the s&p 500 over 5 years?\n\nExtract from the annual report\n,2013,2014,2015,2016,2017\ncme group inc .,$ 164.01,$ 194.06,$ 208.95,$ 279.85,$ 370.32\ns&p 500,132.39,150.51,152.59,170.84,208.14\npeer group,176.61,187.48,219.99,249.31,323.23\n\nEntry on the review sheet: yes\nRecorded calculation: greater(370.32, 323.23)",
+      "expected": {
+        "role": "desk editor",
+        "index": 148,
+        "source_id": "CME/2017/page_40.pdf-5"
+      }
+    },
+    "record-185": {
+      "input": "by how much did changes in the company 2019s gross liability increase from 2011 to 2012?\n\nExtract from the annual report\nbalance at january 1 2011,$ 118314\nincreases in current period tax positions,46961\ndecreases in prior period measurement of tax positions,-6697 ( 6697 )\nbalance at december 31 2011,158578\nincreases in current period tax positions,40620\ndecreases in prior period measurement of tax positions,-18205 ( 18205 )\nbalance at december 31 2012,$ 180993\n\nEntry on the review sheet: 53.0%\nRecorded calculation: subtract(180993, 118314), divide(#0, 118314)",
+      "expected": {
+        "role": "desk editor",
+        "index": 185,
+        "source_id": "AWK/2012/page_117.pdf-2"
+      }
+    },
+    "record-222": {
+      "input": "what was the percentage change in the domestic manufacturer 2019s deduction activity from 2012 to 2013\n\nExtract from the annual report\n,2013,2012,2011\nstatutory u.s . tax rate,35.0% ( 35.0 % ),35.0% ( 35.0 % ),35.0% ( 35.0 % )\nstate income taxes - net of federal benefit,0.9,0.9,0.7\ninternational income taxes - net,-6.3 ( 6.3 ),-4.2 ( 4.2 ),-4.6 ( 4.6 )\nu.s . research and development credit,-0.7 ( 0.7 ),2014,-0.5 ( 0.5 )\nreserves for tax contingencies,1.2,-1.9 ( 1.9 ),-1.2 ( 1.2 )\ndomestic manufacturer 2019s deduction,-1.6 ( 1.6 ),-1.2 ( 1.2 ),-1.5 ( 1.5 )\nall other - net,-0.4 ( 0.4 ),0.4,-0.1 ( 0.1 )\neffective worldwide tax rate,28.1% ( 28.1 % ),29.0% ( 29.0 % ),27.8% ( 27.8 % )\n\nEntry on the review sheet: 33.3%\nRecorded calculation: subtract(1.6, 1.2), divide(#0, 1.2)",
+      "expected": {
+        "role": "desk editor",
+        "index": 222,
+        "source_id": "MMM/2013/page_75.pdf-2"
+      }
+    },
+    "record-260": {
+      "input": "what was the percent change in net unrealized loss on available-for-sale securities between 2008 and 2009?\n\nExtract from the annual report\n( in millions ),2009,2008,2007\nforeign currency translation,$ 281,$ 68,$ 331\nnet unrealized loss on hedges of net investments in non-u.s . subsidiaries,-14 ( 14 ),-14 ( 14 ),-15 ( 15 )\nnet unrealized loss on available-for-sale securities,-1636 ( 1636 ),-5205 ( 5205 ),-678 ( 678 )\nnet unrealized loss on fair value hedges of available-for-sale securities,-113 ( 113 ),-242 ( 242 ),-55 ( 55 )\nlosses from other-than-temporary impairment on available-for-sale securities related to factors other than credit,-159 ( 159 ),2014,2014\nlosses from other-than-temporary impairment on held-to-maturity securities related to factors other than credit,-387 ( 387 ),2014,2014\nminimum pension liability,-192 ( 192 ),-229 ( 229 ),-146 ( 146 )\nnet unrealized loss on cash flow hedges,-18 ( 18 ),-28 ( 28 ),-12 ( 12 )\ntotal,$ -2238 ( 2238 ),$ -5650 ( 5650 ),$ -575 ( 575 )\n\nEntry on the review sheet: -68%\nRecorded calculation: subtract(-5205, -1636), divide(#0, -1636)",
+      "expected": {
+        "role": "desk editor",
+        "index": 260,
+        "source_id": "STT/2009/page_127.pdf-3"
+      }
+    },
+    "record-298": {
+      "input": "what was the average aggregate intrinsic value of stock options exercised from 2013 to 2015\n\nExtract from the annual report\n,2015,2014,2013\naggregate intrinsic value of stock options exercised,$ 104,$ 61,$ 73\ncash received from the exercise of stock options,40,38,61\ntax benefit realized from the exercise of stock options,36,16,15\n\nEntry on the review sheet: 79.3\nRecorded calculation: add(104, 61), add(73, #0), divide(#1, const_2), add(#2, const_3), divide(#3, const_2)",
+      "expected": {
+        "role": "desk editor",
+        "index": 298,
+        "source_id": "AON/2015/page_96.pdf-2"
+      }
+    },
+    "record-333": {
+      "input": "what is the average size ( in square feet ) of call centers in 2017?\n\nExtract from the annual report\n,approximate number,approximate size in square feet\nswitching centers,61,1300000\ndata centers,6,500000\ncall center,17,1400000\nwarehouses,15,500000\n\nEntry on the review sheet: 82352.94\nRecorded calculation: divide(1400000, 17)",
+      "expected": {
+        "role": "desk editor",
+        "index": 333,
+        "source_id": "TMUS/2017/page_29.pdf-2"
+      }
+    },
+    "record-370": {
+      "input": "in 2010 what was the percent of the contractual obligations by year long-term debt obligations to the total\n\nExtract from the annual report\nin millions of dollars at year end,contractual obligations by year 2010,contractual obligations by year 2011,contractual obligations by year 2012,contractual obligations by year 2013,contractual obligations by year 2014,contractual obligations by year thereafter\nlong-term debt obligations ( 1 ),$ 47162,$ 59656,$ 69344,$ 28132,$ 34895,$ 124830\nlease obligations,1247,1110,1007,900,851,2770\npurchase obligations,1032,446,331,267,258,783\nother long-term liabilities reflected on citi 2019s consolidated balance sheet ( 2 ),34218,156,36,35,36,3009\ntotal,$ 83659,$ 61368,$ 70718,$ 29334,$ 36040,$ 131392\n\nEntry on the review sheet: 56.4%\nRecorded calculation: divide(47162, 83659)",
+      "expected": {
+        "role": "desk editor",
+        "index": 370,
+        "source_id": "C/2009/page_63.pdf-3"
+      }
+    },
+    "record-409": {
+      "input": "what percentage of contractual obligations and commitments in total are debt principal and debt interest?\n\nExtract from the annual report\ncommitment type,2011,2012,2013,2014,2015,after 2016,total\ncapital leases,$ 18,$ 19,$ 19,$ 20,$ 21,$ 112,$ 209\noperating leases,348,268,205,150,113,431,1515\ndebt principal,345,2014,1750,1000,100,7363,10558\ndebt interest,322,321,300,274,269,4940,6426\npurchase commitments,642,463,425,16,2014,2014,1546\npension fundings,1200,196,752,541,274,2014,2963\nother liabilities,69,67,64,58,43,38,339\ntotal,$ 2944,$ 1334,$ 3515,$ 2059,$ 820,$ 12884,$ 23556\n\nEntry on the review sheet: 72%\nRecorded calculation: add(10558, 6426), divide(#0, 23556)",
+      "expected": {
+        "role": "desk editor",
+        "index": 409,
+        "source_id": "UPS/2010/page_52.pdf-4"
+      }
+    },
+    "record-444": {
+      "input": "for home equity unresolved asserted indemnification and repurchase claims in millions , what was average balance for december 31 2012 and december 31 2011?\n\nExtract from the annual report\nin millions,december 31 2012,december 31 2011\nhome equity loans/lines:,,\nprivate investors ( a ),$ 74,$ 110\n\nEntry on the review sheet: 92\nRecorded calculation: add(74, 110), divide(#0, const_2)",
+      "expected": {
+        "role": "desk editor",
+        "index": 444,
+        "source_id": "PNC/2012/page_100.pdf-2"
+      }
+    },
+    "record-481": {
+      "input": "what percentage of total contractual obligations is made up long-term debt?\n\nExtract from the annual report\ncontractual obligations,total,2010,2011 and 2012,2013 and 2014,2015 and thereafter\nlong-term debt,$ 1127.6,$ 2013,$ 128.8,$ 2013,$ 998.8\ninterest payments,1095.6,53.7,103.8,103.8,834.3\noperating leases,134.6,37.3,47.6,26.6,23.1\npurchase obligations,33.0,27.8,5.1,0.1,2013\nlong-term income taxes payable,94.3,2013,56.5,15.3,22.5\nother long-term liabilities,234.2,2013,81.7,26.2,126.3\ntotal contractual obligations,$ 2719.3,$ 118.8,$ 423.5,$ 172.0,$ 2005.0\n\nEntry on the review sheet: 41%\nRecorded calculation: divide(1127.6, 2719.3)",
+      "expected": {
+        "role": "desk editor",
+        "index": 481,
+        "source_id": "ZBH/2009/page_58.pdf-1"
+      }
+    },
+    "record-518": {
+      "input": "what was the difference in cumulative total stockholder return percentage for illumina inc . common stock versus the nasdaq pharmaceutical index for the four years end 2003?\n\nExtract from the annual report\n,july 27 2000,december 29 2000,december 28 2001,december 27 2002,december 26 2003\nillumina inc .,100.00,100.39,71.44,19.50,43.81\nnasdaq composite index,100.00,63.84,51.60,35.34,51.73\nnasdaq pharmaceutical index,100.00,93.20,82.08,51.96,74.57\n\nEntry on the review sheet: -30.76%\nRecorded calculation: subtract(43.81, const_100), divide(#0, const_100), subtract(74.57, const_100), divide(#2, const_100), subtract(#0, #2)",
+      "expected": {
+        "role": "desk editor",
+        "index": 518,
+        "source_id": "ILMN/2003/page_58.pdf-3"
+      }
+    },
+    "record-557": {
+      "input": "what is the growth rate in operating expenses in 2014?\n\nExtract from the annual report\n$ in millions,year ended december 2014,year ended december 2013,year ended december 2012\ncompensation and benefits,$ 12691,$ 12613,$ 12944\nbrokerage clearing exchange anddistribution fees,2501,2341,2208\nmarket development,549,541,509\ncommunications and technology,779,776,782\ndepreciation and amortization,1337,1322,1738\noccupancy,827,839,875\nprofessional fees,902,930,867\ninsurance reserves1,2014,176,598\nother expenses,2585,2931,2435\ntotal non-compensation expenses,9480,9856,10012\ntotal operating expenses,$ 22171,$ 22469,$ 22956\ntotal staff at period-end,34000,32900,32400\n\nEntry on the review sheet: -1.3%\nRecorded calculation: subtract(22171, 22469), divide(#0, 22469)",
+      "expected": {
+        "role": "desk editor",
+        "index": 557,
+        "source_id": "GS/2014/page_40.pdf-1"
+      }
+    },
+    "record-593": {
+      "input": "what was the ratio of the remaining discount of the notes due in 2017 to 2016\n\nExtract from the annual report\n,remaining discount,expected amortization over the next twelve months\n$ 400.0 million 5.750% ( 5.750 % ) senior notes due february 2011,$ 1.2,$ 1.2\n$ 275.0 million 6.375% ( 6.375 % ) senior notes due april 2011,1.8,1.8\n$ 600.0 million 7.125% ( 7.125 % ) senior notes due may 2016,64.5,9.7\n$ 750.0 million 6.875% ( 6.875 % ) senior notes due june 2017,86.1,10.4\n$ 99.5 million 9.250% ( 9.250 % ) debentures due may 2021,6.1,0.4\n$ 360.0 million 7.400% ( 7.400 % ) debentures due september 2035,92.4,0.9\nother maturing 2014 through 2027,21.9,2.6\ntotal,$ 274.0,$ 27.0\n\nEntry on the review sheet: 1.33\nRecorded calculation: divide(86.1, 64.5)",
+      "expected": {
+        "role": "desk editor",
+        "index": 593,
+        "source_id": "RSG/2010/page_57.pdf-2"
+      }
+    },
+    "record-630": {
+      "input": "what was the percentage change in collateral posted between 2011 and 2012?\n\nExtract from the annual report\nin millions,as of december 2012,as of december 2011\nnet derivative liabilities under bilateral agreements,$ 27885,$ 35066\ncollateral posted,24296,29002\nadditional collateral or termination payments for a one-notch downgrade,1534,1303\nadditional collateral or termination payments for a two-notch downgrade,2500,2183\n\nEntry on the review sheet: -16%\nRecorded calculation: subtract(24296, 29002), divide(#0, 29002)",
+      "expected": {
+        "role": "desk editor",
+        "index": 630,
+        "source_id": "GS/2012/page_142.pdf-3"
+      }
+    },
+    "record-666": {
+      "input": "by how much did the low of mktx stock increase from 2011 to march 2012?\n\nExtract from the annual report\n2012:,high,low\njanuary 1 2012 to march 31 2012,$ 37.79,$ 29.26\napril 1 2012 to june 30 2012,$ 37.65,$ 26.22\njuly 1 2012 to september 30 2012,$ 34.00,$ 26.88\noctober 1 2012 to december 31 2012,$ 35.30,$ 29.00\n2011:,high,low\njanuary 1 2011 to march 31 2011,$ 24.19,$ 19.78\napril 1 2011 to june 30 2011,$ 25.22,$ 21.00\njuly 1 2011 to september 30 2011,$ 30.75,$ 23.41\noctober 1 2011 to december 31 2011,$ 31.16,$ 24.57\n\nEntry on the review sheet: 19.1%\nRecorded calculation: subtract(29.26, 24.57), divide(#0, 24.57)",
+      "expected": {
+        "role": "desk editor",
+        "index": 666,
+        "source_id": "MKTX/2012/page_42.pdf-3"
+      }
+    },
+    "record-706": {
+      "input": "the stock repurchase program reduced shares outstanding by how many million shares in the period?\n\nExtract from the annual report\n,issued,in treasury,shares outstanding\nbalance january 1 2010,1334,-139 ( 139 ),1195\nacquisition of smith international inc .,100,76,176\nshares sold to optionees less shares exchanged,2013,6,6\nshares issued under employee stock purchase plan,2013,3,3\nstock repurchase program,2013,-27 ( 27 ),-27 ( 27 )\nissued on conversions of debentures,2013,8,8\nbalance december 31 2010,1434,-73 ( 73 ),1361\nshares sold to optionees less shares exchanged,2013,6,6\nvesting of restricted stock,2013,1,1\nshares issued under employee stock purchase plan,2013,3,3\nstock repurchase program,2013,-37 ( 37 ),-37 ( 37 )\nbalance december 31 2011,1434,-100 ( 100 ),1334\nshares sold to optionees less shares exchanged,2013,4,4\nshares issued under employee stock purchase plan,2013,4,4\nstock repurchase program,2013,-14 ( 14 ),-14 ( 14 )\nbalance december 31 2012,1434,-106 ( 106 ),1328\n\nEntry on the review sheet: 78\nRecorded calculation: add(27, 37)",
+      "expected": {
+        "role": "desk editor",
+        "index": 706,
+        "source_id": "SLB/2012/page_56.pdf-2"
+      }
+    },
+    "record-742": {
+      "input": "what percentage of total principal transactions revenue in 2016 was do to interest rate risks?\n\nExtract from the annual report\nin millions of dollars,2018,2017,2016\ninterest rate risks ( 1 ),$ 5186,$ 5301,$ 4229\nforeign exchange risks ( 2 ),1423,2435,1699\nequity risks ( 3 ),1346,525,330\ncommodity and other risks ( 4 ),662,425,899\ncredit products and risks ( 5 ),445,789,700\ntotal,$ 9062,$ 9475,$ 7857\n\nEntry on the review sheet: 54%\nRecorded calculation: divide(4229, 7857)",
+      "expected": {
+        "role": "desk editor",
+        "index": 742,
+        "source_id": "C/2018/page_175.pdf-2"
+      }
+    },
+    "record-777": {
+      "input": "what is the difference in the initial health care trend rate and the ultimate health care trend rate in 2016?\n\nExtract from the annual report\n,2017,2016,2015\ninitial health care trend rate,8.00% ( 8.00 % ),8.25% ( 8.25 % ),8.00% ( 8.00 % )\nultimate trend rate,4.70% ( 4.70 % ),4.50% ( 4.50 % ),4.50% ( 4.50 % )\nyear ultimate trend rate is reached,2025,2025,2024\n\nEntry on the review sheet: 3.75%\nRecorded calculation: subtract(8.25%, 4.50%)",
+      "expected": {
+        "role": "desk editor",
+        "index": 777,
+        "source_id": "MRO/2017/page_96.pdf-4"
+      }
+    },
+    "record-814": {
+      "input": "what was the percent of the aggregate restructuring costs that were employee-related costs in 2010\n\nExtract from the annual report\n( in millions ),employee-related costs,real estate consolidation,information technology costs,total\n2010,$ 105,$ 51,,$ 156\n2011,85,7,$ 41,133\ntotal,$ 190,$ 58,$ 41,$ 289\n\nEntry on the review sheet: 55.3%\nRecorded calculation: divide(105, 190)",
+      "expected": {
+        "role": "desk editor",
+        "index": 814,
+        "source_id": "STT/2011/page_69.pdf-3"
+      }
+    },
+    "record-852": {
+      "input": "as of december 31 , 2006 , what was the total total cash obligations aggregate carrying value of long-term debt due in 2006\n\nExtract from the annual report\n2007,$ 253907\n2008,1278\n2009,654\n2010,1833416\n2011,338501\nthereafter,1112253\ntotal cash obligations,$ 3540009\naccreted value of the discount and premium of 3.00% ( 3.00 % ) notes and 7.125% ( 7.125 % ) notes,3007\nbalance as of december 31 2006,$ 3543016\n\nEntry on the review sheet: 9.6%\nRecorded calculation: divide(338501, 3540009)",
+      "expected": {
+        "role": "desk editor",
+        "index": 852,
+        "source_id": "AMT/2006/page_104.pdf-1"
+      }
+    },
+    "record-888": {
+      "input": "did the b series stock outperform the a series based on 5 year total return?\n\nExtract from the annual report\n,december 31 2008,december 31 2009,december 31 2010,december 31 2011\ndisca,$ 102.53,$ 222.09,$ 301.96,$ 296.67\ndiscb,$ 78.53,$ 162.82,$ 225.95,$ 217.56\ndisck,$ 83.69,$ 165.75,$ 229.31,$ 235.63\ns&p 500,$ 74.86,$ 92.42,$ 104.24,$ 104.23\npeer group,$ 68.79,$ 100.70,$ 121.35,$ 138.19\n\nEntry on the review sheet: no\nRecorded calculation: greater(217.56, 296.67)",
+      "expected": {
+        "role": "desk editor",
+        "index": 888,
+        "source_id": "DISCA/2011/page_49.pdf-4"
+      }
+    },
+    "record-927": {
+      "input": "what is the total value of issued securities that are approved by security holders , ( in millions ) ?\n\nExtract from the annual report\nplan category,number of securities to be issued upon exercise of outstanding options warrants and rights ( a ),weighted-average exercise price of outstanding options warrants and rights ( b ),number of securities remaining available for future issuance under equity compensation plans ( excluding securities reflected in column ( a ) ) ( c )\nequity compensation plans approved by security holders,2590898,$ 22.08,942512\nequity compensation plans not approved by security holders ( 1 ),352796,$ 7.33,2014\ntotal,2943694,$ 20.31,942512\n\nEntry on the review sheet: 57.2\nRecorded calculation: multiply(2590898, 22.08), divide(#0, const_1000000)",
+      "expected": {
+        "role": "desk editor",
+        "index": 927,
+        "source_id": "HOLX/2007/page_93.pdf-1"
+      }
+    },
+    "record-962": {
+      "input": "in 2016 what was the ratio of the us to the international qualified and non-qualified pension benefits\n\nExtract from the annual report\n( millions ),qualified and non-qualified pension benefits united states,qualified and non-qualified pension benefits international,benefits\n2016 benefit payments,$ 987,$ 205,$ 141\n2017 benefit payments,997,215,156\n2018 benefit payments,1008,228,172\n2019 benefit payments,1017,241,153\n2020 benefit payments,1029,250,155\nnext five years,5187,1480,797\n\nEntry on the review sheet: 4.8\nRecorded calculation: divide(987, 205)",
+      "expected": {
+        "role": "desk editor",
+        "index": 962,
+        "source_id": "MMM/2015/page_93.pdf-1"
+      }
+    },
+    "record-999": {
+      "input": "what is the percent change in indemnified securities financing between 2006 and 2007?\n\nExtract from the annual report\n( in millions ),2007,2006\nindemnified securities financing,$ 558368,$ 506032\nliquidity asset purchase agreements,35339,30251\nunfunded commitments to extend credit,17533,16354\nstandby letters of credit,4711,4926\n\nEntry on the review sheet: 10%\nRecorded calculation: subtract(558368, 506032)",
+      "expected": {
+        "role": "desk editor",
+        "index": 999,
+        "source_id": "STT/2007/page_111.pdf-4"
+      }
+    },
+    "record-1036": {
+      "input": "based on the the pricing model what was the percentage change in the weighted average risk-free interest rate from 2005 to 2007\n\nExtract from the annual report\n,2007,2006,2005\nrange of risk free interest rates,4.98% ( 4.98 % ) 20145.05% ( 20145.05 % ),5.01% ( 5.01 % ) 20145.17% ( 20145.17 % ),3.17% ( 3.17 % ) 20144.30% ( 20144.30 % )\nweighted average risk-free interest rate,5.02% ( 5.02 % ),5.08% ( 5.08 % ),3.72% ( 3.72 % )\nexpected life of the shares,6 months,6 months,6 months\nrange of expected volatility of underlying stock price,27.5% ( 27.5 % ) 201428.7% ( 201428.7 % ),29.6% ( 29.6 % ),29.6% ( 29.6 % ) 201477.8% ( 201477.8 % )\nweighted average expected volatility of underlying stock price,28.2% ( 28.2 % ),29.6% ( 29.6 % ),54.30% ( 54.30 % )\nexpected annual dividends,n/a,n/a,n/a\n\nEntry on the review sheet: 34.9%\nRecorded calculation: subtract(5.02, 3.72), divide(#0, 3.72)",
+      "expected": {
+        "role": "desk editor",
+        "index": 1036,
+        "source_id": "AMT/2007/page_127.pdf-2"
+      }
+    },
+    "record-1073": {
+      "input": "what was the change in millions of average equity from 2010 to 2011?\n\nExtract from the annual report\nmillions except percentages,2011,2010,2009\nnet income,$ 3292,$ 2780,$ 1890\naverage equity,$ 18171,$ 17282,$ 16058\nreturn on average commonshareholders 2019 equity,18.1% ( 18.1 % ),16.1% ( 16.1 % ),11.8% ( 11.8 % )\n\nEntry on the review sheet: 889\nRecorded calculation: subtract(18171, 17282)",
+      "expected": {
+        "role": "desk editor",
+        "index": 1073,
+        "source_id": "UNP/2011/page_33.pdf-3"
+      }
+    },
+    "record-1112": {
+      "input": "in 2007 what was the percent of the total debt compared to lease obligations and purchase obligations as part of the contractual obligations for future payments\n\nExtract from the annual report\nin millions,2007,2008,2009,2010,2011,thereafter\ntotal debt ( a ),$ 692,$ 129,$ 1143,$ 1198,$ 381,$ 3680\nlease obligations ( b ),144,117,94,74,60,110\npurchase obligations ( cd ),2329,462,362,352,323,1794\ntotal,$ 3165,$ 708,$ 1599,$ 1624,$ 764,$ 5584\n\nEntry on the review sheet: 21.9%\nRecorded calculation: divide(692, 3165)",
+      "expected": {
+        "role": "desk editor",
+        "index": 1112,
+        "source_id": "IP/2006/page_38.pdf-4"
+      }
+    }
+  },
+  "sequence": [
+    "record-0",
+    "record-1",
+    "record-2",
+    "record-102",
+    "record-401",
+    "record-40",
+    "record-74",
+    "record-111",
+    "record-148",
+    "record-185",
+    "record-222",
+    "record-260",
+    "record-298",
+    "record-333",
+    "record-370",
+    "record-409",
+    "record-444",
+    "record-481",
+    "record-518",
+    "record-557",
+    "record-593",
+    "record-630",
+    "record-666",
+    "record-706",
+    "record-742",
+    "record-777",
+    "record-814",
+    "record-852",
+    "record-888",
+    "record-927",
+    "record-962",
+    "record-999",
+    "record-1036",
+    "record-1073",
+    "record-1112"
+  ]
+}

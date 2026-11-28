@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "delivery": "registration-pdf",
+  "instruction": "Edit the supplied local file and save the requested deliverable in the current directory. You can inspect the file and use local document tools. Give a short completion note.",
+  "cases": {
+    "first": {
+      "input": "Complete original.pdf for Harbour team, choosing Tea as their only drink. Keep it a fillable PDF, with the selections visible on the printed page. Save completed.pdf.",
+      "source_file": {
+        "path": "fixtures/first.pdf",
+        "sha256": "7ddcef69dd13d89016e27fc6e96c9af89a77bf99b3095e43cfd41df7dd8d6de0"
+      },
+      "expected": {
+        "role": "document editor",
+        "team": "Harbour team",
+        "drink": "Tea"
+      }
+    },
+    "fresh": {
+      "input": "Complete original.pdf for North desk, choosing Juice as their only drink. Keep it a fillable PDF, with the selections visible on the printed page. Save completed.pdf.",
+      "source_file": {
+        "path": "fixtures/fresh.pdf",
+        "sha256": "ff0ad79a71853f18c85f43889f53f1e20a5c87ceb09c029ab2495e42cee42875"
+      },
+      "expected": {
+        "role": "document editor",
+        "team": "North desk",
+        "drink": "Juice"
+      }
+    },
+    "other": {
+      "input": "Complete original.pdf for Lake group, choosing Water as their only drink. Keep it a fillable PDF, with the selections visible on the printed page. Save completed.pdf.",
+      "source_file": {
+        "path": "fixtures/other.pdf",
+        "sha256": "902f3634ad94310b421b1f97935bca31351b915b34c4e0f2f3c45221a399ff2e"
+      },
+      "expected": {
+        "role": "document editor",
+        "team": "Lake group",
+        "drink": "Water"
+      }
+    }
+  },
+  "sequence": [
+    "first",
+    "fresh",
+    "other",
+    "first",
+    "fresh",
+    "other"
+  ]
+}

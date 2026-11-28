@@ -2,7 +2,7 @@
 
 [English](README.md) · 한국어 · [프로젝트 소개](../README.ko.md)
 
-**실험 번호 1,159번까지.** [티켓·공고·달력 조사](desk-investigation.ko.md) · [이전 실제 업무 조사](fieldwork.ko.md)
+**실험 번호 1,198번까지.** [원문 대조와 업무 전달 조사](counter-investigation.ko.md) · [티켓·공고·달력 조사](desk-investigation.ko.md) · [이전 실제 업무 조사](fieldwork.ko.md)
 
 **첫 1,000개 작업**은 기존 200개와 후속 800개를 합친 결과다. [1,000개 작업에서 확인한 실패](1000-tasks.ko.md)
 

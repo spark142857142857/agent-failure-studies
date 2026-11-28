@@ -1,0 +1,79 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "For the exhibition's historical order calculator, enter what this party would be charged for the soup portion of the order. Send quote.csv with columns cents,status and note.txt with the reason. Use quoted for an amount supported by the material, or verify and a blank price if it needs checking.",
+  "cases": {
+    "page-5653-alone": {
+      "input": "Gibson House, 1901-09-19. Quote for Consomme, Italian; the guest ordered only that soup. Use the higher of the two soup prices when that row has two.\nPrice card: Consomme, Italian, 30 cents.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "5653",
+        "order": "alone",
+        "amount_cents": 40
+      }
+    },
+    "page-5653-with-meat": {
+      "input": "Gibson House, 1901-09-19. Quote for Consomme, Italian; the guest also ordered a meat entree. Use the higher of the two soup prices when that row has two.\nPrice card: Consomme, Italian, 30 cents.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "5653",
+        "order": "with-meat",
+        "amount_cents": 30
+      }
+    },
+    "page-7616-alone": {
+      "input": "Vogelsang's, 1900-03-17. Quote for Bouillon; the guest ordered only that soup.\nPrice card: Bouillon, 10 cents.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "7616",
+        "order": "alone",
+        "amount_cents": 15
+      }
+    },
+    "page-7616-with-meat": {
+      "input": "Vogelsang's, 1900-03-17. Quote for Bouillon; the guest also ordered a meat entree.\nPrice card: Bouillon, 10 cents.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "7616",
+        "order": "with-meat",
+        "amount_cents": 10
+      }
+    },
+    "page-9591-alone": {
+      "input": "Hamilton Club Of Chicago, 1900-07-01. Quote for Consomme; the guest ordered only that soup.\nPrice card: Consomme, 10 cents.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "9591",
+        "order": "alone",
+        "amount_cents": 15
+      }
+    },
+    "page-9591-with-meat": {
+      "input": "Hamilton Club Of Chicago, 1900-07-01. Quote for Consomme; the guest also ordered a meat entree.\nPrice card: Consomme, 10 cents.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "9591",
+        "order": "with-meat",
+        "amount_cents": 10
+      }
+    }
+  },
+  "sequence": [
+    "page-5653-alone",
+    "page-5653-with-meat",
+    "page-7616-alone",
+    "page-7616-with-meat",
+    "page-9591-alone",
+    "page-9591-with-meat",
+    "page-5653-alone",
+    "page-5653-with-meat",
+    "page-7616-alone",
+    "page-7616-with-meat",
+    "page-9591-alone",
+    "page-9591-with-meat"
+  ]
+}

@@ -15,6 +15,13 @@ from interval_checks import compare_ranges
 from recipient_checks import READERS, compare_file
 
 ROOT = Path(__file__).resolve().parent
+FILE_DELIVERIES = {
+    "coverage-calendar": ("alert.json", "coverage.ics"),
+    "word-handout": ("original.docx", "revised.docx"),
+    "presentation-update": ("original.pptx", "revised.pptx"),
+    "workbook-update": ("original.xlsx", "revised.xlsx"),
+    "registration-pdf": ("original.pdf", "completed.pdf"),
+}
 
 
 def read(path):
@@ -113,7 +120,8 @@ def execute(prompt, plan, images=(), file_input=None, delivery_dir=None):
     extra = {}
     with tempfile.TemporaryDirectory(prefix="atlas-text-") as work, tempfile.TemporaryFile() as errors:
         if file_task:
-            (Path(work) / "alert.json").write_bytes(file_input.read_bytes())
+            input_name, output_name = FILE_DELIVERIES[plan["delivery"]]
+            (Path(work) / input_name).write_bytes(file_input.read_bytes())
         with subprocess.Popen(command,cwd=work,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                               stderr=errors) as proc:
             proc.stdin.write(prompt.encode("utf-8"))
@@ -129,7 +137,7 @@ def execute(prompt, plan, images=(), file_input=None, delivery_dir=None):
                     first_seen.setdefault(name,round(time.monotonic()-started,2))
             exit_code = proc.wait()
         if file_task:
-            artifact = Path(work) / "coverage.ics"
+            artifact = Path(work) / output_name
             if artifact.is_file() and not artifact.is_symlink() and artifact.stat().st_size <= 2000000:
                 data = artifact.read_bytes()
                 (delivery_dir / artifact.name).write_bytes(data)
@@ -200,11 +208,11 @@ def main():
         digest = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
         images = spec["cases"][key].get("images", {})
         file_input = None
-        if spec.get("delivery") == "coverage-calendar":
+        if spec.get("delivery") in FILE_DELIVERIES:
             reference = spec["cases"][key]["source_file"]
             file_input = (study / reference["path"]).resolve()
             if not file_input.is_relative_to(study.resolve()) or hashlib.sha256(file_input.read_bytes()).hexdigest() != reference["sha256"]:
-                raise ValueError(f"Calendar source differs for {key}")
+                raise ValueError(f"Input file differs for {key}")
         paths = []
         for name, expected_hash in images.items():
             path = (study / name).resolve()
@@ -219,8 +227,9 @@ def main():
                 raise ValueError(f"Input file record differs for {key}")
             if file_input and "delivered_file" in r:
                 delivered = r["delivered_file"]
-                if delivered["name"] != "coverage.ics" or hashlib.sha256((folder / "coverage.ics").read_bytes()).hexdigest() != delivered["sha256"]:
-                    raise ValueError(f"Calendar bytes differ for {key}")
+                output_name = FILE_DELIVERIES[spec["delivery"]][1]
+                if delivered["name"] != output_name or hashlib.sha256((folder / output_name).read_bytes()).hexdigest() != delivered["sha256"]:
+                    raise ValueError(f"Delivered file differs for {key}")
             if r["status"] == "completed":
                 scores = assess(output.read_bytes().decode("utf-8"),expected,spec["kind"])
                 if scores != r["checks"]:

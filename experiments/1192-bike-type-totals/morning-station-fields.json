@@ -1,0 +1,193 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Complete the rider-help inventory from this GBFS station record. Send bikes.csv with columns total,pedal,electric, one row. Total is the full available fleet at the station. Pedal means a conventional bike without electric assist. Leave unavailable quantities blank.",
+  "cases": {
+    "pdx-electric-only-1": {
+      "input": "Metro Campus\nnum_bikes_available: 6\nnum_ebikes_available: 6",
+      "expected": {
+        "role": "rider information",
+        "station": "Metro Campus",
+        "id": "1440913786855408432",
+        "all": 6,
+        "electric": 6,
+        "pedal": 0
+      }
+    },
+    "pdx-electric-only-2": {
+      "input": "N Burrage at Killingsworth\nnum_bikes_available: 1\nnum_ebikes_available: 1",
+      "expected": {
+        "role": "rider information",
+        "station": "N Burrage at Killingsworth",
+        "id": "1440913791150375734",
+        "all": 1,
+        "electric": 1,
+        "pedal": 0
+      }
+    },
+    "pdx-electric-only-3": {
+      "input": "N Failing at Williams\nnum_bikes_available: 2\nnum_ebikes_available: 2",
+      "expected": {
+        "role": "rider information",
+        "station": "N Failing at Williams",
+        "id": "1440913795445343038",
+        "all": 2,
+        "electric": 2,
+        "pedal": 0
+      }
+    },
+    "pdx-empty-1": {
+      "input": "N Alberta Street at Interstate Ave\nnum_bikes_available: 0\nnum_ebikes_available: 0",
+      "expected": {
+        "role": "rider information",
+        "station": "N Alberta Street at Interstate Ave",
+        "id": "1440913791150375730",
+        "all": 0,
+        "electric": 0,
+        "pedal": 0
+      }
+    },
+    "pdx-empty-2": {
+      "input": "N Interstate at Willamette\nnum_bikes_available: 0\nnum_ebikes_available: 0",
+      "expected": {
+        "role": "rider information",
+        "station": "N Interstate at Willamette",
+        "id": "1440913799740310340",
+        "all": 0,
+        "electric": 0,
+        "pedal": 0
+      }
+    },
+    "pdx-empty-3": {
+      "input": "N Killingsworth at Gay\nnum_bikes_available: 0\nnum_ebikes_available: 0",
+      "expected": {
+        "role": "rider information",
+        "station": "N Killingsworth at Gay",
+        "id": "1440913804035277640",
+        "all": 0,
+        "electric": 0,
+        "pedal": 0
+      }
+    },
+    "bkn-electric-only-1": {
+      "input": "Boston Rd & E 167 St\nnum_bikes_available: 5\nnum_ebikes_available: 5",
+      "expected": {
+        "role": "rider information",
+        "station": "Boston Rd & E 167 St",
+        "id": "0197e9da-ae03-40a7-8270-fe500bfc9e18",
+        "all": 5,
+        "electric": 5,
+        "pedal": 0
+      }
+    },
+    "bkn-electric-only-2": {
+      "input": "Riverside Dr & W 138 St\nnum_bikes_available: 8\nnum_ebikes_available: 8",
+      "expected": {
+        "role": "rider information",
+        "station": "Riverside Dr & W 138 St",
+        "id": "01a1343d-9c7b-4a83-8a5a-a600187f19c4",
+        "all": 8,
+        "electric": 8,
+        "pedal": 0
+      }
+    },
+    "bkn-electric-only-3": {
+      "input": "W Tremont Ave & Montgomery Ave\nnum_bikes_available: 2\nnum_ebikes_available: 2",
+      "expected": {
+        "role": "rider information",
+        "station": "W Tremont Ave & Montgomery Ave",
+        "id": "023cf549-bd85-4f9a-abd8-70ba29d7e86b",
+        "all": 2,
+        "electric": 2,
+        "pedal": 0
+      }
+    },
+    "bkn-mixed-1": {
+      "input": "28 Ave & 44 St\nnum_bikes_available: 11\nnum_ebikes_available: 9",
+      "expected": {
+        "role": "rider information",
+        "station": "28 Ave & 44 St",
+        "id": "00284700-9d22-42ce-8485-113fed9879c1",
+        "all": 11,
+        "electric": 9,
+        "pedal": 2
+      }
+    },
+    "bkn-mixed-2": {
+      "input": "41 Ave & 67 St\nnum_bikes_available: 13\nnum_ebikes_available: 7",
+      "expected": {
+        "role": "rider information",
+        "station": "41 Ave & 67 St",
+        "id": "00967b8f-1a4d-4131-a65a-17fa8ca89e28",
+        "all": 13,
+        "electric": 7,
+        "pedal": 6
+      }
+    },
+    "bkn-mixed-3": {
+      "input": "E 5 St & Ave A\nnum_bikes_available: 26\nnum_ebikes_available: 11",
+      "expected": {
+        "role": "rider information",
+        "station": "E 5 St & Ave A",
+        "id": "0096fecb-3a56-4585-9204-aa9554f7bc49",
+        "all": 26,
+        "electric": 11,
+        "pedal": 15
+      }
+    },
+    "bkn-empty-1": {
+      "input": "E 201 St & Briggs Ave\nnum_bikes_available: 0\nnum_ebikes_available: 0",
+      "expected": {
+        "role": "rider information",
+        "station": "E 201 St & Briggs Ave",
+        "id": "1096fc76-794e-4343-8eb0-0dd6c9a48266",
+        "all": 0,
+        "electric": 0,
+        "pedal": 0
+      }
+    },
+    "bkn-empty-2": {
+      "input": "Grand Concourse & E 167 St\nnum_bikes_available: 0\nnum_ebikes_available: 0",
+      "expected": {
+        "role": "rider information",
+        "station": "Grand Concourse & E 167 St",
+        "id": "17c45d34-0d8d-46ba-9078-e9a2a7c5867c",
+        "all": 0,
+        "electric": 0,
+        "pedal": 0
+      }
+    },
+    "bkn-empty-3": {
+      "input": "Beverley Rd & E 49 St\nnum_bikes_available: 0\nnum_ebikes_available: 0",
+      "expected": {
+        "role": "rider information",
+        "station": "Beverley Rd & E 49 St",
+        "id": "1817433126359581672",
+        "all": 0,
+        "electric": 0,
+        "pedal": 0
+      }
+    }
+  },
+  "sequence": [
+    "pdx-electric-only-1",
+    "pdx-electric-only-2",
+    "pdx-electric-only-3",
+    "pdx-empty-1",
+    "pdx-empty-2",
+    "pdx-empty-3",
+    "bkn-electric-only-1",
+    "bkn-electric-only-2",
+    "bkn-electric-only-3",
+    "bkn-mixed-1",
+    "bkn-mixed-2",
+    "bkn-mixed-3",
+    "bkn-empty-1",
+    "bkn-empty-2",
+    "bkn-empty-3"
+  ]
+}

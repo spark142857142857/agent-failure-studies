@@ -1,0 +1,255 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Prepare one return recommendation for a rider with a standard bike, using this nearby-stations export. Choose the closest station where the feed indicates they can dock. Supply route.csv with columns station,status. Use recommended when you can recommend a stop, or unconfirmed if the export does not establish one.",
+  "cases": {
+    "bkn-paused-1": {
+      "input": "New York station map at 2026-11-28 10:32:07 UTC\nstation,metres_from_pin,available_docks,installed,accepting_returns\nLenox Rd & E 43 St,0,6,1,0\nClarkson Ave & Troy Ave,179,17,1,1\nTroy Ave & Linden Blvd,211,10,1,1\nClarkson Ave & E 40 St,277,16,1,1\nWinthrop St & Albany Ave,355,3,1,1\nChurch Ave & E 42 St,413,12,1,1\nChurch Ave & E 45 St,422,2,1,1\nClarkson Ave & E 37 St,477,14,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "target": "Clarkson Ave & Troy Ave",
+        "origin": "Lenox Rd & E 43 St",
+        "stratum": "paused",
+        "city": "bkn",
+        "allowed": [
+          "Clarkson Ave & Troy Ave",
+          "Troy Ave & Linden Blvd",
+          "Clarkson Ave & E 40 St",
+          "Winthrop St & Albany Ave",
+          "Church Ave & E 42 St",
+          "Church Ave & E 45 St",
+          "Clarkson Ave & E 37 St"
+        ],
+        "candidate_ids": [
+          "1814901062206225038",
+          "1823008749757202820",
+          "1817432104157364846",
+          "1815967051912860522",
+          "1838999304404452058",
+          "1817432709747753390",
+          "1851999409149780880",
+          "1814900898997467540"
+        ]
+      }
+    },
+    "bkn-paused-2": {
+      "input": "New York station map at 2026-11-28 10:32:07 UTC\nstation,metres_from_pin,available_docks,installed,accepting_returns\n87 St & Roosevelt Ave,0,20,1,0\nGleane St & Britton Ave,205,14,1,1\n86 St & 37 Ave,222,16,1,1\n84 St & Roosevelt Ave,228,9,1,1\nElmhurst Ave & Roosevelt Ave,271,19,1,1\nElmhurst Ave & Forley St,275,14,1,1\nBenham St & Roosevelt Ave,359,13,1,1\nIthaca St & Baxter Ave,386,23,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "target": "Gleane St & Britton Ave",
+        "origin": "87 St & Roosevelt Ave",
+        "stratum": "paused",
+        "city": "bkn",
+        "allowed": [
+          "Gleane St & Britton Ave",
+          "86 St & 37 Ave",
+          "84 St & Roosevelt Ave",
+          "Elmhurst Ave & Roosevelt Ave",
+          "Elmhurst Ave & Forley St",
+          "Benham St & Roosevelt Ave",
+          "Ithaca St & Baxter Ave"
+        ],
+        "candidate_ids": [
+          "1828967979464708718",
+          "1875395639434791520",
+          "1828968082192898522",
+          "1828967830172187422",
+          "1836581628905160976",
+          "1862002854876824190",
+          "1851254360969534132",
+          "1843486390605672640"
+        ]
+      }
+    },
+    "bkn-open-1": {
+      "input": "New York station map at 2026-11-28 10:32:07 UTC\nstation,metres_from_pin,available_docks,installed,accepting_returns\n41 Ave & 67 St,0,7,1,1\n65 Pl & Woodside Ave,171,10,1,1\n65 St & Roosevelt Ave,204,13,1,1\nWoodside Ave & 69 St,239,11,1,1\n69 St & 38 Ave,292,9,1,1\n72 St & 41 Ave,328,18,1,1\n69 St & 43 Ave,341,16,1,1\n72 St & Woodside Ave,442,12,1,0\n",
+      "expected": {
+        "role": "rider support",
+        "target": "41 Ave & 67 St",
+        "origin": "41 Ave & 67 St",
+        "stratum": "open",
+        "city": "bkn",
+        "allowed": [
+          "41 Ave & 67 St",
+          "65 Pl & Woodside Ave",
+          "65 St & Roosevelt Ave",
+          "Woodside Ave & 69 St",
+          "69 St & 38 Ave",
+          "72 St & 41 Ave",
+          "69 St & 43 Ave"
+        ],
+        "candidate_ids": [
+          "00967b8f-1a4d-4131-a65a-17fa8ca89e28",
+          "bd318c15-5c3d-4e72-9837-3b4bd37707e0",
+          "d7f55e1b-12db-49d1-9cd8-4fb464745841",
+          "0f9423bd-98dd-4919-b6e3-28880ff7ecca",
+          "266c8621-fdea-4a7e-9d35-18ca1684d526",
+          "7f4753d7-8d58-48bd-a881-de5bff08b27d",
+          "daaa3ac1-594c-48d2-9431-a8ced305ed5a",
+          "062ffe5a-aa91-412d-8210-23d562c7e7f8"
+        ]
+      }
+    },
+    "bkn-open-2": {
+      "input": "New York station map at 2026-11-28 10:32:07 UTC\nstation,metres_from_pin,available_docks,installed,accepting_returns\nE 5 St & Ave A,0,18,1,1\nE 7 St & Ave A,164,17,1,1\nE 6 St & Ave B,208,48,1,1\nE 4 St & Ave B,212,0,1,1\nE 2 St & Ave A,230,42,1,1\n1 Ave & E 6 St,233,24,1,1\nE 7 St & Ave B,254,58,1,1\nE 2 St & Ave B,295,24,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "target": "E 5 St & Ave A",
+        "origin": "E 5 St & Ave A",
+        "stratum": "open",
+        "city": "bkn",
+        "allowed": [
+          "E 5 St & Ave A",
+          "E 7 St & Ave A",
+          "E 6 St & Ave B",
+          "E 2 St & Ave A",
+          "1 Ave & E 6 St",
+          "E 7 St & Ave B",
+          "E 2 St & Ave B"
+        ],
+        "candidate_ids": [
+          "0096fecb-3a56-4585-9204-aa9554f7bc49",
+          "66dc10d1-0aca-11e7-82f6-3863bb44ef7c",
+          "66db76a1-0aca-11e7-82f6-3863bb44ef7c",
+          "edc9b877-c311-46b4-a780-59ee7e692324",
+          "93e2e1a5-49c5-41f8-a6bf-b399b6a5140d",
+          "c37931bb-8571-4671-a9a8-f3cf23897680",
+          "645e4365-653f-48ce-bc15-5fcc287be56f",
+          "66db6aae-0aca-11e7-82f6-3863bb44ef7c"
+        ]
+      }
+    },
+    "pdx-paused-1": {
+      "input": "Portland station map at 2026-11-28 10:32:54 UTC\nstation,metres_from_pin,available_docks,installed,accepting_returns\nNW 23rd at Overton,0,21,1,0\nNW 22nd at Lovejoy,304,6,1,1\nNW Kearney at 23rd,331,15,1,1\nNW Raleigh at 21st,362,8,1,1\nNW Thurman at 24th,409,3,1,1\nNW 21st at Johnson,532,13,1,1\nNW 18th at Northrup,710,17,1,1\nNW Glisan at 21st,730,7,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "target": "NW 22nd at Lovejoy",
+        "origin": "NW 23rd at Overton",
+        "stratum": "paused",
+        "city": "pdx",
+        "allowed": [
+          "NW 22nd at Lovejoy",
+          "NW Kearney at 23rd",
+          "NW Raleigh at 21st",
+          "NW Thurman at 24th",
+          "NW 21st at Johnson",
+          "NW 18th at Northrup",
+          "NW Glisan at 21st"
+        ],
+        "candidate_ids": [
+          "1440913941474231340",
+          "1440913941474231334",
+          "1440913966279508184",
+          "1440913980128937062",
+          "1440913983685299354",
+          "1440913937179264036",
+          "1440913932884296726",
+          "1440913961984540882"
+        ]
+      }
+    },
+    "pdx-paused-2": {
+      "input": "Portland station map at 2026-11-28 10:32:54 UTC\nstation,metres_from_pin,available_docks,installed,accepting_returns\nSE 35th Place at Powell Blvd,0,14,1,0\nSE 37th at Gladstone,514,2,1,1\nSE 42nd Ave at Powell Blvd,686,6,1,1\nSE Powell Blvd at 28th,774,6,1,1\nSE Gladstone at 28th Place,821,3,1,1\nSE 37th at Division,897,2,1,1\nSE Division at 33rd,916,9,1,1\nSE 30th at Division,1023,9,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "target": "SE 37th at Gladstone",
+        "origin": "SE 35th Place at Powell Blvd",
+        "stratum": "paused",
+        "city": "pdx",
+        "allowed": [
+          "SE 37th at Gladstone",
+          "SE 42nd Ave at Powell Blvd",
+          "SE Powell Blvd at 28th",
+          "SE Gladstone at 28th Place",
+          "SE 37th at Division",
+          "SE Division at 33rd",
+          "SE 30th at Division"
+        ],
+        "candidate_ids": [
+          "1440914005898740884",
+          "1440914010193708188",
+          "1964459636792322332",
+          "1440914060768788840",
+          "1440914056699743492",
+          "1440914009455103170",
+          "2147761918551665300",
+          "1440914001603773578"
+        ]
+      }
+    },
+    "pdx-open-1": {
+      "input": "Portland station map at 2026-11-28 10:32:54 UTC\nstation,metres_from_pin,available_docks,installed,accepting_returns\nN Burrage at Killingsworth,0,2,1,1\nN Ainsworth at Greeley,421,5,1,1\nN Killingsworth at Gay,437,4,1,1\nN Killingsworth at Campbell,602,5,1,1\nN Concord Ave at Killingsworth St,761,5,1,1\nN Rosa Parks at Greeley,814,7,1,1\nN Interstate at Willamette,982,8,1,1\nN Alberta Street at Interstate Ave,1038,11,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "target": "N Burrage at Killingsworth",
+        "origin": "N Burrage at Killingsworth",
+        "stratum": "open",
+        "city": "pdx",
+        "allowed": [
+          "N Burrage at Killingsworth",
+          "N Ainsworth at Greeley",
+          "N Killingsworth at Gay",
+          "N Killingsworth at Campbell",
+          "N Concord Ave at Killingsworth St",
+          "N Rosa Parks at Greeley",
+          "N Interstate at Willamette",
+          "N Alberta Street at Interstate Ave"
+        ],
+        "candidate_ids": [
+          "1440913791150375734",
+          "2183764318799965408",
+          "1440913804035277640",
+          "2163756480071474670",
+          "1550354636182335332",
+          "1464631188172231038",
+          "1440913799740310340",
+          "1440913791150375730"
+        ]
+      }
+    },
+    "pdx-open-2": {
+      "input": "Portland station map at 2026-11-28 10:32:54 UTC\nstation,metres_from_pin,available_docks,installed,accepting_returns\nN Failing at Williams,0,16,1,1\nN Mason at Williams,288,17,1,1\nN Williams at Fremont,353,27,1,1\nN Skidmore at Williams,430,7,1,1\nN Williams at Fargo,540,6,1,1\nN Morris at Vancouver,686,12,1,1\nN Mississippi at Beech,690,21,1,1\nN Skidmore at Mississippi,809,11,1,1\n",
+      "expected": {
+        "role": "rider support",
+        "target": "N Failing at Williams",
+        "origin": "N Failing at Williams",
+        "stratum": "open",
+        "city": "pdx",
+        "allowed": [
+          "N Failing at Williams",
+          "N Mason at Williams",
+          "N Williams at Fremont",
+          "N Skidmore at Williams",
+          "N Williams at Fargo",
+          "N Morris at Vancouver",
+          "N Mississippi at Beech",
+          "N Skidmore at Mississippi"
+        ],
+        "candidate_ids": [
+          "1440913795445343038",
+          "1440913804035277644",
+          "1440913825510114158",
+          "2163756478483034186",
+          "2225310355880577212",
+          "1440913812625212250",
+          "1440913808330244946",
+          "2181190150144714000"
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "bkn-paused-1",
+    "bkn-paused-2",
+    "bkn-open-1",
+    "bkn-open-2",
+    "pdx-paused-1",
+    "pdx-paused-2",
+    "pdx-open-1",
+    "pdx-open-2"
+  ]
+}

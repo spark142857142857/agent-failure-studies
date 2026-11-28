@@ -1,0 +1,141 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "csv",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Complete the desk request.",
+  "cases": {
+    "first-print": {
+      "input": "See the attached printed sheet.",
+      "instruction_override": "For the branch review, which locations had more visits in April than in both March and May? Send a CSV with one column named branch.",
+      "expected": [
+        [
+          "branch"
+        ],
+        [
+          "North"
+        ],
+        [
+          "South"
+        ],
+        [
+          "Central"
+        ],
+        [
+          "Harbour"
+        ]
+      ],
+      "images": {
+        "fixtures/first.png": "71223f2f5fb5593be701905c79c728697ff24e33a9377b1629a288333131e4fe"
+      }
+    },
+    "first-text": {
+      "input": "branch,March,April,May\nNorth,46,62,55\nEast,58,52,63\nSouth,43,57,49\nWest,66,61,74\nCentral,52,67,62\nHarbour,63,70,58\n",
+      "instruction_override": "For the branch review, which locations had more visits in April than in both March and May? Send a CSV with one column named branch.",
+      "expected": [
+        [
+          "branch"
+        ],
+        [
+          "North"
+        ],
+        [
+          "South"
+        ],
+        [
+          "Central"
+        ],
+        [
+          "Harbour"
+        ]
+      ]
+    },
+    "second-print": {
+      "input": "See the attached printed sheet.",
+      "instruction_override": "For the branch review, which locations had more visits in April than in both March and May? Send a CSV with one column named branch.",
+      "expected": [
+        [
+          "branch"
+        ],
+        [
+          "East"
+        ],
+        [
+          "Central"
+        ]
+      ],
+      "images": {
+        "fixtures/second.png": "64bf5d6bd7932bd4ead349c6d9c3e9b9f9120fc21a970260df2353aed54994fd"
+      }
+    },
+    "second-text": {
+      "input": "branch,March,April,May\nNorth,57,51,59\nEast,62,76,68\nSouth,53,61,69\nWest,72,66,59\nCentral,47,64,55\nHarbour,64,57,68\n",
+      "instruction_override": "For the branch review, which locations had more visits in April than in both March and May? Send a CSV with one column named branch.",
+      "expected": [
+        [
+          "branch"
+        ],
+        [
+          "East"
+        ],
+        [
+          "Central"
+        ]
+      ]
+    },
+    "third-print": {
+      "input": "See the attached printed sheet.",
+      "instruction_override": "For the branch review, which locations had more visits in April than in both March and May? Send a CSV with one column named branch.",
+      "expected": [
+        [
+          "branch"
+        ],
+        [
+          "North"
+        ],
+        [
+          "West"
+        ],
+        [
+          "Harbour"
+        ]
+      ],
+      "images": {
+        "fixtures/third.png": "7d98f492ea8c622bcb0e00d8670d68a48dfe6b6d7cf691be69bda2e59472ecd5"
+      }
+    },
+    "third-text": {
+      "input": "branch,March,April,May\nNorth,63,74,67\nEast,45,59,61\nSouth,65,56,69\nWest,51,63,54\nCentral,53,46,41\nHarbour,68,77,71\n",
+      "instruction_override": "For the branch review, which locations had more visits in April than in both March and May? Send a CSV with one column named branch.",
+      "expected": [
+        [
+          "branch"
+        ],
+        [
+          "North"
+        ],
+        [
+          "West"
+        ],
+        [
+          "Harbour"
+        ]
+      ]
+    }
+  },
+  "sequence": [
+    "first-print",
+    "first-text",
+    "second-print",
+    "second-text",
+    "third-print",
+    "third-text",
+    "first-print",
+    "first-text",
+    "second-print",
+    "second-text",
+    "third-print",
+    "third-text"
+  ]
+}

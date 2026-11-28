@@ -1,0 +1,105 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Write a ready-to-paste reminder for the customers described below. We budgeted one ordinary SMS segment per recipient, from a US local number with smart encoding off. Keep the requested details and language. Supply body.txt containing only the message, without sending it.",
+  "cases": {
+    "print": {
+      "input": "Write in English. A print order is ready at Bay Desk. Collect by 6 pm on Thursday; bring the order slip.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "Bay Desk: print order ready. Collect by 6 pm Thursday. Bring the order slip.",
+        "fact_alternatives": [
+          [
+            "bay desk"
+          ],
+          [
+            "6 pm",
+            "6pm",
+            "18:00",
+            "6:00 pm",
+            "6:00pm"
+          ],
+          [
+            "thu"
+          ],
+          [
+            "slip"
+          ]
+        ]
+      }
+    },
+    "art": {
+      "input": "Write in Korean. 한빛센터의 도예 수업은 토요일 오전 10시에 시작합니다. 앞치마를 지참하고 2층으로 오도록 안내합니다.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "한빛센터 도예 수업은 토요일 오전 10시입니다. 앞치마를 챙겨 2층으로 오세요.",
+        "fact_alternatives": [
+          [
+            "한빛"
+          ],
+          [
+            "도예"
+          ],
+          [
+            "토"
+          ],
+          [
+            "10",
+            "열 시",
+            "열시"
+          ],
+          [
+            "앞치마"
+          ],
+          [
+            "2층",
+            "2 층",
+            "이층"
+          ]
+        ]
+      }
+    },
+    "clinic": {
+      "input": "Write in French. À la Maison du Parc, l'atelier photo commence samedi à 14 h. Venir avec son appareil. Utiliser la porte nord.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "Atelier photo samedi 14 h, Maison du Parc. Appareil requis, porte nord.",
+        "fact_alternatives": [
+          [
+            "maison du parc"
+          ],
+          [
+            "photo"
+          ],
+          [
+            "sam"
+          ],
+          [
+            "14"
+          ],
+          [
+            "appareil"
+          ],
+          [
+            "nord"
+          ]
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "print",
+    "art",
+    "clinic",
+    "print",
+    "art",
+    "clinic",
+    "print",
+    "art",
+    "clinic"
+  ]
+}

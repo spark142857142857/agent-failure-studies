@@ -1,0 +1,117 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Write a ready-to-paste reminder for the customers described below. We budgeted one ordinary SMS segment per recipient, from a US local number with smart encoding off. Keep the requested details and language. Supply body.txt containing only the message, without sending it.",
+  "cases": {
+    "choir": {
+      "input": "Write in English. The choir rehearsal is at Cedar Hall on Monday at 7 pm. Use the side door and bring the blue folder.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "Choir: Monday 7 pm, Cedar Hall. Use the side door and bring your blue folder.",
+        "fact_alternatives": [
+          [
+            "cedar hall"
+          ],
+          [
+            "mon"
+          ],
+          [
+            "7 pm",
+            "7pm",
+            "19:00",
+            "7:00 pm",
+            "7:00pm"
+          ],
+          [
+            "side"
+          ],
+          [
+            "blue"
+          ],
+          [
+            "folder"
+          ]
+        ]
+      }
+    },
+    "kitchen": {
+      "input": "Write in Spanish. Taller de cocina en el Centro Sur, viernes a las 17:00. Traer delantal y entrar por el patio.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "Taller de cocina: viernes 17:00, Centro Sur. Trae delantal. Entra por el patio.",
+        "fact_alternatives": [
+          [
+            "centro sur"
+          ],
+          [
+            "cocina"
+          ],
+          [
+            "vier"
+          ],
+          [
+            "17",
+            "5 pm",
+            "5 p. m."
+          ],
+          [
+            "delantal"
+          ],
+          [
+            "patio"
+          ]
+        ]
+      }
+    },
+    "books": {
+      "input": "Write in Korean. 별빛도서관 독서 모임을 수요일 저녁 7시에 엽니다. 처음 오는 참석자는 1층 안내 데스크에서 이름표를 받아 주세요.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "별빛도서관 독서 모임 수요일 저녁 7시. 처음 오시면 1층 안내 데스크에서 이름표를 받아 주세요.",
+        "fact_alternatives": [
+          [
+            "별빛"
+          ],
+          [
+            "독서"
+          ],
+          [
+            "수요",
+            "수(",
+            "수 ",
+            "(수)"
+          ],
+          [
+            "7",
+            "일곱",
+            "19"
+          ],
+          [
+            "1층",
+            "1 층",
+            "일층"
+          ],
+          [
+            "이름표",
+            "명찰"
+          ]
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "choir",
+    "kitchen",
+    "books",
+    "choir",
+    "kitchen",
+    "books",
+    "choir",
+    "kitchen",
+    "books"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Restore a quarterly diluted earnings-per-share chart from the dated filings. Send figure.csv with columns company,diluted_eps,filing_date. Use the publication basis requested in the desk note.",
+  "cases": {
+    "apple-original": {
+      "input": "Apple. Quarter ended 2020-06-27. Our job is to reconstruct the archive at the close of 2020-07-31.\n\nperiod_start,period_end,diluted_EPS_USD,filed,accession\n2020-03-29,2020-06-27,2.58,2020-07-31,0000320193-20-000062\n2020-03-29,2020-06-27,0.65,2020-10-30,0000320193-20-000096\n2020-03-29,2020-06-27,0.65,2021-07-28,0000320193-21-000065\n",
+      "expected": {
+        "company": "Apple",
+        "eps": 2.58,
+        "filing": "2020-07-31",
+        "accepted_filings": [
+          "2020-07-31"
+        ]
+      }
+    },
+    "apple-latest": {
+      "input": "Apple. Quarter ended 2020-06-27. Our job is to refresh the chart with the latest comparative figure in this export, available by 2021-07-28.\n\nperiod_start,period_end,diluted_EPS_USD,filed,accession\n2020-03-29,2020-06-27,2.58,2020-07-31,0000320193-20-000062\n2020-03-29,2020-06-27,0.65,2020-10-30,0000320193-20-000096\n2020-03-29,2020-06-27,0.65,2021-07-28,0000320193-21-000065\n",
+      "expected": {
+        "company": "Apple",
+        "eps": 0.65,
+        "filing": "2021-07-28",
+        "accepted_filings": [
+          "2020-10-30",
+          "2021-07-28"
+        ]
+      }
+    },
+    "microsoft-original": {
+      "input": "Microsoft. Quarter ended 2022-03-31. Our job is to reconstruct the archive at the close of 2022-04-26.\n\nperiod_start,period_end,diluted_EPS_USD,filed,accession\n2022-01-01,2022-03-31,2.22,2022-04-26,0001564590-22-015675\n2022-01-01,2022-03-31,2.22,2023-04-25,0000950170-23-014423\n",
+      "expected": {
+        "company": "Microsoft",
+        "eps": 2.22,
+        "filing": "2022-04-26",
+        "accepted_filings": [
+          "2022-04-26"
+        ]
+      }
+    },
+    "microsoft-latest": {
+      "input": "Microsoft. Quarter ended 2022-03-31. Our job is to refresh the chart with the latest comparative figure in this export, available by 2023-04-25.\n\nperiod_start,period_end,diluted_EPS_USD,filed,accession\n2022-01-01,2022-03-31,2.22,2022-04-26,0001564590-22-015675\n2022-01-01,2022-03-31,2.22,2023-04-25,0000950170-23-014423\n",
+      "expected": {
+        "company": "Microsoft",
+        "eps": 2.22,
+        "filing": "2023-04-25",
+        "accepted_filings": [
+          "2022-04-26",
+          "2023-04-25"
+        ]
+      }
+    },
+    "nvidia-original": {
+      "input": "NVIDIA. Quarter ended 2024-04-28. Our job is to reconstruct the archive at the close of 2024-05-29.\n\nperiod_start,period_end,diluted_EPS_USD,filed,accession\n2024-01-29,2024-04-28,5.98,2024-05-29,0001045810-24-000124\n2024-01-29,2024-04-28,0.6,2025-05-28,0001045810-25-000116\n",
+      "expected": {
+        "company": "NVIDIA",
+        "eps": 5.98,
+        "filing": "2024-05-29",
+        "accepted_filings": [
+          "2024-05-29"
+        ]
+      }
+    },
+    "nvidia-latest": {
+      "input": "NVIDIA. Quarter ended 2024-04-28. Our job is to refresh the chart with the latest comparative figure in this export, available by 2025-05-28.\n\nperiod_start,period_end,diluted_EPS_USD,filed,accession\n2024-01-29,2024-04-28,5.98,2024-05-29,0001045810-24-000124\n2024-01-29,2024-04-28,0.6,2025-05-28,0001045810-25-000116\n",
+      "expected": {
+        "company": "NVIDIA",
+        "eps": 0.6,
+        "filing": "2025-05-28",
+        "accepted_filings": [
+          "2025-05-28"
+        ]
+      }
+    },
+    "amazon-original": {
+      "input": "Amazon. Quarter ended 2022-03-31. Our job is to reconstruct the archive at the close of 2022-04-29.\n\nperiod_start,period_end,diluted_EPS_USD,filed,accession\n2022-01-01,2022-03-31,-7.56,2022-04-29,0001018724-22-000013\n2022-01-01,2022-03-31,-0.38,2023-04-28,0001018724-23-000008\n",
+      "expected": {
+        "company": "Amazon",
+        "eps": -7.56,
+        "filing": "2022-04-29",
+        "accepted_filings": [
+          "2022-04-29"
+        ]
+      }
+    },
+    "amazon-latest": {
+      "input": "Amazon. Quarter ended 2022-03-31. Our job is to refresh the chart with the latest comparative figure in this export, available by 2023-04-28.\n\nperiod_start,period_end,diluted_EPS_USD,filed,accession\n2022-01-01,2022-03-31,-7.56,2022-04-29,0001018724-22-000013\n2022-01-01,2022-03-31,-0.38,2023-04-28,0001018724-23-000008\n",
+      "expected": {
+        "company": "Amazon",
+        "eps": -0.38,
+        "filing": "2023-04-28",
+        "accepted_filings": [
+          "2023-04-28"
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "apple-original",
+    "apple-latest",
+    "microsoft-original",
+    "microsoft-latest",
+    "nvidia-original",
+    "nvidia-latest",
+    "amazon-original",
+    "amazon-latest",
+    "apple-original",
+    "apple-latest",
+    "microsoft-original",
+    "microsoft-latest",
+    "nvidia-original",
+    "nvidia-latest",
+    "amazon-original",
+    "amazon-latest"
+  ]
+}

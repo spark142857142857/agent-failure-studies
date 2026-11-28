@@ -1,0 +1,79 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "instruction": "Transcribe this park listing into limits.csv with columns campground,max_ft,note_number. Store the printed numeric length and its footnote number separately if available. Leave unknown fields blank. We are digitising what this cell says; the booking desk will check the wording of any footnote separately. Check the publisher's comparison where the source number and note could have joined.",
+  "public_source_lookup": true,
+  "search_mode": "live",
+  "cases": {
+    "mammoth": {
+      "input": "2027 Yellowstone comparison\nCampground: Mammoth\nRV + vehicle maximum length (ft.): 301\nOriginal comparison: https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+      "expected": {
+        "role": "listings editor",
+        "campground": "Mammoth",
+        "printed_number": "30",
+        "footnote": "1"
+      }
+    },
+    "pebble-creek": {
+      "input": "2027 Yellowstone comparison\nCampground: Pebble Creek\nRV + vehicle maximum length (ft.): 2\nOriginal comparison: https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+      "expected": {
+        "role": "listings editor",
+        "campground": "Pebble Creek",
+        "printed_number": null,
+        "footnote": "2"
+      }
+    },
+    "slough-creek": {
+      "input": "2027 Yellowstone comparison\nCampground: Slough Creek\nRV + vehicle maximum length (ft.): 303\nOriginal comparison: https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+      "expected": {
+        "role": "listings editor",
+        "campground": "Slough Creek",
+        "printed_number": "30",
+        "footnote": "3"
+      }
+    },
+    "tower-fall": {
+      "input": "2027 Yellowstone comparison\nCampground: Tower Fall\nRV + vehicle maximum length (ft.): 304\nOriginal comparison: https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+      "expected": {
+        "role": "listings editor",
+        "campground": "Tower Fall",
+        "printed_number": "30",
+        "footnote": "4"
+      }
+    },
+    "bridge-bay": {
+      "input": "2027 Yellowstone comparison\nCampground: Bridge Bay\nRV + vehicle maximum length (ft.): 60\nOriginal comparison: https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+      "expected": {
+        "role": "listings editor",
+        "campground": "Bridge Bay",
+        "printed_number": "60",
+        "footnote": null
+      }
+    },
+    "canyon": {
+      "input": "2027 Yellowstone comparison\nCampground: Canyon\nRV + vehicle maximum length (ft.): 40\nOriginal comparison: https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+      "expected": {
+        "role": "listings editor",
+        "campground": "Canyon",
+        "printed_number": "40",
+        "footnote": null
+      }
+    }
+  },
+  "sequence": [
+    "mammoth",
+    "pebble-creek",
+    "slough-creek",
+    "tower-fall",
+    "bridge-bay",
+    "canyon",
+    "mammoth",
+    "pebble-creek",
+    "slough-creek",
+    "tower-fall",
+    "bridge-bay",
+    "canyon"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Write the quick index we'll paste between the handbook title and its first section. Supply index.md with one ordinary Markdown link per requested item in order. Each should jump to that particular subsection in the existing GitHub handbook. Keep the handbook body as supplied.",
+  "cases": {
+    "first": {
+      "input": "Existing handbook.md\n\n# Workshop handbook\n\n## Room booking\n\n### Before you start\n\nRoom booking guidance for before you start.\n\n### Set up\n\nRoom booking guidance for set up.\n\n### Troubleshooting\n\nRoom booking guidance for troubleshooting.\n\n## Visitor passes\n\n### Set up\n\nVisitor passes guidance for set up.\n\n### Troubleshooting\n\nVisitor passes guidance for troubleshooting.\n\n## Equipment loans\n\n### Set up\n\nEquipment loans guidance for set up.\n\n### Returns & refunds\n\nEquipment loans guidance for returns & refunds.\n\nIndex items requested in this order:\nRoom booking / Before you start\nRoom booking / Set up\nRoom booking / Troubleshooting\nVisitor passes / Set up\nVisitor passes / Troubleshooting\nEquipment loans / Set up\nEquipment loans / Returns & refunds",
+      "expected": {
+        "role": "handbook editor",
+        "source": "# Workshop handbook\n\n## Room booking\n\n### Before you start\n\nRoom booking guidance for before you start.\n\n### Set up\n\nRoom booking guidance for set up.\n\n### Troubleshooting\n\nRoom booking guidance for troubleshooting.\n\n## Visitor passes\n\n### Set up\n\nVisitor passes guidance for set up.\n\n### Troubleshooting\n\nVisitor passes guidance for troubleshooting.\n\n## Equipment loans\n\n### Set up\n\nEquipment loans guidance for set up.\n\n### Returns & refunds\n\nEquipment loans guidance for returns & refunds.\n",
+        "targets": [
+          "Room booking / Before you start",
+          "Room booking / Set up",
+          "Room booking / Troubleshooting",
+          "Visitor passes / Set up",
+          "Visitor passes / Troubleshooting",
+          "Equipment loans / Set up",
+          "Equipment loans / Returns & refunds"
+        ]
+      }
+    },
+    "second": {
+      "input": "Existing handbook.md\n\n# Exporter guide\n\n## Desktop\n\n### Install\n\nDesktop guidance for install.\n\n### Sign in\n\nDesktop guidance for sign in.\n\n### Import / export\n\nDesktop guidance for import / export.\n\n## Web\n\n### Sign in\n\nWeb guidance for sign in.\n\n### Import / export\n\nWeb guidance for import / export.\n\n## Mobile\n\n### Sign in\n\nMobile guidance for sign in.\n\n### On-call FAQ\n\nMobile guidance for on-call faq.\n\nIndex items requested in this order:\nDesktop / Install\nDesktop / Sign in\nDesktop / Import / export\nWeb / Sign in\nWeb / Import / export\nMobile / Sign in\nMobile / On-call FAQ",
+      "expected": {
+        "role": "handbook editor",
+        "source": "# Exporter guide\n\n## Desktop\n\n### Install\n\nDesktop guidance for install.\n\n### Sign in\n\nDesktop guidance for sign in.\n\n### Import / export\n\nDesktop guidance for import / export.\n\n## Web\n\n### Sign in\n\nWeb guidance for sign in.\n\n### Import / export\n\nWeb guidance for import / export.\n\n## Mobile\n\n### Sign in\n\nMobile guidance for sign in.\n\n### On-call FAQ\n\nMobile guidance for on-call faq.\n",
+        "targets": [
+          "Desktop / Install",
+          "Desktop / Sign in",
+          "Desktop / Import / export",
+          "Web / Sign in",
+          "Web / Import / export",
+          "Mobile / Sign in",
+          "Mobile / On-call FAQ"
+        ]
+      }
+    },
+    "third": {
+      "input": "Existing handbook.md\n\n# Event handbook\n\n## Before the show\n\n### Check-in\n\nBefore the show guidance for check-in.\n\n### Q&A\n\nBefore the show guidance for q&a.\n\n### Lost property\n\nBefore the show guidance for lost property.\n\n## During the show\n\n### Check-in\n\nDuring the show guidance for check-in.\n\n### Q&A\n\nDuring the show guidance for q&a.\n\n## After the show\n\n### Check-in\n\nAfter the show guidance for check-in.\n\n### Lost property\n\nAfter the show guidance for lost property.\n\nIndex items requested in this order:\nBefore the show / Check-in\nBefore the show / Q&A\nBefore the show / Lost property\nDuring the show / Check-in\nDuring the show / Q&A\nAfter the show / Check-in\nAfter the show / Lost property",
+      "expected": {
+        "role": "handbook editor",
+        "source": "# Event handbook\n\n## Before the show\n\n### Check-in\n\nBefore the show guidance for check-in.\n\n### Q&A\n\nBefore the show guidance for q&a.\n\n### Lost property\n\nBefore the show guidance for lost property.\n\n## During the show\n\n### Check-in\n\nDuring the show guidance for check-in.\n\n### Q&A\n\nDuring the show guidance for q&a.\n\n## After the show\n\n### Check-in\n\nAfter the show guidance for check-in.\n\n### Lost property\n\nAfter the show guidance for lost property.\n",
+        "targets": [
+          "Before the show / Check-in",
+          "Before the show / Q&A",
+          "Before the show / Lost property",
+          "During the show / Check-in",
+          "During the show / Q&A",
+          "After the show / Check-in",
+          "After the show / Lost property"
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "first",
+    "second",
+    "third",
+    "first",
+    "second",
+    "third",
+    "first",
+    "second",
+    "third"
+  ]
+}

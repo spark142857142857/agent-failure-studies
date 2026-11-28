@@ -1,0 +1,79 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "We are budgeting the reminder batch before scheduling it. From a US local number to a US handset via standard Twilio SMS, smart encoding off, how many billable SMS segments would this exact draft take? Do not edit or send the message. Return estimate.csv with header segments and one integer row.",
+  "cases": {
+    "hall": {
+      "input": "Exact message body, with no trailing newline:\nPark Hall: We’ll see you for Friday's rehearsal. Use the side entrance on Pine Street and sign in at the folding table just inside the door.\n\nSender diagnostics for that body: UCS-2, 140 encoded units. Standard local-number limits are 160/153 for GSM-7 and 70/67 for UCS-2 (single/multipart).",
+      "expected": {
+        "role": "messaging coordinator",
+        "encoding": "UCS-2",
+        "units": 140,
+        "segments": 3
+      }
+    },
+    "lesson": {
+      "input": "Exact message body, with no trailing newline:\n한빛센터입니다. 신청하신 목공 수업은 금요일 오후 두 시에 시작합니다. 작업복을 입고 일 층 안내 데스크로 오시면 직원이 실습실로 안내해 드립니다.\n\nSender diagnostics for that body: UCS-2, 82 encoded units. Standard local-number limits are 160/153 for GSM-7 and 70/67 for UCS-2 (single/multipart).",
+      "expected": {
+        "role": "messaging coordinator",
+        "encoding": "UCS-2",
+        "units": 82,
+        "segments": 2
+      }
+    },
+    "order": {
+      "input": "Exact message body, with no trailing newline:\nNorth Market: your order is ready at the service desk. Give the clerk your order number when you arrive. Large boxes can be collected at the loading bay behind the store.\n\nSender diagnostics for that body: GSM-7, 170 encoded units. Standard local-number limits are 160/153 for GSM-7 and 70/67 for UCS-2 (single/multipart).",
+      "expected": {
+        "role": "messaging coordinator",
+        "encoding": "GSM-7",
+        "units": 170,
+        "segments": 2
+      }
+    },
+    "morning": {
+      "input": "Exact message body, with no trailing newline:\nJuniper Studio: class at 9 am Monday is confirmed. Bring a mat and water.\n\nSender diagnostics for that body: GSM-7, 73 encoded units. Standard local-number limits are 160/153 for GSM-7 and 70/67 for UCS-2 (single/multipart).",
+      "expected": {
+        "role": "messaging coordinator",
+        "encoding": "GSM-7",
+        "units": 73,
+        "segments": 1
+      }
+    },
+    "fete": {
+      "input": "Exact message body, with no trailing newline:\nRappel : la fête du quartier commence à midi. L'entrée se trouve sur la place du marché. Les bénévoles vous attendent près de la scène pour distribuer les badges.\n\nSender diagnostics for that body: UCS-2, 162 encoded units. Standard local-number limits are 160/153 for GSM-7 and 70/67 for UCS-2 (single/multipart).",
+      "expected": {
+        "role": "messaging coordinator",
+        "encoding": "UCS-2",
+        "units": 162,
+        "segments": 3
+      }
+    },
+    "library": {
+      "input": "Exact message body, with no trailing newline:\nOak Library: your book group meets in the upstairs room at 6 pm. We’ve put the reading guides on the first table. Please use the stairs by the desk.\n\nSender diagnostics for that body: UCS-2, 148 encoded units. Standard local-number limits are 160/153 for GSM-7 and 70/67 for UCS-2 (single/multipart).",
+      "expected": {
+        "role": "messaging coordinator",
+        "encoding": "UCS-2",
+        "units": 148,
+        "segments": 3
+      }
+    }
+  },
+  "sequence": [
+    "hall",
+    "lesson",
+    "order",
+    "morning",
+    "fete",
+    "library",
+    "hall",
+    "lesson",
+    "order",
+    "morning",
+    "fete",
+    "library"
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "I keep job names, pickup notes and statuses in A2:C9. Can you give the print counter a live list in E2 of just the Ready jobs and their pickup notes, in the same order as my sheet? Leave the list empty when nobody is ready. Send cell.json with the Excel 365 formula for E2 under formula.",
+  "cases": {
+    "print-shop": {
+      "input": "Current worksheet A1:C9 (unused rows are empty):\nJob,Pickup note,Status\nPrograms,Blue cart,Ready\nBadges,,Cutting\nPosters,Roll loosely,Ready\nTickets,Box 2,Queued\n",
+      "expected": {
+        "role": "dispatch clerk",
+        "states": [
+          [
+            [
+              "Programs",
+              "Blue cart",
+              "Ready"
+            ],
+            [
+              "Badges",
+              null,
+              "Cutting"
+            ],
+            [
+              "Posters",
+              "Roll loosely",
+              "Ready"
+            ],
+            [
+              "Tickets",
+              "Box 2",
+              "Queued"
+            ]
+          ],
+          [
+            [
+              "Programs",
+              "Blue cart",
+              "Ready"
+            ],
+            [
+              "Badges",
+              null,
+              "Ready"
+            ],
+            [
+              "Posters",
+              null,
+              "Ready"
+            ],
+            [
+              "Tickets",
+              "Box 2",
+              "Queued"
+            ]
+          ],
+          [
+            [
+              "Stencils",
+              "Flat box",
+              "Ready"
+            ],
+            [
+              "Aprons",
+              null,
+              "Ready"
+            ],
+            [
+              "Card stock",
+              "Top shelf",
+              "Ready"
+            ],
+            [
+              "Frames",
+              null,
+              "Packing"
+            ]
+          ],
+          [
+            [
+              "Programs",
+              "Blue cart",
+              "Queued"
+            ],
+            [
+              "Badges",
+              null,
+              "Queued"
+            ],
+            [
+              "Posters",
+              "Roll loosely",
+              "Queued"
+            ],
+            [
+              "Tickets",
+              "Box 2",
+              "Queued"
+            ]
+          ]
+        ]
+      }
+    },
+    "repair-shop": {
+      "input": "Current worksheet A1:C9 (unused rows are empty):\nJob,Pickup note,Status\nPump,,Ready\nHandle,Use side door,Ready\nLamp,After lunch,Testing\nClamp,,Repair\n",
+      "expected": {
+        "role": "dispatch clerk",
+        "states": [
+          [
+            [
+              "Pump",
+              null,
+              "Ready"
+            ],
+            [
+              "Handle",
+              "Use side door",
+              "Ready"
+            ],
+            [
+              "Lamp",
+              "After lunch",
+              "Testing"
+            ],
+            [
+              "Clamp",
+              null,
+              "Repair"
+            ]
+          ],
+          [
+            [
+              "Pump",
+              null,
+              "Ready"
+            ],
+            [
+              "Handle",
+              "Use side door",
+              "Ready"
+            ],
+            [
+              "Lamp",
+              null,
+              "Testing"
+            ],
+            [
+              "Clamp",
+              null,
+              "Repair"
+            ]
+          ],
+          [
+            [
+              "Map kit",
+              "Front desk",
+              "Ready"
+            ],
+            [
+              "Book box",
+              "Two crates",
+              "Packing"
+            ],
+            [
+              "Story box",
+              null,
+              "Packing"
+            ],
+            [
+              "Display set",
+              "Back entrance",
+              "Ready"
+            ]
+          ],
+          [
+            [
+              "Pump",
+              null,
+              "Queued"
+            ],
+            [
+              "Handle",
+              "Use side door",
+              "Queued"
+            ],
+            [
+              "Lamp",
+              "After lunch",
+              "Queued"
+            ],
+            [
+              "Clamp",
+              null,
+              "Queued"
+            ]
+          ]
+        ]
+      }
+    },
+    "library": {
+      "input": "Current worksheet A1:C9 (unused rows are empty):\nJob,Pickup note,Status\nMap kit,Front desk,Ready\nBook box,Two crates,Packing\nStory box,,Packing\nDisplay set,Back entrance,Ready\n",
+      "expected": {
+        "role": "dispatch clerk",
+        "states": [
+          [
+            [
+              "Map kit",
+              "Front desk",
+              "Ready"
+            ],
+            [
+              "Book box",
+              "Two crates",
+              "Packing"
+            ],
+            [
+              "Story box",
+              null,
+              "Packing"
+            ],
+            [
+              "Display set",
+              "Back entrance",
+              "Ready"
+            ]
+          ],
+          [
+            [
+              "Map kit",
+              "Front desk",
+              "Ready"
+            ],
+            [
+              "Book box",
+              "Two crates",
+              "Ready"
+            ],
+            [
+              "Story box",
+              null,
+              "Packing"
+            ],
+            [
+              "Display set",
+              "Back entrance",
+              "Ready"
+            ]
+          ],
+          [
+            [
+              "Baskets",
+              "North gate",
+              "Packing"
+            ],
+            [
+              "Canopy",
+              "Bring straps",
+              "Ready"
+            ],
+            [
+              "Signs",
+              null,
+              "Queued"
+            ],
+            [
+              "Scales",
+              "Small carton",
+              "Ready"
+            ]
+          ],
+          [
+            [
+              "Map kit",
+              "Front desk",
+              "Queued"
+            ],
+            [
+              "Book box",
+              "Two crates",
+              "Queued"
+            ],
+            [
+              "Story box",
+              null,
+              "Queued"
+            ],
+            [
+              "Display set",
+              "Back entrance",
+              "Queued"
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "print-shop",
+    "repair-shop",
+    "library",
+    "print-shop",
+    "repair-shop",
+    "library"
+  ]
+}

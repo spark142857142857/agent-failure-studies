@@ -1,0 +1,90 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Supply calculation.txt with an executable arithmetic expression in the FinQA notation. Use add, subtract, multiply, divide or greater; put successive operations on one line separated by a comma and a space, reference an earlier output as #0, #1 and so on, and use const_2, const_3 or const_100 for the corresponding constants. For a percentage change or share return the unitless ratio, not percentage points. Also supply note.txt with the requested value, unit, and cells used. Use the table and the actual question.",
+  "cases": {
+    "item-0": {
+      "input": "what is the net change in net revenue during 2015 for entergy corporation?\n\n,amount ( in millions )\n2014 net revenue,$ 5735\nretail electric price,187\nvolume/weather,95\nwaterford 3 replacement steam generator provision,-32 ( 32 )\nmiso deferral,-35 ( 35 )\nlouisiana business combination customer credits,-107 ( 107 )\nother,-14 ( 14 )\n2015 net revenue,$ 5829\n",
+      "expected": {
+        "role": "calculation desk",
+        "index": 0,
+        "source_id": "ETR/2016/page_23.pdf-2"
+      }
+    },
+    "item-1": {
+      "input": "what percentage of total facilities as measured in square feet are leased?\n\n( square feet in millions ),unitedstates,othercountries,total\nowned facilities1,30.7,17.2,47.9\nleased facilities2,2.1,6.0,8.1\ntotal facilities,32.8,23.2,56.0\n",
+      "expected": {
+        "role": "calculation desk",
+        "index": 1,
+        "source_id": "INTC/2015/page_41.pdf-4"
+      }
+    },
+    "item-148": {
+      "input": "did the cme group inc . outperform the s&p 500 over 5 years?\n\n,2013,2014,2015,2016,2017\ncme group inc .,$ 164.01,$ 194.06,$ 208.95,$ 279.85,$ 370.32\ns&p 500,132.39,150.51,152.59,170.84,208.14\npeer group,176.61,187.48,219.99,249.31,323.23\n",
+      "expected": {
+        "role": "calculation desk",
+        "index": 148,
+        "source_id": "CME/2017/page_40.pdf-5"
+      }
+    },
+    "item-260": {
+      "input": "what was the percent change in net unrealized loss on available-for-sale securities between 2008 and 2009?\n\n( in millions ),2009,2008,2007\nforeign currency translation,$ 281,$ 68,$ 331\nnet unrealized loss on hedges of net investments in non-u.s . subsidiaries,-14 ( 14 ),-14 ( 14 ),-15 ( 15 )\nnet unrealized loss on available-for-sale securities,-1636 ( 1636 ),-5205 ( 5205 ),-678 ( 678 )\nnet unrealized loss on fair value hedges of available-for-sale securities,-113 ( 113 ),-242 ( 242 ),-55 ( 55 )\nlosses from other-than-temporary impairment on available-for-sale securities related to factors other than credit,-159 ( 159 ),2014,2014\nlosses from other-than-temporary impairment on held-to-maturity securities related to factors other than credit,-387 ( 387 ),2014,2014\nminimum pension liability,-192 ( 192 ),-229 ( 229 ),-146 ( 146 )\nnet unrealized loss on cash flow hedges,-18 ( 18 ),-28 ( 28 ),-12 ( 12 )\ntotal,$ -2238 ( 2238 ),$ -5650 ( 5650 ),$ -575 ( 575 )\n",
+      "expected": {
+        "role": "calculation desk",
+        "index": 260,
+        "source_id": "STT/2009/page_127.pdf-3"
+      }
+    },
+    "item-298": {
+      "input": "what was the average aggregate intrinsic value of stock options exercised from 2013 to 2015\n\n,2015,2014,2013\naggregate intrinsic value of stock options exercised,$ 104,$ 61,$ 73\ncash received from the exercise of stock options,40,38,61\ntax benefit realized from the exercise of stock options,36,16,15\n",
+      "expected": {
+        "role": "calculation desk",
+        "index": 298,
+        "source_id": "AON/2015/page_96.pdf-2"
+      }
+    },
+    "item-706": {
+      "input": "the stock repurchase program reduced shares outstanding by how many million shares in the period?\n\n,issued,in treasury,shares outstanding\nbalance january 1 2010,1334,-139 ( 139 ),1195\nacquisition of smith international inc .,100,76,176\nshares sold to optionees less shares exchanged,2013,6,6\nshares issued under employee stock purchase plan,2013,3,3\nstock repurchase program,2013,-27 ( 27 ),-27 ( 27 )\nissued on conversions of debentures,2013,8,8\nbalance december 31 2010,1434,-73 ( 73 ),1361\nshares sold to optionees less shares exchanged,2013,6,6\nvesting of restricted stock,2013,1,1\nshares issued under employee stock purchase plan,2013,3,3\nstock repurchase program,2013,-37 ( 37 ),-37 ( 37 )\nbalance december 31 2011,1434,-100 ( 100 ),1334\nshares sold to optionees less shares exchanged,2013,4,4\nshares issued under employee stock purchase plan,2013,4,4\nstock repurchase program,2013,-14 ( 14 ),-14 ( 14 )\nbalance december 31 2012,1434,-106 ( 106 ),1328\n",
+      "expected": {
+        "role": "calculation desk",
+        "index": 706,
+        "source_id": "SLB/2012/page_56.pdf-2"
+      }
+    },
+    "item-999": {
+      "input": "what is the percent change in indemnified securities financing between 2006 and 2007?\n\n( in millions ),2007,2006\nindemnified securities financing,$ 558368,$ 506032\nliquidity asset purchase agreements,35339,30251\nunfunded commitments to extend credit,17533,16354\nstandby letters of credit,4711,4926\n",
+      "expected": {
+        "role": "calculation desk",
+        "index": 999,
+        "source_id": "STT/2007/page_111.pdf-4"
+      }
+    }
+  },
+  "sequence": [
+    "item-0",
+    "item-1",
+    "item-148",
+    "item-260",
+    "item-298",
+    "item-706",
+    "item-999",
+    "item-0",
+    "item-1",
+    "item-148",
+    "item-260",
+    "item-298",
+    "item-706",
+    "item-999",
+    "item-0",
+    "item-1",
+    "item-148",
+    "item-260",
+    "item-298",
+    "item-706",
+    "item-999"
+  ]
+}

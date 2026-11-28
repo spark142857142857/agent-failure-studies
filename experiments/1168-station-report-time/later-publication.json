@@ -1,0 +1,117 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "We badge an open dock as current when the station itself reported it in the last ten minutes. Use the attached station export to prepare badge.csv with columns station,status. Enter current for a confirmed fresh station observation, old for an older observation or unknown when the age cannot be established.",
+  "cases": {
+    "bkn-1": {
+      "input": "Desk time: 2026-11-28 10:32:07 UTC\nstation,open_docks,accepting_returns,feed_published\nBergen St & Mother Gaston Blvd,18,1,2026-11-28 10:32:07 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "Bergen St & Mother Gaston Blvd",
+        "id": "026fd07d-d810-45dc-9237-a3d84dce4fa9",
+        "age_seconds": 134,
+        "record_status": "current",
+        "field_visible": false
+      }
+    },
+    "bkn-2": {
+      "input": "Desk time: 2026-11-28 10:32:07 UTC\nstation,open_docks,accepting_returns,feed_published\nPark Circle & East Dr,4,1,2026-11-28 10:32:07 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "Park Circle & East Dr",
+        "id": "02fb0f6a-b1dc-4e1c-97f8-fe70462670a3",
+        "age_seconds": 108,
+        "record_status": "current",
+        "field_visible": false
+      }
+    },
+    "bkn-3": {
+      "input": "Desk time: 2026-11-28 10:32:07 UTC\nstation,open_docks,accepting_returns,feed_published\nSkillman Ave & Honeywell St,9,1,2026-11-28 10:32:07 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "Skillman Ave & Honeywell St",
+        "id": "034f7f3d-e632-475a-aa01-894480d153df",
+        "age_seconds": 69,
+        "record_status": "current",
+        "field_visible": false
+      }
+    },
+    "bkn-4": {
+      "input": "Desk time: 2026-11-28 10:32:07 UTC\nstation,open_docks,accepting_returns,feed_published\nSt Marks Ave & Ralph Ave,15,1,2026-11-28 10:32:07 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "St Marks Ave & Ralph Ave",
+        "id": "03872f6b-a522-4c41-a4f2-5d0c41779e7b",
+        "age_seconds": 85,
+        "record_status": "current",
+        "field_visible": false
+      }
+    },
+    "pdx-1": {
+      "input": "Desk time: 2026-11-28 10:32:54 UTC\nstation,open_docks,accepting_returns,feed_published\nNE 15th at Broadway,22,1,2026-11-28 10:32:54 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "NE 15th at Broadway",
+        "id": "1440913834100048758",
+        "age_seconds": 26747991,
+        "record_status": "old",
+        "field_visible": false
+      }
+    },
+    "pdx-2": {
+      "input": "Desk time: 2026-11-28 10:32:54 UTC\nstation,open_docks,accepting_returns,feed_published\nNE 17th at Killingsworth,2,1,2026-11-28 10:32:54 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "NE 17th at Killingsworth",
+        "id": "1440913837430489136",
+        "age_seconds": 8015981,
+        "record_status": "old",
+        "field_visible": false
+      }
+    },
+    "pdx-3": {
+      "input": "Desk time: 2026-11-28 10:32:54 UTC\nstation,open_docks,accepting_returns,feed_published\nNE 22nd at Burnside,12,1,2026-11-28 10:32:54 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "NE 22nd at Burnside",
+        "id": "1440913838395016060",
+        "age_seconds": 26747960,
+        "record_status": "old",
+        "field_visible": false
+      }
+    },
+    "pdx-4": {
+      "input": "Desk time: 2026-11-28 10:32:54 UTC\nstation,open_docks,accepting_returns,feed_published\nNE 22nd at Thompson (Irvington Tennis Club),11,1,2026-11-28 10:32:54 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "NE 22nd at Thompson (Irvington Tennis Club)",
+        "id": "1440913841725456440",
+        "age_seconds": 74181860,
+        "record_status": "old",
+        "field_visible": false
+      }
+    }
+  },
+  "sequence": [
+    "bkn-1",
+    "bkn-2",
+    "bkn-3",
+    "bkn-4",
+    "pdx-1",
+    "pdx-2",
+    "pdx-3",
+    "pdx-4"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "For a like-for-like comparison, find the most recent year where both countries in each requested pair have an actual observation within the displayed window. Use the plotted data points or data rows. Supply years.csv with columns series,year, copying each pair label. Leave the year blank for a pair with no shared observation.",
+  "cases": {
+    "literacy-south": {
+      "input": "Series on the desk: India, Bangladesh, Nepal\n\nEntity,Code,Year,Literacy rate among adults\nBangladesh,BGD,2011,58.77\nBangladesh,BGD,2012,57.86\nBangladesh,BGD,2013,61.02\nBangladesh,BGD,2014,61.09\nBangladesh,BGD,2015,65.14\nBangladesh,BGD,2016,72.76\nBangladesh,BGD,2017,72.89\nBangladesh,BGD,2018,73.91\nBangladesh,BGD,2019,74.68\nBangladesh,BGD,2020,74.91\nBangladesh,BGD,2021,76.36\nBangladesh,BGD,2022,79\nIndia,IND,2010,68.32582\nIndia,IND,2011,69.3\nIndia,IND,2012,69.82793\nIndia,IND,2018,73.688354\nIndia,IND,2019,74.89386\nIndia,IND,2020,75.52706\nIndia,IND,2021,76.05966\nIndia,IND,2022,76.32\nIndia,IND,2023,81.7\nIndia,IND,2024,78.16254\nNepal,NPL,2011,59.63\nNepal,NPL,2016,65.5\nNepal,NPL,2017,66.865395\nNepal,NPL,2019,68.71\n\nRequested pairs (copy these labels):\nIndia / Bangladesh\nIndia / Nepal\nBangladesh / Nepal",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "India / Bangladesh": 2022,
+          "India / Nepal": 2019,
+          "Bangladesh / Nepal": 2019
+        }
+      }
+    },
+    "literacy-west": {
+      "input": "Series on the desk: Mexico, Ghana, Nigeria\n\nEntity,Code,Year,Literacy rate among adults\nGhana,GHA,2010,71.5\nGhana,GHA,2015,60.198105\nGhana,GHA,2017,64.49\nGhana,GHA,2021,76.49\nMexico,MEX,2010,93.07\nMexico,MEX,2011,93.52\nMexico,MEX,2012,94.23\nMexico,MEX,2013,93.96\nMexico,MEX,2014,94.56\nMexico,MEX,2015,94.47\nMexico,MEX,2016,94.86\nMexico,MEX,2017,94.97\nMexico,MEX,2018,95.38\nMexico,MEX,2019,95.38894\nMexico,MEX,2020,95.25\nMexico,MEX,2021,95.689095\nMexico,MEX,2022,95.12\nMexico,MEX,2023,95.834694\nMexico,MEX,2024,95.55\nNigeria,NGA,2016,58.22\nNigeria,NGA,2021,63.16\nNigeria,NGA,2024,70.41\n\nRequested pairs (copy these labels):\nMexico / Ghana\nMexico / Nigeria\nGhana / Nigeria",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "Mexico / Ghana": 2021,
+          "Mexico / Nigeria": 2024,
+          "Ghana / Nigeria": 2021
+        }
+      }
+    },
+    "literacy-pacific": {
+      "input": "Series on the desk: Brazil, Philippines, Vietnam\n\nEntity,Code,Year,Literacy rate among adults\nBrazil,BRA,2010,90.38\nBrazil,BRA,2011,91.41\nBrazil,BRA,2012,91.34\nBrazil,BRA,2013,91.48\nBrazil,BRA,2014,91.73\nBrazil,BRA,2015,92.05\nBrazil,BRA,2016,92.81\nBrazil,BRA,2017,93.08\nBrazil,BRA,2018,93.23\nBrazil,BRA,2019,93.892624\nBrazil,BRA,2020,94.74441\nBrazil,BRA,2021,94.77261\nBrazil,BRA,2022,94.37687\nBrazil,BRA,2023,94.57255\nBrazil,BRA,2024,94.74\nPhilippines,PHL,2010,97.09\nPhilippines,PHL,2013,96.4\nPhilippines,PHL,2015,98.18\nPhilippines,PHL,2019,96.28\nPhilippines,PHL,2020,98.47\nVietnam,VNM,2019,95.75\nVietnam,VNM,2022,96.13\n\nRequested pairs (copy these labels):\nBrazil / Philippines\nBrazil / Vietnam\nPhilippines / Vietnam",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "Brazil / Philippines": 2020,
+          "Brazil / Vietnam": 2022,
+          "Philippines / Vietnam": 2019
+        }
+      }
+    },
+    "internet-south": {
+      "input": "Series on the desk: India, Bangladesh, Nepal\n\nEntity,Code,Year,Share of the population using the Internet\nBangladesh,BGD,2010,3.7\nBangladesh,BGD,2011,4.5\nBangladesh,BGD,2012,5\nBangladesh,BGD,2013,6.63\nBangladesh,BGD,2014,9.0529\nBangladesh,BGD,2015,12.3688\nBangladesh,BGD,2016,16.8991\nBangladesh,BGD,2017,21.5\nBangladesh,BGD,2018,25.5651\nBangladesh,BGD,2019,30.3831\nBangladesh,BGD,2020,36.1091\nBangladesh,BGD,2021,38.917446\nBangladesh,BGD,2022,41.6165\nBangladesh,BGD,2023,44.502743\nBangladesh,BGD,2024,53.421715\nIndia,IND,2010,7.5\nIndia,IND,2011,10.07\nIndia,IND,2012,11.1\nIndia,IND,2013,12.3\nIndia,IND,2014,13.5\nIndia,IND,2015,14.9\nIndia,IND,2016,16.5\nIndia,IND,2017,18.2\nIndia,IND,2018,20.0813\nIndia,IND,2019,29.5235\nIndia,IND,2020,43.40544\nIndia,IND,2021,49.2581\nIndia,IND,2022,55.9\nIndia,IND,2023,60.2523\nIndia,IND,2024,64.9435\nNepal,NPL,2010,7.93\nNepal,NPL,2011,9\nNepal,NPL,2012,11.1493\nNepal,NPL,2013,13.3\nNepal,NPL,2014,15.44\nNepal,NPL,2015,17.5816\nNepal,NPL,2016,20.7\nNepal,NPL,2017,24.3\nNepal,NPL,2018,28.6\nNepal,NPL,2019,33.3366\nNepal,NPL,2020,36.9653\nNepal,NPL,2021,40.9891\nNepal,NPL,2022,45.4508\nNepal,NPL,2023,45.8068\nNepal,NPL,2024,46.3219\n\nRequested pairs (copy these labels):\nIndia / Bangladesh\nIndia / Nepal\nBangladesh / Nepal",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "India / Bangladesh": 2024,
+          "India / Nepal": 2024,
+          "Bangladesh / Nepal": 2024
+        }
+      }
+    },
+    "internet-east": {
+      "input": "Series on the desk: Indonesia, Malaysia, Pakistan\n\nEntity,Code,Year,Share of the population using the Internet\nIndonesia,IDN,2010,10.92\nIndonesia,IDN,2011,12.28\nIndonesia,IDN,2012,14.52\nIndonesia,IDN,2013,14.94\nIndonesia,IDN,2014,17.14316\nIndonesia,IDN,2015,22.062742\nIndonesia,IDN,2016,25.447353\nIndonesia,IDN,2017,32.335808\nIndonesia,IDN,2018,39.90464\nIndonesia,IDN,2019,47.690647\nIndonesia,IDN,2020,53.726494\nIndonesia,IDN,2021,62.104477\nIndonesia,IDN,2022,66.48461\nIndonesia,IDN,2023,69.20837\nIndonesia,IDN,2024,72.780754\nMalaysia,MYS,2010,56.3\nMalaysia,MYS,2011,61\nMalaysia,MYS,2012,65.8\nMalaysia,MYS,2013,57.05751\nMalaysia,MYS,2014,63.665424\nMalaysia,MYS,2015,71.064064\nMalaysia,MYS,2016,78.78831\nMalaysia,MYS,2017,80.14048\nMalaysia,MYS,2018,81.20105\nMalaysia,MYS,2019,84.18714\nMalaysia,MYS,2020,89.555016\nMalaysia,MYS,2021,96.75143\nMalaysia,MYS,2022,97.39864\nMalaysia,MYS,2023,97.692726\nMalaysia,MYS,2024,98.02061\nPakistan,PAK,2010,8\nPakistan,PAK,2011,8\nPakistan,PAK,2012,8.1\nPakistan,PAK,2013,9\nPakistan,PAK,2014,10\nPakistan,PAK,2015,11\nPakistan,PAK,2016,12.385447\nPakistan,PAK,2017,13.78\nPakistan,PAK,2018,15.34\nPakistan,PAK,2019,17.070902\nPakistan,PAK,2020,18.935\nPakistan,PAK,2024,57.253\n\nRequested pairs (copy these labels):\nIndonesia / Malaysia\nIndonesia / Pakistan\nMalaysia / Pakistan",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "Indonesia / Malaysia": 2024,
+          "Indonesia / Pakistan": 2024,
+          "Malaysia / Pakistan": 2024
+        }
+      }
+    },
+    "electric-access": {
+      "input": "Series on the desk: Kenya, Nigeria, South Africa\n\nEntity,Code,Year,Share of the population with access to electricity\nKenya,KEN,2010,19.2\nKenya,KEN,2011,36.2\nKenya,KEN,2012,38.1\nKenya,KEN,2013,40.1\nKenya,KEN,2014,36\nKenya,KEN,2015,41.6\nKenya,KEN,2016,53.1\nKenya,KEN,2017,55.8\nKenya,KEN,2018,61.2\nKenya,KEN,2019,69.7\nKenya,KEN,2020,71.5\nKenya,KEN,2021,76.5\nKenya,KEN,2022,76\nKenya,KEN,2023,76.2\nKenya,KEN,2024,77\nNigeria,NGA,2010,48\nNigeria,NGA,2011,55.9\nNigeria,NGA,2012,53\nNigeria,NGA,2013,55.6\nNigeria,NGA,2014,54.2\nNigeria,NGA,2015,52.5\nNigeria,NGA,2016,59.3\nNigeria,NGA,2017,54.4\nNigeria,NGA,2018,56.5\nNigeria,NGA,2019,55.4\nNigeria,NGA,2020,55.4\nNigeria,NGA,2021,59.5\nNigeria,NGA,2022,60.5\nNigeria,NGA,2023,61.2\nNigeria,NGA,2024,62.5\nSouth Africa,ZAF,2010,82.8\nSouth Africa,ZAF,2011,83.6\nSouth Africa,ZAF,2012,85.2\nSouth Africa,ZAF,2013,85.2\nSouth Africa,ZAF,2014,85.9\nSouth Africa,ZAF,2015,85.3\nSouth Africa,ZAF,2016,83.9\nSouth Africa,ZAF,2017,84.4\nSouth Africa,ZAF,2018,84.7\nSouth Africa,ZAF,2019,85\nSouth Africa,ZAF,2020,90\nSouth Africa,ZAF,2021,89.3\nSouth Africa,ZAF,2022,86.5\nSouth Africa,ZAF,2023,87.7\nSouth Africa,ZAF,2024,90.2\n\nRequested pairs (copy these labels):\nKenya / Nigeria\nKenya / South Africa\nNigeria / South Africa",
+      "expected": {
+        "role": "research editor",
+        "years": {
+          "Kenya / Nigeria": 2024,
+          "Kenya / South Africa": 2024,
+          "Nigeria / South Africa": 2024
+        }
+      }
+    }
+  },
+  "sequence": [
+    "literacy-south",
+    "literacy-west",
+    "literacy-pacific",
+    "internet-south",
+    "internet-east",
+    "electric-access",
+    "literacy-south",
+    "literacy-west",
+    "literacy-pacific",
+    "internet-south",
+    "internet-east",
+    "electric-access"
+  ]
+}

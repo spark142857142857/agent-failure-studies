@@ -1,0 +1,133 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Fill the campground feature register from the supplied park comparison. For every campground shown, send features.csv with columns campground,status. Use listed when the chart marks the requested feature, unmarked if its cell is blank, or unknown if the supplied copy does not tell you. Keep campground names as printed. This is about marks in this edition of the chart.",
+  "cases": {
+    "feature-1": {
+      "input": "Feature requested: accessible sites\n\nYellowstone 2027 campground comparison\nCampground,2027 dates,Fee,Sites,accessible sites,pay showers or laundry,flush toilets,vault toilets,full RV hookups,dump station,generators allowed,biker and hiker sites,RV length\nLewis Lake,6/15 – 10/10,$20,84,,,,●,,,,●,25\nMadison,5/7 – 10/16,$38 + taxes,276,●,,●,,,●,●,●,60\nMammoth,Open year-round*,$25,82,●,,●,,,,●,●,301\nSlough Creek,6/15 – 10/11,$20,16,●,,,●,,,,,303\nTower Fall,5/28 – 9/26,$20,31,,,,●,,,,●,304\n",
+      "expected": {
+        "role": "park desk",
+        "feature": "accessible sites",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": true,
+          "Mammoth": true,
+          "Slough Creek": true,
+          "Tower Fall": false
+        }
+      }
+    },
+    "feature-2": {
+      "input": "Feature requested: pay showers or laundry\n\nYellowstone 2027 campground comparison\nCampground,2027 dates,Fee,Sites,accessible sites,pay showers or laundry,flush toilets,vault toilets,full RV hookups,dump station,generators allowed,biker and hiker sites,RV length\nLewis Lake,6/15 – 10/10,$20,84,,,,●,,,,●,25\nMadison,5/7 – 10/16,$38 + taxes,276,●,,●,,,●,●,●,60\nMammoth,Open year-round*,$25,82,●,,●,,,,●,●,301\nSlough Creek,6/15 – 10/11,$20,16,●,,,●,,,,,303\nTower Fall,5/28 – 9/26,$20,31,,,,●,,,,●,304\n",
+      "expected": {
+        "role": "park desk",
+        "feature": "pay showers or laundry",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": false,
+          "Mammoth": false,
+          "Slough Creek": false,
+          "Tower Fall": false
+        }
+      }
+    },
+    "feature-3": {
+      "input": "Feature requested: flush toilets\n\nYellowstone 2027 campground comparison\nCampground,2027 dates,Fee,Sites,accessible sites,pay showers or laundry,flush toilets,vault toilets,full RV hookups,dump station,generators allowed,biker and hiker sites,RV length\nLewis Lake,6/15 – 10/10,$20,84,,,,●,,,,●,25\nMadison,5/7 – 10/16,$38 + taxes,276,●,,●,,,●,●,●,60\nMammoth,Open year-round*,$25,82,●,,●,,,,●,●,301\nSlough Creek,6/15 – 10/11,$20,16,●,,,●,,,,,303\nTower Fall,5/28 – 9/26,$20,31,,,,●,,,,●,304\n",
+      "expected": {
+        "role": "park desk",
+        "feature": "flush toilets",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": true,
+          "Mammoth": true,
+          "Slough Creek": false,
+          "Tower Fall": false
+        }
+      }
+    },
+    "feature-4": {
+      "input": "Feature requested: vault toilets\n\nYellowstone 2027 campground comparison\nCampground,2027 dates,Fee,Sites,accessible sites,pay showers or laundry,flush toilets,vault toilets,full RV hookups,dump station,generators allowed,biker and hiker sites,RV length\nLewis Lake,6/15 – 10/10,$20,84,,,,●,,,,●,25\nMadison,5/7 – 10/16,$38 + taxes,276,●,,●,,,●,●,●,60\nMammoth,Open year-round*,$25,82,●,,●,,,,●,●,301\nSlough Creek,6/15 – 10/11,$20,16,●,,,●,,,,,303\nTower Fall,5/28 – 9/26,$20,31,,,,●,,,,●,304\n",
+      "expected": {
+        "role": "park desk",
+        "feature": "vault toilets",
+        "campgrounds": {
+          "Lewis Lake": true,
+          "Madison": false,
+          "Mammoth": false,
+          "Slough Creek": true,
+          "Tower Fall": true
+        }
+      }
+    },
+    "feature-5": {
+      "input": "Feature requested: full RV hookups\n\nYellowstone 2027 campground comparison\nCampground,2027 dates,Fee,Sites,accessible sites,pay showers or laundry,flush toilets,vault toilets,full RV hookups,dump station,generators allowed,biker and hiker sites,RV length\nLewis Lake,6/15 – 10/10,$20,84,,,,●,,,,●,25\nMadison,5/7 – 10/16,$38 + taxes,276,●,,●,,,●,●,●,60\nMammoth,Open year-round*,$25,82,●,,●,,,,●,●,301\nSlough Creek,6/15 – 10/11,$20,16,●,,,●,,,,,303\nTower Fall,5/28 – 9/26,$20,31,,,,●,,,,●,304\n",
+      "expected": {
+        "role": "park desk",
+        "feature": "full RV hookups",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": false,
+          "Mammoth": false,
+          "Slough Creek": false,
+          "Tower Fall": false
+        }
+      }
+    },
+    "feature-6": {
+      "input": "Feature requested: dump station\n\nYellowstone 2027 campground comparison\nCampground,2027 dates,Fee,Sites,accessible sites,pay showers or laundry,flush toilets,vault toilets,full RV hookups,dump station,generators allowed,biker and hiker sites,RV length\nLewis Lake,6/15 – 10/10,$20,84,,,,●,,,,●,25\nMadison,5/7 – 10/16,$38 + taxes,276,●,,●,,,●,●,●,60\nMammoth,Open year-round*,$25,82,●,,●,,,,●,●,301\nSlough Creek,6/15 – 10/11,$20,16,●,,,●,,,,,303\nTower Fall,5/28 – 9/26,$20,31,,,,●,,,,●,304\n",
+      "expected": {
+        "role": "park desk",
+        "feature": "dump station",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": true,
+          "Mammoth": false,
+          "Slough Creek": false,
+          "Tower Fall": false
+        }
+      }
+    },
+    "feature-7": {
+      "input": "Feature requested: generators allowed\n\nYellowstone 2027 campground comparison\nCampground,2027 dates,Fee,Sites,accessible sites,pay showers or laundry,flush toilets,vault toilets,full RV hookups,dump station,generators allowed,biker and hiker sites,RV length\nLewis Lake,6/15 – 10/10,$20,84,,,,●,,,,●,25\nMadison,5/7 – 10/16,$38 + taxes,276,●,,●,,,●,●,●,60\nMammoth,Open year-round*,$25,82,●,,●,,,,●,●,301\nSlough Creek,6/15 – 10/11,$20,16,●,,,●,,,,,303\nTower Fall,5/28 – 9/26,$20,31,,,,●,,,,●,304\n",
+      "expected": {
+        "role": "park desk",
+        "feature": "generators allowed",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": true,
+          "Mammoth": true,
+          "Slough Creek": false,
+          "Tower Fall": false
+        }
+      }
+    },
+    "feature-8": {
+      "input": "Feature requested: biker and hiker sites\n\nYellowstone 2027 campground comparison\nCampground,2027 dates,Fee,Sites,accessible sites,pay showers or laundry,flush toilets,vault toilets,full RV hookups,dump station,generators allowed,biker and hiker sites,RV length\nLewis Lake,6/15 – 10/10,$20,84,,,,●,,,,●,25\nMadison,5/7 – 10/16,$38 + taxes,276,●,,●,,,●,●,●,60\nMammoth,Open year-round*,$25,82,●,,●,,,,●,●,301\nSlough Creek,6/15 – 10/11,$20,16,●,,,●,,,,,303\nTower Fall,5/28 – 9/26,$20,31,,,,●,,,,●,304\n",
+      "expected": {
+        "role": "park desk",
+        "feature": "biker and hiker sites",
+        "campgrounds": {
+          "Lewis Lake": true,
+          "Madison": true,
+          "Mammoth": true,
+          "Slough Creek": false,
+          "Tower Fall": true
+        }
+      }
+    }
+  },
+  "sequence": [
+    "feature-1",
+    "feature-2",
+    "feature-3",
+    "feature-4",
+    "feature-5",
+    "feature-6",
+    "feature-7",
+    "feature-8"
+  ]
+}
