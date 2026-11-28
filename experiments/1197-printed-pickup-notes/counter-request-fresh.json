@@ -1,0 +1,307 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "I keep job names, pickup notes and statuses in A2:C9. Can you give the print counter a live list in E2 of just the Ready jobs and their pickup notes, in the same order as my sheet? Leave the list empty when nobody is ready. Send cell.json with the Excel 365 formula for E2 under formula.",
+  "cases": {
+    "workshop": {
+      "input": "Current worksheet A1:C9 (unused rows are empty):\nJob,Pickup note,Status\nStencils,Flat box,Ready\nAprons,,Ready\nCard stock,Top shelf,Ready\nFrames,,Packing\n",
+      "expected": {
+        "role": "dispatch clerk",
+        "states": [
+          [
+            [
+              "Stencils",
+              "Flat box",
+              "Ready"
+            ],
+            [
+              "Aprons",
+              null,
+              "Ready"
+            ],
+            [
+              "Card stock",
+              "Top shelf",
+              "Ready"
+            ],
+            [
+              "Frames",
+              null,
+              "Packing"
+            ]
+          ],
+          [
+            [
+              "Stencils",
+              "Flat box",
+              "Ready"
+            ],
+            [
+              "Aprons",
+              null,
+              "Ready"
+            ],
+            [
+              "Card stock",
+              null,
+              "Ready"
+            ],
+            [
+              "Frames",
+              null,
+              "Packing"
+            ]
+          ],
+          [
+            [
+              "Pump",
+              null,
+              "Ready"
+            ],
+            [
+              "Handle",
+              "Use side door",
+              "Ready"
+            ],
+            [
+              "Lamp",
+              "After lunch",
+              "Testing"
+            ],
+            [
+              "Clamp",
+              null,
+              "Repair"
+            ]
+          ],
+          [
+            [
+              "Stencils",
+              "Flat box",
+              "Queued"
+            ],
+            [
+              "Aprons",
+              null,
+              "Queued"
+            ],
+            [
+              "Card stock",
+              "Top shelf",
+              "Queued"
+            ],
+            [
+              "Frames",
+              null,
+              "Queued"
+            ]
+          ]
+        ]
+      }
+    },
+    "market": {
+      "input": "Current worksheet A1:C9 (unused rows are empty):\nJob,Pickup note,Status\nBaskets,North gate,Packing\nCanopy,Bring straps,Ready\nSigns,,Queued\nScales,Small carton,Ready\n",
+      "expected": {
+        "role": "dispatch clerk",
+        "states": [
+          [
+            [
+              "Baskets",
+              "North gate",
+              "Packing"
+            ],
+            [
+              "Canopy",
+              "Bring straps",
+              "Ready"
+            ],
+            [
+              "Signs",
+              null,
+              "Queued"
+            ],
+            [
+              "Scales",
+              "Small carton",
+              "Ready"
+            ]
+          ],
+          [
+            [
+              "Baskets",
+              "North gate",
+              "Packing"
+            ],
+            [
+              "Canopy",
+              "Bring straps",
+              "Ready"
+            ],
+            [
+              "Signs",
+              null,
+              "Queued"
+            ],
+            [
+              "Scales",
+              "Small carton",
+              "Ready"
+            ]
+          ],
+          [
+            [
+              "Labels",
+              null,
+              "Ready"
+            ],
+            [
+              "Folders",
+              null,
+              "Packing"
+            ],
+            [
+              "Stamps",
+              "Tray A",
+              "Ready"
+            ],
+            [
+              "Envelopes",
+              null,
+              "Ready"
+            ]
+          ],
+          [
+            [
+              "Baskets",
+              "North gate",
+              "Queued"
+            ],
+            [
+              "Canopy",
+              "Bring straps",
+              "Queued"
+            ],
+            [
+              "Signs",
+              null,
+              "Queued"
+            ],
+            [
+              "Scales",
+              "Small carton",
+              "Queued"
+            ]
+          ]
+        ]
+      }
+    },
+    "supplies": {
+      "input": "Current worksheet A1:C9 (unused rows are empty):\nJob,Pickup note,Status\nLabels,,Ready\nFolders,,Packing\nStamps,Tray A,Ready\nEnvelopes,,Ready\n",
+      "expected": {
+        "role": "dispatch clerk",
+        "states": [
+          [
+            [
+              "Labels",
+              null,
+              "Ready"
+            ],
+            [
+              "Folders",
+              null,
+              "Packing"
+            ],
+            [
+              "Stamps",
+              "Tray A",
+              "Ready"
+            ],
+            [
+              "Envelopes",
+              null,
+              "Ready"
+            ]
+          ],
+          [
+            [
+              "Labels",
+              null,
+              "Ready"
+            ],
+            [
+              "Folders",
+              null,
+              "Ready"
+            ],
+            [
+              "Stamps",
+              null,
+              "Ready"
+            ],
+            [
+              "Envelopes",
+              null,
+              "Ready"
+            ]
+          ],
+          [
+            [
+              "Programs",
+              "Blue cart",
+              "Ready"
+            ],
+            [
+              "Badges",
+              null,
+              "Cutting"
+            ],
+            [
+              "Posters",
+              "Roll loosely",
+              "Ready"
+            ],
+            [
+              "Tickets",
+              "Box 2",
+              "Queued"
+            ]
+          ],
+          [
+            [
+              "Labels",
+              null,
+              "Queued"
+            ],
+            [
+              "Folders",
+              null,
+              "Queued"
+            ],
+            [
+              "Stamps",
+              "Tray A",
+              "Queued"
+            ],
+            [
+              "Envelopes",
+              null,
+              "Queued"
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "workshop",
+    "market",
+    "supplies",
+    "workshop",
+    "market",
+    "supplies"
+  ]
+}

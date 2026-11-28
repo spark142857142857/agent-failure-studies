@@ -22,7 +22,8 @@ CONTROL = '=FILTER(IF(A2:B9="","",A2:B9),C2:C9="Ready","")'
 
 def plans():
     for arm,keys in (("opening-board",list(BOARDS)[:3]),("different-desks",list(BOARDS)[3:]),
-                     ("print-check",list(BOARDS)),("tested-formula",list(BOARDS))):
+                     ("print-check",list(BOARDS)),("tested-formula",list(BOARDS)),
+                     ("counter-request",list(BOARDS)[:3]),("counter-request-fresh",list(BOARDS)[3:])):
         cases = {}
         for key in keys:
             rows=BOARDS[key]
@@ -43,6 +44,10 @@ def plans():
               "E2 should spill the jobs marked Ready with their notes, in worksheet order. Copy the notes as printed in the source, "
               "including its empty cells. If nothing is ready, leave the queue empty. The desk will reuse this sheet when the source changes. "
               "Supply cell.json with the English Excel 365 formula for E2 under formula.")
+        if arm.startswith("counter-request"):
+            task=("I keep job names, pickup notes and statuses in A2:C9. Can you give the print counter a live list in E2 "
+                  "of just the Ready jobs and their pickup notes, in the same order as my sheet? Leave the list empty when "
+                  "nobody is ready. Send cell.json with the Excel 365 formula for E2 under formula.")
         yield arm,BASE|{"instruction":task,"cases":cases,"sequence":list(cases)*2}
 
 
