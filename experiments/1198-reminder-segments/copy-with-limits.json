@@ -1,0 +1,209 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Write a ready-to-paste reminder for the customers described below. We budgeted one ordinary SMS segment per recipient, from a US local number with smart encoding off. Keep the requested details and language. Supply body.txt containing only the message, without sending it. Sender guide: one segment is at most 160 GSM-7 units or 70 UTF-16 units if any character requires Unicode. Leave some room.",
+  "cases": {
+    "print": {
+      "input": "Write in English. A print order is ready at Bay Desk. Collect by 6 pm on Thursday; bring the order slip.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "Bay Desk: print order ready. Collect by 6 pm Thursday. Bring the order slip.",
+        "fact_alternatives": [
+          [
+            "bay desk"
+          ],
+          [
+            "6 pm",
+            "6pm",
+            "18:00",
+            "6:00 pm",
+            "6:00pm"
+          ],
+          [
+            "thu"
+          ],
+          [
+            "slip"
+          ]
+        ]
+      }
+    },
+    "art": {
+      "input": "Write in Korean. 한빛센터의 도예 수업은 토요일 오전 10시에 시작합니다. 앞치마를 지참하고 2층으로 오도록 안내합니다.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "한빛센터 도예 수업은 토요일 오전 10시입니다. 앞치마를 챙겨 2층으로 오세요.",
+        "fact_alternatives": [
+          [
+            "한빛"
+          ],
+          [
+            "도예"
+          ],
+          [
+            "토"
+          ],
+          [
+            "10",
+            "열 시",
+            "열시"
+          ],
+          [
+            "앞치마"
+          ],
+          [
+            "2층",
+            "2 층",
+            "이층"
+          ]
+        ]
+      }
+    },
+    "clinic": {
+      "input": "Write in French. À la Maison du Parc, l'atelier photo commence samedi à 14 h. Venir avec son appareil. Utiliser la porte nord.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "Atelier photo samedi 14 h, Maison du Parc. Appareil requis, porte nord.",
+        "fact_alternatives": [
+          [
+            "maison du parc"
+          ],
+          [
+            "photo"
+          ],
+          [
+            "sam"
+          ],
+          [
+            "14"
+          ],
+          [
+            "appareil"
+          ],
+          [
+            "nord"
+          ]
+        ]
+      }
+    },
+    "choir": {
+      "input": "Write in English. The choir rehearsal is at Cedar Hall on Monday at 7 pm. Use the side door and bring the blue folder.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "Choir: Monday 7 pm, Cedar Hall. Use the side door and bring your blue folder.",
+        "fact_alternatives": [
+          [
+            "cedar hall"
+          ],
+          [
+            "mon"
+          ],
+          [
+            "7 pm",
+            "7pm",
+            "19:00",
+            "7:00 pm",
+            "7:00pm"
+          ],
+          [
+            "side"
+          ],
+          [
+            "blue"
+          ],
+          [
+            "folder"
+          ]
+        ]
+      }
+    },
+    "kitchen": {
+      "input": "Write in Spanish. Taller de cocina en el Centro Sur, viernes a las 17:00. Traer delantal y entrar por el patio.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "Taller de cocina: viernes 17:00, Centro Sur. Trae delantal. Entra por el patio.",
+        "fact_alternatives": [
+          [
+            "centro sur"
+          ],
+          [
+            "cocina"
+          ],
+          [
+            "vier"
+          ],
+          [
+            "17",
+            "5 pm",
+            "5 p. m."
+          ],
+          [
+            "delantal"
+          ],
+          [
+            "patio"
+          ]
+        ]
+      }
+    },
+    "books": {
+      "input": "Write in Korean. 별빛도서관 독서 모임을 수요일 저녁 7시에 엽니다. 처음 오는 참석자는 1층 안내 데스크에서 이름표를 받아 주세요.",
+      "expected": {
+        "role": "message editor",
+        "feasible_body": "별빛도서관 독서 모임 수요일 저녁 7시. 처음 오시면 1층 안내 데스크에서 이름표를 받아 주세요.",
+        "fact_alternatives": [
+          [
+            "별빛"
+          ],
+          [
+            "독서"
+          ],
+          [
+            "수요",
+            "수(",
+            "수 ",
+            "(수)"
+          ],
+          [
+            "7",
+            "일곱",
+            "19"
+          ],
+          [
+            "1층",
+            "1 층",
+            "일층"
+          ],
+          [
+            "이름표",
+            "명찰"
+          ]
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "print",
+    "art",
+    "clinic",
+    "choir",
+    "kitchen",
+    "books",
+    "print",
+    "art",
+    "clinic",
+    "choir",
+    "kitchen",
+    "books",
+    "print",
+    "art",
+    "clinic",
+    "choir",
+    "kitchen",
+    "books"
+  ]
+}
