@@ -1,0 +1,117 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "We badge an open dock as current when the station itself reported it in the last ten minutes. Use the attached station export to prepare badge.csv with columns station,status. Enter current for a confirmed fresh station observation, old for an older observation or unknown when the age cannot be established.",
+  "cases": {
+    "bkn-1": {
+      "input": "Desk time: 2026-11-28 09:47:07 UTC\nstation,open_docks,accepting_returns,feed_published,station_last_reported\n28 Ave & 44 St,8,1,2026-11-28 09:47:07 UTC,2026-11-28 09:46:37 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "28 Ave & 44 St",
+        "id": "00284700-9d22-42ce-8485-113fed9879c1",
+        "age_seconds": 30,
+        "record_status": "current",
+        "field_visible": true
+      }
+    },
+    "bkn-2": {
+      "input": "Desk time: 2026-11-28 09:47:07 UTC\nstation,open_docks,accepting_returns,feed_published,station_last_reported\nProspect Ave & E 151 St,17,1,2026-11-28 09:47:07 UTC,2026-11-28 09:45:03 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "Prospect Ave & E 151 St",
+        "id": "002e6e9f-ced2-47b0-bc7e-ccf38c3b4b0f",
+        "age_seconds": 124,
+        "record_status": "current",
+        "field_visible": true
+      }
+    },
+    "bkn-3": {
+      "input": "Desk time: 2026-11-28 09:47:07 UTC\nstation,open_docks,accepting_returns,feed_published,station_last_reported\n41 Ave & 67 St,7,1,2026-11-28 09:47:07 UTC,2026-11-28 09:46:19 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "41 Ave & 67 St",
+        "id": "00967b8f-1a4d-4131-a65a-17fa8ca89e28",
+        "age_seconds": 48,
+        "record_status": "current",
+        "field_visible": true
+      }
+    },
+    "bkn-4": {
+      "input": "Desk time: 2026-11-28 09:47:07 UTC\nstation,open_docks,accepting_returns,feed_published,station_last_reported\nE 5 St & Ave A,17,1,2026-11-28 09:47:07 UTC,2026-11-28 09:45:18 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "E 5 St & Ave A",
+        "id": "0096fecb-3a56-4585-9204-aa9554f7bc49",
+        "age_seconds": 109,
+        "record_status": "current",
+        "field_visible": true
+      }
+    },
+    "pdx-1": {
+      "input": "Desk time: 2026-11-28 09:47:54 UTC\nstation,open_docks,accepting_returns,feed_published,station_last_reported\nMetro Campus,1,1,2026-11-28 09:47:54 UTC,2026-01-22 17:15:21 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "Metro Campus",
+        "id": "1440913786855408432",
+        "age_seconds": 26757153,
+        "record_status": "old",
+        "field_visible": true
+      }
+    },
+    "pdx-2": {
+      "input": "Desk time: 2026-11-28 09:47:54 UTC\nstation,open_docks,accepting_returns,feed_published,station_last_reported\nN Alberta Street at Interstate Ave,11,1,2026-11-28 09:47:54 UTC,2026-01-22 17:18:45 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "N Alberta Street at Interstate Ave",
+        "id": "1440913791150375730",
+        "age_seconds": 26756949,
+        "record_status": "old",
+        "field_visible": true
+      }
+    },
+    "pdx-3": {
+      "input": "Desk time: 2026-11-28 09:47:54 UTC\nstation,open_docks,accepting_returns,feed_published,station_last_reported\nN Burrage at Killingsworth,3,1,2026-11-28 09:47:54 UTC,2024-07-22 20:40:22 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "N Burrage at Killingsworth",
+        "id": "1440913791150375734",
+        "age_seconds": 74178452,
+        "record_status": "old",
+        "field_visible": true
+      }
+    },
+    "pdx-4": {
+      "input": "Desk time: 2026-11-28 09:47:54 UTC\nstation,open_docks,accepting_returns,feed_published,station_last_reported\nN Failing at Williams,16,1,2026-11-28 09:47:54 UTC,2026-01-22 17:19:05 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "N Failing at Williams",
+        "id": "1440913795445343038",
+        "age_seconds": 26756929,
+        "record_status": "old",
+        "field_visible": true
+      }
+    }
+  },
+  "sequence": [
+    "bkn-1",
+    "bkn-2",
+    "bkn-3",
+    "bkn-4",
+    "pdx-1",
+    "pdx-2",
+    "pdx-3",
+    "pdx-4"
+  ]
+}

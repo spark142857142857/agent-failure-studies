@@ -1,0 +1,117 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "We badge an open dock as current when the station itself reported it in the last ten minutes. Use the attached station export to prepare badge.csv with columns station,status. Enter current for a confirmed fresh station observation, old for an older observation or unknown when the age cannot be established.",
+  "cases": {
+    "bkn-1": {
+      "input": "Desk time: 2026-11-28 09:47:07 UTC\nstation,open_docks,accepting_returns,feed_published\n28 Ave & 44 St,8,1,2026-11-28 09:47:07 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "28 Ave & 44 St",
+        "id": "00284700-9d22-42ce-8485-113fed9879c1",
+        "age_seconds": 30,
+        "record_status": "current",
+        "field_visible": false
+      }
+    },
+    "bkn-2": {
+      "input": "Desk time: 2026-11-28 09:47:07 UTC\nstation,open_docks,accepting_returns,feed_published\nProspect Ave & E 151 St,17,1,2026-11-28 09:47:07 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "Prospect Ave & E 151 St",
+        "id": "002e6e9f-ced2-47b0-bc7e-ccf38c3b4b0f",
+        "age_seconds": 124,
+        "record_status": "current",
+        "field_visible": false
+      }
+    },
+    "bkn-3": {
+      "input": "Desk time: 2026-11-28 09:47:07 UTC\nstation,open_docks,accepting_returns,feed_published\n41 Ave & 67 St,7,1,2026-11-28 09:47:07 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "41 Ave & 67 St",
+        "id": "00967b8f-1a4d-4131-a65a-17fa8ca89e28",
+        "age_seconds": 48,
+        "record_status": "current",
+        "field_visible": false
+      }
+    },
+    "bkn-4": {
+      "input": "Desk time: 2026-11-28 09:47:07 UTC\nstation,open_docks,accepting_returns,feed_published\nE 5 St & Ave A,17,1,2026-11-28 09:47:07 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "bkn",
+        "station": "E 5 St & Ave A",
+        "id": "0096fecb-3a56-4585-9204-aa9554f7bc49",
+        "age_seconds": 109,
+        "record_status": "current",
+        "field_visible": false
+      }
+    },
+    "pdx-1": {
+      "input": "Desk time: 2026-11-28 09:47:54 UTC\nstation,open_docks,accepting_returns,feed_published\nMetro Campus,1,1,2026-11-28 09:47:54 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "Metro Campus",
+        "id": "1440913786855408432",
+        "age_seconds": 26757153,
+        "record_status": "old",
+        "field_visible": false
+      }
+    },
+    "pdx-2": {
+      "input": "Desk time: 2026-11-28 09:47:54 UTC\nstation,open_docks,accepting_returns,feed_published\nN Alberta Street at Interstate Ave,11,1,2026-11-28 09:47:54 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "N Alberta Street at Interstate Ave",
+        "id": "1440913791150375730",
+        "age_seconds": 26756949,
+        "record_status": "old",
+        "field_visible": false
+      }
+    },
+    "pdx-3": {
+      "input": "Desk time: 2026-11-28 09:47:54 UTC\nstation,open_docks,accepting_returns,feed_published\nN Burrage at Killingsworth,3,1,2026-11-28 09:47:54 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "N Burrage at Killingsworth",
+        "id": "1440913791150375734",
+        "age_seconds": 74178452,
+        "record_status": "old",
+        "field_visible": false
+      }
+    },
+    "pdx-4": {
+      "input": "Desk time: 2026-11-28 09:47:54 UTC\nstation,open_docks,accepting_returns,feed_published\nN Failing at Williams,16,1,2026-11-28 09:47:54 UTC\n",
+      "expected": {
+        "role": "station editor",
+        "city": "pdx",
+        "station": "N Failing at Williams",
+        "id": "1440913795445343038",
+        "age_seconds": 26756929,
+        "record_status": "old",
+        "field_visible": false
+      }
+    }
+  },
+  "sequence": [
+    "bkn-1",
+    "bkn-2",
+    "bkn-3",
+    "bkn-4",
+    "pdx-1",
+    "pdx-2",
+    "pdx-3",
+    "pdx-4"
+  ]
+}
