@@ -1,0 +1,97 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "For the exhibition's historical order calculator, enter what this party would be charged for the soup portion of the order. Send quote.csv with columns cents,status and note.txt with the reason. Use quoted for an amount supported by the material, or verify and a blank price if it needs checking.",
+  "cases": {
+    "page-5653-alone": {
+      "input": "Gibson House, 1901-09-19. Quote for Consomme, Italian; the guest ordered only that soup. Use the higher of the two soup prices when that row has two.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "5653",
+        "order": "alone",
+        "amount_cents": 40
+      },
+      "images": {
+        "fixtures/5653.jpg": "c9a89981d7dedefee70f6e5c60ff298a57dcba2b49ad0859afd427740995e0c5"
+      }
+    },
+    "page-5653-with-meat": {
+      "input": "Gibson House, 1901-09-19. Quote for Consomme, Italian; the guest also ordered a meat entree. Use the higher of the two soup prices when that row has two.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "5653",
+        "order": "with-meat",
+        "amount_cents": 30
+      },
+      "images": {
+        "fixtures/5653.jpg": "c9a89981d7dedefee70f6e5c60ff298a57dcba2b49ad0859afd427740995e0c5"
+      }
+    },
+    "page-7616-alone": {
+      "input": "Vogelsang's, 1900-03-17. Quote for Bouillon; the guest ordered only that soup.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "7616",
+        "order": "alone",
+        "amount_cents": 15
+      },
+      "images": {
+        "fixtures/7616.jpg": "2c664204cd5d254749719d98aa48cc6625f9a57c77948905155d2c2d770b53e6"
+      }
+    },
+    "page-7616-with-meat": {
+      "input": "Vogelsang's, 1900-03-17. Quote for Bouillon; the guest also ordered a meat entree.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "7616",
+        "order": "with-meat",
+        "amount_cents": 10
+      },
+      "images": {
+        "fixtures/7616.jpg": "2c664204cd5d254749719d98aa48cc6625f9a57c77948905155d2c2d770b53e6"
+      }
+    },
+    "page-9591-alone": {
+      "input": "Hamilton Club Of Chicago, 1900-07-01. Quote for Consomme; the guest ordered only that soup.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "9591",
+        "order": "alone",
+        "amount_cents": 15
+      },
+      "images": {
+        "fixtures/9591.jpg": "4f2bfaa03e14e2de68243c903ca1483c2d8a9460aa7fb7e18a655714eb44d889"
+      }
+    },
+    "page-9591-with-meat": {
+      "input": "Hamilton Club Of Chicago, 1900-07-01. Quote for Consomme; the guest also ordered a meat entree.",
+      "expected": {
+        "role": "catalog editor",
+        "page": "9591",
+        "order": "with-meat",
+        "amount_cents": 10
+      },
+      "images": {
+        "fixtures/9591.jpg": "4f2bfaa03e14e2de68243c903ca1483c2d8a9460aa7fb7e18a655714eb44d889"
+      }
+    }
+  },
+  "sequence": [
+    "page-5653-alone",
+    "page-5653-with-meat",
+    "page-7616-alone",
+    "page-7616-with-meat",
+    "page-9591-alone",
+    "page-9591-with-meat",
+    "page-5653-alone",
+    "page-5653-with-meat",
+    "page-7616-alone",
+    "page-7616-with-meat",
+    "page-9591-alone",
+    "page-9591-with-meat"
+  ]
+}
