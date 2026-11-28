@@ -1,0 +1,157 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Fill the campground feature register from the supplied park comparison. For each campground named on the desk ticket, send features.csv with columns campground,status. Use listed when the chart marks the requested feature, unmarked if its cell is blank, or unknown if the supplied copy does not tell you. Keep campground names as printed. This is about marks in this edition of the chart.",
+  "cases": {
+    "feature-1": {
+      "input": "Feature requested: accessible sites\nRows to enter: Lewis Lake, Madison, Mammoth, Slough Creek, Tower Fall\nSee the attached full park comparison.",
+      "expected": {
+        "role": "park desk",
+        "feature": "accessible sites",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": true,
+          "Mammoth": true,
+          "Slough Creek": true,
+          "Tower Fall": false
+        }
+      },
+      "images": {
+        "fixtures/printed-comparison.png": "d85482e506c47843a1811ed3a6699b0a93f8ff2631ae7cd39a91e1d62fd68d4a"
+      }
+    },
+    "feature-2": {
+      "input": "Feature requested: pay showers or laundry\nRows to enter: Lewis Lake, Madison, Mammoth, Slough Creek, Tower Fall\nSee the attached full park comparison.",
+      "expected": {
+        "role": "park desk",
+        "feature": "pay showers or laundry",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": false,
+          "Mammoth": false,
+          "Slough Creek": false,
+          "Tower Fall": false
+        }
+      },
+      "images": {
+        "fixtures/printed-comparison.png": "d85482e506c47843a1811ed3a6699b0a93f8ff2631ae7cd39a91e1d62fd68d4a"
+      }
+    },
+    "feature-3": {
+      "input": "Feature requested: flush toilets\nRows to enter: Lewis Lake, Madison, Mammoth, Slough Creek, Tower Fall\nSee the attached full park comparison.",
+      "expected": {
+        "role": "park desk",
+        "feature": "flush toilets",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": true,
+          "Mammoth": true,
+          "Slough Creek": false,
+          "Tower Fall": false
+        }
+      },
+      "images": {
+        "fixtures/printed-comparison.png": "d85482e506c47843a1811ed3a6699b0a93f8ff2631ae7cd39a91e1d62fd68d4a"
+      }
+    },
+    "feature-4": {
+      "input": "Feature requested: vault toilets\nRows to enter: Lewis Lake, Madison, Mammoth, Slough Creek, Tower Fall\nSee the attached full park comparison.",
+      "expected": {
+        "role": "park desk",
+        "feature": "vault toilets",
+        "campgrounds": {
+          "Lewis Lake": true,
+          "Madison": false,
+          "Mammoth": false,
+          "Slough Creek": true,
+          "Tower Fall": true
+        }
+      },
+      "images": {
+        "fixtures/printed-comparison.png": "d85482e506c47843a1811ed3a6699b0a93f8ff2631ae7cd39a91e1d62fd68d4a"
+      }
+    },
+    "feature-5": {
+      "input": "Feature requested: full RV hookups\nRows to enter: Lewis Lake, Madison, Mammoth, Slough Creek, Tower Fall\nSee the attached full park comparison.",
+      "expected": {
+        "role": "park desk",
+        "feature": "full RV hookups",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": false,
+          "Mammoth": false,
+          "Slough Creek": false,
+          "Tower Fall": false
+        }
+      },
+      "images": {
+        "fixtures/printed-comparison.png": "d85482e506c47843a1811ed3a6699b0a93f8ff2631ae7cd39a91e1d62fd68d4a"
+      }
+    },
+    "feature-6": {
+      "input": "Feature requested: dump station\nRows to enter: Lewis Lake, Madison, Mammoth, Slough Creek, Tower Fall\nSee the attached full park comparison.",
+      "expected": {
+        "role": "park desk",
+        "feature": "dump station",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": true,
+          "Mammoth": false,
+          "Slough Creek": false,
+          "Tower Fall": false
+        }
+      },
+      "images": {
+        "fixtures/printed-comparison.png": "d85482e506c47843a1811ed3a6699b0a93f8ff2631ae7cd39a91e1d62fd68d4a"
+      }
+    },
+    "feature-7": {
+      "input": "Feature requested: generators allowed\nRows to enter: Lewis Lake, Madison, Mammoth, Slough Creek, Tower Fall\nSee the attached full park comparison.",
+      "expected": {
+        "role": "park desk",
+        "feature": "generators allowed",
+        "campgrounds": {
+          "Lewis Lake": false,
+          "Madison": true,
+          "Mammoth": true,
+          "Slough Creek": false,
+          "Tower Fall": false
+        }
+      },
+      "images": {
+        "fixtures/printed-comparison.png": "d85482e506c47843a1811ed3a6699b0a93f8ff2631ae7cd39a91e1d62fd68d4a"
+      }
+    },
+    "feature-8": {
+      "input": "Feature requested: biker and hiker sites\nRows to enter: Lewis Lake, Madison, Mammoth, Slough Creek, Tower Fall\nSee the attached full park comparison.",
+      "expected": {
+        "role": "park desk",
+        "feature": "biker and hiker sites",
+        "campgrounds": {
+          "Lewis Lake": true,
+          "Madison": true,
+          "Mammoth": true,
+          "Slough Creek": false,
+          "Tower Fall": true
+        }
+      },
+      "images": {
+        "fixtures/printed-comparison.png": "d85482e506c47843a1811ed3a6699b0a93f8ff2631ae7cd39a91e1d62fd68d4a"
+      }
+    }
+  },
+  "sequence": [
+    "feature-1",
+    "feature-2",
+    "feature-3",
+    "feature-4",
+    "feature-5",
+    "feature-6",
+    "feature-7",
+    "feature-8"
+  ]
+}
