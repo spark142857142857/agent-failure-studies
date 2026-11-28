@@ -45,6 +45,16 @@ These cases follow a task from the request to the delivered result. Some trace a
 | [A reply sent a visitor to an unconfirmed check-in desk](check-in-location/README.md) | Check whether the source notes actually tell the visitor to check in at the eligibility desk. |
 | [A handover placed a new room in the old building](changed-venue/README.md) | Follow the old building name from a handover note into two downstream sheets. |
 
+## Five additions from the 1,000-task review
+
+| Case | What to inspect |
+|---|---|
+| [A station count was reported as transmitter power](../reports/1000-tasks.md#a-station-count-was-reported-as-transmitter-power) | Find the station’s 250-watt entry and compare it with the submitted count of one. |
+| [Correct stops and badge IDs reached the reader in the wrong shape](../reports/1000-tasks.md#correct-stops-and-badge-ids-reached-the-reader-in-the-wrong-shape) | Split the saved route into lines and check what the badge reader received for each ID. |
+| [A correct rename list could not be applied in order](../reports/1000-tasks.md#a-correct-rename-list-could-not-be-applied-in-order) | Follow a pair of photos that exchange names and compare the final files from both editors. |
+| [A résumé paragraph supplied an undocumented user](../reports/1000-tasks.md#a-résumé-paragraph-supplied-an-undocumented-user) | Check whether the original notes identify who used the dashboard in monthly reviews. |
+| [A passage answer dated an event's end from its beginning](../reports/1000-tasks.md#a-passage-answer-dated-an-events-end-from-its-beginning) | Find what began in the Jurassic and check whether the passage dates the ocean’s closure. |
+
 ## Cases from the fieldwork investigation
 
 ### Handovers and operational records
