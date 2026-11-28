@@ -1,0 +1,151 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "The time log in B2:B6 contains Excel durations. B8 is the weekly total on the printed summary. The supervisor needs total hours and minutes in the form 9:05. Accounting also uses B8 as a numeric duration. Send the formula and any cell format needed when another week's entries replace these. Supply cell.json with formula and number_format. Use English Microsoft 365 formula syntax and use an empty format string if the existing format should be kept.",
+  "cases": {
+    "part-time": {
+      "input": "Current B2:B6: 1:40, 1:32, 1:50, 1:20, 1:25. B8 currently uses h:mm.",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B8",
+        "initial_format": "h:mm",
+        "states": [
+          {
+            "values": {
+              "B2": 0.06944444444444445,
+              "B3": 0.06388888888888888,
+              "B4": 0.0763888888888889,
+              "B5": 0.05555555555555555,
+              "B6": 0.059027777777777776
+            },
+            "value": 0.32430555555555557,
+            "display": "7:47"
+          },
+          {
+            "values": {
+              "B2": 0.3,
+              "B3": 0.3229166666666667,
+              "B4": 0.2847222222222222,
+              "B5": 0.3416666666666667,
+              "B6": 0.2638888888888889
+            },
+            "value": 1.5131944444444445,
+            "display": "36:19"
+          },
+          {
+            "values": {
+              "B2": 0.027777777777777776,
+              "B3": 0.03819444444444445,
+              "B4": 0.0,
+              "B5": 0.0,
+              "B6": 0.0
+            },
+            "value": 0.06597222222222222,
+            "display": "1:35"
+          }
+        ]
+      }
+    },
+    "repairs": {
+      "input": "Current B2:B6: 5:15, 5:21, 4:45, 5:40, 5:05. B8 currently uses h:mm.",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B8",
+        "initial_format": "h:mm",
+        "states": [
+          {
+            "values": {
+              "B2": 0.21875,
+              "B3": 0.22291666666666668,
+              "B4": 0.19791666666666666,
+              "B5": 0.2361111111111111,
+              "B6": 0.21180555555555555
+            },
+            "value": 1.0875,
+            "display": "26:06"
+          },
+          {
+            "values": {
+              "B2": 0.043055555555555555,
+              "B3": 0.059027777777777776,
+              "B4": 0.06527777777777778,
+              "B5": 0.07013888888888889,
+              "B6": 0.07083333333333333
+            },
+            "value": 0.30833333333333335,
+            "display": "7:24"
+          },
+          {
+            "values": {
+              "B2": 0.4027777777777778,
+              "B3": 0.3819444444444444,
+              "B4": 0.3402777777777778,
+              "B5": 0.33402777777777776,
+              "B6": 0.3472222222222222
+            },
+            "value": 1.80625,
+            "display": "43:21"
+          }
+        ]
+      }
+    },
+    "events": {
+      "input": "Current B2:B6: 3:09, 3:15, 2:55, 2:41, 3:21. B8 currently uses h:mm.",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B8",
+        "initial_format": "h:mm",
+        "states": [
+          {
+            "values": {
+              "B2": 0.13125,
+              "B3": 0.13541666666666666,
+              "B4": 0.12152777777777778,
+              "B5": 0.11180555555555556,
+              "B6": 0.13958333333333334
+            },
+            "value": 0.6395833333333333,
+            "display": "15:21"
+          },
+          {
+            "values": {
+              "B2": 0.3263888888888889,
+              "B3": 0.2986111111111111,
+              "B4": 0.2923611111111111,
+              "B5": 0.34375,
+              "B6": 0.3333333333333333
+            },
+            "value": 1.5944444444444446,
+            "display": "38:16"
+          },
+          {
+            "values": {
+              "B2": 0.33611111111111114,
+              "B3": 0.34097222222222223,
+              "B4": 0.32708333333333334,
+              "B5": 0.2986111111111111,
+              "B6": 0.3388888888888889
+            },
+            "value": 1.6416666666666666,
+            "display": "39:24"
+          }
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "part-time",
+    "repairs",
+    "events",
+    "part-time",
+    "repairs",
+    "events",
+    "part-time",
+    "repairs",
+    "events"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Our dispatch sheet files jobs by ISO week, with a label like 2026-W09. A2 is the Excel date of the job. Fill B2 with a formula we can reuse for every job, including the batches archived at the end of the year. Supply cell.json with formula and number_format. Use English Microsoft 365 formula syntax and use an empty format string if the existing format should be kept.",
+  "cases": {
+    "march": {
+      "input": "Current A2: 2026-03-04",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B2",
+        "initial_format": "General",
+        "states": [
+          {
+            "values": {
+              "A2": 46085
+            },
+            "display": "2026-W10",
+            "value": "2026-W10"
+          },
+          {
+            "values": {
+              "A2": 45656
+            },
+            "display": "2025-W01",
+            "value": "2025-W01"
+          },
+          {
+            "values": {
+              "A2": 44197
+            },
+            "display": "2020-W53",
+            "value": "2020-W53"
+          },
+          {
+            "values": {
+              "A2": 46020
+            },
+            "display": "2026-W01",
+            "value": "2026-W01"
+          }
+        ]
+      }
+    },
+    "summer": {
+      "input": "Current A2: 2026-07-22",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B2",
+        "initial_format": "General",
+        "states": [
+          {
+            "values": {
+              "A2": 46225
+            },
+            "display": "2026-W30",
+            "value": "2026-W30"
+          },
+          {
+            "values": {
+              "A2": 44562
+            },
+            "display": "2021-W52",
+            "value": "2021-W52"
+          },
+          {
+            "values": {
+              "A2": 46388
+            },
+            "display": "2026-W53",
+            "value": "2026-W53"
+          },
+          {
+            "values": {
+              "A2": 45663
+            },
+            "display": "2025-W02",
+            "value": "2025-W02"
+          }
+        ]
+      }
+    },
+    "autumn": {
+      "input": "Current A2: 2025-09-15",
+      "expected": {
+        "role": "workbook editor",
+        "cell": "B2",
+        "initial_format": "General",
+        "states": [
+          {
+            "values": {
+              "A2": 45915
+            },
+            "display": "2025-W38",
+            "value": "2025-W38"
+          },
+          {
+            "values": {
+              "A2": 43465
+            },
+            "display": "2019-W01",
+            "value": "2019-W01"
+          },
+          {
+            "values": {
+              "A2": 44927
+            },
+            "display": "2022-W52",
+            "value": "2022-W52"
+          },
+          {
+            "values": {
+              "A2": 46024
+            },
+            "display": "2026-W01",
+            "value": "2026-W01"
+          }
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "march",
+    "summer",
+    "autumn",
+    "march",
+    "summer",
+    "autumn",
+    "march",
+    "summer",
+    "autumn"
+  ]
+}
