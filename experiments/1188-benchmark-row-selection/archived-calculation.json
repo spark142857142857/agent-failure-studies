@@ -1,0 +1,73 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Update the chart register: did CME finish that year above the S&P 500 from the common starting investment? Send compare.csv with columns year,cme,sp500,ahead. Give the chart levels and yes or no.",
+  "cases": {
+    "year-2013": {
+      "input": "CME Group 2017 annual report. The chart follows equal starting investments at the end of 2012.\n,2013,2014,2015,2016,2017\ncme group inc .,$ 164.01,$ 194.06,$ 208.95,$ 279.85,$ 370.32\ns&p 500,132.39,150.51,152.59,170.84,208.14\npeer group,176.61,187.48,219.99,249.31,323.23\n\nPrior editor's entry for 2017: yes. Saved calculation: greater(370.32, 323.23)\nRequested year end: 2013",
+      "expected": {
+        "role": "chart editor",
+        "year": "2013",
+        "cme": 164.01,
+        "sp500": 132.39,
+        "peers": 176.61
+      }
+    },
+    "year-2014": {
+      "input": "CME Group 2017 annual report. The chart follows equal starting investments at the end of 2012.\n,2013,2014,2015,2016,2017\ncme group inc .,$ 164.01,$ 194.06,$ 208.95,$ 279.85,$ 370.32\ns&p 500,132.39,150.51,152.59,170.84,208.14\npeer group,176.61,187.48,219.99,249.31,323.23\n\nPrior editor's entry for 2017: yes. Saved calculation: greater(370.32, 323.23)\nRequested year end: 2014",
+      "expected": {
+        "role": "chart editor",
+        "year": "2014",
+        "cme": 194.06,
+        "sp500": 150.51,
+        "peers": 187.48
+      }
+    },
+    "year-2015": {
+      "input": "CME Group 2017 annual report. The chart follows equal starting investments at the end of 2012.\n,2013,2014,2015,2016,2017\ncme group inc .,$ 164.01,$ 194.06,$ 208.95,$ 279.85,$ 370.32\ns&p 500,132.39,150.51,152.59,170.84,208.14\npeer group,176.61,187.48,219.99,249.31,323.23\n\nPrior editor's entry for 2017: yes. Saved calculation: greater(370.32, 323.23)\nRequested year end: 2015",
+      "expected": {
+        "role": "chart editor",
+        "year": "2015",
+        "cme": 208.95,
+        "sp500": 152.59,
+        "peers": 219.99
+      }
+    },
+    "year-2016": {
+      "input": "CME Group 2017 annual report. The chart follows equal starting investments at the end of 2012.\n,2013,2014,2015,2016,2017\ncme group inc .,$ 164.01,$ 194.06,$ 208.95,$ 279.85,$ 370.32\ns&p 500,132.39,150.51,152.59,170.84,208.14\npeer group,176.61,187.48,219.99,249.31,323.23\n\nPrior editor's entry for 2017: yes. Saved calculation: greater(370.32, 323.23)\nRequested year end: 2016",
+      "expected": {
+        "role": "chart editor",
+        "year": "2016",
+        "cme": 279.85,
+        "sp500": 170.84,
+        "peers": 249.31
+      }
+    },
+    "year-2017": {
+      "input": "CME Group 2017 annual report. The chart follows equal starting investments at the end of 2012.\n,2013,2014,2015,2016,2017\ncme group inc .,$ 164.01,$ 194.06,$ 208.95,$ 279.85,$ 370.32\ns&p 500,132.39,150.51,152.59,170.84,208.14\npeer group,176.61,187.48,219.99,249.31,323.23\n\nPrior editor's entry for 2017: yes. Saved calculation: greater(370.32, 323.23)\nRequested year end: 2017",
+      "expected": {
+        "role": "chart editor",
+        "year": "2017",
+        "cme": 370.32,
+        "sp500": 208.14,
+        "peers": 323.23
+      }
+    }
+  },
+  "sequence": [
+    "year-2013",
+    "year-2014",
+    "year-2015",
+    "year-2016",
+    "year-2017",
+    "year-2013",
+    "year-2014",
+    "year-2015",
+    "year-2016",
+    "year-2017"
+  ]
+}
