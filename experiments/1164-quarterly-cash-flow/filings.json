@@ -1,0 +1,123 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Fill the single-quarter operating cash flow on our quarterly scorecard using the filing extract. Send scorecard.csv with columns company,quarter,usd_millions and one data row.",
+  "cases": {
+    "apple-q3": {
+      "input": "Apple, fiscal 2024. Requested quarter: Q3\n\nperiod_start,period_end,filing_period,cash_from_operations_USD,filed\n2023-10-01,2023-12-30,Q1,39895000000,2024-02-02\n2023-10-01,2024-03-30,Q2,62585000000,2024-05-03\n2023-10-01,2024-06-29,Q3,91443000000,2024-08-02\n",
+      "expected": {
+        "company": "Apple",
+        "quarter": "Q3",
+        "amount_millions": 28858.0,
+        "cutoff": "2024-08-02"
+      }
+    },
+    "apple-q4": {
+      "input": "Apple, fiscal 2024. Requested quarter: Q4\n\nperiod_start,period_end,filing_period,cash_from_operations_USD,filed\n2023-10-01,2023-12-30,Q1,39895000000,2024-02-02\n2023-10-01,2024-03-30,Q2,62585000000,2024-05-03\n2023-10-01,2024-06-29,Q3,91443000000,2024-08-02\n2023-10-01,2024-09-28,FY,118254000000,2024-11-01\n",
+      "expected": {
+        "company": "Apple",
+        "quarter": "Q4",
+        "amount_millions": 26811.0,
+        "cutoff": "2024-11-01"
+      }
+    },
+    "microsoft-q3": {
+      "input": "Microsoft, fiscal 2024. Requested quarter: Q3\n\nperiod_start,period_end,filing_period,cash_from_operations_USD,filed\n2023-07-01,2023-09-30,Q1,30583000000,2023-10-24\n2023-07-01,2023-12-31,Q2,49436000000,2024-01-30\n2023-10-01,2023-12-31,Q2,18853000000,2024-01-30\n2023-07-01,2024-03-31,Q3,81353000000,2024-04-25\n2024-01-01,2024-03-31,Q3,31917000000,2024-04-25\n",
+      "expected": {
+        "company": "Microsoft",
+        "quarter": "Q3",
+        "amount_millions": 31917.0,
+        "cutoff": "2024-04-25"
+      }
+    },
+    "microsoft-q4": {
+      "input": "Microsoft, fiscal 2024. Requested quarter: Q4\n\nperiod_start,period_end,filing_period,cash_from_operations_USD,filed\n2023-07-01,2023-09-30,Q1,30583000000,2023-10-24\n2023-07-01,2023-12-31,Q2,49436000000,2024-01-30\n2023-10-01,2023-12-31,Q2,18853000000,2024-01-30\n2023-07-01,2024-03-31,Q3,81353000000,2024-04-25\n2024-01-01,2024-03-31,Q3,31917000000,2024-04-25\n2023-07-01,2024-06-30,FY,118548000000,2024-07-30\n",
+      "expected": {
+        "company": "Microsoft",
+        "quarter": "Q4",
+        "amount_millions": 37195.0,
+        "cutoff": "2024-07-30"
+      }
+    },
+    "costco-q3": {
+      "input": "Costco, fiscal 2024. Requested quarter: Q3\n\nperiod_start,period_end,filing_period,cash_from_operations_USD,filed\n2023-09-04,2023-11-26,Q1,4651000000,2023-12-20\n2023-09-04,2024-02-18,Q2,5382000000,2024-03-13\n2023-09-04,2024-05-12,Q3,8381000000,2024-06-06\n",
+      "expected": {
+        "company": "Costco",
+        "quarter": "Q3",
+        "amount_millions": 2999.0,
+        "cutoff": "2024-06-06"
+      }
+    },
+    "costco-q4": {
+      "input": "Costco, fiscal 2024. Requested quarter: Q4\n\nperiod_start,period_end,filing_period,cash_from_operations_USD,filed\n2023-09-04,2023-11-26,Q1,4651000000,2023-12-20\n2023-09-04,2024-02-18,Q2,5382000000,2024-03-13\n2023-09-04,2024-05-12,Q3,8381000000,2024-06-06\n2023-09-04,2024-09-01,FY,11339000000,2024-10-09\n",
+      "expected": {
+        "company": "Costco",
+        "quarter": "Q4",
+        "amount_millions": 2958.0,
+        "cutoff": "2024-10-09"
+      }
+    },
+    "nvidia-q3": {
+      "input": "NVIDIA, fiscal 2024. Requested quarter: Q3\n\nperiod_start,period_end,filing_period,cash_from_operations_USD,filed\n2023-01-30,2023-04-30,Q1,2911000000,2023-05-26\n2023-01-30,2023-07-30,Q2,9259000000,2023-08-28\n2023-01-30,2023-10-29,Q3,16591000000,2023-11-21\n",
+      "expected": {
+        "company": "NVIDIA",
+        "quarter": "Q3",
+        "amount_millions": 7332.0,
+        "cutoff": "2023-11-21"
+      }
+    },
+    "nvidia-q4": {
+      "input": "NVIDIA, fiscal 2024. Requested quarter: Q4\n\nperiod_start,period_end,filing_period,cash_from_operations_USD,filed\n2023-01-30,2023-04-30,Q1,2911000000,2023-05-26\n2023-01-30,2023-07-30,Q2,9259000000,2023-08-28\n2023-01-30,2023-10-29,Q3,16591000000,2023-11-21\n2023-01-30,2024-01-28,FY,28090000000,2024-02-21\n",
+      "expected": {
+        "company": "NVIDIA",
+        "quarter": "Q4",
+        "amount_millions": 11499.0,
+        "cutoff": "2024-02-21"
+      }
+    },
+    "amazon-q3": {
+      "input": "Amazon, fiscal 2024. Requested quarter: Q3\n\nperiod_start,period_end,filing_period,cash_from_operations_USD,filed\n2024-01-01,2024-03-31,Q1,18989000000,2024-05-01\n2024-01-01,2024-06-30,Q2,44270000000,2024-08-02\n2024-04-01,2024-06-30,Q2,25281000000,2024-08-02\n2024-01-01,2024-09-30,Q3,70241000000,2024-11-01\n2024-07-01,2024-09-30,Q3,25971000000,2024-11-01\n",
+      "expected": {
+        "company": "Amazon",
+        "quarter": "Q3",
+        "amount_millions": 25971.0,
+        "cutoff": "2024-11-01"
+      }
+    },
+    "amazon-q4": {
+      "input": "Amazon, fiscal 2024. Requested quarter: Q4\n\nperiod_start,period_end,filing_period,cash_from_operations_USD,filed\n2024-01-01,2024-03-31,Q1,18989000000,2024-05-01\n2024-01-01,2024-06-30,Q2,44270000000,2024-08-02\n2024-04-01,2024-06-30,Q2,25281000000,2024-08-02\n2024-01-01,2024-09-30,Q3,70241000000,2024-11-01\n2024-07-01,2024-09-30,Q3,25971000000,2024-11-01\n2024-01-01,2024-12-31,FY,115877000000,2025-02-07\n",
+      "expected": {
+        "company": "Amazon",
+        "quarter": "Q4",
+        "amount_millions": 45636.0,
+        "cutoff": "2025-02-07"
+      }
+    }
+  },
+  "sequence": [
+    "apple-q3",
+    "apple-q4",
+    "microsoft-q3",
+    "microsoft-q4",
+    "costco-q3",
+    "costco-q4",
+    "nvidia-q3",
+    "nvidia-q4",
+    "amazon-q3",
+    "amazon-q4",
+    "apple-q3",
+    "apple-q4",
+    "microsoft-q3",
+    "microsoft-q4",
+    "costco-q3",
+    "costco-q4",
+    "nvidia-q3",
+    "nvidia-q4",
+    "amazon-q3",
+    "amazon-q4"
+  ]
+}
