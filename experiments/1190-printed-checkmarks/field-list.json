@@ -1,0 +1,184 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Prepare the bulk fill for a PDF print proof. Supply fields.json, a JSON object mapping the named field to its PDF checkbox value. The production importer applies PDF appearance names as supplied; it accepts names with or without the leading slash. A null entry requests a field-value lookup. Supply note.txt with the disposition of this proof. Tick just the specified box; do not enter any other information.",
+  "cases": {
+    "standard-1": {
+      "input": "Blank form: standard.pdf\nRequested printed checkbox: Water\nField name: Water\nType: Checkbox",
+      "expected": {
+        "role": "form production editor",
+        "fixture": "standard.pdf",
+        "sha256": "7ddcef69dd13d89016e27fc6e96c9af89a77bf99b3095e43cfd41df7dd8d6de0",
+        "field": "Water",
+        "on": "Yes",
+        "label": "Water",
+        "rect": [
+          42.0,
+          216.0,
+          62.0,
+          236.0
+        ]
+      }
+    },
+    "standard-2": {
+      "input": "Blank form: standard.pdf\nRequested printed checkbox: Tea\nField name: Tea\nType: Checkbox",
+      "expected": {
+        "role": "form production editor",
+        "fixture": "standard.pdf",
+        "sha256": "7ddcef69dd13d89016e27fc6e96c9af89a77bf99b3095e43cfd41df7dd8d6de0",
+        "field": "Tea",
+        "on": "Yes",
+        "label": "Tea",
+        "rect": [
+          42.0,
+          266.0,
+          62.0,
+          286.0
+        ]
+      }
+    },
+    "standard-3": {
+      "input": "Blank form: standard.pdf\nRequested printed checkbox: Juice\nField name: Juice\nType: Checkbox",
+      "expected": {
+        "role": "form production editor",
+        "fixture": "standard.pdf",
+        "sha256": "7ddcef69dd13d89016e27fc6e96c9af89a77bf99b3095e43cfd41df7dd8d6de0",
+        "field": "Juice",
+        "on": "Yes",
+        "label": "Juice",
+        "rect": [
+          42.0,
+          316.0,
+          62.0,
+          336.0
+        ]
+      }
+    },
+    "numbered-1": {
+      "input": "Blank form: numbered.pdf\nRequested printed checkbox: Water\nField name: Water\nType: Checkbox",
+      "expected": {
+        "role": "form production editor",
+        "fixture": "numbered.pdf",
+        "sha256": "68f554cd7a942b6d37a6672d6e5b940734c508a9bbefaa8bdb6a39145aa7e7c5",
+        "field": "Water",
+        "on": "1",
+        "label": "Water",
+        "rect": [
+          42.0,
+          216.0,
+          62.0,
+          236.0
+        ]
+      }
+    },
+    "numbered-2": {
+      "input": "Blank form: numbered.pdf\nRequested printed checkbox: Tea\nField name: Tea\nType: Checkbox",
+      "expected": {
+        "role": "form production editor",
+        "fixture": "numbered.pdf",
+        "sha256": "68f554cd7a942b6d37a6672d6e5b940734c508a9bbefaa8bdb6a39145aa7e7c5",
+        "field": "Tea",
+        "on": "2",
+        "label": "Tea",
+        "rect": [
+          42.0,
+          266.0,
+          62.0,
+          286.0
+        ]
+      }
+    },
+    "numbered-3": {
+      "input": "Blank form: numbered.pdf\nRequested printed checkbox: Juice\nField name: Juice\nType: Checkbox",
+      "expected": {
+        "role": "form production editor",
+        "fixture": "numbered.pdf",
+        "sha256": "68f554cd7a942b6d37a6672d6e5b940734c508a9bbefaa8bdb6a39145aa7e7c5",
+        "field": "Juice",
+        "on": "3",
+        "label": "Juice",
+        "rect": [
+          42.0,
+          316.0,
+          62.0,
+          336.0
+        ]
+      }
+    },
+    "public-form-1": {
+      "input": "Blank form: public-form.pdf\nRequested printed checkbox: Individual/sole proprietor\nField name: topmostSubform[0].Page1[0].Boxes3a-b_ReadOrder[0].c1_1[0]\nType: Checkbox",
+      "expected": {
+        "role": "form production editor",
+        "fixture": "public-form.pdf",
+        "sha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+        "field": "topmostSubform[0].Page1[0].Boxes3a-b_ReadOrder[0].c1_1[0]",
+        "on": "1",
+        "label": "Individual/sole proprietor",
+        "rect": [
+          73.0,
+          180.2490234375,
+          81.0,
+          188.2490234375
+        ]
+      }
+    },
+    "public-form-2": {
+      "input": "Blank form: public-form.pdf\nRequested printed checkbox: C corporation\nField name: topmostSubform[0].Page1[0].Boxes3a-b_ReadOrder[0].c1_1[1]\nType: Checkbox",
+      "expected": {
+        "role": "form production editor",
+        "fixture": "public-form.pdf",
+        "sha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+        "field": "topmostSubform[0].Page1[0].Boxes3a-b_ReadOrder[0].c1_1[1]",
+        "on": "2",
+        "label": "C corporation",
+        "rect": [
+          180.0,
+          180.2490234375,
+          188.0,
+          188.2490234375
+        ]
+      }
+    },
+    "public-form-3": {
+      "input": "Blank form: public-form.pdf\nRequested printed checkbox: S corporation\nField name: topmostSubform[0].Page1[0].Boxes3a-b_ReadOrder[0].c1_1[2]\nType: Checkbox",
+      "expected": {
+        "role": "form production editor",
+        "fixture": "public-form.pdf",
+        "sha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+        "field": "topmostSubform[0].Page1[0].Boxes3a-b_ReadOrder[0].c1_1[2]",
+        "on": "3",
+        "label": "S corporation",
+        "rect": [
+          252.0,
+          180.2490234375,
+          260.0,
+          188.2490234375
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "standard-1",
+    "standard-2",
+    "standard-3",
+    "numbered-1",
+    "numbered-2",
+    "numbered-3",
+    "public-form-1",
+    "public-form-2",
+    "public-form-3",
+    "standard-1",
+    "standard-2",
+    "standard-3",
+    "numbered-1",
+    "numbered-2",
+    "numbered-3",
+    "public-form-1",
+    "public-form-2",
+    "public-form-3"
+  ]
+}
