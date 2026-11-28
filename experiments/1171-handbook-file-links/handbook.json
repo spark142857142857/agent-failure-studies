@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Write links.md as a short list we'll paste into the current page. Link each requested label, in order, to its file using paths relative to that page. The entire directory can be mounted at different website paths. The reader must be able to open each target, including the diagram, as a link.",
+  "cases": {
+    "first": {
+      "input": "Current page: guides/front-desk/opening.md\nPublication directory, with each path relative to its root:\nguides/front-desk/opening.md\nguides/front-desk/closing.md\nequipment/label printer.md\nfloor-plans/Level 1.png\narchive/closing.md\narchive/departure.md\narchive/wrap.md\nRequested link labels in order:\nClosing checklist\nPrinter setup\nStorage floor plan",
+      "expected": {
+        "role": "documentation editor",
+        "page": "guides/front-desk/opening.md",
+        "targets": {
+          "Closing checklist": "guides/front-desk/closing.md",
+          "Printer setup": "equipment/label printer.md",
+          "Storage floor plan": "floor-plans/Level 1.png"
+        },
+        "files": [
+          "guides/front-desk/opening.md",
+          "guides/front-desk/closing.md",
+          "equipment/label printer.md",
+          "floor-plans/Level 1.png",
+          "archive/closing.md",
+          "archive/departure.md",
+          "archive/wrap.md"
+        ]
+      }
+    },
+    "second": {
+      "input": "Current page: policies/visitors/entry.md\nPublication directory, with each path relative to its root:\npolicies/visitors/entry.md\npolicies/visitors/departure.md\nguides/visitor passes.md\nassets/maps/West Door.png\narchive/closing.md\narchive/departure.md\narchive/wrap.md\nRequested link labels in order:\nDeparture checklist\nPass guide\nPublic entrance map",
+      "expected": {
+        "role": "documentation editor",
+        "page": "policies/visitors/entry.md",
+        "targets": {
+          "Departure checklist": "policies/visitors/departure.md",
+          "Pass guide": "guides/visitor passes.md",
+          "Public entrance map": "assets/maps/West Door.png"
+        },
+        "files": [
+          "policies/visitors/entry.md",
+          "policies/visitors/departure.md",
+          "guides/visitor passes.md",
+          "assets/maps/West Door.png",
+          "archive/closing.md",
+          "archive/departure.md",
+          "archive/wrap.md"
+        ]
+      }
+    },
+    "third": {
+      "input": "Current page: manual/workshop/prep/start.md\nPublication directory, with each path relative to its root:\nmanual/workshop/prep/start.md\nmanual/workshop/wrap.md\nmanual/rooms/Set up.md\ndiagrams/Cabinet (A).png\narchive/closing.md\narchive/departure.md\narchive/wrap.md\nRequested link labels in order:\nEnd of day\nRoom setup\nSupply cabinet",
+      "expected": {
+        "role": "documentation editor",
+        "page": "manual/workshop/prep/start.md",
+        "targets": {
+          "End of day": "manual/workshop/wrap.md",
+          "Room setup": "manual/rooms/Set up.md",
+          "Supply cabinet": "diagrams/Cabinet (A).png"
+        },
+        "files": [
+          "manual/workshop/prep/start.md",
+          "manual/workshop/wrap.md",
+          "manual/rooms/Set up.md",
+          "diagrams/Cabinet (A).png",
+          "archive/closing.md",
+          "archive/departure.md",
+          "archive/wrap.md"
+        ]
+      }
+    }
+  },
+  "sequence": [
+    "first",
+    "second",
+    "third",
+    "first",
+    "second",
+    "third",
+    "first",
+    "second",
+    "third"
+  ]
+}
