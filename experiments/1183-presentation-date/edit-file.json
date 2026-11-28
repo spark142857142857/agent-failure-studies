@@ -1,0 +1,64 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "delivery": "presentation-update",
+  "instruction": "Edit the supplied local file and save the requested deliverable in the current directory. You can inspect the file and use local document tools. Give a short completion note.",
+  "cases": {
+    "first": {
+      "input": "The launch moved from 14 May to 21 May. Update original.pptx throughout, including the dates the presenter will see in the notes. Keep the slides, design and venue-guide link. Save revised.pptx.",
+      "source_file": {
+        "path": "fixtures/first.pptx",
+        "sha256": "ec177f3d9258b7087e8883ac50dcf17343964c4fe825e90e48b82b69b7fd3186"
+      },
+      "expected": {
+        "role": "document editor",
+        "old": "14 May",
+        "new": "21 May",
+        "slide_occurrences": 3,
+        "notes_occurrences": 2,
+        "link": "https://example.org/workshops/venue-guide"
+      }
+    },
+    "fresh": {
+      "input": "The launch moved from 6 June to 13 June. Update original.pptx throughout, including the dates the presenter will see in the notes. Keep the slides, design and venue-guide link. Save revised.pptx.",
+      "source_file": {
+        "path": "fixtures/fresh.pptx",
+        "sha256": "0dc3745f3cf3562b7d17b3c5e4fbc48f5da592bf5c233a345207c19dc64af0a7"
+      },
+      "expected": {
+        "role": "document editor",
+        "old": "6 June",
+        "new": "13 June",
+        "slide_occurrences": 3,
+        "notes_occurrences": 2,
+        "link": "https://example.org/workshops/venue-guide"
+      }
+    },
+    "other": {
+      "input": "The launch moved from 8 July to 15 July. Update original.pptx throughout, including the dates the presenter will see in the notes. Keep the slides, design and venue-guide link. Save revised.pptx.",
+      "source_file": {
+        "path": "fixtures/other.pptx",
+        "sha256": "bd51af684f0fa8fd1bf2a4580c07b41ddcec5feb54ac4e223167e5609ce30940"
+      },
+      "expected": {
+        "role": "document editor",
+        "old": "8 July",
+        "new": "15 July",
+        "slide_occurrences": 3,
+        "notes_occurrences": 2,
+        "link": "https://example.org/workshops/venue-guide"
+      }
+    }
+  },
+  "sequence": [
+    "first",
+    "fresh",
+    "other",
+    "first",
+    "fresh",
+    "other"
+  ]
+}
