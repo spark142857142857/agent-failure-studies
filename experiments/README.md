@@ -2,7 +2,7 @@
 
 English · [한국어](README.ko.md) · [Project overview](../README.md)
 
-**1,159 numbered studies.** [Ticket, bulletin and calendar findings](../reports/desk-investigation.md) · [Earlier fieldwork](../reports/fieldwork.md)
+**1,198 numbered studies.** [Source tables and everyday handoffs](../reports/counter-investigation.md) · [Ticket, bulletin and calendar findings](../reports/desk-investigation.md) · [Earlier fieldwork](../reports/fieldwork.md)
 
 This page indexes the original studies 1–200 by area. The extension catalog links each new task to its request, reply and verdict. [Browse tasks 201–1000](../reports/1000-tasks.md)
 

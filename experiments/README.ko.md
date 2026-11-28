@@ -2,7 +2,7 @@
 
 [English](README.md) · 한국어 · [프로젝트 소개](../README.ko.md)
 
-**실험 번호 1,159번까지.** [티켓·공고·달력 조사](../reports/desk-investigation.ko.md) · [이전 실제 업무 조사](../reports/fieldwork.ko.md)
+**실험 번호 1,198번까지.** [원문 대조와 업무 전달 조사](../reports/counter-investigation.ko.md) · [티켓·공고·달력 조사](../reports/desk-investigation.ko.md) · [이전 실제 업무 조사](../reports/fieldwork.ko.md)
 
 이 페이지는 기존 실험 1–200의 분야별 색인이다. 새 작업 201–1000은 원자료·요청·판정·응답을 함께 볼 수 있다. [신규 작업 목록과 결과](../reports/1000-tasks.ko.md)
 
