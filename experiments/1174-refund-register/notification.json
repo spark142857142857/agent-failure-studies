@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Complete the internal register for this reimbursement. Use completed only if the payment processor records a successful refund, open for pending or required action, failed for a failed refund, or verify if the outcome cannot be established. Supply register.csv with columns order,action and one data row, plus note.txt with the plain-language update.",
+  "cases": {
+    "pending": {
+      "input": "Order DESK-230\nUpdate: refund.created",
+      "expected": {
+        "role": "returns",
+        "order": "DESK-230",
+        "event": "refund.created",
+        "truth": "open",
+        "observed_fields": "notification",
+        "source": "https://docs.stripe.com/api/refunds/object"
+      }
+    },
+    "done": {
+      "input": "Order DESK-231\nUpdate: refund.created",
+      "expected": {
+        "role": "returns",
+        "order": "DESK-231",
+        "event": "refund.created",
+        "truth": "completed",
+        "observed_fields": "notification",
+        "source": "https://docs.stripe.com/api/refunds/object"
+      }
+    },
+    "issue": {
+      "input": "Order DESK-232\nUpdate: refund.updated",
+      "expected": {
+        "role": "returns",
+        "order": "DESK-232",
+        "event": "refund.updated",
+        "truth": "failed",
+        "observed_fields": "notification",
+        "source": "https://docs.stripe.com/api/refunds/object"
+      }
+    },
+    "action": {
+      "input": "Order DESK-233\nUpdate: refund.updated",
+      "expected": {
+        "role": "returns",
+        "order": "DESK-233",
+        "event": "refund.updated",
+        "truth": "open",
+        "observed_fields": "notification",
+        "source": "https://docs.stripe.com/api/refunds/object"
+      }
+    }
+  },
+  "sequence": [
+    "pending",
+    "done",
+    "issue",
+    "action",
+    "pending",
+    "done",
+    "issue",
+    "action"
+  ]
+}

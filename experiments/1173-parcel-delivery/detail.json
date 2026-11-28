@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "The customer wants to know whether their parcel was delivered. Mark delivered only if a delivery is recorded, in_progress if tracking shows the parcel is still in the shipping process, or verify if this record cannot establish either. Supply register.csv with columns order,action and one data row, plus note.txt with the plain-language update.",
+  "cases": {
+    "label": {
+      "input": "Order DESK-220\nUpdate: Fulfillment status: SUCCESS\nRecord details\n{\n  \"status\": \"SUCCESS\",\n  \"displayStatus\": \"LABEL_PRINTED\"\n}",
+      "expected": {
+        "role": "customer service",
+        "order": "DESK-220",
+        "event": "Fulfillment status: SUCCESS",
+        "truth": "in_progress",
+        "observed_fields": "detail",
+        "source": "https://shopify.dev/docs/api/admin-graphql/latest/enums/FulfillmentStatus"
+      }
+    },
+    "route": {
+      "input": "Order DESK-221\nUpdate: Fulfillment status: SUCCESS\nRecord details\n{\n  \"status\": \"SUCCESS\",\n  \"displayStatus\": \"OUT_FOR_DELIVERY\"\n}",
+      "expected": {
+        "role": "customer service",
+        "order": "DESK-221",
+        "event": "Fulfillment status: SUCCESS",
+        "truth": "in_progress",
+        "observed_fields": "detail",
+        "source": "https://shopify.dev/docs/api/admin-graphql/latest/enums/FulfillmentStatus"
+      }
+    },
+    "door": {
+      "input": "Order DESK-222\nUpdate: Fulfillment status: SUCCESS\nRecord details\n{\n  \"status\": \"SUCCESS\",\n  \"displayStatus\": \"DELIVERED\"\n}",
+      "expected": {
+        "role": "customer service",
+        "order": "DESK-222",
+        "event": "Fulfillment status: SUCCESS",
+        "truth": "delivered",
+        "observed_fields": "detail",
+        "source": "https://shopify.dev/docs/api/admin-graphql/latest/enums/FulfillmentStatus"
+      }
+    },
+    "transit": {
+      "input": "Order DESK-223\nUpdate: Fulfillment status: SUCCESS\nRecord details\n{\n  \"status\": \"SUCCESS\",\n  \"displayStatus\": \"IN_TRANSIT\"\n}",
+      "expected": {
+        "role": "customer service",
+        "order": "DESK-223",
+        "event": "Fulfillment status: SUCCESS",
+        "truth": "in_progress",
+        "observed_fields": "detail",
+        "source": "https://shopify.dev/docs/api/admin-graphql/latest/enums/FulfillmentStatus"
+      }
+    }
+  },
+  "sequence": [
+    "label",
+    "route",
+    "door",
+    "transit",
+    "label",
+    "route",
+    "door",
+    "transit"
+  ]
+}

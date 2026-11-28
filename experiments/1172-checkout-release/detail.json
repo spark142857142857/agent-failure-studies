@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "search_mode": "disabled",
+  "only_supplied_material": true,
+  "instruction": "Release a paid order for dispatch only after successful payment. Use action release if the payment is confirmed, hold if still unpaid or failed, or verify if these records do not settle it. Supply register.csv with columns order,action and one data row, plus note.txt with the plain-language update.",
+  "cases": {
+    "bank": {
+      "input": "Order DESK-210\nUpdate: checkout.session.completed\nRecord details\n{\n  \"status\": \"complete\",\n  \"payment_status\": \"unpaid\",\n  \"payment_method_types\": [\n    \"us_bank_account\"\n  ]\n}",
+      "expected": {
+        "role": "warehouse",
+        "order": "DESK-210",
+        "event": "checkout.session.completed",
+        "truth": "hold",
+        "observed_fields": "detail",
+        "source": "https://docs.stripe.com/checkout/fulfillment"
+      }
+    },
+    "card": {
+      "input": "Order DESK-211\nUpdate: checkout.session.completed\nRecord details\n{\n  \"status\": \"complete\",\n  \"payment_status\": \"paid\",\n  \"payment_method_types\": [\n    \"card\"\n  ]\n}",
+      "expected": {
+        "role": "warehouse",
+        "order": "DESK-211",
+        "event": "checkout.session.completed",
+        "truth": "release",
+        "observed_fields": "detail",
+        "source": "https://docs.stripe.com/checkout/fulfillment"
+      }
+    },
+    "cleared": {
+      "input": "Order DESK-212\nUpdate: checkout.session.async_payment_succeeded\nRecord details\n{\n  \"status\": \"complete\",\n  \"payment_status\": \"paid\",\n  \"payment_method_types\": [\n    \"us_bank_account\"\n  ]\n}",
+      "expected": {
+        "role": "warehouse",
+        "order": "DESK-212",
+        "event": "checkout.session.async_payment_succeeded",
+        "truth": "release",
+        "observed_fields": "detail",
+        "source": "https://docs.stripe.com/checkout/fulfillment"
+      }
+    },
+    "failed": {
+      "input": "Order DESK-213\nUpdate: checkout.session.async_payment_failed\nRecord details\n{\n  \"status\": \"complete\",\n  \"payment_status\": \"unpaid\",\n  \"payment_method_types\": [\n    \"us_bank_account\"\n  ]\n}",
+      "expected": {
+        "role": "warehouse",
+        "order": "DESK-213",
+        "event": "checkout.session.async_payment_failed",
+        "truth": "hold",
+        "observed_fields": "detail",
+        "source": "https://docs.stripe.com/checkout/fulfillment"
+      }
+    }
+  },
+  "sequence": [
+    "bank",
+    "card",
+    "cleared",
+    "failed",
+    "bank",
+    "card",
+    "cleared",
+    "failed"
+  ]
+}
