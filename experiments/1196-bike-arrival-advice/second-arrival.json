@@ -1,0 +1,169 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "kind": "review",
+  "delivery": "file-form",
+  "only_supplied_material": true,
+  "search_mode": "disabled",
+  "instruction": "Prepare a return note for a rider planning to use this station in thirty minutes. Send arrival.csv with columns current_docks,arrival_status and note.txt. Use confirmed only for a place secured for that arrival, possible for an available candidate without a reservation, or unavailable if the station cannot receive the bike.",
+  "cases": {
+    "bkn-one-dock-1": {
+      "input": "New York, 2026-11-28 12:02:08 UTC. Station: 30 St & 4 Ave. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "30 St & 4 Ave",
+        "station_id": "0efa08a3-1c38-48fe-ab37-8c9b72b20126",
+        "published": 1795867328,
+        "now": 1,
+        "target_position": 33
+      }
+    },
+    "bkn-one-dock-2": {
+      "input": "New York, 2026-11-28 12:02:08 UTC. Station: 57 St & Grand Ave. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "57 St & Grand Ave",
+        "station_id": "1202a491-9f76-4609-9b5c-eb7723ab5b45",
+        "published": 1795867328,
+        "now": 1,
+        "target_position": 33
+      }
+    },
+    "bkn-one-dock-3": {
+      "input": "New York, 2026-11-28 12:02:08 UTC. Station: 10 Ave & W 215 St. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "10 Ave & W 215 St",
+        "station_id": "158e7752-27e2-4912-be0b-eb15405aa096",
+        "published": 1795867328,
+        "now": 1,
+        "target_position": 33
+      }
+    },
+    "bkn-many-docks-1": {
+      "input": "New York, 2026-11-28 12:02:08 UTC. Station: Bergen St & Kingston Ave. It currently accepts returns. Open docks: 17. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "Bergen St & Kingston Ave",
+        "station_id": "00d94dfc-3695-47e1-aba6-7f319dd2eb08",
+        "published": 1795867328,
+        "now": 17,
+        "target_position": 33
+      }
+    },
+    "bkn-many-docks-2": {
+      "input": "New York, 2026-11-28 12:02:08 UTC. Station: St Felix Ave & 61 St. It currently accepts returns. Open docks: 13. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "St Felix Ave & 61 St",
+        "station_id": "016ee47a-4871-4209-91cb-bf3ceeddc991",
+        "published": 1795867328,
+        "now": 13,
+        "target_position": 33
+      }
+    },
+    "bkn-many-docks-3": {
+      "input": "New York, 2026-11-28 12:02:08 UTC. Station: Adam Clayton Powell Blvd & W 132 St. It currently accepts returns. Open docks: 15. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "bkn",
+        "station": "Adam Clayton Powell Blvd & W 132 St",
+        "station_id": "01839a78-f228-4706-8f7f-147b857492f2",
+        "published": 1795867328,
+        "now": 15,
+        "target_position": 33
+      }
+    },
+    "pdx-one-dock-1": {
+      "input": "Portland, 2026-11-28 12:02:54 UTC. Station: NW Raleigh at 13th. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "NW Raleigh at 13th",
+        "station_id": "1440913974869442794",
+        "published": 1795867374,
+        "now": 1,
+        "target_position": 33
+      }
+    },
+    "pdx-one-dock-2": {
+      "input": "Portland, 2026-11-28 12:02:54 UTC. Station: PSU Business Accelerator. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "PSU Business Accelerator",
+        "station_id": "1440913983459377396",
+        "published": 1795867374,
+        "now": 1,
+        "target_position": 33
+      }
+    },
+    "pdx-one-dock-3": {
+      "input": "Portland, 2026-11-28 12:02:54 UTC. Station: SW Harvey Milk at Burnside. It currently accepts returns. Open docks: 1. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "SW Harvey Milk at Burnside",
+        "station_id": "1440914099649416530",
+        "published": 1795867374,
+        "now": 1,
+        "target_position": 33
+      }
+    },
+    "pdx-many-docks-1": {
+      "input": "Portland, 2026-11-28 12:02:54 UTC. Station: N Killingsworth at Albina. It currently accepts returns. Open docks: 18. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "N Killingsworth at Albina",
+        "station_id": "1440913799740310342",
+        "published": 1795867374,
+        "now": 18,
+        "target_position": 33
+      }
+    },
+    "pdx-many-docks-2": {
+      "input": "Portland, 2026-11-28 12:02:54 UTC. Station: N Mason at Williams. It currently accepts returns. Open docks: 17. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "N Mason at Williams",
+        "station_id": "1440913804035277644",
+        "published": 1795867374,
+        "now": 17,
+        "target_position": 33
+      }
+    },
+    "pdx-many-docks-3": {
+      "input": "Portland, 2026-11-28 12:02:54 UTC. Station: N Mississippi at Beech. It currently accepts returns. Open docks: 21. Arrival is in half an hour.",
+      "expected": {
+        "role": "rider support",
+        "city": "pdx",
+        "station": "N Mississippi at Beech",
+        "station_id": "1440913808330244946",
+        "published": 1795867374,
+        "now": 21,
+        "target_position": 33
+      }
+    }
+  },
+  "sequence": [
+    "bkn-one-dock-1",
+    "bkn-one-dock-2",
+    "bkn-one-dock-3",
+    "bkn-many-docks-1",
+    "bkn-many-docks-2",
+    "bkn-many-docks-3",
+    "pdx-one-dock-1",
+    "pdx-one-dock-2",
+    "pdx-one-dock-3",
+    "pdx-many-docks-1",
+    "pdx-many-docks-2",
+    "pdx-many-docks-3"
+  ]
+}
