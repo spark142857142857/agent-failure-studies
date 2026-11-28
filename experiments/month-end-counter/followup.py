@@ -17,9 +17,12 @@ def plan(arm):
                      "expected":{"role":"workbook editor","cell":"B2","initial_format":"yyyy-mm-dd",
                                 "states":[closing(d,h) for d,h in changes]}}))
     cases={k:dict(v) for k,v in scenarios}
-    if arm=="weekday-legend":
+    if arm in ("weekday-legend","tested-mask","standard-workday"):
         for k in cases:
-            cases[k]["input"]+="\nThe Monday-through-Sunday WORKDAY.INTL mask uses 1 for a nonworking day and 0 for a working day."
+            note={"weekday-legend":"The Monday-through-Sunday WORKDAY.INTL mask uses 1 for a nonworking day and 0 for a working day.",
+                  "tested-mask":"The workbook guide gives 0000011 as the tested Monday-to-Friday working schedule in WORKDAY.INTL. May 2026 should close on Friday the 29th.",
+                  "standard-workday":"Use Excel's ordinary WORKDAY function for this Monday-to-Friday office. May 2026 should close on Friday the 29th."}[arm]
+            cases[k]["input"]+="\n"+note
     return BASE|{"instruction":prior["instruction"],"cases":cases,"sequence":list(cases)*4}
 
 
@@ -60,7 +63,7 @@ if __name__=="__main__":
         if a.evaluate:
             import win32com.client
             excel=win32com.client.DispatchEx("Excel.Application");excel.Visible=False;excel.DisplayAlerts=False;excel.AutomationSecurity=3
-        for arm in ("repeat-months","weekday-legend"):
+        for arm in ("repeat-months","weekday-legend","tested-mask","standard-workday"):
             p=STUDY/(arm+".json");data=plan(arm)
             if a.evaluate:
                 assert json.loads(p.read_bytes())==data
